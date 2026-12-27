@@ -1,0 +1,711 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::tui::components::select_list_view类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1components_1_1select__list__view.html','','classneforce_1_1tui_1_1components_1_1select__list__view-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::tui::components::select_list_view类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___t_u_i.html">TUI</a> &raquo; <a class="el" href="group___components.html">用户组件</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>可选择列表组件  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="select__list_8hpp_source.html">select_list.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::tui::components::select_list_view 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1tui_1_1components_1_1select__list__view__inherit__graph.svg" width="204" height="128"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac3ccf0e9fbf75682c1adf66bab27d32b" id="r_ac3ccf0e9fbf75682c1adf66bab27d32b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac3ccf0e9fbf75682c1adf66bab27d32b">select_list_view</a> (<a class="el" href="structneforce_1_1tui_1_1components_1_1select__list__option.html">select_list_option</a> opt)</td></tr>
+<tr class="memdesc:ac3ccf0e9fbf75682c1adf66bab27d32b"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:af48084a4f3225216fb10cd9ff0f1aae7" id="r_af48084a4f3225216fb10cd9ff0f1aae7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af48084a4f3225216fb10cd9ff0f1aae7">set_items</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; items)</td></tr>
+<tr class="memdesc:af48084a4f3225216fb10cd9ff0f1aae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">替换候选项  <br /></td></tr>
+<tr class="memitem:afd3aa97599d83c041311fabbd4c198d9" id="r_afd3aa97599d83c041311fabbd4c198d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afd3aa97599d83c041311fabbd4c198d9">set_filter</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> filter)</td></tr>
+<tr class="memdesc:afd3aa97599d83c041311fabbd4c198d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置过滤串  <br /></td></tr>
+<tr class="memitem:a007b1a491398cd3246287774ee82af64" id="r_a007b1a491398cd3246287774ee82af64"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a007b1a491398cd3246287774ee82af64">filter</a> () const noexcept</td></tr>
+<tr class="memdesc:a007b1a491398cd3246287774ee82af64"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取过滤串  <br /></td></tr>
+<tr class="memitem:ab139c65fa1dbf25c49721787e1bbb64b" id="r_ab139c65fa1dbf25c49721787e1bbb64b"><td class="memItemLeft">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab139c65fa1dbf25c49721787e1bbb64b">matches</a> () const noexcept</td></tr>
+<tr class="memdesc:ab139c65fa1dbf25c49721787e1bbb64b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取匹配后的项  <br /></td></tr>
+<tr class="memitem:a9acb0e618702aba256c26d56963f3dca" id="r_a9acb0e618702aba256c26d56963f3dca"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9acb0e618702aba256c26d56963f3dca">selected_index</a> () const noexcept</td></tr>
+<tr class="memdesc:a9acb0e618702aba256c26d56963f3dca"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前选中项在原始列表中的下标  <br /></td></tr>
+<tr class="memitem:a3b2286c87d6d8a0cd18d29e237c96a34" id="r_a3b2286c87d6d8a0cd18d29e237c96a34"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3b2286c87d6d8a0cd18d29e237c96a34">selected_position</a> () const noexcept</td></tr>
+<tr class="memdesc:a3b2286c87d6d8a0cd18d29e237c96a34"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前选中项在匹配列表中的序号  <br /></td></tr>
+<tr class="memitem:a37010bd58d5368e4964e200db4d4b046" id="r_a37010bd58d5368e4964e200db4d4b046"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a37010bd58d5368e4964e200db4d4b046">set_visible_rows</a> (int rows)</td></tr>
+<tr class="memdesc:a37010bd58d5368e4964e200db4d4b046"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置可视行数  <br /></td></tr>
+<tr class="memitem:af4b400a0b2ced4afa510a8612b3187eb" id="r_af4b400a0b2ced4afa510a8612b3187eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af4b400a0b2ced4afa510a8612b3187eb">set_selected_position</a> (int position)</td></tr>
+<tr class="memdesc:af4b400a0b2ced4afa510a8612b3187eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选中序号  <br /></td></tr>
+<tr class="memitem:a30150f83da9eea1d6c52bfbf23c967af" id="r_a30150f83da9eea1d6c52bfbf23c967af"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a30150f83da9eea1d6c52bfbf23c967af">confirm</a> ()</td></tr>
+<tr class="memdesc:a30150f83da9eea1d6c52bfbf23c967af"><td class="mdescLeft">&#160;</td><td class="mdescRight">触发确认  <br /></td></tr>
+<tr class="memitem:a86ac4b46fa97e28d105096fee8be1aca" id="r_a86ac4b46fa97e28d105096fee8be1aca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a86ac4b46fa97e28d105096fee8be1aca">setup</a> () override</td></tr>
+<tr class="memdesc:a86ac4b46fa97e28d105096fee8be1aca"><td class="mdescLeft">&#160;</td><td class="mdescRight">挂载回调  <br /></td></tr>
+<tr class="memitem:a32730ebbb51bf028afd5cebc7c7ae8ed" id="r_a32730ebbb51bf028afd5cebc7c7ae8ed"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1element.html">element</a>&#160;</td><td class="memItemRight"><a class="el" href="#a32730ebbb51bf028afd5cebc7c7ae8ed">render</a> () override</td></tr>
+<tr class="memdesc:a32730ebbb51bf028afd5cebc7c7ae8ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明式渲染  <br /></td></tr>
+<tr class="memitem:a67f447668546ba488380d8ec96a35ef0" id="r_a67f447668546ba488380d8ec96a35ef0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a67f447668546ba488380d8ec96a35ef0">on_key</a> (const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;e) override</td></tr>
+<tr class="memdesc:a67f447668546ba488380d8ec96a35ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">键盘事件处理  <br /></td></tr>
+<tr class="memitem:a10a93d48619b65c093224d63d2163841" id="r_a10a93d48619b65c093224d63d2163841"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a10a93d48619b65c093224d63d2163841">focusable</a> () const override</td></tr>
+<tr class="memdesc:a10a93d48619b65c093224d63d2163841"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否可获取焦点  <br /></td></tr>
+<tr class="inherit_header pub_methods_classneforce_1_1tui_1_1component__base"><td colspan="2">Public 成员函数 继承自 <a class="el" href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></td></tr>
+<tr class="memitem:a9e470e8dfb4b42d81d6d6b33d4535c63 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a9e470e8dfb4b42d81d6d6b33d4535c63"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>component_base</b> ()</td></tr>
+<tr class="memdesc:a9e470e8dfb4b42d81d6d6b33d4535c63 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造组件基类 <br /></td></tr>
+<tr class="memitem:a851f4ee044d518e42f197f3696a533c2 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a851f4ee044d518e42f197f3696a533c2"><td class="memItemLeft">
+virtual&#160;</td><td class="memItemRight"><b>~component_base</b> ()</td></tr>
+<tr class="memdesc:a851f4ee044d518e42f197f3696a533c2 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构组件基类 <br /></td></tr>
+<tr class="memitem:a65b6e1b994be759757bdfebdd23d7203 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a65b6e1b994be759757bdfebdd23d7203"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a65b6e1b994be759757bdfebdd23d7203">preview_key</a> (const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a65b6e1b994be759757bdfebdd23d7203 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局按键预览  <br /></td></tr>
+<tr class="memitem:af4bfaddd53a497fb4e64367c01eecb63 pub_methods_classneforce_1_1tui_1_1component__base" id="r_af4bfaddd53a497fb4e64367c01eecb63"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#af4bfaddd53a497fb4e64367c01eecb63">on_mouse</a> (const <a class="el" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a> &amp;e)</td></tr>
+<tr class="memdesc:af4bfaddd53a497fb4e64367c01eecb63 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标事件处理  <br /></td></tr>
+<tr class="memitem:aa62ac613bfa44b34760d7fef8542aef6 pub_methods_classneforce_1_1tui_1_1component__base" id="r_aa62ac613bfa44b34760d7fef8542aef6"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#aa62ac613bfa44b34760d7fef8542aef6">on_focus</a> (bool focused)</td></tr>
+<tr class="memdesc:aa62ac613bfa44b34760d7fef8542aef6 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端焦点变化回调  <br /></td></tr>
+<tr class="memitem:a82ce416c23877065fa4c353f76c8b935 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a82ce416c23877065fa4c353f76c8b935"><td class="memItemLeft">
+virtual void&#160;</td><td class="memItemRight"><b>on_mouse_leave</b> ()</td></tr>
+<tr class="memdesc:a82ce416c23877065fa4c353f76c8b935 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标离开回调 <br /></td></tr>
+<tr class="memitem:a610871551300448ac072a410c6e4948e pub_methods_classneforce_1_1tui_1_1component__base" id="r_a610871551300448ac072a410c6e4948e"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a610871551300448ac072a410c6e4948e">on_paste</a> (const <a class="el" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a610871551300448ac072a410c6e4948e pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">粘贴事件处理  <br /></td></tr>
+<tr class="memitem:a44b29970061a6bb03ce1b0146fb16826 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a44b29970061a6bb03ce1b0146fb16826"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a44b29970061a6bb03ce1b0146fb16826">set_pass_through</a> (bool v) noexcept</td></tr>
+<tr class="memdesc:a44b29970061a6bb03ce1b0146fb16826 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置事件穿透  <br /></td></tr>
+<tr class="memitem:a296c0a23e06b886a60e78af7ea3aaf35 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a296c0a23e06b886a60e78af7ea3aaf35"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a296c0a23e06b886a60e78af7ea3aaf35">pass_through</a> () const noexcept</td></tr>
+<tr class="memdesc:a296c0a23e06b886a60e78af7ea3aaf35 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用事件穿透  <br /></td></tr>
+<tr class="memitem:a5a41bc0181e5ad936a1390c1ff2ffd03 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a5a41bc0181e5ad936a1390c1ff2ffd03"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a5a41bc0181e5ad936a1390c1ff2ffd03">has_focus</a> () const noexcept</td></tr>
+<tr class="memdesc:a5a41bc0181e5ad936a1390c1ff2ffd03 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否持有键盘焦点  <br /></td></tr>
+<tr class="memitem:ad7e2f2c27c22aea35c6c57d8e5456588 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ad7e2f2c27c22aea35c6c57d8e5456588"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ad7e2f2c27c22aea35c6c57d8e5456588">set_has_focus</a> (bool v) noexcept</td></tr>
+<tr class="memdesc:ad7e2f2c27c22aea35c6c57d8e5456588 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置焦点状态  <br /></td></tr>
+<tr class="memitem:ac36b54c79f4daebed59b48cdf12cbe78 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac36b54c79f4daebed59b48cdf12cbe78"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ac36b54c79f4daebed59b48cdf12cbe78">on_animation</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> delta)</td></tr>
+<tr class="memdesc:ac36b54c79f4daebed59b48cdf12cbe78 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">动画帧回调  <br /></td></tr>
+<tr class="memitem:a2b26bc07bb0370bb9228d6f7c9becd17 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a2b26bc07bb0370bb9228d6f7c9becd17"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a2b26bc07bb0370bb9228d6f7c9becd17">on_terminal_resize</a> (int width, int height)</td></tr>
+<tr class="memdesc:a2b26bc07bb0370bb9228d6f7c9becd17 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端尺寸变化回调  <br /></td></tr>
+<tr class="memitem:ae75c976b0eec61ec50ae985cc8656aff pub_methods_classneforce_1_1tui_1_1component__base" id="r_ae75c976b0eec61ec50ae985cc8656aff"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ae75c976b0eec61ec50ae985cc8656aff">cleanup</a> () noexcept</td></tr>
+<tr class="memdesc:ae75c976b0eec61ec50ae985cc8656aff pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">卸载回调  <br /></td></tr>
+<tr class="memitem:af5053f5d794fbe69c00b543050ab1130 pub_methods_classneforce_1_1tui_1_1component__base" id="r_af5053f5d794fbe69c00b543050ab1130"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#af5053f5d794fbe69c00b543050ab1130">should_update</a> ()</td></tr>
+<tr class="memdesc:af5053f5d794fbe69c00b543050ab1130 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否需要更新  <br /></td></tr>
+<tr class="memitem:ac948e4367be25aa197105e4972760922 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac948e4367be25aa197105e4972760922"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ac948e4367be25aa197105e4972760922">parent</a> () const noexcept</td></tr>
+<tr class="memdesc:ac948e4367be25aa197105e4972760922 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取父组件  <br /></td></tr>
+<tr class="memitem:ac00c6d3259dceb08c4dc4e6aaa0a1ef0 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac00c6d3259dceb08c4dc4e6aaa0a1ef0"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ac00c6d3259dceb08c4dc4e6aaa0a1ef0">child_count</a> () const noexcept</td></tr>
+<tr class="memdesc:ac00c6d3259dceb08c4dc4e6aaa0a1ef0 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取子组件数量  <br /></td></tr>
+<tr class="memitem:ac2d0059d4d48b0522fd7c1ffde7b9b66 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac2d0059d4d48b0522fd7c1ffde7b9b66"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ac2d0059d4d48b0522fd7c1ffde7b9b66">child_at</a> (size_t i) const noexcept</td></tr>
+<tr class="memdesc:ac2d0059d4d48b0522fd7c1ffde7b9b66 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取指定索引的子组件  <br /></td></tr>
+<tr class="memitem:a5342dbc7ef88ce2d6de50086b0e5db6f pub_methods_classneforce_1_1tui_1_1component__base" id="r_a5342dbc7ef88ce2d6de50086b0e5db6f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a5342dbc7ef88ce2d6de50086b0e5db6f">index</a> () const noexcept</td></tr>
+<tr class="memdesc:a5342dbc7ef88ce2d6de50086b0e5db6f pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取自身在父组件中的索引  <br /></td></tr>
+<tr class="memitem:a0226d7a0b3784f2cbff7e6ec8f87e4fe pub_methods_classneforce_1_1tui_1_1component__base" id="r_a0226d7a0b3784f2cbff7e6ec8f87e4fe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a0226d7a0b3784f2cbff7e6ec8f87e4fe">add_child</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; child)</td></tr>
+<tr class="memdesc:a0226d7a0b3784f2cbff7e6ec8f87e4fe pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册子组件  <br /></td></tr>
+<tr class="memitem:aa99564aa3133a592d13e3e7751b229c7 pub_methods_classneforce_1_1tui_1_1component__base" id="r_aa99564aa3133a592d13e3e7751b229c7"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#aa99564aa3133a592d13e3e7751b229c7">remove_child</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *child)</td></tr>
+<tr class="memdesc:aa99564aa3133a592d13e3e7751b229c7 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除子组件  <br /></td></tr>
+<tr class="memitem:acca399f5c1e6fe6c3135db87b8ae71c2 pub_methods_classneforce_1_1tui_1_1component__base" id="r_acca399f5c1e6fe6c3135db87b8ae71c2"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#acca399f5c1e6fe6c3135db87b8ae71c2">detach</a> ()</td></tr>
+<tr class="memdesc:acca399f5c1e6fe6c3135db87b8ae71c2 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">从父组件中脱离自身  <br /></td></tr>
+<tr class="memitem:ac6e84e0b79b30f50932633755a11d421 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac6e84e0b79b30f50932633755a11d421"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ac6e84e0b79b30f50932633755a11d421">release_tree</a> () noexcept</td></tr>
+<tr class="memdesc:ac6e84e0b79b30f50932633755a11d421 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">递归释放整棵子树的资源  <br /></td></tr>
+<tr class="memitem:acc6779e6eb699d9287b3ab1d2275e289 pub_methods_classneforce_1_1tui_1_1component__base" id="r_acc6779e6eb699d9287b3ab1d2275e289"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>detach_all_children</b> ()</td></tr>
+<tr class="memdesc:acc6779e6eb699d9287b3ab1d2275e289 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除所有子组件 <br /></td></tr>
+<tr class="memitem:a1417df6a96170278ccae50d47c86db57 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a1417df6a96170278ccae50d47c86db57"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a1417df6a96170278ccae50d47c86db57">active_child</a> () noexcept</td></tr>
+<tr class="memdesc:a1417df6a96170278ccae50d47c86db57 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前激活的子组件  <br /></td></tr>
+<tr class="memitem:a40dd5704371529d5a3080807b2ff927d pub_methods_classneforce_1_1tui_1_1component__base" id="r_a40dd5704371529d5a3080807b2ff927d"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a40dd5704371529d5a3080807b2ff927d">active_child</a> () const noexcept</td></tr>
+<tr class="memdesc:a40dd5704371529d5a3080807b2ff927d pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前激活的子组件  <br /></td></tr>
+<tr class="memitem:a1fc6ce924b5303ac76813806c1da6760 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a1fc6ce924b5303ac76813806c1da6760"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a1fc6ce924b5303ac76813806c1da6760">set_active_child</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *child) noexcept</td></tr>
+<tr class="memdesc:a1fc6ce924b5303ac76813806c1da6760 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置激活的子组件  <br /></td></tr>
+<tr class="memitem:ab646ef05fdc1339b1321401522792921 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ab646ef05fdc1339b1321401522792921"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#ab646ef05fdc1339b1321401522792921">active</a> () const noexcept</td></tr>
+<tr class="memdesc:ab646ef05fdc1339b1321401522792921 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否处于激活状态  <br /></td></tr>
+<tr class="memitem:a963e0c1e213b62414651c6b3c3b3fc88 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a963e0c1e213b62414651c6b3c3b3fc88"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a963e0c1e213b62414651c6b3c3b3fc88">focused</a> () const noexcept</td></tr>
+<tr class="memdesc:a963e0c1e213b62414651c6b3c3b3fc88 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否拥有焦点  <br /></td></tr>
+<tr class="memitem:aa853e8e724e187f9efb8de0dfaad0017 pub_methods_classneforce_1_1tui_1_1component__base" id="r_aa853e8e724e187f9efb8de0dfaad0017"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#aa853e8e724e187f9efb8de0dfaad0017">structure_dirty</a> () const noexcept</td></tr>
+<tr class="memdesc:aa853e8e724e187f9efb8de0dfaad0017 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件树结构是否发生变化  <br /></td></tr>
+<tr class="memitem:ac7365dcb649e13b9c73fb383038ec946 pub_methods_classneforce_1_1tui_1_1component__base" id="r_ac7365dcb649e13b9c73fb383038ec946"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>clear_structure_dirty</b> () noexcept</td></tr>
+<tr class="memdesc:ac7365dcb649e13b9c73fb383038ec946 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除结构变化标记 <br /></td></tr>
+<tr class="memitem:a22adbe654da678fcea385b372d3bcd97 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a22adbe654da678fcea385b372d3bcd97"><td class="memItemLeft">
+virtual void&#160;</td><td class="memItemRight"><b>take_focus</b> ()</td></tr>
+<tr class="memdesc:a22adbe654da678fcea385b372d3bcd97 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求焦点 <br /></td></tr>
+<tr class="memitem:a8768fd357a3ebc8e3a113fa6168be502 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a8768fd357a3ebc8e3a113fa6168be502"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a8768fd357a3ebc8e3a113fa6168be502">schedule_render</a> ()</td></tr>
+<tr class="memdesc:a8768fd357a3ebc8e3a113fa6168be502 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">调度重渲染  <br /></td></tr>
+<tr class="memitem:a8bc04bcf2ab0b29df8325ab013a4d0f9 pub_methods_classneforce_1_1tui_1_1component__base" id="r_a8bc04bcf2ab0b29df8325ab013a4d0f9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a8bc04bcf2ab0b29df8325ab013a4d0f9">request_focus</a> ()</td></tr>
+<tr class="memdesc:a8bc04bcf2ab0b29df8325ab013a4d0f9 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求框架焦点  <br /></td></tr>
+<tr class="memitem:a5e0cd2ed9e7c1ccb0a7360476f66f39a pub_methods_classneforce_1_1tui_1_1component__base" id="r_a5e0cd2ed9e7c1ccb0a7360476f66f39a"><td class="memTemplParams" colspan="2">template&lt;typename Ctx&gt; </td></tr>
+<tr class="memitem:a5e0cd2ed9e7c1ccb0a7360476f66f39a pub_methods_classneforce_1_1tui_1_1component__base template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a5e0cd2ed9e7c1ccb0a7360476f66f39a">provide_context</a> (Ctx value)</td></tr>
+<tr class="memdesc:a5e0cd2ed9e7c1ccb0a7360476f66f39a pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置上下文值  <br /></td></tr>
+<tr class="memitem:abb6caddef954ff9b2998cd9562a85490 pub_methods_classneforce_1_1tui_1_1component__base" id="r_abb6caddef954ff9b2998cd9562a85490"><td class="memTemplParams" colspan="2">template&lt;typename Ctx&gt; </td></tr>
+<tr class="memitem:abb6caddef954ff9b2998cd9562a85490 pub_methods_classneforce_1_1tui_1_1component__base template"><td class="memItemLeft">const Ctx &amp;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#abb6caddef954ff9b2998cd9562a85490">context</a> () const</td></tr>
+<tr class="memdesc:abb6caddef954ff9b2998cd9562a85490 pub_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取上下文值  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pro_methods_classneforce_1_1tui_1_1component__base"><td colspan="2">Protected 成员函数 继承自 <a class="el" href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></td></tr>
+<tr class="memitem:a5130decca8dcde9e602f036f7aad9705 pro_methods_classneforce_1_1tui_1_1component__base" id="r_a5130decca8dcde9e602f036f7aad9705"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a5130decca8dcde9e602f036f7aad9705 pro_methods_classneforce_1_1tui_1_1component__base template"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1state.html">state</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tui_1_1component__base.html#a5130decca8dcde9e602f036f7aad9705">create_state</a> (T initial)</td></tr>
+<tr class="memdesc:a5130decca8dcde9e602f036f7aad9705 pro_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建响应式状态变量  <br /></td></tr>
+<tr class="memitem:aa5c199482ce7ceb82a636bfe3eb4b4da pro_methods_classneforce_1_1tui_1_1component__base" id="r_aa5c199482ce7ceb82a636bfe3eb4b4da"><td class="memItemLeft">
+void&#160;</td><td class="memItemRight"><b>mark_structure_dirty</b> () noexcept</td></tr>
+<tr class="memdesc:aa5c199482ce7ceb82a636bfe3eb4b4da pro_methods_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上传播结构变化标记 <br /></td></tr>
+<tr class="inherit_header pro_attribs_classneforce_1_1tui_1_1component__base"><td colspan="2">Protected 属性 继承自 <a class="el" href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></td></tr>
+<tr class="memitem:a2ad426ec8797c7ab855840eda6991ae3 pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a2ad426ec8797c7ab855840eda6991ae3"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><b>parent_</b></td></tr>
+<tr class="memdesc:a2ad426ec8797c7ab855840eda6991ae3 pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">父组件指针 <br /></td></tr>
+<tr class="memitem:a80aebfa7eef650cacfe5d0e61af1a9f1 pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a80aebfa7eef650cacfe5d0e61af1a9f1"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><b>active_child_</b></td></tr>
+<tr class="memdesc:a80aebfa7eef650cacfe5d0e61af1a9f1 pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前激活的子组件 <br /></td></tr>
+<tr class="memitem:a876201a2059b279844047e8944bb5a61 pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a876201a2059b279844047e8944bb5a61"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>has_focus_</b></td></tr>
+<tr class="memdesc:a876201a2059b279844047e8944bb5a61 pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">reconciler 焦点状态 <br /></td></tr>
+<tr class="memitem:a676128402c69a9488e3f52193d70534d pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a676128402c69a9488e3f52193d70534d"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>pass_through_</b></td></tr>
+<tr class="memdesc:a676128402c69a9488e3f52193d70534d pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件穿透标志 <br /></td></tr>
+<tr class="memitem:acbf4317178149d1214fbd19469b39b00 pro_attribs_classneforce_1_1tui_1_1component__base" id="r_acbf4317178149d1214fbd19469b39b00"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>structure_dirty_</b></td></tr>
+<tr class="memdesc:acbf4317178149d1214fbd19469b39b00 pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件树结构变化标记 <br /></td></tr>
+<tr class="memitem:a9f4c7ef9a571aac6b839e10b6e06e4b6 pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a9f4c7ef9a571aac6b839e10b6e06e4b6"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1serial__executor.html">serial_executor</a> *&#160;</td><td class="memItemRight"><b>strand_</b></td></tr>
+<tr class="memdesc:a9f4c7ef9a571aac6b839e10b6e06e4b6 pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">串行执行器 <br /></td></tr>
+<tr class="memitem:a96d95b962c53d9bb856012ac6eae133c pro_attribs_classneforce_1_1tui_1_1component__base" id="r_a96d95b962c53d9bb856012ac6eae133c"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><b>ctx_</b></td></tr>
+<tr class="memdesc:a96d95b962c53d9bb856012ac6eae133c pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件循环上下文 <br /></td></tr>
+<tr class="memitem:aefbcc973f77793bd823ec79c300dc5df pro_attribs_classneforce_1_1tui_1_1component__base" id="r_aefbcc973f77793bd823ec79c300dc5df"><td class="memItemLeft">
+<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>children_</b></td></tr>
+<tr class="memdesc:aefbcc973f77793bd823ec79c300dc5df pro_attribs_classneforce_1_1tui_1_1component__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">子组件列表 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>可选择列表组件 </p>
+<p>键位：<span class="tt">↑</span>/<span class="tt">↓</span>/<span class="tt">Ctrl+P</span>/<span class="tt">Ctrl+N</span> 移动，<span class="tt">PgUp</span>/<span class="tt">PgDn</span> 翻页，<span class="tt">Enter</span> 确认， <span class="tt">Esc</span> 先清空过滤再取消；可打印字符写入过滤串，<span class="tt">Backspace</span> 删除。 </p>
+
+<p class="definition">在文件 <a class="el" href="select__list_8hpp_source.html">select_list.hpp</a> 第 <a class="el" href="select__list_8hpp_source.html#l00051">51</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="ac3ccf0e9fbf75682c1adf66bab27d32b" name="ac3ccf0e9fbf75682c1adf66bab27d32b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3ccf0e9fbf75682c1adf66bab27d32b">&#9670;&#160;</a></span>select_list_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::tui::components::select_list_view::select_list_view </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1tui_1_1components_1_1select__list__option.html">select_list_option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">opt</td><td>配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a30150f83da9eea1d6c52bfbf23c967af" name="a30150f83da9eea1d6c52bfbf23c967af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30150f83da9eea1d6c52bfbf23c967af">&#9670;&#160;</a></span>confirm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::components::select_list_view::confirm </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>触发确认 </p>
+<dl class="section return"><dt>返回</dt><dd>是否确认了某一项 </dd></dl>
+
+</div>
+</div>
+<a id="a007b1a491398cd3246287774ee82af64" name="a007b1a491398cd3246287774ee82af64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a007b1a491398cd3246287774ee82af64">&#9670;&#160;</a></span>filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::tui::components::select_list_view::filter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取过滤串 </p>
+<dl class="section return"><dt>返回</dt><dd>过滤串 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="select__list_8hpp_source.html">select_list.hpp</a> 第 <a class="el" href="select__list_8hpp_source.html#l00075">75</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afd3aa97599d83c041311fabbd4c198d9">set_filter()</a>.</p>
+
+</div>
+</div>
+<a id="a10a93d48619b65c093224d63d2163841" name="a10a93d48619b65c093224d63d2163841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10a93d48619b65c093224d63d2163841">&#9670;&#160;</a></span>focusable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::components::select_list_view::focusable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否可获取焦点 </p>
+<dl class="section return"><dt>返回</dt><dd>true 表示该组件可接收键盘事件 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1tui_1_1component__base.html#a80de146cd35df1c867722d78eb0fae4d">neforce::tui::component_base</a> .</p>
+
+<p class="definition">在文件 <a class="el" href="select__list_8hpp_source.html">select_list.hpp</a> 第 <a class="el" href="select__list_8hpp_source.html#l00119">119</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab139c65fa1dbf25c49721787e1bbb64b" name="ab139c65fa1dbf25c49721787e1bbb64b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab139c65fa1dbf25c49721787e1bbb64b">&#9670;&#160;</a></span>matches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp; neforce::tui::components::select_list_view::matches </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取匹配后的项 </p>
+<dl class="section return"><dt>返回</dt><dd>项列表 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="select__list_8hpp_source.html">select_list.hpp</a> 第 <a class="el" href="select__list_8hpp_source.html#l00081">81</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a67f447668546ba488380d8ec96a35ef0" name="a67f447668546ba488380d8ec96a35ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67f447668546ba488380d8ec96a35ef0">&#9670;&#160;</a></span>on_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::components::select_list_view::on_key </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>键盘事件处理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>键盘事件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>true 表示事件已消费，false 继续向父组件传递 </dd></dl>
+
+<p>重载 <a class="el" href="classneforce_1_1tui_1_1component__base.html#a0b25da364ce75e255497611c8cf02f92">neforce::tui::component_base</a> .</p>
+
+</div>
+</div>
+<a id="a32730ebbb51bf028afd5cebc7c7ae8ed" name="a32730ebbb51bf028afd5cebc7c7ae8ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32730ebbb51bf028afd5cebc7c7ae8ed">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1element.html">element</a> neforce::tui::components::select_list_view::render </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>声明式渲染 </p>
+<dl class="section return"><dt>返回</dt><dd>虚拟元素树</dd></dl>
+<p>Reconciler 每次 flush 时调用此方法获取最新 UI 描述。 实现必须是纯函数——仅构建 element 树，禁止终端 I/O。</p>
+<dl class="section note"><dt>注解</dt><dd>禁止在 <a class="el" href="#a32730ebbb51bf028afd5cebc7c7ae8ed" title="声明式渲染">render()</a> 中修改 State。 </dd></dl>
+
+<p>实现了 <a class="el" href="classneforce_1_1tui_1_1component__base.html#a2041f66a3c35966be31037e991abd5fb">neforce::tui::component_base</a>.</p>
+
+</div>
+</div>
+<a id="a9acb0e618702aba256c26d56963f3dca" name="a9acb0e618702aba256c26d56963f3dca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9acb0e618702aba256c26d56963f3dca">&#9670;&#160;</a></span>selected_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::components::select_list_view::selected_index </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前选中项在原始列表中的下标 </p>
+<dl class="section return"><dt>返回</dt><dd>下标，无匹配时为 -1 </dd></dl>
+
+</div>
+</div>
+<a id="a3b2286c87d6d8a0cd18d29e237c96a34" name="a3b2286c87d6d8a0cd18d29e237c96a34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b2286c87d6d8a0cd18d29e237c96a34">&#9670;&#160;</a></span>selected_position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::tui::components::select_list_view::selected_position </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前选中项在匹配列表中的序号 </p>
+<dl class="section return"><dt>返回</dt><dd>序号，无匹配时为 -1 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="select__list_8hpp_source.html">select_list.hpp</a> 第 <a class="el" href="select__list_8hpp_source.html#l00093">93</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="select__list_8hpp_source.html#l00093">selected_position()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="select__list_8hpp_source.html#l00093">selected_position()</a>.</p>
+
+</div>
+</div>
+<a id="afd3aa97599d83c041311fabbd4c198d9" name="afd3aa97599d83c041311fabbd4c198d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd3aa97599d83c041311fabbd4c198d9">&#9670;&#160;</a></span>set_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::components::select_list_view::set_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>filter</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置过滤串 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filter</td><td>过滤串 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="select__list_8hpp_source.html#l00075">filter()</a>.</p>
+
+</div>
+</div>
+<a id="af48084a4f3225216fb10cd9ff0f1aae7" name="af48084a4f3225216fb10cd9ff0f1aae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af48084a4f3225216fb10cd9ff0f1aae7">&#9670;&#160;</a></span>set_items()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::components::select_list_view::set_items </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>items</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>替换候选项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">items</td><td>候选项列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af4b400a0b2ced4afa510a8612b3187eb" name="af4b400a0b2ced4afa510a8612b3187eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4b400a0b2ced4afa510a8612b3187eb">&#9670;&#160;</a></span>set_selected_position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::components::select_list_view::set_selected_position </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置选中序号 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>匹配列表中的序号 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a37010bd58d5368e4964e200db4d4b046" name="a37010bd58d5368e4964e200db4d4b046"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37010bd58d5368e4964e200db4d4b046">&#9670;&#160;</a></span>set_visible_rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::components::select_list_view::set_visible_rows </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置可视行数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>行数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a86ac4b46fa97e28d105096fee8be1aca" name="a86ac4b46fa97e28d105096fee8be1aca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86ac4b46fa97e28d105096fee8be1aca">&#9670;&#160;</a></span>setup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::components::select_list_view::setup </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>挂载回调 </p>
+<p>在首次 <a class="el" href="#a32730ebbb51bf028afd5cebc7c7ae8ed" title="声明式渲染">render()</a> 之前调用。在此连接 signal、订阅事件、启动异步操作。 </p>
+
+<p>重载 <a class="el" href="classneforce_1_1tui_1_1component__base.html#a736db56c7d8740e70b2be1d8bfef8636">neforce::tui::component_base</a> .</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="select__list_8hpp_source.html">select_list.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>components</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1components_1_1select__list__view.html">select_list_view</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

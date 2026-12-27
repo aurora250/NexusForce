@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: bind.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('bind_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('bind_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -121,7 +142,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">struct </span>mem_func_traits_base {</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">using </span>result_type = Res;                                           </div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">using </span>maybe_type = unary_or_binary_function&lt;Res, Class*, Args...&gt;; </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">using </span>arity = integral_constant&lt;<a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, <span class="keyword">sizeof</span>...(Args)&gt;;          </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">using </span>arity = integral_constant&lt;size_t, <span class="keyword">sizeof</span>...(Args)&gt;;          </div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>};</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#define __NEFORCE_MEMFUNC_TRAITS_BASE(CV, REF)                                                                   \</span></div>
@@ -442,7 +463,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
 <div class="foldopen" id="foldopen00522" data-start="{" data-end="}">
 <div class="line"><a id="l00522" name="l00522"></a><span class="lineno"><a class="line" href="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4.html#a743b9e69e9cf03533df2870209041c4d">  522</a></span>    <span class="keyword">explicit</span> NEFORCE_CONSTEXPR20 <a class="code hl_function" href="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4.html#a743b9e69e9cf03533df2870209041c4d">binder</a>(Func func, Args&amp;&amp;... args) :</div>
-<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>    functor_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Func&gt;(func)),</div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>    functor_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Func&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>)),</div>
 <div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>    bound_args_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Args&gt;(args)...) {}</div>
 </div>
 <div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span> </div>
@@ -502,7 +523,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Args&gt;</div>
 <div class="foldopen" id="foldopen00624" data-start="{" data-end="}">
 <div class="line"><a id="l00624" name="l00624"></a><span class="lineno"><a class="line" href="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4.html#aaab28d28b7b2330caad3e14438ed91fa">  624</a></span>    <span class="keyword">explicit</span> NEFORCE_CONSTEXPR20 <a class="code hl_function" href="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4.html#aaab28d28b7b2330caad3e14438ed91fa">bindrer</a>(Func func, Args&amp;&amp;... args) :</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>    functor_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Func&gt;(func)),</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>    functor_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Func&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>)),</div>
 <div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>    bound_args_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Args&gt;(args)...) {}</div>
 </div>
 <div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span> </div>
@@ -589,7 +610,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>NEFORCE_NODISCARD</div>
 <div class="foldopen" id="foldopen00745" data-start="{" data-end="}">
 <div class="line"><a id="l00745" name="l00745"></a><span class="lineno"><a class="line" href="group___function_binders.html#ga7d545effd5c29c85f733bdf64a7cf8f4">  745</a></span>        constexpr <a class="code hl_typedef" href="group___function_binders.html#ga0ad4b5ae810daf9c83c7afe71719aa52">bind_helper_t</a>&lt;<a class="code hl_variable" href="group___base_type_qualifier_check.html#ga5d164f7facbe7c232244a5c3dd84b55c">is_integral_like_v</a>&lt;Func&gt;, Func, BoundArgs...&gt; <a class="code hl_function" href="group___function_binders.html#ga7d545effd5c29c85f733bdf64a7cf8f4">bind</a>(Func&amp;&amp; func, BoundArgs&amp;&amp;... args) {</div>
-<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#ga0ad4b5ae810daf9c83c7afe71719aa52">bind_helper_t</a>&lt;<span class="keyword">false</span>, Func, BoundArgs...&gt;(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(func), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;BoundArgs&gt;</a>(args)...);</div>
+<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#ga0ad4b5ae810daf9c83c7afe71719aa52">bind_helper_t</a>&lt;<span class="keyword">false</span>, Func, BoundArgs...&gt;(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;BoundArgs&gt;</a>(args)...);</div>
 <div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>}</div>
 </div>
 <div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span> </div>
@@ -609,7 +630,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>NEFORCE_DEPRECATED_FOR(<span class="stringliteral">&quot;use lambda or bind_front instead of bind&quot;</span>)</div>
 <div class="foldopen" id="foldopen00783" data-start="{" data-end="}">
 <div class="line"><a id="l00783" name="l00783"></a><span class="lineno"><a class="line" href="group___function_binders.html#ga11206fd9af48d466a8dc3c3d13d42e3a">  783</a></span>NEFORCE_NODISCARD constexpr <a class="code hl_typedef" href="group___function_binders.html#gab72476a6545e0b26a1d3a4b5a12f46c0">bindr_helper_t</a>&lt;Res, Func, BoundArgs...&gt; <a class="code hl_function" href="group___function_binders.html#ga7d545effd5c29c85f733bdf64a7cf8f4">bind</a>(Func&amp;&amp; func, BoundArgs&amp;&amp;... args) {</div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#gab72476a6545e0b26a1d3a4b5a12f46c0">bindr_helper_t</a>&lt;Res, Func, BoundArgs...&gt;(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(func), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;BoundArgs&gt;</a>(args)...);</div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#gab72476a6545e0b26a1d3a4b5a12f46c0">bindr_helper_t</a>&lt;Res, Func, BoundArgs...&gt;(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;BoundArgs&gt;</a>(args)...);</div>
 <div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>}</div>
 </div>
 <div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span> </div>
@@ -656,7 +677,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="foldopen" id="foldopen00842" data-start="{" data-end="}">
 <div class="line"><a id="l00842" name="l00842"></a><span class="lineno"><a class="line" href="structneforce_1_1binder__front.html#a3f28ca9f6c367f55b1c5bca505ff3f41">  842</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="structneforce_1_1binder__front.html#a3f28ca9f6c367f55b1c5bca505ff3f41">binder_front</a>(<span class="keywordtype">int</span> p, Fn&amp;&amp; func, Args&amp;&amp;... args) <span class="keyword">noexcept</span>(</div>
 <div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>            <a class="code hl_struct" href="structneforce_1_1conjunction.html">conjunction&lt;is_nothrow_constructible&lt;Func, Fn&gt;</a>, <a class="code hl_struct" href="structneforce_1_1is__nothrow__constructible.html">is_nothrow_constructible&lt;BoundArgs, Args&gt;</a>...&gt;::value) :</div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    func_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Fn&gt;(func)),</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>    func_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Fn&gt;(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>)),</div>
 <div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    bound_args_(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward</a>&lt;Args&gt;(args)...) {</div>
 <div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>        <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>...(Args) == <span class="keyword">sizeof</span>...(BoundArgs), <span class="stringliteral">&quot;Wrong number of arguments&quot;</span>);</div>
 <div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    }</div>
@@ -710,7 +731,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="foldopen" id="foldopen00925" data-start="{" data-end="}">
 <div class="line"><a id="l00925" name="l00925"></a><span class="lineno"><a class="line" href="group___function_binders.html#ga5adb9c96259605477518e606595e1413">  925</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___function_binders.html#gacb57e911807b370168fa88364773c4b3">binder_front_type</a>&lt;Func, Args...&gt; <a class="code hl_function" href="group___function_binders.html#ga5adb9c96259605477518e606595e1413">bind_front</a>(Func&amp;&amp; func, Args&amp;&amp;... args) <span class="keyword">noexcept</span>(</div>
 <div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>        <a class="code hl_struct" href="structneforce_1_1is__nothrow__constructible.html">is_nothrow_constructible</a>&lt;<a class="code hl_typedef" href="group___function_binders.html#gacb57e911807b370168fa88364773c4b3">binder_front_type</a>&lt;Func, Args...&gt;, int, Func, Args...&gt;::value) {</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#gacb57e911807b370168fa88364773c4b3">binder_front_type</a>&lt;Func, Args...&gt;(0, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(func), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___function_binders.html#gacb57e911807b370168fa88364773c4b3">binder_front_type</a>&lt;Func, Args...&gt;(0, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
 <div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>}</div>
 </div>
 <div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span> <span class="comment">// FunctionBinders</span></div>
@@ -759,11 +780,11 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1bindrer_html"><div class="ttname"><a href="classneforce_1_1bindrer.html">neforce::bindrer</a></div><div class="ttdoc">指定返回类型的函数绑定器</div><div class="ttdef"><b>定义</b> <a href="#l00567">bind.hpp:567</a></div></div>
 <div class="ttc" id="afunctor_8hpp_html"><div class="ttname"><a href="functor_8hpp.html">functor.hpp</a></div><div class="ttdoc">仿函数</div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
-<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01189">future.hpp:1189</a></div></div>
+<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01370">future.hpp:1370</a></div></div>
 <div class="ttc" id="agroup___base_type_qualifier_check_html_ga5d164f7facbe7c232244a5c3dd84b55c"><div class="ttname"><a href="group___base_type_qualifier_check.html#ga5d164f7facbe7c232244a5c3dd84b55c">neforce::is_integral_like_v</a></div><div class="ttdeci">constexpr bool is_integral_like_v</div><div class="ttdoc">is_integral_like的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l01603">type_traits.hpp:1603</a></div></div>
 <div class="ttc" id="agroup___bind_traits_html_ga056e99ed6636ff0dd896c3bb136a63d5"><div class="ttname"><a href="group___bind_traits.html#ga056e99ed6636ff0dd896c3bb136a63d5">neforce::is_placeholder_v</a></div><div class="ttdeci">constexpr uint32_t is_placeholder_v</div><div class="ttdoc">is_placeholder的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00280">bind.hpp:280</a></div></div>
 <div class="ttc" id="agroup___bind_traits_html_ga6067413ef966201ae5d06e1f8f44bdd2"><div class="ttname"><a href="group___bind_traits.html#ga6067413ef966201ae5d06e1f8f44bdd2">neforce::is_bind_expression_v</a></div><div class="ttdeci">constexpr bool is_bind_expression_v</div><div class="ttdoc">is_bind_expression的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00252">bind.hpp:252</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
 <div class="ttc" id="agroup___declval_tools_html_ga7071848a30be73f786711db2ae038447"><div class="ttname"><a href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">neforce::declval</a></div><div class="ttdeci">add_rvalue_reference_t&lt; T &gt; declval() noexcept</div><div class="ttdoc">获取类型的右值引用，仅用于非求值上下文</div></div>
 <div class="ttc" id="agroup___function_binders_html_ga0ad4b5ae810daf9c83c7afe71719aa52"><div class="ttname"><a href="group___function_binders.html#ga0ad4b5ae810daf9c83c7afe71719aa52">neforce::bind_helper_t</a></div><div class="ttdeci">typename bind_helper&lt; IntLike, Func, BoundArgs... &gt;::type bind_helper_t</div><div class="ttdoc">bind_helper的便捷别名</div><div class="ttdef"><b>定义</b> <a href="#l00729">bind.hpp:729</a></div></div>
 <div class="ttc" id="agroup___function_binders_html_ga5adb9c96259605477518e606595e1413"><div class="ttname"><a href="group___function_binders.html#ga5adb9c96259605477518e606595e1413">neforce::bind_front</a></div><div class="ttdeci">constexpr binder_front_type&lt; Func, Args... &gt; bind_front(Func &amp;&amp;func, Args &amp;&amp;... args) noexcept(is_nothrow_constructible&lt; binder_front_type&lt; Func, Args... &gt;, int, Func, Args... &gt;::value)</div><div class="ttdoc">bind_front函数</div><div class="ttdef"><b>定义</b> <a href="#l00925">bind.hpp:925</a></div></div>
@@ -777,12 +798,12 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___invoke_function_html_ga2aa28e8abceaddb1cccbda03fd82671c"><div class="ttname"><a href="group___invoke_function.html#ga2aa28e8abceaddb1cccbda03fd82671c">neforce::is_nothrow_invocable_v</a></div><div class="ttdeci">constexpr bool is_nothrow_invocable_v</div><div class="ttdoc">is_nothrow_invocable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="invoke_8hpp_source.html#l00485">invoke.hpp:485</a></div></div>
 <div class="ttc" id="agroup___invoke_function_html_ga2d367d0c6ab0c690c67d0091d8e83c3b"><div class="ttname"><a href="group___invoke_function.html#ga2d367d0c6ab0c690c67d0091d8e83c3b">neforce::invoke_result_t</a></div><div class="ttdeci">typename inner::__invoke_result_aux&lt; F, Args... &gt;::type invoke_result_t</div><div class="ttdoc">invoke_result的便捷别名</div><div class="ttdef"><b>定义</b> <a href="invoke_8hpp_source.html#l00311">invoke.hpp:311</a></div></div>
 <div class="ttc" id="agroup___invoke_function_html_ga84ed5697a595bf6e706411d16eb29d0c"><div class="ttname"><a href="group___invoke_function.html#ga84ed5697a595bf6e706411d16eb29d0c">neforce::invoke_r</a></div><div class="ttdeci">constexpr enable_if_t&lt; is_invocable_r&lt; Res, Callable, Args... &gt;::value, Res &gt; invoke_r(Callable &amp;&amp;f, Args &amp;&amp;... args) noexcept(is_nothrow_invocable&lt; Callable, Args... &gt;::value)</div><div class="ttdoc">带返回类型检查的统一调用接口</div><div class="ttdef"><b>定义</b> <a href="invoke_8hpp_source.html#l00579">invoke.hpp:579</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">neforce::log_placeholder_kind::func</a></div><div class="ttdeci">@ func</div><div class="ttdoc">函数名</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00033">log_formatter.hpp:33</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___tuple_html_ga0f12ee48accc173d7dc0448503e819a6"><div class="ttname"><a href="group___tuple.html#ga0f12ee48accc173d7dc0448503e819a6">neforce::tuple_size_v</a></div><div class="ttdeci">constexpr size_t tuple_size_v</div><div class="ttdoc">tuple_size的类型别名</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00037">pair.hpp:37</a></div></div>
-<div class="ttc" id="agroup___tuple_html_gaab424c5e65e44be2edcbbe6a9f461a12"><div class="ttname"><a href="group___tuple.html#gaab424c5e65e44be2edcbbe6a9f461a12">neforce::forward_as_tuple</a></div><div class="ttdeci">constexpr tuple&lt; Types &amp;&amp;... &gt; forward_as_tuple(Types &amp;&amp;... args) noexcept</div><div class="ttdoc">创建转发引用元组</div><div class="ttdef"><b>定义</b> <a href="tuple_8hpp_source.html#l00774">tuple.hpp:774</a></div></div>
+<div class="ttc" id="agroup___tuple_html_gaab424c5e65e44be2edcbbe6a9f461a12"><div class="ttname"><a href="group___tuple.html#gaab424c5e65e44be2edcbbe6a9f461a12">neforce::forward_as_tuple</a></div><div class="ttdeci">constexpr tuple&lt; Types &amp;&amp;... &gt; forward_as_tuple(Types &amp;&amp;... args) noexcept</div><div class="ttdoc">创建转发引用元组</div><div class="ttdef"><b>定义</b> <a href="tuple_8hpp_source.html#l00775">tuple.hpp:775</a></div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_ga63500a8dd0f79ce1c721aebb8023ce89"><div class="ttname"><a href="group___type_attribute_operations.html#ga63500a8dd0f79ce1c721aebb8023ce89">neforce::decay_t</a></div><div class="ttdeci">typename decay&lt; T &gt;::type decay_t</div><div class="ttdoc">decay的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03574">type_traits.hpp:3574</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00710">c++config.hpp:710</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01092">c++config.hpp:1092</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_ga0ee4ae6e2e0ff6479559b97ff899cf4c"><div class="ttname"><a href="group___type_special_member_function_checks.html#ga0ee4ae6e2e0ff6479559b97ff899cf4c">neforce::is_move_constructible_v</a></div><div class="ttdeci">constexpr bool is_move_constructible_v</div><div class="ttdoc">is_move_constructible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02462">type_traits.hpp:2462</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga4b7cdf4aaccdddc185ac1cce451d2e19"><div class="ttname"><a href="group___type_traits_utilities.html#ga4b7cdf4aaccdddc185ac1cce451d2e19">neforce::uint32_constant</a></div><div class="ttdeci">integral_constant&lt; uint32_t, Value &gt; uint32_constant</div><div class="ttdoc">32位无符号整数常量包装器</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00073">type_traits.hpp:73</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga4eaf51a67b0ec2007e0d15956d0cff65"><div class="ttname"><a href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">neforce::void_t</a></div><div class="ttdeci">void void_t</div><div class="ttdoc">将任意类型映射为void</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00092">type_traits.hpp:92</a></div></div>
@@ -818,7 +839,7 @@ $(function(){initNavTree('bind_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>functional</b></li><li class="navelem"><a href="bind_8hpp.html">bind.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

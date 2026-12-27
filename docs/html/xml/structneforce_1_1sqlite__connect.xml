@@ -1,17 +1,53 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1sqlite__connect" kind="struct" language="C++" prot="public" final="yes">
     <compoundname>neforce::sqlite_connect</compoundname>
     <basecompoundref refid="structneforce_1_1sql__connect__base" prot="public" virt="non-virtual">neforce::sql_connect_base&lt; sqlite_connect &gt;</basecompoundref>
     <includes refid="sqlite__connect_8hpp" local="no">sqlite_connect.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="structneforce_1_1sqlite__connect_1a6e061d130c56e14a29f6e20818ab825b" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+        <name>key_type</name>
+        <qualifiedname>neforce::sqlite_connect::key_type</qualifiedname>
+        <enumvalue id="structneforce_1_1sqlite__connect_1a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0" prot="public">
+          <name>pbkdf2</name>
+          <briefdescription>
+<para>口令派生 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1sqlite__connect_1a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb" prot="public">
+          <name>raw</name>
+          <briefdescription>
+<para>原始密钥 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>SQLCipher 加密密钥类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>控制 SQLCipher 如何处理传入的密钥数据。</para>
+<para><itemizedlist>
+<listitem><para>PBKDF2：口令派生（PBKDF2-HMAC-SHA256，默认）</para>
+</listitem><listitem><para>RAW：原始密钥（32 字节 AES-256 key，不派生） </para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="52" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="52" bodyend="55"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="structneforce_1_1sqlite__connect_1a1a343fcf2bbaaff503d632100fc66eff" prot="protected" static="no" mutable="no">
-        <type>::sqlite3 *</type>
-        <definition>::sqlite3* neforce::sqlite_connect::link_</definition>
+      <memberdef kind="variable" id="structneforce_1_1sqlite__connect_1ae89818a40650b50434127f3803345779" prot="protected" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::sqlite_connect::link_</definition>
         <argsstring></argsstring>
         <name>link_</name>
         <qualifiedname>neforce::sqlite_connect::link_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>SQLite数据库连接句柄 </para>
         </briefdescription>
@@ -19,9 +55,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="70" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="70" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1sqlite__connect_1a382475b6cb6370908027adb8c74f139d" compoundref="sqlite__connect_8hpp" startline="204" endline="204">connected</referencedby>
-        <referencedby refid="structneforce_1_1sqlite__connect_1aef0ec5104d854cb5203bf213d736ffe6" compoundref="sqlite__connect_8hpp" startline="83" endline="83">sqlite_connect</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="58" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="58" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a382475b6cb6370908027adb8c74f139d" compoundref="sqlite__connect_8hpp" startline="188" endline="188">connected</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__connect_1a1413a58e15b40e76f910c4dd90f4d9bf" prot="protected" static="no" mutable="no">
         <type>friend</type>
@@ -35,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="71" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="71" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="59" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -52,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="74" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="74" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="62" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sqlite__connect_1af23e0f319b25cf657613e3337ea612ff" prot="private" static="no" mutable="yes">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -60,7 +95,6 @@
         <argsstring></argsstring>
         <name>last_errno_</name>
         <qualifiedname>neforce::sqlite_connect::last_errno_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>最后错误码 </para>
         </briefdescription>
@@ -68,11 +102,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="75" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="75" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="63" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1sqlite__connect_1aef0ec5104d854cb5203bf213d736ffe6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1sqlite__connect_1aef0ec5104d854cb5203bf213d736ffe6" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::sqlite_connect::sqlite_connect</definition>
         <argsstring>() noexcept</argsstring>
@@ -82,14 +116,14 @@
 <para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
-<para>创建内存数据库连接（临时数据库）。 </para>
+<para>创建内存数据库连接。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="83" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="83" bodyend="83"/>
-        <references refid="structneforce_1_1sqlite__connect_1a1a343fcf2bbaaff503d632100fc66eff" compoundref="sqlite__connect_8hpp" startline="70">link_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="71" column="5"/>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a588feeac7cb97769b4eccf3b43b53b85">~sqlite_connect</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a588feeac7cb97769b4eccf3b43b53b85" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a588feeac7cb97769b4eccf3b43b53b85" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::sqlite_connect::~sqlite_connect</definition>
         <argsstring>() noexcept override</argsstring>
@@ -103,8 +137,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="90" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="90" bodyend="90"/>
-        <references refid="structneforce_1_1idb__connect_1af6d6225fcd7850973d08c130e9cb616e">neforce::idb_connect::close</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="78" column="5"/>
+        <references refid="structneforce_1_1sqlite__connect_1aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a7cd9b61f152013234bd97f0cbfd421ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -136,7 +170,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="100" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="88" column="10"/>
+        <references refid="structneforce_1_1sqlite__connect_1a7cd9b61f152013234bd97f0cbfd421ca">connect</references>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a7cd9b61f152013234bd97f0cbfd421ca">connect</referencedby>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a8d04c2b9bb99c8ad714c4ac1d246feba" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -162,13 +199,17 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>重连成功返回true</para>
+<simplesect kind="return"><para>重连成功返回true </para>
 </simplesect>
-关闭当前连接，使用新配置重新连接。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="109" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="95" column="11"/>
+        <references refid="structneforce_1_1sqlite__connect_1a7cd9b61f152013234bd97f0cbfd421ca">connect</references>
+        <references refid="structneforce_1_1sqlite__connect_1a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0" compoundref="sqlite__connect_8hpp" startline="53">pbkdf2</references>
+        <references refid="structneforce_1_1sqlite__connect_1a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</references>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a568a4d9fea6863e8f89a9e4928fd5f51" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>void</type>
@@ -184,7 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="152" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="136" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1afc85e450674071723088a6f43d00b1f0" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -216,7 +257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="159" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="143" column="11"/>
         <references refid="structneforce_1_1sqlite__connect_1afc85e450674071723088a6f43d00b1f0">set_character_set</references>
         <referencedby refid="structneforce_1_1sqlite__connect_1afc85e450674071723088a6f43d00b1f0">set_character_set</referencedby>
       </memberdef>
@@ -237,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="165" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="149" column="18"/>
         <references refid="structneforce_1_1sqlite__connect_1a76631f00e78c164cf3a054e568085160">get_character_set</references>
         <referencedby refid="structneforce_1_1sqlite__connect_1a76631f00e78c164cf3a054e568085160">get_character_set</referencedby>
       </memberdef>
@@ -258,7 +299,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="171" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="155" column="18"/>
         <references refid="structneforce_1_1sqlite__connect_1a5062dfd748195979bd42fb5c0a0246b7">get_error</references>
         <referencedby refid="structneforce_1_1sqlite__connect_1a5062dfd748195979bd42fb5c0a0246b7">get_error</referencedby>
       </memberdef>
@@ -279,9 +320,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="177" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="177" bodyend="177"/>
-        <references refid="structneforce_1_1sqlite__connect_1a322d0550e145937eff76078824b15303" compoundref="sqlite__connect_8hpp" startline="177" endline="177">get_errno</references>
-        <referencedby refid="structneforce_1_1sqlite__connect_1a322d0550e145937eff76078824b15303" compoundref="sqlite__connect_8hpp" startline="177" endline="177">get_errno</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="161" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="161" bodyend="161"/>
+        <references refid="structneforce_1_1sqlite__connect_1a322d0550e145937eff76078824b15303" compoundref="sqlite__connect_8hpp" startline="161" endline="161">get_errno</references>
+        <referencedby refid="structneforce_1_1sqlite__connect_1a322d0550e145937eff76078824b15303" compoundref="sqlite__connect_8hpp" startline="161" endline="161">get_errno</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a117076f9378c3dd0f4eae3fc452b346f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -313,7 +354,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="184" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="168" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a457523d521d3fee326ffe64d86bac49b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="structneforce_1_1idb__tb__result" kindref="compound">idb_tb_result</ref> &gt;</type>
@@ -345,7 +386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="191" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="175" column="17"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1aea1f4286c81f388c7cd636c889817210" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="structneforce_1_1idb__prepared__statement" kindref="compound">idb_prepared_statement</ref> &gt;</type>
@@ -377,7 +418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="198" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="182" column="17"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a382475b6cb6370908027adb8c74f139d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -396,8 +437,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="204" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="204" bodyend="204"/>
-        <references refid="structneforce_1_1sqlite__connect_1a1a343fcf2bbaaff503d632100fc66eff" compoundref="sqlite__connect_8hpp" startline="70">link_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="188" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="188" bodyend="188"/>
+        <references refid="structneforce_1_1sqlite__connect_1ae89818a40650b50434127f3803345779" compoundref="sqlite__connect_8hpp" startline="58">link_</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1ae6e61413e9687cb08e1986cb689c0594" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -416,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="210" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="194" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a64a2034ecc131f6d2ea533f883b0086b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -435,10 +476,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="212" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="196" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1af430205597ab7cf2b10f70b4b9e0ac08" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::sqlite_connect::batch_insert</definition>
         <argsstring>(const string &amp;table, const vector&lt; string &gt; &amp;columns, const vector&lt; vector&lt; string &gt; &gt; &amp;rows) override</argsstring>
         <name>batch_insert</name>
@@ -462,7 +503,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="214" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="198" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -478,7 +519,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="218" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="218" bodyend="218"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="202" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="202" bodyend="202"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1af2bca5c7c4272c69ebb9c3cde9799bed" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -492,7 +533,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="219" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="219" bodyend="219"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="203" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="203" bodyend="203"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1ae2f86cfc8e2e9179c7c6c866c7864cd2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -506,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="220" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="220" bodyend="220"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="204" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="204" bodyend="204"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sqlite__connect_1a2af7c9c3dc9d515d450b9923c4e1646c" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -524,7 +565,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="221" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="221" bodyend="223"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="205" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="205" bodyend="207"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -538,11 +579,8 @@
 </listitem><listitem><para>SQL语句执行</para>
 </listitem><listitem><para>查询结果获取</para>
 </listitem><listitem><para>预处理语句支持</para>
-</listitem><listitem><para>连接健康检查</para>
+</listitem><listitem><para>连接健康检查 </para>
 </listitem></itemizedlist>
-</para>
-<para><simplesect kind="note"><para>SQLite连接是文件级别的，database字段指定数据库文件路径。 支持内存数据库（&quot;:memory:&quot;）。 </para>
-</simplesect>
 </para>
     </detaileddescription>
     <inheritancegraph>
@@ -593,7 +631,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="51" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="51" bodyend="224"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sqlite/sqlite_connect.hpp" bodystart="41" bodyend="208"/>
     <listofallmembers>
       <member refid="structneforce_1_1sqlite__connect_1af430205597ab7cf2b10f70b4b9e0ac08" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>batch_insert</name></member>
       <member refid="structneforce_1_1sql__connect__base_1a13a116912aa6e96c134ff6343d3ea4a0" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>begin</name></member>
@@ -609,9 +647,10 @@
       <member refid="structneforce_1_1sqlite__connect_1a322d0550e145937eff76078824b15303" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>get_errno</name></member>
       <member refid="structneforce_1_1sqlite__connect_1a5062dfd748195979bd42fb5c0a0246b7" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>get_error</name></member>
       <member refid="structneforce_1_1sqlite__connect_1ae6e61413e9687cb08e1986cb689c0594" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>is_valid</name></member>
+      <member refid="structneforce_1_1sqlite__connect_1a6e061d130c56e14a29f6e20818ab825b" prot="public" virt="non-virtual"><scope>neforce::sqlite_connect</scope><name>key_type</name></member>
       <member refid="structneforce_1_1sqlite__connect_1af23e0f319b25cf657613e3337ea612ff" prot="private" virt="non-virtual"><scope>neforce::sqlite_connect</scope><name>last_errno_</name></member>
       <member refid="structneforce_1_1sqlite__connect_1a1385fe3597841946abbe8e3df3b31a27" prot="private" virt="non-virtual"><scope>neforce::sqlite_connect</scope><name>last_error_</name></member>
-      <member refid="structneforce_1_1sqlite__connect_1a1a343fcf2bbaaff503d632100fc66eff" prot="protected" virt="non-virtual"><scope>neforce::sqlite_connect</scope><name>link_</name></member>
+      <member refid="structneforce_1_1sqlite__connect_1ae89818a40650b50434127f3803345779" prot="protected" virt="non-virtual"><scope>neforce::sqlite_connect</scope><name>link_</name></member>
       <member refid="structneforce_1_1sql__connect__base_1a5c29e008e209ec188ce553222cc61f0b" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>native_handle</name></member>
       <member refid="structneforce_1_1sqlite__connect_1aea1f4286c81f388c7cd636c889817210" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>prepare_statement</name></member>
       <member refid="structneforce_1_1sqlite__connect_1a457523d521d3fee326ffe64d86bac49b" prot="public" virt="virtual"><scope>neforce::sqlite_connect</scope><name>query</name></member>

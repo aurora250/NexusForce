@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1memory__pool_1_1class__state" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::memory_pool::class_state</compoundname>
+    <includes refid="memory__pool_8hpp" local="no">memory_pool.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1a21e09b1cd9dc9b318eba988139519d3b" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1spinlock" kindref="compound">spinlock</ref></type>
+        <definition>spinlock neforce::memory_pool::class_state::lock</definition>
+        <argsstring></argsstring>
+        <name>lock</name>
+        <qualifiedname>neforce::memory_pool::class_state::lock</qualifiedname>
+        <briefdescription>
+<para>该尺寸类的锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="73" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1aea2a30374e53039a32d11cec67616590" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1span__header" kindref="compound">span_header</ref> *</type>
+        <definition>span_header* neforce::memory_pool::class_state::partial</definition>
+        <argsstring></argsstring>
+        <name>partial</name>
+        <qualifiedname>neforce::memory_pool::class_state::partial</qualifiedname>
+        <briefdescription>
+<para>含空闲块的 span 链，完全空闲者位于链尾 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="74" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1ad198a7422d302d9392b3f2a5b0380775" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1memory__pool_1_1span__header" kindref="compound">span_header</ref> *</type>
+        <definition>span_header* neforce::memory_pool::class_state::tail</definition>
+        <argsstring></argsstring>
+        <name>tail</name>
+        <qualifiedname>neforce::memory_pool::class_state::tail</qualifiedname>
+        <briefdescription>
+<para>span 链尾 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="75" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1a716d380442a8843418d2329e9a53794f" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::class_state::span_count</definition>
+        <argsstring></argsstring>
+        <name>span_count</name>
+        <qualifiedname>neforce::memory_pool::class_state::span_count</qualifiedname>
+        <briefdescription>
+<para>span 总数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="76" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1acdded539c216aedaf60c15824cfb7a99" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::class_state::empty_count</definition>
+        <argsstring></argsstring>
+        <name>empty_count</name>
+        <qualifiedname>neforce::memory_pool::class_state::empty_count</qualifiedname>
+        <briefdescription>
+<para>完全空闲 span 数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="77" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1a05cbf5c91cd9469a1c36d9b7b94201b4" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::class_state::span_size</definition>
+        <argsstring></argsstring>
+        <name>span_size</name>
+        <qualifiedname>neforce::memory_pool::class_state::span_size</qualifiedname>
+        <briefdescription>
+<para>span 大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="78" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1aec162af6e3cd6516572b00b48fb90e5d" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::memory_pool::class_state::block_count</definition>
+        <argsstring></argsstring>
+        <name>block_count</name>
+        <qualifiedname>neforce::memory_pool::class_state::block_count</qualifiedname>
+        <briefdescription>
+<para>每个 span 的块数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="79" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1ae471b03f5697f022b9214f54dad22f74" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::memory_pool::class_state::batch</definition>
+        <argsstring></argsstring>
+        <name>batch</name>
+        <qualifiedname>neforce::memory_pool::class_state::batch</qualifiedname>
+        <briefdescription>
+<para>单次搬运的块数，按字节目标推导 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="80" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1memory__pool_1_1class__state_1a9cb933b9be4969d72ff819c9fa847e9d" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::memory_pool::class_state::cache_max</definition>
+        <argsstring></argsstring>
+        <name>cache_max</name>
+        <qualifiedname>neforce::memory_pool::class_state::cache_max</qualifiedname>
+        <briefdescription>
+<para>线程缓存溢出阈值，取搬运批量的两倍 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="81" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>单个尺寸类的中央堆状态 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::atomic&lt; uint32_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
+      </node>
+      <node id="1">
+        <label>neforce::memory_pool::class_state</label>
+        <link refid="structneforce_1_1memory__pool_1_1class__state"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>lock</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>partial</edgelabel>
+          <edgelabel>tail</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::memory_pool::span_header</label>
+        <link refid="structneforce_1_1memory__pool_1_1span__header"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>free_count</edgelabel>
+          <edgelabel>used_count</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>global_next</edgelabel>
+          <edgelabel>next</edgelabel>
+          <edgelabel>prev</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::memory_pool::spinlock</label>
+        <link refid="structneforce_1_1memory__pool_1_1spinlock"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="72" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="72" bodyend="82"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1ae471b03f5697f022b9214f54dad22f74" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>batch</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1aec162af6e3cd6516572b00b48fb90e5d" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>block_count</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1a9cb933b9be4969d72ff819c9fa847e9d" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>cache_max</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1acdded539c216aedaf60c15824cfb7a99" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>empty_count</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1a21e09b1cd9dc9b318eba988139519d3b" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>lock</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1aea2a30374e53039a32d11cec67616590" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>partial</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1a716d380442a8843418d2329e9a53794f" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>span_count</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1a05cbf5c91cd9469a1c36d9b7b94201b4" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>span_size</name></member>
+      <member refid="structneforce_1_1memory__pool_1_1class__state_1ad198a7422d302d9392b3f2a5b0380775" prot="public" virt="non-virtual"><scope>neforce::memory_pool::class_state</scope><name>tail</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

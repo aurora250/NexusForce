@@ -1,288 +1,847 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___math_constants" kind="group">
     <compoundname>MathConstants</compoundname>
     <title>数学常量</title>
+    <innerclass refid="structneforce_1_1constants_1_1exponential__coefficients__table" prot="public">neforce::constants::exponential_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__coefficients__table" prot="public">neforce::constants::logarithm_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__1p__coefficients__table" prot="public">neforce::constants::logarithm_1p_coefficients_table</innerclass>
+    <innerclass refid="structneforce_1_1constants_1_1logarithm__factorial__table" prot="public">neforce::constants::logarithm_factorial_table</innerclass>
     <sectiondef kind="var">
-      <memberdef kind="variable" id="group___math_constants_1gabc0180af76e928c95b713b386cabc5fe" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::EULER</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga477236af1004eb5296b2ed30359a6022" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::e_v</definition>
         <argsstring></argsstring>
-        <name>EULER</name>
-        <qualifiedname>neforce::constants::EULER</qualifiedname>
-        <initializer>= 2.71828182845904523536L</initializer>
+        <name>e_v</name>
+        <qualifiedname>neforce::constants::e_v</qualifiedname>
         <briefdescription>
-<para>自然常数 e </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="38" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="38" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1ga269d21da5cd1cf3369320bd85f80715c" compoundref="math_8hpp" startline="419" endline="421">neforce::exponential</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="30" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga0b8083f84702c7b4a6e2029fd6ff31bc" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::PI</definition>
+      <memberdef kind="variable" id="group___math_constants_1gabd14d25132fb8f815dbf117af6d380fd" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::log2e_v</definition>
         <argsstring></argsstring>
-        <name>PI</name>
-        <qualifiedname>neforce::constants::PI</qualifiedname>
-        <initializer>= 3.14159265358979323846L</initializer>
+        <name>log2e_v</name>
+        <qualifiedname>neforce::constants::log2e_v</qualifiedname>
         <briefdescription>
-<para>圆周率 π (弧度制) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="39" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="39" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1ga7d4f128a01bc3e58a699d67b85ccfe58" compoundref="math_8hpp" startline="222" endline="225">neforce::angular2radian</referencedby>
-        <referencedby refid="group___math_functions_1ga0d945c06ef0dd7045b5afde833afc65b" compoundref="math_8hpp" startline="1095" endline="1109">neforce::arccosine</referencedby>
-        <referencedby refid="group___math_functions_1gabf7eb40ef217388451fceb4103e08d1a" compoundref="math_8hpp" startline="1074" endline="1088">neforce::arcsine</referencedby>
-        <referencedby refid="group___math_functions_1ga5803713f49090eebae89acb404bb5c56" compoundref="math_8hpp" startline="1029" endline="1067">neforce::arctangent</referencedby>
-        <referencedby refid="group___math_functions_1gac41acbbbe67da9ca5c3aadfa21fc496a" compoundref="math_8hpp" startline="798" endline="800">neforce::around_pi</referencedby>
-        <referencedby refid="group___math_functions_1ga197e4970d7957ff20a81fded763716e5" compoundref="math_8hpp" startline="234" endline="237">neforce::radian2angular</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="33" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga3e74b0abd6602caee7dbdfa9568449f1" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::PHI</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga2f31cb8eb0c52ccd16789e85e5b3a308" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::log10e_v</definition>
         <argsstring></argsstring>
-        <name>PHI</name>
-        <qualifiedname>neforce::constants::PHI</qualifiedname>
-        <initializer>= 1.61803398874989484820L</initializer>
+        <name>log10e_v</name>
+        <qualifiedname>neforce::constants::log10e_v</qualifiedname>
         <briefdescription>
-<para>黄金分割比 φ </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="40" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="40" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="36" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga01421da451c281b0925aa91e96778eee" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::SEMI_CIRCLE</definition>
+      <memberdef kind="variable" id="group___math_constants_1gaec890d9df8392a42fa0378f7c9b4b777" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::pi_v</definition>
         <argsstring></argsstring>
-        <name>SEMI_CIRCLE</name>
-        <qualifiedname>neforce::constants::SEMI_CIRCLE</qualifiedname>
-        <initializer>= 180.0L</initializer>
+        <name>pi_v</name>
+        <qualifiedname>neforce::constants::pi_v</qualifiedname>
         <briefdescription>
-<para>半圆角度 180° (角度制) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="41" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="41" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1ga7d4f128a01bc3e58a699d67b85ccfe58" compoundref="math_8hpp" startline="222" endline="225">neforce::angular2radian</referencedby>
-        <referencedby refid="group___math_functions_1ga197e4970d7957ff20a81fded763716e5" compoundref="math_8hpp" startline="234" endline="237">neforce::radian2angular</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="39" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1gaa3919fd6c1b9c6659194707fdc875703" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::CIRCLE</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga0a7103e347fba2384e93f1e05a8c851c" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::inv_pi_v</definition>
         <argsstring></argsstring>
-        <name>CIRCLE</name>
-        <qualifiedname>neforce::constants::CIRCLE</qualifiedname>
-        <initializer>= 360.0L</initializer>
+        <name>inv_pi_v</name>
+        <qualifiedname>neforce::constants::inv_pi_v</qualifiedname>
         <briefdescription>
-<para>全圆角度 360° (角度制) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="42" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="42" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="42" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga48acde106c0267bf6446f26649e49214" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::TWO_PI_HI</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga0ad8611b4a8f2fcdeb6aaf064c7ca38e" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::inv_sqrtpi_v</definition>
         <argsstring></argsstring>
-        <name>TWO_PI_HI</name>
-        <qualifiedname>neforce::constants::TWO_PI_HI</qualifiedname>
-        <initializer>= 6.28318530717958647692L</initializer>
+        <name>inv_sqrtpi_v</name>
+        <qualifiedname>neforce::constants::inv_sqrtpi_v</qualifiedname>
         <briefdescription>
-<para>高精度 2π 高位 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="45" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="45" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="45" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga8a80b907f18a6a1ba38fb1b1818adc6d" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::TWO_PI_LO</definition>
+      <memberdef kind="variable" id="group___math_constants_1gad6b1cf95f5a90fa4f202c201d7127e08" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::ln2_v</definition>
         <argsstring></argsstring>
-        <name>TWO_PI_LO</name>
-        <qualifiedname>neforce::constants::TWO_PI_LO</qualifiedname>
-        <initializer>= 2.44929359829470641435e-16L</initializer>
+        <name>ln2_v</name>
+        <qualifiedname>neforce::constants::ln2_v</qualifiedname>
         <briefdescription>
-<para>高精度 2π 低位 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="47" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="49" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga7091c52270e3d84044528fcb5c99f9ea" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::MACHINE_EPSILON</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga93f85427ed66593c4ff20c377fff6514" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::ln10_v</definition>
         <argsstring></argsstring>
-        <name>MACHINE_EPSILON</name>
-        <qualifiedname>neforce::constants::MACHINE_EPSILON</qualifiedname>
-        <initializer>= numeric_traits&lt;decimal_t&gt;::epsilon()</initializer>
+        <name>ln10_v</name>
+        <qualifiedname>neforce::constants::ln10_v</qualifiedname>
         <briefdescription>
-<para>机器精度 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="50" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="50" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1ga5803713f49090eebae89acb404bb5c56" compoundref="math_8hpp" startline="1029" endline="1067">neforce::arctangent</referencedby>
-        <referencedby refid="group___math_functions_1ga741297f8ebf4a8690e7d6140a8cc7821" compoundref="math_8hpp" startline="783" endline="790">neforce::around_multiple</referencedby>
-        <referencedby refid="group___math_functions_1ga41e02cdd039ccd8b93a379fcc590b9ad" compoundref="math_8hpp" startline="632" endline="656">neforce::ceil</referencedby>
-        <referencedby refid="group___math_functions_1ga8cf50bd734047468de42681ec383e1d3" compoundref="math_8hpp" startline="586" endline="609">neforce::floor</referencedby>
-        <referencedby refid="group___math_functions_1ga0a46a03b39d82b81e8e162795a424ec2" compoundref="math_8hpp" startline="430" endline="473">neforce::logarithm_e</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="52" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga4941b41cd281b5a5da16c1a4bda67dee" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::DEFAULT_TOLERANCE</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga50aca090a602d8d7f257263c019664d0" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::sqrt2_v</definition>
         <argsstring></argsstring>
-        <name>DEFAULT_TOLERANCE</name>
-        <qualifiedname>neforce::constants::DEFAULT_TOLERANCE</qualifiedname>
-        <initializer>= 1e-12L</initializer>
+        <name>sqrt2_v</name>
+        <qualifiedname>neforce::constants::sqrt2_v</qualifiedname>
         <briefdescription>
-<para>默认容差 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="52" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="52" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1ga741297f8ebf4a8690e7d6140a8cc7821" compoundref="math_8hpp" startline="783" endline="790">neforce::around_multiple</referencedby>
-        <referencedby refid="group___math_functions_1gab01e95ef610a233c8cd662219e97df05" compoundref="math_8hpp" startline="544" endline="566">neforce::cube_root</referencedby>
-        <referencedby refid="group___math_functions_1gaad863b13ce587addf559f7f8edf0d07c" compoundref="math_8hpp" startline="512" endline="533">neforce::square_root</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="55" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="55" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga628a1a9dc3ee8e6672dd5cb1e51699bd" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>decimal_t</type>
-        <definition>decimal_t neforce::constants::LOOSE_TOLERANCE</definition>
+      <memberdef kind="variable" id="group___math_constants_1ga8981c3f33e0598f281c5f31cb4a74bdf" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::sqrt3_v</definition>
         <argsstring></argsstring>
-        <name>LOOSE_TOLERANCE</name>
-        <qualifiedname>neforce::constants::LOOSE_TOLERANCE</qualifiedname>
-        <initializer>= 1e-9L</initializer>
+        <name>sqrt3_v</name>
+        <qualifiedname>neforce::constants::sqrt3_v</qualifiedname>
         <briefdescription>
-<para>宽松容差 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="54" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="54" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1gac41acbbbe67da9ca5c3aadfa21fc496a" compoundref="math_8hpp" startline="798" endline="800">neforce::around_pi</referencedby>
-        <referencedby refid="group___math_functions_1ga9256e0dddca3d14c9693e2706a442c71" compoundref="math_8hpp" startline="808" endline="810">neforce::around_zero</referencedby>
-        <referencedby refid="group___math_functions_1ga51dde13845502632d2479b0b67dde707" compoundref="math_8hpp" startline="977" endline="1012">neforce::tangent</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="58" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga47424f27742041be5f1675c5239f7fbd" prot="public" static="no" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="group___math_constants_1gae5ef990bc960e75ffcc0666624ce0da6" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::inv_sqrt3_v</definition>
+        <argsstring></argsstring>
+        <name>inv_sqrt3_v</name>
+        <qualifiedname>neforce::constants::inv_sqrt3_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="61" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaa023e63a9163bc4c2a7b6ab34bbcf31f" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::egamma_v</definition>
+        <argsstring></argsstring>
+        <name>egamma_v</name>
+        <qualifiedname>neforce::constants::egamma_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="65" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga9b34bfac7068b40c8d1456c1132252c5" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::phi_v</definition>
+        <argsstring></argsstring>
+        <name>phi_v</name>
+        <qualifiedname>neforce::constants::phi_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="68" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga97a5e3c9bcb57d1954a02deb99f2d0d5" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::semi_circle_v</definition>
+        <argsstring></argsstring>
+        <name>semi_circle_v</name>
+        <qualifiedname>neforce::constants::semi_circle_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="71" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gae2423ec779e044056cd75184fd732774" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::circle_v</definition>
+        <argsstring></argsstring>
+        <name>circle_v</name>
+        <qualifiedname>neforce::constants::circle_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="74" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga7b770c417583f323ecd26f7c9a3613fd" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::machine_epsilon_v</definition>
+        <argsstring></argsstring>
+        <name>machine_epsilon_v</name>
+        <qualifiedname>neforce::constants::machine_epsilon_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="78" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga99f389aecd23ca238ec54f1f4d4bc9ee" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::default_tolerance_v</definition>
+        <argsstring></argsstring>
+        <name>default_tolerance_v</name>
+        <qualifiedname>neforce::constants::default_tolerance_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="81" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga00102d016eff8a63357a94e8789db74e" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::loose_tolerance_v</definition>
+        <argsstring></argsstring>
+        <name>loose_tolerance_v</name>
+        <qualifiedname>neforce::constants::loose_tolerance_v</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="85" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga165e364fa18dff3979b137898a5f0cc5" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::e</definition>
+        <argsstring></argsstring>
+        <name>e</name>
+        <qualifiedname>neforce::constants::e</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="89" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga2bcb2fbfac6a37cc9b1749329cd4fb88" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::log2e</definition>
+        <argsstring></argsstring>
+        <name>log2e</name>
+        <qualifiedname>neforce::constants::log2e</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="90" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga3047bb209297fb80dfff182b1ed965a8" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::log10e</definition>
+        <argsstring></argsstring>
+        <name>log10e</name>
+        <qualifiedname>neforce::constants::log10e</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="91" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga5e8f1a7b650ec2c928979c11f1de34f7" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::pi</definition>
+        <argsstring></argsstring>
+        <name>pi</name>
+        <qualifiedname>neforce::constants::pi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="92" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gae6be326359b01c66c2a038743f58d2e1" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::inv_pi</definition>
+        <argsstring></argsstring>
+        <name>inv_pi</name>
+        <qualifiedname>neforce::constants::inv_pi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="93" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaf76c3b1922a0fcc4da0ea4c4575ab15e" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::inv_sqrtpi</definition>
+        <argsstring></argsstring>
+        <name>inv_sqrtpi</name>
+        <qualifiedname>neforce::constants::inv_sqrtpi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="94" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaff7fa326f3213e218d5b779564cf6cef" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::ln2</definition>
+        <argsstring></argsstring>
+        <name>ln2</name>
+        <qualifiedname>neforce::constants::ln2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="95" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga6a28517a8fd8f53a17d3a309bda30c7c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::ln10</definition>
+        <argsstring></argsstring>
+        <name>ln10</name>
+        <qualifiedname>neforce::constants::ln10</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="96" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga4d632aceb2edfca9c25d2783a6e350b0" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::sqrt2</definition>
+        <argsstring></argsstring>
+        <name>sqrt2</name>
+        <qualifiedname>neforce::constants::sqrt2</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="97" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga876033227a8373df0944835852796701" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::sqrt3</definition>
+        <argsstring></argsstring>
+        <name>sqrt3</name>
+        <qualifiedname>neforce::constants::sqrt3</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="98" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gacd90c84d882a6bcd0e94ab42df9c6b64" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::inv_sqrt3</definition>
+        <argsstring></argsstring>
+        <name>inv_sqrt3</name>
+        <qualifiedname>neforce::constants::inv_sqrt3</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="99" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga95b93bbe76f27eebf50f278f6b9cf9de" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::egamma</definition>
+        <argsstring></argsstring>
+        <name>egamma</name>
+        <qualifiedname>neforce::constants::egamma</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="100" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga0087ff62bab17cf44b4d42b3d5263e29" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::phi</definition>
+        <argsstring></argsstring>
+        <name>phi</name>
+        <qualifiedname>neforce::constants::phi</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="101" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga6f3bbe72e72f5f3c50036bbe66080316" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::semi_circle</definition>
+        <argsstring></argsstring>
+        <name>semi_circle</name>
+        <qualifiedname>neforce::constants::semi_circle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="102" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga467677a4629bae0471d07ddd994d2127" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>float64_t</type>
+        <definition>float64_t neforce::constants::circle</definition>
+        <argsstring></argsstring>
+        <name>circle</name>
+        <qualifiedname>neforce::constants::circle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="103" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaec855aa6c7318c51e3127b72ecbeb2de" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>decimal_t</type>
+        <definition>decimal_t neforce::constants::machine_epsilon</definition>
+        <argsstring></argsstring>
+        <name>machine_epsilon</name>
+        <qualifiedname>neforce::constants::machine_epsilon</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="105" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaf19433d84a156d12d489868e694b0b7c" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>decimal_t</type>
+        <definition>decimal_t neforce::constants::default_tolerance</definition>
+        <argsstring></argsstring>
+        <name>default_tolerance</name>
+        <qualifiedname>neforce::constants::default_tolerance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="106" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gafd440a0a57f0db09e14583ea6c080e6f" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>decimal_t</type>
+        <definition>decimal_t neforce::constants::loose_tolerance</definition>
+        <argsstring></argsstring>
+        <name>loose_tolerance</name>
+        <qualifiedname>neforce::constants::loose_tolerance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="107" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaf3fc1711ba58d607c4f21f7990419bc0" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::exponential_coefficients_table&lt; T &gt;::value[20]</definition>
+        <argsstring>[20]</argsstring>
+        <name>exponential_coefficients_table&lt; T &gt;::value</name>
+        <qualifiedname>neforce::constants::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="142" column="44" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gac3c29aaab9e31f0a9337e077327d2f20" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::logarithm_coefficients_table&lt; T &gt;::value[14]</definition>
+        <argsstring>[14]</argsstring>
+        <name>logarithm_coefficients_table&lt; T &gt;::value</name>
+        <qualifiedname>neforce::constants::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="159" column="42" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga08ffc6680565801fa76ccdd27153ed0c" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::logarithm_1p_coefficients_table&lt; T &gt;::value[22]</definition>
+        <argsstring>[22]</argsstring>
+        <name>logarithm_1p_coefficients_table&lt; T &gt;::value</name>
+        <qualifiedname>neforce::constants::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="177" column="45" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaa14e7af68ab70af26723e4c5d2822f06" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T neforce::constants::logarithm_factorial_table&lt; T &gt;::value[33]</definition>
+        <argsstring>[33]</argsstring>
+        <name>logarithm_factorial_table&lt; T &gt;::value</name>
+        <qualifiedname>neforce::constants::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="222" column="39" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1ga99df1099ed01112a1724211774011b7d" prot="public" static="no" constexpr="yes" mutable="no">
         <type>uint64_t</type>
-        <definition>uint64_t neforce::constants::FIBONACCI_LIST[]</definition>
+        <definition>uint64_t neforce::constants::fibonacci_table[]</definition>
         <argsstring>[]</argsstring>
-        <name>FIBONACCI_LIST</name>
-        <qualifiedname>neforce::constants::FIBONACCI_LIST</qualifiedname>
-        <initializer>                                 = {
-0,          1,          1,          2,          3,         5,         8,         13,        21,
-34,         55,         89,         144,        233,       377,       610,       987,       1597,
-2584,       4181,       6765,       10946,      17711,     28657,     46368,     75025,     121393,
-196418,     317811,     514229,     832040,     1346269,   2178309,   3524578,   5702887,   9227465,
-14930352,   24157817,   39088169,   63245986,   102334155, 165580141, 267914296, 433494437, 701408733,
-1134903170, 1836311903, 2971215073, 4807526976, 7778742049}</initializer>
+        <name>fibonacci_table</name>
+        <qualifiedname>neforce::constants::fibonacci_table</qualifiedname>
         <briefdescription>
 <para>预计算的斐波那契数列 </para>
         </briefdescription>
         <detaileddescription>
-<para>包含前50个斐波那契数，用于快速查找。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="61" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="61" bodyend="67"/>
-        <referencedby refid="group___math_functions_1gaa56045f668ecadc58fb5742e10d0e0a5" compoundref="math_8hpp" startline="190" endline="202">neforce::fibonacci</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="227" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="227" bodyend="233"/>
+        <referencedby refid="group___math_functions_1gaa56045f668ecadc58fb5742e10d0e0a5" compoundref="math_8hpp" startline="146" endline="159">neforce::fibonacci</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="group___math_constants_1ga214efcd05bdec2a7890ca44e03ac5cdc" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>uint32_t</type>
-        <definition>uint32_t neforce::constants::FIBONACCI_COUNT</definition>
+      <memberdef kind="variable" id="group___math_constants_1gacfd581122c9d7969d69126170e2140bd" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::constants::fnv_offset_basis64</definition>
         <argsstring></argsstring>
-        <name>FIBONACCI_COUNT</name>
-        <qualifiedname>neforce::constants::FIBONACCI_COUNT</qualifiedname>
-        <initializer>= extent_v&lt;decltype(FIBONACCI_LIST)&gt;</initializer>
+        <name>fnv_offset_basis64</name>
+        <qualifiedname>neforce::constants::fnv_offset_basis64</qualifiedname>
         <briefdescription>
-<para>斐波那契数列预计算数量 </para>
+<para>FNV64 哈希算法的偏移基础值 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" line="69" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/math.hpp" bodystart="69" bodyend="-1"/>
-        <referencedby refid="group___math_functions_1gaa56045f668ecadc58fb5742e10d0e0a5" compoundref="math_8hpp" startline="190" endline="202">neforce::fibonacci</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="238" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="238" bodyend="-1"/>
+        <referencedby refid="group___hash_fast_1ga130c17e0f92f94cbde4e4e7b1dee2d14" compoundref="fnv_8hpp" startline="28" endline="35">neforce::fnv_hash64</referencedby>
+        <referencedby refid="group___hash_fast_1gab7bbdae862950c3859245e1ef9082efa" compoundref="fnv_8hpp" startline="59" endline="69">neforce::fnv_hash_integer</referencedby>
+        <referencedby refid="group___hash_fast_1ga0e6bd4376af69c690f6418cea6d00913" compoundref="fnv_8hpp" startline="79" endline="88">neforce::fnv_hash_string64</referencedby>
+        <referencedby refid="structneforce_1_1none__t_1a3d8fcf695e0657329ad90afebca80960" compoundref="none_8hpp" startline="59" endline="59">neforce::none_t::to_hash</referencedby>
+        <referencedby refid="classneforce_1_1optional_1ade972d88778d7258bb5159a15a043b31" compoundref="optional_8hpp" startline="784" endline="786">neforce::optional&lt; T &gt;::to_hash</referencedby>
+        <referencedby refid="classneforce_1_1optional_3_01_t_01_6_01_4_1ac4a1620e4287ae505711e540e6c17df7" compoundref="optional_8hpp" startline="1289" endline="1291">neforce::optional&lt; T &amp; &gt;::to_hash</referencedby>
+        <referencedby refid="structneforce_1_1tuple_3_4_1a78796e43ef613e5a318d90a1de8ae317" compoundref="tuple_8hpp" startline="207" endline="209">neforce::tuple&lt;&gt;::to_hash</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gadbb6292bf58712622f60fb2f779454aa" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::constants::fnv_prime64</definition>
+        <argsstring></argsstring>
+        <name>fnv_prime64</name>
+        <qualifiedname>neforce::constants::fnv_prime64</qualifiedname>
+        <briefdescription>
+<para>FNV64 哈希算法的质数乘数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="243" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="243" bodyend="-1"/>
+        <referencedby refid="group___hash_fast_1ga130c17e0f92f94cbde4e4e7b1dee2d14" compoundref="fnv_8hpp" startline="28" endline="35">neforce::fnv_hash64</referencedby>
+        <referencedby refid="group___hash_fast_1gab7bbdae862950c3859245e1ef9082efa" compoundref="fnv_8hpp" startline="59" endline="69">neforce::fnv_hash_integer</referencedby>
+        <referencedby refid="group___hash_fast_1ga0e6bd4376af69c690f6418cea6d00913" compoundref="fnv_8hpp" startline="79" endline="88">neforce::fnv_hash_string64</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gaec2204ad3dfe4c3b601107b71331acae" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::constants::fnv_offset_basis32</definition>
+        <argsstring></argsstring>
+        <name>fnv_offset_basis32</name>
+        <qualifiedname>neforce::constants::fnv_offset_basis32</qualifiedname>
+        <briefdescription>
+<para>FNV32 哈希算法的偏移基础值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="248" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="248" bodyend="-1"/>
+        <referencedby refid="group___hash_fast_1ga86c2dac8262244c2e460c4be22077689" compoundref="fnv_8hpp" startline="43" endline="50">neforce::fnv_hash32</referencedby>
+        <referencedby refid="group___hash_fast_1gadf8aeaf96dd864a1af5d079167050e83" compoundref="fnv_8hpp" startline="98" endline="107">neforce::fnv_hash_string32</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="group___math_constants_1gae7794c404d1cb336c61c2f35b9e4260e" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::constants::fnv_prime32</definition>
+        <argsstring></argsstring>
+        <name>fnv_prime32</name>
+        <qualifiedname>neforce::constants::fnv_prime32</qualifiedname>
+        <briefdescription>
+<para>FNV32 哈希算法的质数乘数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" line="253" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/constants.hpp" bodystart="253" bodyend="-1"/>
+        <referencedby refid="group___hash_fast_1ga86c2dac8262244c2e460c4be22077689" compoundref="fnv_8hpp" startline="43" endline="50">neforce::fnv_hash32</referencedby>
+        <referencedby refid="group___hash_fast_1gadf8aeaf96dd864a1af5d079167050e83" compoundref="fnv_8hpp" startline="98" endline="107">neforce::fnv_hash_string32</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>常用数学常量定义 </para>
     </briefdescription>
     <detaileddescription>
-<sect1 id="group___math_constants_1math_constants">
-<title>数学常量定义</title><para>根据 ISO/IEC 10967-2 和 IEEE 754，提供以下高精度常量：</para>
-<para><table rows="8" cols="4"><row>
+<para>根据 ISO/IEC 10967-2 和 IEEE 754，提供以下高精度常量：</para>
+<para><table rows="11" cols="4"><row>
 <entry thead="yes"><para>常量  </para>
 </entry><entry thead="yes"><para>符号  </para>
 </entry><entry thead="yes"><para>值（高精度）  </para>
 </entry><entry thead="yes"><para>说明  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>EULER  </para>
+<entry thead="no"><para>e_v&lt;T&gt;  </para>
 </entry><entry thead="no"><para>e  </para>
 </entry><entry thead="no"><para>2.71828182845904523536  </para>
 </entry><entry thead="no"><para>自然对数的底  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>PI  </para>
+<entry thead="no"><para>pi_v&lt;T&gt;  </para>
 </entry><entry thead="no"><para>π  </para>
 </entry><entry thead="no"><para>3.14159265358979323846  </para>
 </entry><entry thead="no"><para>圆周率  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>PHI  </para>
+<entry thead="no"><para>phi_v&lt;T&gt;  </para>
 </entry><entry thead="no"><para>φ  </para>
 </entry><entry thead="no"><para>1.61803398874989484820  </para>
 </entry><entry thead="no"><para>黄金分割比  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>TWO_PI_HI  </para>
+<entry thead="no"><para>two_pi_hi/two_pi_lo  </para>
 </entry><entry thead="no"><para>2π  </para>
 </entry><entry thead="no"><para>6.28318530717958647692  </para>
-</entry><entry thead="no"><para>2π 高位部分（用于精确归约）  </para>
+</entry><entry thead="no"><para>2π 高位部分与低位补偿  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>TWO_PI_LO  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry><entry thead="no"><para>2.44929359829470641435e-16  </para>
-</entry><entry thead="no"><para>2π 低位部分（补偿）  </para>
+<entry thead="no"><para>ln2_v&lt;T&gt;  </para>
+</entry><entry thead="no"><para>ln2  </para>
+</entry><entry thead="no"><para>0.69314718055994530942  </para>
+</entry><entry thead="no"><para>2 的自然对数  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>MACHINE_EPSILON  </para>
+<entry thead="no"><para>log2e_v&lt;T&gt;  </para>
+</entry><entry thead="no"><para>log₂e  </para>
+</entry><entry thead="no"><para>1.44269504088896340736  </para>
+</entry><entry thead="no"><para>log₂(e)  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>sqrt2_v&lt;T&gt;  </para>
+</entry><entry thead="no"><para>√2  </para>
+</entry><entry thead="no"><para>1.41421356237309504880  </para>
+</entry><entry thead="no"><para>2 的平方根  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>machine_epsilon_v&lt;T&gt;  </para>
 </entry><entry thead="no"><para>ε  </para>
-</entry><entry thead="no"><para>取决于 <ref refid="group___core_types_1ga9826f42a5c348e197df1f2395f4471b1" kindref="member">decimal_t</ref>  </para>
-</entry><entry thead="no"><para>机器精度（最小正数差）  </para>
+</entry><entry thead="no"><para>取决于 T  </para>
+</entry><entry thead="no"><para>机器精度（1 与最小正数差）  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>DEFAULT_TOLERANCE  </para>
+<entry thead="no"><para>default_tolerance_v&lt;T&gt;  </para>
 </entry><entry thead="no"><para>-  </para>
-</entry><entry thead="no"><para>1e-12  </para>
+</entry><entry thead="no"><para>float 1e-6，其余 1e-12  </para>
 </entry><entry thead="no"><para>默认数值容差  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>loose_tolerance_v&lt;T&gt;  </para>
+</entry><entry thead="no"><para>-  </para>
+</entry><entry thead="no"><para>float 1e-5，其余 1e-9  </para>
+</entry><entry thead="no"><para>宽松数值容差  </para>
 </entry></row>
 </table>
 </para>
-</sect1>
     </detaileddescription>
   </compounddef>
 </doxygen>

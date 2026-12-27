@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1grpc__metrics__interceptor" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::grpc_metrics_interceptor</compoundname>
+    <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__snapshot" prot="public">neforce::http::grpc_metrics_interceptor::metrics_snapshot</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__state" prot="private">neforce::http::grpc_metrics_interceptor::metrics_state</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1a0346122d288a76ca2720fb250c91ab44" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; metrics_state &gt;</type>
+        <definition>shared_ptr&lt;metrics_state&gt; neforce::http::grpc_metrics_interceptor::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::state_</qualifiedname>
+        <briefdescription>
+<para>共享计数状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="398" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="398" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1afafc6744075a41e7da8fd064f53567c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::grpc_metrics_interceptor::grpc_metrics_interceptor</definition>
+        <argsstring>()</argsstring>
+        <name>grpc_metrics_interceptor</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::grpc_metrics_interceptor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="362" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1a18675b6e01b1ada1e76bab29c8d5f353" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">grpc_status</ref></type>
+        <definition>grpc_status neforce::http::grpc_metrics_interceptor::operator()</definition>
+        <argsstring>(const grpc_message &amp;request, grpc_message &amp;response, const grpc_interceptor_chain::next &amp;continuation) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const grpc_interceptor_chain::next &amp;</type>
+          <declname>continuation</declname>
+        </param>
+        <briefdescription>
+<para>一元调用拦截 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>continuation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>后继调用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>后继状态 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="371" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1a6fe2ad9110c3482b59a7f635e6c03741" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">grpc_status</ref></type>
+        <definition>grpc_status neforce::http::grpc_metrics_interceptor::operator()</definition>
+        <argsstring>(const grpc_message &amp;request, const grpc_interceptor_chain::stream_next &amp;continuation) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>const grpc_interceptor_chain::stream_next &amp;</type>
+          <declname>continuation</declname>
+        </param>
+        <briefdescription>
+<para>服务端流式调用拦截 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>首条请求消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>continuation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>后继调用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>后继状态 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="380" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1a7ca66894a718f7a86f62711de498e5fc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__snapshot" kindref="compound">metrics_snapshot</ref></type>
+        <definition>metrics_snapshot neforce::http::grpc_metrics_interceptor::snapshot</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>snapshot</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::snapshot</qualifiedname>
+        <briefdescription>
+<para>获取指标快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>线程安全的指标快照 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="386" column="23"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__metrics__interceptor_1ae09da2feb68491f16f2809c6bb00dff7" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::grpc_metrics_interceptor::record</definition>
+        <argsstring>(bool failed, microseconds ms) const noexcept</argsstring>
+        <name>record</name>
+        <qualifiedname>neforce::http::grpc_metrics_interceptor::record</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>failed</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga991a5fa6fe1226d6faaf0decaac398d8" kindref="member">microseconds</ref></type>
+          <declname>ms</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="396" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>指标拦截器示例 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="350" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="350" bodyend="399"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1afafc6744075a41e7da8fd064f53567c9" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>grpc_metrics_interceptor</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1a18675b6e01b1ada1e76bab29c8d5f353" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>operator()</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1a6fe2ad9110c3482b59a7f635e6c03741" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>operator()</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1ae09da2feb68491f16f2809c6bb00dff7" prot="private" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>record</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1a7ca66894a718f7a86f62711de498e5fc" prot="public" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>snapshot</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__metrics__interceptor_1a0346122d288a76ca2720fb250c91ab44" prot="private" virt="non-virtual"><scope>neforce::http::grpc_metrics_interceptor</scope><name>state_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

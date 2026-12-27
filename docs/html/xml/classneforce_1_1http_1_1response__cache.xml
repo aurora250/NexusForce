@@ -1,8 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1response__cache" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::response_cache</compoundname>
     <includes refid="http__cache_8hpp" local="no">http_cache.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1response__cache_1_1cached__response" prot="public">neforce::http::response_cache::cached_response</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1response__cache_1_1cache__stats" prot="public">neforce::http::response_cache::cache_stats</innerclass>
     <innerclass refid="structneforce_1_1http_1_1response__cache_1_1entry" prot="private">neforce::http::response_cache::entry</innerclass>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a45e756b0917989cfae08407f9ee87aaf" prot="public" static="no" mutable="no">
@@ -11,7 +13,6 @@
         <argsstring></argsstring>
         <name>default_max_age</name>
         <qualifiedname>neforce::http::response_cache::default_max_age</qualifiedname>
-        <initializer>{60}</initializer>
         <briefdescription>
 <para>默认缓存时间 </para>
         </briefdescription>
@@ -19,15 +20,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="42" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="42" bodyend="42"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="64" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="64" bodyend="64"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1ac699f4b16233fb5366b62597e10093fe" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::response_cache::max_entries</definition>
         <argsstring></argsstring>
         <name>max_entries</name>
         <qualifiedname>neforce::http::response_cache::max_entries</qualifiedname>
-        <initializer>{10000}</initializer>
         <briefdescription>
 <para>最大缓存条目数 </para>
         </briefdescription>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="43" bodyend="43"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="65" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="65" bodyend="65"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a53b176a9e1397e5b672209bb27492374" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
@@ -43,7 +43,6 @@
         <argsstring></argsstring>
         <name>max_body_size</name>
         <qualifiedname>neforce::http::response_cache::max_body_size</qualifiedname>
-        <initializer>{1_MB}</initializer>
         <briefdescription>
 <para>最大缓存响应体大小 </para>
         </briefdescription>
@@ -51,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="44" bodyend="44"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="66" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="66" bodyend="66"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -67,11 +66,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="100" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="100" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="162" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="162" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a3d4ca71bf02b32a58b886000ebdfaa5e" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, entry &gt;</type>
-        <definition>unordered_map&lt;string, entry&gt; neforce::http::response_cache::entries_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a1694da9b45ad09dac3f342b02c5410c0" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, entry &gt;</type>
+        <definition>flat_unordered_map&lt;string, entry&gt; neforce::http::response_cache::entries_</definition>
         <argsstring></argsstring>
         <name>entries_</name>
         <qualifiedname>neforce::http::response_cache::entries_</qualifiedname>
@@ -81,7 +80,91 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="101" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="101" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="163" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1af7571dfec4600dd2e7ac48e79cc68423" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::http::response_cache::vary_specs_</definition>
+        <argsstring></argsstring>
+        <name>vary_specs_</name>
+        <qualifiedname>neforce::http::response_cache::vary_specs_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="164" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a5a7a65ef7ba2d53fa659fcbe5ff7f649" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::response_cache::hits_</definition>
+        <argsstring></argsstring>
+        <name>hits_</name>
+        <qualifiedname>neforce::http::response_cache::hits_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="165" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="165" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a10b22eb815fb820e4fe2eb3436367da8" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::response_cache::misses_</definition>
+        <argsstring></argsstring>
+        <name>misses_</name>
+        <qualifiedname>neforce::http::response_cache::misses_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="166" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="166" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1a9a157ff978e451df1b0684da3cc76b58" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::response_cache::variant_hits_</definition>
+        <argsstring></argsstring>
+        <name>variant_hits_</name>
+        <qualifiedname>neforce::http::response_cache::variant_hits_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="167" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="167" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1ac72ff07cdd32ee17ef9bd2a3d9eb5d6c" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::response_cache::evictions_</definition>
+        <argsstring></argsstring>
+        <name>evictions_</name>
+        <qualifiedname>neforce::http::response_cache::evictions_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="168" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="168" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1response__cache_1aea03b13a3ef55195ca54a63e24365ee9" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::http::response_cache::stale_</definition>
+        <argsstring></argsstring>
+        <name>stale_</name>
+        <qualifiedname>neforce::http::response_cache::stale_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="169" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="169" bodyend="169"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -97,10 +180,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="46" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="68" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a65fcbace3e4d1bc5dc7750846e203889" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1cached__response" kindref="compound">cached_response</ref> &gt;</type>
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">cached_response</ref> &gt;</type>
         <definition>optional&lt; cached_response &gt; neforce::http::response_cache::get</definition>
         <argsstring>(const string &amp;key)</argsstring>
         <name>get</name>
@@ -118,7 +201,7 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>缓存键（通常为 method+url） </para>
+<para>缓存键 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -128,7 +211,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="53" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="75" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a29acba3421a3dc1ddef7d45d73974c72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -169,12 +252,131 @@
 <para>响应对象 </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_age</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>有效时间，&lt;=0 使用 default_max_age </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="60" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="83" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1af15bc0628baaaedc95084a5a24ba9d0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">cached_response</ref> &gt;</type>
+        <definition>optional&lt; cached_response &gt; neforce::http::response_cache::get_variant</definition>
+        <argsstring>(const string &amp;key, const http_request &amp;request)</argsstring>
+        <name>get_variant</name>
+        <qualifiedname>neforce::http::response_cache::get_variant</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>按请求获取缓存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>基础缓存键 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求对象，用于读取 Vary 指定的请求头 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>缓存的响应，不存在或已过期返回none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="91" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1ac64b8fbe4f4ee228a9802306fbda35b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::response_cache::put_variant</definition>
+        <argsstring>(const string &amp;base_key, const http_request &amp;request, const http_response &amp;response, seconds max_age=-1_s)</argsstring>
+        <name>put_variant</name>
+        <qualifiedname>neforce::http::response_cache::put_variant</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>base_key</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>max_age</declname>
+          <defval>-1_s</defval>
+        </param>
+        <briefdescription>
+<para>按响应 Vary 头存入缓存变体 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>基础缓存键 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求对象，用于读取 Vary 指定的请求头 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应对象，其 Vary 头决定变体键 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_age</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>有效时间，&lt;=0 使用 default_max_age </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>响应含 <computeroutput>Vary: *</computeroutput> 时不缓存 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="101" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1ab4fd6921147b3e556db47cc75b5db574" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -193,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="65" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="107" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1ae293132d128736006f898797443a8d06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -208,7 +410,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="70" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="112" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a6a610d8ece2149133f4d2adbfaa49aa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -223,10 +425,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="75" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="117" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1ab009c535eec91bd7580bdc01e5ca380d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::response_cache::size</definition>
         <argsstring>() const</argsstring>
         <name>size</name>
@@ -238,7 +440,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="80" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="80" bodyend="83"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="122" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="122" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a941bae9ac83e6f9e5ed627c2958d55b1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1response__cache_1_1cache__stats" kindref="compound">cache_stats</ref></type>
+        <definition>cache_stats neforce::http::response_cache::stats</definition>
+        <argsstring>() const</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::http::response_cache::stats</qualifiedname>
+        <briefdescription>
+<para>获取缓存运行统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="130" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a12a23164b0b15d33d2d7115d441950b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::response_cache::reset_stats</definition>
+        <argsstring>()</argsstring>
+        <name>reset_stats</name>
+        <qualifiedname>neforce::http::response_cache::reset_stats</qualifiedname>
+        <briefdescription>
+<para>重置统计计数器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="135" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -259,7 +491,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="88" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="140" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a1fda99d9d4dcc80f1edf748b411d50b2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -282,7 +514,74 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="93" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="145" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a59251d3840048eda9e5dd3351f3089fe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::response_cache::build_key</definition>
+        <argsstring>(const http_method &amp;method, string_view scheme, string_view host, string_view url)</argsstring>
+        <name>build_key</name>
+        <qualifiedname>neforce::http::response_cache::build_key</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__method" kindref="compound">http_method</ref> &amp;</type>
+          <declname>method</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>scheme</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>url</declname>
+        </param>
+        <briefdescription>
+<para>构建包含 scheme 与 Host 的缓存键 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>method</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP 方法 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>scheme</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>URL scheme </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Host 头值，为空时退化为仅 method+url </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>url</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求目标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>缓存键 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="155" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -298,14 +597,72 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="103" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="171" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a46f1e06459098ff0d5c68a31f917292e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::response_cache::erase_variants_locked</definition>
+        <argsstring>(const string &amp;base_key)</argsstring>
+        <name>erase_variants_locked</name>
+        <qualifiedname>neforce::http::response_cache::erase_variants_locked</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>base_key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="172" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1abfadbc79ffbb1ad5ed5f7cfd420541db" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">cached_response</ref> &gt;</type>
+        <definition>optional&lt; cached_response &gt; neforce::http::response_cache::get_locked</definition>
+        <argsstring>(const string &amp;key)</argsstring>
+        <name>get_locked</name>
+        <qualifiedname>neforce::http::response_cache::get_locked</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="173" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1response__cache_1a8cf4811be52fab527561d01bb9d208f4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::response_cache::put_locked</definition>
+        <argsstring>(const string &amp;key, cached_response &amp;&amp;cached)</argsstring>
+        <name>put_locked</name>
+        <qualifiedname>neforce::http::response_cache::put_locked</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1response__cache_1_1cached__response" kindref="compound">cached_response</ref> &amp;&amp;</type>
+          <declname>cached</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="174" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP响应缓存 </para>
     </briefdescription>
     <detaileddescription>
-<para>基于URL的响应缓存，支持ETag和Cache-Control。 线程安全，支持LRU淘汰。 </para>
+<para>基于 method+URL 的响应缓存， 支持 ETag、Cache-Control、Vary 变体、If-Modified-Since 与 If-None-Match/304。 </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="3">
@@ -357,23 +714,37 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="40" bodyend="108"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="31" bodyend="175"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1response__cache_1a1fda99d9d4dcc80f1edf748b411d50b2" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>build_key</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a59251d3840048eda9e5dd3351f3089fe" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>build_key</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1ae293132d128736006f898797443a8d06" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>cleanup</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a6a610d8ece2149133f4d2adbfaa49aa8" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>clear</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a45e756b0917989cfae08407f9ee87aaf" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>default_max_age</name></member>
-      <member refid="classneforce_1_1http_1_1response__cache_1a3d4ca71bf02b32a58b886000ebdfaa5e" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>entries_</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a1694da9b45ad09dac3f342b02c5410c0" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>entries_</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a46f1e06459098ff0d5c68a31f917292e" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>erase_variants_locked</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1ac6dbfc760dfc6b01fe194a316e674cc6" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>evict_lru</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1ac72ff07cdd32ee17ef9bd2a3d9eb5d6c" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>evictions_</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a68692cc3094dd520c2c3e9994d26027e" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>generate_etag</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a65fcbace3e4d1bc5dc7750846e203889" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>get</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1abfadbc79ffbb1ad5ed5f7cfd420541db" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>get_locked</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1af15bc0628baaaedc95084a5a24ba9d0a" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>get_variant</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a5a7a65ef7ba2d53fa659fcbe5ff7f649" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>hits_</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a53b176a9e1397e5b672209bb27492374" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>max_body_size</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1ac699f4b16233fb5366b62597e10093fe" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>max_entries</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a10b22eb815fb820e4fe2eb3436367da8" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>misses_</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1aa863e0fe0df84fd07bf03cb8e859f97a" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a29acba3421a3dc1ddef7d45d73974c72" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>put</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a8cf4811be52fab527561d01bb9d208f4" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>put_locked</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1ac64b8fbe4f4ee228a9802306fbda35b7" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>put_variant</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1ab4fd6921147b3e556db47cc75b5db574" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>remove</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a12a23164b0b15d33d2d7115d441950b9" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>reset_stats</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1a3f61308f4b70363108911270c8d0f112" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>response_cache</name></member>
       <member refid="classneforce_1_1http_1_1response__cache_1ab009c535eec91bd7580bdc01e5ca380d" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>size</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1aea03b13a3ef55195ca54a63e24365ee9" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>stale_</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a941bae9ac83e6f9e5ed627c2958d55b1" prot="public" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>stats</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1a9a157ff978e451df1b0684da3cc76b58" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>variant_hits_</name></member>
+      <member refid="classneforce_1_1http_1_1response__cache_1af7571dfec4600dd2e7ac48e79cc68423" prot="private" virt="non-virtual"><scope>neforce::http::response_cache</scope><name>vary_specs_</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

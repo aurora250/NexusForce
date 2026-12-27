@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1database__pool" kind="class" language="C++" prot="public">
     <compoundname>neforce::database_pool</compoundname>
     <includes refid="database__pool_8hpp" local="no">database_pool.hpp</includes>
@@ -97,12 +97,11 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="78" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1database__pool_1a5135d6c1a88b521bdf06a68d62d0c391" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt;</type>
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
         <definition>atomic&lt;size_t&gt; neforce::database_pool::total_count_</definition>
         <argsstring></argsstring>
         <name>total_count_</name>
         <qualifiedname>neforce::database_pool::total_count_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>总连接数（包括使用中和空闲） </para>
         </briefdescription>
@@ -118,7 +117,6 @@
         <argsstring></argsstring>
         <name>running_</name>
         <qualifiedname>neforce::database_pool::running_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>连接池运行标志 </para>
         </briefdescription>
@@ -354,7 +352,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__pool_1_1pool__config" kindref="compound">pool_config</ref></parametername>
+<parametername>pool_config</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>连接池配置 </para>
@@ -516,7 +514,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="151" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a70a68b379abdf4502df32e52f18e8529" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::database_pool::idle_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>idle_count</name>
@@ -534,7 +532,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="157" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1ad3412f018c9a98889458e0af24d67282" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::database_pool::active_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>active_count</name>
@@ -554,7 +552,7 @@
         <referencedby refid="classneforce_1_1database__pool_1ad3412f018c9a98889458e0af24d67282">active_count</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a72ef4e5cee357724b5d22aebe9a1f717" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::database_pool::total_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>total_count</name>
@@ -580,7 +578,7 @@
         <name>warm_up</name>
         <qualifiedname>neforce::database_pool::warm_up</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>n</declname>
         </param>
         <briefdescription>
@@ -660,7 +658,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="188" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" bodystart="188" bodyend="190"/>
         <references refid="classneforce_1_1database__pool_1af05de998b7179f40a59c8531238d3331" compoundref="database__pool_8hpp" startline="188" endline="190">get_connect_for</references>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" compoundref="condition__variable_8hpp" startline="35">timeout</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
         <referencedby refid="classneforce_1_1database__pool_1af05de998b7179f40a59c8531238d3331" compoundref="database__pool_8hpp" startline="188" endline="190">get_connect_for</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a2828e57d429269c553c25f8f248852fc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -718,7 +716,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="200" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" bodystart="200" bodyend="202"/>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" compoundref="condition__variable_8hpp" startline="35">timeout</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a5c65e469201fe19ec926522a61b6974d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -775,7 +773,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="212" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" bodystart="212" bodyend="214"/>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc" compoundref="condition__variable_8hpp" startline="35">timeout</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a3f1d433eb85f77774f7ba2c9c7659c86" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -794,7 +792,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" line="220" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/database_pool.hpp" bodystart="220" bodyend="220"/>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1database__pool_1a190fd621df38f47e7eac47f242eaa8ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>

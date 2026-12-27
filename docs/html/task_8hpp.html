@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: task.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('task_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">task.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>唯一异步任务类型  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="cancellation_8hpp_source.html">NeForce/core/async/coroutine/cancellation.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="coroutine_8hpp_source.html">NeForce/core/async/coroutine/coroutine.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="frame__alloc_8hpp_source.html">NeForce/core/async/coroutine/frame_alloc.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="any__executor_8hpp_source.html">NeForce/core/async/execution/any_executor.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/core/exception/system_exception.hpp&quot;</code><br />
+<code>#include &quot;<a class="el" href="exception__ptr_8hpp_source.html">NeForce/core/exception/exception_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="optional_8hpp_source.html">NeForce/core/utility/optional.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/core/utility/expected.hpp&quot;</code><br />
+<code>#include &quot;<a class="el" href="tuple_8hpp_source.html">NeForce/core/utility/tuple.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+task.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="task_8hpp__incl.svg" width="3855" height="1760"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="task_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Aunit" id="r_neforce_3A_3Aunit"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1unit.html">neforce::unit</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">无值结果的占位类型  <a href="structneforce_1_1unit.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aasync_5Ferror_5Fcategory" id="r_neforce_3A_3Aasync_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1async__error__category.html">neforce::async_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步错误类别  <a href="classneforce_1_1async__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atask_3C_20T_20_3E" id="r_neforce_3A_3Atask_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1task.html">neforce::task&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">有栈协程任务  <a href="classneforce_1_1task.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atask_3C_20T_20_3E_3A_3Apromise_5Ftype" id="r_neforce_3A_3Atask_3C_20T_20_3E_3A_3Apromise_5Ftype"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1task_1_1promise__type.html">neforce::task&lt; T &gt;::promise_type</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程 promise  <a href="structneforce_1_1task_1_1promise__type.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atask_3C_20T_20_3E_3A_3Aawaiter" id="r_neforce_3A_3Atask_3C_20T_20_3E_3A_3Aawaiter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1task_1_1awaiter.html">neforce::task&lt; T &gt;::awaiter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">co_await 等待器  <a href="structneforce_1_1task_1_1awaiter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atask_3C_20void_20_3E" id="r_neforce_3A_3Atask_3C_20void_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1task_3_01void_01_4.html">neforce::task&lt; void &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">void 特化任务  <a href="classneforce_1_1task_3_01void_01_4.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+宏定义</h2></td></tr>
+<tr class="memitem:gaca92694747d5b022fe6fd4d555d9cc0a" id="r_gaca92694747d5b022fe6fd4d555d9cc0a"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CO_TRY</b>(var,  expr)</td></tr>
+<tr class="memdesc:gaca92694747d5b022fe6fd4d555d9cc0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">失败即从协程返回错误 <br /></td></tr>
+<tr class="memitem:ga18a31c5c7e4c3b307d722c4119184965" id="r_ga18a31c5c7e4c3b307d722c4119184965"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CO_TRYV</b>(expr)</td></tr>
+<tr class="memdesc:ga18a31c5c7e4c3b307d722c4119184965"><td class="mdescLeft">&#160;</td><td class="mdescRight">result&lt;void&gt; 失败即返回 <br /></td></tr>
+<tr class="memitem:gaaafacafc46984297052786b72ac576d7" id="r_gaaafacafc46984297052786b72ac576d7"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CO_TRY_RECORD</b>(err,  var,  expr)</td></tr>
+<tr class="memdesc:gaaafacafc46984297052786b72ac576d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">失败记录错误并继续 <br /></td></tr>
+<tr class="memitem:gaba6e8ebffd4745d503cb9df87a87f54f" id="r_gaba6e8ebffd4745d503cb9df87a87f54f"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CO_TRYV_RECORD</b>(err,  expr)</td></tr>
+<tr class="memdesc:gaba6e8ebffd4745d503cb9df87a87f54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">result&lt;void&gt; 失败记录错误并继续 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gaa70b1eb58d3c405df6889060d2a8b941" id="r_gaa70b1eb58d3c405df6889060d2a8b941"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#gaa70b1eb58d3c405df6889060d2a8b941">neforce::async_error</a> : int32_t { <a class="el" href="group___coroutine.html#ggaa70b1eb58d3c405df6889060d2a8b941a86ba251ac97abb3bd0d33097019cf77e">async_error::no_running_executor</a>
+, <a class="el" href="group___coroutine.html#ggaa70b1eb58d3c405df6889060d2a8b941a30a3e4e6fcd81b8284c6a0d133bc9c08">async_error::invalid_task</a>
+ }</td></tr>
+<tr class="memdesc:gaa70b1eb58d3c405df6889060d2a8b941"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步框架错误码  <a href="group___coroutine.html#gaa70b1eb58d3c405df6889060d2a8b941">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:gaf3aefd9e0a32c40a2a27d981b369f024" id="r_gaf3aefd9e0a32c40a2a27d981b369f024"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#gaf3aefd9e0a32c40a2a27d981b369f024">neforce::async_category</a> () noexcept</td></tr>
+<tr class="memdesc:gaf3aefd9e0a32c40a2a27d981b369f024"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取异步错误类别  <br /></td></tr>
+<tr class="memitem:ga256f3211b785b1c332316414931818dd" id="r_ga256f3211b785b1c332316414931818dd"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a> (const <a class="el" href="group___coroutine.html#gaa70b1eb58d3c405df6889060d2a8b941">async_error</a> e) noexcept</td></tr>
+<tr class="memdesc:ga256f3211b785b1c332316414931818dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造异步错误码  <br /></td></tr>
+<tr class="memitem:gabb184980d6d8c22ec269d4176698d908" id="r_gabb184980d6d8c22ec269d4176698d908"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gabb184980d6d8c22ec269d4176698d908 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">neforce::spawn</a> (<a class="el" href="classneforce_1_1any__executor.html">any_executor</a> ex, <a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t)</td></tr>
+<tr class="memdesc:gabb184980d6d8c22ec269d4176698d908"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动任务  <br /></td></tr>
+<tr class="memitem:ga5e16bb856839d91c7837a104c88b561c" id="r_ga5e16bb856839d91c7837a104c88b561c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga5e16bb856839d91c7837a104c88b561c template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">neforce::detach</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t)</td></tr>
+<tr class="memdesc:ga5e16bb856839d91c7837a104c88b561c"><td class="mdescLeft">&#160;</td><td class="mdescRight">分离任务  <br /></td></tr>
+<tr class="memitem:ga86168e5725a33145c71eae6e0cdfb27e" id="r_ga86168e5725a33145c71eae6e0cdfb27e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga86168e5725a33145c71eae6e0cdfb27e template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga86168e5725a33145c71eae6e0cdfb27e">neforce::sync_wait</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t)</td></tr>
+<tr class="memdesc:ga86168e5725a33145c71eae6e0cdfb27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步等待任务  <br /></td></tr>
+<tr class="memitem:ga676352cb8c600dc05503eabd67af1894" id="r_ga676352cb8c600dc05503eabd67af1894"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga676352cb8c600dc05503eabd67af1894 template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga676352cb8c600dc05503eabd67af1894">neforce::sync_wait</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t, <a class="el" href="classneforce_1_1any__executor.html">any_executor</a> ex)</td></tr>
+<tr class="memdesc:ga676352cb8c600dc05503eabd67af1894"><td class="mdescLeft">&#160;</td><td class="mdescRight">在指定执行器上同步等待任务  <br /></td></tr>
+<tr class="memitem:gac1348f74614db635e24a96fa0cfa17c3" id="r_gac1348f74614db635e24a96fa0cfa17c3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gac1348f74614db635e24a96fa0cfa17c3 template"><td class="memItemLeft"><a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#gac1348f74614db635e24a96fa0cfa17c3">neforce::try_sync_wait</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t)</td></tr>
+<tr class="memdesc:gac1348f74614db635e24a96fa0cfa17c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步等待任务（可失败）  <br /></td></tr>
+<tr class="memitem:ga550839378900bd0af840f94e9daeb320" id="r_ga550839378900bd0af840f94e9daeb320"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga550839378900bd0af840f94e9daeb320 template"><td class="memItemLeft"><a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga550839378900bd0af840f94e9daeb320">neforce::try_sync_wait</a> (<a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt; t, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout)</td></tr>
+<tr class="memdesc:ga550839378900bd0af840f94e9daeb320"><td class="mdescLeft">&#160;</td><td class="mdescRight">同步等待任务（带超时）  <br /></td></tr>
+<tr class="memitem:gad79b78c8d19f13d9c5198428d9b9705b" id="r_gad79b78c8d19f13d9c5198428d9b9705b"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:gad79b78c8d19f13d9c5198428d9b9705b template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#gad79b78c8d19f13d9c5198428d9b9705b">neforce::make_task</a> (F f)</td></tr>
+<tr class="memdesc:gad79b78c8d19f13d9c5198428d9b9705b"><td class="mdescLeft">&#160;</td><td class="mdescRight">包装可调用对象为任务  <br /></td></tr>
+<tr class="memitem:ga60e18d26f34c0abc8df15752bee2e139" id="r_ga60e18d26f34c0abc8df15752bee2e139"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Factory&gt; </td></tr>
+<tr class="memitem:ga60e18d26f34c0abc8df15752bee2e139 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___coroutine.html#ga60e18d26f34c0abc8df15752bee2e139">neforce::retry</a> (Factory factory, const size_t max_attempts, function&lt; bool(const <a class="el" href="classneforce_1_1exception__ptr.html">exception_ptr</a> &amp;)&gt; should_retry={})</td></tr>
+<tr class="memdesc:ga60e18d26f34c0abc8df15752bee2e139"><td class="mdescLeft">&#160;</td><td class="mdescRight">带重试的异步操作  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>唯一异步任务类型 </p>
+<p>惰性、单次、可取消；支持 co_await、spawn、detach 与 sync_wait。 </p>
+
+<p class="definition">在文件 <a class="el" href="task_8hpp_source.html">task.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>coroutine</b></li><li class="navelem"><a href="task_8hpp.html">task.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

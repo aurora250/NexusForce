@@ -38,7 +38,8 @@ public:
      *
      * 实际调用派生类的to_hash()方法
      */
-    NEFORCE_NODISCARD constexpr size_t to_ihash() const noexcept(noexcept(derived().to_hash())) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr size_t to_ihash() const noexcept(noexcept(static_cast<const U&>(*this).to_hash())) {
         return derived().to_hash();
     }
 };
@@ -89,7 +90,9 @@ public:
      *
      * 调用派生类实现的operator ==进行相等性判断。
      */
-    NEFORCE_NODISCARD constexpr bool operator==(const T& rhs) const noexcept(noexcept(derived().equal_to(rhs))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator==(const T& rhs) const
+            noexcept(noexcept(static_cast<const U&>(*this).equal_to(rhs))) {
         return derived().equal_to(rhs);
     }
 
@@ -100,7 +103,9 @@ public:
      *
      * 基于operator ==的结果取反得到不等比较结果。
      */
-    NEFORCE_NODISCARD constexpr bool operator!=(const T& rhs) const noexcept(noexcept(!(derived().equal_to(rhs)))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator!=(const T& rhs) const
+            noexcept(noexcept(!(static_cast<const U&>(*this).equal_to(rhs)))) {
         return !(derived().equal_to(rhs));
     }
 
@@ -111,7 +116,9 @@ public:
      *
      * 调用派生类实现的operator <进行小于比较。
      */
-    NEFORCE_NODISCARD constexpr bool operator<(const T& rhs) const noexcept(noexcept(derived().less_than(rhs))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator<(const T& rhs) const
+            noexcept(noexcept(static_cast<const U&>(*this).less_than(rhs))) {
         return derived().less_than(rhs);
     }
 
@@ -122,7 +129,9 @@ public:
      *
      * 通过交换操作数并调用operator <来实现大于比较。
      */
-    NEFORCE_NODISCARD constexpr bool operator>(const T& rhs) const noexcept(noexcept(rhs.less_than(derived()))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator>(const T& rhs) const
+            noexcept(noexcept(rhs.less_than(static_cast<const U&>(*this)))) {
         return rhs.less_than(derived());
     }
 
@@ -133,7 +142,9 @@ public:
      *
      * 通过取反operator >的结果实现小于等于比较。
      */
-    NEFORCE_NODISCARD constexpr bool operator<=(const T& rhs) const noexcept(noexcept(!(rhs.less_than(derived())))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator<=(const T& rhs) const
+            noexcept(noexcept(!(rhs.less_than(static_cast<const U&>(*this))))) {
         return !(rhs.less_than(derived()));
     }
 
@@ -144,7 +155,9 @@ public:
      *
      * 通过取反operator <的结果实现大于等于比较。
      */
-    NEFORCE_NODISCARD constexpr bool operator>=(const T& rhs) const noexcept(noexcept(!(derived().less_than(rhs)))) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool operator>=(const T& rhs) const
+            noexcept(noexcept(!(static_cast<const U&>(*this).less_than(rhs)))) {
         return !(derived().less_than(rhs));
     }
 };

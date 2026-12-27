@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___async_i_o" kind="group">
+    <compoundname>AsyncIO</compoundname>
+    <title>异步I/O</title>
+    <innerclass refid="classneforce_1_1registered__buffer" prot="public">neforce::registered_buffer</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___async_i_o_1gae3441fc95301f4154cc9a5bce8440369" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>task&lt; result&lt; int &gt; &gt;</type>
+        <definition>task&lt; result&lt; int &gt; &gt; neforce::watch_process</definition>
+        <argsstring>(process &amp;proc, const milliseconds interval=milliseconds(30))</argsstring>
+        <name>watch_process</name>
+        <qualifiedname>neforce::watch_process</qualifiedname>
+        <param>
+          <type><ref refid="classprocess" kindref="compound">process</ref> &amp;</type>
+          <declname>proc</declname>
+        </param>
+        <param>
+          <type>const milliseconds</type>
+          <declname>interval</declname>
+          <defval>milliseconds(30)</defval>
+        </param>
+        <briefdescription>
+<para>等待进程退出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>proc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>进程对象 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>interval</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>轮询间隔 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>退出码，或取消/等待错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/process.hpp" line="35" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/process.hpp" bodystart="35" bodyend="47"/>
+        <references refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</references>
+        <references refid="group___coroutine_1ga5b502fbd006456122224f24861c3b4e3" compoundref="timer_8hpp" startline="153" endline="153">neforce::sleep_for</references>
+        <references refid="group___async_i_o_1gae3441fc95301f4154cc9a5bce8440369" compoundref="async_2io_2process_8hpp" startline="35" endline="47">neforce::watch_process</references>
+        <referencedby refid="group___async_i_o_1gae3441fc95301f4154cc9a5bce8440369" compoundref="async_2io_2process_8hpp" startline="35" endline="47">neforce::watch_process</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>异步 I/O 组件 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

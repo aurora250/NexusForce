@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ftp__command" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ftp_command</compoundname>
+    <includes refid="ftp__protocol_8hpp" local="no">ftp_protocol.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ftp__command_1a129ccc45c70a5c5b47bbf59ca4efd1f7" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ftp_command::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>neforce::ftp_command::name</qualifiedname>
+        <briefdescription>
+<para>命令动词 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="182" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1ftp__command_1a3f18fea64c26a146322967aea59e1ddf" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ftp_command::argument</definition>
+        <argsstring></argsstring>
+        <name>argument</name>
+        <qualifiedname>neforce::ftp_command::argument</qualifiedname>
+        <briefdescription>
+<para>空格后的参数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="183" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="183" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1ftp__command_1ad178c828d511cb7311dc6e49758ea84f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ftp__command" kindref="compound">ftp_command</ref></type>
+        <definition>static ftp_command neforce::ftp_command::parse</definition>
+        <argsstring>(string_view line)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::ftp_command::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>line</declname>
+        </param>
+        <briefdescription>
+<para>解析一行命令 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不含 CRLF 的一行 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析后的命令 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structftp__exception" kindref="compound">ftp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>命令为空、动词过长或包含非法字符时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="191" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1ftp__command_1a9def10b073bb8b0beb9f47f19d6c0c55" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::ftp_command::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>neforce::ftp_command::to_string</qualifiedname>
+        <briefdescription>
+<para>序列化为命令行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>含 CRLF 的命令行 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="197" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ftp__command_1a4e6fab8b26535e5065aa17c954c40e3e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ftp_command::is</definition>
+        <argsstring>(string_view command) const noexcept</argsstring>
+        <name>is</name>
+        <qualifiedname>neforce::ftp_command::is</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>command</declname>
+        </param>
+        <briefdescription>
+<para>大小写无关地比较命令动词 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>command</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的动词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>相同返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="204" column="11"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>FTP 控制命令 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::ftp_command</label>
+        <link refid="structneforce_1_1ftp__command"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>argument</edgelabel>
+          <edgelabel>name</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="181" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" bodystart="181" bodyend="205"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ftp__command_1a3f18fea64c26a146322967aea59e1ddf" prot="public" virt="non-virtual"><scope>neforce::ftp_command</scope><name>argument</name></member>
+      <member refid="structneforce_1_1ftp__command_1a4e6fab8b26535e5065aa17c954c40e3e" prot="public" virt="non-virtual"><scope>neforce::ftp_command</scope><name>is</name></member>
+      <member refid="structneforce_1_1ftp__command_1a129ccc45c70a5c5b47bbf59ca4efd1f7" prot="public" virt="non-virtual"><scope>neforce::ftp_command</scope><name>name</name></member>
+      <member refid="structneforce_1_1ftp__command_1ad178c828d511cb7311dc6e49758ea84f" prot="public" virt="non-virtual"><scope>neforce::ftp_command</scope><name>parse</name></member>
+      <member refid="structneforce_1_1ftp__command_1a9def10b073bb8b0beb9f47f19d6c0c55" prot="public" virt="non-virtual"><scope>neforce::ftp_command</scope><name>to_string</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

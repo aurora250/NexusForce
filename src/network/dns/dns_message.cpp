@@ -96,6 +96,9 @@ namespace {
         name.reserve(64);
 
         while (pos < size) {
+            if (!jumped && pos >= limit) {
+                fail_parse("Domain name exceeds RDATA");
+            }
             const uint8_t length = data[pos];
 
             if ((length & 0xC0) == 0xC0) {
@@ -483,6 +486,9 @@ namespace {
                 const uint16_t key_tag = endian::read_be16(data + begin + 16);
                 size_t signer_offset = begin + 18;
                 const string signer = decode_domain_name(data, size, signer_offset, end, allow_compression);
+                if (signer_offset > end) {
+                    fail_parse("SIG signer name exceeds RDATA");
+                }
                 const byte_vector signature(data + signer_offset, data + end);
                 record.data = to_string(type_covered) + " " + to_string(static_cast<uint32_t>(algorithm)) + " " +
                               to_string(static_cast<uint32_t>(labels)) + " " + to_string(original_ttl) + " " +
@@ -569,6 +575,9 @@ namespace {
                 const uint16_t priority = endian::read_be16(data + begin);
                 size_t offset = begin + 2;
                 const string target = decode_domain_name(data, size, offset, end, allow_compression);
+                if (offset > end) {
+                    fail_parse("SVCB target name exceeds RDATA");
+                }
                 const size_t params_begin = offset;
                 validate_svcb_parameters(data, params_begin, end);
                 record.data = to_string(priority) + " " + display_name(target) + " " +

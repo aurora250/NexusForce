@@ -1,4 +1,4 @@
-option(NEXUSFORCE_BUILD_FUZZERS "Build libFuzzer targets for HTTP parsers" OFF)
+option(NEXUSFORCE_BUILD_FUZZERS "Build libFuzzer targets for protocol parsers" OFF)
 if(NEXUSFORCE_BUILD_FUZZERS)
     add_subdirectory(fuzz)
 endif()

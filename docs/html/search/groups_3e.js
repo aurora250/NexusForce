@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['并行算法_0',['并行算法',['../group___parallel_algorithms.html',1,'']]]
+  ['守护进程_0',['守护进程',['../group___daemon.html',1,'']]]
 ];

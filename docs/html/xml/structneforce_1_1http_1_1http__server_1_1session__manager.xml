@@ -1,12 +1,28 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1http__server_1_1session__manager" kind="struct" language="C++" prot="public">
     <compoundname>neforce::http::http_server::session_manager</compoundname>
     <includes refid="http__server_8hpp" local="no">http_server.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structneforce_1_1http_1_1http__server_1_1session__manager_1ac3e3d123bfe7ca7d51bd26ce475ae59e" prot="public" static="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
+        <definition>using neforce::http::http_server::session_manager::session_ptr = shared_ptr&lt;http_session&gt;</definition>
+        <argsstring></argsstring>
+        <name>session_ptr</name>
+        <qualifiedname>neforce::http::http_server::session_manager::session_ptr</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="126" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="126" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a70178892e575617f339b08e0e3569c36" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
-        <definition>unordered_map&lt;string, http_session&gt; neforce::http::http_server::session_manager::sessions_</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a7b9c27795208554aa55c95d70996255b" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, session_ptr &gt;</type>
+        <definition>unordered_map&lt;string, session_ptr&gt; neforce::http::http_server::session_manager::sessions_</definition>
         <argsstring></argsstring>
         <name>sessions_</name>
         <qualifiedname>neforce::http::http_server::session_manager::sessions_</qualifiedname>
@@ -17,22 +33,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="82" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="82" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="128" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="128" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a3cf48125e1b8eef995160a8bc3c15dc0" prot="public" static="no" mutable="yes">
-        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
-        <definition>mutex neforce::http::http_server::session_manager::mutex_</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a394b6b97adf5882d1824be51f4670511" prot="public" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1shared__mutex" kindref="compound">shared_mutex</ref></type>
+        <definition>shared_mutex neforce::http::http_server::session_manager::mutex_</definition>
         <argsstring></argsstring>
         <name>mutex_</name>
         <qualifiedname>neforce::http::http_server::session_manager::mutex_</qualifiedname>
         <briefdescription>
-<para>会话互斥锁 </para>
+<para>会话表锁 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="83" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="83" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="129" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a38abccdcee350101a67e45320b1cc1c8" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::http_server::session_manager::cleanup_mutex_</definition>
+        <argsstring></argsstring>
+        <name>cleanup_mutex_</name>
+        <qualifiedname>neforce::http::http_server::session_manager::cleanup_mutex_</qualifiedname>
+        <briefdescription>
+<para>清理线程锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="130" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="130" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a52a04777d12b29a49f49774dca35f995" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
@@ -47,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="84" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="84" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="131" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1af91270f044c827d373b5793568b50ac7" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -62,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="85" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="85" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="132" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="132" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1ae97d216581262908a51b35884d5a6063" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1thread" kindref="compound">thread</ref></type>
@@ -77,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="86" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="86" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="133" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1ada92643fe88b1b527e72d5d9f0f0785c" prot="public" static="no" mutable="no">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
@@ -85,7 +116,6 @@
         <argsstring></argsstring>
         <name>cleanup_interval_</name>
         <qualifiedname>neforce::http::http_server::session_manager::cleanup_interval_</qualifiedname>
-        <initializer>{300}</initializer>
         <briefdescription>
 <para>清理间隔 </para>
         </briefdescription>
@@ -93,15 +123,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="87" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="87" bodyend="87"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="134" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="134" bodyend="134"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a06ad8975a3583154634435b9f6b94455" prot="public" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::http_server::session_manager::max_sessions_</definition>
         <argsstring></argsstring>
         <name>max_sessions_</name>
         <qualifiedname>neforce::http::http_server::session_manager::max_sessions_</qualifiedname>
-        <initializer>{10000}</initializer>
         <briefdescription>
 <para>最大会话数 </para>
         </briefdescription>
@@ -109,7 +138,54 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="88" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="88" bodyend="88"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="135" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a89d9ebfa1ec003d3a2dbd7cd16696ef0" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::http::http_server::session_manager::max_lifetime_</definition>
+        <argsstring></argsstring>
+        <name>max_lifetime_</name>
+        <qualifiedname>neforce::http::http_server::session_manager::max_lifetime_</qualifiedname>
+        <briefdescription>
+<para>新建会话的默认绝对生命周期 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="136" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="136" bodyend="136"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a597397858a92e79695534ee668282e9a" prot="private" static="no" mutable="no">
+        <type>session_event_handler</type>
+        <definition>session_event_handler neforce::http::http_server::session_manager::event_handler_</definition>
+        <argsstring></argsstring>
+        <name>event_handler_</name>
+        <qualifiedname>neforce::http::http_server::session_manager::event_handler_</qualifiedname>
+        <briefdescription>
+<para>会话事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="182" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a4aefbbc12321984f5552396b17957e66" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::http_server::session_manager::event_mutex_</definition>
+        <argsstring></argsstring>
+        <name>event_mutex_</name>
+        <qualifiedname>neforce::http::http_server::session_manager::event_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="183" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="183" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -125,7 +201,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="90" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="138" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a37fdb591ade7d0071536182f2fba5c48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -139,7 +215,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="91" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="139" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a93619e1c1f24da0dbd838b8561c36fe4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -156,7 +232,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="93" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="141" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a67ed76cfd03ac22bb1f3db0900d1cf53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>session_manager &amp;</type>
@@ -173,7 +249,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="94" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="142" column="25"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1ad9e92ceea52ab83a00077b3d690e7f03" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -190,7 +266,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="96" column="9"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="144" column="9"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1adcccee94459c9f5b67186555ab78e7ed" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>session_manager &amp;</type>
@@ -207,7 +283,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="97" column="25"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="145" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a885899fd173f72b06de76b6309319393" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>session_ptr</type>
+        <definition>session_ptr neforce::http::http_server::session_manager::acquire_session</definition>
+        <argsstring>(const string &amp;session_id, bool create=true)</argsstring>
+        <name>acquire_session</name>
+        <qualifiedname>neforce::http::http_server::session_manager::acquire_session</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>session_id</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>create</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="147" column="21"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a3e61465ebaa9d2638135a5174a3eabd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
@@ -230,12 +329,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="99" column="22"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="148" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a5cad1e5e50f11f8d9bb7ca7f140ca47b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1ae9fd4e799e2b84be5e313a11126a5589" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_server::session_manager::regenerate_session</definition>
+        <argsstring>(http_session &amp;session)</argsstring>
+        <name>regenerate_session</name>
+        <qualifiedname>neforce::http::http_server::session_manager::regenerate_session</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &amp;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="149" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a1077ff2fccad3d74ff859bc2221ba432" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::http_server::session_manager::remove_session</definition>
-        <argsstring>(const string &amp;session_id) noexcept</argsstring>
+        <argsstring>(const string &amp;session_id)</argsstring>
         <name>remove_session</name>
         <qualifiedname>neforce::http::http_server::session_manager::remove_session</qualifiedname>
         <param>
@@ -248,7 +365,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="100" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="150" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a6138a0df84d00e086b78799f2b325739" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -262,7 +379,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="101" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="151" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a9432d644b1ac3edcc52f4c29ef310225" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -280,10 +397,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="102" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="152" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a37c566103eb23787e26b7d403a129c9b" prot="public" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::http_server::session_manager::session_count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>session_count</name>
@@ -294,7 +411,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="104" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="154" column="16"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1aca366c05ff9d333351a3ac58dbaeb527" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -312,7 +429,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="105" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="155" column="14"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a42df9aab76887e2e07250a3a6a59b122" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -321,7 +438,7 @@
         <name>set_max_sessions</name>
         <qualifiedname>neforce::http::http_server::session_manager::set_max_sessions</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>max</declname>
         </param>
         <briefdescription>
@@ -330,7 +447,135 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="106" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="156" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a7c668ac8e1bc484c67b54c943945cdfe" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server::session_manager::set_default_max_lifetime</definition>
+        <argsstring>(seconds lifetime) noexcept</argsstring>
+        <name>set_default_max_lifetime</name>
+        <qualifiedname>neforce::http::http_server::session_manager::set_default_max_lifetime</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>lifetime</declname>
+        </param>
+        <briefdescription>
+<para>设置新建会话的默认绝对生命周期 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lifetime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>生命周期，0 表示不限制 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="162" column="14"/>
+        <references refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a7c668ac8e1bc484c67b54c943945cdfe">set_default_max_lifetime</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a7c668ac8e1bc484c67b54c943945cdfe">set_default_max_lifetime</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a101cc30263d6847e4e48e433b3f1c45f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server::session_manager::set_event_handler</definition>
+        <argsstring>(session_event_handler handler)</argsstring>
+        <name>set_event_handler</name>
+        <qualifiedname>neforce::http::http_server::session_manager::set_event_handler</qualifiedname>
+        <param>
+          <type>session_event_handler</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>设置会话事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调，为空表示关闭事件通知 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="168" column="14"/>
+        <references refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a101cc30263d6847e4e48e433b3f1c45f">set_event_handler</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a101cc30263d6847e4e48e433b3f1c45f">set_event_handler</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a344bd1a02436bd84bac0c2775d75db09" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>session_event_handler</type>
+        <definition>session_event_handler neforce::http::http_server::session_manager::event_handler</definition>
+        <argsstring>() const</argsstring>
+        <name>event_handler</name>
+        <qualifiedname>neforce::http::http_server::session_manager::event_handler</qualifiedname>
+        <briefdescription>
+<para>获取当前会话事件回调的副本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>回调副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="174" column="32"/>
+        <references refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a344bd1a02436bd84bac0c2775d75db09">event_handler</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a344bd1a02436bd84bac0c2775d75db09">event_handler</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1a856826ea8418f73169c369614cb9f8ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server::session_manager::cleanup_expired_sessions_now</definition>
+        <argsstring>()</argsstring>
+        <name>cleanup_expired_sessions_now</name>
+        <qualifiedname>neforce::http::http_server::session_manager::cleanup_expired_sessions_now</qualifiedname>
+        <briefdescription>
+<para>立即清理一次过期会话 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="179" column="14"/>
+        <references refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a856826ea8418f73169c369614cb9f8ea">cleanup_expired_sessions_now</references>
+        <referencedby refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a856826ea8418f73169c369614cb9f8ea">cleanup_expired_sessions_now</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__server_1_1session__manager_1abcb769b45698f5b5f6eba09b451ff7fd" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_server::session_manager::emit_event</definition>
+        <argsstring>(session_event_type type, const string &amp;session_id, const string &amp;reason={}) const</argsstring>
+        <name>emit_event</name>
+        <qualifiedname>neforce::http::http_server::session_manager::emit_event</qualifiedname>
+        <param>
+          <type>session_event_type</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>session_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>reason</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="185" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -340,15 +585,15 @@
 <para>管理所有HTTP会话，包括创建、查找、删除和过期清理。 </para>
     </detaileddescription>
     <collaborationgraph>
-      <node id="5">
+      <node id="6">
         <label>neforce::atomic&lt; bool &gt;</label>
         <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
       </node>
-      <node id="4">
+      <node id="5">
         <label>neforce::condition_variable</label>
         <link refid="classneforce_1_1condition__variable"/>
       </node>
-      <node id="7">
+      <node id="8">
         <label>neforce::duration&lt; int64_t &gt;</label>
         <link refid="structneforce_1_1duration"/>
       </node>
@@ -362,51 +607,71 @@
           <edgelabel>mutex_</edgelabel>
         </childnode>
         <childnode refid="4" relation="usage">
-          <edgelabel>cv_</edgelabel>
+          <edgelabel>cleanup_mutex_</edgelabel>
         </childnode>
         <childnode refid="5" relation="usage">
-          <edgelabel>cleanup_running_</edgelabel>
+          <edgelabel>cv_</edgelabel>
         </childnode>
         <childnode refid="6" relation="usage">
-          <edgelabel>cleanup_thread_</edgelabel>
+          <edgelabel>cleanup_running_</edgelabel>
         </childnode>
         <childnode refid="7" relation="usage">
+          <edgelabel>cleanup_thread_</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
           <edgelabel>cleanup_interval_</edgelabel>
+          <edgelabel>max_lifetime_</edgelabel>
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>neforce::mutex</label>
         <link refid="classneforce_1_1mutex"/>
       </node>
-      <node id="6">
+      <node id="3">
+        <label>neforce::shared_mutex</label>
+        <link refid="classneforce_1_1shared__mutex"/>
+      </node>
+      <node id="7">
         <label>neforce::thread</label>
         <link refid="classneforce_1_1thread"/>
       </node>
       <node id="2">
-        <label>neforce::unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::http::http_session &gt;</label>
+        <label>neforce::unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::shared_ptr&lt; http_session &gt; &gt;</label>
         <link refid="classneforce_1_1unordered__map"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="81" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="81" bodyend="107"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" line="125" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server.hpp" bodystart="125" bodyend="186"/>
     <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a885899fd173f72b06de76b6309319393" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>acquire_session</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a6138a0df84d00e086b78799f2b325739" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_expired_sessions</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a856826ea8418f73169c369614cb9f8ea" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_expired_sessions_now</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1ada92643fe88b1b527e72d5d9f0f0785c" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_interval_</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a38abccdcee350101a67e45320b1cc1c8" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_mutex_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1af91270f044c827d373b5793568b50ac7" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_running_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1ae97d216581262908a51b35884d5a6063" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cleanup_thread_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a52a04777d12b29a49f49774dca35f995" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>cv_</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1abcb769b45698f5b5f6eba09b451ff7fd" prot="private" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>emit_event</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a344bd1a02436bd84bac0c2775d75db09" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>event_handler</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a597397858a92e79695534ee668282e9a" prot="private" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>event_handler_</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a4aefbbc12321984f5552396b17957e66" prot="private" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>event_mutex_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a3e61465ebaa9d2638135a5174a3eabd3" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>get_session</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a89d9ebfa1ec003d3a2dbd7cd16696ef0" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>max_lifetime_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a06ad8975a3583154634435b9f6b94455" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>max_sessions_</name></member>
-      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a3cf48125e1b8eef995160a8bc3c15dc0" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>mutex_</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a394b6b97adf5882d1824be51f4670511" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>mutex_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a67ed76cfd03ac22bb1f3db0900d1cf53" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>operator=</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1adcccee94459c9f5b67186555ab78e7ed" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>operator=</name></member>
-      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a5cad1e5e50f11f8d9bb7ca7f140ca47b" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>remove_session</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1ae9fd4e799e2b84be5e313a11126a5589" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>regenerate_session</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a1077ff2fccad3d74ff859bc2221ba432" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>remove_session</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a37c566103eb23787e26b7d403a129c9b" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_count</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a9432d644b1ac3edcc52f4c29ef310225" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_exists</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1aead082326d8a04161a803a6cef36f464" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_manager</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a93619e1c1f24da0dbd838b8561c36fe4" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_manager</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1ad9e92ceea52ab83a00077b3d690e7f03" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_manager</name></member>
-      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a70178892e575617f339b08e0e3569c36" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>sessions_</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1ac3e3d123bfe7ca7d51bd26ce475ae59e" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>session_ptr</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a7b9c27795208554aa55c95d70996255b" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>sessions_</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1aca366c05ff9d333351a3ac58dbaeb527" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>set_cleanup_interval</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a7c668ac8e1bc484c67b54c943945cdfe" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>set_default_max_lifetime</name></member>
+      <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a101cc30263d6847e4e48e433b3f1c45f" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>set_event_handler</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a42df9aab76887e2e07250a3a6a59b122" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>set_max_sessions</name></member>
       <member refid="structneforce_1_1http_1_1http__server_1_1session__manager_1a37fdb591ade7d0071536182f2fba5c48" prot="public" virt="non-virtual"><scope>neforce::http::http_server::session_manager</scope><name>~session_manager</name></member>
     </listofallmembers>

@@ -1,0 +1,529 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1thread__pool_1_1timer__scheduler" kind="class" language="C++" prot="public">
+    <compoundname>neforce::thread_pool::timer_scheduler</compoundname>
+    <includes refid="thread__pool_8hpp" local="no">thread_pool.hpp</includes>
+    <innerclass refid="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task" prot="private">neforce::thread_pool::timer_scheduler::scheduled_task</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a102088761c675afd804f3975bc5736fc" prot="public" static="no">
+        <type><ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref></type>
+        <definition>using neforce::thread_pool::timer_scheduler::clock_type = steady_clock</definition>
+        <argsstring></argsstring>
+        <name>clock_type</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::clock_type</qualifiedname>
+        <briefdescription>
+<para>时钟类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="386" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="386" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1_1timer__scheduler_1aaebf606d65bbefbf36b1eb29699ae016" prot="public" static="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">clock_type::time_point</ref></type>
+        <definition>using neforce::thread_pool::timer_scheduler::time_point = clock_type::time_point</definition>
+        <argsstring></argsstring>
+        <name>time_point</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::time_point</qualifiedname>
+        <briefdescription>
+<para>时间点类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="387" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="387" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1_1timer__scheduler_1af9b25c80b760040adeea6ebdaefbc03b" prot="public" static="no">
+        <type><ref refid="structneforce_1_1steady__clock_1ada904e5c4376b5d153ad18c53d85b563" kindref="member">clock_type::duration</ref></type>
+        <definition>using neforce::thread_pool::timer_scheduler::duration = clock_type::duration</definition>
+        <argsstring></argsstring>
+        <name>duration</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::duration</qualifiedname>
+        <briefdescription>
+<para>时长类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="388" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="388" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" prot="public" static="no">
+        <type><ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">heap_timer::token</ref></type>
+        <definition>using neforce::thread_pool::timer_scheduler::token = heap_timer::token</definition>
+        <argsstring></argsstring>
+        <name>token</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::token</qualifiedname>
+        <briefdescription>
+<para>任务标识符类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="389" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="389" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a58cdbb43caaeaf20b3b0aacaaf847490" prot="public" static="no">
+        <type>function&lt; void()&gt;</type>
+        <definition>using neforce::thread_pool::timer_scheduler::handler_type = function&lt;void()&gt;</definition>
+        <argsstring></argsstring>
+        <name>handler_type</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::handler_type</qualifiedname>
+        <briefdescription>
+<para>回调函数类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="390" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="390" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1ac437d9f6d792b18d2dc3bdf6a73a4b52" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1heap__timer" kindref="compound">heap_timer</ref></type>
+        <definition>heap_timer neforce::thread_pool::timer_scheduler::queue_</definition>
+        <argsstring></argsstring>
+        <name>queue_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::queue_</qualifiedname>
+        <briefdescription>
+<para>定时器容器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="461" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="461" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1aea9c5fb2980db8cbfe5ceec6e05a66a3" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" kindref="member">token</ref>, scheduled_task &gt;</type>
+        <definition>flat_unordered_map&lt;token, scheduled_task&gt; neforce::thread_pool::timer_scheduler::tasks_</definition>
+        <argsstring></argsstring>
+        <name>tasks_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::tasks_</qualifiedname>
+        <briefdescription>
+<para>标识符到任务的映射 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="462" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="462" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1aa02f4cb4dc403bae04e502cdda9f3789" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread" kindref="compound">thread</ref></type>
+        <definition>thread neforce::thread_pool::timer_scheduler::worker_</definition>
+        <argsstring></argsstring>
+        <name>worker_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::worker_</qualifiedname>
+        <briefdescription>
+<para>调度线程 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="463" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="463" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a7a37eabc86e33684de4dfdb3e5e60c53" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1af9b25c80b760040adeea6ebdaefbc03b" kindref="member">duration</ref></type>
+        <definition>duration neforce::thread_pool::timer_scheduler::spin_window_</definition>
+        <argsstring></argsstring>
+        <name>spin_window_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::spin_window_</qualifiedname>
+        <briefdescription>
+<para>到期前自旋守时窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="464" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="464" bodyend="464"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a325f7a03e072792f16f892e4958d3264" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::thread_pool::timer_scheduler::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::mutex_</qualifiedname>
+        <briefdescription>
+<para>互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="465" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="465" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1afd7e3fdfd83c7c5d0b2752dfdfce3ae9" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
+        <definition>condition_variable neforce::thread_pool::timer_scheduler::cv_</definition>
+        <argsstring></argsstring>
+        <name>cv_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::cv_</qualifiedname>
+        <briefdescription>
+<para>条件变量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="466" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="466" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1thread__pool_1_1timer__scheduler_1ab49ed6d4badcda3046466072598caca0" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::thread_pool::timer_scheduler::stopped_</definition>
+        <argsstring></argsstring>
+        <name>stopped_</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::stopped_</qualifiedname>
+        <briefdescription>
+<para>停止标志 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="467" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="467" bodyend="467"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a39b85e75ccc6f31f8e29adf64017f74d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::thread_pool::timer_scheduler::timer_scheduler</definition>
+        <argsstring>()</argsstring>
+        <name>timer_scheduler</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::timer_scheduler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="392" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1abefa1af6a9a2c29c3490302206337041" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::thread_pool::timer_scheduler::~timer_scheduler</definition>
+        <argsstring>()</argsstring>
+        <name>~timer_scheduler</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::~timer_scheduler</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="393" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a0e1b65e1e1e230feb4833c7c008011de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::thread_pool::timer_scheduler::timer_scheduler</definition>
+        <argsstring>(const timer_scheduler &amp;)=delete</argsstring>
+        <name>timer_scheduler</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::timer_scheduler</qualifiedname>
+        <param>
+          <type>const timer_scheduler &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="395" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1ac5ce33c6ac14f2ad97e1b1ec3a54ba07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>timer_scheduler &amp;</type>
+        <definition>timer_scheduler &amp; neforce::thread_pool::timer_scheduler::operator=</definition>
+        <argsstring>(const timer_scheduler &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::operator=</qualifiedname>
+        <param>
+          <type>const timer_scheduler &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="396" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a8937ef34444792bbb0069e576ef03b6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::thread_pool::timer_scheduler::timer_scheduler</definition>
+        <argsstring>(timer_scheduler &amp;&amp;)=delete</argsstring>
+        <name>timer_scheduler</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::timer_scheduler</qualifiedname>
+        <param>
+          <type>timer_scheduler &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="397" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a2ee38b58191c430cf4c79c3862c45d4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>timer_scheduler &amp;</type>
+        <definition>timer_scheduler &amp; neforce::thread_pool::timer_scheduler::operator=</definition>
+        <argsstring>(timer_scheduler &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::operator=</qualifiedname>
+        <param>
+          <type>timer_scheduler &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="398" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a154a9148219391c5446b2adf9acf64f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::timer_scheduler::stop</definition>
+        <argsstring>()</argsstring>
+        <name>stop</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::stop</qualifiedname>
+        <briefdescription>
+<para>停止调度线程并等待其结束 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="403" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1abc313f6cde1becd367f452d57e2d0667" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::timer_scheduler::set_spin_window</definition>
+        <argsstring>(duration window) noexcept</argsstring>
+        <name>set_spin_window</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::set_spin_window</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1af9b25c80b760040adeea6ebdaefbc03b" kindref="member">duration</ref></type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>设置到期前自旋守时窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>window</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>窗口长度，设为 0 表示关闭 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="409" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="409" bodyend="409"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1aab4909f3b14e736e643254ea95b9a91c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1af9b25c80b760040adeea6ebdaefbc03b" kindref="member">duration</ref></type>
+        <definition>duration neforce::thread_pool::timer_scheduler::spin_window</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>spin_window</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::spin_window</qualifiedname>
+        <briefdescription>
+<para>查询到期前自旋守时窗口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前窗口长度 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="415" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="415" bodyend="415"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a6bf4c44770e703dcdac5bf53be919890" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" kindref="member">token</ref></type>
+        <definition>token neforce::thread_pool::timer_scheduler::add_task</definition>
+        <argsstring>(time_point expire, handler_type &amp;&amp;handler)</argsstring>
+        <name>add_task</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::add_task</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aaebf606d65bbefbf36b1eb29699ae016" kindref="member">time_point</ref></type>
+          <declname>expire</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a58cdbb43caaeaf20b3b0aacaaf847490" kindref="member">handler_type</ref> &amp;&amp;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>添加定时任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>expire</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务到期时间点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务回调函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务标识符，可用于取消任务 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="423" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a733f763bec258ba6be3ec6a473efe467" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::timer_scheduler::cancel</definition>
+        <argsstring>(token id)</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::cancel</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" kindref="member">token</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>取消定时任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务标识符 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功标记取消返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>若任务已到期并正在执行，会等待该回调结束 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="431" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a8191020dafbf0d73683bce0786f3e70b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::timer_scheduler::cancel_all</definition>
+        <argsstring>()</argsstring>
+        <name>cancel_all</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::cancel_all</qualifiedname>
+        <briefdescription>
+<para>取消所有定时任务 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="436" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1aaf1e153c7f3dc5d8ba950ab0932251df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::thread_pool::timer_scheduler::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::size</qualifiedname>
+        <briefdescription>
+<para>获取当前待处理的任务数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="441" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a3998ff4408871ed8e729e05b6f8eafec" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::thread_pool::timer_scheduler::is_pending</definition>
+        <argsstring>(token id) const</argsstring>
+        <name>is_pending</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::is_pending</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" kindref="member">token</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>检查任务是否仍在等待执行 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="446" column="15"/>
+        <references refid="group___coroutine_1ggab73164e20082f882cc5335ef5d197fa4a38881e0a24039dc2621e1d6f86cb71f7" compoundref="frame_8hpp" startline="39">cancelled</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1thread__pool_1_1timer__scheduler_1a6183ffbbd3ffc96fc2e502c2a175ac3f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::thread_pool::timer_scheduler::run</definition>
+        <argsstring>()</argsstring>
+        <name>run</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::run</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="459" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>线程池内的定时调度服务 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="384" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="384" bodyend="468"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a6bf4c44770e703dcdac5bf53be919890" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>add_task</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a733f763bec258ba6be3ec6a473efe467" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>cancel</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a8191020dafbf0d73683bce0786f3e70b" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>cancel_all</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a102088761c675afd804f3975bc5736fc" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>clock_type</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1afd7e3fdfd83c7c5d0b2752dfdfce3ae9" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>cv_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1af9b25c80b760040adeea6ebdaefbc03b" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>duration</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a58cdbb43caaeaf20b3b0aacaaf847490" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>handler_type</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a3998ff4408871ed8e729e05b6f8eafec" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>is_pending</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a325f7a03e072792f16f892e4958d3264" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1ac5ce33c6ac14f2ad97e1b1ec3a54ba07" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a2ee38b58191c430cf4c79c3862c45d4d" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1ac437d9f6d792b18d2dc3bdf6a73a4b52" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>queue_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a6183ffbbd3ffc96fc2e502c2a175ac3f" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>run</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1abc313f6cde1becd367f452d57e2d0667" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>set_spin_window</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aaf1e153c7f3dc5d8ba950ab0932251df" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>size</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aab4909f3b14e736e643254ea95b9a91c" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>spin_window</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a7a37eabc86e33684de4dfdb3e5e60c53" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>spin_window_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a154a9148219391c5446b2adf9acf64f7" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>stop</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1ab49ed6d4badcda3046466072598caca0" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>stopped_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aea9c5fb2980db8cbfe5ceec6e05a66a3" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>tasks_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aaebf606d65bbefbf36b1eb29699ae016" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>time_point</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a39b85e75ccc6f31f8e29adf64017f74d" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>timer_scheduler</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a0e1b65e1e1e230feb4833c7c008011de" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>timer_scheduler</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a8937ef34444792bbb0069e576ef03b6a" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>timer_scheduler</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a739be4cfefd1cd966ee42e622c826034" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>token</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1aa02f4cb4dc403bae04e502cdda9f3789" prot="private" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>worker_</name></member>
+      <member refid="classneforce_1_1thread__pool_1_1timer__scheduler_1abefa1af6a9a2c29c3490302206337041" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler</scope><name>~timer_scheduler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

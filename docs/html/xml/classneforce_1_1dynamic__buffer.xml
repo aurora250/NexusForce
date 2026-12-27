@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1dynamic__buffer" kind="class" language="C++" prot="public">
     <compoundname>neforce::dynamic_buffer</compoundname>
     <includes refid="buffer_8hpp" local="no">buffer.hpp</includes>
@@ -17,15 +17,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="230" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="230" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="218" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="218" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1dynamic__buffer_1a5a0f32e163f4742af635c3c0f2a83fbc" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::dynamic_buffer::write_pos_</definition>
         <argsstring></argsstring>
         <name>write_pos_</name>
         <qualifiedname>neforce::dynamic_buffer::write_pos_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>当前写入位置 </para>
         </briefdescription>
@@ -33,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="231" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="231" bodyend="231"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="219" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="219" bodyend="219"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -44,7 +43,7 @@
         <name>prepare</name>
         <qualifiedname>neforce::dynamic_buffer::prepare</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>n</declname>
         </param>
         <briefdescription>
@@ -63,23 +62,22 @@
 <simplesect kind="return"><para>可写的缓冲区序列</para>
 </simplesect>
 保证返回的缓冲区至少 n 字节可用。若内部空间不足则自动扩容。 返回的 <ref refid="classneforce_1_1mutable__buffers" kindref="compound">mutable_buffers</ref> 指向内部存储，在下次 prepare 或对象析构前有效。</para>
-<para><simplesect kind="note"><para>多次 prepare 不重叠——每次 prepare 返回的缓冲区基于当前 write_pos_。 </para>
+<para><simplesect kind="note"><para>多次 prepare 不重叠 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="244" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="244" bodyend="249"/>
-        <referencedby refid="classneforce_1_1async__stream_1a469997cca6e819b2312d6c87d9a48af1" compoundref="async__stream_8hpp" startline="204" endline="212">neforce::async_stream::async_read</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="232" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="232" bodyend="237"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1ad5dc89cecb033895510cb919612c94e6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1a2684501e57d12e854407318ce928f7c2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::dynamic_buffer::commit</definition>
-        <argsstring>(size_t n)</argsstring>
+        <argsstring>(size_t n) noexcept</argsstring>
         <name>commit</name>
         <qualifiedname>neforce::dynamic_buffer::commit</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>n</declname>
         </param>
         <briefdescription>
@@ -91,28 +89,26 @@
 <parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>已写入的字节数</para>
+<para>已写入的字节数 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将 write_pos_ 前移 n 字节，使已写入数据可通过 <ref refid="classneforce_1_1dynamic__buffer_1a92a93d60603ace6c59a0e074eb840059" kindref="member">data()</ref>/size() 访问。 必须在 <ref refid="classneforce_1_1dynamic__buffer_1a76a05dab3e887dde4c13ad43110f8455" kindref="member">prepare()</ref> 返回的缓冲区被填充后调用。</para>
-<para><simplesect kind="note"><para>commit 在 prepare 之后调用，通常由 I/O 完成回调触发。 </para>
+<simplesect kind="note"><para>commit 在 prepare 之后调用，通常由 I/O 完成回调触发。 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="260" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="260" bodyend="260"/>
-        <referencedby refid="classneforce_1_1async__stream_1a469997cca6e819b2312d6c87d9a48af1" compoundref="async__stream_8hpp" startline="204" endline="212">neforce::async_stream::async_read</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="244" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="244" bodyend="244"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1adf92915f3469913b2562f87bd4584d73" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1a045e132b9987f1b67256cae96c5047e9" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::dynamic_buffer::consume</definition>
-        <argsstring>(size_t n)</argsstring>
+        <argsstring>(size_t n) noexcept</argsstring>
         <name>consume</name>
         <qualifiedname>neforce::dynamic_buffer::consume</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>n</declname>
         </param>
         <briefdescription>
@@ -124,19 +120,19 @@
 <parametername>n</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>已消费的字节数</para>
+<para>已消费的字节数 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-将剩余未消费的数据移到缓冲区开头，释放已消费的空间供后续写入。 通常在处理完部分数据后调用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="269" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="269" bodyend="277"/>
-        <references refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="169" endline="189">neforce::memory_move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="250" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="250" bodyend="258"/>
+        <references refid="group___memory_functions_1gaff8a4e50848006da9520683f2cdfc2b2" compoundref="memory_2memory_8hpp" startline="243" endline="266">neforce::memory_move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1ab58f5c16cca8f53a1cdb3975bbef8bb5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::dynamic_buffer::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -151,7 +147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="283" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="283" bodyend="283"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="264" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="264" bodyend="264"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1a95dcea8e4f9f2b22f76970b43b52d865" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const char *</type>
@@ -169,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="289" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="289" bodyend="289"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="270" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="270" bodyend="270"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1a92a93d60603ace6c59a0e074eb840059" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>char *</type>
@@ -187,10 +183,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="295" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="295" bodyend="295"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="276" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="276" bodyend="276"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1abbb22fc7a6d36fed30c13a71d9a1ed95" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::dynamic_buffer::capacity</definition>
         <argsstring>() const noexcept</argsstring>
         <name>capacity</name>
@@ -205,10 +201,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="301" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="301" bodyend="301"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="282" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="282" bodyend="282"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1dynamic__buffer_1a5d2a6219852d5de979bb6b2d18698db4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::dynamic_buffer::max_size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>max_size</name>
@@ -223,31 +219,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="307" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="307" bodyend="307"/>
-        <references refid="classneforce_1_1numeric__traits_1a3a4cc2bdbf7e98a487d29367781db135" compoundref="numeric__traits_8hpp" startline="153" endline="153">neforce::numeric_traits&lt; T, Dummy &gt;::max</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="288" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="288" bodyend="288"/>
+        <references refid="classneforce_1_1numeric__traits_1a3a4cc2bdbf7e98a487d29367781db135" compoundref="numeric__traits_8hpp" startline="155" endline="155">neforce::numeric_traits&lt; T, Dummy &gt;::max</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>自适应扩容的动态缓冲区 </para>
     </briefdescription>
     <detaileddescription>
-<para>适用于异步读取场景：prepare() 获取可写区域，commit() 标记已填充， <ref refid="classneforce_1_1dynamic__buffer_1adf92915f3469913b2562f87bd4584d73" kindref="member">consume()</ref> 移除已处理数据。内部自动扩容。</para>
-<para>使用示例： <programlisting><codeline><highlight class="normal">dynamic_buffer<sp/>buf;</highlight></codeline>
+<para><programlisting><codeline><highlight class="normal">dynamic_buffer<sp/>buf;</highlight></codeline>
 <codeline><highlight class="normal">sock.async_read(ctx,<sp/>buf.prepare(1024),<sp/>[&amp;](error_code<sp/>ec,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>n)<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>buf.commit(n);</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>process(buf.data(),<sp/>buf.size());</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>buf.consume(processed);</highlight></codeline>
 <codeline><highlight class="normal">});</highlight></codeline>
-</programlisting></para>
-<para><simplesect kind="note"><para>prepare/commit/consume 操作不保证线程安全，调用者负责同步。 </para>
-</simplesect>
-</para>
+</programlisting> </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="228" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="228" bodyend="308"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" line="216" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/buffer.hpp" bodystart="216" bodyend="289"/>
     <listofallmembers>
       <member refid="classneforce_1_1dynamic__buffer_1abbb22fc7a6d36fed30c13a71d9a1ed95" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>capacity</name></member>
-      <member refid="classneforce_1_1dynamic__buffer_1ad5dc89cecb033895510cb919612c94e6" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>commit</name></member>
-      <member refid="classneforce_1_1dynamic__buffer_1adf92915f3469913b2562f87bd4584d73" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>consume</name></member>
+      <member refid="classneforce_1_1dynamic__buffer_1a2684501e57d12e854407318ce928f7c2" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>commit</name></member>
+      <member refid="classneforce_1_1dynamic__buffer_1a045e132b9987f1b67256cae96c5047e9" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>consume</name></member>
       <member refid="classneforce_1_1dynamic__buffer_1a95dcea8e4f9f2b22f76970b43b52d865" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>data</name></member>
       <member refid="classneforce_1_1dynamic__buffer_1a92a93d60603ace6c59a0e074eb840059" prot="public" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>data</name></member>
       <member refid="classneforce_1_1dynamic__buffer_1a995f6f2f8ffda469a795ab7527825dae" prot="private" virt="non-virtual"><scope>neforce::dynamic_buffer</scope><name>data_</name></member>

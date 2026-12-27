@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1mta__sts__http__response" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::mta_sts_http_response</compoundname>
+    <includes refid="smtp__transport__policy_8hpp" local="no">smtp_transport_policy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1mta__sts__http__response_1a59d891fe82c43a2d0ff1a8e6f3350887" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int neforce::mta_sts_http_response::status_code</definition>
+        <argsstring></argsstring>
+        <name>status_code</name>
+        <qualifiedname>neforce::mta_sts_http_response::status_code</qualifiedname>
+        <briefdescription>
+<para>HTTP 状态码，传输失败时为 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="74" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="74" bodyend="74"/>
+        <referencedby refid="structneforce_1_1mta__sts__http__response_1a79f9aec0fbb9dd1c92b47e2229ec6e03" compoundref="smtp__transport__policy_8hpp" startline="83" endline="83">has_response</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1mta__sts__http__response_1ae0fee546607d26efe21d38ca5910f018" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mta_sts_http_response::body</definition>
+        <argsstring></argsstring>
+        <name>body</name>
+        <qualifiedname>neforce::mta_sts_http_response::body</qualifiedname>
+        <briefdescription>
+<para>响应正文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="75" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1mta__sts__http__response_1a8f659add37d9c264f9446c5ea0bf71b9" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mta_sts_http_response::location</definition>
+        <argsstring></argsstring>
+        <name>location</name>
+        <qualifiedname>neforce::mta_sts_http_response::location</qualifiedname>
+        <briefdescription>
+<para>Location 响应头，仅在 3xx 时有意义 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="76" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1mta__sts__http__response_1a9e2b3d4663b5a575b8f0b593fd7459b8" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mta_sts_http_response::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>neforce::mta_sts_http_response::error</qualifiedname>
+        <briefdescription>
+<para>传输错误描述，空表示请求已得到 HTTP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="77" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="77" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1mta__sts__http__response_1a79f9aec0fbb9dd1c92b47e2229ec6e03" compoundref="smtp__transport__policy_8hpp" startline="83" endline="83">has_response</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1mta__sts__http__response_1a79f9aec0fbb9dd1c92b47e2229ec6e03" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::mta_sts_http_response::has_response</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_response</name>
+        <qualifiedname>neforce::mta_sts_http_response::has_response</qualifiedname>
+        <briefdescription>
+<para>判断是否得到了可用的 HTTP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>无传输错误且状态码非 0 时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="83" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="83" bodyend="83"/>
+        <references refid="structneforce_1_1mta__sts__http__response_1a9e2b3d4663b5a575b8f0b593fd7459b8" compoundref="smtp__transport__policy_8hpp" startline="77">error</references>
+        <references refid="structneforce_1_1mta__sts__http__response_1a59d891fe82c43a2d0ff1a8e6f3350887" compoundref="smtp__transport__policy_8hpp" startline="74" endline="74">status_code</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>注入式 HTTP 结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="1">
+        <label>neforce::mta_sts_http_response</label>
+        <link refid="structneforce_1_1mta__sts__http__response"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>body</edgelabel>
+          <edgelabel>error</edgelabel>
+          <edgelabel>location</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="73" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="73" bodyend="84"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1mta__sts__http__response_1ae0fee546607d26efe21d38ca5910f018" prot="public" virt="non-virtual"><scope>neforce::mta_sts_http_response</scope><name>body</name></member>
+      <member refid="structneforce_1_1mta__sts__http__response_1a9e2b3d4663b5a575b8f0b593fd7459b8" prot="public" virt="non-virtual"><scope>neforce::mta_sts_http_response</scope><name>error</name></member>
+      <member refid="structneforce_1_1mta__sts__http__response_1a79f9aec0fbb9dd1c92b47e2229ec6e03" prot="public" virt="non-virtual"><scope>neforce::mta_sts_http_response</scope><name>has_response</name></member>
+      <member refid="structneforce_1_1mta__sts__http__response_1a8f659add37d9c264f9446c5ea0bf71b9" prot="public" virt="non-virtual"><scope>neforce::mta_sts_http_response</scope><name>location</name></member>
+      <member refid="structneforce_1_1mta__sts__http__response_1a59d891fe82c43a2d0ff1a8e6f3350887" prot="public" virt="non-virtual"><scope>neforce::mta_sts_http_response</scope><name>status_code</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

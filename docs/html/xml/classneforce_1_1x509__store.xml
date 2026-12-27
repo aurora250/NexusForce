@@ -1,0 +1,793 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1x509__store" kind="class" language="C++" prot="public">
+    <compoundname>neforce::x509_store</compoundname>
+    <includes refid="x509__store_8hpp" local="no">x509_store.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1a31ebbd898f08c2e5a98f5cf876e5a09e" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &gt;</type>
+        <definition>vector&lt;x509_cert&gt; neforce::x509_store::certificates_</definition>
+        <argsstring></argsstring>
+        <name>certificates_</name>
+        <qualifiedname>neforce::x509_store::certificates_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="233" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1a07f4a519c43176f1f7cfe615d2efb59f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &gt;</type>
+        <definition>vector&lt;x509_cert&gt; neforce::x509_store::distrusted_</definition>
+        <argsstring></argsstring>
+        <name>distrusted_</name>
+        <qualifiedname>neforce::x509_store::distrusted_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="234" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1ac7d69ff42293659493265444ee0f9616" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &gt;</type>
+        <definition>vector&lt;x509_cert&gt; neforce::x509_store::ocsp_responders_</definition>
+        <argsstring></argsstring>
+        <name>ocsp_responders_</name>
+        <qualifiedname>neforce::x509_store::ocsp_responders_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="235" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="235" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1a536ef08e090c2b13c75591eb1fcea7df" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1crl" kindref="compound">crl</ref> &gt;</type>
+        <definition>vector&lt;crl&gt; neforce::x509_store::crls_</definition>
+        <argsstring></argsstring>
+        <name>crls_</name>
+        <qualifiedname>neforce::x509_store::crls_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="236" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="236" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1a676c06c9a3842deae9acff11a9b2980b" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1ocsp__response" kindref="compound">ocsp_response</ref> &gt;</type>
+        <definition>vector&lt;ocsp_response&gt; neforce::x509_store::ocsp_responses_</definition>
+        <argsstring></argsstring>
+        <name>ocsp_responses_</name>
+        <qualifiedname>neforce::x509_store::ocsp_responses_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="237" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="237" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1x509__store_1a897e7fb2f5172359aa4aa4cf5dce2f1a" prot="private" static="no" mutable="no">
+        <type><ref refid="group___crypto_1gae374ae8fe4ed217e18885cad4d22daf4" kindref="member">x509_revocation_mode</ref></type>
+        <definition>x509_revocation_mode neforce::x509_store::revocation_mode_</definition>
+        <argsstring></argsstring>
+        <name>revocation_mode_</name>
+        <qualifiedname>neforce::x509_store::revocation_mode_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="238" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="238" bodyend="238"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1x509__store_1ae7fc49d96a6a61f47362ddd26ea18207" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::x509_store::x509_store</definition>
+        <argsstring>()</argsstring>
+        <name>x509_store</name>
+        <qualifiedname>neforce::x509_store::x509_store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="79" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a45da85027629a42120bf91e0b2a1f681" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::add_certificate</definition>
+        <argsstring>(x509_cert certificate)</argsstring>
+        <name>add_certificate</name>
+        <qualifiedname>neforce::x509_store::add_certificate</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref></type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>添加受信任证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="85" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1ad046dc0b3008bc4767e42f332bfc43ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::add_distrusted_certificate</definition>
+        <argsstring>(const x509_cert &amp;certificate)</argsstring>
+        <name>add_distrusted_certificate</name>
+        <qualifiedname>neforce::x509_store::add_distrusted_certificate</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>添加不受信任证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+按 DER 全等匹配，重复添加同一证书不会增加计数，distrust 优先于 trust。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="93" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a4eeac4319c8fefdc6b8b8690f67ef4b2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::clear_distrusted_certificates</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear_distrusted_certificates</name>
+        <qualifiedname>neforce::x509_store::clear_distrusted_certificates</qualifiedname>
+        <briefdescription>
+<para>清空不受信任证书列表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="98" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a87bc72105454b7cddb422e869dee273f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::x509_store::distrusted_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>distrusted_count</name>
+        <qualifiedname>neforce::x509_store::distrusted_count</qualifiedname>
+        <briefdescription>
+<para>获取不受信任证书数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="103" column="13"/>
+        <references refid="classneforce_1_1x509__store_1a87bc72105454b7cddb422e869dee273f">distrusted_count</references>
+        <referencedby refid="classneforce_1_1x509__store_1a87bc72105454b7cddb422e869dee273f">distrusted_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a04ea15e51304907e0b5f89ce6d611fc0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::is_distrusted</definition>
+        <argsstring>(const x509_cert &amp;certificate) const</argsstring>
+        <name>is_distrusted</name>
+        <qualifiedname>neforce::x509_store::is_distrusted</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>判断证书是否位于不受信任列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>证书与列表中某项 DER 全等时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="110" column="11"/>
+        <references refid="classneforce_1_1x509__store_1a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted</references>
+        <referencedby refid="classneforce_1_1x509__store_1a04ea15e51304907e0b5f89ce6d611fc0">is_distrusted</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a4c0da4d3a371f4bbf937244d8cb85636" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::load_file</definition>
+        <argsstring>(path path)</argsstring>
+        <name>load_file</name>
+        <qualifiedname>neforce::x509_store::load_file</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>从文件加载证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>至少加载一张证书时返回 true</para>
+</simplesect>
+格式错误的 PEM 块会被跳过。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="119" column="11"/>
+        <references refid="classneforce_1_1x509__store_1a4c0da4d3a371f4bbf937244d8cb85636">load_file</references>
+        <referencedby refid="classneforce_1_1x509__store_1a4c0da4d3a371f4bbf937244d8cb85636">load_file</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1acbab08ba941d18081adf07f02cfe3d5c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::load_directory</definition>
+        <argsstring>(path path)</argsstring>
+        <name>load_directory</name>
+        <qualifiedname>neforce::x509_store::load_directory</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>从目录加载所有 .pem/.crt/.cer 文件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>至少加载一张证书时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="126" column="11"/>
+        <references refid="classneforce_1_1x509__store_1acbab08ba941d18081adf07f02cfe3d5c">load_directory</references>
+        <referencedby refid="classneforce_1_1x509__store_1acbab08ba941d18081adf07f02cfe3d5c">load_directory</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a0e6a27d503eebeb3818a0430e417426e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::load_default_paths</definition>
+        <argsstring>(x509_load_statistics *statistics=nullptr)</argsstring>
+        <name>load_default_paths</name>
+        <qualifiedname>neforce::x509_store::load_default_paths</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1x509__load__statistics" kindref="compound">x509_load_statistics</ref> *</type>
+          <declname>statistics</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>加载系统根证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>statistics</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选的统计输出，枚举/解析失败会被记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>至少加载一张证书时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="133" column="11"/>
+        <references refid="classneforce_1_1x509__store_1a0e6a27d503eebeb3818a0430e417426e">load_default_paths</references>
+        <referencedby refid="classneforce_1_1x509__store_1a0e6a27d503eebeb3818a0430e417426e">load_default_paths</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a1bc81af493586c467479b6cd842405f7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::x509_store::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::x509_store::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="135" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a99a16041bdb73de0a721654107fbcdbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::add_crl</definition>
+        <argsstring>(crl value)</argsstring>
+        <name>add_crl</name>
+        <qualifiedname>neforce::x509_store::add_crl</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1crl" kindref="compound">crl</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>添加吊销列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CRL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="141" column="10"/>
+        <references refid="classneforce_1_1x509__store_1a99a16041bdb73de0a721654107fbcdbd">add_crl</references>
+        <referencedby refid="classneforce_1_1x509__store_1a99a16041bdb73de0a721654107fbcdbd">add_crl</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a84b99722e40b0351908eccbf349f0ca9" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::load_crl_file</definition>
+        <argsstring>(path path)</argsstring>
+        <name>load_crl_file</name>
+        <qualifiedname>neforce::x509_store::load_crl_file</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>从文件加载吊销列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>至少加载一张 CRL 时返回 true</para>
+</simplesect>
+文件为 PEM 时逐个解析 X509 CRL 分块，否则按 DER 解析。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="150" column="11"/>
+        <references refid="classneforce_1_1x509__store_1a84b99722e40b0351908eccbf349f0ca9">load_crl_file</references>
+        <referencedby refid="classneforce_1_1x509__store_1a84b99722e40b0351908eccbf349f0ca9">load_crl_file</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1afd9cadee51bd6d5faf3b991bf2486237" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::add_ocsp_response</definition>
+        <argsstring>(ocsp_response value)</argsstring>
+        <name>add_ocsp_response</name>
+        <qualifiedname>neforce::x509_store::add_ocsp_response</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ocsp__response" kindref="compound">ocsp_response</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>添加 OCSP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>OCSP 响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="156" column="10"/>
+        <references refid="classneforce_1_1x509__store_1afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response</references>
+        <referencedby refid="classneforce_1_1x509__store_1afd9cadee51bd6d5faf3b991bf2486237">add_ocsp_response</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1ac80e72e515adfac2a023701dfc4bdb7f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::x509_store::load_ocsp_response_file</definition>
+        <argsstring>(path path)</argsstring>
+        <name>load_ocsp_response_file</name>
+        <qualifiedname>neforce::x509_store::load_ocsp_response_file</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>从文件加载 OCSP 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功解析响应时返回 true</para>
+</simplesect>
+文件为 PEM 时按 OCSP RESPONSE 分块解析，否则按 DER 解析。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="165" column="11"/>
+        <references refid="classneforce_1_1x509__store_1ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file</references>
+        <referencedby refid="classneforce_1_1x509__store_1ac80e72e515adfac2a023701dfc4bdb7f">load_ocsp_response_file</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a8e37cd45d5632a415523ee27cd5c4b6b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::set_revocation_mode</definition>
+        <argsstring>(x509_revocation_mode mode) noexcept</argsstring>
+        <name>set_revocation_mode</name>
+        <qualifiedname>neforce::x509_store::set_revocation_mode</qualifiedname>
+        <param>
+          <type><ref refid="group___crypto_1gae374ae8fe4ed217e18885cad4d22daf4" kindref="member">x509_revocation_mode</ref></type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+<para>设置吊销信息不可用时的处理策略 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理策略 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="171" column="10"/>
+        <references refid="classneforce_1_1x509__store_1a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode</references>
+        <referencedby refid="classneforce_1_1x509__store_1a8e37cd45d5632a415523ee27cd5c4b6b">set_revocation_mode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1adaa11b7e5dfbcf7af156162051a43774" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___crypto_1gae374ae8fe4ed217e18885cad4d22daf4" kindref="member">x509_revocation_mode</ref></type>
+        <definition>x509_revocation_mode neforce::x509_store::revocation_mode</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>revocation_mode</name>
+        <qualifiedname>neforce::x509_store::revocation_mode</qualifiedname>
+        <briefdescription>
+<para>获取吊销信息处理策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="176" column="27"/>
+        <references refid="classneforce_1_1x509__store_1adaa11b7e5dfbcf7af156162051a43774">revocation_mode</references>
+        <referencedby refid="classneforce_1_1x509__store_1adaa11b7e5dfbcf7af156162051a43774">revocation_mode</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a8d1700aa4d3ec2cfde0f99d57508f092" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::x509_store::crl_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crl_count</name>
+        <qualifiedname>neforce::x509_store::crl_count</qualifiedname>
+        <briefdescription>
+<para>获取已加载的 CRL 数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="181" column="13"/>
+        <references refid="classneforce_1_1x509__store_1a8d1700aa4d3ec2cfde0f99d57508f092">crl_count</references>
+        <referencedby refid="classneforce_1_1x509__store_1a8d1700aa4d3ec2cfde0f99d57508f092">crl_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a5cff00e1c6285b658274fde06eefbe4b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::x509_store::ocsp_response_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ocsp_response_count</name>
+        <qualifiedname>neforce::x509_store::ocsp_response_count</qualifiedname>
+        <briefdescription>
+<para>获取已加载的 OCSP 响应数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="186" column="13"/>
+        <references refid="classneforce_1_1x509__store_1a5cff00e1c6285b658274fde06eefbe4b">ocsp_response_count</references>
+        <referencedby refid="classneforce_1_1x509__store_1a5cff00e1c6285b658274fde06eefbe4b">ocsp_response_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1ae8b0c5bc00f8b7e7822e24a633f77ba9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::x509_store::add_ocsp_responder_certificate</definition>
+        <argsstring>(x509_cert certificate)</argsstring>
+        <name>add_ocsp_responder_certificate</name>
+        <qualifiedname>neforce::x509_store::add_ocsp_responder_certificate</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref></type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>添加受信任的 OCSP responder 证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>responder 证书或用于验证 responder 证书链的 CA 证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>用于接受非被查询证书 issuer 签发的 delegated responder，未加入列表的第三方 responder 仍会被拒绝 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="193" column="10"/>
+        <references refid="classneforce_1_1x509__store_1ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate</references>
+        <referencedby refid="classneforce_1_1x509__store_1ae8b0c5bc00f8b7e7822e24a633f77ba9">add_ocsp_responder_certificate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a8c789af5ff59ec89bf61918eab81c139" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::x509_store::ocsp_responder_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ocsp_responder_count</name>
+        <qualifiedname>neforce::x509_store::ocsp_responder_count</qualifiedname>
+        <briefdescription>
+<para>获取受信任 OCSP responder 证书数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="198" column="13"/>
+        <references refid="classneforce_1_1x509__store_1a8c789af5ff59ec89bf61918eab81c139">ocsp_responder_count</references>
+        <referencedby refid="classneforce_1_1x509__store_1a8c789af5ff59ec89bf61918eab81c139">ocsp_responder_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a403f1fb455adc7fdaec7801364754b5b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1x509__verify__result" kindref="compound">x509_verify_result</ref></type>
+        <definition>x509_verify_result neforce::x509_store::verify_ocsp_response_signature</definition>
+        <argsstring>(const ocsp_response &amp;response, const x509_cert &amp;issuer) const</argsstring>
+        <name>verify_ocsp_response_signature</name>
+        <qualifiedname>neforce::x509_store::verify_ocsp_response_signature</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ocsp__response" kindref="compound">ocsp_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+<para>使用信任库与 responder 允许列表验证 OCSP 响应签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>OCSP 响应 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被查询证书的颁发者证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="206" column="25"/>
+        <references refid="classneforce_1_1x509__store_1a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature</references>
+        <referencedby refid="classneforce_1_1x509__store_1a403f1fb455adc7fdaec7801364754b5b">verify_ocsp_response_signature</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1a78e068903b396bd4035c16dace05b90b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &gt;</type>
+        <definition>optional&lt; x509_cert &gt; neforce::x509_store::find_issuer</definition>
+        <argsstring>(const x509_cert &amp;certificate) const</argsstring>
+        <name>find_issuer</name>
+        <qualifiedname>neforce::x509_store::find_issuer</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>从信任库查找并验证证书的签发者 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待查找签发者的证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>找到信任库中主题匹配、能验证证书签名且满足 CA 用途的签发者时返回该证书 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="214" column="15"/>
+        <references refid="classneforce_1_1x509__store_1a78e068903b396bd4035c16dace05b90b">find_issuer</references>
+        <referencedby refid="classneforce_1_1x509__store_1a78e068903b396bd4035c16dace05b90b">find_issuer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1x509__store_1aedb84c5af08706d381562be6ae5b914f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1x509__verify__result" kindref="compound">x509_verify_result</ref></type>
+        <definition>x509_verify_result neforce::x509_store::verify</definition>
+        <argsstring>(const vector&lt; x509_cert &gt; &amp;chain, string_view hostname, size_t max_depth=8, x509_purpose purpose=x509_purpose::any) const</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::x509_store::verify</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &gt; &amp;</type>
+          <declname>chain</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>hostname</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>max_depth</declname>
+          <defval>8</defval>
+        </param>
+        <param>
+          <type><ref refid="group___crypto_1ga5f3f75a5419b94c7c2250db5d3a8c3a1" kindref="member">x509_purpose</ref></type>
+          <declname>purpose</declname>
+          <defval><ref refid="group___crypto_1gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec" kindref="member">x509_purpose::any</ref></defval>
+        </param>
+        <briefdescription>
+<para>校验证书链 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>chain</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>叶证书在前，根证书可缺省 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hostname</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望主机名，为空表示不做名称校验 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_depth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大中间证书数量，0 表示只接受信任锚直接签发的叶证书 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>purpose</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的证书用途，默认 <ref refid="group___crypto_1gga5f3f75a5419b94c7c2250db5d3a8c3a1a100b8cad7cf2a56f6df78f171f97a1ec" kindref="member">x509_purpose::any</ref> 表示不限定用途 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果</para>
+</simplesect>
+显式信任锚豁免 basicConstraints 与 keyUsage 检查， 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。 主机名校验只匹配 subjectAltName 的 dNSName，不回退 commonName。 链中出现 distrust 列表内的证书时返回 x509_verify_error::distrusted，且 distrust 优先于 trust。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="229" column="25"/>
+        <references refid="group___crypto_1ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0" compoundref="x509__store_8hpp" startline="54">best_effort</references>
+        <references refid="classneforce_1_1x509__store_1aedb84c5af08706d381562be6ae5b914f">verify</references>
+        <referencedby refid="classneforce_1_1x509__store_1aedb84c5af08706d381562be6ae5b914f">verify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>可信 CA 集合、distrust 列表与链校验器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" line="77" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/x509_store.hpp" bodystart="77" bodyend="239"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1x509__store_1a45da85027629a42120bf91e0b2a1f681" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>add_certificate</name></member>
+      <member refid="classneforce_1_1x509__store_1a99a16041bdb73de0a721654107fbcdbd" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>add_crl</name></member>
+      <member refid="classneforce_1_1x509__store_1ad046dc0b3008bc4767e42f332bfc43ef" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>add_distrusted_certificate</name></member>
+      <member refid="classneforce_1_1x509__store_1ae8b0c5bc00f8b7e7822e24a633f77ba9" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>add_ocsp_responder_certificate</name></member>
+      <member refid="classneforce_1_1x509__store_1afd9cadee51bd6d5faf3b991bf2486237" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>add_ocsp_response</name></member>
+      <member refid="classneforce_1_1x509__store_1a31ebbd898f08c2e5a98f5cf876e5a09e" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>certificates_</name></member>
+      <member refid="classneforce_1_1x509__store_1a4eeac4319c8fefdc6b8b8690f67ef4b2" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>clear_distrusted_certificates</name></member>
+      <member refid="classneforce_1_1x509__store_1a8d1700aa4d3ec2cfde0f99d57508f092" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>crl_count</name></member>
+      <member refid="classneforce_1_1x509__store_1a536ef08e090c2b13c75591eb1fcea7df" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>crls_</name></member>
+      <member refid="classneforce_1_1x509__store_1a07f4a519c43176f1f7cfe615d2efb59f" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>distrusted_</name></member>
+      <member refid="classneforce_1_1x509__store_1a87bc72105454b7cddb422e869dee273f" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>distrusted_count</name></member>
+      <member refid="classneforce_1_1x509__store_1a78e068903b396bd4035c16dace05b90b" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>find_issuer</name></member>
+      <member refid="classneforce_1_1x509__store_1a04ea15e51304907e0b5f89ce6d611fc0" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>is_distrusted</name></member>
+      <member refid="classneforce_1_1x509__store_1a84b99722e40b0351908eccbf349f0ca9" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>load_crl_file</name></member>
+      <member refid="classneforce_1_1x509__store_1a0e6a27d503eebeb3818a0430e417426e" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>load_default_paths</name></member>
+      <member refid="classneforce_1_1x509__store_1acbab08ba941d18081adf07f02cfe3d5c" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>load_directory</name></member>
+      <member refid="classneforce_1_1x509__store_1a4c0da4d3a371f4bbf937244d8cb85636" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>load_file</name></member>
+      <member refid="classneforce_1_1x509__store_1ac80e72e515adfac2a023701dfc4bdb7f" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>load_ocsp_response_file</name></member>
+      <member refid="classneforce_1_1x509__store_1a8c789af5ff59ec89bf61918eab81c139" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>ocsp_responder_count</name></member>
+      <member refid="classneforce_1_1x509__store_1ac7d69ff42293659493265444ee0f9616" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>ocsp_responders_</name></member>
+      <member refid="classneforce_1_1x509__store_1a5cff00e1c6285b658274fde06eefbe4b" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>ocsp_response_count</name></member>
+      <member refid="classneforce_1_1x509__store_1a676c06c9a3842deae9acff11a9b2980b" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>ocsp_responses_</name></member>
+      <member refid="classneforce_1_1x509__store_1adaa11b7e5dfbcf7af156162051a43774" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>revocation_mode</name></member>
+      <member refid="classneforce_1_1x509__store_1a897e7fb2f5172359aa4aa4cf5dce2f1a" prot="private" virt="non-virtual"><scope>neforce::x509_store</scope><name>revocation_mode_</name></member>
+      <member refid="classneforce_1_1x509__store_1a8e37cd45d5632a415523ee27cd5c4b6b" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>set_revocation_mode</name></member>
+      <member refid="classneforce_1_1x509__store_1a1bc81af493586c467479b6cd842405f7" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>size</name></member>
+      <member refid="classneforce_1_1x509__store_1aedb84c5af08706d381562be6ae5b914f" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>verify</name></member>
+      <member refid="classneforce_1_1x509__store_1a403f1fb455adc7fdaec7801364754b5b" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>verify_ocsp_response_signature</name></member>
+      <member refid="classneforce_1_1x509__store_1ae7fc49d96a6a61f47362ddd26ea18207" prot="public" virt="non-virtual"><scope>neforce::x509_store</scope><name>x509_store</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

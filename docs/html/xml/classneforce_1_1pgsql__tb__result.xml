@@ -1,17 +1,16 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1pgsql__tb__result" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::pgsql_tb_result</compoundname>
     <basecompoundref refid="structneforce_1_1idb__tb__result" prot="public" virt="non-virtual">neforce::idb_tb_result</basecompoundref>
     <includes refid="pgsql__result_8hpp" local="no">pgsql_result.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1a03740eb3f43c93b37782b0a7def97235" prot="private" static="no" mutable="no">
-        <type>::PGresult *</type>
-        <definition>::PGresult* neforce::pgsql_tb_result::result_</definition>
+      <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1afb4fd595b59db2994437596750ac5833" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::pgsql_tb_result::result_</definition>
         <argsstring></argsstring>
         <name>result_</name>
         <qualifiedname>neforce::pgsql_tb_result::result_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>PostgreSQL结果集句柄 </para>
         </briefdescription>
@@ -19,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="43" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1a31bd8274cb2a0160fe6f78c0f1fcb0c6" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -27,7 +26,6 @@
         <argsstring></argsstring>
         <name>current_row_</name>
         <qualifiedname>neforce::pgsql_tb_result::current_row_</qualifiedname>
-        <initializer>{static_cast&lt;<ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref>&gt;(-1)}</initializer>
         <briefdescription>
 <para>当前行索引 </para>
         </briefdescription>
@@ -35,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="44" bodyend="44"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="43" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="43" bodyend="43"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1af0d69e24a64040175397a8f096ddd1d3" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -43,7 +41,6 @@
         <argsstring></argsstring>
         <name>row_count_</name>
         <qualifiedname>neforce::pgsql_tb_result::row_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>总行数 </para>
         </briefdescription>
@@ -51,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="45" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="45" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1ae5e4ee142c8950712d35c8dc9370a261" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -59,7 +56,6 @@
         <argsstring></argsstring>
         <name>column_count_</name>
         <qualifiedname>neforce::pgsql_tb_result::column_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>总列数 </para>
         </briefdescription>
@@ -67,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="46" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="46" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="45" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1a60aa73896adb9cece0cbcbfe4780d589" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> &gt;</type>
@@ -82,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="47" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="46" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__tb__result_1a5dfdbfb9a6ff38f12193f1b7388a2712" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -97,18 +93,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="48" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="48" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="47" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1afd282600f3970be47eb82d39ea3c4fc1" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a247cd54f96ca77c96dc936f5e4688e09" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::pgsql_tb_result::pgsql_tb_result</definition>
-        <argsstring>(::PGresult *result, bool owns=true)</argsstring>
+        <argsstring>(void *result, bool owns=true)</argsstring>
         <name>pgsql_tb_result</name>
         <qualifiedname>neforce::pgsql_tb_result::pgsql_tb_result</qualifiedname>
         <param>
-          <type>::PGresult *</type>
+          <type>void *</type>
           <declname>result</declname>
         </param>
         <param>
@@ -141,7 +137,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="58" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="57" column="14"/>
         <referencedby refid="classneforce_1_1pgsql__tb__result_1a88ed88d12da08c50838c1bc3eda10cf9">~pgsql_tb_result</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a88ed88d12da08c50838c1bc3eda10cf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -158,8 +154,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="65" column="5"/>
-        <references refid="classneforce_1_1pgsql__tb__result_1afd282600f3970be47eb82d39ea3c4fc1">pgsql_tb_result</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="64" column="5"/>
+        <references refid="classneforce_1_1pgsql__tb__result_1a247cd54f96ca77c96dc936f5e4688e09">pgsql_tb_result</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a20569d921e276e2d9b0abfd69634f9d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -176,16 +172,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="67" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="66" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a2539696019854a56d03643f6cadaf425" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1pgsql__tb__result_1afd282600f3970be47eb82d39ea3c4fc1" kindref="member">pgsql_tb_result</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1pgsql__tb__result_1a247cd54f96ca77c96dc936f5e4688e09" kindref="member">pgsql_tb_result</ref> &amp;</type>
         <definition>pgsql_tb_result &amp; neforce::pgsql_tb_result::operator=</definition>
         <argsstring>(const pgsql_tb_result &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::pgsql_tb_result::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1pgsql__tb__result_1afd282600f3970be47eb82d39ea3c4fc1" kindref="member">pgsql_tb_result</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1pgsql__tb__result_1a247cd54f96ca77c96dc936f5e4688e09" kindref="member">pgsql_tb_result</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -193,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="68" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="67" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1aee0284f1add62b02b0468d4ff1742908" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -212,7 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="74" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="74" bodyend="74"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="73" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="73" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a4fb51b61c264d6fffbb60c3d32bbcf73" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -252,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="82" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="81" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a20dd9a12ee0bfdeb370fcd84c1739528" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
@@ -271,7 +267,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="88" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="87" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -290,9 +286,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="94" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="94" bodyend="94"/>
-        <references refid="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" compoundref="pgsql__result_8hpp" startline="94" endline="94">row_count</references>
-        <referencedby refid="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" compoundref="pgsql__result_8hpp" startline="94" endline="94">row_count</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="93" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="93" bodyend="93"/>
+        <references refid="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" compoundref="pgsql__result_8hpp" startline="93" endline="93">row_count</references>
+        <referencedby refid="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" compoundref="pgsql__result_8hpp" startline="93" endline="93">row_count</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1aba122616e9f12a7f030d8e59826d2d0a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" kindref="member">size_type</ref></type>
@@ -311,7 +307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="100" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="100" bodyend="100"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="99" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="99" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a70e439a39a5ad586c82638a7b5df071a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> &gt; &amp;</type>
@@ -330,7 +326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="108" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="107" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a2d3a04c6bbf8ca76ecac39aecb2cb6c6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structneforce_1_1column__meta" kindref="compound">column_meta</ref></type>
@@ -362,7 +358,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="110" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="109" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a4c63f99a0c6651f1bd7d16016e812738" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
@@ -394,7 +390,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="117" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="116" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1ae573f2b7dc15cdf1a0616291bdee3ff3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -424,7 +420,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -435,7 +431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="125" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="124" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1ad4290652d4978b0219c152d09c9ca052" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></type>
@@ -465,7 +461,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -476,7 +472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="133" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="132" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1affa75f34a17bc5034e53ac6d26018646" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref></type>
@@ -506,7 +502,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -517,10 +513,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="141" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="140" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1ae2bfcb632e1473cdba203386a986015e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::pgsql_tb_result::get_int64</definition>
         <argsstring>(size_type index) const override</argsstring>
         <name>get_int64</name>
@@ -547,7 +543,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -558,7 +554,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="149" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="148" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1ab7330f8acfea41fe94cf60df4e6cb935" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___core_types_1ga1b74ac5b55adeb973d712d64e95c9a88" kindref="member">float32_t</ref></type>
@@ -588,7 +584,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -599,7 +595,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="157" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="156" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a7c81b856e06830abba5e25b3ed6fb629" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___core_types_1gaaa239a2e1903add7d22b684a72e71c9a" kindref="member">float64_t</ref></type>
@@ -629,7 +625,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -640,7 +636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="165" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="164" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a38c749de4a9919173e8867db93820c36" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="group___core_types_1ga9826f42a5c348e197df1f2395f4471b1" kindref="member">decimal_t</ref></type>
@@ -670,7 +666,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -681,7 +677,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="173" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="172" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a545bf228fdfadd5508fde9de159e4638" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; char &gt;</type>
@@ -717,10 +713,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="184" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="183" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1afe2c3ae61c3741489b24ceb25cde599b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>uint64_t neforce::pgsql_tb_result::get_bit</definition>
         <argsstring>(size_type index) const override</argsstring>
         <name>get_bit</name>
@@ -747,7 +743,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -758,7 +754,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="192" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="191" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a1f0bd5500929116c70001f417db05158" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1date" kindref="compound">date</ref></type>
@@ -788,7 +784,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -799,7 +795,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="200" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="199" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1aca5c23e7212509089882e231b01a14e7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1time" kindref="compound">time</ref></type>
@@ -829,7 +825,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -840,7 +836,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="208" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="207" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1a00de4d548dc12ee9735f19b2728672b8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref></type>
@@ -870,7 +866,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -881,7 +877,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="216" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="215" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__tb__result_1acecb9f34ecc0269518f1926468b14f69" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
@@ -911,7 +907,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1database__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
+<parametername><ref refid="structdatabase__typecast__exception" kindref="compound">database_typecast_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>解析失败时抛出 </para>
@@ -922,7 +918,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="224" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="223" column="16"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -975,7 +971,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="41" bodyend="225"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_result.hpp" bodystart="40" bodyend="224"/>
     <listofallmembers>
       <member refid="classneforce_1_1pgsql__tb__result_1aba122616e9f12a7f030d8e59826d2d0a" prot="public" virt="virtual"><scope>neforce::pgsql_tb_result</scope><name>column_count</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1ae5e4ee142c8950712d35c8dc9370a261" prot="private" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>column_count_</name></member>
@@ -1003,9 +999,9 @@
       <member refid="classneforce_1_1pgsql__tb__result_1a20dd9a12ee0bfdeb370fcd84c1739528" prot="public" virt="virtual"><scope>neforce::pgsql_tb_result</scope><name>next</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1a2539696019854a56d03643f6cadaf425" prot="public" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>operator=</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1a5dfdbfb9a6ff38f12193f1b7388a2712" prot="private" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>owns_result_</name></member>
-      <member refid="classneforce_1_1pgsql__tb__result_1afd282600f3970be47eb82d39ea3c4fc1" prot="public" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>pgsql_tb_result</name></member>
+      <member refid="classneforce_1_1pgsql__tb__result_1a247cd54f96ca77c96dc936f5e4688e09" prot="public" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>pgsql_tb_result</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1a20569d921e276e2d9b0abfd69634f9d3" prot="public" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>pgsql_tb_result</name></member>
-      <member refid="classneforce_1_1pgsql__tb__result_1a03740eb3f43c93b37782b0a7def97235" prot="private" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>result_</name></member>
+      <member refid="classneforce_1_1pgsql__tb__result_1afb4fd595b59db2994437596750ac5833" prot="private" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>result_</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1a2def91a6aa96682237f628f3cc9f11ac" prot="public" virt="virtual"><scope>neforce::pgsql_tb_result</scope><name>row_count</name></member>
       <member refid="classneforce_1_1pgsql__tb__result_1af0d69e24a64040175397a8f096ddd1d3" prot="private" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>row_count_</name></member>
       <member refid="structneforce_1_1idb__result_1a23ed87a91a6b3170822618ec0c82199c" prot="public" virt="non-virtual"><scope>neforce::pgsql_tb_result</scope><name>size_type</name></member>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 内存操作函数</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___memory_functions.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___memory_functions.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,32 +119,34 @@ $(function(){initNavTree('group___memory_functions.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga5e08d60da165a1ac99e892d9efa6626f" id="r_ga5e08d60da165a1ac99e892d9efa6626f"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a> (void *__restrict dest, const void *__restrict src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga5e08d60da165a1ac99e892d9efa6626f" id="r_ga5e08d60da165a1ac99e892d9efa6626f"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a> (void *__restrict dest, const void *__restrict src, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga5e08d60da165a1ac99e892d9efa6626f"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存  <br /></td></tr>
 <tr class="memitem:ga55209f5d75dd1fa831aeb6c946840c77" id="r_ga55209f5d75dd1fa831aeb6c946840c77"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga55209f5d75dd1fa831aeb6c946840c77 template"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga55209f5d75dd1fa831aeb6c946840c77">neforce::memory_copy</a> (T *__restrict dest, const T *__restrict src) noexcept</td></tr>
 <tr class="memdesc:ga55209f5d75dd1fa831aeb6c946840c77"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存  <br /></td></tr>
-<tr class="memitem:ga23f3f1e1c8c0e5a34459525fccdfac03" id="r_ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga23f3f1e1c8c0e5a34459525fccdfac03">neforce::memory_copy_offset</a> (void *__restrict dest, const void *__restrict src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga23f3f1e1c8c0e5a34459525fccdfac03" id="r_ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga23f3f1e1c8c0e5a34459525fccdfac03">neforce::memory_copy_offset</a> (void *__restrict dest, const void *__restrict src, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存并返回复制结束位置  <br /></td></tr>
-<tr class="memitem:ga15652324e3f09255d2052bd4eacf40f9" id="r_ga15652324e3f09255d2052bd4eacf40f9"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga15652324e3f09255d2052bd4eacf40f9">neforce::memory_copy_until</a> (void *dest, const void *src, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga15652324e3f09255d2052bd4eacf40f9" id="r_ga15652324e3f09255d2052bd4eacf40f9"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#ga15652324e3f09255d2052bd4eacf40f9">neforce::memory_copy_until</a> (void *dest, const void *src, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga15652324e3f09255d2052bd4eacf40f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存，直到遇到特定字节  <br /></td></tr>
-<tr class="memitem:ga8211a331e086472eec2629de2ea7f163" id="r_ga8211a331e086472eec2629de2ea7f163"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga8211a331e086472eec2629de2ea7f163">neforce::memory_compare</a> (const void *lhs, const void *rhs, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga8211a331e086472eec2629de2ea7f163" id="r_ga8211a331e086472eec2629de2ea7f163"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga8211a331e086472eec2629de2ea7f163">neforce::memory_compare</a> (const void *lhs, const void *rhs, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga8211a331e086472eec2629de2ea7f163"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个内存区域的内容  <br /></td></tr>
 <tr class="memitem:ga32b854ce6d0ab3d6efa934fa79e683bf" id="r_ga32b854ce6d0ab3d6efa934fa79e683bf"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga32b854ce6d0ab3d6efa934fa79e683bf template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#ga32b854ce6d0ab3d6efa934fa79e683bf">neforce::memory_compare</a> (const T &amp;lhs, const T &amp;rhs) noexcept</td></tr>
 <tr class="memdesc:ga32b854ce6d0ab3d6efa934fa79e683bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个内存区域的内容  <br /></td></tr>
-<tr class="memitem:gaff8a4e50848006da9520683f2cdfc2b2" id="r_gaff8a4e50848006da9520683f2cdfc2b2"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#gaff8a4e50848006da9520683f2cdfc2b2">neforce::memory_move</a> (void *dest, const void *src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga52ddbed325ff2c2527f0b094850413ce" id="r_ga52ddbed325ff2c2527f0b094850413ce"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga52ddbed325ff2c2527f0b094850413ce">neforce::constant_time_equal</a> (const void *lhs, const void *rhs, size_t count) noexcept</td></tr>
+<tr class="memdesc:ga52ddbed325ff2c2527f0b094850413ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">恒定时间比较两个内存区域  <br /></td></tr>
+<tr class="memitem:gaff8a4e50848006da9520683f2cdfc2b2" id="r_gaff8a4e50848006da9520683f2cdfc2b2"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#gaff8a4e50848006da9520683f2cdfc2b2">neforce::memory_move</a> (void *dest, const void *src, size_t count) noexcept</td></tr>
 <tr class="memdesc:gaff8a4e50848006da9520683f2cdfc2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存移动数据到目标内存  <br /></td></tr>
-<tr class="memitem:gab5ff3054f92c4812dc7271397c900065" id="r_gab5ff3054f92c4812dc7271397c900065"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#gab5ff3054f92c4812dc7271397c900065">neforce::memory_set</a> (void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gab5ff3054f92c4812dc7271397c900065" id="r_gab5ff3054f92c4812dc7271397c900065"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="#gab5ff3054f92c4812dc7271397c900065">neforce::memory_set</a> (void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:gab5ff3054f92c4812dc7271397c900065"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定字节填充内存区域  <br /></td></tr>
-<tr class="memitem:gac83273a48377e6a3b08b0fc155778229" id="r_gac83273a48377e6a3b08b0fc155778229"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#gac83273a48377e6a3b08b0fc155778229">neforce::memory_zero</a> (void *dest, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gac83273a48377e6a3b08b0fc155778229" id="r_gac83273a48377e6a3b08b0fc155778229"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#gac83273a48377e6a3b08b0fc155778229">neforce::memory_zero</a> (void *dest, const size_t count) noexcept</td></tr>
 <tr class="memdesc:gac83273a48377e6a3b08b0fc155778229"><td class="mdescLeft">&#160;</td><td class="mdescRight">将内存区域清零  <br /></td></tr>
 <tr class="memitem:ga2a1b5b55c287398506cc55d2f65e854c" id="r_ga2a1b5b55c287398506cc55d2f65e854c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga2a1b5b55c287398506cc55d2f65e854c template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#ga2a1b5b55c287398506cc55d2f65e854c">neforce::memory_zero</a> (T *dest) noexcept</td></tr>
 <tr class="memdesc:ga2a1b5b55c287398506cc55d2f65e854c"><td class="mdescLeft">&#160;</td><td class="mdescRight">将内存区域清零  <br /></td></tr>
-<tr class="memitem:ga435d7aa3f981d443f484d01019e34163" id="r_ga435d7aa3f981d443f484d01019e34163"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="#ga435d7aa3f981d443f484d01019e34163">neforce::memory_find</a> (const void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga435d7aa3f981d443f484d01019e34163" id="r_ga435d7aa3f981d443f484d01019e34163"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="#ga435d7aa3f981d443f484d01019e34163">neforce::memory_find</a> (const void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga435d7aa3f981d443f484d01019e34163"><td class="mdescLeft">&#160;</td><td class="mdescRight">在内存中搜索特定字节  <br /></td></tr>
-<tr class="memitem:gaeb5007eb063ac03dcc5d0605d58e80c3" id="r_gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="#gaeb5007eb063ac03dcc5d0605d58e80c3">neforce::memory_find_pattern</a> (const void *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> data_len, const void *pattern, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> pattern_len) noexcept</td></tr>
+<tr class="memitem:gaeb5007eb063ac03dcc5d0605d58e80c3" id="r_gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="#gaeb5007eb063ac03dcc5d0605d58e80c3">neforce::memory_find_pattern</a> (const void *data, const size_t data_len, const void *pattern, const size_t pattern_len) noexcept</td></tr>
 <tr class="memdesc:gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">在内存中搜索子模式  <br /></td></tr>
 <tr class="memitem:ga00796bd51f127d25f5291c15f35a8946" id="r_ga00796bd51f127d25f5291c15f35a8946"><td class="memTemplParams" colspan="2">template&lt;typename To, typename From&gt; </td></tr>
 <tr class="memitem:ga00796bd51f127d25f5291c15f35a8946 template"><td class="memItemLeft">constexpr To&#160;</td><td class="memItemRight"><a class="el" href="#ga00796bd51f127d25f5291c15f35a8946">neforce::memory_cast</a> (const From &amp;value) noexcept</td></tr>
@@ -132,6 +155,58 @@ $(function(){initNavTree('group___memory_functions.html','',''); });
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>低级内存操作函数集合 </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga52ddbed325ff2c2527f0b094850413ce" name="ga52ddbed325ff2c2527f0b094850413ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga52ddbed325ff2c2527f0b094850413ce">&#9670;&#160;</a></span>constant_time_equal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>恒定时间比较两个内存区域 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lhs</td><td>左侧内存指针 </td></tr>
+    <tr><td class="paramname">rhs</td><td>右侧内存指针 </td></tr>
+    <tr><td class="paramname">count</td><td>要比较的字节数，count 大于 0 时指针不可为空 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>两个内存区域内容完全相同返回 true </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>调用者需保证 count 不大于两个内存区域的实际大小 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00225">225</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00225">constant_time_equal()</a>, <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="markdown__value_8hpp_source.html#l00264">left</a> , 以及 <a class="el" href="markdown__value_8hpp_source.html#l00266">right</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="memory__view_8hpp_source.html#l00482">constant_time_equal()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00225">constant_time_equal()</a>.</p>
+
+</div>
+</div>
 <a id="ga00796bd51f127d25f5291c15f35a8946" name="ga00796bd51f127d25f5291c15f35a8946"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga00796bd51f127d25f5291c15f35a8946">&#9670;&#160;</a></span>memory_cast()</h2>
 
@@ -175,11 +250,11 @@ template&lt;typename To, typename From&gt; </div>
 <dl class="section note"><dt>注解</dt><dd>要求两个类型大小相同且都是平凡可复制的。</dd></dl>
 <p>将源类型的位表示重新解释为目标类型的表示。 </p>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00310">310</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00442">442</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02410">is_default_constructible_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02337">is_trivially_copyable_v</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00310">memory_cast()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00029">memory_copy()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02410">is_default_constructible_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02337">is_trivially_copyable_v</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00442">memory_cast()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00310">memory_cast()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00442">memory_cast()</a>.</p>
 
 </div>
 </div>
@@ -233,9 +308,9 @@ template&lt;typename T&gt; </div>
 </ul>
 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00157">157</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00213">213</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00125">memory_compare()</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00177">memory_compare()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00855">NEFORCE_PURE_FUNCTION</a>.</p>
 
 </div>
 </div>
@@ -261,12 +336,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -287,11 +362,11 @@ template&lt;typename T&gt; </div>
 </ul>
 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00125">125</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00177">177</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00125">memory_compare()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00177">memory_compare()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00441">neforce::simd::memory_compare()</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00855">NEFORCE_PURE_FUNCTION</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01073">atomic_cmpexch_strong_any()</a>, <a class="el" href="char__traits_8hpp_source.html#l00182">neforce::narrow_char_traits&lt; CharT, IntT &gt;::compare()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00157">memory_compare()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00125">memory_compare()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01095">atomic_cmpexch_strong_any()</a>, <a class="el" href="char__traits_8hpp_source.html#l00183">neforce::narrow_char_traits&lt; CharT, IntT &gt;::compare()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00213">memory_compare()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00177">memory_compare()</a>.</p>
 
 </div>
 </div>
@@ -341,9 +416,9 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>目标内存的起始指针，如果参数无效则返回nullptr </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>使用restrict关键字优化，要求源和目标内存不重叠，否则将产生未定义行为。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00059">59</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00108">108</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00029">memory_copy()</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00911">NEFORCE_RESTRICT</a>.</p>
 
 </div>
 </div>
@@ -369,12 +444,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -391,11 +466,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>目标内存的起始指针，如果参数无效则返回nullptr </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>使用restrict关键字优化，要求源和目标内存不重叠，否则将产生未定义行为。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00029">29</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00031">31</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00029">memory_copy()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00352">neforce::simd::memory_copy()</a>, <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00911">NEFORCE_RESTRICT</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01130">atomic_load_any()</a>, <a class="el" href="char__traits_8hpp_source.html#l00048">neforce::base_char_traits&lt; CharT, IntT &gt;::copy()</a>, <a class="el" href="exception_8hpp_source.html#l00097">neforce::exception::exception()</a>, <a class="el" href="exception_8hpp_source.html#l00115">neforce::exception::exception()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00310">memory_cast()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00059">memory_copy()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00029">memory_copy()</a>, <a class="el" href="exception_8hpp_source.html#l00102">neforce::exception::operator=()</a> , 以及 <a class="el" href="exception_8hpp_source.html#l00123">neforce::exception::operator=()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="atomic__base_8hpp_source.html#l01152">atomic_load_any()</a>, <a class="el" href="basic__string_8hpp_source.html#l00676">neforce::basic_string&lt; char &gt;::basic_string()</a>, <a class="el" href="char__traits_8hpp_source.html#l00049">neforce::base_char_traits&lt; CharT, IntT &gt;::copy()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00442">memory_cast()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00108">memory_copy()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00031">memory_copy()</a>.</p>
 
 </div>
 </div>
@@ -421,12 +496,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -443,11 +518,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>目标内存复制结束后的下一个位置指针，如果参数无效则返回nullptr </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>使用restrict关键字优化，要求源和目标内存不重叠，否则将产生未定义行为。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00071">71</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00121">121</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00071">memory_copy_offset()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00121">memory_copy_offset()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00411">neforce::simd::memory_copy_offset()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00911">NEFORCE_RESTRICT</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00071">memory_copy_offset()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00121">memory_copy_offset()</a>.</p>
 
 </div>
 </div>
@@ -478,7 +553,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -500,11 +575,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>目标内存中停止字符后的下一个位置指针，如果没有找到字节则返回nullptr </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00095">95</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00147">147</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00095">memory_copy_until()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="file__constants_8hpp_source.html#l00190">current</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00147">memory_copy_until()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00095">memory_copy_until()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00147">memory_copy_until()</a>.</p>
 
 </div>
 </div>
@@ -530,12 +605,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -551,11 +626,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配字节的指针，如果没有找到则返回nullptr </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00249">249</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00376">376</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00249">memory_find()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00376">memory_find()</a> , 以及 <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00655">neforce::simd::memory_find()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="char__traits_8hpp_source.html#l00194">neforce::narrow_char_traits&lt; CharT, IntT &gt;::find()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00249">memory_find()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="char__traits_8hpp_source.html#l00195">neforce::narrow_char_traits&lt; CharT, IntT &gt;::find()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00376">memory_find()</a>.</p>
 
 </div>
 </div>
@@ -576,7 +651,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>data_len</em></span>, </td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>data_len</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -586,7 +661,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>pattern_len</em></span>&#160;)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>pattern_len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -608,11 +683,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配模式起始位置的指针，如果没有找到则返回nullptr </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00272">272</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00401">401</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00272">memory_find_pattern()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00401">memory_find_pattern()</a> , 以及 <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00696">neforce::simd::memory_find_pattern()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00272">memory_find_pattern()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00401">memory_find_pattern()</a>.</p>
 
 </div>
 </div>
@@ -638,12 +713,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -660,11 +735,11 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>目标内存的起始指针，如果参数无效则返回nullptr </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>支持重叠区域，当dest &lt; src时从前向后复制，当dest &gt; src时从后向前复制。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00169">169</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00243">243</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00169">memory_move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00243">memory_move()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00528">neforce::simd::memory_move()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="buffer_8hpp_source.html#l00269">neforce::dynamic_buffer::consume()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00169">memory_move()</a> , 以及 <a class="el" href="char__traits_8hpp_source.html#l00060">neforce::base_char_traits&lt; CharT, IntT &gt;::move()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="buffer_8hpp_source.html#l00250">neforce::dynamic_buffer::consume()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00243">memory_move()</a> , 以及 <a class="el" href="char__traits_8hpp_source.html#l00061">neforce::base_char_traits&lt; CharT, IntT &gt;::move()</a>.</p>
 
 </div>
 </div>
@@ -690,12 +765,12 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -711,11 +786,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>目标内存的起始指针，如果参数无效则返回nullptr </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00198">198</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00275">275</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00198">memory_set()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00275">memory_set()</a>, <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00575">neforce::simd::memory_set()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00797">NEFORCE_ALWAYS_INLINE</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="char__traits_8hpp_source.html#l00206">neforce::narrow_char_traits&lt; CharT, IntT &gt;::assign()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00198">memory_set()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="char__traits_8hpp_source.html#l00207">neforce::narrow_char_traits&lt; CharT, IntT &gt;::assign()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00275">memory_set()</a>.</p>
 
 </div>
 </div>
@@ -759,9 +834,9 @@ template&lt;typename T&gt; </div>
 </dl>
 <p>清零内存区域。如果参数无效则不执行任何操作。 </p>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00238">238</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00364">364</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00219">memory_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory_2memory_8hpp_source.html#l00341">memory_zero()</a>.</p>
 
 </div>
 </div>
@@ -782,7 +857,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -802,11 +877,11 @@ template&lt;typename T&gt; </div>
 </dl>
 <p>清零内存区域。如果参数无效则不执行任何操作。 </p>
 
-<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00219">219</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory_2memory_8hpp_source.html">memory/memory.hpp</a> 第 <a class="el" href="memory_2memory_8hpp_source.html#l00341">341</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a> , 以及 <a class="el" href="memory_2memory_8hpp_source.html#l00219">memory_zero()</a>.</p>
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="debug_8hpp_source.html#l00114">is_constant_evaluated()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00341">memory_zero()</a> , 以及 <a class="el" href="simd_2scalar_2memory_8hpp_source.html#l00628">neforce::simd::memory_zero()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00238">memory_zero()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00219">memory_zero()</a> , 以及 <a class="el" href="uuid_8hpp_source.html#l00061">neforce::uuid::uuid()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="memory_2memory_8hpp_source.html#l00364">memory_zero()</a>, <a class="el" href="memory_2memory_8hpp_source.html#l00341">memory_zero()</a> , 以及 <a class="el" href="uuid_8hpp_source.html#l00062">neforce::uuid::uuid()</a>.</p>
 
 </div>
 </div>
@@ -823,7 +898,7 @@ template&lt;typename T&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

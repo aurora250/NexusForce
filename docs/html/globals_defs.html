@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 文件成员</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('globals_defs.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('globals_defs.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,11 +110,16 @@ $(function(){initNavTree('globals_defs.html','',''); });
 </div>
 
 <div class="contents">
-<div class="textblock">这里是所有文档化的宏, 及指向其文档的链接: </div>
+<div class="textblock">这里是所有文档化的宏, 及指向其文档的链接: </div><br/>
+<div class="qindex"><a class="qindex" href="#index_n">N</a></div>
+
 
 <h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
 <li>NEFORCE_ACTIVE_LOG_LEVEL&#160;:&#160;<a class="el" href="group___logging.html#ga64fa989f20a658de5373cb3a1161ae86">log_event.hpp</a></li>
-<li>NEFORCE_API_EXPORT&#160;:&#160;<a class="el" href="group___a_p_i_imp_exp_spec.html#ga2298fe2dc5a0086caf7570e4eb59a78b">c++config.hpp</a></li>
+<li>NEFORCE_ALLOC_OPTIMIZE&#160;:&#160;<a class="el" href="group___performance_hints.html#gafe89b45aca325d7f661b5f692f34b1b8">c++config.hpp</a></li>
+<li>NEFORCE_ALLOCATOR&#160;:&#160;<a class="el" href="group___performance_hints.html#ga9c1059cb2b7ade9d604e6b0ddbba8045">c++config.hpp</a></li>
+<li>NEFORCE_ALWAYS_INLINE&#160;:&#160;<a class="el" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">c++config.hpp</a></li>
+<li>NEFORCE_ALWAYS_INLINE_INLINE&#160;:&#160;<a class="el" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">c++config.hpp</a></li>
 <li>NEFORCE_API_EXPORT_DLL&#160;:&#160;<a class="el" href="group___a_p_i_imp_exp_spec.html#ga1fa44f6398257e16a6b9536d2d549d2f">c++config.hpp</a></li>
 <li>NEFORCE_API_IMPORT_DLL&#160;:&#160;<a class="el" href="group___a_p_i_imp_exp_spec.html#ga634e63e29b9bb8a1a1b7febac890bac4">c++config.hpp</a></li>
 <li>NEFORCE_ARCH_AARCH64&#160;:&#160;<a class="el" href="group___architecture_detection.html#ga740c964d99e5841376078d15c797e4d8">c++config.hpp</a></li>
@@ -109,19 +135,28 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <li>NEFORCE_ARCH_X86&#160;:&#160;<a class="el" href="group___architecture_detection.html#ga8abc52df4bdcf3eec3eed36c346375c3">c++config.hpp</a></li>
 <li>NEFORCE_ARCH_X86_32&#160;:&#160;<a class="el" href="group___architecture_detection.html#ga98c5b8c75d30bb31e0ecb964d6d5a6d8">c++config.hpp</a></li>
 <li>NEFORCE_ARCH_X86_64&#160;:&#160;<a class="el" href="group___architecture_detection.html#gaff5936a49a34e210632a5296f5c0282a">c++config.hpp</a></li>
+<li>NEFORCE_ASYNC_STACK_SIZE&#160;:&#160;<a class="el" href="group___coroutine.html#ga4ff33a81232e509cc8db4ca178a3289a">config.hpp</a></li>
+<li>NEFORCE_CO_TRY&#160;:&#160;<a class="el" href="group___coroutine.html#gaca92694747d5b022fe6fd4d555d9cc0a">task.hpp</a></li>
+<li>NEFORCE_CO_TRY_RECORD&#160;:&#160;<a class="el" href="group___coroutine.html#gaaafacafc46984297052786b72ac576d7">task.hpp</a></li>
+<li>NEFORCE_CO_TRYV&#160;:&#160;<a class="el" href="group___coroutine.html#ga18a31c5c7e4c3b307d722c4119184965">task.hpp</a></li>
+<li>NEFORCE_CO_TRYV_RECORD&#160;:&#160;<a class="el" href="group___coroutine.html#gaba6e8ebffd4745d503cb9df87a87f54f">task.hpp</a></li>
+<li>NEFORCE_COLD&#160;:&#160;<a class="el" href="group___performance_hints.html#ga784399590400d45b343d128e0f883065">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_CLANG&#160;:&#160;<a class="el" href="group___compiler_detection.html#gab29fe3d146c95cdb4b8369238eca3332">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_GCC&#160;:&#160;<a class="el" href="group___compiler_detection.html#ga72e565a901bf3a6bb1d7d8ff180a9afd">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_GNUC&#160;:&#160;<a class="el" href="group___compiler_detection.html#gaeb1b1b4eafd9a2fa8ac482f6dbf55e88">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_LLVM_MINGW&#160;:&#160;<a class="el" href="group___compiler_detection.html#gab7e373869a12ec56ab94585d3ec6ba1d">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_MINGW&#160;:&#160;<a class="el" href="group___compiler_detection.html#ga41bf385f7c1de4e23b55295b50e0313c">c++config.hpp</a></li>
 <li>NEFORCE_COMPILER_MSVC&#160;:&#160;<a class="el" href="group___compiler_detection.html#gafd81fe9133681e4fac29d7ed477bcd22">c++config.hpp</a></li>
-<li>NEFORCE_CONSTEXPR_ASSERT&#160;:&#160;<a class="el" href="group___debug_and_assertions.html#gaeb5cd7dd15c349020f35d669e0e7dd73">debug.hpp</a></li>
+<li>NEFORCE_CONST_FUNCTION&#160;:&#160;<a class="el" href="group___performance_hints.html#gaf5b311b7bc679b66403be1fd559da1bf">c++config.hpp</a></li>
+<li>NEFORCE_CONSTEXPR_ASSERT&#160;:&#160;<a class="el" href="group___debug_a_assertions_a_optimize.html#gaeb5cd7dd15c349020f35d669e0e7dd73">debug.hpp</a></li>
 <li>NEFORCE_DB_TABLE&#160;:&#160;<a class="el" href="group___reflection.html#gad4e18676202d8b050b4292bc56899b67">reflect_macros.hpp</a></li>
 <li>NEFORCE_DLL_IMPORT&#160;:&#160;<a class="el" href="dynamic__library__import_8hpp.html#a41849a134bff91d342678d8b1e4f9b5e">dynamic_library_import.hpp</a></li>
 <li>NEFORCE_DLL_IMPORT_OR&#160;:&#160;<a class="el" href="dynamic__library__import_8hpp.html#ab8358fbfba7e2b86707ea8024e76f45e">dynamic_library_import.hpp</a></li>
 <li>NEFORCE_ERROR_BUILD_DERIVED_CLASS&#160;:&#160;<a class="el" href="group___exception_handling.html#gae678474841c27ba5f9d8215c812fefae">exception.hpp</a></li>
 <li>NEFORCE_ERROR_BUILD_FINAL_CLASS&#160;:&#160;<a class="el" href="group___exception_handling.html#ga438313508830676344f6ccbfad172758">exception.hpp</a></li>
 <li>NEFORCE_GET_LOGGER&#160;:&#160;<a class="el" href="group___logging.html#ga4903ba74c9a8264d6a58f866f9af6505">logger.hpp</a></li>
+<li>NEFORCE_HOT&#160;:&#160;<a class="el" href="group___performance_hints.html#ga8953fe2f1c8b807695ff2056c3e63a1d">c++config.hpp</a></li>
+<li>NEFORCE_LIKELY&#160;:&#160;<a class="el" href="group___performance_hints.html#gacea62899334ed0bb2a8c0708f8f1a864">c++config.hpp</a></li>
 <li>NEFORCE_LOG_DEBUG&#160;:&#160;<a class="el" href="group___logging.html#ga468b51d53845d91c650bd64ec383f2db">logger.hpp</a></li>
 <li>NEFORCE_LOG_DEBUG_EVERY_N&#160;:&#160;<a class="el" href="group___logging.html#ga2537df01328e4f925ba3ac1c87119bbc">logger.hpp</a></li>
 <li>NEFORCE_LOG_DEBUG_FIRST_N&#160;:&#160;<a class="el" href="group___logging.html#ga0e501f023a22db26f0144b8d89a037a9">logger.hpp</a></li>
@@ -174,14 +209,29 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <li>NEFORCE_MACRO_RANGES_CV&#160;:&#160;<a class="el" href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">c++config.hpp</a></li>
 <li>NEFORCE_MACRO_RANGES_CV_REF&#160;:&#160;<a class="el" href="group___type_range_macros.html#ga2ee80ef019d084e4f7ebc572c649d9ee">c++config.hpp</a></li>
 <li>NEFORCE_MACRO_RANGES_CV_REF_NOEXCEPT&#160;:&#160;<a class="el" href="group___type_range_macros.html#ga07d570014301bc56b79023162a0bdcca">c++config.hpp</a></li>
+<li>NEFORCE_NO_ASAN&#160;:&#160;<a class="el" href="group___performance_hints.html#ga002ef5b11ce3fa8625074d80faa22b97">c++config.hpp</a></li>
+<li>NEFORCE_NO_MSAN&#160;:&#160;<a class="el" href="group___performance_hints.html#ga1e7ef02368bfb4c58fb067a5bf8847d4">c++config.hpp</a></li>
+<li>NEFORCE_NO_TSAN&#160;:&#160;<a class="el" href="group___performance_hints.html#gae518e362794137e1227c198000c0059e">c++config.hpp</a></li>
+<li>NEFORCE_NO_UBSAN&#160;:&#160;<a class="el" href="group___performance_hints.html#gab084cf770de5ee358841ef5832cb49b9">c++config.hpp</a></li>
+<li>NEFORCE_NOINLINE&#160;:&#160;<a class="el" href="group___performance_hints.html#ga8f167147a676fc393f00fc1e78815204">c++config.hpp</a></li>
+<li>NEFORCE_NORETURN&#160;:&#160;<a class="el" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">c++config.hpp</a></li>
+<li>NEFORCE_NOVTABLE&#160;:&#160;<a class="el" href="group___performance_hints.html#ga421916f0e07831dd337fc2ab33516542">c++config.hpp</a></li>
+<li>NEFORCE_OPTIMIZE&#160;:&#160;<a class="el" href="group___performance_hints.html#ga98a1e5733188ddc7ffccd1c9043d4623">c++config.hpp</a></li>
+<li>NEFORCE_PLATFORM_BSD_LIKE&#160;:&#160;<a class="el" href="group___platform_detection.html#ga5d8c2ff781603c123d5b4f7e2a74c9a8">c++config.hpp</a></li>
+<li>NEFORCE_PLATFORM_FREEBSD&#160;:&#160;<a class="el" href="group___platform_detection.html#gafd9b2147207c1608c3334650ebe3cb2c">c++config.hpp</a></li>
+<li>NEFORCE_PLATFORM_FREEBSD64&#160;:&#160;<a class="el" href="group___platform_detection.html#ga7c532feec029b1d3299c4fb6ae5934fd">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_LINUX&#160;:&#160;<a class="el" href="group___platform_detection.html#gabf431f66bada0965a85fc869fadd7668">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_LINUX32&#160;:&#160;<a class="el" href="group___platform_detection.html#gab6fa79e3fa52a3f6e1d92fb88bddfde5">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_LINUX64&#160;:&#160;<a class="el" href="group___platform_detection.html#ga39ce50935cd0d6611c219f170ec784a7">c++config.hpp</a></li>
+<li>NEFORCE_PLATFORM_MACOS&#160;:&#160;<a class="el" href="group___platform_detection.html#ga6b0fd7932f103aa69f8be2d05ccfe885">c++config.hpp</a></li>
+<li>NEFORCE_PLATFORM_MACOS64&#160;:&#160;<a class="el" href="group___platform_detection.html#ga753fd168ea2443490a5a12ce6d4f10ac">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_WINDOWS&#160;:&#160;<a class="el" href="group___platform_detection.html#gafbe22ba3c6a132654e1193b1c02bfb3f">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_WINDOWS32&#160;:&#160;<a class="el" href="group___platform_detection.html#ga64749912ecf2bafd8ebb7e23432e2ed8">c++config.hpp</a></li>
 <li>NEFORCE_PLATFORM_WINDOWS64&#160;:&#160;<a class="el" href="group___platform_detection.html#gab99bb2a8e1dff9c8064f39a99da90d46">c++config.hpp</a></li>
 <li>NEFORCE_PLUGIN_CREATE_FUNC&#160;:&#160;<a class="el" href="group___plugin.html#gaf25d3a0e4b54927bc59ad58466f31dcc">plugin_entry.hpp</a></li>
 <li>NEFORCE_PLUGIN_DESTROY_FUNC&#160;:&#160;<a class="el" href="group___plugin.html#gad609af93bddb00f7c05edb56b9dc08bf">plugin_entry.hpp</a></li>
+<li>NEFORCE_PLUGIN_EXPORT&#160;:&#160;<a class="el" href="group___plugin.html#ga20bd79dc9d88527673c06ee08867383a">plugin_entry.hpp</a></li>
+<li>NEFORCE_PURE_FUNCTION&#160;:&#160;<a class="el" href="group___performance_hints.html#ga57f5b8bc73dede46895fd107b82475d3">c++config.hpp</a></li>
 <li>NEFORCE_REFLECT_ENUM&#160;:&#160;<a class="el" href="group___reflection.html#ga1762d432f7ea30c46083a2f992dccf05">reflect_macros.hpp</a></li>
 <li>NEFORCE_REFLECT_ENUM_VAL&#160;:&#160;<a class="el" href="group___reflection.html#ga7df1cbdc6536deab37a43b7fec1276d0">reflect_macros.hpp</a></li>
 <li>NEFORCE_REFLECT_FUNC&#160;:&#160;<a class="el" href="group___reflection.html#ga70162fcbdc111236a5b5c3656407b80c">reflect_macros.hpp</a></li>
@@ -192,20 +242,33 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <li>NEFORCE_REFLECT_REGISTER_DERIVED&#160;:&#160;<a class="el" href="group___reflection.html#gafc434cedd29fcb0b3450b3f9a7d3286d">reflect.hpp</a></li>
 <li>NEFORCE_REFLECT_RESOLVE_BASES&#160;:&#160;<a class="el" href="group___reflection.html#ga7733136728615a337adca516a0a7ed8c">reflect.hpp</a></li>
 <li>NEFORCE_REFLECT_SIGNAL&#160;:&#160;<a class="el" href="group___reflection.html#ga77c72595fbb38db93a3f8723f95b78b3">reflect_macros.hpp</a></li>
+<li>NEFORCE_RESTRICT&#160;:&#160;<a class="el" href="group___performance_hints.html#ga17d0cfc7c81d5a4e0c4af9368890425e">c++config.hpp</a></li>
 <li>NEFORCE_ROOT_LOGGER&#160;:&#160;<a class="el" href="group___logging.html#ga2b7f74f87f026b1f9cc26e19fec1eb2c">logger.hpp</a></li>
-<li>NEFORCE_SIMD_AES_ARM&#160;:&#160;<a class="el" href="group___aesni_detection.html#ga4b6e9aa36d0ca8ab6d6e9034254ad6ef">c++config.hpp</a></li>
-<li>NEFORCE_SIMD_AES_NI&#160;:&#160;<a class="el" href="group___aesni_detection.html#ga15f0e1ef20bd74745b30c21b7eb691db">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_AES&#160;:&#160;<a class="el" href="group___simd_detection.html#gae29fef1ca2016c8cdf1c507f43bbd61e">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_AES_ARM&#160;:&#160;<a class="el" href="group___simd_detection.html#ga4b6e9aa36d0ca8ab6d6e9034254ad6ef">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_AES_NI&#160;:&#160;<a class="el" href="group___simd_detection.html#ga15f0e1ef20bd74745b30c21b7eb691db">c++config.hpp</a></li>
 <li>NEFORCE_SIMD_AVX&#160;:&#160;<a class="el" href="group___simd_detection.html#ga2d1700bcc8f83cf4afd65a8c22bd83f7">c++config.hpp</a></li>
 <li>NEFORCE_SIMD_AVX2&#160;:&#160;<a class="el" href="group___simd_detection.html#ga2b313af10581f30921ca358e1906d813">c++config.hpp</a></li>
 <li>NEFORCE_SIMD_AVX512F&#160;:&#160;<a class="el" href="group___simd_detection.html#ga83edd7c45a38004a44e1614603a96e69">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_LASX&#160;:&#160;<a class="el" href="group___simd_detection.html#ga877a146f904331c4e96f71c40a82d0e6">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_LSX&#160;:&#160;<a class="el" href="group___simd_detection.html#gaa8833fc9782107a855c200318a7b9138">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_PCLMUL&#160;:&#160;<a class="el" href="group___simd_detection.html#ga329e771e6fb4d59ba86a15632c621da9">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_RVV&#160;:&#160;<a class="el" href="group___simd_detection.html#ga24a778e20228479e1e3054f35b98d8e7">c++config.hpp</a></li>
 <li>NEFORCE_SIMD_SSE2&#160;:&#160;<a class="el" href="group___simd_detection.html#ga9a3fcc3223f4c779a66b1dd8bb961238">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_SSE4_1&#160;:&#160;<a class="el" href="group___simd_detection.html#ga8ffe0f79cc9145c39e5ccc4bb2c4d450">c++config.hpp</a></li>
 <li>NEFORCE_SIMD_SSSE3&#160;:&#160;<a class="el" href="group___simd_detection.html#gad46b911094579c5158b4172fba39bfd5">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_SVE&#160;:&#160;<a class="el" href="group___simd_detection.html#gaae3c4f42b1b75032cb9a8cc25d94008e">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_SVE2&#160;:&#160;<a class="el" href="group___simd_detection.html#gaef21802c86d61f6602725195c85b506f">c++config.hpp</a></li>
+<li>NEFORCE_SIMD_VAES&#160;:&#160;<a class="el" href="group___simd_detection.html#ga73b0f753a4b8dc9c4fdb2d46b95faabd">c++config.hpp</a></li>
 <li>NEFORCE_STANDARD_11&#160;:&#160;<a class="el" href="group___cxx_standard_detection.html#ga255d3eff2058ff3b9f998ab7546e1cb3">c++config.hpp</a></li>
 <li>NEFORCE_STANDARD_14&#160;:&#160;<a class="el" href="group___cxx_standard_detection.html#gaddbf00d28e1b3dcb0a4e3937565280fe">c++config.hpp</a></li>
 <li>NEFORCE_STANDARD_17&#160;:&#160;<a class="el" href="group___cxx_standard_detection.html#gacfb11e8f0b3c4bdd52b4f6b3fcca5caf">c++config.hpp</a></li>
 <li>NEFORCE_STANDARD_20&#160;:&#160;<a class="el" href="group___cxx_standard_detection.html#ga15a44225a036fa856299c55ee8951862">c++config.hpp</a></li>
 <li>NEFORCE_STANDARD_98&#160;:&#160;<a class="el" href="group___cxx_standard_detection.html#gae2287f3ed3e2c7e723dbdc9d79b097c0">c++config.hpp</a></li>
 <li>NEFORCE_SUPPORT_SIMD&#160;:&#160;<a class="el" href="group___simd_detection.html#gaddbbe48067769a249a7e44c7b68f9c22">c++config.hpp</a></li>
+<li>NEFORCE_TARGET&#160;:&#160;<a class="el" href="group___performance_hints.html#gacd8619e8a2b44ea87abbb665769d1fdd">c++config.hpp</a></li>
+<li>NEFORCE_TARGET_CLONES&#160;:&#160;<a class="el" href="group___performance_hints.html#ga0b79b4847161035e5c7f145390bf3778">c++config.hpp</a></li>
+<li>NEFORCE_UNLIKELY&#160;:&#160;<a class="el" href="group___performance_hints.html#ga9668bef90c4514b9443277585be05c5f">c++config.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -213,7 +276,7 @@ $(function(){initNavTree('globals_defs.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

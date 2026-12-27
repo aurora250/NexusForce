@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: waitable_event.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('waitable__event_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">waitable_event.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="waitable__event_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SYNC_WAITABLE_EVENT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SYNC_WAITABLE_EVENT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="unique__ptr_8hpp.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="numeric__traits_8hpp.html">NeForce/core/numeric/numeric_traits.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="duration_8hpp.html">NeForce/core/time/duration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html">   32</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a> {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630c">   38</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630c">type</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630cae24e926926861449731fb9418399a53d">   39</a></span>        manual_reset, </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630cad15df6f4bb58577e7078575bd2924794">   40</a></span>        auto_reset    </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    };</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;impl&gt;</a> impl_;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> signaled_; </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    type type_;             </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">   57</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>(<span class="keywordtype">bool</span> initial_state = <span class="keyword">false</span>, <a class="code hl_enumeration" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630c">type</a> t = <a class="code hl_enumvalue" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630cad15df6f4bb58577e7078575bd2924794">type::auto_reset</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a624be1662a41f68ae19f1fa26fde345a">   62</a></span>    <a class="code hl_function" href="classneforce_1_1waitable__event.html#a624be1662a41f68ae19f1fa26fde345a">~waitable_event</a>();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a51db30f4d64eff0ef740ada1c7d0d3ee">   71</a></span>    <a class="code hl_function" href="classneforce_1_1waitable__event.html#a51db30f4d64eff0ef740ada1c7d0d3ee">waitable_event</a>(<a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a962e857b01994a1b2041d1f271df1469">   78</a></span>    <a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp; <a class="code hl_function" href="classneforce_1_1waitable__event.html#a962e857b01994a1b2041d1f271df1469">operator=</a>(<a class="code hl_function" href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">waitable_event</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#abe88efe6d0b6e8e763f63b164a51ecee">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#abe88efe6d0b6e8e763f63b164a51ecee">set</a>() noexcept;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a83e835366053eb83ebdb7c94214e3d06">   90</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a83e835366053eb83ebdb7c94214e3d06">reset</a>() noexcept;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a03d916fbdd6d31415aada98d1dba0f78">  101</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a03d916fbdd6d31415aada98d1dba0f78">wait</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a> = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>{-1});</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#ae42d65c91ef09c0069b5d3715e7a32a5">  109</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#ae42d65c91ef09c0069b5d3715e7a32a5">try_wait</a>();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#afcc2c4e292cd763c2454c52011a5d086">  115</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1waitable__event.html#afcc2c4e292cd763c2454c52011a5d086">is_set</a>() const noexcept;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a2c9d81da9683fd869e81ab2ba6d91554">  121</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630c">type</a> <a class="code hl_function" href="classneforce_1_1waitable__event.html#a2c9d81da9683fd869e81ab2ba6d91554">event_type</a>() const noexcept { <span class="keywordflow">return</span> type_; }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classneforce_1_1waitable__event.html#a31f186f8702f422aaff71431125ced56">  128</a></span>    NEFORCE_NODISCARD <span class="keywordtype">void</span>* <a class="code hl_function" href="classneforce_1_1waitable__event.html#a31f186f8702f422aaff71431125ced56">native_handle</a>() const noexcept;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>};</div>
+</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> <span class="comment">// SystemEvent</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SYNC_WAITABLE_EVENT_HPP__</span></div>
+<div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a03d916fbdd6d31415aada98d1dba0f78"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a03d916fbdd6d31415aada98d1dba0f78">neforce::waitable_event::wait</a></div><div class="ttdeci">bool wait(milliseconds timeout=milliseconds{-1})</div><div class="ttdoc">等待事件变为有信号状态</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a2c9d81da9683fd869e81ab2ba6d91554"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a2c9d81da9683fd869e81ab2ba6d91554">neforce::waitable_event::event_type</a></div><div class="ttdeci">type event_type() const noexcept</div><div class="ttdoc">获取事件类型</div><div class="ttdef"><b>定义</b> <a href="#l00121">waitable_event.hpp:121</a></div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a31f186f8702f422aaff71431125ced56"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a31f186f8702f422aaff71431125ced56">neforce::waitable_event::native_handle</a></div><div class="ttdeci">void * native_handle() const noexcept</div><div class="ttdoc">获取原生事件句柄</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a42a3dc1e1e8cf75092faecafdd7f6570"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a42a3dc1e1e8cf75092faecafdd7f6570">neforce::waitable_event::waitable_event</a></div><div class="ttdeci">waitable_event(bool initial_state=false, type t=type::auto_reset)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a51db30f4d64eff0ef740ada1c7d0d3ee"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a51db30f4d64eff0ef740ada1c7d0d3ee">neforce::waitable_event::waitable_event</a></div><div class="ttdeci">waitable_event(waitable_event &amp;&amp;other) noexcept</div><div class="ttdoc">移动构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a624be1662a41f68ae19f1fa26fde345a"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a624be1662a41f68ae19f1fa26fde345a">neforce::waitable_event::~waitable_event</a></div><div class="ttdeci">~waitable_event()</div><div class="ttdoc">析构函数</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a83e835366053eb83ebdb7c94214e3d06"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a83e835366053eb83ebdb7c94214e3d06">neforce::waitable_event::reset</a></div><div class="ttdeci">void reset() noexcept</div><div class="ttdoc">重置事件为无信号状态</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_a962e857b01994a1b2041d1f271df1469"><div class="ttname"><a href="classneforce_1_1waitable__event.html#a962e857b01994a1b2041d1f271df1469">neforce::waitable_event::operator=</a></div><div class="ttdeci">waitable_event &amp; operator=(waitable_event &amp;&amp;other) noexcept</div><div class="ttdoc">移动赋值运算符</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_abe88efe6d0b6e8e763f63b164a51ecee"><div class="ttname"><a href="classneforce_1_1waitable__event.html#abe88efe6d0b6e8e763f63b164a51ecee">neforce::waitable_event::set</a></div><div class="ttdeci">void set() noexcept</div><div class="ttdoc">设置事件为有信号状态</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_ae42d65c91ef09c0069b5d3715e7a32a5"><div class="ttname"><a href="classneforce_1_1waitable__event.html#ae42d65c91ef09c0069b5d3715e7a32a5">neforce::waitable_event::try_wait</a></div><div class="ttdeci">bool try_wait()</div><div class="ttdoc">尝试获取事件（非阻塞）</div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_af0304253ba2d3d39e05331be8e44630c"><div class="ttname"><a href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630c">neforce::waitable_event::type</a></div><div class="ttdeci">type</div><div class="ttdoc">事件类型枚举</div><div class="ttdef"><b>定义</b> <a href="#l00038">waitable_event.hpp:38</a></div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_af0304253ba2d3d39e05331be8e44630cad15df6f4bb58577e7078575bd2924794"><div class="ttname"><a href="classneforce_1_1waitable__event.html#af0304253ba2d3d39e05331be8e44630cad15df6f4bb58577e7078575bd2924794">neforce::waitable_event::type::auto_reset</a></div><div class="ttdeci">@ auto_reset</div><div class="ttdoc">自动重置，只唤醒一个等待线程，之后自动重置为无信号</div><div class="ttdef"><b>定义</b> <a href="#l00040">waitable_event.hpp:40</a></div></div>
+<div class="ttc" id="aclassneforce_1_1waitable__event_html_afcc2c4e292cd763c2454c52011a5d086"><div class="ttname"><a href="classneforce_1_1waitable__event.html#afcc2c4e292cd763c2454c52011a5d086">neforce::waitable_event::is_set</a></div><div class="ttdeci">bool is_set() const noexcept</div><div class="ttdoc">查询事件是否处于有信号状态</div></div>
+<div class="ttc" id="aduration_8hpp_html"><div class="ttname"><a href="duration_8hpp.html">duration.hpp</a></div><div class="ttdoc">持续时间类型</div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="anumeric__traits_8hpp_html"><div class="ttname"><a href="numeric__traits_8hpp.html">numeric_traits.hpp</a></div><div class="ttdoc">数值特征</div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
+<div class="ttc" id="aunique__ptr_8hpp_html"><div class="ttname"><a href="unique__ptr_8hpp.html">unique_ptr.hpp</a></div><div class="ttdoc">独占智能指针</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>sync</b></li><li class="navelem"><a href="waitable__event_8hpp.html">waitable_event.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

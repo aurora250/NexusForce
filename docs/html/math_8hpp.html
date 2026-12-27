@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: math.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('math_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('math_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,22 +117,27 @@ $(function(){initNavTree('math_8hpp.html','',''); });
 <p>数学函数库  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="exception_8hpp_source.html">NeForce/core/exception/exception.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/core/numeric/constants.hpp&quot;</code><br />
 <code>#include &quot;<a class="el" href="numeric__types_8hpp_source.html">NeForce/core/numeric/numeric_types.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 math.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="math_8hpp__incl.svg" width="347" height="582"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="math_8hpp__incl.svg" width="1599" height="1275"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="math_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga5d1060c894be1ee2635b478daea39ce2" id="r_ga5d1060c894be1ee2635b478daea39ce2"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga5d1060c894be1ee2635b478daea39ce2">neforce::safe_decimal_to_uint64</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga5d1060c894be1ee2635b478daea39ce2"><td class="mdescLeft">&#160;</td><td class="mdescRight">将非负 <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1" title="扩展精度浮点数类型">decimal_t</a> 安全转换为 uint64_t（避免 &gt;= 2^63 时的 UB）  <br /></td></tr>
-<tr class="memitem:gaa56045f668ecadc58fb5742e10d0e0a5" id="r_gaa56045f668ecadc58fb5742e10d0e0a5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa56045f668ecadc58fb5742e10d0e0a5">neforce::fibonacci</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
+<tr class="memitem:ga6824edd30bdaafa0d264827f3ecc870e" id="r_ga6824edd30bdaafa0d264827f3ecc870e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga6824edd30bdaafa0d264827f3ecc870e template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga6824edd30bdaafa0d264827f3ecc870e">neforce::safe_truncate</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga6824edd30bdaafa0d264827f3ecc870e"><td class="mdescLeft">&#160;</td><td class="mdescRight">将浮点数安全转换为 <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af" title="64位有符号整数类型">int64_t</a>  <br /></td></tr>
+<tr class="memitem:ga1a2b70f08cd4aa7c30689eb914958489" id="r_ga1a2b70f08cd4aa7c30689eb914958489"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga1a2b70f08cd4aa7c30689eb914958489 template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga1a2b70f08cd4aa7c30689eb914958489">neforce::safe_decimal_to_uint64</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga1a2b70f08cd4aa7c30689eb914958489"><td class="mdescLeft">&#160;</td><td class="mdescRight">将非负浮点数安全转换为 <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f" title="64位无符号整数类型">uint64_t</a>  <br /></td></tr>
+<tr class="memitem:gaa56045f668ecadc58fb5742e10d0e0a5" id="r_gaa56045f668ecadc58fb5742e10d0e0a5"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa56045f668ecadc58fb5742e10d0e0a5">neforce::fibonacci</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
 <tr class="memdesc:gaa56045f668ecadc58fb5742e10d0e0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算斐波那契数  <br /></td></tr>
-<tr class="memitem:gab7ea136b43b1aa902d69855f34e54a9a" id="r_gab7ea136b43b1aa902d69855f34e54a9a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gab7ea136b43b1aa902d69855f34e54a9a">neforce::leonardo</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
+<tr class="memitem:gab7ea136b43b1aa902d69855f34e54a9a" id="r_gab7ea136b43b1aa902d69855f34e54a9a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gab7ea136b43b1aa902d69855f34e54a9a">neforce::leonardo</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
 <tr class="memdesc:gab7ea136b43b1aa902d69855f34e54a9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算莱昂纳多数  <br /></td></tr>
 <tr class="memitem:ga7d4f128a01bc3e58a699d67b85ccfe58" id="r_ga7d4f128a01bc3e58a699d67b85ccfe58"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga7d4f128a01bc3e58a699d67b85ccfe58 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7d4f128a01bc3e58a699d67b85ccfe58">neforce::angular2radian</a> (const T angular) noexcept</td></tr>
@@ -121,10 +147,10 @@ math.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:ga197e4970d7957ff20a81fded763716e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">弧度转角度  <br /></td></tr>
 <tr class="memitem:gadc2eba7edcbf6a7f6eb94b9cdd72a948" id="r_gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gadc2eba7edcbf6a7f6eb94b9cdd72a948 template"><td class="memItemLeft">constexpr <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_properties.html#ga85ca246ab5313b64a9cfb89fbd2a83b5">is_signed_v</a>&lt; T &gt;, T &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gadc2eba7edcbf6a7f6eb94b9cdd72a948">neforce::absolute</a> (const T x) noexcept</td></tr>
-<tr class="memdesc:gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="mdescLeft">&#160;</td><td class="mdescRight">取绝对值（有符号数版本）  <br /></td></tr>
+<tr class="memdesc:gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="mdescLeft">&#160;</td><td class="mdescRight">有符号取绝对值  <br /></td></tr>
 <tr class="memitem:gadc2eba7edcbf6a7f6eb94b9cdd72a948" id="r_gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gadc2eba7edcbf6a7f6eb94b9cdd72a948 template"><td class="memItemLeft">constexpr <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_properties.html#gac9972d3fcdfbd07845ace4d76f7a745f">is_unsigned_v</a>&lt; T &gt;, T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gadc2eba7edcbf6a7f6eb94b9cdd72a948">neforce::absolute</a> (const T x) noexcept</td></tr>
-<tr class="memdesc:gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="mdescLeft">&#160;</td><td class="mdescRight">取绝对值（无符号数版本）  <br /></td></tr>
+<tr class="memdesc:gadc2eba7edcbf6a7f6eb94b9cdd72a948"><td class="mdescLeft">&#160;</td><td class="mdescRight">无符号取绝对值  <br /></td></tr>
 <tr class="memitem:ga17cbf58ee93644556b5b3f0b293e8ed3" id="r_ga17cbf58ee93644556b5b3f0b293e8ed3"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga17cbf58ee93644556b5b3f0b293e8ed3 template"><td class="memItemLeft">constexpr const T &amp;&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga17cbf58ee93644556b5b3f0b293e8ed3">neforce::sum</a> (const T &amp;x) noexcept</td></tr>
 <tr class="memdesc:ga17cbf58ee93644556b5b3f0b293e8ed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">单参数求和  <br /></td></tr>
@@ -151,111 +177,123 @@ math.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:gab94dbdf460bf3c861b16565e98837f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数取模运算  <br /></td></tr>
 <tr class="memitem:gafca00f12f0039d13fa803ebcb521848c" id="r_gafca00f12f0039d13fa803ebcb521848c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gafca00f12f0039d13fa803ebcb521848c template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gafca00f12f0039d13fa803ebcb521848c">neforce::power</a> (const T &amp;x, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
-<tr class="memdesc:gafca00f12f0039d13fa803ebcb521848c"><td class="mdescLeft">&#160;</td><td class="mdescRight">幂运算  <br /></td></tr>
-<tr class="memitem:ga269d21da5cd1cf3369320bd85f80715c" id="r_ga269d21da5cd1cf3369320bd85f80715c"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga269d21da5cd1cf3369320bd85f80715c">neforce::exponential</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
-<tr class="memdesc:ga269d21da5cd1cf3369320bd85f80715c"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算e的n次幂  <br /></td></tr>
-<tr class="memitem:ga0a46a03b39d82b81e8e162795a424ec2" id="r_ga0a46a03b39d82b81e8e162795a424ec2"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga0a46a03b39d82b81e8e162795a424ec2">neforce::logarithm_e</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga0a46a03b39d82b81e8e162795a424ec2"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算自然对数  <br /></td></tr>
-<tr class="memitem:ga094aad2052f0f7f75e33efdd54866993" id="r_ga094aad2052f0f7f75e33efdd54866993"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga094aad2052f0f7f75e33efdd54866993">neforce::logarithm</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> base)</td></tr>
-<tr class="memdesc:ga094aad2052f0f7f75e33efdd54866993"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算任意底数的对数  <br /></td></tr>
-<tr class="memitem:ga13406796bd171dbe1fc23b8935558485" id="r_ga13406796bd171dbe1fc23b8935558485"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga13406796bd171dbe1fc23b8935558485">neforce::logarithm_2</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x)</td></tr>
-<tr class="memdesc:ga13406796bd171dbe1fc23b8935558485"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算以2为底的对数  <br /></td></tr>
-<tr class="memitem:gad87d1857ed64485266a8e88a07a86cdc" id="r_gad87d1857ed64485266a8e88a07a86cdc"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gad87d1857ed64485266a8e88a07a86cdc">neforce::logarithm_10</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x)</td></tr>
-<tr class="memdesc:gad87d1857ed64485266a8e88a07a86cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算以10为底的对数  <br /></td></tr>
-<tr class="memitem:gaad863b13ce587addf559f7f8edf0d07c" id="r_gaad863b13ce587addf559f7f8edf0d07c"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaad863b13ce587addf559f7f8edf0d07c">neforce::square_root</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> precise=<a class="el" href="group___math_constants.html#ga4941b41cd281b5a5da16c1a4bda67dee">constants::DEFAULT_TOLERANCE</a>) noexcept</td></tr>
-<tr class="memdesc:gaad863b13ce587addf559f7f8edf0d07c"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算平方根  <br /></td></tr>
-<tr class="memitem:gab01e95ef610a233c8cd662219e97df05" id="r_gab01e95ef610a233c8cd662219e97df05"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gab01e95ef610a233c8cd662219e97df05">neforce::cube_root</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> precise=<a class="el" href="group___math_constants.html#ga4941b41cd281b5a5da16c1a4bda67dee">constants::DEFAULT_TOLERANCE</a>) noexcept</td></tr>
-<tr class="memdesc:gab01e95ef610a233c8cd662219e97df05"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算立方根  <br /></td></tr>
-<tr class="memitem:ga284f038452aa0d2c56a96569ebac6f46" id="r_ga284f038452aa0d2c56a96569ebac6f46"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga284f038452aa0d2c56a96569ebac6f46">neforce::factorial</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
+<tr class="memdesc:gafca00f12f0039d13fa803ebcb521848c"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 x 的 n 次幂  <br /></td></tr>
+<tr class="memitem:gaa30aab8a8db1ccd519d511f39c47ff41" id="r_gaa30aab8a8db1ccd519d511f39c47ff41"><td class="memTemplParams" colspan="2">template&lt;typename T = decimal_t&gt; </td></tr>
+<tr class="memitem:gaa30aab8a8db1ccd519d511f39c47ff41 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa30aab8a8db1ccd519d511f39c47ff41">neforce::exponential</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
+<tr class="memdesc:gaa30aab8a8db1ccd519d511f39c47ff41"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 e 的 n 次幂  <br /></td></tr>
+<tr class="memitem:ga73ee77f7a1b53bbd875b7694c648a726" id="r_ga73ee77f7a1b53bbd875b7694c648a726"><td class="memTemplParams" colspan="2">template&lt;typename T = decimal_t&gt; </td></tr>
+<tr class="memitem:ga73ee77f7a1b53bbd875b7694c648a726 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga73ee77f7a1b53bbd875b7694c648a726">neforce::power2</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> exponent) noexcept</td></tr>
+<tr class="memdesc:ga73ee77f7a1b53bbd875b7694c648a726"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 2 的整数次幂  <br /></td></tr>
+<tr class="memitem:ga2fc6b52a980e8c519822f689338f1ceb" id="r_ga2fc6b52a980e8c519822f689338f1ceb"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga2fc6b52a980e8c519822f689338f1ceb template"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga2fc6b52a980e8c519822f689338f1ceb">neforce::normalize_power2</a> (T &amp;value) noexcept</td></tr>
+<tr class="memdesc:ga2fc6b52a980e8c519822f689338f1ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 2 的整数次幂归一化正数  <br /></td></tr>
+<tr class="memitem:ga8fc078baf08c02af008156fd5195606d" id="r_ga8fc078baf08c02af008156fd5195606d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga8fc078baf08c02af008156fd5195606d template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga8fc078baf08c02af008156fd5195606d">neforce::exponential_e</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga8fc078baf08c02af008156fd5195606d"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 e 的 x 次幂  <br /></td></tr>
+<tr class="memitem:ga27407f05535681a10ab5ef443cbd8401" id="r_ga27407f05535681a10ab5ef443cbd8401"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga27407f05535681a10ab5ef443cbd8401 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga27407f05535681a10ab5ef443cbd8401">neforce::logarithm_e</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga27407f05535681a10ab5ef443cbd8401"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算自然对数  <br /></td></tr>
+<tr class="memitem:ga982d4280f69b3d1c1b04c95816f96dc6" id="r_ga982d4280f69b3d1c1b04c95816f96dc6"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___base_type_properties.html#ga8b5cedfb6bc5a8e7a388a8cbdab82573">is_floating_point_v</a>&lt; T &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ga982d4280f69b3d1c1b04c95816f96dc6 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga982d4280f69b3d1c1b04c95816f96dc6">neforce::power</a> (const T &amp;x, const T &amp;y) noexcept</td></tr>
+<tr class="memdesc:ga982d4280f69b3d1c1b04c95816f96dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">浮点幂运算  <br /></td></tr>
+<tr class="memitem:ga7630c52ebb81dadcd7e8c88504d6232f" id="r_ga7630c52ebb81dadcd7e8c88504d6232f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga7630c52ebb81dadcd7e8c88504d6232f template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7630c52ebb81dadcd7e8c88504d6232f">neforce::logarithm_1p</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga7630c52ebb81dadcd7e8c88504d6232f"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 ln(1 + x)  <br /></td></tr>
+<tr class="memitem:gab4adf08f578e4b239830c9e0d154d5c0" id="r_gab4adf08f578e4b239830c9e0d154d5c0"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gab4adf08f578e4b239830c9e0d154d5c0 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gab4adf08f578e4b239830c9e0d154d5c0">neforce::logarithm</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> base)</td></tr>
+<tr class="memdesc:gab4adf08f578e4b239830c9e0d154d5c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算任意底数的对数  <br /></td></tr>
+<tr class="memitem:ga09dbf0abbb7ee2d278197ceef2cf419b" id="r_ga09dbf0abbb7ee2d278197ceef2cf419b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga09dbf0abbb7ee2d278197ceef2cf419b template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga09dbf0abbb7ee2d278197ceef2cf419b">neforce::logarithm_2</a> (const T x)</td></tr>
+<tr class="memdesc:ga09dbf0abbb7ee2d278197ceef2cf419b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算以2为底的对数  <br /></td></tr>
+<tr class="memitem:ga3f83e8aff7e85ff33ea233addfdb8a14" id="r_ga3f83e8aff7e85ff33ea233addfdb8a14"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga3f83e8aff7e85ff33ea233addfdb8a14 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga3f83e8aff7e85ff33ea233addfdb8a14">neforce::logarithm_10</a> (const T x)</td></tr>
+<tr class="memdesc:ga3f83e8aff7e85ff33ea233addfdb8a14"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算以10为底的对数  <br /></td></tr>
+<tr class="memitem:ga365d557b317d4da67654e3d2215ff71e" id="r_ga365d557b317d4da67654e3d2215ff71e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga365d557b317d4da67654e3d2215ff71e template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga365d557b317d4da67654e3d2215ff71e">neforce::square_root</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; precise=constants::default_tolerance_v&lt; T &gt;) noexcept</td></tr>
+<tr class="memdesc:ga365d557b317d4da67654e3d2215ff71e"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算平方根  <br /></td></tr>
+<tr class="memitem:ga0248f9db2070dbff68e970162e149a25" id="r_ga0248f9db2070dbff68e970162e149a25"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga0248f9db2070dbff68e970162e149a25 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga0248f9db2070dbff68e970162e149a25">neforce::cube_root</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; precise=constants::default_tolerance_v&lt; T &gt;) noexcept</td></tr>
+<tr class="memdesc:ga0248f9db2070dbff68e970162e149a25"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算立方根  <br /></td></tr>
+<tr class="memitem:ga284f038452aa0d2c56a96569ebac6f46" id="r_ga284f038452aa0d2c56a96569ebac6f46"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga284f038452aa0d2c56a96569ebac6f46">neforce::factorial</a> (const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> n) noexcept</td></tr>
 <tr class="memdesc:ga284f038452aa0d2c56a96569ebac6f46"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算阶乘  <br /></td></tr>
-<tr class="memitem:ga8cf50bd734047468de42681ec383e1d3" id="r_ga8cf50bd734047468de42681ec383e1d3"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga8cf50bd734047468de42681ec383e1d3">neforce::floor</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga8cf50bd734047468de42681ec383e1d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下取整  <br /></td></tr>
-<tr class="memitem:ga60e07bce278ff74ec63bb9e301f66e33" id="r_ga60e07bce278ff74ec63bb9e301f66e33"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga60e07bce278ff74ec63bb9e301f66e33">neforce::floor</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga60e07bce278ff74ec63bb9e301f66e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下取整到指定位数  <br /></td></tr>
-<tr class="memitem:ga41e02cdd039ccd8b93a379fcc590b9ad" id="r_ga41e02cdd039ccd8b93a379fcc590b9ad"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga41e02cdd039ccd8b93a379fcc590b9ad">neforce::ceil</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga41e02cdd039ccd8b93a379fcc590b9ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上取整  <br /></td></tr>
-<tr class="memitem:ga7e33bc9bb76e6899ac1958c5149b1972" id="r_ga7e33bc9bb76e6899ac1958c5149b1972"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7e33bc9bb76e6899ac1958c5149b1972">neforce::ceil</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga7e33bc9bb76e6899ac1958c5149b1972"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上取整到指定位数  <br /></td></tr>
-<tr class="memitem:ga188aad6947a583fb75024a1a03631d7c" id="r_ga188aad6947a583fb75024a1a03631d7c"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga188aad6947a583fb75024a1a03631d7c">neforce::round</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga188aad6947a583fb75024a1a03631d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入  <br /></td></tr>
-<tr class="memitem:ga0263aecc1f2ba621d8de1508a15359c7" id="r_ga0263aecc1f2ba621d8de1508a15359c7"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga0263aecc1f2ba621d8de1508a15359c7">neforce::floor_bit</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga0263aecc1f2ba621d8de1508a15359c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下舍入到指定位数  <br /></td></tr>
-<tr class="memitem:ga02d64eac4d5fc225cff362eda510da12" id="r_ga02d64eac4d5fc225cff362eda510da12"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga02d64eac4d5fc225cff362eda510da12">neforce::ceil_bit</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga02d64eac4d5fc225cff362eda510da12"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上舍入到指定位数  <br /></td></tr>
-<tr class="memitem:ga7af45e98e8a82fd4788f64fd5d1542d6" id="r_ga7af45e98e8a82fd4788f64fd5d1542d6"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7af45e98e8a82fd4788f64fd5d1542d6">neforce::round_bit</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga7af45e98e8a82fd4788f64fd5d1542d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入到指定位数  <br /></td></tr>
-<tr class="memitem:ga617826770a2da9f859f7d434ad38553d" id="r_ga617826770a2da9f859f7d434ad38553d"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga617826770a2da9f859f7d434ad38553d">neforce::truncate_bit</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga617826770a2da9f859f7d434ad38553d"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断到指定位数  <br /></td></tr>
-<tr class="memitem:ga3e5dbc5ee82af4db90fb79d694610957" id="r_ga3e5dbc5ee82af4db90fb79d694610957"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga3e5dbc5ee82af4db90fb79d694610957">neforce::round</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
-<tr class="memdesc:ga3e5dbc5ee82af4db90fb79d694610957"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入到指定位数  <br /></td></tr>
-<tr class="memitem:ga11aea140c852d2498d87a083fa94485e" id="r_ga11aea140c852d2498d87a083fa94485e"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga11aea140c852d2498d87a083fa94485e">neforce::truncate</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const int bit) noexcept</td></tr>
-<tr class="memdesc:ga11aea140c852d2498d87a083fa94485e"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断  <br /></td></tr>
-<tr class="memitem:gafeaacdf9043e86ef5b78814339a11754" id="r_gafeaacdf9043e86ef5b78814339a11754"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gafeaacdf9043e86ef5b78814339a11754">neforce::truncate</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:gafeaacdf9043e86ef5b78814339a11754"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断到整数位  <br /></td></tr>
-<tr class="memitem:ga741297f8ebf4a8690e7d6140a8cc7821" id="r_ga741297f8ebf4a8690e7d6140a8cc7821"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga741297f8ebf4a8690e7d6140a8cc7821">neforce::around_multiple</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> axis, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> toler=<a class="el" href="group___math_constants.html#ga4941b41cd281b5a5da16c1a4bda67dee">constants::DEFAULT_TOLERANCE</a>)</td></tr>
-<tr class="memdesc:ga741297f8ebf4a8690e7d6140a8cc7821"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近某个倍数值  <br /></td></tr>
-<tr class="memitem:gac41acbbbe67da9ca5c3aadfa21fc496a" id="r_gac41acbbbe67da9ca5c3aadfa21fc496a"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gac41acbbbe67da9ca5c3aadfa21fc496a">neforce::around_pi</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> toler=<a class="el" href="group___math_constants.html#ga628a1a9dc3ee8e6672dd5cb1e51699bd">constants::LOOSE_TOLERANCE</a>)</td></tr>
-<tr class="memdesc:gac41acbbbe67da9ca5c3aadfa21fc496a"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近π的整数倍  <br /></td></tr>
-<tr class="memitem:ga9256e0dddca3d14c9693e2706a442c71" id="r_ga9256e0dddca3d14c9693e2706a442c71"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga9256e0dddca3d14c9693e2706a442c71">neforce::around_zero</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> toler=<a class="el" href="group___math_constants.html#ga628a1a9dc3ee8e6672dd5cb1e51699bd">constants::LOOSE_TOLERANCE</a>) noexcept</td></tr>
-<tr class="memdesc:ga9256e0dddca3d14c9693e2706a442c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近零  <br /></td></tr>
-<tr class="memitem:ga8f4d76dded4266153cdf84129372cc93" id="r_ga8f4d76dded4266153cdf84129372cc93"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga8f4d76dded4266153cdf84129372cc93">neforce::remainder</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> y) noexcept</td></tr>
-<tr class="memdesc:ga8f4d76dded4266153cdf84129372cc93"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余数  <br /></td></tr>
-<tr class="memitem:gae0c662d5bd88e74a474b5ca25b06dc2f" id="r_gae0c662d5bd88e74a474b5ca25b06dc2f"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gae0c662d5bd88e74a474b5ca25b06dc2f">neforce::float_part</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:gae0c662d5bd88e74a474b5ca25b06dc2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取小数部分  <br /></td></tr>
-<tr class="memitem:ga71f0fe4702618cfb06c9acff24ca8774" id="r_ga71f0fe4702618cfb06c9acff24ca8774"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga71f0fe4702618cfb06c9acff24ca8774">neforce::float_apart</a> (<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x, <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> *int_ptr) noexcept</td></tr>
-<tr class="memdesc:ga71f0fe4702618cfb06c9acff24ca8774"><td class="mdescLeft">&#160;</td><td class="mdescRight">分离整数和小数部分  <br /></td></tr>
-<tr class="memitem:ga27da28439abe50446e7a2f853f49352c" id="r_ga27da28439abe50446e7a2f853f49352c"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga27da28439abe50446e7a2f853f49352c">neforce::sine</a> (<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga27da28439abe50446e7a2f853f49352c"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算正弦值  <br /></td></tr>
-<tr class="memitem:ga85090c85a43393e68dfb9a7d2e6ea886" id="r_ga85090c85a43393e68dfb9a7d2e6ea886"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga85090c85a43393e68dfb9a7d2e6ea886">neforce::cosine</a> (<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga85090c85a43393e68dfb9a7d2e6ea886"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余弦值  <br /></td></tr>
-<tr class="memitem:ga51dde13845502632d2479b0b67dde707" id="r_ga51dde13845502632d2479b0b67dde707"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga51dde13845502632d2479b0b67dde707">neforce::tangent</a> (<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga51dde13845502632d2479b0b67dde707"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算正切值  <br /></td></tr>
-<tr class="memitem:ga4c7ef587db032e48ad05360006a92525" id="r_ga4c7ef587db032e48ad05360006a92525"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga4c7ef587db032e48ad05360006a92525">neforce::cotangent</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x)</td></tr>
-<tr class="memdesc:ga4c7ef587db032e48ad05360006a92525"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余切值  <br /></td></tr>
-<tr class="memitem:ga5803713f49090eebae89acb404bb5c56" id="r_ga5803713f49090eebae89acb404bb5c56"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga5803713f49090eebae89acb404bb5c56">neforce::arctangent</a> (<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga5803713f49090eebae89acb404bb5c56"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反正切值  <br /></td></tr>
-<tr class="memitem:gabf7eb40ef217388451fceb4103e08d1a" id="r_gabf7eb40ef217388451fceb4103e08d1a"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gabf7eb40ef217388451fceb4103e08d1a">neforce::arcsine</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:gabf7eb40ef217388451fceb4103e08d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反正弦值  <br /></td></tr>
-<tr class="memitem:ga0d945c06ef0dd7045b5afde833afc65b" id="r_ga0d945c06ef0dd7045b5afde833afc65b"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga0d945c06ef0dd7045b5afde833afc65b">neforce::arccosine</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> x) noexcept</td></tr>
-<tr class="memdesc:ga0d945c06ef0dd7045b5afde833afc65b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反余弦值  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-变量</h2></td></tr>
-<tr class="memitem:gabc0180af76e928c95b713b386cabc5fe" id="r_gabc0180af76e928c95b713b386cabc5fe"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::EULER</b> = 2.71828182845904523536L</td></tr>
-<tr class="memdesc:gabc0180af76e928c95b713b386cabc5fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">自然常数 e <br /></td></tr>
-<tr class="memitem:ga0b8083f84702c7b4a6e2029fd6ff31bc" id="r_ga0b8083f84702c7b4a6e2029fd6ff31bc"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::PI</b> = 3.14159265358979323846L</td></tr>
-<tr class="memdesc:ga0b8083f84702c7b4a6e2029fd6ff31bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">圆周率 π (弧度制) <br /></td></tr>
-<tr class="memitem:ga3e74b0abd6602caee7dbdfa9568449f1" id="r_ga3e74b0abd6602caee7dbdfa9568449f1"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::PHI</b> = 1.61803398874989484820L</td></tr>
-<tr class="memdesc:ga3e74b0abd6602caee7dbdfa9568449f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">黄金分割比 φ <br /></td></tr>
-<tr class="memitem:ga01421da451c281b0925aa91e96778eee" id="r_ga01421da451c281b0925aa91e96778eee"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::SEMI_CIRCLE</b> = 180.0L</td></tr>
-<tr class="memdesc:ga01421da451c281b0925aa91e96778eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">半圆角度 180° (角度制) <br /></td></tr>
-<tr class="memitem:gaa3919fd6c1b9c6659194707fdc875703" id="r_gaa3919fd6c1b9c6659194707fdc875703"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::CIRCLE</b> = 360.0L</td></tr>
-<tr class="memdesc:gaa3919fd6c1b9c6659194707fdc875703"><td class="mdescLeft">&#160;</td><td class="mdescRight">全圆角度 360° (角度制) <br /></td></tr>
-<tr class="memitem:ga48acde106c0267bf6446f26649e49214" id="r_ga48acde106c0267bf6446f26649e49214"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::TWO_PI_HI</b> = 6.28318530717958647692L</td></tr>
-<tr class="memdesc:ga48acde106c0267bf6446f26649e49214"><td class="mdescLeft">&#160;</td><td class="mdescRight">高精度 2π 高位 <br /></td></tr>
-<tr class="memitem:ga8a80b907f18a6a1ba38fb1b1818adc6d" id="r_ga8a80b907f18a6a1ba38fb1b1818adc6d"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::TWO_PI_LO</b> = 2.44929359829470641435e-16L</td></tr>
-<tr class="memdesc:ga8a80b907f18a6a1ba38fb1b1818adc6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">高精度 2π 低位 <br /></td></tr>
-<tr class="memitem:ga7091c52270e3d84044528fcb5c99f9ea" id="r_ga7091c52270e3d84044528fcb5c99f9ea"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::MACHINE_EPSILON</b> = <a class="el" href="classneforce_1_1numeric__traits.html">numeric_traits</a>&lt;<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&gt;::epsilon()</td></tr>
-<tr class="memdesc:ga7091c52270e3d84044528fcb5c99f9ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">机器精度 <br /></td></tr>
-<tr class="memitem:ga4941b41cd281b5a5da16c1a4bda67dee" id="r_ga4941b41cd281b5a5da16c1a4bda67dee"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::DEFAULT_TOLERANCE</b> = 1e-12L</td></tr>
-<tr class="memdesc:ga4941b41cd281b5a5da16c1a4bda67dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认容差 <br /></td></tr>
-<tr class="memitem:ga628a1a9dc3ee8e6672dd5cb1e51699bd" id="r_ga628a1a9dc3ee8e6672dd5cb1e51699bd"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::LOOSE_TOLERANCE</b> = 1e-9L</td></tr>
-<tr class="memdesc:ga628a1a9dc3ee8e6672dd5cb1e51699bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">宽松容差 <br /></td></tr>
-<tr class="memitem:ga47424f27742041be5f1675c5239f7fbd" id="r_ga47424f27742041be5f1675c5239f7fbd"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___math_constants.html#ga47424f27742041be5f1675c5239f7fbd">neforce::constants::FIBONACCI_LIST</a> []</td></tr>
-<tr class="memdesc:ga47424f27742041be5f1675c5239f7fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">预计算的斐波那契数列  <br /></td></tr>
-<tr class="memitem:ga214efcd05bdec2a7890ca44e03ac5cdc" id="r_ga214efcd05bdec2a7890ca44e03ac5cdc"><td class="memItemLeft">
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::FIBONACCI_COUNT</b> = <a class="el" href="group___array_properties.html#ga23c219df31b58b6fe3545bd8fdf2b986">extent_v</a>&lt;decltype(<a class="el" href="group___math_constants.html#ga47424f27742041be5f1675c5239f7fbd">FIBONACCI_LIST</a>)&gt;</td></tr>
-<tr class="memdesc:ga214efcd05bdec2a7890ca44e03ac5cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">斐波那契数列预计算数量 <br /></td></tr>
+<tr class="memitem:ga7b0dd6737458d19a25e9af434b3e2396" id="r_ga7b0dd6737458d19a25e9af434b3e2396"><td class="memTemplParams" colspan="2">template&lt;typename T = decimal_t&gt; </td></tr>
+<tr class="memitem:ga7b0dd6737458d19a25e9af434b3e2396 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7b0dd6737458d19a25e9af434b3e2396">neforce::logarithm_factorial</a> (const <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> n) noexcept</td></tr>
+<tr class="memdesc:ga7b0dd6737458d19a25e9af434b3e2396"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算阶乘的自然对数  <br /></td></tr>
+<tr class="memitem:gaa8240fe0940251097c148f8f6774795d" id="r_gaa8240fe0940251097c148f8f6774795d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaa8240fe0940251097c148f8f6774795d template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa8240fe0940251097c148f8f6774795d">neforce::floor</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:gaa8240fe0940251097c148f8f6774795d"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下取整  <br /></td></tr>
+<tr class="memitem:ga84e1c4cba96202beeafa0461497718d4" id="r_ga84e1c4cba96202beeafa0461497718d4"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga84e1c4cba96202beeafa0461497718d4 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga84e1c4cba96202beeafa0461497718d4">neforce::floor</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga84e1c4cba96202beeafa0461497718d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下取整到指定位数  <br /></td></tr>
+<tr class="memitem:ga8d73cc7b23ca931b30a98fd44d4eebb7" id="r_ga8d73cc7b23ca931b30a98fd44d4eebb7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga8d73cc7b23ca931b30a98fd44d4eebb7 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga8d73cc7b23ca931b30a98fd44d4eebb7">neforce::ceil</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga8d73cc7b23ca931b30a98fd44d4eebb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上取整  <br /></td></tr>
+<tr class="memitem:gad2478d2ea2e45168755abc649bc2ed5e" id="r_gad2478d2ea2e45168755abc649bc2ed5e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gad2478d2ea2e45168755abc649bc2ed5e template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gad2478d2ea2e45168755abc649bc2ed5e">neforce::ceil</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:gad2478d2ea2e45168755abc649bc2ed5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上取整到指定位数  <br /></td></tr>
+<tr class="memitem:ga03c1ef165ad5ed5315e1458ba799e294" id="r_ga03c1ef165ad5ed5315e1458ba799e294"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga03c1ef165ad5ed5315e1458ba799e294 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga03c1ef165ad5ed5315e1458ba799e294">neforce::round</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga03c1ef165ad5ed5315e1458ba799e294"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入  <br /></td></tr>
+<tr class="memitem:ga907dec48ce1a0c3bc82782540655e04d" id="r_ga907dec48ce1a0c3bc82782540655e04d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga907dec48ce1a0c3bc82782540655e04d template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga907dec48ce1a0c3bc82782540655e04d">neforce::floor_bit</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga907dec48ce1a0c3bc82782540655e04d"><td class="mdescLeft">&#160;</td><td class="mdescRight">向下舍入到指定位数  <br /></td></tr>
+<tr class="memitem:ga2d08f3f68e4c6122b7526ad82ccf8612" id="r_ga2d08f3f68e4c6122b7526ad82ccf8612"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga2d08f3f68e4c6122b7526ad82ccf8612 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga2d08f3f68e4c6122b7526ad82ccf8612">neforce::ceil_bit</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga2d08f3f68e4c6122b7526ad82ccf8612"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上舍入到指定位数  <br /></td></tr>
+<tr class="memitem:ga51ede18f3bf33723460660531d841892" id="r_ga51ede18f3bf33723460660531d841892"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga51ede18f3bf33723460660531d841892 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga51ede18f3bf33723460660531d841892">neforce::round_bit</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga51ede18f3bf33723460660531d841892"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入到指定位数  <br /></td></tr>
+<tr class="memitem:ga6cdf6067c963627c0b9df1e938d92462" id="r_ga6cdf6067c963627c0b9df1e938d92462"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga6cdf6067c963627c0b9df1e938d92462 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga6cdf6067c963627c0b9df1e938d92462">neforce::truncate_bit</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga6cdf6067c963627c0b9df1e938d92462"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断到指定位数  <br /></td></tr>
+<tr class="memitem:ga30bc61cd83328834e0bd00c3655dc8cd" id="r_ga30bc61cd83328834e0bd00c3655dc8cd"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga30bc61cd83328834e0bd00c3655dc8cd template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga30bc61cd83328834e0bd00c3655dc8cd">neforce::round</a> (const T x, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> bit) noexcept</td></tr>
+<tr class="memdesc:ga30bc61cd83328834e0bd00c3655dc8cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">四舍五入到指定位数  <br /></td></tr>
+<tr class="memitem:gaf8e28d174893bf102919d4630bcb3f42" id="r_gaf8e28d174893bf102919d4630bcb3f42"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaf8e28d174893bf102919d4630bcb3f42 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaf8e28d174893bf102919d4630bcb3f42">neforce::truncate</a> (const T x, const int bit) noexcept</td></tr>
+<tr class="memdesc:gaf8e28d174893bf102919d4630bcb3f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断  <br /></td></tr>
+<tr class="memitem:gaa36da8c310ccb02145da385a2ce15e6f" id="r_gaa36da8c310ccb02145da385a2ce15e6f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaa36da8c310ccb02145da385a2ce15e6f template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa36da8c310ccb02145da385a2ce15e6f">neforce::truncate</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:gaa36da8c310ccb02145da385a2ce15e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">截断到整数位  <br /></td></tr>
+<tr class="memitem:ga159fb60b2ea905b8b1b6e3298ab7f815" id="r_ga159fb60b2ea905b8b1b6e3298ab7f815"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga159fb60b2ea905b8b1b6e3298ab7f815 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga159fb60b2ea905b8b1b6e3298ab7f815">neforce::around_multiple</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; axis, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; toler=constants::default_tolerance_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga159fb60b2ea905b8b1b6e3298ab7f815"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近某个倍数值  <br /></td></tr>
+<tr class="memitem:ga65e702c97c53c6f2230855dab4ff0a23" id="r_ga65e702c97c53c6f2230855dab4ff0a23"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga65e702c97c53c6f2230855dab4ff0a23 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga65e702c97c53c6f2230855dab4ff0a23">neforce::around_pi</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; toler=constants::loose_tolerance_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:ga65e702c97c53c6f2230855dab4ff0a23"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近 π 的整数倍  <br /></td></tr>
+<tr class="memitem:ga4c50cfab3b308dafc90ac9e92c7a3c43" id="r_ga4c50cfab3b308dafc90ac9e92c7a3c43"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga4c50cfab3b308dafc90ac9e92c7a3c43 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga4c50cfab3b308dafc90ac9e92c7a3c43">neforce::around_zero</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; toler=constants::loose_tolerance_v&lt; T &gt;) noexcept</td></tr>
+<tr class="memdesc:ga4c50cfab3b308dafc90ac9e92c7a3c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否接近零  <br /></td></tr>
+<tr class="memitem:ga892ce12b4c38824e78637304ec854128" id="r_ga892ce12b4c38824e78637304ec854128"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga892ce12b4c38824e78637304ec854128 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga892ce12b4c38824e78637304ec854128">neforce::remainder</a> (const T x, const <a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; T &gt; y) noexcept</td></tr>
+<tr class="memdesc:ga892ce12b4c38824e78637304ec854128"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余数  <br /></td></tr>
+<tr class="memitem:ga7bf3b9f7983ac4304e32e503617a72c8" id="r_ga7bf3b9f7983ac4304e32e503617a72c8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga7bf3b9f7983ac4304e32e503617a72c8 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7bf3b9f7983ac4304e32e503617a72c8">neforce::float_part</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga7bf3b9f7983ac4304e32e503617a72c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取小数部分  <br /></td></tr>
+<tr class="memitem:gaa22cc65c3a066ee7b48dea4852421257" id="r_gaa22cc65c3a066ee7b48dea4852421257"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaa22cc65c3a066ee7b48dea4852421257 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gaa22cc65c3a066ee7b48dea4852421257">neforce::float_apart</a> (T x, <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> *int_ptr) noexcept</td></tr>
+<tr class="memdesc:gaa22cc65c3a066ee7b48dea4852421257"><td class="mdescLeft">&#160;</td><td class="mdescRight">分离整数和小数部分  <br /></td></tr>
+<tr class="memitem:gad7393913fe617cd6fafa9e3794aaa7ea" id="r_gad7393913fe617cd6fafa9e3794aaa7ea"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gad7393913fe617cd6fafa9e3794aaa7ea template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gad7393913fe617cd6fafa9e3794aaa7ea">neforce::sine</a> (T x) noexcept</td></tr>
+<tr class="memdesc:gad7393913fe617cd6fafa9e3794aaa7ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算正弦值  <br /></td></tr>
+<tr class="memitem:gab6058bfc16fa35005e6d6732e1761a4e" id="r_gab6058bfc16fa35005e6d6732e1761a4e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gab6058bfc16fa35005e6d6732e1761a4e template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gab6058bfc16fa35005e6d6732e1761a4e">neforce::cosine</a> (T x) noexcept</td></tr>
+<tr class="memdesc:gab6058bfc16fa35005e6d6732e1761a4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余弦值  <br /></td></tr>
+<tr class="memitem:ga1bd818ad3a03401012bd4234a1be78a7" id="r_ga1bd818ad3a03401012bd4234a1be78a7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga1bd818ad3a03401012bd4234a1be78a7 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga1bd818ad3a03401012bd4234a1be78a7">neforce::tangent</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga1bd818ad3a03401012bd4234a1be78a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算正切值  <br /></td></tr>
+<tr class="memitem:ga1855f78042bf987b6a5e2a6088f0630f" id="r_ga1855f78042bf987b6a5e2a6088f0630f"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga1855f78042bf987b6a5e2a6088f0630f template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga1855f78042bf987b6a5e2a6088f0630f">neforce::cotangent</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga1855f78042bf987b6a5e2a6088f0630f"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算余切值  <br /></td></tr>
+<tr class="memitem:ga14e2c8d10ac831ca6801637a0d0b4faa" id="r_ga14e2c8d10ac831ca6801637a0d0b4faa"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga14e2c8d10ac831ca6801637a0d0b4faa template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga14e2c8d10ac831ca6801637a0d0b4faa">neforce::arctangent</a> (T x) noexcept</td></tr>
+<tr class="memdesc:ga14e2c8d10ac831ca6801637a0d0b4faa"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反正切值  <br /></td></tr>
+<tr class="memitem:ga7261e4d94cadc130351eed03f29cbe91" id="r_ga7261e4d94cadc130351eed03f29cbe91"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ga7261e4d94cadc130351eed03f29cbe91 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#ga7261e4d94cadc130351eed03f29cbe91">neforce::arcsine</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:ga7261e4d94cadc130351eed03f29cbe91"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反正弦值  <br /></td></tr>
+<tr class="memitem:gac7cbd5e5a1e64a27ddcb610c5aca30a7" id="r_gac7cbd5e5a1e64a27ddcb610c5aca30a7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gac7cbd5e5a1e64a27ddcb610c5aca30a7 template"><td class="memItemLeft">constexpr T&#160;</td><td class="memItemRight"><a class="el" href="group___math_functions.html#gac7cbd5e5a1e64a27ddcb610c5aca30a7">neforce::arccosine</a> (const T x) noexcept</td></tr>
+<tr class="memdesc:gac7cbd5e5a1e64a27ddcb610c5aca30a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算反余弦值  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>数学函数库 </p>
@@ -288,7 +326,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>取绝对值（无符号数版本） </p>
+<p>无符号取绝对值 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>数值类型 </td></tr>
@@ -303,9 +341,9 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>原数值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="math_8hpp_source.html">math.hpp</a> 第 <a class="el" href="math_8hpp_source.html#l00258">258</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="math_8hpp_source.html">math.hpp</a> 第 <a class="el" href="math_8hpp_source.html#l00210">210</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00246">absolute()</a>.</p>
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00199">absolute()</a> , 以及 <a class="el" href="c_09_09config_8hpp_source.html#l00865">NEFORCE_CONST_FUNCTION</a>.</p>
 
 </div>
 </div>
@@ -352,17 +390,17 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>x除以y的余数 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>x 除以 y 的余数 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">math_exception</td><td>除数为0时 </td></tr>
+    <tr><td class="paramname">math_exception</td><td>除数为 0 时抛出 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="math_8hpp_source.html">math.hpp</a> 第 <a class="el" href="math_8hpp_source.html#l00380">380</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="math_8hpp_source.html">math.hpp</a> 第 <a class="el" href="math_8hpp_source.html#l00330">330</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00358">mod()</a>.</p>
+<p class="reference">引用了 <a class="el" href="math_8hpp_source.html#l00308">mod()</a>.</p>
 
 </div>
 </div>
@@ -380,7 +418,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>numeric</b></li><li class="navelem"><a href="math_8hpp.html">math.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

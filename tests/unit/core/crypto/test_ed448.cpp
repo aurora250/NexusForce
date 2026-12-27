@@ -195,3 +195,36 @@ TEST(Ed448Test, CoversPointDecodeAndEncodeBranches) {
     EXPECT_TRUE(saw_even);
     EXPECT_TRUE(ed448::verify(public_key, const_byte_view(), {signature.data(), 114}));
 }
+
+TEST(Ed448Test, RejectsScalarEqualToGroupOrder) {
+    ed448_public_key identity{};
+    identity[0] = 1;
+    ed448_signature signature{};
+    signature[0] = 1;
+    const auto order = make_bytes<57>(
+            "f34458ab92c27823558fc58d72c26c219036d6ae49db4ec4e923ca7cffffffffffffffffffffffffffffffffffffffff"
+            "ffffffffffffff3f00");
+    for (size_t index = 0; index < 57; ++index) {
+        signature[57 + index] = order[index];
+    }
+    EXPECT_FALSE(ed448::verify(identity, const_byte_view(), {signature.data(), signature.size()}));
+}
+
+TEST(Ed448Test, RejectsNonCanonicalSmallOrderPublicKeyEncoding) {
+    const ed448_public_key noncanonical = make_bytes<57>(
+            "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffffff"
+            "ffffff00");
+    const byte_t message[] = {'n', 'o', 'n', 'c', 'a', 'n',  'o',  'n',  'i',
+                              'c', 'a', 'l', '-', 'y', 0x03, 0x00, 0x00, 0x00};
+    ed448_signature signature{};
+    signature[0] = 1;
+    EXPECT_FALSE(ed448::verify(noncanonical, const_byte_view(message, sizeof(message)),
+                               {signature.data(), signature.size()}));
+}
+
+TEST(Ed448Test, RejectsIdentityPointEncoding) {
+    ed448_public_key identity{};
+    identity[0] = 0x01;
+    const ed448_signature signature{};
+    EXPECT_FALSE(ed448::verify(identity, const_byte_view(), {signature.data(), 114}));
+}

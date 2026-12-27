@@ -189,6 +189,18 @@ TEST(TlsInternalTest, SniHostnameValidationCoversLabelAndIpRules) {
     EXPECT_FALSE(is_valid_sni_hostname("127.0.0.1"));
 }
 
+TEST(TlsInternalTest, SniHostnameAcceptsMaximumLengthAndBoundaryCharacters) {
+    const string label(63, 'a');
+    const string max_host = label + "." + label + "." + label + "." + label;
+    ASSERT_EQ(max_host.size(), 255u);
+    EXPECT_TRUE(is_valid_sni_hostname(max_host.view()));
+    EXPECT_TRUE(is_valid_sni_hostname("z.example"));
+    EXPECT_TRUE(is_valid_sni_hostname("A.example"));
+    EXPECT_TRUE(is_valid_sni_hostname("Z.example"));
+    const string too_long = max_host + "a";
+    EXPECT_FALSE(is_valid_sni_hostname(too_long.view()));
+}
+
 TEST(TlsInternalTest, SniServerNameListParsingCoversMalformedEntries) {
     string host;
     bool present = true;
@@ -299,6 +311,16 @@ TEST(TlsInternalTest, DowngradeSentinelExtensionLookupAndValidators) {
     EXPECT_FALSE(ec_point_formats_allow_uncompressed(byte_vector{0x01, 0x01}.view()));
     EXPECT_TRUE(ec_point_formats_allow_uncompressed(byte_vector{0x01, 0x00}.view()));
     EXPECT_TRUE(ec_point_formats_allow_uncompressed(byte_vector{0x02, 0x01, 0x00}.view()));
+}
+
+TEST(TlsInternalTest, DowngradeSentinelHandlesExactEightByteRandom) {
+    byte_vector random(8, 0x11);
+    apply_tls12_downgrade_sentinel(random);
+    const byte_vector expected(tls12_downgrade_sentinel, tls12_downgrade_sentinel + sizeof(tls12_downgrade_sentinel));
+    EXPECT_EQ(random, expected);
+    EXPECT_TRUE(has_tls12_downgrade_sentinel(random.view()));
+    random[0] = static_cast<byte_t>(random[0] ^ 0x01U);
+    EXPECT_FALSE(has_tls12_downgrade_sentinel(random.view()));
 }
 
 TEST(TlsInternalTest, SuiteHelpersAndSignatureCodeMapping) {

@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1split__iterator" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::split_iterator</compoundname>
+    <includes refid="split__view_8hpp" local="no">split_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>bool</type>
@@ -30,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1667" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1667" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="29" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a41acc450ac6174b2d20bb980b3833140" prot="private" static="no">
         <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &gt;().<ref refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" kindref="member">end</ref>())</type>
@@ -44,11 +45,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1668" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1668" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="30" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a3dbf6f2848b542f524fb37b3988b8cb2" prot="private" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___add_qualifiers_1ga9c01bc825fba47d2a71ca3fdb897288f" kindref="member">add_const_t</ref>&lt; V &gt; &gt;().<ref refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" kindref="member">begin</ref>())</type>
-        <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::const_base_iterator = decltype(_NEFORCE declval&lt;add_const_t&lt;V&gt;&gt;().begin())</definition>
+      <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a79c1f022657e4c19b79fe58db5d63a5e" prot="private" static="no">
+        <type>typename <ref refid="structneforce_1_1ranges_1_1const__range__traits" kindref="compound">const_range_traits</ref>&lt; V &gt;::iterator</type>
+        <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::const_base_iterator = typename const_range_traits&lt;V&gt;::iterator</definition>
         <argsstring></argsstring>
         <name>const_base_iterator</name>
         <qualifiedname>neforce::ranges::split_iterator::const_base_iterator</qualifiedname>
@@ -58,11 +59,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1669" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1669" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="31" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1adba85f3317f98db0cf55336d7a982114" prot="private" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___add_qualifiers_1ga9c01bc825fba47d2a71ca3fdb897288f" kindref="member">add_const_t</ref>&lt; V &gt; &gt;().<ref refid="group___type_erasure_functions_1ga79793088dcb7b92aa900ebaef2c77aad" kindref="member">end</ref>())</type>
-        <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::const_base_sentinel = decltype(_NEFORCE declval&lt;add_const_t&lt;V&gt;&gt;().end())</definition>
+      <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a62d9f845219b7519e4115c5faa5eb27a" prot="private" static="no">
+        <type>typename <ref refid="structneforce_1_1ranges_1_1const__range__traits" kindref="compound">const_range_traits</ref>&lt; V &gt;::sentinel</type>
+        <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::const_base_sentinel = typename const_range_traits&lt;V&gt;::sentinel</definition>
         <argsstring></argsstring>
         <name>const_base_sentinel</name>
         <qualifiedname>neforce::ranges::split_iterator::const_base_sentinel</qualifiedname>
@@ -72,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1670" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1670" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="32" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="32" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a9b9cdb1475bc7e9963c97575ca533aa9" prot="private" static="no">
         <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; IsConst, const_base_iterator, base_iterator &gt;</type>
@@ -86,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1671" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1671" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1af7781d6bad2e906367af818448898e84" prot="private" static="no">
         <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; IsConst, const_base_sentinel, base_sentinel &gt;</type>
@@ -100,7 +101,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1672" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1672" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="34" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -111,26 +112,28 @@
         <name>iterator_category</name>
         <qualifiedname>neforce::ranges::split_iterator::iterator_category</qualifiedname>
         <briefdescription>
+<para>迭代器类别 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1680" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1680" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="42" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1aeb187725be1e88f00bb0501de4e8a595" prot="public" static="no">
-        <type>subrange_view&lt; iterator &gt;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1subrange__view" kindref="compound">subrange_view</ref>&lt; iterator &gt;</type>
         <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::value_type = subrange_view&lt;iterator&gt;</definition>
         <argsstring></argsstring>
         <name>value_type</name>
         <qualifiedname>neforce::ranges::split_iterator::value_type</qualifiedname>
         <briefdescription>
+<para>值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1681" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1681" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="43" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a2836f66c3c964933a2cab1394349a393" prot="public" static="no">
         <type><ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; iterator &gt;</type>
@@ -139,12 +142,13 @@
         <name>difference_type</name>
         <qualifiedname>neforce::ranges::split_iterator::difference_type</qualifiedname>
         <briefdescription>
+<para>差值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1682" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1682" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="44" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a2e94c11a4e82ba5b949cbc79f349eadb" prot="public" static="no">
         <type>void</type>
@@ -153,26 +157,28 @@
         <name>pointer</name>
         <qualifiedname>neforce::ranges::split_iterator::pointer</qualifiedname>
         <briefdescription>
+<para>指针类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1683" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1683" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="45" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1ranges_1_1split__iterator_1a804757dec1f9c130ad6b143afe54e31c" prot="public" static="no">
-        <type>value_type</type>
+        <type><ref refid="structneforce_1_1ranges_1_1split__iterator_1aeb187725be1e88f00bb0501de4e8a595" kindref="member">value_type</ref></type>
         <definition>using neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::reference = value_type</definition>
         <argsstring></argsstring>
         <name>reference</name>
         <qualifiedname>neforce::ranges::split_iterator::reference</qualifiedname>
         <briefdescription>
+<para>引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1684" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1684" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="46" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -183,12 +189,14 @@
         <name>current_</name>
         <qualifiedname>neforce::ranges::split_iterator::current_</qualifiedname>
         <briefdescription>
+<para>当前游标所在的底层迭代器，指向下一个子范围的起点 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1675" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1675" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="37" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="37" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1split__iterator_1af242c48486f4c3ec32a4781a898243c4" compoundref="split__view_8hpp" startline="118" endline="120">neforce::ranges::split_iterator&lt; false, V, T &gt;::operator==</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1ranges_1_1split__iterator_1a4017ba5e315875b9a7961a7cbfb98296" prot="public" static="no" mutable="no">
         <type>sentinel</type>
@@ -197,12 +205,13 @@
         <name>end_</name>
         <qualifiedname>neforce::ranges::split_iterator::end_</qualifiedname>
         <briefdescription>
+<para>底层范围的末尾 sentinel </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1676" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1676" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="38" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1ranges_1_1split__iterator_1ad7eef5c65263ee5512a47f5c27d17a65" prot="public" static="no" mutable="no">
         <type>T</type>
@@ -211,12 +220,13 @@
         <name>delimiter_</name>
         <qualifiedname>neforce::ranges::split_iterator::delimiter_</qualifiedname>
         <briefdescription>
+<para>分隔元素 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1677" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1677" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="39" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1ranges_1_1split__iterator_1a81788dcc7840f0ed008edb3e988f068e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -224,14 +234,15 @@
         <argsstring></argsstring>
         <name>trailing_empty_</name>
         <qualifiedname>neforce::ranges::split_iterator::trailing_empty_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
+<para>是否还需产出一个尾随空子范 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1678" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1678" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="40" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="40" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1split__iterator_1af242c48486f4c3ec32a4781a898243c4" compoundref="split__view_8hpp" startline="118" endline="120">neforce::ranges::split_iterator&lt; false, V, T &gt;::operator==</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -247,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1686" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="48" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1ad537a2c111504a8a6b61bc96101664c8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -268,26 +279,57 @@
           <declname>delim</declname>
         </param>
         <briefdescription>
+<para>由底层游标、末尾 sentinel 与分隔元素构造 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cur</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层当前游标，作为子范围的起点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层范围的末尾 sentinel </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delim</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1688" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1688" bodyend="1691"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="56" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="56" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1a091ebc01f6939ad6be74864ea29b9329" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>value_type</type>
+        <type><ref refid="structneforce_1_1ranges_1_1split__iterator_1aeb187725be1e88f00bb0501de4e8a595" kindref="member">value_type</ref></type>
         <definition>value_type neforce::ranges::split_iterator&lt; IsConst, V, T &gt;::operator*</definition>
         <argsstring>() const</argsstring>
         <name>operator*</name>
         <qualifiedname>neforce::ranges::split_iterator::operator*</qualifiedname>
         <briefdescription>
+<para>解引用，得到当前子范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>从当前游标扫描到下一个 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1693" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1693" bodyend="1703"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="65" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="65" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1a9010f0796f883809d4dc325dd821333f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>split_iterator &amp;</type>
@@ -296,12 +338,16 @@
         <name>operator++</name>
         <qualifiedname>neforce::ranges::split_iterator::operator++</qualifiedname>
         <briefdescription>
+<para>前置递增，前进到下一个子范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增后的自身引用 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1705" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1705" bodyend="1725"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="81" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="81" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1a930e5002f5e1f0227cb6bb6dfb29cea0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>split_iterator</type>
@@ -313,12 +359,16 @@
           <type>int</type>
         </param>
         <briefdescription>
+<para>后置递增，前进到下一个子范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增前的迭代器副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1727" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1727" bodyend="1731"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="107" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="107" bodyend="111"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1af242c48486f4c3ec32a4781a898243c4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -331,12 +381,25 @@
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>判断两个迭代器是否相等 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>游标与 trailing_empty_ 都相同时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1733" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1733" bodyend="1735"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="118" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="118" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1split__iterator_1a6d3c108790c6e37aaf141c7d2832d1aa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -349,24 +412,64 @@
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>判断两个迭代器是否不相等 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待比较的迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不相等时返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1736" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1736" bodyend="1736"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="127" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="127" bodyend="127"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>按分隔元素切分后的迭代器 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>IsConst</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否使用常量迭代器，true 时取底层视图的 const 迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层视图类型，需满足 <ref refid="conceptneforce_1_1ranges_1_1_view" kindref="compound">View</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分隔元素类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1665" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1665" bodyend="1737"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/split_view.hpp" bodystart="27" bodyend="128"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1split__iterator_1acb3bd271c5351c847eea3b4de6f07147" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>base_iterator</name></member>
       <member refid="structneforce_1_1ranges_1_1split__iterator_1a41acc450ac6174b2d20bb980b3833140" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>base_sentinel</name></member>
-      <member refid="structneforce_1_1ranges_1_1split__iterator_1a3dbf6f2848b542f524fb37b3988b8cb2" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>const_base_iterator</name></member>
-      <member refid="structneforce_1_1ranges_1_1split__iterator_1adba85f3317f98db0cf55336d7a982114" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>const_base_sentinel</name></member>
+      <member refid="structneforce_1_1ranges_1_1split__iterator_1a79c1f022657e4c19b79fe58db5d63a5e" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>const_base_iterator</name></member>
+      <member refid="structneforce_1_1ranges_1_1split__iterator_1a62d9f845219b7519e4115c5faa5eb27a" prot="private" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>const_base_sentinel</name></member>
       <member refid="structneforce_1_1ranges_1_1split__iterator_1aa92c239772740b2db1ceb48817551ecb" prot="public" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>current_</name></member>
       <member refid="structneforce_1_1ranges_1_1split__iterator_1ad7eef5c65263ee5512a47f5c27d17a65" prot="public" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>delimiter_</name></member>
       <member refid="structneforce_1_1ranges_1_1split__iterator_1a2836f66c3c964933a2cab1394349a393" prot="public" virt="non-virtual"><scope>neforce::ranges::split_iterator</scope><name>difference_type</name></member>

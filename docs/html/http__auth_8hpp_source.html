@@ -1,0 +1,342 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: http_auth.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__auth_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">http_auth.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="http__auth_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_HTTP_AUTH_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_HTTP_AUTH_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="http__client__message_8hpp.html">NeForce/network/http/http_client_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__basic__credentials.html">   23</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__basic__credentials.html">http_basic_credentials</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__basic__credentials.html#a74d0abe2a5710e9857f1cc9cda16ece1">   24</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__basic__credentials.html#a74d0abe2a5710e9857f1cc9cda16ece1">username</a>; </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__basic__credentials.html#add8acef9fb0abb415ec247e55abb2af8">   25</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__basic__credentials.html#add8acef9fb0abb415ec247e55abb2af8">password</a>; </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>};</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html">   33</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwk.html">http_jwk</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#ac55d93d1b73fe203aaf7cc35b71872ad">   34</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#ac55d93d1b73fe203aaf7cc35b71872ad">kty</a>; </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a23b497304b9be14e094568a1e1f229ca">   35</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a23b497304b9be14e094568a1e1f229ca">kid</a>; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a1f0d0f6400316b790a8daa7ca609b19e">   36</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a1f0d0f6400316b790a8daa7ca609b19e">alg</a>; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a074750b1a78791b3727ef8835d50379d">   37</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a074750b1a78791b3727ef8835d50379d">use</a>; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a6d58b8f56e5bf470c11da8d407413d07">   38</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a6d58b8f56e5bf470c11da8d407413d07">n</a>;   </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a3053131673c4a1a79bf83dac9ac63687">   39</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a3053131673c4a1a79bf83dac9ac63687">e</a>;   </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#aef200728f643e9b81999124b8be82f21">   40</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#aef200728f643e9b81999124b8be82f21">crv</a>; </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a753944f4f65f1d225a0b7ee1f00676c7">   41</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a753944f4f65f1d225a0b7ee1f00676c7">x</a>;   </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwk.html#a14ffcb9031c35f79d1880ff20a7dbdb3">   42</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwk.html#a14ffcb9031c35f79d1880ff20a7dbdb3">y</a>;   </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwks.html">   49</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwks.html#ae9cc0cc22501cd7d5faddd3a3e4ef8a7">   50</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;http_jwk&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwks.html#ae9cc0cc22501cd7d5faddd3a3e4ef8a7">keys</a>; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwks.html#a8adbc3994e0a9e247bddb5400a0da941">   57</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;http_jwks&gt;</a> <a class="code hl_function" href="structneforce_1_1http_1_1http__jwks.html#a8adbc3994e0a9e247bddb5400a0da941">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> json);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwks.html#a3f7b3cb6500d3bb45e5ff3e069f30571">   65</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwk.html">http_jwk</a>* <a class="code hl_function" href="structneforce_1_1http_1_1http__jwks.html#a3f7b3cb6500d3bb45e5ff3e069f30571">find</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> kid) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html">   73</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwt__claims.html">http_jwt_claims</a> {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a39bd2bf8aac9081263f76d7eaabb6bed">   74</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a39bd2bf8aac9081263f76d7eaabb6bed">issuer</a>;                             </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a2699bcf95e96d8d57f3d519dc7e42ea1">   75</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a2699bcf95e96d8d57f3d519dc7e42ea1">subject</a>;                            </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a4572445a950e2cd188ddba9b01c3d82d">   76</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a4572445a950e2cd188ddba9b01c3d82d">audience</a>;                           </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a9b11e50602653de5a31c7fa3fd31fa55">   77</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a9b11e50602653de5a31c7fa3fd31fa55">audiences</a>;                  </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#ac2e0a7067e16db39e368b8b082c7ed20">   78</a></span>    <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#ac2e0a7067e16db39e368b8b082c7ed20">expires_at</a> = 0;                    </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#ac64e89ceee41fca8292226cb912c91cb">   79</a></span>    <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#ac64e89ceee41fca8292226cb912c91cb">not_before</a> = 0;                    </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a008cfd43c28e283045225b4058e01db3">   80</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a008cfd43c28e283045225b4058e01db3">issued_at</a> = 0;                    </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#addb689bdb706be40b0f05e793e7567a8">   81</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#addb689bdb706be40b0f05e793e7567a8">roles</a>;                      </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__jwt__claims.html#a295aab6d5f6115c2b2b9c98b0dee1623">   82</a></span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__jwt__claims.html#a295aab6d5f6115c2b2b9c98b0dee1623">values</a>; </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>};</div>
+</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="};">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html">   94</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#aae160e5c3856bf8e0e5f64c3bcab3239">http_jwt_verifier</a> {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">string</span> secret_;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a> jwks_;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordtype">string</span> issuer_;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">string</span> audience_;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> audiences_;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> clock_skew_{60};</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#aae160e5c3856bf8e0e5f64c3bcab3239">  107</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#aae160e5c3856bf8e0e5f64c3bcab3239">http_jwt_verifier</a>();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a98c3ce279687bd4fd5f141f9acc97af3">  115</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a98c3ce279687bd4fd5f141f9acc97af3">http_jwt_verifier</a>(<span class="keywordtype">string</span> <a class="code hl_class" href="classneforce_1_1secret.html">secret</a>, <span class="keywordtype">string</span> issuer = {}, <span class="keywordtype">string</span> audience = {});</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#adb897517f29c4e824ab11abdcb86755c">  123</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#adb897517f29c4e824ab11abdcb86755c">http_jwt_verifier</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a> keys, <span class="keywordtype">string</span> issuer = {}, <span class="keywordtype">string</span> audience = {});</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#ad26a2318e56cea8aa832ae5d696aefeb">  129</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#ad26a2318e56cea8aa832ae5d696aefeb">set_secret</a>(<span class="keywordtype">string</span> <a class="code hl_class" href="classneforce_1_1secret.html">secret</a>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#ab55d58445254fbcc87d6405d5122b6ce">  135</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#ab55d58445254fbcc87d6405d5122b6ce">set_jwks</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1http__jwks.html">http_jwks</a> keys);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a89c0cad4bd3c9453cde85a15f3b15016">  142</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a89c0cad4bd3c9453cde85a15f3b15016">set_jwks_json</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> json);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a09aba593ce0bb8eeedc60a2df2e41503">  148</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a09aba593ce0bb8eeedc60a2df2e41503">set_issuer</a>(<span class="keywordtype">string</span> issuer);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a6736a1c33d8e87b5cdb7c117d463179c">  154</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a6736a1c33d8e87b5cdb7c117d463179c">set_audience</a>(<span class="keywordtype">string</span> audience);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a44afc6841fcd438b1b7b59511ba1e20c">  160</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a44afc6841fcd438b1b7b59511ba1e20c">set_audiences</a>(<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> audiences);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a587f464878f5d53df865febb0fbdd3f2">  166</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a587f464878f5d53df865febb0fbdd3f2">set_clock_skew</a>(<a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> sec) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__jwt__verifier.html#a8c5f1849af50afd49d9682c7ef1294b8">  175</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__jwt__verifier.html#a8c5f1849af50afd49d9682c7ef1294b8">verify</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> token, <a class="code hl_struct" href="structneforce_1_1http_1_1http__jwt__claims.html">http_jwt_claims</a>&amp; claims, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> now = 0) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>};</div>
+</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gada6598a423e5b0063681f62afe25db19">  184</a></span>NEFORCE_NODISCARD NEFORCE_API <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;http_basic_credentials&gt;</a> <a class="code hl_function" href="group___h_t_t_p.html#gada6598a423e5b0063681f62afe25db19">http_parse_basic</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gaf68ef6d3fd1a1546821f9502bddcf6e2">  191</a></span>NEFORCE_NODISCARD NEFORCE_API <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;string&gt;</a> <a class="code hl_function" href="group___h_t_t_p.html#gaf68ef6d3fd1a1546821f9502bddcf6e2">http_parse_bearer</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ga271837ba47c23d5b92dd94f17f7e806a">  200</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___h_t_t_p.html#ga271837ba47c23d5b92dd94f17f7e806a">http_www_authenticate</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> scheme, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> realm,</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                                                           <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> error = {});</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gade7beb6644307f660c08da0badfcfbf8">  209</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___h_t_t_p.html#ga271837ba47c23d5b92dd94f17f7e806a">http_www_authenticate</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; challenges);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="foldopen" id="foldopen00216" data-start="{" data-end="};">
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__rbac.html">  216</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1http_1_1http__rbac.html">http_rbac</a> {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, vector&lt;string&gt;</a>&gt; permissions_;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__rbac.html#af260414ce1e57b64e3683544c5087973">  226</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__rbac.html#af260414ce1e57b64e3683544c5087973">grant</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; role, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; permission);</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__rbac.html#a694d7e4ae061392da91bcff6b74ab05c">  234</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__rbac.html#a694d7e4ae061392da91bcff6b74ab05c">allowed</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; roles, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> permission) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>};</div>
+</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="foldopen" id="foldopen00242" data-start="{" data-end="};">
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">  242</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">http_password_scheme</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846">  243</a></span>    pbkdf2_sha256, </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a51f01b313d48b72f46376150e6e12a98">  244</a></span>    <a class="code hl_struct" href="structneforce_1_1bcrypt.html">bcrypt</a>,        </div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a">  245</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a">argon2id</a>,      </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5aad921d60486366258809553a3db49a4a">  246</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a">unknown</a>        </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>};</div>
+</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
+<div class="foldopen" id="foldopen00253" data-start="{" data-end="};">
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html">  253</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1http_1_1http__password__hash.html">http_password_hash</a> {</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#a5c8b6a48038f94df4f483d1d4b8df793">  259</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#a5c8b6a48038f94df4f483d1d4b8df793">default_iterations</a>() noexcept { <span class="keywordflow">return</span> 210000; }</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#a105430df3e92b5444d1a41cc664ec5fa">  265</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#a105430df3e92b5444d1a41cc664ec5fa">default_bcrypt_cost</a>() noexcept { <span class="keywordflow">return</span> 12; }</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#aa691208c22d4679a220f2918fdec0d25">  274</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;string&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#aa691208c22d4679a220f2918fdec0d25">hash</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> password,</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>                                                   <a class="code hl_enumeration" href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">http_password_scheme</a> scheme = <a class="code hl_enumvalue" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846">http_password_scheme::pbkdf2_sha256</a>,</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>                                                   <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> work_factor = 0);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#a243e943bb834c17593b3538721fcb126">  284</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#a243e943bb834c17593b3538721fcb126">verify</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> password, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> encoded) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#a55b2b534f9b5cf3b4d2acc2b10d67047">  292</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#a55b2b534f9b5cf3b4d2acc2b10d67047">needs_rehash</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> encoded, <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> work_factor = 0) noexcept;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__password__hash.html#a38f865c587c78bf2cd34ff428c20f25d">  299</a></span>    NEFORCE_NODISCARD static <a class="code hl_enumeration" href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">http_password_scheme</a> <a class="code hl_function" href="classneforce_1_1http_1_1http__password__hash.html#a38f865c587c78bf2cd34ff428c20f25d">scheme_of</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> encoded) noexcept;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>};</div>
+</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span> </div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_HTTP_AUTH_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a09aba593ce0bb8eeedc60a2df2e41503"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a09aba593ce0bb8eeedc60a2df2e41503">neforce::http::http_jwt_verifier::set_issuer</a></div><div class="ttdeci">void set_issuer(string issuer)</div><div class="ttdoc">设置期望的 iss</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a44afc6841fcd438b1b7b59511ba1e20c"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a44afc6841fcd438b1b7b59511ba1e20c">neforce::http::http_jwt_verifier::set_audiences</a></div><div class="ttdeci">void set_audiences(vector&lt; string &gt; audiences)</div><div class="ttdoc">设置多个可接受的 aud</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a587f464878f5d53df865febb0fbdd3f2"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a587f464878f5d53df865febb0fbdd3f2">neforce::http::http_jwt_verifier::set_clock_skew</a></div><div class="ttdeci">void set_clock_skew(seconds sec) noexcept</div><div class="ttdoc">设置时钟容差</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a6736a1c33d8e87b5cdb7c117d463179c"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a6736a1c33d8e87b5cdb7c117d463179c">neforce::http::http_jwt_verifier::set_audience</a></div><div class="ttdeci">void set_audience(string audience)</div><div class="ttdoc">设置期望的 aud</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a89c0cad4bd3c9453cde85a15f3b15016"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a89c0cad4bd3c9453cde85a15f3b15016">neforce::http::http_jwt_verifier::set_jwks_json</a></div><div class="ttdeci">bool set_jwks_json(string_view json)</div><div class="ttdoc">从 JSON 设置 JWKS</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a8c5f1849af50afd49d9682c7ef1294b8"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a8c5f1849af50afd49d9682c7ef1294b8">neforce::http::http_jwt_verifier::verify</a></div><div class="ttdeci">bool verify(string_view token, http_jwt_claims &amp;claims, uint64_t now=0) const</div><div class="ttdoc">校验 JWT</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_a98c3ce279687bd4fd5f141f9acc97af3"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#a98c3ce279687bd4fd5f141f9acc97af3">neforce::http::http_jwt_verifier::http_jwt_verifier</a></div><div class="ttdeci">http_jwt_verifier(string secret, string issuer={}, string audience={})</div><div class="ttdoc">使用 HS256 共享密钥构造</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_aae160e5c3856bf8e0e5f64c3bcab3239"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#aae160e5c3856bf8e0e5f64c3bcab3239">neforce::http::http_jwt_verifier::http_jwt_verifier</a></div><div class="ttdeci">http_jwt_verifier()</div><div class="ttdoc">构造未配置任何密钥的校验器</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_ab55d58445254fbcc87d6405d5122b6ce"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#ab55d58445254fbcc87d6405d5122b6ce">neforce::http::http_jwt_verifier::set_jwks</a></div><div class="ttdeci">void set_jwks(http_jwks keys)</div><div class="ttdoc">设置 JWKS</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_ad26a2318e56cea8aa832ae5d696aefeb"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#ad26a2318e56cea8aa832ae5d696aefeb">neforce::http::http_jwt_verifier::set_secret</a></div><div class="ttdeci">void set_secret(string secret)</div><div class="ttdoc">设置 HS256 共享密钥</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__jwt__verifier_html_adb897517f29c4e824ab11abdcb86755c"><div class="ttname"><a href="classneforce_1_1http_1_1http__jwt__verifier.html#adb897517f29c4e824ab11abdcb86755c">neforce::http::http_jwt_verifier::http_jwt_verifier</a></div><div class="ttdeci">http_jwt_verifier(http_jwks keys, string issuer={}, string audience={})</div><div class="ttdoc">使用 JWKS 构造</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html">neforce::http::http_password_hash</a></div><div class="ttdoc">口令哈希适配层</div><div class="ttdef"><b>定义</b> <a href="#l00253">http_auth.hpp:253</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_a105430df3e92b5444d1a41cc664ec5fa"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#a105430df3e92b5444d1a41cc664ec5fa">neforce::http::http_password_hash::default_bcrypt_cost</a></div><div class="ttdeci">static uint32_t default_bcrypt_cost() noexcept</div><div class="ttdoc">默认 bcrypt cost</div><div class="ttdef"><b>定义</b> <a href="#l00265">http_auth.hpp:265</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_a243e943bb834c17593b3538721fcb126"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#a243e943bb834c17593b3538721fcb126">neforce::http::http_password_hash::verify</a></div><div class="ttdeci">static bool verify(string_view password, string_view encoded) noexcept</div><div class="ttdoc">校验口令</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_a38f865c587c78bf2cd34ff428c20f25d"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#a38f865c587c78bf2cd34ff428c20f25d">neforce::http::http_password_hash::scheme_of</a></div><div class="ttdeci">static http_password_scheme scheme_of(string_view encoded) noexcept</div><div class="ttdoc">识别哈希方案</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_a55b2b534f9b5cf3b4d2acc2b10d67047"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#a55b2b534f9b5cf3b4d2acc2b10d67047">neforce::http::http_password_hash::needs_rehash</a></div><div class="ttdeci">static bool needs_rehash(string_view encoded, uint32_t work_factor=0) noexcept</div><div class="ttdoc">判断哈希是否需要按当前策略重新计算</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_a5c8b6a48038f94df4f483d1d4b8df793"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#a5c8b6a48038f94df4f483d1d4b8df793">neforce::http::http_password_hash::default_iterations</a></div><div class="ttdeci">static uint32_t default_iterations() noexcept</div><div class="ttdoc">默认 PBKDF2 迭代次数</div><div class="ttdef"><b>定义</b> <a href="#l00259">http_auth.hpp:259</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__password__hash_html_aa691208c22d4679a220f2918fdec0d25"><div class="ttname"><a href="classneforce_1_1http_1_1http__password__hash.html#aa691208c22d4679a220f2918fdec0d25">neforce::http::http_password_hash::hash</a></div><div class="ttdeci">static optional&lt; string &gt; hash(string_view password, http_password_scheme scheme=http_password_scheme::pbkdf2_sha256, uint32_t work_factor=0)</div><div class="ttdoc">计算口令哈希</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__rbac_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__rbac.html">neforce::http::http_rbac</a></div><div class="ttdoc">角色到权限的访问控制</div><div class="ttdef"><b>定义</b> <a href="#l00216">http_auth.hpp:216</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__rbac_html_a694d7e4ae061392da91bcff6b74ab05c"><div class="ttname"><a href="classneforce_1_1http_1_1http__rbac.html#a694d7e4ae061392da91bcff6b74ab05c">neforce::http::http_rbac::allowed</a></div><div class="ttdeci">bool allowed(const vector&lt; string &gt; &amp;roles, string_view permission) const</div><div class="ttdoc">判断角色集合是否拥有权限</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__rbac_html_af260414ce1e57b64e3683544c5087973"><div class="ttname"><a href="classneforce_1_1http_1_1http__rbac.html#af260414ce1e57b64e3683544c5087973">neforce::http::http_rbac::grant</a></div><div class="ttdeci">void grant(const string &amp;role, const string &amp;permission)</div><div class="ttdoc">授予角色权限</div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1secret_html"><div class="ttname"><a href="classneforce_1_1secret.html">neforce::secret</a></div><div class="ttdoc">真随机数生成器</div><div class="ttdef"><b>定义</b> <a href="secret_8hpp_source.html#l00026">secret.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a"><div class="ttname"><a href="group___crypto.html#gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a">neforce::ocsp_response_status::unknown</a></div><div class="ttdeci">@ unknown</div><div class="ttdoc">其他未知状态</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00033">ocsp.hpp:33</a></div></div>
+<div class="ttc" id="agroup___duration_html_ga8254730759b00eba24c4a01b0c8e10c3"><div class="ttname"><a href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">neforce::seconds</a></div><div class="ttdeci">duration&lt; int64_t &gt; seconds</div><div class="ttdoc">秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00158">duration.hpp:158</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga271837ba47c23d5b92dd94f17f7e806a"><div class="ttname"><a href="group___h_t_t_p.html#ga271837ba47c23d5b92dd94f17f7e806a">neforce::http::http_www_authenticate</a></div><div class="ttdeci">string http_www_authenticate(string_view scheme, string_view realm, string_view error={})</div><div class="ttdoc">生成单个 WWW-Authenticate challenge</div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gad0c8524dd783d1f7a40cf2b5de78ceb5"><div class="ttname"><a href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">neforce::http::http_password_scheme</a></div><div class="ttdeci">http_password_scheme</div><div class="ttdoc">口令哈希方案</div><div class="ttdef"><b>定义</b> <a href="#l00242">http_auth.hpp:242</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gada6598a423e5b0063681f62afe25db19"><div class="ttname"><a href="group___h_t_t_p.html#gada6598a423e5b0063681f62afe25db19">neforce::http::http_parse_basic</a></div><div class="ttdeci">optional&lt; http_basic_credentials &gt; http_parse_basic(string_view header)</div><div class="ttdoc">解析 Authorization: Basic</div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gaf68ef6d3fd1a1546821f9502bddcf6e2"><div class="ttname"><a href="group___h_t_t_p.html#gaf68ef6d3fd1a1546821f9502bddcf6e2">neforce::http::http_parse_bearer</a></div><div class="ttdeci">optional&lt; string &gt; http_parse_bearer(string_view header)</div><div class="ttdoc">解析 Authorization: Bearer</div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a"><div class="ttname"><a href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a">neforce::http::http_password_scheme::argon2id</a></div><div class="ttdeci">@ argon2id</div><div class="ttdoc">Argon2id</div><div class="ttdef"><b>定义</b> <a href="#l00245">http_auth.hpp:245</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846"><div class="ttname"><a href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846">neforce::http::http_password_scheme::pbkdf2_sha256</a></div><div class="ttdeci">@ pbkdf2_sha256</div><div class="ttdoc">PBKDF2-HMAC-SHA256</div><div class="ttdef"><b>定义</b> <a href="#l00243">http_auth.hpp:243</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="ahttp__client__message_8hpp_html"><div class="ttname"><a href="http__client__message_8hpp.html">http_client_message.hpp</a></div><div class="ttdoc">HTTP客户端消息结构</div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="astructneforce_1_1bcrypt_html"><div class="ttname"><a href="structneforce_1_1bcrypt.html">neforce::bcrypt</a></div><div class="ttdoc">bcrypt 口令哈希结构体</div><div class="ttdef"><b>定义</b> <a href="bcrypt_8hpp_source.html#l00048">bcrypt.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__basic__credentials_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__basic__credentials.html">neforce::http::http_basic_credentials</a></div><div class="ttdoc">Basic 认证凭据</div><div class="ttdef"><b>定义</b> <a href="#l00023">http_auth.hpp:23</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__basic__credentials_html_a74d0abe2a5710e9857f1cc9cda16ece1"><div class="ttname"><a href="structneforce_1_1http_1_1http__basic__credentials.html#a74d0abe2a5710e9857f1cc9cda16ece1">neforce::http::http_basic_credentials::username</a></div><div class="ttdeci">string username</div><div class="ttdoc">用户名</div><div class="ttdef"><b>定义</b> <a href="#l00024">http_auth.hpp:24</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__basic__credentials_html_add8acef9fb0abb415ec247e55abb2af8"><div class="ttname"><a href="structneforce_1_1http_1_1http__basic__credentials.html#add8acef9fb0abb415ec247e55abb2af8">neforce::http::http_basic_credentials::password</a></div><div class="ttdeci">string password</div><div class="ttdoc">密码</div><div class="ttdef"><b>定义</b> <a href="#l00025">http_auth.hpp:25</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html">neforce::http::http_jwk</a></div><div class="ttdoc">单个 JSON Web Key</div><div class="ttdef"><b>定义</b> <a href="#l00033">http_auth.hpp:33</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a074750b1a78791b3727ef8835d50379d"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a074750b1a78791b3727ef8835d50379d">neforce::http::http_jwk::use</a></div><div class="ttdeci">string use</div><div class="ttdoc">用途，通常为 sig</div><div class="ttdef"><b>定义</b> <a href="#l00037">http_auth.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a14ffcb9031c35f79d1880ff20a7dbdb3"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a14ffcb9031c35f79d1880ff20a7dbdb3">neforce::http::http_jwk::y</a></div><div class="ttdeci">string y</div><div class="ttdoc">EC 纵坐标（base64url）</div><div class="ttdef"><b>定义</b> <a href="#l00042">http_auth.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a1f0d0f6400316b790a8daa7ca609b19e"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a1f0d0f6400316b790a8daa7ca609b19e">neforce::http::http_jwk::alg</a></div><div class="ttdeci">string alg</div><div class="ttdoc">该密钥期望的签名算法，可为空</div><div class="ttdef"><b>定义</b> <a href="#l00036">http_auth.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a23b497304b9be14e094568a1e1f229ca"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a23b497304b9be14e094568a1e1f229ca">neforce::http::http_jwk::kid</a></div><div class="ttdeci">string kid</div><div class="ttdoc">密钥标识</div><div class="ttdef"><b>定义</b> <a href="#l00035">http_auth.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a3053131673c4a1a79bf83dac9ac63687"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a3053131673c4a1a79bf83dac9ac63687">neforce::http::http_jwk::e</a></div><div class="ttdeci">string e</div><div class="ttdoc">RSA 公开指数（base64url）</div><div class="ttdef"><b>定义</b> <a href="#l00039">http_auth.hpp:39</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a6d58b8f56e5bf470c11da8d407413d07"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a6d58b8f56e5bf470c11da8d407413d07">neforce::http::http_jwk::n</a></div><div class="ttdeci">string n</div><div class="ttdoc">RSA 模数（base64url）</div><div class="ttdef"><b>定义</b> <a href="#l00038">http_auth.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_a753944f4f65f1d225a0b7ee1f00676c7"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#a753944f4f65f1d225a0b7ee1f00676c7">neforce::http::http_jwk::x</a></div><div class="ttdeci">string x</div><div class="ttdoc">EC 横坐标（base64url）</div><div class="ttdef"><b>定义</b> <a href="#l00041">http_auth.hpp:41</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_ac55d93d1b73fe203aaf7cc35b71872ad"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#ac55d93d1b73fe203aaf7cc35b71872ad">neforce::http::http_jwk::kty</a></div><div class="ttdeci">string kty</div><div class="ttdoc">密钥类型，RSA 或 EC</div><div class="ttdef"><b>定义</b> <a href="#l00034">http_auth.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwk_html_aef200728f643e9b81999124b8be82f21"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwk.html#aef200728f643e9b81999124b8be82f21">neforce::http::http_jwk::crv</a></div><div class="ttdeci">string crv</div><div class="ttdoc">EC 曲线名</div><div class="ttdef"><b>定义</b> <a href="#l00040">http_auth.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwks_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwks.html">neforce::http::http_jwks</a></div><div class="ttdoc">JSON Web Key Set</div><div class="ttdef"><b>定义</b> <a href="#l00049">http_auth.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwks_html_a3f7b3cb6500d3bb45e5ff3e069f30571"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwks.html#a3f7b3cb6500d3bb45e5ff3e069f30571">neforce::http::http_jwks::find</a></div><div class="ttdeci">const http_jwk * find(string_view kid) const noexcept</div><div class="ttdoc">按 kid 查找密钥</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwks_html_a8adbc3994e0a9e247bddb5400a0da941"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwks.html#a8adbc3994e0a9e247bddb5400a0da941">neforce::http::http_jwks::parse</a></div><div class="ttdeci">static optional&lt; http_jwks &gt; parse(string_view json)</div><div class="ttdoc">解析 JWKS JSON</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwks_html_ae9cc0cc22501cd7d5faddd3a3e4ef8a7"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwks.html#ae9cc0cc22501cd7d5faddd3a3e4ef8a7">neforce::http::http_jwks::keys</a></div><div class="ttdeci">vector&lt; http_jwk &gt; keys</div><div class="ttdoc">密钥集合</div><div class="ttdef"><b>定义</b> <a href="#l00050">http_auth.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html">neforce::http::http_jwt_claims</a></div><div class="ttdoc">JWT 声明</div><div class="ttdef"><b>定义</b> <a href="#l00073">http_auth.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a008cfd43c28e283045225b4058e01db3"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a008cfd43c28e283045225b4058e01db3">neforce::http::http_jwt_claims::issued_at</a></div><div class="ttdeci">uint64_t issued_at</div><div class="ttdoc">iat</div><div class="ttdef"><b>定义</b> <a href="#l00080">http_auth.hpp:80</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a2699bcf95e96d8d57f3d519dc7e42ea1"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a2699bcf95e96d8d57f3d519dc7e42ea1">neforce::http::http_jwt_claims::subject</a></div><div class="ttdeci">string subject</div><div class="ttdoc">sub</div><div class="ttdef"><b>定义</b> <a href="#l00075">http_auth.hpp:75</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a295aab6d5f6115c2b2b9c98b0dee1623"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a295aab6d5f6115c2b2b9c98b0dee1623">neforce::http::http_jwt_claims::values</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; values</div><div class="ttdoc">其他字符串声明</div><div class="ttdef"><b>定义</b> <a href="#l00082">http_auth.hpp:82</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a39bd2bf8aac9081263f76d7eaabb6bed"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a39bd2bf8aac9081263f76d7eaabb6bed">neforce::http::http_jwt_claims::issuer</a></div><div class="ttdeci">string issuer</div><div class="ttdoc">iss</div><div class="ttdef"><b>定义</b> <a href="#l00074">http_auth.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a4572445a950e2cd188ddba9b01c3d82d"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a4572445a950e2cd188ddba9b01c3d82d">neforce::http::http_jwt_claims::audience</a></div><div class="ttdeci">string audience</div><div class="ttdoc">aud 的第一个值</div><div class="ttdef"><b>定义</b> <a href="#l00076">http_auth.hpp:76</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_a9b11e50602653de5a31c7fa3fd31fa55"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#a9b11e50602653de5a31c7fa3fd31fa55">neforce::http::http_jwt_claims::audiences</a></div><div class="ttdeci">vector&lt; string &gt; audiences</div><div class="ttdoc">aud 的全部值</div><div class="ttdef"><b>定义</b> <a href="#l00077">http_auth.hpp:77</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_ac2e0a7067e16db39e368b8b082c7ed20"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#ac2e0a7067e16db39e368b8b082c7ed20">neforce::http::http_jwt_claims::expires_at</a></div><div class="ttdeci">seconds expires_at</div><div class="ttdoc">exp</div><div class="ttdef"><b>定义</b> <a href="#l00078">http_auth.hpp:78</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_ac64e89ceee41fca8292226cb912c91cb"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#ac64e89ceee41fca8292226cb912c91cb">neforce::http::http_jwt_claims::not_before</a></div><div class="ttdeci">seconds not_before</div><div class="ttdoc">nbf</div><div class="ttdef"><b>定义</b> <a href="#l00079">http_auth.hpp:79</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__jwt__claims_html_addb689bdb706be40b0f05e793e7567a8"><div class="ttname"><a href="structneforce_1_1http_1_1http__jwt__claims.html#addb689bdb706be40b0f05e793e7567a8">neforce::http::http_jwt_claims::roles</a></div><div class="ttdeci">vector&lt; string &gt; roles</div><div class="ttdoc">roles</div><div class="ttdef"><b>定义</b> <a href="#l00081">http_auth.hpp:81</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__auth_8hpp.html">http_auth.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

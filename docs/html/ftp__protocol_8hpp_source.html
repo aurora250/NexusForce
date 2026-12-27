@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ftp_protocol.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ftp__protocol_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ftp__protocol_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,114 +113,160 @@ $(function(){initNavTree('ftp__protocol_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">ftp_protocol.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_FTP_FTP_PROTOCOL_HPP__</span></div>
+<a href="ftp__protocol_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_FTP_FTP_PROTOCOL_HPP__</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_FTP_FTP_PROTOCOL_HPP__</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="ssl__stream_8hpp.html">NeForce/network/ssl/ssl_stream.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="ip__socket_8hpp.html">NeForce/network/ip_socket.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span></div>
-<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__exception.html">   11</a></span><span class="keyword">struct </span>ftp_exception final : network_exception {</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">explicit</span> ftp_exception(<span class="keyword">const</span> <span class="keywordtype">char</span>* info = <span class="stringliteral">&quot;FTP Operation Failed.&quot;</span>) noexcept :</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    network_exception(info) {}</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">explicit</span> ftp_exception(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1exception.html">exception</a>&amp; e) :</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    network_exception(e) {}</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    ~ftp_exception() <span class="keyword">override</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__exception.html#a357aeee8cf872cba95b97b94d4222abc">   20</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">char</span>* <a class="code hl_function" href="structneforce_1_1ftp__exception.html#a357aeee8cf872cba95b97b94d4222abc">type</a>() const noexcept<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;ftp_exception&quot;</span>; }</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
-</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">class </span>NEFORCE_API ftp_protocol : <span class="keyword">public</span> ip_socket {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">enum class</span> transfer_mode {</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        ascii,</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        binary</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    };</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">enum class</span> passive_mode {</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        active,</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        passive</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    };</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">enum class</span> tls_mode {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>,</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        implicit_,</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        explicit_</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    };</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">struct </span>response {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordtype">int</span> code;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordtype">string</span> message;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_success() const noexcept { <span class="keywordflow">return</span> code &gt;= 200 &amp;&amp; code &lt; 400; }</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> is_positive_preliminary() const noexcept { <span class="keywordflow">return</span> code &gt;= 100 &amp;&amp; code &lt; 200; }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    };</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">struct </span>tls_info {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordtype">bool</span> active = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordtype">string</span> cipher_name;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordtype">string</span> tls_version;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordtype">bool</span> peer_verified = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordtype">bool</span> data_channel = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    };</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> kBufferSize = 8192;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">bool</span> tls_active_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    ssl_stream ctrl_ssl_;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    ssl_context* ssl_ctx_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">bool</span> data_tls_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">char</span> buffer_[kBufferSize]{};</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">size_t</span> buffer_pos_ = 0;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">size_t</span> buffer_size_ = 0;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    ftp_protocol() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    ftp_protocol(ftp_protocol&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    ftp_protocol&amp; operator=(ftp_protocol&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">explicit</span> ftp_protocol(native_handle_type fd) :</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    ip_socket(fd) {}</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="ftp__constants_8hpp.html">NeForce/network/ftp/ftp_constants.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;NeForce/network/util/network_exception.hpp&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><a class="code hl_define" href="group___exceptions.html#ga025e34538695138294ebb474bec0c526">NEFORCE_ERROR_BUILD_NETWORK_CLASS</a>(<a class="code hl_struct" href="structftp__exception.html">ftp_exception</a>, <span class="stringliteral">&quot;FTP Operation Failed.&quot;</span>)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> <span class="comment">// Exceptions</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>NEFORCE_BEGIN_FTP__</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> is_valid_reply_code(<span class="keywordtype">int</span> code) noexcept;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga76a9e68d1357e2e7f096060150bf8a3b">   47</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#ga76a9e68d1357e2e7f096060150bf8a3b">is_positive_preliminary</a>(<span class="keywordtype">int</span> code) noexcept;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga2736b1d35c1d0d1da37ba525a50fb8a7">   54</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#ga2736b1d35c1d0d1da37ba525a50fb8a7">is_positive_completion</a>(<span class="keywordtype">int</span> code) noexcept;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga4d179529475e056a74d6fa716ec89010">   61</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#ga4d179529475e056a74d6fa716ec89010">is_intermediate</a>(<span class="keywordtype">int</span> code) noexcept;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group___f_t_p.html#gaedfe0b3f9eb5449e2e7d6092c644df19">   68</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#gaedfe0b3f9eb5449e2e7d6092c644df19">is_transient_negative</a>(<span class="keywordtype">int</span> code) noexcept;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga89eb74dfe87483a18b5d472bf243909d">   75</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#ga89eb74dfe87483a18b5d472bf243909d">is_permanent_negative</a>(<span class="keywordtype">int</span> code) noexcept;</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    ~ftp_protocol() <span class="keyword">override</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_typedef" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a> ctrl_send(<span class="keyword">const</span> <span class="keywordtype">char</span>* data, <span class="keywordtype">size_t</span> len);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_typedef" href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">ssize_t</a> ctrl_recv(<span class="keywordtype">char</span>* buf, <span class="keywordtype">size_t</span> len);</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">bool</span> ctrl_read_line(<span class="keywordtype">string</span>&amp; out);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    response read_response();</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">void</span> send_response(<span class="keywordtype">int</span> code, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; msg);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> send_response(<span class="keyword">const</span> response&amp; resp);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">void</span> clear_buffer() {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        buffer_pos_ = 0;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        buffer_size_ = 0;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_FTP_FTP_PROTOCOL_HPP__</span></div>
-<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00073">none.hpp:73</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_gaee9aeee261c91caa424e5eb0ec5bb749"><div class="ttname"><a href="group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749">neforce::ssize_t</a></div><div class="ttdeci">int64_t ssize_t</div><div class="ttdoc">有符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00169">typeinfo/types.hpp:169</a></div></div>
-<div class="ttc" id="aip__socket_8hpp_html"><div class="ttname"><a href="ip__socket_8hpp.html">ip_socket.hpp</a></div><div class="ttdoc">IP协议族Socket基类</div></div>
-<div class="ttc" id="assl__stream_8hpp_html"><div class="ttname"><a href="ssl__stream_8hpp.html">ssl_stream.hpp</a></div><div class="ttdoc">SSL/TLS流封装</div></div>
-<div class="ttc" id="astructneforce_1_1exception_html"><div class="ttname"><a href="structneforce_1_1exception.html">neforce::exception</a></div><div class="ttdoc">异常基类</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00077">exception.hpp:77</a></div></div>
-<div class="ttc" id="astructneforce_1_1ftp__exception_html_a357aeee8cf872cba95b97b94d4222abc"><div class="ttname"><a href="structneforce_1_1ftp__exception.html#a357aeee8cf872cba95b97b94d4222abc">neforce::ftp_exception::type</a></div><div class="ttdeci">const char * type() const noexcept override</div><div class="ttdoc">获取异常类型</div><div class="ttdef"><b>定义</b> <a href="#l00020">ftp_protocol.hpp:20</a></div></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="};">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html">   82</a></span>struct NEFORCE_API <a class="code hl_struct" href="structneforce_1_1ftp__response.html">ftp_response</a> {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">   83</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a>{0};    </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#ae08510e902cd6d27817e8ea4610d7712">   84</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#ae08510e902cd6d27817e8ea4610d7712">message</a>; </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#a43932fa413d42fb01dc0aec3ac5ca788">   90</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#a43932fa413d42fb01dc0aec3ac5ca788">is_success</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 200 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 400; }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#ad6653dfeb470e5ebc5152bff4d078ba1">   96</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#ad6653dfeb470e5ebc5152bff4d078ba1">is_positive_preliminary</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 100 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 200; }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#aa2661e223335fe67702ca13c1b8e565d">  102</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#aa2661e223335fe67702ca13c1b8e565d">is_positive_completion</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 200 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 300; }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#af320458e4e9219aad6a0fd4cc4939052">  108</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#af320458e4e9219aad6a0fd4cc4939052">is_intermediate</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 300 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 400; }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#a15906ed4dea8f23d9eb0dbd7810e92b3">  114</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#a15906ed4dea8f23d9eb0dbd7810e92b3">is_transient_negative</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 400 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 500; }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__response.html#aac819b40d53d57bbd1a96d7e389de8bb">  120</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__response.html#aac819b40d53d57bbd1a96d7e389de8bb">is_permanent_negative</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &gt;= 500 &amp;&amp; <a class="code hl_variable" href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">code</a> &lt; 600; }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>};</div>
+</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="};">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1ftp__response__parser.html">  127</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1ftp__response__parser.html#a8f182fe5f7b12f54bfddce31a4aac039">ftp_response_parser</a> {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classneforce_1_1ftp__response__parser.html#a8f182fe5f7b12f54bfddce31a4aac039">  133</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1ftp__response__parser.html#a8f182fe5f7b12f54bfddce31a4aac039">ftp_response_parser</a>(<span class="keywordtype">size_t</span> max_lines = 128) noexcept;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classneforce_1_1ftp__response__parser.html#a9099c0f55f8ae1526bf6fa1a01f11dd6">  141</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ftp__response__parser.html#a9099c0f55f8ae1526bf6fa1a01f11dd6">feed_line</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> line);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classneforce_1_1ftp__response__parser.html#aedb48cdfb2cba1e3193e47d076ae3318">  147</a></span>    NEFORCE_NODISCARD const <a class="code hl_struct" href="structneforce_1_1ftp__response.html">ftp_response</a>&amp; <a class="code hl_function" href="classneforce_1_1ftp__response__parser.html#aedb48cdfb2cba1e3193e47d076ae3318">response</a>() const noexcept;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1ftp__response__parser.html#aa0e6705a342d8f3f5b14280c8532e9aa">  153</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ftp__response__parser.html#aa0e6705a342d8f3f5b14280c8532e9aa">complete</a>() const noexcept;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>private:</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <a class="code hl_struct" href="structneforce_1_1ftp__response.html">ftp_response</a> response_;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">int</span> expected_code_{0};</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordtype">bool</span> in_multiline_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">bool</span> complete_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordtype">size_t</span> lines_{0};</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordtype">size_t</span> max_lines_{128};</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>};</div>
+</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="foldopen" id="foldopen00168" data-start="{" data-end="};">
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html">  168</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1ftp__tls__info.html">ftp_tls_info</a> {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#a2eca3367219280749ab59991eb83c678">  169</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#a2eca3367219280749ab59991eb83c678">active</a>{<span class="keyword">false</span>};              </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#ad500dfdc5b7a193450db7c75b224c8e8">  170</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#ad500dfdc5b7a193450db7c75b224c8e8">cipher_name</a>;              </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#a4425aaec518880997d071b208569e382">  171</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#a4425aaec518880997d071b208569e382">tls_version</a>;              </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#a2176978a8127ed74a310803c96a126dd">  172</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#a2176978a8127ed74a310803c96a126dd">peer_verified</a>{<span class="keyword">false</span>};       </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#a26717125c2944c597879ad8614294a00">  173</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#a26717125c2944c597879ad8614294a00">data_channel</a>{<span class="keyword">false</span>};        </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__tls__info.html#a49056cb2c8013141e0577fc9856e081d">  174</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1ftp__tls__info.html#a49056cb2c8013141e0577fc9856e081d">data_session_reused</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>};</div>
+</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="foldopen" id="foldopen00181" data-start="{" data-end="};">
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html">  181</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1ftp__command.html">ftp_command</a> {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html#a129ccc45c70a5c5b47bbf59ca4efd1f7">  182</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1ftp__command.html#a129ccc45c70a5c5b47bbf59ca4efd1f7">name</a>;     </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html#a3f18fea64c26a146322967aea59e1ddf">  183</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1ftp__command.html#a3f18fea64c26a146322967aea59e1ddf">argument</a>; </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html#ad178c828d511cb7311dc6e49758ea84f">  191</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_struct" href="structneforce_1_1ftp__command.html">ftp_command</a> <a class="code hl_function" href="structneforce_1_1ftp__command.html#ad178c828d511cb7311dc6e49758ea84f">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> line);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html#a9def10b073bb8b0beb9f47f19d6c0c55">  197</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1ftp__command.html#a9def10b073bb8b0beb9f47f19d6c0c55">to_string</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="structneforce_1_1ftp__command.html#a4e6fab8b26535e5065aa17c954c40e3e">  204</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ftp__command.html#a4e6fab8b26535e5065aa17c954c40e3e">is</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> command) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>};</div>
+</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga0c456bf433a721ca00db6cc942fd679b">  213</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">bool</span> <a class="code hl_function" href="group___f_t_p.html#ga0c456bf433a721ca00db6cc942fd679b">is_valid_utf8</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga1cda094537ece8d031cf6b4002c0f861">  220</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___f_t_p.html#ga1cda094537ece8d031cf6b4002c0f861">parse_pwd_path</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> message);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga55b5d4a781fa86bf9b4b85b9826ca1f8">  228</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___f_t_p.html#ga55b5d4a781fa86bf9b4b85b9826ca1f8">netascii_to_local</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">bool</span> windows_newline);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="group___f_t_p.html#ga372bd736e5f58c66325661689b68510c">  236</a></span>NEFORCE_NODISCARD NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___f_t_p.html#ga372bd736e5f58c66325661689b68510c">local_to_netascii</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">bool</span> windows_newline);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> <span class="comment">// FTP</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>NEFORCE_END_FTP__</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_FTP_FTP_PROTOCOL_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1ftp__response__parser_html_a8f182fe5f7b12f54bfddce31a4aac039"><div class="ttname"><a href="classneforce_1_1ftp__response__parser.html#a8f182fe5f7b12f54bfddce31a4aac039">neforce::ftp_response_parser::ftp_response_parser</a></div><div class="ttdeci">ftp_response_parser(size_t max_lines=128) noexcept</div><div class="ttdoc">构造解析器</div></div>
+<div class="ttc" id="aclassneforce_1_1ftp__response__parser_html_a9099c0f55f8ae1526bf6fa1a01f11dd6"><div class="ttname"><a href="classneforce_1_1ftp__response__parser.html#a9099c0f55f8ae1526bf6fa1a01f11dd6">neforce::ftp_response_parser::feed_line</a></div><div class="ttdeci">bool feed_line(string_view line)</div><div class="ttdoc">喂入一行回复文本</div></div>
+<div class="ttc" id="aclassneforce_1_1ftp__response__parser_html_aa0e6705a342d8f3f5b14280c8532e9aa"><div class="ttname"><a href="classneforce_1_1ftp__response__parser.html#aa0e6705a342d8f3f5b14280c8532e9aa">neforce::ftp_response_parser::complete</a></div><div class="ttdeci">bool complete() const noexcept</div><div class="ttdoc">回复是否已完整</div></div>
+<div class="ttc" id="aclassneforce_1_1ftp__response__parser_html_aedb48cdfb2cba1e3193e47d076ae3318"><div class="ttname"><a href="classneforce_1_1ftp__response__parser.html#aedb48cdfb2cba1e3193e47d076ae3318">neforce::ftp_response_parser::response</a></div><div class="ttdeci">const ftp_response &amp; response() const noexcept</div><div class="ttdoc">当前解析结果</div></div>
+<div class="ttc" id="aftp__constants_8hpp_html"><div class="ttname"><a href="ftp__constants_8hpp.html">ftp_constants.hpp</a></div><div class="ttdoc">FTP 协议常量、回复码与国际标准合规说明</div></div>
+<div class="ttc" id="agroup___exceptions_html_ga025e34538695138294ebb474bec0c526"><div class="ttname"><a href="group___exceptions.html#ga025e34538695138294ebb474bec0c526">NEFORCE_ERROR_BUILD_NETWORK_CLASS</a></div><div class="ttdeci">#define NEFORCE_ERROR_BUILD_NETWORK_CLASS(THIS, INFO)</div><div class="ttdoc">构建网络异常类宏</div><div class="ttdef"><b>定义</b> <a href="network__exception_8hpp_source.html#l00097">network_exception.hpp:97</a></div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga0c456bf433a721ca00db6cc942fd679b"><div class="ttname"><a href="group___f_t_p.html#ga0c456bf433a721ca00db6cc942fd679b">neforce::is_valid_utf8</a></div><div class="ttdeci">bool is_valid_utf8(string_view text) noexcept</div><div class="ttdoc">校验 UTF-8 字节序列</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga1cda094537ece8d031cf6b4002c0f861"><div class="ttname"><a href="group___f_t_p.html#ga1cda094537ece8d031cf6b4002c0f861">neforce::parse_pwd_path</a></div><div class="ttdeci">string parse_pwd_path(string_view message)</div><div class="ttdoc">解析 PWD/257 回复中的带引号路径</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga2736b1d35c1d0d1da37ba525a50fb8a7"><div class="ttname"><a href="group___f_t_p.html#ga2736b1d35c1d0d1da37ba525a50fb8a7">neforce::is_positive_completion</a></div><div class="ttdeci">bool is_positive_completion(int code) noexcept</div><div class="ttdoc">是否为肯定完成回复（2xx）</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga372bd736e5f58c66325661689b68510c"><div class="ttname"><a href="group___f_t_p.html#ga372bd736e5f58c66325661689b68510c">neforce::local_to_netascii</a></div><div class="ttdeci">string local_to_netascii(string_view data, bool windows_newline)</div><div class="ttdoc">将本地文本转换为 NVT-ASCII 数据</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga4d179529475e056a74d6fa716ec89010"><div class="ttname"><a href="group___f_t_p.html#ga4d179529475e056a74d6fa716ec89010">neforce::is_intermediate</a></div><div class="ttdeci">bool is_intermediate(int code) noexcept</div><div class="ttdoc">是否为中间回复（3xx）</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga55b5d4a781fa86bf9b4b85b9826ca1f8"><div class="ttname"><a href="group___f_t_p.html#ga55b5d4a781fa86bf9b4b85b9826ca1f8">neforce::netascii_to_local</a></div><div class="ttdeci">string netascii_to_local(string_view data, bool windows_newline)</div><div class="ttdoc">将 NVT-ASCII 数据转换为本地文本</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga76a9e68d1357e2e7f096060150bf8a3b"><div class="ttname"><a href="group___f_t_p.html#ga76a9e68d1357e2e7f096060150bf8a3b">neforce::is_positive_preliminary</a></div><div class="ttdeci">bool is_positive_preliminary(int code) noexcept</div><div class="ttdoc">是否为肯定预备回复（1xx）</div></div>
+<div class="ttc" id="agroup___f_t_p_html_ga89eb74dfe87483a18b5d472bf243909d"><div class="ttname"><a href="group___f_t_p.html#ga89eb74dfe87483a18b5d472bf243909d">neforce::is_permanent_negative</a></div><div class="ttdeci">bool is_permanent_negative(int code) noexcept</div><div class="ttdoc">是否为永久否定回复（5xx）</div></div>
+<div class="ttc" id="agroup___f_t_p_html_gaedfe0b3f9eb5449e2e7d6092c644df19"><div class="ttname"><a href="group___f_t_p.html#gaedfe0b3f9eb5449e2e7d6092c644df19">neforce::is_transient_negative</a></div><div class="ttdeci">bool is_transient_negative(int code) noexcept</div><div class="ttdoc">是否为暂时否定回复（4xx）</div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="astructftp__exception_html"><div class="ttname"><a href="structftp__exception.html">ftp_exception</a></div><div class="ttdoc">FTP 操作异常类</div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html"><div class="ttname"><a href="structneforce_1_1ftp__command.html">neforce::ftp_command</a></div><div class="ttdoc">FTP 控制命令</div><div class="ttdef"><b>定义</b> <a href="#l00181">ftp_protocol.hpp:181</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html_a129ccc45c70a5c5b47bbf59ca4efd1f7"><div class="ttname"><a href="structneforce_1_1ftp__command.html#a129ccc45c70a5c5b47bbf59ca4efd1f7">neforce::ftp_command::name</a></div><div class="ttdeci">string name</div><div class="ttdoc">命令动词</div><div class="ttdef"><b>定义</b> <a href="#l00182">ftp_protocol.hpp:182</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html_a3f18fea64c26a146322967aea59e1ddf"><div class="ttname"><a href="structneforce_1_1ftp__command.html#a3f18fea64c26a146322967aea59e1ddf">neforce::ftp_command::argument</a></div><div class="ttdeci">string argument</div><div class="ttdoc">空格后的参数</div><div class="ttdef"><b>定义</b> <a href="#l00183">ftp_protocol.hpp:183</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html_a4e6fab8b26535e5065aa17c954c40e3e"><div class="ttname"><a href="structneforce_1_1ftp__command.html#a4e6fab8b26535e5065aa17c954c40e3e">neforce::ftp_command::is</a></div><div class="ttdeci">bool is(string_view command) const noexcept</div><div class="ttdoc">大小写无关地比较命令动词</div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html_a9def10b073bb8b0beb9f47f19d6c0c55"><div class="ttname"><a href="structneforce_1_1ftp__command.html#a9def10b073bb8b0beb9f47f19d6c0c55">neforce::ftp_command::to_string</a></div><div class="ttdeci">string to_string() const</div><div class="ttdoc">序列化为命令行</div></div>
+<div class="ttc" id="astructneforce_1_1ftp__command_html_ad178c828d511cb7311dc6e49758ea84f"><div class="ttname"><a href="structneforce_1_1ftp__command.html#ad178c828d511cb7311dc6e49758ea84f">neforce::ftp_command::parse</a></div><div class="ttdeci">static ftp_command parse(string_view line)</div><div class="ttdoc">解析一行命令</div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html"><div class="ttname"><a href="structneforce_1_1ftp__response.html">neforce::ftp_response</a></div><div class="ttdoc">FTP 控制连接回复</div><div class="ttdef"><b>定义</b> <a href="#l00082">ftp_protocol.hpp:82</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_a15906ed4dea8f23d9eb0dbd7810e92b3"><div class="ttname"><a href="structneforce_1_1ftp__response.html#a15906ed4dea8f23d9eb0dbd7810e92b3">neforce::ftp_response::is_transient_negative</a></div><div class="ttdeci">bool is_transient_negative() const noexcept</div><div class="ttdoc">是否为暂时否定回复（4xx）</div><div class="ttdef"><b>定义</b> <a href="#l00114">ftp_protocol.hpp:114</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_a43932fa413d42fb01dc0aec3ac5ca788"><div class="ttname"><a href="structneforce_1_1ftp__response.html#a43932fa413d42fb01dc0aec3ac5ca788">neforce::ftp_response::is_success</a></div><div class="ttdeci">bool is_success() const noexcept</div><div class="ttdoc">是否为成功回复（2xx/3xx）</div><div class="ttdef"><b>定义</b> <a href="#l00090">ftp_protocol.hpp:90</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_aa2661e223335fe67702ca13c1b8e565d"><div class="ttname"><a href="structneforce_1_1ftp__response.html#aa2661e223335fe67702ca13c1b8e565d">neforce::ftp_response::is_positive_completion</a></div><div class="ttdeci">bool is_positive_completion() const noexcept</div><div class="ttdoc">是否为肯定完成回复（2xx）</div><div class="ttdef"><b>定义</b> <a href="#l00102">ftp_protocol.hpp:102</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_aac819b40d53d57bbd1a96d7e389de8bb"><div class="ttname"><a href="structneforce_1_1ftp__response.html#aac819b40d53d57bbd1a96d7e389de8bb">neforce::ftp_response::is_permanent_negative</a></div><div class="ttdeci">bool is_permanent_negative() const noexcept</div><div class="ttdoc">是否为永久否定回复（5xx）</div><div class="ttdef"><b>定义</b> <a href="#l00120">ftp_protocol.hpp:120</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_ad6653dfeb470e5ebc5152bff4d078ba1"><div class="ttname"><a href="structneforce_1_1ftp__response.html#ad6653dfeb470e5ebc5152bff4d078ba1">neforce::ftp_response::is_positive_preliminary</a></div><div class="ttdeci">bool is_positive_preliminary() const noexcept</div><div class="ttdoc">是否为肯定预备回复（1xx）</div><div class="ttdef"><b>定义</b> <a href="#l00096">ftp_protocol.hpp:96</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_ae08510e902cd6d27817e8ea4610d7712"><div class="ttname"><a href="structneforce_1_1ftp__response.html#ae08510e902cd6d27817e8ea4610d7712">neforce::ftp_response::message</a></div><div class="ttdeci">string message</div><div class="ttdoc">回复文本，多行回复以 LF 连接</div><div class="ttdef"><b>定义</b> <a href="#l00084">ftp_protocol.hpp:84</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_af320458e4e9219aad6a0fd4cc4939052"><div class="ttname"><a href="structneforce_1_1ftp__response.html#af320458e4e9219aad6a0fd4cc4939052">neforce::ftp_response::is_intermediate</a></div><div class="ttdeci">bool is_intermediate() const noexcept</div><div class="ttdoc">是否为中间回复（3xx）</div><div class="ttdef"><b>定义</b> <a href="#l00108">ftp_protocol.hpp:108</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__response_html_afc190e36eb4a0090925cca1b381ffb91"><div class="ttname"><a href="structneforce_1_1ftp__response.html#afc190e36eb4a0090925cca1b381ffb91">neforce::ftp_response::code</a></div><div class="ttdeci">int code</div><div class="ttdoc">三位回复码</div><div class="ttdef"><b>定义</b> <a href="#l00083">ftp_protocol.hpp:83</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html">neforce::ftp_tls_info</a></div><div class="ttdoc">控制连接与数据连接 TLS 状态快照</div><div class="ttdef"><b>定义</b> <a href="#l00168">ftp_protocol.hpp:168</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_a2176978a8127ed74a310803c96a126dd"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#a2176978a8127ed74a310803c96a126dd">neforce::ftp_tls_info::peer_verified</a></div><div class="ttdeci">bool peer_verified</div><div class="ttdoc">控制连接对等方证书是否验证通过</div><div class="ttdef"><b>定义</b> <a href="#l00172">ftp_protocol.hpp:172</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_a26717125c2944c597879ad8614294a00"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#a26717125c2944c597879ad8614294a00">neforce::ftp_tls_info::data_channel</a></div><div class="ttdeci">bool data_channel</div><div class="ttdoc">数据连接是否启用 TLS</div><div class="ttdef"><b>定义</b> <a href="#l00173">ftp_protocol.hpp:173</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_a2eca3367219280749ab59991eb83c678"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#a2eca3367219280749ab59991eb83c678">neforce::ftp_tls_info::active</a></div><div class="ttdeci">bool active</div><div class="ttdoc">控制连接是否已启用 TLS</div><div class="ttdef"><b>定义</b> <a href="#l00169">ftp_protocol.hpp:169</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_a4425aaec518880997d071b208569e382"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#a4425aaec518880997d071b208569e382">neforce::ftp_tls_info::tls_version</a></div><div class="ttdeci">string tls_version</div><div class="ttdoc">控制连接 TLS 版本</div><div class="ttdef"><b>定义</b> <a href="#l00171">ftp_protocol.hpp:171</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_a49056cb2c8013141e0577fc9856e081d"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#a49056cb2c8013141e0577fc9856e081d">neforce::ftp_tls_info::data_session_reused</a></div><div class="ttdeci">bool data_session_reused</div><div class="ttdoc">最近一次数据连接是否复用控制连接会话</div><div class="ttdef"><b>定义</b> <a href="#l00174">ftp_protocol.hpp:174</a></div></div>
+<div class="ttc" id="astructneforce_1_1ftp__tls__info_html_ad500dfdc5b7a193450db7c75b224c8e8"><div class="ttname"><a href="structneforce_1_1ftp__tls__info.html#ad500dfdc5b7a193450db7c75b224c8e8">neforce::ftp_tls_info::cipher_name</a></div><div class="ttdeci">string cipher_name</div><div class="ttdoc">控制连接密码套件</div><div class="ttdef"><b>定义</b> <a href="#l00170">ftp_protocol.hpp:170</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>ftp</b></li><li class="navelem"><b>ftp_protocol.hpp</b></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>ftp</b></li><li class="navelem"><a href="ftp__protocol_8hpp.html">ftp_protocol.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

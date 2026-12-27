@@ -1840,8 +1840,9 @@ TEST(RedisSessionStoreExtra, ClusterReconnectFailureRetriesUntilRedirectLimit) {
     auto registry = make_shared<fake_registry>();
     const redis_endpoint seed = endpoint("127.0.0.1", ports{7000});
     auto transport = registry->get(seed);
+    auto* transport_ptr = transport.get();
     int get_calls = 0;
-    transport->handler = [transport, &get_calls](const vector<string>& args) -> redis_reply {
+    transport->handler = [transport_ptr, &get_calls](const vector<string>& args) -> redis_reply {
         if (args.size() >= 2 && args[0] == "CLUSTER") {
             return redis_reply::make_error("ERR cluster disabled");
         }
@@ -1850,8 +1851,8 @@ TEST(RedisSessionStoreExtra, ClusterReconnectFailureRetriesUntilRedirectLimit) {
             if (get_calls == 1) {
                 return redis_reply::make_string(serialized_session("reconnect"));
             }
-            transport->disconnect();
-            transport->connect_failures_remaining = 10;
+            transport_ptr->disconnect();
+            transport_ptr->connect_failures_remaining = 10;
             return redis_reply::make_transport_failure("down");
         }
         return redis_reply::make_status("OK");

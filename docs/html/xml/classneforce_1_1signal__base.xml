@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1signal__base" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::signal_base</compoundname>
     <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; T &gt;</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; int &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; neforce::tui::layout_rect &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; approve_result &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; neforce::basic_string&lt; char &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; int &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1signal" prot="public" virt="non-virtual">neforce::signal&lt; Types &gt;</derivedcompoundref>
     <includes refid="signals_8hpp" local="no">signals.hpp</includes>
     <sectiondef kind="public-func">
@@ -20,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="36" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="37" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1af1945740efa83c100859d6c9fdcb69e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -32,6 +34,8 @@
         <reimplementedby refid="structneforce_1_1signal_1a638227a35e4de6882fbdab55e7255e8a">disconnect_all</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a638227a35e4de6882fbdab55e7255e8a">disconnect_all</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a638227a35e4de6882fbdab55e7255e8a">disconnect_all</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a638227a35e4de6882fbdab55e7255e8a">disconnect_all</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a638227a35e4de6882fbdab55e7255e8a">disconnect_all</reimplementedby>
         <briefdescription>
 <para>断开所有连接 </para>
         </briefdescription>
@@ -39,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="41" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="42" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1a94b14693d4bc611d0e1b7a69bb00e0e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -51,6 +55,8 @@
         <reimplementedby refid="structneforce_1_1signal_1ae273c257bc2817323c9e99cfe52a368a">block</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1ae273c257bc2817323c9e99cfe52a368a">block</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1ae273c257bc2817323c9e99cfe52a368a">block</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1ae273c257bc2817323c9e99cfe52a368a">block</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1ae273c257bc2817323c9e99cfe52a368a">block</reimplementedby>
         <briefdescription>
 <para>阻塞信号触发 </para>
         </briefdescription>
@@ -58,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="46" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="47" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1ae214c033145419e426a1bba4e63b3f9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -70,6 +76,8 @@
         <reimplementedby refid="structneforce_1_1signal_1a9fd05d06a45db476b537feb98e6799ef">unblock</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a9fd05d06a45db476b537feb98e6799ef">unblock</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a9fd05d06a45db476b537feb98e6799ef">unblock</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a9fd05d06a45db476b537feb98e6799ef">unblock</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a9fd05d06a45db476b537feb98e6799ef">unblock</reimplementedby>
         <briefdescription>
 <para>解除阻塞 </para>
         </briefdescription>
@@ -77,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="51" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="52" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1a075825dfd52d0c4550dab348f3f48736" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
         <type>bool</type>
@@ -89,6 +97,8 @@
         <reimplementedby refid="structneforce_1_1signal_1a1a57e515dbec8fd255bfb11895e723bb">is_blocked</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a1a57e515dbec8fd255bfb11895e723bb">is_blocked</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a1a57e515dbec8fd255bfb11895e723bb">is_blocked</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a1a57e515dbec8fd255bfb11895e723bb">is_blocked</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a1a57e515dbec8fd255bfb11895e723bb">is_blocked</reimplementedby>
         <briefdescription>
 <para>是否处于阻塞状态 </para>
         </briefdescription>
@@ -96,14 +106,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="56" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="57" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1a308d21de09d199706f3cc66cde318f8b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>virtual size_t neforce::signal_base::slot_count</definition>
         <argsstring>() const =0</argsstring>
         <name>slot_count</name>
         <qualifiedname>neforce::signal_base::slot_count</qualifiedname>
+        <reimplementedby refid="structneforce_1_1signal_1abe6b31b1572f897cc66b1d27181527a9">slot_count</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1abe6b31b1572f897cc66b1d27181527a9">slot_count</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1abe6b31b1572f897cc66b1d27181527a9">slot_count</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1abe6b31b1572f897cc66b1d27181527a9">slot_count</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1abe6b31b1572f897cc66b1d27181527a9">slot_count</reimplementedby>
@@ -115,7 +127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="61" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="62" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1a55a9af7d0849c4d7ab0312f19aed9e6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -123,6 +135,8 @@
         <argsstring>(const vector&lt; reflect::meta_any &gt; &amp;args)=0</argsstring>
         <name>emit_dynamic</name>
         <qualifiedname>neforce::signal_base::emit_dynamic</qualifiedname>
+        <reimplementedby refid="structneforce_1_1signal_1aa242b0812eeef82238c8b32485219eae">emit_dynamic</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1aa242b0812eeef82238c8b32485219eae">emit_dynamic</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1aa242b0812eeef82238c8b32485219eae">emit_dynamic</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1aa242b0812eeef82238c8b32485219eae">emit_dynamic</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1aa242b0812eeef82238c8b32485219eae">emit_dynamic</reimplementedby>
@@ -148,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="69" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="70" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1signal__base_1a54c44c0b0678659259259e1aa9c9d3a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -160,8 +174,10 @@
         <reimplementedby refid="structneforce_1_1signal_1a9be1f02c95fa38f081dac1e8d6d1bbc2">connect_dynamic</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a9be1f02c95fa38f081dac1e8d6d1bbc2">connect_dynamic</reimplementedby>
         <reimplementedby refid="structneforce_1_1signal_1a9be1f02c95fa38f081dac1e8d6d1bbc2">connect_dynamic</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a9be1f02c95fa38f081dac1e8d6d1bbc2">connect_dynamic</reimplementedby>
+        <reimplementedby refid="structneforce_1_1signal_1a9be1f02c95fa38f081dac1e8d6d1bbc2">connect_dynamic</reimplementedby>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__any" kindref="compound">reflect::meta_any</ref> &gt; &amp;)&gt;</type>
+          <type>function&lt; void(const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__any" kindref="compound">reflect::meta_any</ref> &gt; &amp;)&gt;</type>
           <declname>callback</declname>
         </param>
         <briefdescription>
@@ -181,7 +197,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="77" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="78" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -191,7 +207,7 @@
 <para>所有 <ref refid="structneforce_1_1signal" kindref="compound">signal&lt;Types...&gt;</ref> 的公共非模板基类，提供类型擦除操作。 反射系统通过此基类操作异质信号实例。 </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="5">
+      <node id="7">
         <label>neforce::signal&lt; Types &gt;</label>
         <link refid="structneforce_1_1signal"/>
         <childnode refid="1" relation="public-inheritance">
@@ -203,14 +219,26 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
+        <label>neforce::signal&lt; approve_result &gt;</label>
+        <link refid="structneforce_1_1signal"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
         <label>neforce::signal&lt; int &gt;</label>
         <link refid="structneforce_1_1signal"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
+      <node id="5">
         <label>neforce::signal&lt; neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="structneforce_1_1signal"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::signal&lt; neforce::tui::layout_rect &gt;</label>
         <link refid="structneforce_1_1signal"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
@@ -220,7 +248,7 @@
         <link refid="classneforce_1_1signal__base"/>
       </node>
     </inheritancegraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/signals.hpp" bodystart="34" bodyend="78"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/functional/signals.hpp" bodystart="35" bodyend="79"/>
     <listofallmembers>
       <member refid="classneforce_1_1signal__base_1a94b14693d4bc611d0e1b7a69bb00e0e5" prot="public" virt="pure-virtual"><scope>neforce::signal_base</scope><name>block</name></member>
       <member refid="classneforce_1_1signal__base_1a54c44c0b0678659259259e1aa9c9d3a5" prot="public" virt="pure-virtual"><scope>neforce::signal_base</scope><name>connect_dynamic</name></member>

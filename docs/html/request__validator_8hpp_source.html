@@ -1,0 +1,289 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: request_validator.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('request__validator_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">request_validator.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="request__validator_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_FILTER_REQUEST_VALIDATOR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_FILTER_REQUEST_VALIDATOR_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="flat__unordered__map_8hpp.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="regex_8hpp.html">NeForce/core/string/regex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="http__filter_8hpp.html">NeForce/network/http/filter/http_filter.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#ga9e6aa488707977b23656cc260182828b">   32</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga9e6aa488707977b23656cc260182828b">request_field_source</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb">   33</a></span>    <a class="code hl_enumvalue" href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb">query</a>,  </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba099fb995346f31c749f6e40db0f395e3">   34</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba099fb995346f31c749f6e40db0f395e3">header</a>, </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba841a2d689ad86bd1611447453c22c6fc">   35</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba841a2d689ad86bd1611447453c22c6fc">body</a>    </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#ga0996da0e3fdf3f47725b45b5a6700be3">   42</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga0996da0e3fdf3f47725b45b5a6700be3">request_field_type</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab45cffe084dd3d20d928bee85e7b0f21">   43</a></span>    <a class="code hl_typedef" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>,  </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3a157db7df530023575515d366c9b672e8">   44</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8">integer</a>, </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab1bc248a7ff2b2e95569f56de68615df">   45</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab1bc248a7ff2b2e95569f56de68615df">number</a>,  </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3a84e2c64f38f78ba3ea5c905ab5a2da27">   46</a></span>    <span class="keywordtype">boolean</span>  </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="};">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html">   58</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_function" href="structneforce_1_1http_1_1request__field__schema.html#aeaf1cb2b359cfa28bb2f72279d65edca">request_field_schema</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#abd88d52df53b38bc5e5c016a87eae6d6">   59</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#abd88d52df53b38bc5e5c016a87eae6d6">name</a>;                                              </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#ab3c193beb5e4b7332d8d4a1c489781ee">   60</a></span>    <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga9e6aa488707977b23656cc260182828b">request_field_source</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#ab3c193beb5e4b7332d8d4a1c489781ee">source</a>{<a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb">request_field_source::query</a>}; </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#ac67a24d8633859a0161e2712464edb11">   61</a></span>    <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga0996da0e3fdf3f47725b45b5a6700be3">request_field_type</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#ac67a24d8633859a0161e2712464edb11">type</a>{<a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab45cffe084dd3d20d928bee85e7b0f21">request_field_type::string</a>};      </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a596a0925d5853fc68afb29dac560f047">   62</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a596a0925d5853fc68afb29dac560f047">required</a>{<span class="keyword">false</span>};                                     </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a5c094059e4aae1c6f1c1e15b3a16d8d4">   63</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;float64_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a5c094059e4aae1c6f1c1e15b3a16d8d4">minimum</a>;                              </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a6414dffc141d139ec5f96fad2b765f17">   64</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;float64_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a6414dffc141d139ec5f96fad2b765f17">maximum</a>;                              </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a98d6078c4d9199c8f8f03c95012b1214">   65</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;size_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a98d6078c4d9199c8f8f03c95012b1214">min_length</a>;                              </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a081e211690c9445d3663eeb680bbe752">   66</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;size_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a081e211690c9445d3663eeb680bbe752">max_length</a>;                              </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a567ca69724f95b0b31f70768b3ce07c9">   67</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a567ca69724f95b0b31f70768b3ce07c9">pattern</a>;                                           </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#aa8dd50b7e2292e052e5620e341ab97cf">   68</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#aa8dd50b7e2292e052e5620e341ab97cf">enum_values</a>;                               </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a4e5b3afaa78eebc85f472843207c3a51">   69</a></span>    <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__field__schema.html#a4e5b3afaa78eebc85f472843207c3a51">default_value</a>;                           </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#aeaf1cb2b359cfa28bb2f72279d65edca">   74</a></span>    <a class="code hl_function" href="structneforce_1_1http_1_1request__field__schema.html#aeaf1cb2b359cfa28bb2f72279d65edca">request_field_schema</a>();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__field__schema.html#a7d64f56f9a36cecc0e9e91ab0c40f969">   82</a></span>    <a class="code hl_function" href="structneforce_1_1http_1_1request__field__schema.html#a7d64f56f9a36cecc0e9e91ab0c40f969">request_field_schema</a>(<span class="keywordtype">string</span> field_name, <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga9e6aa488707977b23656cc260182828b">request_field_source</a> field_source,</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                         <a class="code hl_enumeration" href="group___h_t_t_p_filter.html#ga0996da0e3fdf3f47725b45b5a6700be3">request_field_type</a> field_type = <a class="code hl_enumvalue" href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab45cffe084dd3d20d928bee85e7b0f21">request_field_type::string</a>);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="};">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__error.html">   90</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1request__validation__error.html">request_validation_error</a> {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__error.html#a859716e7f759a764bdec6fbb2f4cfb53">   91</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__error.html#a859716e7f759a764bdec6fbb2f4cfb53">field</a>;  </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__error.html#a029f94dc5ac1476fcca49ff05159b78b">   92</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__error.html#a029f94dc5ac1476fcca49ff05159b78b">code</a>;   </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__error.html#af0d694a24e197e14148e5c41792d088f">   93</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__error.html#af0d694a24e197e14148e5c41792d088f">reason</a>; </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>};</div>
+</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="};">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__result.html">  100</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1request__validation__result.html">request_validation_result</a> {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__result.html#a2c38f16689708dc670e876bfddc239da">  101</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__result.html#a2c38f16689708dc670e876bfddc239da">valid</a>{<span class="keyword">true</span>};                          </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__result.html#ab4e842466a4a201a8f29250d6e75f5ec">  102</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;request_validation_error&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__result.html#ab4e842466a4a201a8f29250d6e75f5ec">errors</a>;   </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1request__validation__result.html#a95129dd3b0819518521f8607a50cb735">  103</a></span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1request__validation__result.html#a95129dd3b0819518521f8607a50cb735">values</a>; </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>};</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="};">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html">  127</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a6c68a77e80fac9f015696a33367478e7">request_validator</a> final : <span class="keyword">public</span> <a class="code hl_class" href="classneforce_1_1http_1_1http__filter.html">http_filter</a> {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#af1cb9893dd6671af39171c47d1f1b29b">  129</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="classneforce_1_1http_1_1request__validator.html#af1cb9893dd6671af39171c47d1f1b29b">problem_type</a>{<span class="stringliteral">&quot;about:blank&quot;</span>};                 </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#ad9363c0524d0d2c0222ba00c226008b6">  130</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="classneforce_1_1http_1_1request__validator.html#ad9363c0524d0d2c0222ba00c226008b6">problem_title</a>{<span class="stringliteral">&quot;Bad Request&quot;</span>};                </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a791948784fc744cad3173575ace8a688">  131</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="classneforce_1_1http_1_1request__validator.html#a791948784fc744cad3173575ace8a688">problem_detail</a>{<span class="stringliteral">&quot;Request validation failed&quot;</span>}; </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#ac8eef09f894c7e3dfdc4e2504a6a90e4">  132</a></span>    <a class="code hl_typedef" href="group___h_t_t_p.html#ga4636483672f60b6c07f3772b20654bf0">http_problem_extensions</a> <a class="code hl_variable" href="classneforce_1_1http_1_1request__validator.html#ac8eef09f894c7e3dfdc4e2504a6a90e4">extensions</a>;                 </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a3b73036634796a46bba2ae0738aaa4a5">  133</a></span>    <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="classneforce_1_1http_1_1request__validator.html#a3b73036634796a46bba2ae0738aaa4a5">max_pattern_input</a>{1_KB};                  </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;request_field_schema&gt;</a> schema_; </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;optional&lt;regex&gt;</a>&gt; patterns_;    </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a6c68a77e80fac9f015696a33367478e7">  143</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a6c68a77e80fac9f015696a33367478e7">request_validator</a>();</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#af930f1784d702369b3cc2dbed1488f00">  150</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#af930f1784d702369b3cc2dbed1488f00">request_validator</a>(<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;request_field_schema&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema</a>);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a32f8e70ae95678c85b73d4438fd72e9d">  157</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a32f8e70ae95678c85b73d4438fd72e9d">add_field</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1request__field__schema.html">request_field_schema</a> field);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a8777b779c43b36536d70a6c62a38bd87">  164</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a8777b779c43b36536d70a6c62a38bd87">set_schema</a>(<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;request_field_schema&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema</a>);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#ac5e6ddf41a0dca352f3c25e3b6d5da6e">  170</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;request_field_schema&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#ac5e6ddf41a0dca352f3c25e3b6d5da6e">schema</a>() const noexcept;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a42523f147e08173dbf43a4f8ac92afba">  178</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1http_1_1request__validation__result.html">request_validation_result</a> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a42523f147e08173dbf43a4f8ac92afba">validate</a>(<a class="code hl_typedef" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a>&amp; request) const;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a4a30007239ce7f00bbb0ccdf5c0cee4b">  180</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a4a30007239ce7f00bbb0ccdf5c0cee4b">pre_filter</a>(<a class="code hl_typedef" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a>&amp; request, <a class="code hl_typedef" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a>&amp; response) override;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a411dfb1bc145452c95018d524bb96e7b">  181</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a411dfb1bc145452c95018d524bb96e7b">do_filter</a>(<a class="code hl_typedef" href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">http_request</a>&amp; request, <a class="code hl_typedef" href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">http_response</a>&amp; response)<span class="keyword"> override </span>{}</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1request__validator.html#a2f9104c70a389b2d71b94741fb8e8731">  182</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1request__validator.html#a2f9104c70a389b2d71b94741fb8e8731">name</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;request_validator&quot;</span>; }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>};</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> <span class="comment">// HTTPFilter</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_FILTER_REQUEST_VALIDATOR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1byte__size_html"><div class="ttname"><a href="classneforce_1_1byte__size.html">neforce::byte_size</a></div><div class="ttdoc">字节大小类</div><div class="ttdef"><b>定义</b> <a href="byte__size_8hpp_source.html#l00146">byte_size.hpp:146</a></div></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__filter_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></div><div class="ttdoc">HTTP过滤器基类</div><div class="ttdef"><b>定义</b> <a href="http__filter_8hpp_source.html#l00054">http_filter.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a2f9104c70a389b2d71b94741fb8e8731"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a2f9104c70a389b2d71b94741fb8e8731">neforce::http::request_validator::name</a></div><div class="ttdeci">string name() const override</div><div class="ttdoc">获取过滤器名称</div><div class="ttdef"><b>定义</b> <a href="#l00182">request_validator.hpp:182</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a32f8e70ae95678c85b73d4438fd72e9d"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a32f8e70ae95678c85b73d4438fd72e9d">neforce::http::request_validator::add_field</a></div><div class="ttdeci">void add_field(request_field_schema field)</div><div class="ttdoc">追加一条字段规则</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a3b73036634796a46bba2ae0738aaa4a5"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a3b73036634796a46bba2ae0738aaa4a5">neforce::http::request_validator::max_pattern_input</a></div><div class="ttdeci">byte_size max_pattern_input</div><div class="ttdoc">正则校验的最大输入长度，超出按 max_length 失败拒绝</div><div class="ttdef"><b>定义</b> <a href="#l00133">request_validator.hpp:133</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a411dfb1bc145452c95018d524bb96e7b"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a411dfb1bc145452c95018d524bb96e7b">neforce::http::request_validator::do_filter</a></div><div class="ttdeci">void do_filter(http_request &amp;request, http_response &amp;response) override</div><div class="ttdoc">核心过滤方法</div><div class="ttdef"><b>定义</b> <a href="#l00181">request_validator.hpp:181</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a42523f147e08173dbf43a4f8ac92afba"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a42523f147e08173dbf43a4f8ac92afba">neforce::http::request_validator::validate</a></div><div class="ttdeci">request_validation_result validate(http_request &amp;request) const</div><div class="ttdoc">按 schema 校验请求</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a4a30007239ce7f00bbb0ccdf5c0cee4b"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a4a30007239ce7f00bbb0ccdf5c0cee4b">neforce::http::request_validator::pre_filter</a></div><div class="ttdeci">bool pre_filter(http_request &amp;request, http_response &amp;response) override</div><div class="ttdoc">预处理方法</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a6c68a77e80fac9f015696a33367478e7"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a6c68a77e80fac9f015696a33367478e7">neforce::http::request_validator::request_validator</a></div><div class="ttdeci">request_validator()</div><div class="ttdoc">构造空校验器</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a791948784fc744cad3173575ace8a688"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a791948784fc744cad3173575ace8a688">neforce::http::request_validator::problem_detail</a></div><div class="ttdeci">string problem_detail</div><div class="ttdoc">400 响应的 detail 成员</div><div class="ttdef"><b>定义</b> <a href="#l00131">request_validator.hpp:131</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_a8777b779c43b36536d70a6c62a38bd87"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#a8777b779c43b36536d70a6c62a38bd87">neforce::http::request_validator::set_schema</a></div><div class="ttdeci">void set_schema(vector&lt; request_field_schema &gt; schema)</div><div class="ttdoc">替换全部字段规则</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_ac5e6ddf41a0dca352f3c25e3b6d5da6e"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#ac5e6ddf41a0dca352f3c25e3b6d5da6e">neforce::http::request_validator::schema</a></div><div class="ttdeci">const vector&lt; request_field_schema &gt; &amp; schema() const noexcept</div><div class="ttdoc">获取当前字段规则</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_ac8eef09f894c7e3dfdc4e2504a6a90e4"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#ac8eef09f894c7e3dfdc4e2504a6a90e4">neforce::http::request_validator::extensions</a></div><div class="ttdeci">http_problem_extensions extensions</div><div class="ttdoc">附加到 400 响应的扩展成员</div><div class="ttdef"><b>定义</b> <a href="#l00132">request_validator.hpp:132</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_ad9363c0524d0d2c0222ba00c226008b6"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#ad9363c0524d0d2c0222ba00c226008b6">neforce::http::request_validator::problem_title</a></div><div class="ttdeci">string problem_title</div><div class="ttdoc">400 响应的 title 成员，空表示使用状态短语</div><div class="ttdef"><b>定义</b> <a href="#l00130">request_validator.hpp:130</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_af1cb9893dd6671af39171c47d1f1b29b"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#af1cb9893dd6671af39171c47d1f1b29b">neforce::http::request_validator::problem_type</a></div><div class="ttdeci">string problem_type</div><div class="ttdoc">400 响应的 type 成员</div><div class="ttdef"><b>定义</b> <a href="#l00129">request_validator.hpp:129</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1request__validator_html_af930f1784d702369b3cc2dbed1488f00"><div class="ttname"><a href="classneforce_1_1http_1_1request__validator.html#af930f1784d702369b3cc2dbed1488f00">neforce::http::request_validator::request_validator</a></div><div class="ttdeci">request_validator(vector&lt; request_field_schema &gt; schema)</div><div class="ttdoc">构造带 schema 的校验器</div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aflat__unordered__map_8hpp_html"><div class="ttname"><a href="flat__unordered__map_8hpp.html">flat_unordered_map.hpp</a></div><div class="ttdoc">平坦无序映射容器</div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8"><div class="ttname"><a href="group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa157db7df530023575515d366c9b672e8">neforce::asn1_tag::integer</a></div><div class="ttdeci">@ integer</div><div class="ttdoc">INTEGER</div><div class="ttdef"><b>定义</b> <a href="asn1_8hpp_source.html#l00037">asn1.hpp:37</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb"><div class="ttname"><a href="group___d_n_s.html#ggaf089145255700aa06c27bd9442ec6a7da1b1cc7f086b3f074da452bc3129981eb">neforce::dns_opcode::query</a></div><div class="ttdeci">@ query</div><div class="ttdoc">标准查询</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00280">dns_message.hpp:280</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_ga0996da0e3fdf3f47725b45b5a6700be3"><div class="ttname"><a href="group___h_t_t_p_filter.html#ga0996da0e3fdf3f47725b45b5a6700be3">neforce::http::request_field_type</a></div><div class="ttdeci">request_field_type</div><div class="ttdoc">校验字段的期望类型</div><div class="ttdef"><b>定义</b> <a href="#l00042">request_validator.hpp:42</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_ga9e6aa488707977b23656cc260182828b"><div class="ttname"><a href="group___h_t_t_p_filter.html#ga9e6aa488707977b23656cc260182828b">neforce::http::request_field_source</a></div><div class="ttdeci">request_field_source</div><div class="ttdoc">校验字段的来源位置</div><div class="ttdef"><b>定义</b> <a href="#l00032">request_validator.hpp:32</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga0996da0e3fdf3f47725b45b5a6700be3ab1bc248a7ff2b2e95569f56de68615df"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab1bc248a7ff2b2e95569f56de68615df">neforce::http::request_field_type::number</a></div><div class="ttdeci">@ number</div><div class="ttdoc">整数或浮点数</div><div class="ttdef"><b>定义</b> <a href="#l00045">request_validator.hpp:45</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga0996da0e3fdf3f47725b45b5a6700be3ab45cffe084dd3d20d928bee85e7b0f21"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga0996da0e3fdf3f47725b45b5a6700be3ab45cffe084dd3d20d928bee85e7b0f21">neforce::http::request_field_type::string</a></div><div class="ttdeci">@ string</div><div class="ttdoc">字符串</div><div class="ttdef"><b>定义</b> <a href="#l00043">request_validator.hpp:43</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga9e6aa488707977b23656cc260182828ba099fb995346f31c749f6e40db0f395e3"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba099fb995346f31c749f6e40db0f395e3">neforce::http::request_field_source::header</a></div><div class="ttdeci">@ header</div><div class="ttdoc">请求头字段，不区分大小写</div><div class="ttdef"><b>定义</b> <a href="#l00034">request_validator.hpp:34</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba1b1cc7f086b3f074da452bc3129981eb">neforce::http::request_field_source::query</a></div><div class="ttdeci">@ query</div><div class="ttdoc">查询字符串参数</div><div class="ttdef"><b>定义</b> <a href="#l00033">request_validator.hpp:33</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_filter_html_gga9e6aa488707977b23656cc260182828ba841a2d689ad86bd1611447453c22c6fc"><div class="ttname"><a href="group___h_t_t_p_filter.html#gga9e6aa488707977b23656cc260182828ba841a2d689ad86bd1611447453c22c6fc">neforce::http::request_field_source::body</a></div><div class="ttdeci">@ body</div><div class="ttdoc">JSON 请求体成员</div><div class="ttdef"><b>定义</b> <a href="#l00035">request_validator.hpp:35</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga4636483672f60b6c07f3772b20654bf0"><div class="ttname"><a href="group___h_t_t_p.html#ga4636483672f60b6c07f3772b20654bf0">neforce::http::http_problem_extensions</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; http_problem_extensions</div><div class="ttdoc">RFC 9457 Problem Details 扩展成员集合</div><div class="ttdef"><b>定义</b> <a href="http__server__message_8hpp_source.html#l00055">http_server_message.hpp:55</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga7430ee17f3275c4a16eec508c2bf7ff3"><div class="ttname"><a href="group___h_t_t_p.html#ga7430ee17f3275c4a16eec508c2bf7ff3">neforce::http::http_response</a></div><div class="ttdeci">http_server_response http_response</div><div class="ttdoc">HTTP响应类型别名</div><div class="ttdef"><b>定义</b> <a href="http__server__message_8hpp_source.html#l00589">http_server_message.hpp:589</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gaf5206366b9367d7f118365ad62b26ff5"><div class="ttname"><a href="group___h_t_t_p.html#gaf5206366b9367d7f118365ad62b26ff5">neforce::http::http_request</a></div><div class="ttdeci">http_server_request http_request</div><div class="ttdoc">HTTP请求类型别名</div><div class="ttdef"><b>定义</b> <a href="http__server__message_8hpp_source.html#l00583">http_server_message.hpp:583</a></div></div>
+<div class="ttc" id="agroup___string_html_ga2c7973e279b318f9dca5bbf87ca7705f"><div class="ttname"><a href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">neforce::string</a></div><div class="ttdeci">basic_string&lt; char &gt; string</div><div class="ttdoc">字符字符串</div><div class="ttdef"><b>定义</b> <a href="string_8hpp_source.html#l00022">string.hpp:22</a></div></div>
+<div class="ttc" id="ahttp__filter_8hpp_html"><div class="ttname"><a href="http__filter_8hpp.html">http_filter.hpp</a></div><div class="ttdoc">HTTP过滤器链实现</div></div>
+<div class="ttc" id="aregex_8hpp_html"><div class="ttname"><a href="regex_8hpp.html">regex.hpp</a></div><div class="ttdoc">正则表达式引擎封装</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html">neforce::http::request_field_schema</a></div><div class="ttdoc">请求字段声明式校验规则</div><div class="ttdef"><b>定义</b> <a href="#l00058">request_validator.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a081e211690c9445d3663eeb680bbe752"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a081e211690c9445d3663eeb680bbe752">neforce::http::request_field_schema::max_length</a></div><div class="ttdeci">optional&lt; size_t &gt; max_length</div><div class="ttdoc">字符串最大字节长度（含）</div><div class="ttdef"><b>定义</b> <a href="#l00066">request_validator.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a4e5b3afaa78eebc85f472843207c3a51"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a4e5b3afaa78eebc85f472843207c3a51">neforce::http::request_field_schema::default_value</a></div><div class="ttdeci">optional&lt; string &gt; default_value</div><div class="ttdoc">字段缺失时写回的默认值</div><div class="ttdef"><b>定义</b> <a href="#l00069">request_validator.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a567ca69724f95b0b31f70768b3ce07c9"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a567ca69724f95b0b31f70768b3ce07c9">neforce::http::request_field_schema::pattern</a></div><div class="ttdeci">string pattern</div><div class="ttdoc">整值匹配的正则表达式</div><div class="ttdef"><b>定义</b> <a href="#l00067">request_validator.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a596a0925d5853fc68afb29dac560f047"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a596a0925d5853fc68afb29dac560f047">neforce::http::request_field_schema::required</a></div><div class="ttdeci">bool required</div><div class="ttdoc">是否必填</div><div class="ttdef"><b>定义</b> <a href="#l00062">request_validator.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a5c094059e4aae1c6f1c1e15b3a16d8d4"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a5c094059e4aae1c6f1c1e15b3a16d8d4">neforce::http::request_field_schema::minimum</a></div><div class="ttdeci">optional&lt; float64_t &gt; minimum</div><div class="ttdoc">数值下界（含）</div><div class="ttdef"><b>定义</b> <a href="#l00063">request_validator.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a6414dffc141d139ec5f96fad2b765f17"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a6414dffc141d139ec5f96fad2b765f17">neforce::http::request_field_schema::maximum</a></div><div class="ttdeci">optional&lt; float64_t &gt; maximum</div><div class="ttdoc">数值上界（含）</div><div class="ttdef"><b>定义</b> <a href="#l00064">request_validator.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a7d64f56f9a36cecc0e9e91ab0c40f969"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a7d64f56f9a36cecc0e9e91ab0c40f969">neforce::http::request_field_schema::request_field_schema</a></div><div class="ttdeci">request_field_schema(string field_name, request_field_source field_source, request_field_type field_type=request_field_type::string)</div><div class="ttdoc">构造指定名称、来源与类型的规则</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_a98d6078c4d9199c8f8f03c95012b1214"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#a98d6078c4d9199c8f8f03c95012b1214">neforce::http::request_field_schema::min_length</a></div><div class="ttdeci">optional&lt; size_t &gt; min_length</div><div class="ttdoc">字符串最小字节长度（含）</div><div class="ttdef"><b>定义</b> <a href="#l00065">request_validator.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_aa8dd50b7e2292e052e5620e341ab97cf"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#aa8dd50b7e2292e052e5620e341ab97cf">neforce::http::request_field_schema::enum_values</a></div><div class="ttdeci">vector&lt; string &gt; enum_values</div><div class="ttdoc">允许值集合</div><div class="ttdef"><b>定义</b> <a href="#l00068">request_validator.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_ab3c193beb5e4b7332d8d4a1c489781ee"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#ab3c193beb5e4b7332d8d4a1c489781ee">neforce::http::request_field_schema::source</a></div><div class="ttdeci">request_field_source source</div><div class="ttdoc">字段来源</div><div class="ttdef"><b>定义</b> <a href="#l00060">request_validator.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_abd88d52df53b38bc5e5c016a87eae6d6"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#abd88d52df53b38bc5e5c016a87eae6d6">neforce::http::request_field_schema::name</a></div><div class="ttdeci">string name</div><div class="ttdoc">字段名</div><div class="ttdef"><b>定义</b> <a href="#l00059">request_validator.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_ac67a24d8633859a0161e2712464edb11"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#ac67a24d8633859a0161e2712464edb11">neforce::http::request_field_schema::type</a></div><div class="ttdeci">request_field_type type</div><div class="ttdoc">期望类型</div><div class="ttdef"><b>定义</b> <a href="#l00061">request_validator.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__field__schema_html_aeaf1cb2b359cfa28bb2f72279d65edca"><div class="ttname"><a href="structneforce_1_1http_1_1request__field__schema.html#aeaf1cb2b359cfa28bb2f72279d65edca">neforce::http::request_field_schema::request_field_schema</a></div><div class="ttdeci">request_field_schema()</div><div class="ttdoc">构造空规则</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__error_html"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__error.html">neforce::http::request_validation_error</a></div><div class="ttdoc">单条字段校验失败信息</div><div class="ttdef"><b>定义</b> <a href="#l00090">request_validator.hpp:90</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__error_html_a029f94dc5ac1476fcca49ff05159b78b"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__error.html#a029f94dc5ac1476fcca49ff05159b78b">neforce::http::request_validation_error::code</a></div><div class="ttdeci">string code</div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="#l00092">request_validator.hpp:92</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__error_html_a859716e7f759a764bdec6fbb2f4cfb53"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__error.html#a859716e7f759a764bdec6fbb2f4cfb53">neforce::http::request_validation_error::field</a></div><div class="ttdeci">string field</div><div class="ttdoc">字段路径</div><div class="ttdef"><b>定义</b> <a href="#l00091">request_validator.hpp:91</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__error_html_af0d694a24e197e14148e5c41792d088f"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__error.html#af0d694a24e197e14148e5c41792d088f">neforce::http::request_validation_error::reason</a></div><div class="ttdeci">string reason</div><div class="ttdoc">失败原因</div><div class="ttdef"><b>定义</b> <a href="#l00093">request_validator.hpp:93</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__result_html"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__result.html">neforce::http::request_validation_result</a></div><div class="ttdoc">请求校验结果</div><div class="ttdef"><b>定义</b> <a href="#l00100">request_validator.hpp:100</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__result_html_a2c38f16689708dc670e876bfddc239da"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__result.html#a2c38f16689708dc670e876bfddc239da">neforce::http::request_validation_result::valid</a></div><div class="ttdeci">bool valid</div><div class="ttdoc">是否通过全部校验</div><div class="ttdef"><b>定义</b> <a href="#l00101">request_validator.hpp:101</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__result_html_a95129dd3b0819518521f8607a50cb735"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__result.html#a95129dd3b0819518521f8607a50cb735">neforce::http::request_validation_result::values</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; values</div><div class="ttdoc">通过校验字段的规范化字符串值</div><div class="ttdef"><b>定义</b> <a href="#l00103">request_validator.hpp:103</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1request__validation__result_html_ab4e842466a4a201a8f29250d6e75f5ec"><div class="ttname"><a href="structneforce_1_1http_1_1request__validation__result.html#ab4e842466a4a201a8f29250d6e75f5ec">neforce::http::request_validation_result::errors</a></div><div class="ttdeci">vector&lt; request_validation_error &gt; errors</div><div class="ttdoc">失败明细，按 schema 声明顺序排列</div><div class="ttdef"><b>定义</b> <a href="#l00102">request_validator.hpp:102</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>filter</b></li><li class="navelem"><a href="request__validator_8hpp.html">request_validator.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

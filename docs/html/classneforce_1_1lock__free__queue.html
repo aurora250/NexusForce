@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>NexusForce: neforce::lock_free_queue&lt; T &gt; 模板类 参考</title>
+<title>NexusForce: neforce::lock_free_queue&lt; T, Traits &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1lock__free__queue.html','','classneforce_1_1lock__free__queue-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1lock__free__queue.html','','classneforce_1_1lock__free__queue-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1lock__free__queue.html','','classnefor
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::lock_free_queue&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___lock_free_queue.html">无锁队列</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::lock_free_queue&lt; T, Traits &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___lock_free_queue.html">无锁队列</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -100,63 +121,140 @@ $(function(){initNavTree('classneforce_1_1lock__free__queue.html','','classnefor
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a1ad4fee33d192832a72c2298547238e2" id="r_a1ad4fee33d192832a72c2298547238e2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1ad4fee33d192832a72c2298547238e2">lock_free_queue</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> capacity=32 *<a class="el" href="#a5efc24926d865351196cb6bf23cbe392">BLOCK_SIZE</a>)</td></tr>
-<tr class="memdesc:a1ad4fee33d192832a72c2298547238e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:ad2f8d7e56fd68ceec5e6f36445afd6a6" id="r_ad2f8d7e56fd68ceec5e6f36445afd6a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad2f8d7e56fd68ceec5e6f36445afd6a6">~lock_free_queue</a> ()</td></tr>
-<tr class="memdesc:ad2f8d7e56fd68ceec5e6f36445afd6a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
-<tr class="memitem:a0cf1483c2b0838090d8329250c20abef" id="r_a0cf1483c2b0838090d8329250c20abef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0cf1483c2b0838090d8329250c20abef">push</a> (T new_value)</td></tr>
-<tr class="memdesc:a0cf1483c2b0838090d8329250c20abef"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
-<tr class="memitem:a293fe7ba4a32e78dc3ad20511bd67949" id="r_a293fe7ba4a32e78dc3ad20511bd67949"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a293fe7ba4a32e78dc3ad20511bd67949">try_pop</a> ()</td></tr>
-<tr class="memdesc:a293fe7ba4a32e78dc3ad20511bd67949"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞出队操作  <br /></td></tr>
-<tr class="memitem:a275837ae20f9953448cfdb1672410595" id="r_a275837ae20f9953448cfdb1672410595"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a275837ae20f9953448cfdb1672410595">pop</a> ()</td></tr>
-<tr class="memdesc:a275837ae20f9953448cfdb1672410595"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻塞出队操作  <br /></td></tr>
-<tr class="memitem:ad5a9a9d125950b922bf74014b505ece2" id="r_ad5a9a9d125950b922bf74014b505ece2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad5a9a9d125950b922bf74014b505ece2">empty</a> () const</td></tr>
-<tr class="memdesc:ad5a9a9d125950b922bf74014b505ece2"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查队列是否为空  <br /></td></tr>
-<tr class="memitem:aec1f4b4b3201c5ca8b43deae86f1779a" id="r_aec1f4b4b3201c5ca8b43deae86f1779a"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aec1f4b4b3201c5ca8b43deae86f1779a">size</a> () const</td></tr>
-<tr class="memdesc:aec1f4b4b3201c5ca8b43deae86f1779a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列中元素的近似数量  <br /></td></tr>
-<tr class="memitem:a58c91946d1a2f292c5a9f55e10ad06f8" id="r_a58c91946d1a2f292c5a9f55e10ad06f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a58c91946d1a2f292c5a9f55e10ad06f8">clear</a> ()</td></tr>
-<tr class="memdesc:a58c91946d1a2f292c5a9f55e10ad06f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空队列  <br /></td></tr>
+<tr class="memitem:a2e9744125633a56153f59ab879cdda43" id="r_a2e9744125633a56153f59ab879cdda43"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> (const size_t capacity=32 *<a class="el" href="#a6fc8cd1d2f142a2ff4621ed15afa0e6f">BLOCK_SIZE</a>)</td></tr>
+<tr class="memdesc:a2e9744125633a56153f59ab879cdda43"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a7623a306c22b003e3c68cb3271ca878b" id="r_a7623a306c22b003e3c68cb3271ca878b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7623a306c22b003e3c68cb3271ca878b">lock_free_queue</a> (const size_t min_capacity, const size_t max_explicit_producers, const size_t max_implicit_producers)</td></tr>
+<tr class="memdesc:a7623a306c22b003e3c68cb3271ca878b"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:aa3f333ac246a6a845f54738d20b50164" id="r_aa3f333ac246a6a845f54738d20b50164"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa3f333ac246a6a845f54738d20b50164">~lock_free_queue</a> ()</td></tr>
+<tr class="memdesc:aa3f333ac246a6a845f54738d20b50164"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
+<tr class="memitem:a7d20be764b8a41636cc6bdb41f06af7a" id="r_a7d20be764b8a41636cc6bdb41f06af7a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7d20be764b8a41636cc6bdb41f06af7a">lock_free_queue</a> (lock_free_queue &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a7d20be764b8a41636cc6bdb41f06af7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
+<tr class="memitem:ad7ee8181581751dc58a6d37617ccde48" id="r_ad7ee8181581751dc58a6d37617ccde48"><td class="memItemLeft"><a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad7ee8181581751dc58a6d37617ccde48">operator=</a> (<a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:ad7ee8181581751dc58a6d37617ccde48"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:ab61efad01ae3fd2350c5a8bd838a3223" id="r_ab61efad01ae3fd2350c5a8bd838a3223"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab61efad01ae3fd2350c5a8bd838a3223">swap</a> (<a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> &amp;other) noexcept</td></tr>
+<tr class="memdesc:ab61efad01ae3fd2350c5a8bd838a3223"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个队列的状态  <br /></td></tr>
+<tr class="memitem:acc20dc5022e4a512cea4ac61118538a7" id="r_acc20dc5022e4a512cea4ac61118538a7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acc20dc5022e4a512cea4ac61118538a7">enqueue</a> (const T &amp;item)</td></tr>
+<tr class="memdesc:acc20dc5022e4a512cea4ac61118538a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
+<tr class="memitem:a1d0fd9d8d7788a2581af1113b66001f3" id="r_a1d0fd9d8d7788a2581af1113b66001f3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d0fd9d8d7788a2581af1113b66001f3">enqueue</a> (T &amp;&amp;item)</td></tr>
+<tr class="memdesc:a1d0fd9d8d7788a2581af1113b66001f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
+<tr class="memitem:a521419953707d810c7a63f5f3615defa" id="r_a521419953707d810c7a63f5f3615defa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a521419953707d810c7a63f5f3615defa">enqueue</a> (const producer_token_t &amp;token, const T &amp;item)</td></tr>
+<tr class="memdesc:a521419953707d810c7a63f5f3615defa"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
+<tr class="memitem:adea6dfef9c592671584e89715cce1bd1" id="r_adea6dfef9c592671584e89715cce1bd1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adea6dfef9c592671584e89715cce1bd1">enqueue</a> (const producer_token_t &amp;token, T &amp;&amp;item)</td></tr>
+<tr class="memdesc:adea6dfef9c592671584e89715cce1bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
+<tr class="memitem:a260e3512e02606ca1dab92c6670b6496" id="r_a260e3512e02606ca1dab92c6670b6496"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:a260e3512e02606ca1dab92c6670b6496 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a260e3512e02606ca1dab92c6670b6496">enqueue_bulk</a> (It item_first, const size_t count)</td></tr>
+<tr class="memdesc:a260e3512e02606ca1dab92c6670b6496"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量入队操作  <br /></td></tr>
+<tr class="memitem:ab3a142fefd3b67d51fb18d0fe0e85be2" id="r_ab3a142fefd3b67d51fb18d0fe0e85be2"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:ab3a142fefd3b67d51fb18d0fe0e85be2 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab3a142fefd3b67d51fb18d0fe0e85be2">enqueue_bulk</a> (const producer_token_t &amp;token, It item_first, const size_t count)</td></tr>
+<tr class="memdesc:ab3a142fefd3b67d51fb18d0fe0e85be2"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量入队操作  <br /></td></tr>
+<tr class="memitem:a1854175290a59f5f903f64c7d20019de" id="r_a1854175290a59f5f903f64c7d20019de"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1854175290a59f5f903f64c7d20019de">try_enqueue</a> (const T &amp;item)</td></tr>
+<tr class="memdesc:a1854175290a59f5f903f64c7d20019de"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配入队操作  <br /></td></tr>
+<tr class="memitem:aac7b59a9718a3e1cfe09a7efcc409847" id="r_aac7b59a9718a3e1cfe09a7efcc409847"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aac7b59a9718a3e1cfe09a7efcc409847">try_enqueue</a> (T &amp;&amp;item)</td></tr>
+<tr class="memdesc:aac7b59a9718a3e1cfe09a7efcc409847"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配入队操作  <br /></td></tr>
+<tr class="memitem:af15de1c03312315c2f70eed7ff081a4f" id="r_af15de1c03312315c2f70eed7ff081a4f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af15de1c03312315c2f70eed7ff081a4f">try_enqueue</a> (const producer_token_t &amp;token, const T &amp;item)</td></tr>
+<tr class="memdesc:af15de1c03312315c2f70eed7ff081a4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配入队操作  <br /></td></tr>
+<tr class="memitem:a7ba2888eb2dcca885cf7e72fa8eb00e8" id="r_a7ba2888eb2dcca885cf7e72fa8eb00e8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7ba2888eb2dcca885cf7e72fa8eb00e8">try_enqueue</a> (const producer_token_t &amp;token, T &amp;&amp;item)</td></tr>
+<tr class="memdesc:a7ba2888eb2dcca885cf7e72fa8eb00e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配入队操作  <br /></td></tr>
+<tr class="memitem:a92405006174ea1e674ba8b64bc8de0f8" id="r_a92405006174ea1e674ba8b64bc8de0f8"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:a92405006174ea1e674ba8b64bc8de0f8 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a92405006174ea1e674ba8b64bc8de0f8">try_enqueue_bulk</a> (It item_first, const size_t count)</td></tr>
+<tr class="memdesc:a92405006174ea1e674ba8b64bc8de0f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配批量入队操作  <br /></td></tr>
+<tr class="memitem:adee2aa2a44c6c304eedc09299c161001" id="r_adee2aa2a44c6c304eedc09299c161001"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:adee2aa2a44c6c304eedc09299c161001 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adee2aa2a44c6c304eedc09299c161001">try_enqueue_bulk</a> (const producer_token_t &amp;token, It item_first, const size_t count)</td></tr>
+<tr class="memdesc:adee2aa2a44c6c304eedc09299c161001"><td class="mdescLeft">&#160;</td><td class="mdescRight">无分配批量入队操作  <br /></td></tr>
+<tr class="memitem:a66a59d3dc86dafee2ec57b8b093735dd" id="r_a66a59d3dc86dafee2ec57b8b093735dd"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a66a59d3dc86dafee2ec57b8b093735dd template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a66a59d3dc86dafee2ec57b8b093735dd">try_dequeue</a> (U &amp;item)</td></tr>
+<tr class="memdesc:a66a59d3dc86dafee2ec57b8b093735dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试出队  <br /></td></tr>
+<tr class="memitem:a61a80ee741ddbd974d94c3341b256bbe" id="r_a61a80ee741ddbd974d94c3341b256bbe"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a61a80ee741ddbd974d94c3341b256bbe template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a61a80ee741ddbd974d94c3341b256bbe">try_dequeue_non_interleaved</a> (U &amp;item)</td></tr>
+<tr class="memdesc:a61a80ee741ddbd974d94c3341b256bbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试出队  <br /></td></tr>
+<tr class="memitem:a279906c4355dc62332f374f1bcef83e1" id="r_a279906c4355dc62332f374f1bcef83e1"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a279906c4355dc62332f374f1bcef83e1 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a279906c4355dc62332f374f1bcef83e1">try_dequeue</a> (consumer_token_t &amp;token, U &amp;item)</td></tr>
+<tr class="memdesc:a279906c4355dc62332f374f1bcef83e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试出队  <br /></td></tr>
+<tr class="memitem:ac141d808959d2afc73fe5290bc5d7b04" id="r_ac141d808959d2afc73fe5290bc5d7b04"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:ac141d808959d2afc73fe5290bc5d7b04 template"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac141d808959d2afc73fe5290bc5d7b04">try_dequeue_bulk</a> (It item_first, const size_t max)</td></tr>
+<tr class="memdesc:ac141d808959d2afc73fe5290bc5d7b04"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量尝试出队  <br /></td></tr>
+<tr class="memitem:a07fcc22f32bbb6cd0c909ad50326761d" id="r_a07fcc22f32bbb6cd0c909ad50326761d"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:a07fcc22f32bbb6cd0c909ad50326761d template"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a07fcc22f32bbb6cd0c909ad50326761d">try_dequeue_bulk</a> (consumer_token_t &amp;token, It item_first, const size_t max)</td></tr>
+<tr class="memdesc:a07fcc22f32bbb6cd0c909ad50326761d"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量尝试出队  <br /></td></tr>
+<tr class="memitem:a5b83f1f7cea051c1bf514cd8f09c37a1" id="r_a5b83f1f7cea051c1bf514cd8f09c37a1"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
+<tr class="memitem:a5b83f1f7cea051c1bf514cd8f09c37a1 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5b83f1f7cea051c1bf514cd8f09c37a1">try_dequeue_from_producer</a> (const producer_token_t &amp;producer, U &amp;item)</td></tr>
+<tr class="memdesc:a5b83f1f7cea051c1bf514cd8f09c37a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">从指定生产者的子队列尝试出队  <br /></td></tr>
+<tr class="memitem:aa3f3eab2c40cde83c6bc9be8da4b8e08" id="r_aa3f3eab2c40cde83c6bc9be8da4b8e08"><td class="memTemplParams" colspan="2">template&lt;typename It&gt; </td></tr>
+<tr class="memitem:aa3f3eab2c40cde83c6bc9be8da4b8e08 template"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aa3f3eab2c40cde83c6bc9be8da4b8e08">try_dequeue_bulk_from_producer</a> (const producer_token_t &amp;producer, It item_first, const size_t max)</td></tr>
+<tr class="memdesc:aa3f3eab2c40cde83c6bc9be8da4b8e08"><td class="mdescLeft">&#160;</td><td class="mdescRight">从指定生产者的子队列批量尝试出队  <br /></td></tr>
+<tr class="memitem:aca4f6c83d893cc2ebd07ae3a01c40778" id="r_aca4f6c83d893cc2ebd07ae3a01c40778"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aca4f6c83d893cc2ebd07ae3a01c40778">size_approx</a> () const</td></tr>
+<tr class="memdesc:aca4f6c83d893cc2ebd07ae3a01c40778"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列中元素的近似数量  <br /></td></tr>
+<tr class="memitem:a89cd0b69fbb9f31a1a00283f0328984f" id="r_a89cd0b69fbb9f31a1a00283f0328984f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a89cd0b69fbb9f31a1a00283f0328984f">push</a> (T new_value)</td></tr>
+<tr class="memdesc:a89cd0b69fbb9f31a1a00283f0328984f"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队操作  <br /></td></tr>
+<tr class="memitem:a4eb286a4ec34b82eec5517935d14a332" id="r_a4eb286a4ec34b82eec5517935d14a332"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4eb286a4ec34b82eec5517935d14a332">try_pop</a> ()</td></tr>
+<tr class="memdesc:a4eb286a4ec34b82eec5517935d14a332"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞出队操作  <br /></td></tr>
+<tr class="memitem:aec169b319f2e70295789455d4021d870" id="r_aec169b319f2e70295789455d4021d870"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aec169b319f2e70295789455d4021d870">pop</a> ()</td></tr>
+<tr class="memdesc:aec169b319f2e70295789455d4021d870"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻塞出队操作  <br /></td></tr>
+<tr class="memitem:a7d5e2d8269aeadd51ebc64318befb395" id="r_a7d5e2d8269aeadd51ebc64318befb395"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7d5e2d8269aeadd51ebc64318befb395">empty</a> () const</td></tr>
+<tr class="memdesc:a7d5e2d8269aeadd51ebc64318befb395"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查队列是否为空  <br /></td></tr>
+<tr class="memitem:a0c26f055001aff0328d9e21d8f171be4" id="r_a0c26f055001aff0328d9e21d8f171be4"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0c26f055001aff0328d9e21d8f171be4">size</a> () const</td></tr>
+<tr class="memdesc:a0c26f055001aff0328d9e21d8f171be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列中元素的近似数量  <br /></td></tr>
+<tr class="memitem:aeccbb20903aa640b81a66b9379d63521" id="r_aeccbb20903aa640b81a66b9379d63521"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeccbb20903aa640b81a66b9379d63521">clear</a> ()</td></tr>
+<tr class="memdesc:aeccbb20903aa640b81a66b9379d63521"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空队列  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a3ef5248215145d5f8ba1ddf6e726c8bc" id="r_a3ef5248215145d5f8ba1ddf6e726c8bc"><td class="memItemLeft">static constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a3ef5248215145d5f8ba1ddf6e726c8bc">is_lock_free</a> () noexcept</td></tr>
+<tr class="memdesc:a3ef5248215145d5f8ba1ddf6e726c8bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查队列底层原子变量是否为无锁  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
-<tr class="memitem:a5efc24926d865351196cb6bf23cbe392" id="r_a5efc24926d865351196cb6bf23cbe392"><td class="memItemLeft"><a id="a5efc24926d865351196cb6bf23cbe392" name="a5efc24926d865351196cb6bf23cbe392"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>BLOCK_SIZE</b> = 32</td></tr>
-<tr class="memdesc:a5efc24926d865351196cb6bf23cbe392"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个 block 存储的元素数量 <br /></td></tr>
-<tr class="memitem:a3347de2ff28f696fbdbeb09dc4e4a2a8" id="r_a3347de2ff28f696fbdbeb09dc4e4a2a8"><td class="memItemLeft"><a id="a3347de2ff28f696fbdbeb09dc4e4a2a8" name="a3347de2ff28f696fbdbeb09dc4e4a2a8"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</b> = 32</td></tr>
-<tr class="memdesc:a3347de2ff28f696fbdbeb09dc4e4a2a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">隐式生产者哈希表初始大小 <br /></td></tr>
-<tr class="memitem:a1bd3c4a7c58aa003d5d07b84f91e10cb" id="r_a1bd3c4a7c58aa003d5d07b84f91e10cb"><td class="memItemLeft"><a id="a1bd3c4a7c58aa003d5d07b84f91e10cb" name="a1bd3c4a7c58aa003d5d07b84f91e10cb"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>IMPLICIT_INITIAL_INDEX_SIZE</b> = 32</td></tr>
-<tr class="memdesc:a1bd3c4a7c58aa003d5d07b84f91e10cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">block 索引初始容量 <br /></td></tr>
+<tr class="memitem:a6fc8cd1d2f142a2ff4621ed15afa0e6f" id="r_a6fc8cd1d2f142a2ff4621ed15afa0e6f"><td class="memItemLeft"><a id="a6fc8cd1d2f142a2ff4621ed15afa0e6f" name="a6fc8cd1d2f142a2ff4621ed15afa0e6f"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>BLOCK_SIZE</b></td></tr>
+<tr class="memdesc:a6fc8cd1d2f142a2ff4621ed15afa0e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个 block 存储的元素数量 <br /></td></tr>
+<tr class="memitem:a33b66168f6674f21a478feb7656e8fbd" id="r_a33b66168f6674f21a478feb7656e8fbd"><td class="memItemLeft"><a id="a33b66168f6674f21a478feb7656e8fbd" name="a33b66168f6674f21a478feb7656e8fbd"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</b></td></tr>
+<tr class="memdesc:a33b66168f6674f21a478feb7656e8fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">显式生产者 block 空状态标志/计数器切换阈值 <br /></td></tr>
+<tr class="memitem:ab8c836b4c34f60ba5fe3a550abb36d5d" id="r_ab8c836b4c34f60ba5fe3a550abb36d5d"><td class="memItemLeft"><a id="ab8c836b4c34f60ba5fe3a550abb36d5d" name="ab8c836b4c34f60ba5fe3a550abb36d5d"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>EXPLICIT_INITIAL_INDEX_SIZE</b></td></tr>
+<tr class="memdesc:ab8c836b4c34f60ba5fe3a550abb36d5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">显式生产者 block 索引初始容量 <br /></td></tr>
+<tr class="memitem:a1fa5a17887e5f4a8ac48059723704336" id="r_a1fa5a17887e5f4a8ac48059723704336"><td class="memItemLeft"><a id="a1fa5a17887e5f4a8ac48059723704336" name="a1fa5a17887e5f4a8ac48059723704336"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>IMPLICIT_INITIAL_INDEX_SIZE</b></td></tr>
+<tr class="memdesc:a1fa5a17887e5f4a8ac48059723704336"><td class="mdescLeft">&#160;</td><td class="mdescRight">隐式生产者 block 索引初始容量 <br /></td></tr>
+<tr class="memitem:a04b0102e0a311681ceafab6574016536" id="r_a04b0102e0a311681ceafab6574016536"><td class="memItemLeft"><a id="a04b0102e0a311681ceafab6574016536" name="a04b0102e0a311681ceafab6574016536"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</b></td></tr>
+<tr class="memdesc:a04b0102e0a311681ceafab6574016536"><td class="mdescLeft">&#160;</td><td class="mdescRight">隐式生产者哈希表初始大小 <br /></td></tr>
+<tr class="memitem:a2af12db8c1f05382d047e1577da7a710" id="r_a2af12db8c1f05382d047e1577da7a710"><td class="memItemLeft"><a id="a2af12db8c1f05382d047e1577da7a710" name="a2af12db8c1f05382d047e1577da7a710"></a>
+static const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</b></td></tr>
+<tr class="memdesc:a2af12db8c1f05382d047e1577da7a710"><td class="mdescLeft">&#160;</td><td class="mdescRight">显式消费者轮转配额 <br /></td></tr>
+<tr class="memitem:a1b886aa672dbffb605792821632a19fe" id="r_a1b886aa672dbffb605792821632a19fe"><td class="memItemLeft"><a id="a1b886aa672dbffb605792821632a19fe" name="a1b886aa672dbffb605792821632a19fe"></a>
+static const size_t&#160;</td><td class="memItemRight"><b>MAX_SUBQUEUE_SIZE</b></td></tr>
+<tr class="memdesc:a1b886aa672dbffb605792821632a19fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个子队列的最大元素数，按块大小向上取整 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-class neforce::lock_free_queue&lt; T &gt;</div><p>无锁队列类模板 </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename Traits = lock_free_queue_traits&gt;<br />
+class neforce::lock_free_queue&lt; T, Traits &gt;</div><p>无锁队列类模板 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>元素类型</td></tr>
+    <tr><td class="paramname">T</td><td>元素类型 </td></tr>
+    <tr><td class="paramname">Traits</td><td>队列特征配置</td></tr>
   </table>
   </dd>
 </dl>
-<p>基于 per-producer SPSC 子队列架构实现的无锁队列。 每个生产者线程拥有独立的 block-based SPSC 内队列，block 通过无锁 free_list 回收利用。 支持多生产者多消费者并发 push/try_pop 操作。 </p>
+<p>基于 per-producer SPSC 子队列架构实现的多生产者多消费者无锁队列， 支持隐式生产者与显式生产者两种模式。 </p>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00073">73</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00390">390</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a1ad4fee33d192832a72c2298547238e2" name="a1ad4fee33d192832a72c2298547238e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ad4fee33d192832a72c2298547238e2">&#9670;&#160;</a></span>lock_free_queue()</h2>
+<a id="a2e9744125633a56153f59ab879cdda43" name="a2e9744125633a56153f59ab879cdda43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e9744125633a56153f59ab879cdda43">&#9670;&#160;</a></span>lock_free_queue() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::lock_free_queue </td>
+          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::lock_free_queue </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>capacity</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32&#160;*&#160;<a class="el" href="#a5efc24926d865351196cb6bf23cbe392">BLOCK_SIZE</a></span></td><td>)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>capacity</em></span><span class="paramdefsep"> = </span><span class="paramdefval">32&#160;*&#160;<a class="el" href="#a6fc8cd1d2f142a2ff4621ed15afa0e6f">BLOCK_SIZE</a></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -174,27 +272,82 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<p>预分配指定容量的 block 池，减少运行时堆分配。 容量按 BLOCK_SIZE 向上取整。 </p>
+<p>预分配指定容量的 block 池，减少运行时堆分配。实际可无分配 插入的元素数取决于生产者数量与块大小。</p>
+<dl class="section note"><dt>注解</dt><dd>非线程安全,必须在队列被其他线程使用前完成构造 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00719">719</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00453">453</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00076">BLOCK_SIZE</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00173">neforce::memory_order_relaxed</a>.</p>
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00399">BLOCK_SIZE</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00531">lock_free_queue()</a>, <a class="el" href="lock__free__queue_8hpp_source.html#l00562">operator=()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00569">swap()</a>.</p>
 
 </div>
 </div>
-<a id="ad2f8d7e56fd68ceec5e6f36445afd6a6" name="ad2f8d7e56fd68ceec5e6f36445afd6a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2f8d7e56fd68ceec5e6f36445afd6a6">&#9670;&#160;</a></span>~lock_free_queue()</h2>
+<a id="a7623a306c22b003e3c68cb3271ca878b" name="a7623a306c22b003e3c68cb3271ca878b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7623a306c22b003e3c68cb3271ca878b">&#9670;&#160;</a></span>lock_free_queue() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::~<a class="el" href="#a1ad4fee33d192832a72c2298547238e2">lock_free_queue</a> </td>
+          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::lock_free_queue </td>
+          <td>(</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>min_capacity</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>max_explicit_producers</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>max_implicit_producers</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">min_capacity</td><td>任意时刻期望可用的最小元素数 </td></tr>
+    <tr><td class="paramname">max_explicit_producers</td><td>最大并发显式生产者数 </td></tr>
+    <tr><td class="paramname">max_implicit_producers</td><td>最大并发隐式生产者数</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>根据生产者数量自动计算预分配的 block 数量。</p>
+<dl class="section note"><dt>注解</dt><dd>非线程安全，必须在队列被其他线程使用前完成构造 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00469">469</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00399">BLOCK_SIZE</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>.</p>
+
+</div>
+</div>
+<a id="aa3f333ac246a6a845f54738d20b50164" name="aa3f333ac246a6a845f54738d20b50164"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3f333ac246a6a845f54738d20b50164">&#9670;&#160;</a></span>~lock_free_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::~<a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -208,29 +361,69 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>析构函数 </p>
-<p>销毁所有生产者、哈希表、回收池中的 block 和初始 block 池。</p>
-<dl class="section warning"><dt>警告</dt><dd>析构时不能有并发操作 </dd></dl>
+<p>销毁所有生产者、隐式生产者哈希表、free list 与初始 block 池。</p>
+<dl class="section warning"><dt>警告</dt><dd>非线程安全，析构时不得有并发操作 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00732">732</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00485">485</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00173">neforce::memory_order_relaxed</a>, <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a> , 以及 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>.</p>
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>, <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a> , 以及 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>.</p>
 
 </div>
 </div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a58c91946d1a2f292c5a9f55e10ad06f8" name="a58c91946d1a2f292c5a9f55e10ad06f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58c91946d1a2f292c5a9f55e10ad06f8">&#9670;&#160;</a></span>clear()</h2>
+<a id="a7d20be764b8a41636cc6bdb41f06af7a" name="a7d20be764b8a41636cc6bdb41f06af7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d20be764b8a41636cc6bdb41f06af7a">&#9670;&#160;</a></span>lock_free_queue() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::clear </td>
+          <td class="memname"><a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::lock_free_queue </td>
+          <td>(</td>
+          <td class="paramtype">lock_free_queue&lt; T, Traits &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>被移动的队列 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>非线程安全，移动后原队列变为空队列，令牌仍有效但只能用于新队列 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00531">531</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00453">lock_free_queue()</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aeccbb20903aa640b81a66b9379d63521" name="aeccbb20903aa640b81a66b9379d63521"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeccbb20903aa640b81a66b9379d63521">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::clear </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -246,25 +439,25 @@ template&lt;typename T&gt; </div>
 <p>清空队列 </p>
 <dl class="section warning"><dt>警告</dt><dd>此方法不是线程安全的，调用者需保证无并发操作 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00867">867</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l01002">1002</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="this__thread_8hpp_source.html#l00087">neforce::this_thread::relax()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00790">try_pop()</a>.</p>
+<p class="reference">引用了 <a class="el" href="this__thread_8hpp_source.html#l00091">neforce::this_thread::relax()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00961">try_pop()</a>.</p>
 
 </div>
 </div>
-<a id="ad5a9a9d125950b922bf74014b505ece2" name="ad5a9a9d125950b922bf74014b505ece2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad5a9a9d125950b922bf74014b505ece2">&#9670;&#160;</a></span>empty()</h2>
+<a id="a7d5e2d8269aeadd51ebc64318befb395" name="a7d5e2d8269aeadd51ebc64318befb395"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d5e2d8269aeadd51ebc64318befb395">&#9670;&#160;</a></span>empty()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::empty </td>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::empty </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -281,25 +474,382 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>队列为空返回 true </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>由于并发特性，返回值可能瞬间失效 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00841">841</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00989">989</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a>.</p>
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00931">size_approx()</a>.</p>
 
 </div>
 </div>
-<a id="a275837ae20f9953448cfdb1672410595" name="a275837ae20f9953448cfdb1672410595"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a275837ae20f9953448cfdb1672410595">&#9670;&#160;</a></span>pop()</h2>
+<a id="a521419953707d810c7a63f5f3615defa" name="a521419953707d810c7a63f5f3615defa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a521419953707d810c7a63f5f3615defa">&#9670;&#160;</a></span>enqueue() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt; <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::pop </td>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，内存分配失败时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00625">625</a> 行定义.</p>
+
+</div>
+</div>
+<a id="adea6dfef9c592671584e89715cce1bd1" name="adea6dfef9c592671584e89715cce1bd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adea6dfef9c592671584e89715cce1bd1">&#9670;&#160;</a></span>enqueue() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，内存分配失败时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00633">633</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="acc20dc5022e4a512cea4ac61118538a7" name="acc20dc5022e4a512cea4ac61118538a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc20dc5022e4a512cea4ac61118538a7">&#9670;&#160;</a></span>enqueue() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，内存分配失败或隐式生产被禁用时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00600">600</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00955">push()</a>.</p>
+
+</div>
+</div>
+<a id="a1d0fd9d8d7788a2581af1113b66001f3" name="a1d0fd9d8d7788a2581af1113b66001f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d0fd9d8d7788a2581af1113b66001f3">&#9670;&#160;</a></span>enqueue() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，内存分配失败或隐式生产被禁用时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00612">612</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="ab3a142fefd3b67d51fb18d0fe0e85be2" name="ab3a142fefd3b67d51fb18d0fe0e85be2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3a142fefd3b67d51fb18d0fe0e85be2">&#9670;&#160;</a></span>enqueue_bulk() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量入队操作 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输入迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item_first</td><td>第一个元素 </td></tr>
+    <tr><td class="paramname">count</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>全部成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00661">661</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>.</p>
+
+</div>
+</div>
+<a id="a260e3512e02606ca1dab92c6670b6496" name="a260e3512e02606ca1dab92c6670b6496"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a260e3512e02606ca1dab92c6670b6496">&#9670;&#160;</a></span>enqueue_bulk() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::enqueue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量入队操作 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输入迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item_first</td><td>第一个元素 </td></tr>
+    <tr><td class="paramname">count</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>全部成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00645">645</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a>.</p>
+
+</div>
+</div>
+<a id="a3ef5248215145d5f8ba1ddf6e726c8bc" name="a3ef5248215145d5f8ba1ddf6e726c8bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ef5248215145d5f8ba1ddf6e726c8bc">&#9670;&#160;</a></span>is_lock_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::is_lock_free </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查队列底层原子变量是否为无锁 </p>
+<dl class="section return"><dt>返回</dt><dd>无锁返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00943">943</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="atomic_8hpp_source.html#l00099">neforce::atomic&lt; T &gt;::is_lock_free()</a>.</p>
+
+</div>
+</div>
+<a id="ad7ee8181581751dc58a6d37617ccde48" name="ad7ee8181581751dc58a6d37617ccde48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7ee8181581751dc58a6d37617ccde48">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a> &amp; <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a>&lt; T, Traits &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动赋值运算符 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>被移动的队列 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>非线程安全；语义为交换两个队列的内部状态 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00562">562</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00453">lock_free_queue()</a>.</p>
+
+</div>
+</div>
+<a id="aec169b319f2e70295789455d4021d870" name="aec169b319f2e70295789455d4021d870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec169b319f2e70295789455d4021d870">&#9670;&#160;</a></span>pop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt; <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::pop </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -314,26 +864,27 @@ template&lt;typename T&gt; </div>
 
 <p>阻塞出队操作 </p>
 <dl class="section return"><dt>返回</dt><dd>出队元素的 <a class="el" href="classneforce_1_1unique__ptr.html" title="独占智能指针">unique_ptr</a> </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>自旋等待，直至成功出队 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00826">826</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00974">974</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="this__thread_8hpp_source.html#l00087">neforce::this_thread::relax()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00790">try_pop()</a>.</p>
+<p class="reference">引用了 <a class="el" href="this__thread_8hpp_source.html#l00091">neforce::this_thread::relax()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00961">try_pop()</a>.</p>
 
 </div>
 </div>
-<a id="a0cf1483c2b0838090d8329250c20abef" name="a0cf1483c2b0838090d8329250c20abef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0cf1483c2b0838090d8329250c20abef">&#9670;&#160;</a></span>push()</h2>
+<a id="a89cd0b69fbb9f31a1a00283f0328984f" name="a89cd0b69fbb9f31a1a00283f0328984f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89cd0b69fbb9f31a1a00283f0328984f">&#9670;&#160;</a></span>push()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::push </td>
+          <td class="memname">void <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::push </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>new_value</em></span></td><td>)</td>
           <td></td>
@@ -353,28 +904,27 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<p>为当前线程自动创建隐式生产者。</p>
-<dl class="section note"><dt>注解</dt><dd>如果内存分配失败，入队操作会静默失败 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>内部调用 enqueue；内存分配失败时静默丢弃该元素 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00776">776</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00955">955</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00600">enqueue()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
-<a id="aec1f4b4b3201c5ca8b43deae86f1779a" name="aec1f4b4b3201c5ca8b43deae86f1779a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec1f4b4b3201c5ca8b43deae86f1779a">&#9670;&#160;</a></span>size()</h2>
+<a id="a0c26f055001aff0328d9e21d8f171be4" name="a0c26f055001aff0328d9e21d8f171be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c26f055001aff0328d9e21d8f171be4">&#9670;&#160;</a></span>size()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::size </td>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -391,25 +941,757 @@ template&lt;typename T&gt; </div>
 <dl class="section return"><dt>返回</dt><dd>元素数量的近似值 </dd></dl>
 <dl class="section note"><dt>注解</dt><dd>由于并发特性，返回值可能瞬间失效 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00855">855</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00996">996</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a>.</p>
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00931">size_approx()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00931">size_approx()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00742">try_dequeue()</a>.</p>
 
 </div>
 </div>
-<a id="a293fe7ba4a32e78dc3ad20511bd67949" name="a293fe7ba4a32e78dc3ad20511bd67949"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a293fe7ba4a32e78dc3ad20511bd67949">&#9670;&#160;</a></span>try_pop()</h2>
+<a id="aca4f6c83d893cc2ebd07ae3a01c40778" name="aca4f6c83d893cc2ebd07ae3a01c40778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca4f6c83d893cc2ebd07ae3a01c40778">&#9670;&#160;</a></span>size_approx()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T&gt; </div>
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt; <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T &gt;::try_pop </td>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::size_approx </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取队列中元素的近似数量 </p>
+<dl class="section return"><dt>返回</dt><dd>元素数量的近似值</dd></dl>
+<p>仅在队列完全稳定时精确。 </p>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00931">931</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00996">size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00989">empty()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00996">size()</a>.</p>
+
+</div>
+</div>
+<a id="ab61efad01ae3fd2350c5a8bd838a3223" name="ab61efad01ae3fd2350c5a8bd838a3223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab61efad01ae3fd2350c5a8bd838a3223">&#9670;&#160;</a></span>swap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::swap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2e9744125633a56153f59ab879cdda43">lock_free_queue</a>&lt; T, Traits &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>交换两个队列的状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>另一个队列 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>非线程安全，交换不会使令牌失效，但令牌只能与交换后的队列配合使用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00569">569</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00453">lock_free_queue()</a>.</p>
+
+</div>
+</div>
+<a id="a279906c4355dc62332f374f1bcef83e1" name="a279906c4355dc62332f374f1bcef83e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a279906c4355dc62332f374f1bcef83e1">&#9670;&#160;</a></span>try_dequeue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue </td>
+          <td>(</td>
+          <td class="paramtype">consumer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">U &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>输出类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>消费者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>出队元素写入目标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00796">796</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00411">EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>.</p>
+
+</div>
+</div>
+<a id="a66a59d3dc86dafee2ec57b8b093735dd" name="a66a59d3dc86dafee2ec57b8b093735dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66a59d3dc86dafee2ec57b8b093735dd">&#9670;&#160;</a></span>try_dequeue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue </td>
+          <td>(</td>
+          <td class="paramtype">U &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>输出类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>出队元素写入目标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00742">742</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00996">size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00961">try_pop()</a>.</p>
+
+</div>
+</div>
+<a id="a07fcc22f32bbb6cd0c909ad50326761d" name="a07fcc22f32bbb6cd0c909ad50326761d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07fcc22f32bbb6cd0c909ad50326761d">&#9670;&#160;</a></span>try_dequeue_bulk() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">consumer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输出迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>消费者令牌 </td></tr>
+    <tr><td class="paramname">item_first</td><td>输出迭代器 </td></tr>
+    <tr><td class="paramname">max</td><td>最大出队数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际出队的元素数量 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00858">858</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="lock__free__queue_8hpp_source.html#l00411">EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">neforce::max()</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>.</p>
+
+</div>
+</div>
+<a id="ac141d808959d2afc73fe5290bc5d7b04" name="ac141d808959d2afc73fe5290bc5d7b04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac141d808959d2afc73fe5290bc5d7b04">&#9670;&#160;</a></span>try_dequeue_bulk() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输出迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item_first</td><td>输出迭代器 </td></tr>
+    <tr><td class="paramname">max</td><td>最大出队数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际出队的元素数量 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00838">838</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">neforce::max()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
+
+</div>
+</div>
+<a id="aa3f3eab2c40cde83c6bc9be8da4b8e08" name="aa3f3eab2c40cde83c6bc9be8da4b8e08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3f3eab2c40cde83c6bc9be8da4b8e08">&#9670;&#160;</a></span>try_dequeue_bulk_from_producer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue_bulk_from_producer </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>producer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>max</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从指定生产者的子队列批量尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输出迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">producer</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item_first</td><td>输出迭代器 </td></tr>
+    <tr><td class="paramname">max</td><td>最大出队数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际出队的元素数量 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00921">921</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">neforce::max()</a>.</p>
+
+</div>
+</div>
+<a id="a5b83f1f7cea051c1bf514cd8f09c37a1" name="a5b83f1f7cea051c1bf514cd8f09c37a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b83f1f7cea051c1bf514cd8f09c37a1">&#9670;&#160;</a></span>try_dequeue_from_producer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue_from_producer </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>producer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">U &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从指定生产者的子队列尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>输出类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">producer</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>出队元素写入目标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00908">908</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a61a80ee741ddbd974d94c3341b256bbe" name="a61a80ee741ddbd974d94c3341b256bbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61a80ee741ddbd974d94c3341b256bbe">&#9670;&#160;</a></span>try_dequeue_non_interleaved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename U&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_dequeue_non_interleaved </td>
+          <td>(</td>
+          <td class="paramtype">U &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试出队 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">U</td><td>输出类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>出队元素写入目标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00779">779</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
+
+</div>
+</div>
+<a id="af15de1c03312315c2f70eed7ff081a4f" name="af15de1c03312315c2f70eed7ff081a4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af15de1c03312315c2f70eed7ff081a4f">&#9670;&#160;</a></span>try_enqueue() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00695">695</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7ba2888eb2dcca885cf7e72fa8eb00e8" name="a7ba2888eb2dcca885cf7e72fa8eb00e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ba2888eb2dcca885cf7e72fa8eb00e8">&#9670;&#160;</a></span>try_enqueue() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00703">703</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a1854175290a59f5f903f64c7d20019de" name="a1854175290a59f5f903f64c7d20019de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1854175290a59f5f903f64c7d20019de">&#9670;&#160;</a></span>try_enqueue() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，空间不足或隐式生产被禁用时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00670">670</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a>.</p>
+
+</div>
+</div>
+<a id="aac7b59a9718a3e1cfe09a7efcc409847" name="aac7b59a9718a3e1cfe09a7efcc409847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac7b59a9718a3e1cfe09a7efcc409847">&#9670;&#160;</a></span>try_enqueue() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>item</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配入队操作 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item</td><td>要入队的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，空间不足或隐式生产被禁用时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00682">682</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="adee2aa2a44c6c304eedc09299c161001" name="adee2aa2a44c6c304eedc09299c161001"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adee2aa2a44c6c304eedc09299c161001">&#9670;&#160;</a></span>try_enqueue_bulk() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">const producer_token_t &amp;</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配批量入队操作 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输入迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>生产者令牌 </td></tr>
+    <tr><td class="paramname">item_first</td><td>第一个元素 </td></tr>
+    <tr><td class="paramname">count</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>全部成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00731">731</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>.</p>
+
+</div>
+</div>
+<a id="a92405006174ea1e674ba8b64bc8de0f8" name="a92405006174ea1e674ba8b64bc8de0f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92405006174ea1e674ba8b64bc8de0f8">&#9670;&#160;</a></span>try_enqueue_bulk() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<div class="memtemplate">
+template&lt;typename It&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_enqueue_bulk </td>
+          <td>(</td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>item_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无分配批量入队操作 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">It</td><td>输入迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">item_first</td><td>第一个元素 </td></tr>
+    <tr><td class="paramname">count</td><td>元素数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>全部成功返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00715">715</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00408">INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</a>.</p>
+
+</div>
+</div>
+<a id="a4eb286a4ec34b82eec5517935d14a332" name="a4eb286a4ec34b82eec5517935d14a332"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb286a4ec34b82eec5517935d14a332">&#9670;&#160;</a></span>try_pop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Traits = lock_free_queue_traits&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; T &gt; <a class="el" href="classneforce_1_1lock__free__queue.html">neforce::lock_free_queue</a>&lt; T, Traits &gt;::try_pop </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -423,14 +1705,13 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>非阻塞出队操作 </p>
-<dl class="section return"><dt>返回</dt><dd>出队元素的 unique_ptr，队列为空则返回空指针</dd></dl>
-<p>使用启发式扫描生产者链表，选择元素最多的生产者优先出队。 最多扫描 3 个非空生产者。 </p>
+<dl class="section return"><dt>返回</dt><dd>出队元素的 unique_ptr，队列为空时返回空指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00790">790</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00961">961</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00742">try_dequeue()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00867">clear()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00826">pop()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l01002">clear()</a> , 以及 <a class="el" href="lock__free__queue_8hpp_source.html#l00974">pop()</a>.</p>
 
 </div>
 </div>
@@ -451,7 +1732,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1lock__free__queue.html">lock_free_queue</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

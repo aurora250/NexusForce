@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1thread__pool.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1thread__pool.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,39 +116,50 @@ $(function(){initNavTree('classneforce_1_1thread__pool.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#acdf3390238c2ca4f4f2a7c3e5966edb5">cancel_periodic_task</a>(const periodic_token &amp;token)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a53b2d4e909270dc900673f19701da667">cancel_task</a>(const shared_ptr&lt; task_info &gt; &amp;info) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a5126d26a45b134711b7463021d7c5d74">cpu_affinity</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="group___executor.html#gaa9726d3678c12da27df1a2453fc09c2f">get_executor</a>(priority_type priority=priority_type{}) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a392ca392802bd73f59cea1f4744bfffd">id_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a2fc2309785c39e9f5d201b2f30619b51">max_idle_seconds</a></td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a2f121eac4e93944cbd5ea1e5c53a7646">mode</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a75d40a5a7990975876ce03d2d443a5bb">periodic_token</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#ae74c79c0b566fa7f089c33e179b986e8">periodic_token</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a3a8a5b36a24eaba5da3ed964b2730aef">pool_mode</a> 枚举名称</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aced664dfe020b8870e41ab14e7908830">post_task</a>(priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a09fbb9af9b468bcacf8668b2daccc12f">post_task</a>(Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a00d494b5d7ab26495ccd38dc3120ef47">priority_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#ae481bc1b668cc251a8eb0b62815577ca">running</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a4cf077d1cb342abee27f84c8122ee4e8">set_mode</a>(pool_mode mode) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a7c7a6349d111d835a7f70420fa8364a3">set_steal_mode</a>(steal_strategy strategy, uint32_t steal_batch=4) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a89bde7b7fce55fd83721dd12dffd117f">set_task_threshhold</a>(size_t threshhold) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aa71babafbfd6fa8bd458f233d5deb0f5">set_thread_threshhold</a>(size_t threshhold) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aedb99ec1bd6102eb4d6a3588e053b431">start</a>(size_t init_thread_size=3)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#af161059b96d92ef28f4ff7a906c6252a">statistics</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a312122d2fbfddf3fe60bd095d5214ded">steal_strategy</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a50cfc595775ccccf3e766e98990ae9d4">stop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a2ee142b23fd7fe7407647fc9cb85517c">submit_after</a>(int64_t delay_ms, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#afbe2493d5c65f7dadd5ade8dedd179c9">submit_after</a>(int64_t delay_ms, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a81e010fc43be11e8d51eb665fbbdb2d4">submit_every</a>(int64_t interval_ms, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a316fe5971cf12b56091a85fa45b7bf0f">submit_every</a>(int64_t interval_ms, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aa15a9833652fb506cb01f8e07113838b">submit_task</a>(priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a1b2b9eae752b819105cc42a3bda89c21">submit_task</a>(Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#ada6f032c4d92f4464dba47810aca7283">task_max_threshhold</a></td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a55526c95eda35de16bf447e99788c901">set_cpu_affinity</a>(bool enable) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a4cf077d1cb342abee27f84c8122ee4e8">set_mode</a>(pool_mode mode) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a7c7a6349d111d835a7f70420fa8364a3">set_steal_mode</a>(steal_strategy strategy, uint32_t steal_batch=4) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a528eb9af8f5053c90f8a09c04dc88bbe">set_task_threshold</a>(size_t threshold) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a98dc6b346859bab9227c0dfcf94b82cb">set_task_tracking</a>(bool enable) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a99f81c883c036c4d4904ffdc43612266">set_thread_threshold</a>(size_t threshold)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a6bd543044de7ab59986fc56fa0be9f41">set_warmup_window</a>(microseconds window) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aedb99ec1bd6102eb4d6a3588e053b431">start</a>(size_t init_thread_size=3)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#af161059b96d92ef28f4ff7a906c6252a">statistics</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a312122d2fbfddf3fe60bd095d5214ded">steal_strategy</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a50cfc595775ccccf3e766e98990ae9d4">stop</a>()</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a4e975173baa10a1c410da8c86e5c01b7">submit_after</a>(milliseconds delay, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a4056985a83dffd6974a6c1b8a12df76a">submit_after</a>(int64_t delay, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aa710f1ebb7054719a90f096de2f7e028">submit_every</a>(milliseconds interval, priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a09b1d3b7f68908517d652b4ee581017a">submit_every</a>(milliseconds interval, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aa15a9833652fb506cb01f8e07113838b">submit_task</a>(priority_type priority, Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a1b2b9eae752b819105cc42a3bda89c21">submit_task</a>(Func &amp;&amp;func, Args &amp;&amp;... args)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a00d9bbafc8191f4a4140f2d4e4faf369">task_max_threshold</a></td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aa99271049a20774af1b239412f9ecd0f">task_tracking</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a312e1a7fd2fe58bbab272e524cb12022">thread_pool</a>()</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a6a776b1226de5813c9d2c0239c94a761">wait</a>(future&lt; Types &gt; &amp;&amp;... futures)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a73c2591891cd0554656ed73b17878dcb">~thread_pool</a>()</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a76d870889c08700de3b22c7642d75e22">wait_for</a>(future&lt; T &gt; &amp;result)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a22190ac78f859bfc079060289e916054">wait_for_all</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#aeaea8ddfa21ab242d7b7e57f06556a8c">warmup_window</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html#a73c2591891cd0554656ed73b17878dcb">~thread_pool</a>()</td><td class="entry"><a class="el" href="classneforce_1_1thread__pool.html">neforce::thread_pool</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: invoke.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('invoke_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('invoke_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -124,7 +145,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>template &lt;typename T, typename Tag&gt;</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>struct invoke_result_true {</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">using </span>invoke_type = Tag; </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">using </span>type = T;          </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = T;          </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">struct </span>invoke_result_false {};</div>
@@ -144,7 +165,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">static</span> invoke_result_false __test(...);</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg, Args...&gt;(0));</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg, Args...&gt;(0));</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>};</div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MemPtr, <span class="keyword">typename</span> Arg, <span class="keyword">typename</span>... Args&gt;</div>
@@ -159,7 +180,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keyword">static</span> invoke_result_false __test(...);</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg, Args...&gt;(0));</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg, Args...&gt;(0));</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>};</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MemPtr, <span class="keyword">typename</span> Arg&gt;</div>
@@ -173,7 +194,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keyword">static</span> invoke_result_false __test(...);</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg&gt;(0));</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg&gt;(0));</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>};</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MemPtr, <span class="keyword">typename</span> Arg&gt;</div>
@@ -187,7 +208,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">static</span> invoke_result_false __test(...);</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg&gt;(0));</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;MemPtr, Arg&gt;(0));</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>};</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MemPtr, <span class="keyword">typename</span> Arg&gt;</div>
@@ -197,7 +218,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="keyword">struct </span>__invoke_result_memobj&lt;Res Class::*, Arg&gt; {</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keyword">using </span>Argval = remove_cvref_t&lt;Arg&gt;;</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keyword">using </span>MemPtr = Res Class::*;</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">using </span>type = <span class="keyword">typename</span> conditional_t&lt;disjunction&lt;is_same&lt;Argval, Class&gt;, is_base_of&lt;Class, Argval&gt;&gt;::value,</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">typename</span> conditional_t&lt;disjunction&lt;is_same&lt;Argval, Class&gt;, is_base_of&lt;Class, Argval&gt;&gt;::value,</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                                        __invoke_result_memobj_ref&lt;MemPtr, Arg&gt;,</div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                                        __invoke_result_memobj_deref&lt;MemPtr, Arg&gt;&gt;::type;</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>};</div>
@@ -208,14 +229,14 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Res, <span class="keyword">typename</span> Class, <span class="keyword">typename</span> Arg, <span class="keyword">typename</span>... Args&gt;</div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="keyword">struct </span>__invoke_result_memfun&lt;Res Class::*, Arg, Args...&gt; {</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keyword">using </span>MemPtr = Res Class::*;</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keyword">using </span>type = <span class="keyword">typename</span> conditional_t&lt;is_base_of&lt;Class, remove_reference_t&lt;Arg&gt;&gt;::value,</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">typename</span> conditional_t&lt;is_base_of&lt;Class, remove_reference_t&lt;Arg&gt;&gt;::value,</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                                        __invoke_result_memfun_ref&lt;MemPtr, Arg, Args...&gt;,</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                                        __invoke_result_memfun_deref&lt;MemPtr, Arg, Args...&gt;&gt;::type;</div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>};</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="keyword">template</span> &lt;<span class="keywordtype">bool</span> IsMemObj, <span class="keywordtype">bool</span> IsMemFun, <span class="keyword">typename</span> F, <span class="keyword">typename</span>... Args&gt;</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="keyword">struct </span>__invoke_result_dispatch {</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">using </span>type = invoke_result_false;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = invoke_result_false;</div>
 <div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>};</div>
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span></div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MemPtr, <span class="keyword">typename</span> Arg&gt;</div>
@@ -237,7 +258,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keyword">static</span> invoke_result_false __test(...);</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;F, Args...&gt;(0));</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;F, Args...&gt;(0));</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>};</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span></div>
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F, <span class="keyword">typename</span>... Args&gt;</div>
@@ -278,7 +299,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span></div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Result, <span class="keyword">typename</span> Ret&gt;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="keyword">struct </span>__is_invocable_aux&lt;Result, Ret, false, <a class="code hl_typedef" href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">void_t</a>&lt;typename Result::type&gt;&gt; {</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="keyword">struct </span>__is_invocable_aux&lt;Result, Ret, false, <a class="code hl_typedef" href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">void_t</a>&lt;typename Result::<a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a>&gt;&gt; {</div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span><span class="keyword">private</span>:</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keyword">using </span>Res_t = <span class="keyword">typename</span> Result::type;</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
@@ -297,7 +318,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> __test(...);</div>
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
 <div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">using </span>type = <span class="keyword">decltype</span>(__test&lt;Ret, true&gt;(1));</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = <span class="keyword">decltype</span>(__test&lt;Ret, true&gt;(1));</div>
 <div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>};</div>
 <div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
 <div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span><span class="preprocessor">#ifdef NEFORCE_COMPILER_CLANG</span></div>
@@ -408,7 +429,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>NEFORCE_CONSTEXPR14 <span class="keyword">typename</span> inner::__invoke_result_aux&lt;Callable, Args...&gt;::type</div>
 <div class="foldopen" id="foldopen00538" data-start="{" data-end="}">
 <div class="line"><a id="l00538" name="l00538"></a><span class="lineno"><a class="line" href="group___invoke_function.html#ga29759f8537daace4b5d4ce1f006f8874">  538</a></span><a class="code hl_function" href="group___invoke_function.html#ga29759f8537daace4b5d4ce1f006f8874">invoke</a>(Callable&amp;&amp; f, Args&amp;&amp;... args) <span class="keyword">noexcept</span>(<a class="code hl_struct" href="structneforce_1_1is__nothrow__invocable.html">is_nothrow_invocable</a>&lt;Callable, Args...&gt;::value) {</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>    <span class="keyword">using </span>result = inner::__invoke_result_aux&lt;Callable, Args...&gt;;</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = inner::__invoke_result_aux&lt;Callable, Args...&gt;;</div>
 <div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    <span class="keyword">using </span>type = <span class="keyword">typename</span> result::type;</div>
 <div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    <span class="keyword">using </span>tag = <span class="keyword">typename</span> result::invoke_type;</div>
 <div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>    <span class="keywordflow">return</span> inner::__invoke_dispatch&lt;type&gt;(tag{}, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Callable&gt;</a>(f), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
@@ -438,7 +459,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>NEFORCE_CONSTEXPR14 <a class="code hl_typedef" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt;is_invocable_r&lt;Res, Callable, Args...&gt;::value, Res&gt;</div>
 <div class="foldopen" id="foldopen00579" data-start="{" data-end="}">
 <div class="line"><a id="l00579" name="l00579"></a><span class="lineno"><a class="line" href="group___invoke_function.html#ga84ed5697a595bf6e706411d16eb29d0c">  579</a></span><a class="code hl_function" href="group___invoke_function.html#ga84ed5697a595bf6e706411d16eb29d0c">invoke_r</a>(Callable&amp;&amp; f, Args&amp;&amp;... args) <span class="keyword">noexcept</span>(<a class="code hl_struct" href="structneforce_1_1is__nothrow__invocable.html">is_nothrow_invocable</a>&lt;Callable, Args...&gt;::value) {</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    <span class="keyword">using </span>result = inner::__invoke_result_aux&lt;Callable, Args...&gt;;</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    <span class="keyword">using </span><a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = inner::__invoke_result_aux&lt;Callable, Args...&gt;;</div>
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    <span class="keyword">using </span>type = <span class="keyword">typename</span> result::type;</div>
 <div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    <span class="keyword">using </span>tag = <span class="keyword">typename</span> result::invoke_type;</div>
 <div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>    <span class="keywordflow">return</span> inner::__invoke_r_dispatch&lt;type, tag, Res, Callable, Args...&gt;(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Callable&gt;</a>(f),</div>
@@ -450,7 +471,8 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FUNCTIONAL_INVOKE_HPP__</span></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
-<div class="ttc" id="agroup___compiler_detection_html_ga72e565a901bf3a6bb1d7d8ff180a9afd"><div class="ttname"><a href="group___compiler_detection.html#ga72e565a901bf3a6bb1d7d8ff180a9afd">NEFORCE_COMPILER_GCC</a></div><div class="ttdeci">#define NEFORCE_COMPILER_GCC</div><div class="ttdoc">定义使用GCC编译器编译</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00157">c++config.hpp:157</a></div></div>
+<div class="ttc" id="agroup___compiler_detection_html_ga72e565a901bf3a6bb1d7d8ff180a9afd"><div class="ttname"><a href="group___compiler_detection.html#ga72e565a901bf3a6bb1d7d8ff180a9afd">NEFORCE_COMPILER_GCC</a></div><div class="ttdeci">#define NEFORCE_COMPILER_GCC</div><div class="ttdoc">定义使用GCC编译器编译</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00223">c++config.hpp:223</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
 <div class="ttc" id="agroup___declval_tools_html_ga7071848a30be73f786711db2ae038447"><div class="ttname"><a href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">neforce::declval</a></div><div class="ttdeci">add_rvalue_reference_t&lt; T &gt; declval() noexcept</div><div class="ttdoc">获取类型的右值引用，仅用于非求值上下文</div></div>
 <div class="ttc" id="agroup___invoke_function_html_ga29759f8537daace4b5d4ce1f006f8874"><div class="ttname"><a href="group___invoke_function.html#ga29759f8537daace4b5d4ce1f006f8874">neforce::invoke</a></div><div class="ttdeci">constexpr inner::__invoke_result_aux&lt; Callable, Args... &gt;::type invoke(Callable &amp;&amp;f, Args &amp;&amp;... args) noexcept(is_nothrow_invocable&lt; Callable, Args... &gt;::value)</div><div class="ttdoc">统一调用接口</div><div class="ttdef"><b>定义</b> <a href="#l00538">invoke.hpp:538</a></div></div>
 <div class="ttc" id="agroup___invoke_function_html_ga2aa28e8abceaddb1cccbda03fd82671c"><div class="ttname"><a href="group___invoke_function.html#ga2aa28e8abceaddb1cccbda03fd82671c">neforce::is_nothrow_invocable_v</a></div><div class="ttdeci">constexpr bool is_nothrow_invocable_v</div><div class="ttdoc">is_nothrow_invocable的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00485">invoke.hpp:485</a></div></div>
@@ -460,6 +482,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___invoke_function_html_gabb0315e35fb4d3e8d3afce601d4a8718"><div class="ttname"><a href="group___invoke_function.html#gabb0315e35fb4d3e8d3afce601d4a8718">neforce::is_invocable_r_v</a></div><div class="ttdeci">constexpr bool is_invocable_r_v</div><div class="ttdoc">is_invocable_r的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00418">invoke.hpp:418</a></div></div>
 <div class="ttc" id="agroup___platform_detection_html_gafbe22ba3c6a132654e1193b1c02bfb3f"><div class="ttname"><a href="group___platform_detection.html#gafbe22ba3c6a132654e1193b1c02bfb3f">NEFORCE_PLATFORM_WINDOWS</a></div><div class="ttdeci">#define NEFORCE_PLATFORM_WINDOWS</div><div class="ttdoc">定义在Windows平台编译</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00037">c++config.hpp:37</a></div></div>
 <div class="ttc" id="agroup___remove_qualifiers_html_gaf9f0052267f49df8928e207158f4c75c"><div class="ttname"><a href="group___remove_qualifiers.html#gaf9f0052267f49df8928e207158f4c75c">neforce::remove_reference_t</a></div><div class="ttdeci">typename remove_reference&lt; T &gt;::type remove_reference_t</div><div class="ttdoc">remove_reference的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00486">type_traits.hpp:486</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="highlight_8hpp_source.html#l00032">highlight.hpp:32</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga4eaf51a67b0ec2007e0d15956d0cff65"><div class="ttname"><a href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">neforce::void_t</a></div><div class="ttdeci">void void_t</div><div class="ttdoc">将任意类型映射为void</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00092">type_traits.hpp:92</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga5a934140c1c872bb6d8ddd869e4bb3d3"><div class="ttname"><a href="group___type_traits_utilities.html#ga5a934140c1c872bb6d8ddd869e4bb3d3">neforce::bool_constant</a></div><div class="ttdeci">integral_constant&lt; bool, Value &gt; bool_constant</div><div class="ttdoc">布尔常量包装器</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00062">type_traits.hpp:62</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga92c50bf8e7847d7337041d7de81c3336"><div class="ttname"><a href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">neforce::enable_if_t</a></div><div class="ttdeci">typename enable_if&lt; Test, T &gt;::type enable_if_t</div><div class="ttdoc">enable_if的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00118">type_traits.hpp:118</a></div></div>
@@ -477,7 +500,7 @@ $(function(){initNavTree('invoke_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>functional</b></li><li class="navelem"><a href="invoke_8hpp.html">invoke.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

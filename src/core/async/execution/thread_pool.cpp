@@ -32,9 +32,9 @@ namespace {
     constexpr size_t local_batch_size = 8;
     constexpr uint32_t local_batch_depth_ratio = 16;
 
-    constexpr int64_t scaler_interval_ms = 1;
+    constexpr milliseconds scaler_interval{1};
+    constexpr milliseconds liveness_interval{200};
 
-    constexpr int64_t liveness_interval_ms = 200;
     constexpr uint32_t scaler_slack = 1;
 
     bool cpu_mask_test(const uint64_t mask, const uint32_t cpu) noexcept {
@@ -640,7 +640,7 @@ void thread_pool::arm_liveness_tick() {
         return;
     }
     if (timer_) {
-        timer_->add_task(steady_clock::now() + milliseconds(liveness_interval_ms), [this] { liveness_tick(); });
+        timer_->add_task(steady_clock::now() + liveness_interval, [this] { liveness_tick(); });
     }
 }
 
@@ -666,33 +666,33 @@ void thread_pool::liveness_tick() {
     liveness_completed_ = completed;
 
     if (has_work && is_running_.load(memory_order_acquire) && timer_) {
-        timer_->add_task(steady_clock::now() + milliseconds(liveness_interval_ms), [this] { liveness_tick(); });
+        timer_->add_task(steady_clock::now() + liveness_interval, [this] { liveness_tick(); });
     } else {
         liveness_armed_.store(false, memory_order_release);
     }
 }
 
-void thread_pool::prewarm_dispatch(const int64_t deadline_ns) {
+void thread_pool::prewarm_dispatch(const nanoseconds deadline) {
     if (!is_running_.load(memory_order_acquire)) {
         return;
     }
 
-    warm_deadline_ns_.store(deadline_ns, memory_order_release);
+    warm_deadline_.store(deadline, memory_order_release);
     wake_word_.fetch_add(1, memory_order_release);
     wake_word_.notify_one();
 }
 
 bool thread_pool::hold_warm_spin(worker_context& self) {
-    const auto deadline = warm_deadline_ns_.load(memory_order_acquire);
-    if (deadline == 0) {
+    const auto deadline = warm_deadline_.load(memory_order_acquire);
+    if (deadline.count() == 0) {
         return false;
     }
 
-    const auto now_ns = time_cast<nanoseconds>(steady_clock::now() - steady_clock::time_point{}).count();
-    if (now_ns >= deadline) {
+    const auto now = steady_clock::now_nanoseconds();
+    if (now >= deadline) {
         if (warm_owner_.load(memory_order_acquire) == static_cast<int32_t>(self.id)) {
             warm_owner_.store(-1, memory_order_release);
-            warm_deadline_ns_.store(0, memory_order_release);
+            warm_deadline_.store(0, memory_order_release);
         }
         return false;
     }
@@ -702,14 +702,14 @@ bool thread_pool::hold_warm_spin(worker_context& self) {
                                             memory_order_acquire) ||
         compare_equal(expected, self.id)) {
         while (is_running_.load(memory_order_acquire)) {
-            const auto tick = time_cast<nanoseconds>(steady_clock::now() - steady_clock::time_point{}).count();
+            const auto tick = steady_clock::now_nanoseconds();
             if (tick >= deadline) {
                 break;
             }
             this_thread::relax();
         }
         warm_owner_.store(-1, memory_order_release);
-        warm_deadline_ns_.store(0, memory_order_release);
+        warm_deadline_.store(0, memory_order_release);
         return true;
     }
 
@@ -866,7 +866,7 @@ void thread_pool::thread_function(const size_t slot_index) {
 
 void thread_pool::scaler_function() {
     while (!scaler_stop_.load(memory_order_acquire)) {
-        this_thread::sleep_for_ms(scaler_interval_ms);
+        this_thread::sleep_for(scaler_interval);
         if (scaler_stop_.load(memory_order_acquire) || !is_running_.load(memory_order_acquire)) {
             break;
         }
@@ -989,11 +989,11 @@ bool thread_pool::set_steal_mode(const steal_strategy strategy, const uint32_t s
     return true;
 }
 
-bool thread_pool::set_warmup_window(const int64_t window_us) noexcept {
+bool thread_pool::set_warmup_window(const microseconds window) noexcept {
     if (is_running_.load(memory_order_acquire)) {
         return false;
     }
-    warmup_window_us_ = window_us > 0 ? window_us : 0;
+    warmup_window_ = max(window, microseconds{0});
     return true;
 }
 
@@ -1073,7 +1073,7 @@ bool thread_pool::start(const size_t init_thread_size) {
     priority_pending_.store(0, memory_order_relaxed);
     priority_active_.store(0, memory_order_relaxed);
     wake_word_.store(0, memory_order_relaxed);
-    warm_deadline_ns_.store(0, memory_order_relaxed);
+    warm_deadline_.store(0, memory_order_relaxed);
     warm_owner_.store(-1, memory_order_relaxed);
     parked_workers_.store(0, memory_order_relaxed);
     idle_workers_.store(0, memory_order_relaxed);
@@ -1174,7 +1174,7 @@ thread_pool::pool_statistics thread_pool::stop() {
     priority_pending_.store(0, memory_order_relaxed);
     priority_active_.store(0, memory_order_relaxed);
     wake_word_.store(0, memory_order_relaxed);
-    warm_deadline_ns_.store(0, memory_order_relaxed);
+    warm_deadline_.store(0, memory_order_relaxed);
     warm_owner_.store(-1, memory_order_relaxed);
     parked_workers_.store(0, memory_order_relaxed);
     idle_workers_.store(0, memory_order_relaxed);

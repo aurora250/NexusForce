@@ -1,24 +1,23 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ssl__context" kind="class" language="C++" prot="public">
     <compoundname>neforce::ssl_context</compoundname>
     <includes refid="ssl__context_8hpp" local="no">ssl_context.hpp</includes>
-    <innerclass refid="structneforce_1_1ssl__context_1_1ctx__deleter" prot="private">neforce::ssl_context::ctx_deleter</innerclass>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1ssl__context_1a0115543ba75af59149775f8494ed0ec2" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;::SSL_CTX, ctx_deleter &gt;</type>
-        <definition>unique_ptr&lt;::SSL_CTX, ctx_deleter&gt; neforce::ssl_context::ctx_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ssl__context_1af2a50fc5b374a1fa88fbe9c44768ebc7" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; tls_context_config &gt;</type>
+        <definition>shared_ptr&lt;tls_context_config&gt; neforce::ssl_context::config_</definition>
         <argsstring></argsstring>
-        <name>ctx_</name>
-        <qualifiedname>neforce::ssl_context::ctx_</qualifiedname>
+        <name>config_</name>
+        <qualifiedname>neforce::ssl_context::config_</qualifiedname>
         <briefdescription>
-<para>OpenSSL SSL_CTX对象 </para>
+<para>TLS 上下文 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="64" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="64" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="111" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="111" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ssl__context_1afffa4cfad5f022812709e9007d17c8cc" prot="private" static="no" mutable="no">
         <type><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref></type>
@@ -33,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="65" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="65" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="112" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="112" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ssl__context_1a8f0d41c8605d2991e580a22ece537d35" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -41,7 +40,6 @@
         <argsstring></argsstring>
         <name>cert_loaded_</name>
         <qualifiedname>neforce::ssl_context::cert_loaded_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>证书是否已加载 </para>
         </briefdescription>
@@ -49,22 +47,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="66" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="66" bodyend="66"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="113" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="113" bodyend="113"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a8abcd7dd8cf4c8f6ff3cbaa84dd85fe4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type></type>
-        <definition>neforce::ssl_context::ssl_context</definition>
-        <argsstring>(ssl_method method, ssl_context *)</argsstring>
-        <name>ssl_context</name>
-        <qualifiedname>neforce::ssl_context::ssl_context</qualifiedname>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1ssl__context_1a70de3a887d6e5e76dab1011ee569c31b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class ssl_stream</definition>
+        <argsstring></argsstring>
+        <name>ssl_stream</name>
+        <qualifiedname>neforce::ssl_context::ssl_stream</qualifiedname>
         <param>
-          <type><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref></type>
-          <declname>method</declname>
-        </param>
-        <param>
-          <type>ssl_context *</type>
+          <type>ssl_stream</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -72,20 +66,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="68" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="68" bodyend="69"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="115" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="115" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1affb549bb819fdc796395a5809c80cfc1" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a873804e286f19a8808d56ad8946d2e06" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_context::ssl_context</definition>
-        <argsstring>(ssl_method method=ssl_method::TLS_SERVER)</argsstring>
+        <argsstring>(ssl_method method, none_t)</argsstring>
         <name>ssl_context</name>
         <qualifiedname>neforce::ssl_context::ssl_context</qualifiedname>
         <param>
           <type><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref></type>
           <declname>method</declname>
-          <defval><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" kindref="member">ssl_method::TLS_SERVER</ref></defval>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1none__t" kindref="compound">none_t</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="117" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a77305e021e1aed1a051de27694869292" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ssl_context::ssl_context</definition>
+        <argsstring>(ssl_method method=ssl_method::tls_server)</argsstring>
+        <name>ssl_context</name>
+        <qualifiedname>neforce::ssl_context::ssl_context</qualifiedname>
+        <param>
+          <type><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref></type>
+          <declname>method</declname>
+          <defval><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" kindref="member">ssl_method::tls_server</ref></defval>
         </param>
         <briefdescription>
 <para>构造函数 </para>
@@ -96,7 +113,7 @@
 <parametername>method</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL/TLS方法类型（默认为TLS服务器） </para>
+<para>SSL/TLS 方法类型 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -105,26 +122,29 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文创建失败时抛出</para>
+<para>SSL 上下文创建失败时抛出</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-创建SSL上下文并设置基本选项：<itemizedlist>
-<listitem><para>禁用SSLv2/SSLv3（不安全）</para>
+创建 SSL 上下文并设置：<itemizedlist>
+<listitem><para>禁用 SSLv2/SSLv3</para>
 </listitem><listitem><para>设置默认密码套件</para>
-</listitem><listitem><para>设置默认CA验证路径 </para>
+</listitem><listitem><para>客户端方法加载系统默认 CA 验证路径</para>
 </listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>客户端上下文默认信任系统根证书，服务端上下文不会自动信任系统根 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="82" column="14"/>
-        <references refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" compoundref="ssl__context_8hpp" startline="31">TLS_SERVER</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="132" column="14"/>
+        <references refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" compoundref="ssl__context_8hpp" startline="80">tls_server</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a4de5429a1d913346c434efa25b1a1895" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a1043f8cd28c3cd7f370d896922894c42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_context::~ssl_context</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>~ssl_context</name>
         <qualifiedname>neforce::ssl_context::~ssl_context</qualifiedname>
         <briefdescription>
@@ -133,7 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="84" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="134" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1aa5718e92c5ebda09bbca74ea6fa317a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -150,7 +170,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="86" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="136" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1ac424054737f25b9b6278368f3c625e93" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>ssl_context &amp;</type>
@@ -167,12 +187,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="87" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="137" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a9366106d18009283a88f080f8ce58e61" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a78fdbc9b865404a592bc1ce463aa082e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_context::ssl_context</definition>
-        <argsstring>(ssl_context &amp;&amp;other) noexcept=default</argsstring>
+        <argsstring>(ssl_context &amp;&amp;other) noexcept</argsstring>
         <name>ssl_context</name>
         <qualifiedname>neforce::ssl_context::ssl_context</qualifiedname>
         <param>
@@ -185,12 +205,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="89" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="138" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1ae2bf9d110fc7e90c35e71c786b1a14b8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1ac542c1f0c460f636d1785905949db6e8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>ssl_context &amp;</type>
         <definition>ssl_context &amp; neforce::ssl_context::operator=</definition>
-        <argsstring>(ssl_context &amp;&amp;other) noexcept=default</argsstring>
+        <argsstring>(ssl_context &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::ssl_context::operator=</qualifiedname>
         <param>
@@ -203,7 +223,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="90" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="139" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a90fe49c8229f607e762968fa684325ae" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>ssl_context</type>
+        <definition>ssl_context neforce::ssl_context::share</definition>
+        <argsstring>() const</argsstring>
+        <name>share</name>
+        <qualifiedname>neforce::ssl_context::share</qualifiedname>
+        <briefdescription>
+<para>共享底层 TLS 配置的副本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>共享同一配置的上下文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="145" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>ssl_context</type>
@@ -212,10 +250,10 @@
         <name>clone</name>
         <qualifiedname>neforce::ssl_context::clone</qualifiedname>
         <briefdescription>
-<para>克隆当前SSL上下文 </para>
+<para>克隆当前 SSL 上下文 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>新的ssl_context实例 </para>
+<para><simplesect kind="return"><para>新的 <ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> 实例 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
@@ -226,13 +264,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="note"><para>克隆的上下文与原上下文共享同一底层SSL_CTX，对任意一个的配置修改将影响所有克隆实例。 </para>
+<simplesect kind="note"><para>克隆的上下文与原上下文共享同一底层 TLS 配置 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="98" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="153" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; ssl_context &gt;</type>
@@ -259,7 +297,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="105" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="160" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1ac9707d3644008965979d84e817679269" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_context::load_certificate</definition>
+        <argsstring>(const path &amp;cert_file, const path &amp;key_file)</argsstring>
+        <name>load_certificate</name>
+        <qualifiedname>neforce::ssl_context::load_certificate</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>cert_file</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>key_file</declname>
+        </param>
+        <briefdescription>
+<para>加载 PEM 证书和私钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cert_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 证书文件路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 私钥文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>加载成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="168" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -276,7 +357,7 @@
           <declname>key_file</declname>
         </param>
         <briefdescription>
-<para>加载证书和私钥（从文件） </para>
+<para>加载 PEM 证书和私钥 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -284,7 +365,7 @@
 <parametername>cert_file</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>证书文件路径（PEM格式） </para>
+<para>证书文件路径 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -292,24 +373,24 @@
 <parametername>key_file</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>私钥文件路径（PEM格式） </para>
+<para>私钥文件路径 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>加载成功返回true</para>
+<simplesect kind="return"><para>加载成功返回 true </para>
 </simplesect>
-加载服务器或客户端的证书和对应的私钥。 会自动检查私钥是否与证书匹配。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="116" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="176" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a019d932f25f5c3b0f073c60fa99628db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a36a3e4dc3e91e252778123604bc77141" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::ssl_context::load_certificate_from_memory</definition>
+        <definition>void neforce::ssl_context::load_certificate_memory</definition>
         <argsstring>(const string &amp;cert_pem, const string &amp;key_pem)</argsstring>
-        <name>load_certificate_from_memory</name>
-        <qualifiedname>neforce::ssl_context::load_certificate_from_memory</qualifiedname>
+        <name>load_certificate_memory</name>
+        <qualifiedname>neforce::ssl_context::load_certificate_memory</qualifiedname>
         <param>
           <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
           <declname>cert_pem</declname>
@@ -319,7 +400,7 @@
           <declname>key_pem</declname>
         </param>
         <briefdescription>
-<para>加载证书和私钥（从内存） </para>
+<para>加载 PEM 证书和私钥 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -327,7 +408,7 @@
 <parametername>cert_pem</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>证书PEM数据 </para>
+<para>PEM 证书数据 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -335,7 +416,7 @@
 <parametername>key_pem</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>私钥PEM数据 </para>
+<para>PEM 私钥数据 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -352,33 +433,217 @@
 <parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>证书或密钥数据为空时抛出</para>
+<para>证书或密钥数据为空时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-从内存中的PEM数据加载证书和私钥，适用于嵌入式证书。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="127" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="185" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a761879db481e6372ab37d23b5fa3a19e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a37ba8a1406bbaab80df72e64b4aef21c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_context::add_certificate</definition>
+        <argsstring>(const path &amp;cert_file, const path &amp;key_file)</argsstring>
+        <name>add_certificate</name>
+        <qualifiedname>neforce::ssl_context::add_certificate</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>cert_file</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>key_file</declname>
+        </param>
+        <briefdescription>
+<para>加载主服务端证书或追加备用服务端证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cert_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 证书链文件路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 私钥文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>文件打开成功返回 true，任一文件打开失败返回 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书或密钥数据为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效或 PEM 解析失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>已加载主证书时作为备用凭据追加 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="196" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1aff91f14ac64bcaf553162ce51487bcf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_context::add_certificate</definition>
+        <argsstring>(const string &amp;cert_file, const string &amp;key_file)</argsstring>
+        <name>add_certificate</name>
+        <qualifiedname>neforce::ssl_context::add_certificate</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>cert_file</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key_file</declname>
+        </param>
+        <briefdescription>
+<para>加载主服务端证书或追加备用服务端证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cert_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书链文件路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key_file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>私钥文件路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>文件打开成功返回 true，任一文件打开失败返回 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书或密钥数据为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效或 PEM 解析失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>已加载主证书时作为备用凭据追加 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="207" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a188b7d6b51978f75846404250e2e56bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::add_certificate_memory</definition>
+        <argsstring>(const string &amp;cert_pem, const string &amp;key_pem)</argsstring>
+        <name>add_certificate_memory</name>
+        <qualifiedname>neforce::ssl_context::add_certificate_memory</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>cert_pem</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>key_pem</declname>
+        </param>
+        <briefdescription>
+<para>从 PEM 内存加载主服务端证书或追加备用服务端证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cert_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 证书链数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 私钥数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>证书或密钥数据为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效或 PEM 解析失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>已加载主证书时作为备用凭据追加 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="217" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a82e7156fd104f243f2ef2a3da0536a73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_context::load_verify_locations</definition>
-        <argsstring>(const string &amp;ca_file, const string &amp;ca_path=&quot;&quot;)</argsstring>
+        <argsstring>(const path &amp;ca_file, const path &amp;ca_path=path())</argsstring>
         <name>load_verify_locations</name>
         <qualifiedname>neforce::ssl_context::load_verify_locations</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
           <declname>ca_file</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
           <declname>ca_path</declname>
-          <defval>&quot;&quot;</defval>
+          <defval><ref refid="classneforce_1_1path" kindref="compound">path</ref>()</defval>
         </param>
         <briefdescription>
-<para>加载CA证书用于验证 </para>
+<para>加载 CA 证书用于验证 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -386,7 +651,7 @@
 <parametername>ca_file</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>CA证书文件路径 </para>
+<para>CA 证书文件路径 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -394,30 +659,30 @@
 <parametername>ca_path</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>CA证书目录路径（可选） </para>
+<para>CA 证书目录路径 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>加载成功返回true</para>
+<simplesect kind="return"><para>加载成功返回 true </para>
 </simplesect>
-设置用于验证对等方证书的CA证书。 可以指定单个文件或目录（目录中的证书会被自动加载）。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="138" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="225" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a78f61dbe947cfbd66913a95221220c52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a8b499551ff756c732239a760e663c8a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ssl_context::set_options</definition>
-        <argsstring>(long options)</argsstring>
+        <argsstring>(ssl_option options)</argsstring>
         <name>set_options</name>
         <qualifiedname>neforce::ssl_context::set_options</qualifiedname>
         <param>
-          <type>long</type>
+          <type><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref></type>
           <declname>options</declname>
         </param>
         <briefdescription>
-<para>设置SSL选项 </para>
+<para>设置 SSL 选项 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -425,7 +690,7 @@
 <parametername>options</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>OpenSSL SSL_OP_*标志位组合 </para>
+<para>SSL 标志位组合 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -434,24 +699,32 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空时抛出</para>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>同时禁用 TLS 1.2 与 1.3 或包含未知选项位时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置SSL上下文的选项，如禁用特定协议版本、启用特定特性等。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="147" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="233" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1aa583c6dc7e1a3ecfe8167dc52750673a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a7fb847e9b3f9cddd3888bd2a0dc50994" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ssl_context::set_verify_mode</definition>
-        <argsstring>(int mode)</argsstring>
+        <argsstring>(ssl_verify mode)</argsstring>
         <name>set_verify_mode</name>
         <qualifiedname>neforce::ssl_context::set_verify_mode</qualifiedname>
         <param>
-          <type>int</type>
+          <type><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref></type>
           <declname>mode</declname>
         </param>
         <briefdescription>
@@ -463,7 +736,7 @@
 <parametername>mode</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>OpenSSL SSL_VERIFY_*模式 </para>
+<para>SSL 模式 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -472,20 +745,23 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空时抛出</para>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指定 post_handshake 或包含未知标志位时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置对等方证书的验证模式。 常用模式：<itemizedlist>
-<listitem><para>SSL_VERIFY_NONE：不验证客户端证书</para>
-</listitem><listitem><para>SSL_VERIFY_PEER：验证客户端证书</para>
-</listitem><listitem><para>SSL_VERIFY_FAIL_IF_NO_PEER_CERT：客户端必须提供证书 </para>
-</listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="160" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="241" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -502,15 +778,15 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空时抛出</para>
+<para>SSL 上下文为空时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-服务器端使用，要求客户端必须提供有效证书。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="168" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="247" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -523,7 +799,7 @@
           <declname>ciphers</declname>
         </param>
         <briefdescription>
-<para>设置密码套件列表（TLS 1.2及以下） </para>
+<para>设置密码套件列表 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -531,7 +807,7 @@
 <parametername>ciphers</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>OpenSSL密码套件字符串 </para>
+<para>SSL 密码套件字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -544,11 +820,59 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置可用的密码套件列表，格式为OpenSSL密码套件字符串。 例如：&quot;ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384&quot; </para>
+格式如 &quot;ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384&quot; </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="178" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="256" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a413411ff218ea215adc25f144bb06335" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_groups</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;groups)</argsstring>
+        <name>set_groups</name>
+        <qualifiedname>neforce::ssl_context::set_groups</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>groups</declname>
+        </param>
+        <briefdescription>
+<para>设置密钥交换组列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>groups</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>组名称列表，按优先级排列 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文为空或设置失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>组列表为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>默认只启用 X25519 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="265" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -561,7 +885,7 @@
           <declname>ciphersuites</declname>
         </param>
         <briefdescription>
-<para>设置密码套件列表（TLS 1.3） </para>
+<para>设置密码套件列表 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -569,7 +893,7 @@
 <parametername>ciphersuites</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>OpenSSL TLS 1.3密码套件字符串 </para>
+<para>TLS 1.3 密码套件字符串 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -578,15 +902,150 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空或设置失败时抛出</para>
+<para>SSL 上下文为空或设置失败时抛出</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置TLS 1.3的密码套件列表。 例如：&quot;TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256&quot; </para>
+格式如 &quot;TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256&quot; </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="188" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="274" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a4572e8629840538ac4832e2db73c2ad1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_ocsp_stapling_responses</definition>
+        <argsstring>(const vector&lt; byte_vector &gt; &amp;responses)</argsstring>
+        <name>set_ocsp_stapling_responses</name>
+        <qualifiedname>neforce::ssl_context::set_ocsp_stapling_responses</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &gt; &amp;</type>
+          <declname>responses</declname>
+        </param>
+        <briefdescription>
+<para>设置服务端 OCSP stapling 响应列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>responses</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>按证书链索引排列的 DER 编码 OCSPResponse，索引 0 为叶子证书，空的 <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> 表示该索引不发送 stapling </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>非空响应无法通过严格解析或超出可编码长度时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>仅 TLS 1.2/1.3 握手使用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="283" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a29bb5801bd1b5d1cdddea82444ac1f56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_ocsp_response</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>set_ocsp_response</name>
+        <qualifiedname>neforce::ssl_context::set_ocsp_response</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+<para>设置叶子证书的 OCSP stapling 响应 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 编码的 OCSPResponse，为空表示清除所有 stapling 响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应无法通过严格解析或超出可编码长度时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="291" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a9485eab4cdc1c5b910815338524eb84b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::enable_ocsp_stapling</definition>
+        <argsstring>(bool enable=true)</argsstring>
+        <name>enable_ocsp_stapling</name>
+        <qualifiedname>neforce::ssl_context::enable_ocsp_stapling</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>启用客户端请求 OCSP stapling </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用，默认启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>默认关闭，开启后在 TLS 1.2/1.3 ClientHello 中携带 status_request 扩展 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="299" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -608,26 +1067,26 @@
 </parameteritem>
 </parameterlist>
 配置推荐的现代安全选项：<itemizedlist>
-<listitem><para>禁用SSLv2/SSLv3/TLSv1/TLSv1.1</para>
+<listitem><para>禁用 SSLv2/SSLv3/TLSv1/TLSv1.1</para>
 </listitem><listitem><para>优先使用服务器密码套件</para>
 </listitem><listitem><para>禁用压缩</para>
-</listitem><listitem><para>设置最小TLS版本为1.2</para>
+</listitem><listitem><para>设置最小 TLS 版本为 1.2</para>
 </listitem><listitem><para>设置安全的密码套件列表 </para>
 </listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="201" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="312" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1ab86aeef869fc4b459beb9f675c3388cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a83805370c4151a929e24c2ded1c3c728" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ssl_context::set_session_cache_size</definition>
-        <argsstring>(long size)</argsstring>
+        <argsstring>(byte_size size)</argsstring>
         <name>set_session_cache_size</name>
         <qualifiedname>neforce::ssl_context::set_session_cache_size</qualifiedname>
         <param>
-          <type>long</type>
+          <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -639,7 +1098,7 @@
 <parametername>size</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>缓存大小（会话数） </para>
+<para>缓存大小 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -648,26 +1107,113 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空时抛出</para>
+<para>SSL 上下文为空时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置SSL会话缓存的最大会话数。 会话缓存可以提高重复连接的性能。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="211" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="319" column="10"/>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a2adf0a7bda6af5c495fad79381548403" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a3644017c5d9f50b9e65c4960048414c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::enable_session_reuse</definition>
+        <argsstring>(bool enable)</argsstring>
+        <name>enable_session_reuse</name>
+        <qualifiedname>neforce::ssl_context::enable_session_reuse</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>启用会话缓存/票据复用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="326" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a9aedd2f865b7248eec597d026cc7d8a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::enable_tls12_short_connection_acceleration</definition>
+        <argsstring>(bool enable=true)</argsstring>
+        <name>enable_tls12_short_connection_acceleration</name>
+        <qualifiedname>neforce::ssl_context::enable_tls12_short_connection_acceleration</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>启用/关闭 TLS 1.2 复用短连接加速 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用，默认启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SSL 上下文为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>启用时用于 DTLS 上下文、当前版本范围不包含 TLS 1.2 或未开启会话复用时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>恢复连接不具备每连接前向安全，仅允许白名单/内部服务或已完成安全评审并接受安全降级的业务显式启用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="335" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1abf45ebcfbfd258811c8cafa9be40fe5e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::ssl_context::set_timeout</definition>
-        <argsstring>(long seconds)</argsstring>
+        <argsstring>(seconds timeout)</argsstring>
         <name>set_timeout</name>
         <qualifiedname>neforce::ssl_context::set_timeout</qualifiedname>
         <param>
-          <type>long</type>
-          <declname>seconds</declname>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>timeout</declname>
         </param>
         <briefdescription>
 <para>设置会话超时时间 </para>
@@ -675,7 +1221,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>seconds</parametername>
+<parametername>timeout</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>超时时间 </para>
@@ -687,15 +1233,16 @@
 <parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文为空时抛出</para>
+<para>SSL 上下文为空时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置SSL会话缓存中会话的超时时间。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="220" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="342" column="10"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -708,7 +1255,7 @@
           <declname>protocols</declname>
         </param>
         <briefdescription>
-<para>设置ALPN协议列表 </para>
+<para>设置 ALPN 协议列表 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -733,35 +1280,199 @@
 <parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>协议名称长度无效时抛出</para>
+<para>协议名称长度无效时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-设置应用层协议协商（ALPN）支持的协议列表。 用于在TLS握手时协商应用层协议（如HTTP/2）。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="231" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="350" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a7405a530a7289964156e18cba34cf1f4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>::SSL_CTX *</type>
-        <definition>::SSL_CTX * neforce::ssl_context::native_handle</definition>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1abd08480f5ed0919407a9234f8ebd80e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_min_version</definition>
+        <argsstring>(tls_version version)</argsstring>
+        <name>set_min_version</name>
+        <qualifiedname>neforce::ssl_context::set_min_version</qualifiedname>
+        <param>
+          <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>设置最小 TLS 版本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最小版本，仅支持 TLS 1.2/1.3 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>版本非法或与最大版本冲突时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="358" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a9895ddf8ceb788f523f6fb89da150e62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_max_version</definition>
+        <argsstring>(tls_version version)</argsstring>
+        <name>set_max_version</name>
+        <qualifiedname>neforce::ssl_context::set_max_version</qualifiedname>
+        <param>
+          <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>设置最大 TLS 版本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大版本，仅支持 TLS 1.2/1.3 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>版本非法或与最小版本冲突时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="366" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a04b2f876a140dee1332c3dcf6992b7b8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::set_verify_depth</definition>
+        <argsstring>(size_t depth)</argsstring>
+        <name>set_verify_depth</name>
+        <qualifiedname>neforce::ssl_context::set_verify_depth</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>depth</declname>
+        </param>
+        <briefdescription>
+<para>设置证书链深度上限 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>depth</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大中间证书数量，0 表示只接受信任锚直接签发的叶证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="373" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a514bd7387e8eb5f6b42ed8a31f63ce31" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+        <definition>tls_version neforce::ssl_context::min_version</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>min_version</name>
+        <qualifiedname>neforce::ssl_context::min_version</qualifiedname>
+        <briefdescription>
+<para>获取最小 TLS 版本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="378" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+        <definition>tls_version neforce::ssl_context::max_version</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>max_version</name>
+        <qualifiedname>neforce::ssl_context::max_version</qualifiedname>
+        <briefdescription>
+<para>获取最大 TLS 版本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="383" column="18"/>
+        <references refid="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac">max_version</references>
+        <referencedby refid="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac">max_version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * neforce::ssl_context::native_handle</definition>
         <argsstring>() const noexcept</argsstring>
         <name>native_handle</name>
         <qualifiedname>neforce::ssl_context::native_handle</qualifiedname>
         <briefdescription>
-<para>获取原生SSL_CTX句柄 </para>
+<para>获取内部 TLS 配置句柄 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>SSL_CTX指针 </para>
+<para><simplesect kind="return"><para>内部配置指针 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="237" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="237" bodyend="237"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="389" column="11"/>
+        <references refid="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9">native_handle</references>
+        <referencedby refid="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9">native_handle</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a8c24403d9b0d9eb0fa65b0cb09612de1" prot="public" static="no" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a8c24403d9b0d9eb0fa65b0cb09612de1" prot="public" static="no" const="yes" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_context::operator bool</definition>
         <argsstring>() const noexcept</argsstring>
@@ -771,15 +1482,15 @@
 <para>布尔转换运算符 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>上下文有效返回true </para>
+<para><simplesect kind="return"><para>上下文有效返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="243" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="243" bodyend="243"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="395" column="14"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_context::is_valid</definition>
         <argsstring>() const noexcept</argsstring>
@@ -789,15 +1500,17 @@
 <para>检查上下文是否有效 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>有效返回true </para>
+<para><simplesect kind="return"><para>有效返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="249" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="249" bodyend="249"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="401" column="11"/>
+        <references refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5">is_valid</references>
+        <referencedby refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5">is_valid</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_context::has_certificate</definition>
         <argsstring>() const noexcept</argsstring>
@@ -807,63 +1520,132 @@
 <para>检查是否已加载证书 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>已加载证书返回true </para>
+<para><simplesect kind="return"><para>已加载证书返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="255" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="255" bodyend="255"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="407" column="11"/>
+        <references refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279">has_certificate</references>
+        <referencedby refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279">has_certificate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::ssl_context::trust_store_size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>trust_store_size</name>
+        <qualifiedname>neforce::ssl_context::trust_store_size</qualifiedname>
+        <briefdescription>
+<para>获取信任库中受信任 CA 证书数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>受信任 CA 证书数量，上下文无效时返回 0 </para>
+</simplesect>
+<simplesect kind="note"><para>客户端上下文构造时默认加载系统信任库；服务端上下文默认不加载系统根 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="414" column="13"/>
+        <references refid="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3">trust_store_size</references>
+        <referencedby refid="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3">trust_store_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_context::reset</definition>
+        <argsstring>(void *ctx=nullptr) noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::ssl_context::reset</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ctx</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>重置上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被本上下文接管的内部配置句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="420" column="10"/>
+        <references refid="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d">reset</references>
+        <referencedby refid="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d">reset</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>SSL/TLS上下文管理类 </para>
+<para>SSL/TLS 上下文管理类 </para>
     </briefdescription>
     <detaileddescription>
-<para>封装OpenSSL的SSL_CTX对象，提供SSL连接的配置和管理功能。 支持证书加载、验证配置、密码套件设置等。</para>
 <para>主要功能：<itemizedlist>
-<listitem><para>SSL上下文创建和配置</para>
-</listitem><listitem><para>证书和私钥加载</para>
+<listitem><para>证书和私钥加载</para>
 </listitem><listitem><para>CA证书验证配置</para>
 </listitem><listitem><para>密码套件和协议版本设置</para>
-</listitem><listitem><para>ALPN（应用层协议协商）支持</para>
-</listitem><listitem><para>会话缓存和超时配置</para>
+</listitem><listitem><para>ALPN 支持</para>
+</listitem><listitem><para>会话缓存和超时配置 </para>
 </listitem></itemizedlist>
 </para>
-<para><simplesect kind="note"><para>上下文对象是线程安全的，可以被多个SSL连接共享。 </para>
-</simplesect>
-</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="54" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="54" bodyend="256"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" line="103" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp" bodystart="103" bodyend="421"/>
     <listofallmembers>
+      <member refid="classneforce_1_1ssl__context_1a37ba8a1406bbaab80df72e64b4aef21c" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>add_certificate</name></member>
+      <member refid="classneforce_1_1ssl__context_1aff91f14ac64bcaf553162ce51487bcf9" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>add_certificate</name></member>
+      <member refid="classneforce_1_1ssl__context_1a188b7d6b51978f75846404250e2e56bd" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>add_certificate_memory</name></member>
       <member refid="classneforce_1_1ssl__context_1a8f0d41c8605d2991e580a22ece537d35" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>cert_loaded_</name></member>
       <member refid="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>clone</name></member>
       <member refid="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>clone_shared</name></member>
-      <member refid="classneforce_1_1ssl__context_1a0115543ba75af59149775f8494ed0ec2" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1ssl__context_1af2a50fc5b374a1fa88fbe9c44768ebc7" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>config_</name></member>
+      <member refid="classneforce_1_1ssl__context_1a9485eab4cdc1c5b910815338524eb84b" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>enable_ocsp_stapling</name></member>
+      <member refid="classneforce_1_1ssl__context_1a3644017c5d9f50b9e65c4960048414c1" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>enable_session_reuse</name></member>
+      <member refid="classneforce_1_1ssl__context_1a9aedd2f865b7248eec597d026cc7d8a3" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>enable_tls12_short_connection_acceleration</name></member>
       <member refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>has_certificate</name></member>
       <member refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1ssl__context_1ac9707d3644008965979d84e817679269" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_certificate</name></member>
       <member refid="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_certificate</name></member>
-      <member refid="classneforce_1_1ssl__context_1a019d932f25f5c3b0f073c60fa99628db" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_certificate_from_memory</name></member>
-      <member refid="classneforce_1_1ssl__context_1a761879db481e6372ab37d23b5fa3a19e" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_verify_locations</name></member>
+      <member refid="classneforce_1_1ssl__context_1a36a3e4dc3e91e252778123604bc77141" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_certificate_memory</name></member>
+      <member refid="classneforce_1_1ssl__context_1a82e7156fd104f243f2ef2a3da0536a73" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>load_verify_locations</name></member>
+      <member refid="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>max_version</name></member>
       <member refid="classneforce_1_1ssl__context_1afffa4cfad5f022812709e9007d17c8cc" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>method_</name></member>
-      <member refid="classneforce_1_1ssl__context_1a7405a530a7289964156e18cba34cf1f4" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>native_handle</name></member>
+      <member refid="classneforce_1_1ssl__context_1a514bd7387e8eb5f6b42ed8a31f63ce31" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>min_version</name></member>
+      <member refid="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>native_handle</name></member>
       <member refid="classneforce_1_1ssl__context_1a8c24403d9b0d9eb0fa65b0cb09612de1" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>operator bool</name></member>
       <member refid="classneforce_1_1ssl__context_1ac424054737f25b9b6278368f3c625e93" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ssl__context_1ae2bf9d110fc7e90c35e71c786b1a14b8" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__context_1ac542c1f0c460f636d1785905949db6e8" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>operator=</name></member>
       <member refid="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>require_client_certificate</name></member>
+      <member refid="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>reset</name></member>
       <member refid="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_alpn_protos</name></member>
       <member refid="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_cipher_list</name></member>
       <member refid="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_ciphersuites</name></member>
       <member refid="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_default_options</name></member>
-      <member refid="classneforce_1_1ssl__context_1a78f61dbe947cfbd66913a95221220c52" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_options</name></member>
-      <member refid="classneforce_1_1ssl__context_1ab86aeef869fc4b459beb9f675c3388cd" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_session_cache_size</name></member>
-      <member refid="classneforce_1_1ssl__context_1a2adf0a7bda6af5c495fad79381548403" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_timeout</name></member>
-      <member refid="classneforce_1_1ssl__context_1aa583c6dc7e1a3ecfe8167dc52750673a" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_verify_mode</name></member>
-      <member refid="classneforce_1_1ssl__context_1a8abcd7dd8cf4c8f6ff3cbaa84dd85fe4" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
-      <member refid="classneforce_1_1ssl__context_1affb549bb819fdc796395a5809c80cfc1" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
+      <member refid="classneforce_1_1ssl__context_1a413411ff218ea215adc25f144bb06335" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_groups</name></member>
+      <member refid="classneforce_1_1ssl__context_1a9895ddf8ceb788f523f6fb89da150e62" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_max_version</name></member>
+      <member refid="classneforce_1_1ssl__context_1abd08480f5ed0919407a9234f8ebd80e8" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_min_version</name></member>
+      <member refid="classneforce_1_1ssl__context_1a29bb5801bd1b5d1cdddea82444ac1f56" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_ocsp_response</name></member>
+      <member refid="classneforce_1_1ssl__context_1a4572e8629840538ac4832e2db73c2ad1" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_ocsp_stapling_responses</name></member>
+      <member refid="classneforce_1_1ssl__context_1a8b499551ff756c732239a760e663c8a0" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_options</name></member>
+      <member refid="classneforce_1_1ssl__context_1a83805370c4151a929e24c2ded1c3c728" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_session_cache_size</name></member>
+      <member refid="classneforce_1_1ssl__context_1abf45ebcfbfd258811c8cafa9be40fe5e" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_timeout</name></member>
+      <member refid="classneforce_1_1ssl__context_1a04b2f876a140dee1332c3dcf6992b7b8" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_verify_depth</name></member>
+      <member refid="classneforce_1_1ssl__context_1a7fb847e9b3f9cddd3888bd2a0dc50994" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>set_verify_mode</name></member>
+      <member refid="classneforce_1_1ssl__context_1a90fe49c8229f607e762968fa684325ae" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>share</name></member>
+      <member refid="classneforce_1_1ssl__context_1a873804e286f19a8808d56ad8946d2e06" prot="private" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
+      <member refid="classneforce_1_1ssl__context_1a77305e021e1aed1a051de27694869292" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
       <member refid="classneforce_1_1ssl__context_1aa5718e92c5ebda09bbca74ea6fa317a0" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
-      <member refid="classneforce_1_1ssl__context_1a9366106d18009283a88f080f8ce58e61" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
-      <member refid="classneforce_1_1ssl__context_1a4de5429a1d913346c434efa25b1a1895" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>~ssl_context</name></member>
+      <member refid="classneforce_1_1ssl__context_1a78fdbc9b865404a592bc1ce463aa082e" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>ssl_context</name></member>
+      <member refid="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>trust_store_size</name></member>
+      <member refid="classneforce_1_1ssl__context_1a1043f8cd28c3cd7f370d896922894c42" prot="public" virt="non-virtual"><scope>neforce::ssl_context</scope><name>~ssl_context</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::worker_context结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1worker__context.html','','structneforce_1_1worker__context-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1worker__context.html','','structneforce_1_1worker__context-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('structneforce_1_1worker__context.html','','structnefor
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::worker_context结构体 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___thread_pool.html">线程池</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::worker_context结构体 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___thread.html">线程</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -101,8 +122,13 @@ $(function(){initNavTree('structneforce_1_1worker__context.html','','structnefor
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a9ede3b869f184ae3360960add5efd1c3" id="r_a9ede3b869f184ae3360960add5efd1c3"><td class="memItemLeft"><a id="a9ede3b869f184ae3360960add5efd1c3" name="a9ede3b869f184ae3360960add5efd1c3"></a>
-using&#160;</td><td class="memItemRight"><b>id_type</b> = <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>id_type</b></td></tr>
 <tr class="memdesc:a9ede3b869f184ae3360960add5efd1c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程ID类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a9acb3cb5be3e8534158563eedfd5121b" id="r_a9acb3cb5be3e8534158563eedfd5121b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9acb3cb5be3e8534158563eedfd5121b">reset</a> () noexcept</td></tr>
+<tr class="memdesc:a9acb3cb5be3e8534158563eedfd5121b"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置为可复用状态  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
@@ -110,27 +136,174 @@ Public 属性</h2></td></tr>
 <a class="el" href="classneforce_1_1local__queue.html">local_queue</a>&#160;</td><td class="memItemRight"><b>queue</b></td></tr>
 <tr class="memdesc:a188406fc526908f5c154303f8579c4b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">本地任务队列 <br /></td></tr>
 <tr class="memitem:ab484cdb6fa55a364da7f6f5069c71be3" id="r_ab484cdb6fa55a364da7f6f5069c71be3"><td class="memItemLeft"><a id="ab484cdb6fa55a364da7f6f5069c71be3" name="ab484cdb6fa55a364da7f6f5069c71be3"></a>
-<a class="el" href="#a9ede3b869f184ae3360960add5efd1c3">id_type</a>&#160;</td><td class="memItemRight"><b>id</b> {0}</td></tr>
+<a class="el" href="#a9ede3b869f184ae3360960add5efd1c3">id_type</a>&#160;</td><td class="memItemRight"><b>id</b></td></tr>
 <tr class="memdesc:ab484cdb6fa55a364da7f6f5069c71be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程ID <br /></td></tr>
 <tr class="memitem:a53be8e18071d8b9ac70cf75e3519eab0" id="r_a53be8e18071d8b9ac70cf75e3519eab0"><td class="memItemLeft"><a id="a53be8e18071d8b9ac70cf75e3519eab0" name="a53be8e18071d8b9ac70cf75e3519eab0"></a>
-<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>is_stealing</b> {false}</td></tr>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><b>is_stealing</b></td></tr>
 <tr class="memdesc:a53be8e18071d8b9ac70cf75e3519eab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否正在执行窃取操作 <br /></td></tr>
 <tr class="memitem:a7f585ac5d5861c07fddc941896b315e6" id="r_a7f585ac5d5861c07fddc941896b315e6"><td class="memItemLeft"><a id="a7f585ac5d5861c07fddc941896b315e6" name="a7f585ac5d5861c07fddc941896b315e6"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>consecutive_idle_count</b> = 0</td></tr>
+size_t&#160;</td><td class="memItemRight"><b>consecutive_idle_count</b></td></tr>
 <tr class="memdesc:a7f585ac5d5861c07fddc941896b315e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">连续空闲次数 <br /></td></tr>
 <tr class="memitem:aed43d15bf43100891ced63a4a8a21801" id="r_aed43d15bf43100891ced63a4a8a21801"><td class="memItemLeft"><a id="aed43d15bf43100891ced63a4a8a21801" name="aed43d15bf43100891ced63a4a8a21801"></a>
-<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>cpu_core</b> {0}</td></tr>
+<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>cpu_core</b></td></tr>
 <tr class="memdesc:aed43d15bf43100891ced63a4a8a21801"><td class="mdescLeft">&#160;</td><td class="mdescRight">绑定的 CPU 核心编号 <br /></td></tr>
 <tr class="memitem:ab5a4e8e3472d136cec90caf562561f0e" id="r_ab5a4e8e3472d136cec90caf562561f0e"><td class="memItemLeft"><a id="ab5a4e8e3472d136cec90caf562561f0e" name="ab5a4e8e3472d136cec90caf562561f0e"></a>
-<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>numa_node</b> {0}</td></tr>
+<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>numa_node</b></td></tr>
 <tr class="memdesc:ab5a4e8e3472d136cec90caf562561f0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">所属 NUMA 节点编号 <br /></td></tr>
+<tr class="memitem:a12c25b9dcbcdc5cd3cf39aa06aafae49" id="r_a12c25b9dcbcdc5cd3cf39aa06aafae49"><td class="memItemLeft"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a12c25b9dcbcdc5cd3cf39aa06aafae49">attached</a></td></tr>
+<tr class="memdesc:a12c25b9dcbcdc5cd3cf39aa06aafae49"><td class="mdescLeft">&#160;</td><td class="mdescRight">已注册标记  <br /></td></tr>
+<tr class="memitem:aa7645f02121b89ac5fdbcb0f02a7637c" id="r_aa7645f02121b89ac5fdbcb0f02a7637c"><td class="memItemLeft"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa7645f02121b89ac5fdbcb0f02a7637c">published_size</a></td></tr>
+<tr class="memdesc:aa7645f02121b89ac5fdbcb0f02a7637c"><td class="mdescLeft">&#160;</td><td class="mdescRight">本地队列长度发布值  <br /></td></tr>
+<tr class="memitem:a583842c1bc5cd808b295f90bd7f8bf7d" id="r_a583842c1bc5cd808b295f90bd7f8bf7d"><td class="memItemLeft"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a583842c1bc5cd808b295f90bd7f8bf7d">retire</a></td></tr>
+<tr class="memdesc:a583842c1bc5cd808b295f90bd7f8bf7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">退出请求标记  <br /></td></tr>
+<tr class="memitem:ae641ceeca29adc49c484285926685eed" id="r_ae641ceeca29adc49c484285926685eed"><td class="memItemLeft"><a id="ae641ceeca29adc49c484285926685eed" name="ae641ceeca29adc49c484285926685eed"></a>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><b>completed</b></td></tr>
+<tr class="memdesc:ae641ceeca29adc49c484285926685eed"><td class="mdescLeft">&#160;</td><td class="mdescRight">本工作线程完成的任务数 <br /></td></tr>
+<tr class="memitem:a9485dbc85cc3f73057c528c273cbccd8" id="r_a9485dbc85cc3f73057c528c273cbccd8"><td class="memItemLeft"><a id="a9485dbc85cc3f73057c528c273cbccd8" name="a9485dbc85cc3f73057c528c273cbccd8"></a>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><b>stolen</b></td></tr>
+<tr class="memdesc:a9485dbc85cc3f73057c528c273cbccd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">本工作线程成功窃取的任务数 <br /></td></tr>
+<tr class="memitem:a3fde97d24cbfabd368d8c742a7205883" id="r_a3fde97d24cbfabd368d8c742a7205883"><td class="memItemLeft"><a id="a3fde97d24cbfabd368d8c742a7205883" name="a3fde97d24cbfabd368d8c742a7205883"></a>
+<a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt; size_t &gt;&#160;</td><td class="memItemRight"><b>failed</b></td></tr>
+<tr class="memdesc:a3fde97d24cbfabd368d8c742a7205883"><td class="mdescLeft">&#160;</td><td class="mdescRight">本工作线程执行失败的任务数 <br /></td></tr>
+<tr class="memitem:ad163c10ecb6a2ffe2ca470e89a8f854e" id="r_ad163c10ecb6a2ffe2ca470e89a8f854e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad163c10ecb6a2ffe2ca470e89a8f854e">steal_signalled</a></td></tr>
+<tr class="memdesc:ad163c10ecb6a2ffe2ca470e89a8f854e"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已发布窃取唤醒信号  <br /></td></tr>
+<tr class="memitem:a2a8b100c624feeb4bef2d7940b29b8bf" id="r_a2a8b100c624feeb4bef2d7940b29b8bf"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a2a8b100c624feeb4bef2d7940b29b8bf">spin_budget</a></td></tr>
+<tr class="memdesc:a2a8b100c624feeb4bef2d7940b29b8bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">停驻前的自旋预算  <br /></td></tr>
+<tr class="memitem:a4e0c8e67d6b6e9a17a6e18fe5ac25f7a" id="r_a4e0c8e67d6b6e9a17a6e18fe5ac25f7a"><td class="memItemLeft"><a id="a4e0c8e67d6b6e9a17a6e18fe5ac25f7a" name="a4e0c8e67d6b6e9a17a6e18fe5ac25f7a"></a>
+bool&#160;</td><td class="memItemRight"><b>idle_counted</b></td></tr>
+<tr class="memdesc:a4e0c8e67d6b6e9a17a6e18fe5ac25f7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已计入"空闲轮询中"的计数 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>工作线程上下文 </p>
 <p>存储每个工作线程的本地状态信息。 </p>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00204">204</a> 行定义.</p>
-</div><hr/>该结构体的文档由以下文件生成:<ul>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00209">209</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a9acb3cb5be3e8534158563eedfd5121b" name="a9acb3cb5be3e8534158563eedfd5121b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9acb3cb5be3e8534158563eedfd5121b">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::worker_context::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重置为可复用状态 </p>
+<dl class="section warning"><dt>警告</dt><dd>仅可在确认没有窃取者持有该上下文时调用 </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">类成员变量说明</h2>
+<a id="a12c25b9dcbcdc5cd3cf39aa06aafae49" name="a12c25b9dcbcdc5cd3cf39aa06aafae49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12c25b9dcbcdc5cd3cf39aa06aafae49">&#9670;&#160;</a></span>attached</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt;bool&gt; neforce::worker_context::attached</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>已注册标记 </p>
+<dl class="section warning"><dt>警告</dt><dd>窃取者必须先读取该标记，为 false 时不得访问本上下文的其它字段 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00223">223</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa7645f02121b89ac5fdbcb0f02a7637c" name="aa7645f02121b89ac5fdbcb0f02a7637c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7645f02121b89ac5fdbcb0f02a7637c">&#9670;&#160;</a></span>published_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt;<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&gt; neforce::worker_context::published_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>本地队列长度发布值 </p>
+<dl class="section note"><dt>注解</dt><dd>由所有者维护，窃取者据此选择目标，避免触碰非候选者的缓存行 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00229">229</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a583842c1bc5cd808b295f90bd7f8bf7d" name="a583842c1bc5cd808b295f90bd7f8bf7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a583842c1bc5cd808b295f90bd7f8bf7d">&#9670;&#160;</a></span>retire</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1atomic.html">atomic</a>&lt;bool&gt; neforce::worker_context::retire</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>退出请求标记 </p>
+<dl class="section note"><dt>注解</dt><dd>缓存模式收缩线程时由伸缩线程设置 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00235">235</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2a8b100c624feeb4bef2d7940b29b8bf" name="a2a8b100c624feeb4bef2d7940b29b8bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a8b100c624feeb4bef2d7940b29b8bf">&#9670;&#160;</a></span>spin_budget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::worker_context::spin_budget</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>停驻前的自旋预算 </p>
+<dl class="section note"><dt>注解</dt><dd>取到任务时倍增、确无任务可做时减半，使繁忙期不产生唤醒系统调用、空闲时迅速停驻 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00251">251</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad163c10ecb6a2ffe2ca470e89a8f854e" name="ad163c10ecb6a2ffe2ca470e89a8f854e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad163c10ecb6a2ffe2ca470e89a8f854e">&#9670;&#160;</a></span>steal_signalled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::worker_context::steal_signalled</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>是否已发布窃取唤醒信号 </p>
+<dl class="section note"><dt>注解</dt><dd>仅由上下文所有者读写 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00245">245</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
 <li><a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -147,7 +320,7 @@ Public 属性</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1worker__context.html">worker_context</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

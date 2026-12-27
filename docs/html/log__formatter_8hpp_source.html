@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: log_formatter.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('log__formatter_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('log__formatter_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,53 +122,91 @@ $(function(){initNavTree('log__formatter_8hpp_source.html','',''); });
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html">   40</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a> {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">struct </span>part {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordtype">bool</span> <a class="code hl_struct" href="structneforce_1_1is__placeholder.html">is_placeholder</a>; </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordtype">string</span> text;         </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        part(<span class="keyword">const</span> <span class="keywordtype">bool</span> is_ph, <span class="keywordtype">string</span> t) noexcept :</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <a class="code hl_struct" href="structneforce_1_1is__placeholder.html">is_placeholder</a>(is_ph),</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        text(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(t)) {}</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        ~part() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        part(<span class="keyword">const</span> part&amp;) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        part&amp; operator=(<span class="keyword">const</span> part&amp;) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        part(part&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        part&amp; operator=(part&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    };</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">string</span> pattern_;     </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;part&gt;</a> parts_; </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> parse_pattern();</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">   71</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<span class="keywordtype">string</span> pattern);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">~log_formatter</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;&amp;) noexcept = default;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;&amp;) noexcept = default;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html#aeafc5915786bc3710283a72e8b22d7f2">   85</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#aeafc5915786bc3710283a72e8b22d7f2">format</a>(const <a class="code hl_struct" href="structneforce_1_1log__event.html">log_event</a>&amp; event);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>};</div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">   25</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">log_placeholder_kind</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02">   26</a></span>    <a class="code hl_enumvalue" href="group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02">literal</a>,  </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab">   27</a></span>    <a class="code hl_class" href="classneforce_1_1context.html">context</a>,  </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b">   28</a></span>    <a class="code hl_class" href="classneforce_1_1time.html">time</a>,     </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d">   29</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d">level</a>,    </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac">   30</a></span>    <a class="code hl_class" href="classneforce_1_1file.html">file</a>,     </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d">   31</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d">filepath</a>, </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474">   32</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474">line</a>,     </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">   33</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>,     </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2">   34</a></span>    <a class="code hl_class" href="classneforce_1_1thread.html">thread</a>,   </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297">   35</a></span>    name,     </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">   36</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a>,  </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a">   37</a></span>    <a class="code hl_enumvalue" href="group___crypto.html#gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a">unknown</a>   </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>};</div>
 </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> <span class="comment">// Logging</span></div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_LOGGING_LOG_FORMATTER_HPP__</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="};">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html">   58</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">struct </span>part {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordtype">bool</span> <a class="code hl_struct" href="structneforce_1_1is__placeholder.html">is_placeholder</a>;       </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_enumeration" href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">log_placeholder_kind</a> kind; </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordtype">string</span> <a class="code hl_enumvalue" href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1">text</a>;               </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        part(<span class="keyword">const</span> <span class="keywordtype">bool</span> is_ph, <span class="keywordtype">string</span> t, <span class="keyword">const</span> <a class="code hl_enumeration" href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">log_placeholder_kind</a> k = <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02">log_placeholder_kind::literal</a>) noexcept :</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <a class="code hl_struct" href="structneforce_1_1is__placeholder.html">is_placeholder</a>(is_ph),</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        kind(k),</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <a class="code hl_enumvalue" href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1">text</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(t)) {}</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        ~part() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        part(<span class="keyword">const</span> part&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        part&amp; operator=(<span class="keyword">const</span> part&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        part(part&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        part&amp; operator=(part&amp;&amp;) <span class="keyword">noexcept</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    };</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">string</span> pattern_;     </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;part&gt;</a> parts_; </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">void</span> parse_pattern();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">   91</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<span class="keywordtype">string</span> pattern);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">~log_formatter</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>(<a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">log_formatter</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html#a5025336ff4b8b61acaf39ee3a7c276d0">  105</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#a5025336ff4b8b61acaf39ee3a7c276d0">format</a>(const <a class="code hl_struct" href="structneforce_1_1log__event.html">log_event</a>&amp; event) const;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classneforce_1_1log__formatter.html#afc4d49bfe6931c61e0957fad960b92fe">  112</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1log__formatter.html#afc4d49bfe6931c61e0957fad960b92fe">format_to</a>(const <a class="code hl_struct" href="structneforce_1_1log__event.html">log_event</a>&amp; event, <span class="keywordtype">string</span>&amp; <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>) const;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>};</div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> <span class="comment">// Logging</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_LOGGING_LOG_FORMATTER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1file_html"><div class="ttname"><a href="classneforce_1_1file.html">neforce::file</a></div><div class="ttdoc">文件操作类</div><div class="ttdef"><b>定义</b> <a href="file_8hpp_source.html#l00036">file.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1log__formatter_html_a5025336ff4b8b61acaf39ee3a7c276d0"><div class="ttname"><a href="classneforce_1_1log__formatter.html#a5025336ff4b8b61acaf39ee3a7c276d0">neforce::log_formatter::format</a></div><div class="ttdeci">string format(const log_event &amp;event) const</div><div class="ttdoc">格式化日志事件</div></div>
 <div class="ttc" id="aclassneforce_1_1log__formatter_html_a59aa84cb6fd30cdbf6f3eb88a2520308"><div class="ttname"><a href="classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308">neforce::log_formatter::log_formatter</a></div><div class="ttdeci">log_formatter(string pattern)</div><div class="ttdoc">从模式字符串构造格式化器</div></div>
-<div class="ttc" id="aclassneforce_1_1log__formatter_html_aeafc5915786bc3710283a72e8b22d7f2"><div class="ttname"><a href="classneforce_1_1log__formatter.html#aeafc5915786bc3710283a72e8b22d7f2">neforce::log_formatter::format</a></div><div class="ttdeci">string format(const log_event &amp;event)</div><div class="ttdoc">格式化日志事件</div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="aclassneforce_1_1log__formatter_html_afc4d49bfe6931c61e0957fad960b92fe"><div class="ttname"><a href="classneforce_1_1log__formatter.html#afc4d49bfe6931c61e0957fad960b92fe">neforce::log_formatter::format_to</a></div><div class="ttdeci">void format_to(const log_event &amp;event, string &amp;result) const</div><div class="ttdoc">将日志事件格式化到已有缓冲区</div></div>
+<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00041">thread.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1time_html"><div class="ttname"><a href="classneforce_1_1time.html">neforce::time</a></div><div class="ttdoc">时间类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l00454">datetime.hpp:454</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___crypto_html_gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a"><div class="ttname"><a href="group___crypto.html#gga15a5224059e5d2d16a8fe8209c35beedaad921d60486366258809553a3db49a4a">neforce::ocsp_response_status::unknown</a></div><div class="ttdeci">@ unknown</div><div class="ttdoc">其他未知状态</div><div class="ttdef"><b>定义</b> <a href="ocsp_8hpp_source.html#l00033">ocsp.hpp:33</a></div></div>
+<div class="ttc" id="agroup___logging_html_gaa3ca4d0ed3cceac4749571e13edcd5d1"><div class="ttname"><a href="group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1">neforce::log_placeholder_kind</a></div><div class="ttdeci">log_placeholder_kind</div><div class="ttdoc">日志格式占位符类型</div><div class="ttdef"><b>定义</b> <a href="#l00025">log_formatter.hpp:25</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474">neforce::log_placeholder_kind::line</a></div><div class="ttdeci">@ line</div><div class="ttdoc">行号</div><div class="ttdef"><b>定义</b> <a href="#l00032">log_formatter.hpp:32</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d">neforce::log_placeholder_kind::filepath</a></div><div class="ttdeci">@ filepath</div><div class="ttdoc">源文件路径</div><div class="ttdef"><b>定义</b> <a href="#l00031">log_formatter.hpp:31</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">neforce::log_placeholder_kind::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">日志消息</div><div class="ttdef"><b>定义</b> <a href="#l00036">log_formatter.hpp:36</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">neforce::log_placeholder_kind::func</a></div><div class="ttdeci">@ func</div><div class="ttdoc">函数名</div><div class="ttdef"><b>定义</b> <a href="#l00033">log_formatter.hpp:33</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d">neforce::log_placeholder_kind::level</a></div><div class="ttdeci">@ level</div><div class="ttdoc">级别</div><div class="ttdef"><b>定义</b> <a href="#l00029">log_formatter.hpp:29</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02">neforce::log_placeholder_kind::literal</a></div><div class="ttdeci">@ literal</div><div class="ttdoc">字面文本</div><div class="ttdef"><b>定义</b> <a href="#l00026">log_formatter.hpp:26</a></div></div>
+<div class="ttc" id="agroup___mermaid_html_gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1">neforce::mermaid_role::text</a></div><div class="ttdeci">@ text</div><div class="ttdoc">节点文字</div><div class="ttdef"><b>定义</b> <a href="mermaid_8hpp_source.html#l00029">mermaid.hpp:29</a></div></div>
+<div class="ttc" id="agroup___regex_html_gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02"><div class="ttname"><a href="group___regex.html#gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02">neforce::regex_option::literal</a></div><div class="ttdeci">@ literal</div><div class="ttdoc">将整个模式视为字面量字符串</div><div class="ttdef"><b>定义</b> <a href="regex_8hpp_source.html#l00478">regex.hpp:478</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="alog__event_8hpp_html"><div class="ttname"><a href="log__event_8hpp.html">log_event.hpp</a></div><div class="ttdoc">日志事件定义</div></div>
 <div class="ttc" id="astructneforce_1_1is__placeholder_html"><div class="ttname"><a href="structneforce_1_1is__placeholder.html">neforce::is_placeholder</a></div><div class="ttdoc">判断是否为占位符</div><div class="ttdef"><b>定义</b> <a href="bind_8hpp_source.html#l00270">bind.hpp:270</a></div></div>
-<div class="ttc" id="astructneforce_1_1log__event_html"><div class="ttname"><a href="structneforce_1_1log__event.html">neforce::log_event</a></div><div class="ttdoc">日志事件结构体</div><div class="ttdef"><b>定义</b> <a href="log__event_8hpp_source.html#l00173">log_event.hpp:173</a></div></div>
+<div class="ttc" id="astructneforce_1_1log__event_html"><div class="ttname"><a href="structneforce_1_1log__event.html">neforce::log_event</a></div><div class="ttdoc">日志事件结构体</div><div class="ttdef"><b>定义</b> <a href="log__event_8hpp_source.html#l00182">log_event.hpp:182</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -156,7 +215,7 @@ $(function(){initNavTree('log__formatter_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>logging</b></li><li class="navelem"><a href="log__formatter_8hpp.html">log_formatter.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

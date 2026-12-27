@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1oid" kind="class" language="C++" prot="public">
+    <compoundname>neforce::oid</compoundname>
+    <includes refid="asn1_8hpp" local="no">asn1.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1oid_1ac760ddc3ceb5392b9be1940cd3b61048" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::oid::encoded_</definition>
+        <argsstring></argsstring>
+        <name>encoded_</name>
+        <qualifiedname>neforce::oid::encoded_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="239" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="239" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::oid::oid</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>oid</name>
+        <qualifiedname>neforce::oid::oid</qualifiedname>
+        <briefdescription>
+<para>构造空标识符 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="210" column="5"/>
+        <referencedby refid="classneforce_1_1oid_1a56170d7ab9fcec831d92a8e629118a42">equals</referencedby>
+        <referencedby refid="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1oid_1acc20a25954d4fdd8e8a65dfad9d3a607" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::oid::encoded</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>encoded</name>
+        <qualifiedname>neforce::oid::encoded</qualifiedname>
+        <briefdescription>
+<para>获取 DER 编码的内容字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>内容字节的非拥有视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="223" column="22"/>
+        <references refid="classneforce_1_1oid_1acc20a25954d4fdd8e8a65dfad9d3a607">encoded</references>
+        <referencedby refid="classneforce_1_1oid_1acc20a25954d4fdd8e8a65dfad9d3a607">encoded</referencedby>
+        <referencedby refid="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1oid_1a0de0b4c8aab8baa21677e18ec76f39bc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::oid::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>neforce::oid::to_string</qualifiedname>
+        <briefdescription>
+<para>格式化为点分十进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>形如 &quot;1.2.840.113549.1.1.11&quot; 的字符串，空或非法内容返回空字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="229" column="13"/>
+        <references refid="classneforce_1_1oid_1a0de0b4c8aab8baa21677e18ec76f39bc">to_string</references>
+        <referencedby refid="classneforce_1_1oid_1a0de0b4c8aab8baa21677e18ec76f39bc">to_string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1oid_1a56170d7ab9fcec831d92a8e629118a42" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::oid::equals</definition>
+        <argsstring>(const oid &amp;other) const noexcept</argsstring>
+        <name>equals</name>
+        <qualifiedname>neforce::oid::equals</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8" kindref="member">oid</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>比较两个标识符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个标识符 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>编码内容完全相同时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="236" column="11"/>
+        <references refid="classneforce_1_1oid_1a56170d7ab9fcec831d92a8e629118a42">equals</references>
+        <references refid="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8">oid</references>
+        <referencedby refid="classneforce_1_1oid_1a56170d7ab9fcec831d92a8e629118a42">equals</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8" kindref="member">oid</ref> &gt;</type>
+        <definition>static optional&lt; oid &gt; neforce::oid::parse</definition>
+        <argsstring>(const_byte_view encoded)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::oid::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>encoded</declname>
+        </param>
+        <briefdescription>
+<para>解析 DER 编码的 OID 内容 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>encoded</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已编码的 OID 内容字节，不含标签与长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功时返回标识符，空输入、连续性中断或数值溢出时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="217" column="22"/>
+        <references refid="classneforce_1_1oid_1acc20a25954d4fdd8e8a65dfad9d3a607">encoded</references>
+        <references refid="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8">oid</references>
+        <references refid="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0">parse</references>
+        <referencedby refid="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0">parse</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>对象标识符 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="205" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="205" bodyend="240"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1oid_1acc20a25954d4fdd8e8a65dfad9d3a607" prot="public" virt="non-virtual"><scope>neforce::oid</scope><name>encoded</name></member>
+      <member refid="classneforce_1_1oid_1ac760ddc3ceb5392b9be1940cd3b61048" prot="private" virt="non-virtual"><scope>neforce::oid</scope><name>encoded_</name></member>
+      <member refid="classneforce_1_1oid_1a56170d7ab9fcec831d92a8e629118a42" prot="public" virt="non-virtual"><scope>neforce::oid</scope><name>equals</name></member>
+      <member refid="classneforce_1_1oid_1a7acbd10580fdf20500e0a6ca572192a8" prot="public" virt="non-virtual"><scope>neforce::oid</scope><name>oid</name></member>
+      <member refid="classneforce_1_1oid_1a095eb17583f97a1f3afdb393215670d0" prot="public" virt="non-virtual"><scope>neforce::oid</scope><name>parse</name></member>
+      <member refid="classneforce_1_1oid_1a0de0b4c8aab8baa21677e18ec76f39bc" prot="public" virt="non-virtual"><scope>neforce::oid</scope><name>to_string</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

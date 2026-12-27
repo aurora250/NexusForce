@@ -10,6 +10,7 @@
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/sync/mutex.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <NeForce/network/ssl/ssl_context.hpp>
 #include "tls_crypto.hpp"
@@ -42,8 +43,8 @@ struct ssl_context::tls_context_config {
     bool session_reuse{true};
     bool ocsp_stapling{false};
     bool tls12_short_connection_acceleration{false};
-    long session_timeout{300};
-    long session_cache_size{4096};
+    seconds session_timeout{300};
+    byte_size session_cache_size{4_KB};
     mutex session_mutex;
     flat_unordered_map<string, shared_ptr<tls_session>> session_ids;
 };

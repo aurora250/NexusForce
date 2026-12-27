@@ -233,6 +233,15 @@ TEST(DtlsRecordTest, ReplayWindowHandlesSequenceWrapNearUint64Max) {
     EXPECT_FALSE(window.is_fresh(max_sequence - 253));
 }
 
+TEST(DtlsRecordTest, ReplayWindowTreatsHalfRangeJumpAsOld) {
+    dtls_replay_window window;
+    window.reset();
+    ASSERT_TRUE(window.accepts(0));
+    const uint64_t half_range = uint64_t{1} << 63;
+    EXPECT_FALSE(window.is_fresh(half_range));
+    EXPECT_FALSE(window.accepts(half_range));
+}
+
 TEST(DtlsReassemblerTest, ReordersFragmentsAndReassemblesMessage) {
     byte_vector body;
     for (size_t index = 0; index < 100; ++index) {
@@ -409,6 +418,16 @@ TEST(DtlsReassemblerTest, RejectsShortConflictingAndOversizedFragments) {
     EXPECT_EQ(reassembler.feed(hello_request_with_body.view()), dtls_handshake_reassembler::feed_result::invalid);
     EXPECT_EQ(reassembler.next_sequence(), 0u);
     EXPECT_FALSE(reassembler.next().has_value());
+}
+
+TEST(DtlsReassemblerTest, AcceptsKeyUpdateHandshakeTypeAtUpperBoundary) {
+    dtls_handshake_reassembler reassembler;
+    reassembler.reset();
+    const byte_vector key_update = dtls_serialize_handshake(24, 0, text_bytes("x").view());
+    EXPECT_EQ(reassembler.feed(key_update.view()), dtls_handshake_reassembler::feed_result::accepted);
+    const optional<dtls_handshake_message> message = reassembler.next();
+    ASSERT_TRUE(message.has_value());
+    EXPECT_EQ(message->type, 24);
 }
 
 TEST(DtlsRecordTest, ReplayWindowClearsAfterLargeJump) {

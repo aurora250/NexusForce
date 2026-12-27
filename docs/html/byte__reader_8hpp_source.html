@@ -1,0 +1,493 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: byte_reader.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('byte__reader_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">byte_reader.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="byte__reader_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_MEMORY_BYTE_READER_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_MEMORY_BYTE_READER_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="endian_8hpp.html">NeForce/core/memory/endian.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="memory__view_8hpp.html">NeForce/core/memory/memory_view.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="string__view_8hpp.html">NeForce/core/string/string_view.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html">   27</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1byte__reader.html#ac5167776a8965405eca577ea9ae431aa">byte_reader</a> {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> view_;   </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">size_t</span> pos_ = 0;         </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> bit_buf_ = 0;   </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">size_t</span> bits_in_buf_ = 0; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#ac5167776a8965405eca577ea9ae431aa">   38</a></span>    <a class="code hl_function" href="classneforce_1_1byte__reader.html#ac5167776a8965405eca577ea9ae431aa">byte_reader</a>() noexcept = default;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a2eacf9bbcfd91bb07b6c4c6f594028bd">   45</a></span>    <a class="code hl_function" href="classneforce_1_1byte__reader.html#ac5167776a8965405eca577ea9ae431aa">byte_reader</a>(const <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>* <a class="code hl_function" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">size</a>) noexcept :</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    view_(<a class="code hl_function" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">data</a>, <a class="code hl_function" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">size</a>) {}</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aec7962688598178e83693688fe6d71e4">   52</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aec7962688598178e83693688fe6d71e4">byte_reader</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>) noexcept :</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    view_(<a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>) {}</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">   58</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>* <a class="code hl_function" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">data</a>() const noexcept { <span class="keywordflow">return</span> view_.data(); }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">   63</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">size</a>() const noexcept { <span class="keywordflow">return</span> view_.size(); }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a9297310e28c10d475f1435b4e8963183">   68</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a9297310e28c10d475f1435b4e8963183">empty</a>() const noexcept { <span class="keywordflow">return</span> view_.empty(); }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">   73</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">position</a>() const noexcept { <span class="keywordflow">return</span> pos_; }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">   78</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() const noexcept { <span class="keywordflow">return</span> view_.size() - pos_; }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#abad8c3429153b2566a1d708072ca5566">   83</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#abad8c3429153b2566a1d708072ca5566">exhausted</a>() const noexcept { <span class="keywordflow">return</span> pos_ &gt;= view_.size(); }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">   88</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>() const noexcept { <span class="keywordflow">return</span> view_; }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a2c6a0b5f6731daef52d2acc76f2f2fb7">   93</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a2c6a0b5f6731daef52d2acc76f2f2fb7">remaining_view</a>() const noexcept {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>(view_.data() + pos_, <a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>());</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a961dd5eb984f40862c470684c78ff4cd">  101</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;byte_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a961dd5eb984f40862c470684c78ff4cd">peek_byte</a>() const noexcept {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">if</span> (pos_ &gt;= view_.size()) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span> view_[pos_];</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#ad611566620fc6259720c29bd0db98427">  112</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;byte_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#ad611566620fc6259720c29bd0db98427">read_u8</a>() noexcept {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordflow">if</span> (pos_ &gt;= view_.size()) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">return</span> view_[pos_++];</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    }</div>
+</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="foldopen" id="foldopen00123" data-start="{" data-end="}">
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#afc034acd2e9bd6760c4a40fa8fe7a901">  123</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint16_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#afc034acd2e9bd6760c4a40fa8fe7a901">read_be16</a>() noexcept {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 2) {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#a7c6a7b7e57e55d88b7dfa697f5111289">endian::read_be16</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        pos_ += 2;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    }</div>
+</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="foldopen" id="foldopen00136" data-start="{" data-end="}">
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a7b055bcf304cc770137f6956d4b87a5b">  136</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint32_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a7b055bcf304cc770137f6956d4b87a5b">read_be24</a>() noexcept {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 3) {</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#ae5e6e2edf5a4f5a7b187665266411260">endian::read_be24</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        pos_ += 3;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#ae12edd524733f968961530f9383c67c5">  149</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint32_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#ae12edd524733f968961530f9383c67c5">read_be32</a>() noexcept {</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 4) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        }</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#a9218d99f4e101d01892659f129decfce">endian::read_be32</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        pos_ += 4;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aa3916767ff4b8ba3e32644f0fa261e8d">  162</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint64_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aa3916767ff4b8ba3e32644f0fa261e8d">read_be48</a>() noexcept {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 6) {</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="structneforce_1_1endian.html#a7c6a7b7e57e55d88b7dfa697f5111289">endian::read_be16</a>(view_.data() + pos_)) &lt;&lt; 32 |</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                               <a class="code hl_function" href="structneforce_1_1endian.html#a9218d99f4e101d01892659f129decfce">endian::read_be32</a>(view_.data() + pos_ + 2);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        pos_ += 6;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
+</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="foldopen" id="foldopen00176" data-start="{" data-end="}">
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a83e55fc19495f285b638dca4424277f6">  176</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint64_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a83e55fc19495f285b638dca4424277f6">read_be64</a>() noexcept {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 8) {</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        }</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#a28100ddbbe57ff8a554707b2bba3a047">endian::read_be64</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        pos_ += 8;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aace5a3b9da07bc23a9ae64683d54045f">  189</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint16_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aace5a3b9da07bc23a9ae64683d54045f">read_le16</a>() noexcept {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 2) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#a469c2a8cd0b0daa5046a91ee0b0aeb5f">endian::read_le16</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        pos_ += 2;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
+</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#ab126f480b3d4923efd077d567ac92b0f">  202</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint32_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#ab126f480b3d4923efd077d567ac92b0f">read_le24</a>() noexcept {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 3) {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#ad3b14f092042f23841b35246c22e8bd1">endian::read_le24</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        pos_ += 3;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    }</div>
+</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span></div>
+<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a7b01ecb27e0f5e17d3ce10eda723f00b">  215</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint32_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a7b01ecb27e0f5e17d3ce10eda723f00b">read_le32</a>() noexcept {</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 4) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        }</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#a6f47f08acca23efd32c3d6c454f80b27">endian::read_le32</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        pos_ += 4;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
+</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span></div>
+<div class="foldopen" id="foldopen00228" data-start="{" data-end="}">
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a891e0e567435418feb52fdc45225b8c4">  228</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint64_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a891e0e567435418feb52fdc45225b8c4">read_le64</a>() noexcept {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; 8) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = <a class="code hl_function" href="structneforce_1_1endian.html#ad1a2570c272b9276d906f5a349dc4638">endian::read_le64</a>(view_.data() + pos_);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        pos_ += 8;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">return</span> value;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    }</div>
+</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="foldopen" id="foldopen00242" data-start="{" data-end="}">
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#acc392ae75e42fa17027cffaab8ca4d0b">  242</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;const_byte_view&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#acc392ae75e42fa17027cffaab8ca4d0b">read_bytes</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>(view_.data() + pos_, <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        pos_ += <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    }</div>
+</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span></div>
+<div class="foldopen" id="foldopen00256" data-start="{" data-end="}">
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a90cc349e9040b835ff87468469eb2b04">  256</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;string_view&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a90cc349e9040b835ff87468469eb2b04">read_string</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keyword">const</span> <span class="keyword">auto</span> bytes = <a class="code hl_function" href="classneforce_1_1byte__reader.html#acc392ae75e42fa17027cffaab8ca4d0b">read_bytes</a>(<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">if</span> (!bytes) {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(bytes-&gt;data()), bytes-&gt;size());</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    }</div>
+</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span></div>
+<div class="foldopen" id="foldopen00268" data-start="{" data-end="}">
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a93b12c981267fb86495b934cf9b0ced0">  268</a></span>    <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a93b12c981267fb86495b934cf9b0ced0">read_remaining</a>() noexcept {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>(view_.data() + pos_, <a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>());</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        pos_ = view_.size();</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    }</div>
+</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="foldopen" id="foldopen00279" data-start="{" data-end="}">
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#af0c165438a2974beb35b4db85e34c228">  279</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#af0c165438a2974beb35b4db85e34c228">skip</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        }</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        pos_ += <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    }</div>
+</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span></div>
+<div class="foldopen" id="foldopen00293" data-start="{" data-end="}">
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a85a467811f150546229327b72277a4d4">  293</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a85a467811f150546229327b72277a4d4">seek</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">position</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">position</a> &gt; view_.size()) {</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        }</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        pos_ = <a class="code hl_function" href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">position</a>;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        bit_buf_ = 0;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        bits_in_buf_ = 0;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    }</div>
+</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a02f032a573a9d3b79f28836c94eeea3a">  308</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a02f032a573a9d3b79f28836c94eeea3a">reset</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>* <a class="code hl_function" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">data</a>, <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">size</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        view_ = <a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>(<a class="code hl_function" href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">data</a>, <a class="code hl_function" href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">size</a>);</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        pos_ = 0;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        bit_buf_ = 0;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        bits_in_buf_ = 0;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    }</div>
+</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span></div>
+<div class="foldopen" id="foldopen00319" data-start="{" data-end="}">
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a4f40738a2f21bbfbd67db6376283b830">  319</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a4f40738a2f21bbfbd67db6376283b830">reset</a>(<a class="code hl_typedef" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        view_ = <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">view</a>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        pos_ = 0;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        bit_buf_ = 0;</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        bits_in_buf_ = 0;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    }</div>
+</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span></div>
+<div class="foldopen" id="foldopen00331" data-start="{" data-end="}">
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a030d52f84543ac2612f1f3e6a950bf78">  331</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint64_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a030d52f84543ac2612f1f3e6a950bf78">read_bits</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &gt; 64) {</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        }</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &gt; bits_in_buf_ &amp;&amp; <a class="code hl_function" href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">remaining</a>() &lt; (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> - bits_in_buf_ + 7) / 8) {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        }</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = 0;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        <span class="keywordflow">while</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> != 0) {</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <span class="keywordflow">if</span> (bits_in_buf_ == 0) {</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaf4e4e1ecc56e6ab3c43199049d2f743">refill_bits</a>();</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>            }</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            <span class="keyword">const</span> <span class="keyword">auto</span> take = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a><span class="keyword">&gt;</span>(<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &lt; bits_in_buf_ ? <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> : bits_in_buf_);</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = *<a class="code hl_function" href="classneforce_1_1byte__reader.html#a6ea40493afeb431590c94570e8e7b12e">peek_bits</a>(take);</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            <span class="keywordflow">if</span> (take &lt; 64U) {</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = (result &lt;&lt; static_cast&lt;unsigned&gt;(take)) | <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            bits_in_buf_ -= take;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> -= take;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    }</div>
+</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span></div>
+<div class="foldopen" id="foldopen00361" data-start="{" data-end="}">
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a6ea40493afeb431590c94570e8e7b12e">  361</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;uint64_t&gt;</a> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a6ea40493afeb431590c94570e8e7b12e">peek_bits</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> == 0) {</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>            <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>{0};</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        }</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &gt; 64 || bits_in_buf_ &lt; <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) {</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <span class="keyword">const</span> <span class="keywordtype">unsigned</span> shift = 64U - <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span><span class="keyword">&gt;</span>(<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>);</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> mask = <a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;uint64_t&gt;::max</a>() &gt;&gt; shift;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        <span class="keywordflow">return</span> (bit_buf_ &gt;&gt; (bits_in_buf_ - <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>)) &amp; mask;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    }</div>
+</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span></div>
+<div class="foldopen" id="foldopen00377" data-start="{" data-end="}">
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a32f49c9c7e744b652d2fe35e523f189f">  377</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a32f49c9c7e744b652d2fe35e523f189f">skip_bits</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> &lt;= bits_in_buf_) {</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>            bits_in_buf_ -= <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>;</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>            bits_in_buf_ = 0;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        }</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    }</div>
+</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span></div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#a313ed9b383bd3412b40fd4fef93c31de">  389</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#a313ed9b383bd3412b40fd4fef93c31de">bits_remaining</a>() const noexcept { <span class="keywordflow">return</span> bits_in_buf_; }</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span></div>
+<div class="foldopen" id="foldopen00395" data-start="{" data-end="}">
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno"><a class="line" href="classneforce_1_1byte__reader.html#aaf4e4e1ecc56e6ab3c43199049d2f743">  395</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1byte__reader.html#aaf4e4e1ecc56e6ab3c43199049d2f743">refill_bits</a>() noexcept {</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classneforce_1_1byte__reader.html#abad8c3429153b2566a1d708072ca5566">exhausted</a>() || bits_in_buf_ &gt; 56) {</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        }</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        bit_buf_ = (bit_buf_ &lt;&lt; 8) | view_[pos_++];</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        bits_in_buf_ += 8;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    }</div>
+</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>};</div>
+</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span> <span class="comment">// ByteReader</span></div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span> </div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_MEMORY_BYTE_READER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a02f032a573a9d3b79f28836c94eeea3a"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a02f032a573a9d3b79f28836c94eeea3a">neforce::byte_reader::reset</a></div><div class="ttdeci">void reset(const byte_t *data, size_t size) noexcept</div><div class="ttdoc">重置读取器到新的缓冲区</div><div class="ttdef"><b>定义</b> <a href="#l00308">byte_reader.hpp:308</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a030d52f84543ac2612f1f3e6a950bf78"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a030d52f84543ac2612f1f3e6a950bf78">neforce::byte_reader::read_bits</a></div><div class="ttdeci">optional&lt; uint64_t &gt; read_bits(uint8_t count) noexcept</div><div class="ttdoc">读取指定位数</div><div class="ttdef"><b>定义</b> <a href="#l00331">byte_reader.hpp:331</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a2c6a0b5f6731daef52d2acc76f2f2fb7"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a2c6a0b5f6731daef52d2acc76f2f2fb7">neforce::byte_reader::remaining_view</a></div><div class="ttdeci">const_byte_view remaining_view() const noexcept</div><div class="ttdoc">尚未读取的字节视图</div><div class="ttdef"><b>定义</b> <a href="#l00093">byte_reader.hpp:93</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a313ed9b383bd3412b40fd4fef93c31de"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a313ed9b383bd3412b40fd4fef93c31de">neforce::byte_reader::bits_remaining</a></div><div class="ttdeci">size_t bits_remaining() const noexcept</div><div class="ttdoc">位缓冲区中剩余的可读位数</div><div class="ttdef"><b>定义</b> <a href="#l00389">byte_reader.hpp:389</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a32f49c9c7e744b652d2fe35e523f189f"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a32f49c9c7e744b652d2fe35e523f189f">neforce::byte_reader::skip_bits</a></div><div class="ttdeci">void skip_bits(uint8_t count) noexcept</div><div class="ttdoc">跳过指定位数</div><div class="ttdef"><b>定义</b> <a href="#l00377">byte_reader.hpp:377</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a4f40738a2f21bbfbd67db6376283b830"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a4f40738a2f21bbfbd67db6376283b830">neforce::byte_reader::reset</a></div><div class="ttdeci">void reset(const_byte_view view) noexcept</div><div class="ttdoc">重置读取器到新的字节视图</div><div class="ttdef"><b>定义</b> <a href="#l00319">byte_reader.hpp:319</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a6ea40493afeb431590c94570e8e7b12e"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a6ea40493afeb431590c94570e8e7b12e">neforce::byte_reader::peek_bits</a></div><div class="ttdeci">optional&lt; uint64_t &gt; peek_bits(uint8_t count) const noexcept</div><div class="ttdoc">预读指定位数而不消费</div><div class="ttdef"><b>定义</b> <a href="#l00361">byte_reader.hpp:361</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a6f85cd696aa7157c1a6b6d173c9f9848"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a6f85cd696aa7157c1a6b6d173c9f9848">neforce::byte_reader::data</a></div><div class="ttdeci">const byte_t * data() const noexcept</div><div class="ttdoc">底层缓冲区指针</div><div class="ttdef"><b>定义</b> <a href="#l00058">byte_reader.hpp:58</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a7b01ecb27e0f5e17d3ce10eda723f00b"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a7b01ecb27e0f5e17d3ce10eda723f00b">neforce::byte_reader::read_le32</a></div><div class="ttdeci">optional&lt; uint32_t &gt; read_le32() noexcept</div><div class="ttdoc">读取小端序 32 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00215">byte_reader.hpp:215</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a7b055bcf304cc770137f6956d4b87a5b"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a7b055bcf304cc770137f6956d4b87a5b">neforce::byte_reader::read_be24</a></div><div class="ttdeci">optional&lt; uint32_t &gt; read_be24() noexcept</div><div class="ttdoc">读取大端序 24 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00136">byte_reader.hpp:136</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a83e55fc19495f285b638dca4424277f6"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a83e55fc19495f285b638dca4424277f6">neforce::byte_reader::read_be64</a></div><div class="ttdeci">optional&lt; uint64_t &gt; read_be64() noexcept</div><div class="ttdoc">读取大端序 64 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00176">byte_reader.hpp:176</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a85a467811f150546229327b72277a4d4"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a85a467811f150546229327b72277a4d4">neforce::byte_reader::seek</a></div><div class="ttdeci">bool seek(size_t position) noexcept</div><div class="ttdoc">定位到指定绝对位置</div><div class="ttdef"><b>定义</b> <a href="#l00293">byte_reader.hpp:293</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a891e0e567435418feb52fdc45225b8c4"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a891e0e567435418feb52fdc45225b8c4">neforce::byte_reader::read_le64</a></div><div class="ttdeci">optional&lt; uint64_t &gt; read_le64() noexcept</div><div class="ttdoc">读取小端序 64 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00228">byte_reader.hpp:228</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a90cc349e9040b835ff87468469eb2b04"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a90cc349e9040b835ff87468469eb2b04">neforce::byte_reader::read_string</a></div><div class="ttdeci">optional&lt; string_view &gt; read_string(size_t count) noexcept</div><div class="ttdoc">读取指定长度的字符串</div><div class="ttdef"><b>定义</b> <a href="#l00256">byte_reader.hpp:256</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a9297310e28c10d475f1435b4e8963183"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a9297310e28c10d475f1435b4e8963183">neforce::byte_reader::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">底层缓冲区是否为空</div><div class="ttdef"><b>定义</b> <a href="#l00068">byte_reader.hpp:68</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a93b12c981267fb86495b934cf9b0ced0"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a93b12c981267fb86495b934cf9b0ced0">neforce::byte_reader::read_remaining</a></div><div class="ttdeci">const_byte_view read_remaining() noexcept</div><div class="ttdoc">读取剩余全部字节</div><div class="ttdef"><b>定义</b> <a href="#l00268">byte_reader.hpp:268</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_a961dd5eb984f40862c470684c78ff4cd"><div class="ttname"><a href="classneforce_1_1byte__reader.html#a961dd5eb984f40862c470684c78ff4cd">neforce::byte_reader::peek_byte</a></div><div class="ttdeci">optional&lt; byte_t &gt; peek_byte() const noexcept</div><div class="ttdoc">查看当前字节而不消费</div><div class="ttdef"><b>定义</b> <a href="#l00101">byte_reader.hpp:101</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aa3916767ff4b8ba3e32644f0fa261e8d"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aa3916767ff4b8ba3e32644f0fa261e8d">neforce::byte_reader::read_be48</a></div><div class="ttdeci">optional&lt; uint64_t &gt; read_be48() noexcept</div><div class="ttdoc">读取大端序 48 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00162">byte_reader.hpp:162</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aaa1227ac22034ccc1a6c5bd67bc64ee2"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aaa1227ac22034ccc1a6c5bd67bc64ee2">neforce::byte_reader::view</a></div><div class="ttdeci">const_byte_view view() const noexcept</div><div class="ttdoc">完整字节视图</div><div class="ttdef"><b>定义</b> <a href="#l00088">byte_reader.hpp:88</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aace5a3b9da07bc23a9ae64683d54045f"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aace5a3b9da07bc23a9ae64683d54045f">neforce::byte_reader::read_le16</a></div><div class="ttdeci">optional&lt; uint16_t &gt; read_le16() noexcept</div><div class="ttdoc">读取小端序 16 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00189">byte_reader.hpp:189</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aaf4e4e1ecc56e6ab3c43199049d2f743"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aaf4e4e1ecc56e6ab3c43199049d2f743">neforce::byte_reader::refill_bits</a></div><div class="ttdeci">bool refill_bits() noexcept</div><div class="ttdoc">从字节缓冲区中补充一个字节到位缓冲区</div><div class="ttdef"><b>定义</b> <a href="#l00395">byte_reader.hpp:395</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_ab126f480b3d4923efd077d567ac92b0f"><div class="ttname"><a href="classneforce_1_1byte__reader.html#ab126f480b3d4923efd077d567ac92b0f">neforce::byte_reader::read_le24</a></div><div class="ttdeci">optional&lt; uint32_t &gt; read_le24() noexcept</div><div class="ttdoc">读取小端序 24 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00202">byte_reader.hpp:202</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_abad8c3429153b2566a1d708072ca5566"><div class="ttname"><a href="classneforce_1_1byte__reader.html#abad8c3429153b2566a1d708072ca5566">neforce::byte_reader::exhausted</a></div><div class="ttdeci">bool exhausted() const noexcept</div><div class="ttdoc">是否已读完所有数据</div><div class="ttdef"><b>定义</b> <a href="#l00083">byte_reader.hpp:83</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_ac5167776a8965405eca577ea9ae431aa"><div class="ttname"><a href="classneforce_1_1byte__reader.html#ac5167776a8965405eca577ea9ae431aa">neforce::byte_reader::byte_reader</a></div><div class="ttdeci">byte_reader() noexcept=default</div><div class="ttdoc">构造空读取器</div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_acc392ae75e42fa17027cffaab8ca4d0b"><div class="ttname"><a href="classneforce_1_1byte__reader.html#acc392ae75e42fa17027cffaab8ca4d0b">neforce::byte_reader::read_bytes</a></div><div class="ttdeci">optional&lt; const_byte_view &gt; read_bytes(size_t count) noexcept</div><div class="ttdoc">读取指定长度的字节块</div><div class="ttdef"><b>定义</b> <a href="#l00242">byte_reader.hpp:242</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_ad611566620fc6259720c29bd0db98427"><div class="ttname"><a href="classneforce_1_1byte__reader.html#ad611566620fc6259720c29bd0db98427">neforce::byte_reader::read_u8</a></div><div class="ttdeci">optional&lt; byte_t &gt; read_u8() noexcept</div><div class="ttdoc">读取一个字节</div><div class="ttdef"><b>定义</b> <a href="#l00112">byte_reader.hpp:112</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_ae12edd524733f968961530f9383c67c5"><div class="ttname"><a href="classneforce_1_1byte__reader.html#ae12edd524733f968961530f9383c67c5">neforce::byte_reader::read_be32</a></div><div class="ttdeci">optional&lt; uint32_t &gt; read_be32() noexcept</div><div class="ttdoc">读取大端序 32 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00149">byte_reader.hpp:149</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_ae47f94e35d22e52b93955c9f0cb84bf7"><div class="ttname"><a href="classneforce_1_1byte__reader.html#ae47f94e35d22e52b93955c9f0cb84bf7">neforce::byte_reader::remaining</a></div><div class="ttdeci">size_t remaining() const noexcept</div><div class="ttdoc">剩余可读字节数</div><div class="ttdef"><b>定义</b> <a href="#l00078">byte_reader.hpp:78</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aec7962688598178e83693688fe6d71e4"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aec7962688598178e83693688fe6d71e4">neforce::byte_reader::byte_reader</a></div><div class="ttdeci">byte_reader(const_byte_view view) noexcept</div><div class="ttdoc">从字节视图构造</div><div class="ttdef"><b>定义</b> <a href="#l00052">byte_reader.hpp:52</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_af0c165438a2974beb35b4db85e34c228"><div class="ttname"><a href="classneforce_1_1byte__reader.html#af0c165438a2974beb35b4db85e34c228">neforce::byte_reader::skip</a></div><div class="ttdeci">bool skip(size_t count) noexcept</div><div class="ttdoc">跳过指定数量的字节</div><div class="ttdef"><b>定义</b> <a href="#l00279">byte_reader.hpp:279</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_af2c6a96f32f55e7f6ac46e0a0c121511"><div class="ttname"><a href="classneforce_1_1byte__reader.html#af2c6a96f32f55e7f6ac46e0a0c121511">neforce::byte_reader::position</a></div><div class="ttdeci">size_t position() const noexcept</div><div class="ttdoc">当前读取位置</div><div class="ttdef"><b>定义</b> <a href="#l00073">byte_reader.hpp:73</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_afc034acd2e9bd6760c4a40fa8fe7a901"><div class="ttname"><a href="classneforce_1_1byte__reader.html#afc034acd2e9bd6760c4a40fa8fe7a901">neforce::byte_reader::read_be16</a></div><div class="ttdeci">optional&lt; uint16_t &gt; read_be16() noexcept</div><div class="ttdoc">读取大端序 16 位无符号整数</div><div class="ttdef"><b>定义</b> <a href="#l00123">byte_reader.hpp:123</a></div></div>
+<div class="ttc" id="aclassneforce_1_1byte__reader_html_aff98ea8a6e6e334e6b1f2c4a4aac270e"><div class="ttname"><a href="classneforce_1_1byte__reader.html#aff98ea8a6e6e334e6b1f2c4a4aac270e">neforce::byte_reader::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">底层缓冲区总大小</div><div class="ttdef"><b>定义</b> <a href="#l00063">byte_reader.hpp:63</a></div></div>
+<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00155">numeric_traits.hpp:155</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aendian_8hpp_html"><div class="ttname"><a href="endian_8hpp.html">endian.hpp</a></div><div class="ttdoc">端序转换工具</div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___iterator_operation_html_gaec610c752e80ab2196ab3377eb84e06b"><div class="ttname"><a href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">neforce::next</a></div><div class="ttdeci">constexpr Iterator next(Iterator iter, iter_difference_t&lt; Iterator &gt; n=1)</div><div class="ttdoc">获取迭代器的后一个位置</div><div class="ttdef"><b>定义</b> <a href="iterator_8hpp_source.html#l00157">iterator.hpp:157</a></div></div>
+<div class="ttc" id="agroup___memory_view_html_gacb67d3d4fb8c72b8b3ab8fc0583206b2"><div class="ttname"><a href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">neforce::const_byte_view</a></div><div class="ttdeci">memory_view&lt; const byte_t &gt; const_byte_view</div><div class="ttdoc">常量字节视图类型别名</div><div class="ttdef"><b>定义</b> <a href="memory__view_8hpp_source.html#l00473">memory_view.hpp:473</a></div></div>
+<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00074">none.hpp:74</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="amemory__view_8hpp_html"><div class="ttname"><a href="memory__view_8hpp.html">memory_view.hpp</a></div><div class="ttdoc">内存视图容器</div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="astring__view_8hpp_html"><div class="ttname"><a href="string__view_8hpp.html">string_view.hpp</a></div><div class="ttdoc">字符串视图类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_a28100ddbbe57ff8a554707b2bba3a047"><div class="ttname"><a href="structneforce_1_1endian.html#a28100ddbbe57ff8a554707b2bba3a047">neforce::endian::read_be64</a></div><div class="ttdeci">static constexpr uint64_t read_be64(const byte_t *data) noexcept</div><div class="ttdoc">读取64位大端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00310">endian.hpp:310</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_a469c2a8cd0b0daa5046a91ee0b0aeb5f"><div class="ttname"><a href="structneforce_1_1endian.html#a469c2a8cd0b0daa5046a91ee0b0aeb5f">neforce::endian::read_le16</a></div><div class="ttdeci">static constexpr uint16_t read_le16(const byte_t *data) noexcept</div><div class="ttdoc">读取16位小端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00240">endian.hpp:240</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_a6f47f08acca23efd32c3d6c454f80b27"><div class="ttname"><a href="structneforce_1_1endian.html#a6f47f08acca23efd32c3d6c454f80b27">neforce::endian::read_le32</a></div><div class="ttdeci">static constexpr uint32_t read_le32(const byte_t *data) noexcept</div><div class="ttdoc">读取32位小端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00259">endian.hpp:259</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_a7c6a7b7e57e55d88b7dfa697f5111289"><div class="ttname"><a href="structneforce_1_1endian.html#a7c6a7b7e57e55d88b7dfa697f5111289">neforce::endian::read_be16</a></div><div class="ttdeci">static constexpr uint16_t read_be16(const byte_t *data) noexcept</div><div class="ttdoc">读取16位大端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00281">endian.hpp:281</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_a9218d99f4e101d01892659f129decfce"><div class="ttname"><a href="structneforce_1_1endian.html#a9218d99f4e101d01892659f129decfce">neforce::endian::read_be32</a></div><div class="ttdeci">static constexpr uint32_t read_be32(const byte_t *data) noexcept</div><div class="ttdoc">读取32位大端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00300">endian.hpp:300</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_ad1a2570c272b9276d906f5a349dc4638"><div class="ttname"><a href="structneforce_1_1endian.html#ad1a2570c272b9276d906f5a349dc4638">neforce::endian::read_le64</a></div><div class="ttdeci">static constexpr uint64_t read_le64(const byte_t *data) noexcept</div><div class="ttdoc">读取64位小端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00269">endian.hpp:269</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_ad3b14f092042f23841b35246c22e8bd1"><div class="ttname"><a href="structneforce_1_1endian.html#ad3b14f092042f23841b35246c22e8bd1">neforce::endian::read_le24</a></div><div class="ttdeci">static constexpr uint32_t read_le24(const byte_t *data) noexcept</div><div class="ttdoc">读取24位小端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00249">endian.hpp:249</a></div></div>
+<div class="ttc" id="astructneforce_1_1endian_html_ae5e6e2edf5a4f5a7b187665266411260"><div class="ttname"><a href="structneforce_1_1endian.html#ae5e6e2edf5a4f5a7b187665266411260">neforce::endian::read_be24</a></div><div class="ttdeci">static constexpr uint32_t read_be24(const byte_t *data) noexcept</div><div class="ttdoc">读取24位大端整数</div><div class="ttdef"><b>定义</b> <a href="endian_8hpp_source.html#l00290">endian.hpp:290</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><a href="byte__reader_8hpp.html">byte_reader.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

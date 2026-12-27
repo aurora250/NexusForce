@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::rb_tree&lt; Key, Value, KeyOfValue, Compare, Alloc &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1rb__tree.html','','classneforce_1_1rb__tree-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1rb__tree.html','','classneforce_1_1rb__tree-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,46 +122,46 @@ $(function(){initNavTree('classneforce_1_1rb__tree.html','','classneforce_1_1rb_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:aef573fbbd32a98cc2c93218f6e8563ec" id="r_aef573fbbd32a98cc2c93218f6e8563ec"><td class="memItemLeft"><a id="aef573fbbd32a98cc2c93218f6e8563ec" name="aef573fbbd32a98cc2c93218f6e8563ec"></a>
-using&#160;</td><td class="memItemRight"><b>key_type</b> = Key</td></tr>
+using&#160;</td><td class="memItemRight"><b>key_type</b></td></tr>
 <tr class="memdesc:aef573fbbd32a98cc2c93218f6e8563ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">键类型 <br /></td></tr>
 <tr class="memitem:a3b191fe21287eb1c892ed2d2566a3e19" id="r_a3b191fe21287eb1c892ed2d2566a3e19"><td class="memItemLeft"><a id="a3b191fe21287eb1c892ed2d2566a3e19" name="a3b191fe21287eb1c892ed2d2566a3e19"></a>
-using&#160;</td><td class="memItemRight"><b>color_type</b> = bool</td></tr>
+using&#160;</td><td class="memItemRight"><b>color_type</b></td></tr>
 <tr class="memdesc:a3b191fe21287eb1c892ed2d2566a3e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">颜色类型 <br /></td></tr>
 <tr class="memitem:a1ecd040a4c5b440e7ab4806944faf762" id="r_a1ecd040a4c5b440e7ab4806944faf762"><td class="memItemLeft"><a id="a1ecd040a4c5b440e7ab4806944faf762" name="a1ecd040a4c5b440e7ab4806944faf762"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = Value</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:a1ecd040a4c5b440e7ab4806944faf762"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:af6c3b2665bd3d05e517f2100c64c71a2" id="r_af6c3b2665bd3d05e517f2100c64c71a2"><td class="memItemLeft"><a id="af6c3b2665bd3d05e517f2100c64c71a2" name="af6c3b2665bd3d05e517f2100c64c71a2"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = Value*</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:af6c3b2665bd3d05e517f2100c64c71a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:ae152128b6c105bbd0f4e5391b19ba178" id="r_ae152128b6c105bbd0f4e5391b19ba178"><td class="memItemLeft"><a id="ae152128b6c105bbd0f4e5391b19ba178" name="ae152128b6c105bbd0f4e5391b19ba178"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = Value&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:ae152128b6c105bbd0f4e5391b19ba178"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a15c1a16c2d21d48427080dff135de068" id="r_a15c1a16c2d21d48427080dff135de068"><td class="memItemLeft"><a id="a15c1a16c2d21d48427080dff135de068" name="a15c1a16c2d21d48427080dff135de068"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = const Value*</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:a15c1a16c2d21d48427080dff135de068"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:a110c8048f3bcd304a538fe7b028ce946" id="r_a110c8048f3bcd304a538fe7b028ce946"><td class="memItemLeft"><a id="a110c8048f3bcd304a538fe7b028ce946" name="a110c8048f3bcd304a538fe7b028ce946"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = const Value&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a110c8048f3bcd304a538fe7b028ce946"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:a6642b9ebad3a6eb4b54bc88f78331cf5" id="r_a6642b9ebad3a6eb4b54bc88f78331cf5"><td class="memItemLeft"><a id="a6642b9ebad3a6eb4b54bc88f78331cf5" name="a6642b9ebad3a6eb4b54bc88f78331cf5"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:a6642b9ebad3a6eb4b54bc88f78331cf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:aa255645addc4c8947a65b19b25957b6a" id="r_aa255645addc4c8947a65b19b25957b6a"><td class="memItemLeft"><a id="aa255645addc4c8947a65b19b25957b6a" name="aa255645addc4c8947a65b19b25957b6a"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:aa255645addc4c8947a65b19b25957b6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:ade09a54d6df8affbd84e64e226099424" id="r_ade09a54d6df8affbd84e64e226099424"><td class="memItemLeft"><a id="ade09a54d6df8affbd84e64e226099424" name="ade09a54d6df8affbd84e64e226099424"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = rb_tree_iterator&lt;false, <a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:ade09a54d6df8affbd84e64e226099424"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:ad1c913568b5fe36333f6a5f0339301f1" id="r_ad1c913568b5fe36333f6a5f0339301f1"><td class="memItemLeft"><a id="ad1c913568b5fe36333f6a5f0339301f1" name="ad1c913568b5fe36333f6a5f0339301f1"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = rb_tree_iterator&lt;true, <a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:ad1c913568b5fe36333f6a5f0339301f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:a29d32bad63b07606647d87b536e15f57" id="r_a29d32bad63b07606647d87b536e15f57"><td class="memItemLeft"><a id="a29d32bad63b07606647d87b536e15f57" name="a29d32bad63b07606647d87b536e15f57"></a>
-using&#160;</td><td class="memItemRight"><b>reverse_iterator</b> = _NEFORCE <a class="el" href="#a29d32bad63b07606647d87b536e15f57">reverse_iterator</a>&lt;<a class="el" href="#ade09a54d6df8affbd84e64e226099424">iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reverse_iterator</b></td></tr>
 <tr class="memdesc:a29d32bad63b07606647d87b536e15f57"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向迭代器类型 <br /></td></tr>
 <tr class="memitem:a3bc2bc4c2ec35806801bc7fc4a79bf1f" id="r_a3bc2bc4c2ec35806801bc7fc4a79bf1f"><td class="memItemLeft"><a id="a3bc2bc4c2ec35806801bc7fc4a79bf1f" name="a3bc2bc4c2ec35806801bc7fc4a79bf1f"></a>
-using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b> = _NEFORCE <a class="el" href="#a29d32bad63b07606647d87b536e15f57">reverse_iterator</a>&lt;<a class="el" href="#ad1c913568b5fe36333f6a5f0339301f1">const_iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b></td></tr>
 <tr class="memdesc:a3bc2bc4c2ec35806801bc7fc4a79bf1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量反向迭代器类型 <br /></td></tr>
 <tr class="memitem:a1120f099bdc6d0bea47b8fc634f09fd5" id="r_a1120f099bdc6d0bea47b8fc634f09fd5"><td class="memItemLeft"><a id="a1120f099bdc6d0bea47b8fc634f09fd5" name="a1120f099bdc6d0bea47b8fc634f09fd5"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = Alloc</td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:a1120f099bdc6d0bea47b8fc634f09fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -156,8 +177,16 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a69014bca7cf2ad3e0b9d60b2a5a04f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝赋值运算符  <br /></td></tr>
 <tr class="memitem:ac1927c342a8c2e63520554778bc326d1" id="r_ac1927c342a8c2e63520554778bc326d1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac1927c342a8c2e63520554778bc326d1">rb_tree</a> (rb_tree &amp;&amp;other) noexcept(<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; Compare &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; KeyOfValue &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &gt;)</td></tr>
 <tr class="memdesc:ac1927c342a8c2e63520554778bc326d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:acaad202db23cf9a42e0e6179434a7bf7" id="r_acaad202db23cf9a42e0e6179434a7bf7"><td class="memItemLeft"><a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acaad202db23cf9a42e0e6179434a7bf7">operator=</a> (<a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;&amp;other) noexcept(<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; <a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &gt;)</td></tr>
-<tr class="memdesc:acaad202db23cf9a42e0e6179434a7bf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:af0600a71ccf71287a088e408c4e15c5f" id="r_af0600a71ccf71287a088e408c4e15c5f"><td class="memItemLeft"><a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af0600a71ccf71287a088e408c4e15c5f">operator=</a> (<a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;&amp;other) noexcept(<a class="el" href="structneforce_1_1allocator__traits.html">allocator_traits</a>&lt; <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &gt;::is_always_equal::value &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; Compare &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; KeyOfValue &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a>, size_t &gt; &gt;)</td></tr>
+<tr class="memdesc:af0600a71ccf71287a088e408c4e15c5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:a2c54b7f444eaa3e941e0b70f49731be4" id="r_a2c54b7f444eaa3e941e0b70f49731be4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2c54b7f444eaa3e941e0b70f49731be4">rb_tree</a> (const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a2c54b7f444eaa3e941e0b70f49731be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造空红黑树  <br /></td></tr>
+<tr class="memitem:a3241e1e2d17a893baa82c438a73f9c70" id="r_a3241e1e2d17a893baa82c438a73f9c70"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3241e1e2d17a893baa82c438a73f9c70">rb_tree</a> (const Compare &amp;comp, const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a3241e1e2d17a893baa82c438a73f9c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定比较函数和分配器构造空红黑树  <br /></td></tr>
+<tr class="memitem:a92691d9f3f2342bd0deb04ad5b80bc0a" id="r_a92691d9f3f2342bd0deb04ad5b80bc0a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a92691d9f3f2342bd0deb04ad5b80bc0a">rb_tree</a> (const rb_tree &amp;other, const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a92691d9f3f2342bd0deb04ad5b80bc0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ad88b142d759c44f94647236bbda7be0e" id="r_ad88b142d759c44f94647236bbda7be0e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad88b142d759c44f94647236bbda7be0e">rb_tree</a> (rb_tree &amp;&amp;other, const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ad88b142d759c44f94647236bbda7be0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造并指定分配器  <br /></td></tr>
 <tr class="memitem:a6c3b721e138b8affd3dfeb1ce5f44c6f" id="r_a6c3b721e138b8affd3dfeb1ce5f44c6f"><td class="memItemLeft"><a id="a6c3b721e138b8affd3dfeb1ce5f44c6f" name="a6c3b721e138b8affd3dfeb1ce5f44c6f"></a>
 &#160;</td><td class="memItemRight"><b>~rb_tree</b> ()</td></tr>
 <tr class="memdesc:a6c3b721e138b8affd3dfeb1ce5f44c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
@@ -189,6 +218,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:ad932d590f332feb06f1152bcf972ef60"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元素数量  <br /></td></tr>
 <tr class="memitem:a73acedbb5779315c947115bd139b2d53" id="r_a73acedbb5779315c947115bd139b2d53"><td class="memItemLeft"><a class="el" href="#a6642b9ebad3a6eb4b54bc88f78331cf5">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a73acedbb5779315c947115bd139b2d53">max_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a73acedbb5779315c947115bd139b2d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最大可能大小  <br /></td></tr>
+<tr class="memitem:a91997017f0f7bfc1880bf8ce7dd554e9" id="r_a91997017f0f7bfc1880bf8ce7dd554e9"><td class="memItemLeft"><a id="a91997017f0f7bfc1880bf8ce7dd554e9" name="a91997017f0f7bfc1880bf8ce7dd554e9"></a>
+<a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a>&#160;</td><td class="memItemRight"><b>get_allocator</b> () const noexcept</td></tr>
+<tr class="memdesc:a91997017f0f7bfc1880bf8ce7dd554e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前分配器 <br /></td></tr>
 <tr class="memitem:ae28d9f45dbf57190270992a3824e5f98" id="r_ae28d9f45dbf57190270992a3824e5f98"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae28d9f45dbf57190270992a3824e5f98">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:ae28d9f45dbf57190270992a3824e5f98"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为空  <br /></td></tr>
 <tr class="memitem:a302a2912b6a682b57e804e14ec1493ca" id="r_a302a2912b6a682b57e804e14ec1493ca"><td class="memItemLeft">Compare&#160;</td><td class="memItemRight"><a class="el" href="#a302a2912b6a682b57e804e14ec1493ca">key_compare</a> () const noexcept(<a class="el" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt; Compare &gt;)</td></tr>
@@ -240,6 +272,8 @@ void&#160;</td><td class="memItemRight"><b>clear</b> () noexcept(<a class="el" h
 <tr class="memdesc:ab08d2fb0f42341fdd2eb1986e74504da"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找具有指定键的元素  <br /></td></tr>
 <tr class="memitem:a6c2550f93807ca5f2c2e3cf0e38759fc" id="r_a6c2550f93807ca5f2c2e3cf0e38759fc"><td class="memItemLeft"><a class="el" href="#ad1c913568b5fe36333f6a5f0339301f1">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6c2550f93807ca5f2c2e3cf0e38759fc">find</a> (const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;key) const</td></tr>
 <tr class="memdesc:a6c2550f93807ca5f2c2e3cf0e38759fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找具有指定键的元素（常量版本）  <br /></td></tr>
+<tr class="memitem:aaaf44c0cf69945ab54c84b0303a702d9" id="r_aaaf44c0cf69945ab54c84b0303a702d9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaaf44c0cf69945ab54c84b0303a702d9">contains</a> (const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;key) const noexcept(<a class="el" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt; Key &gt;)</td></tr>
+<tr class="memdesc:aaaf44c0cf69945ab54c84b0303a702d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断是否存在指定键的元素  <br /></td></tr>
 <tr class="memitem:a95c568c142c3dd79bf9f8b0b8a86baca" id="r_a95c568c142c3dd79bf9f8b0b8a86baca"><td class="memItemLeft"><a class="el" href="#a6642b9ebad3a6eb4b54bc88f78331cf5">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a95c568c142c3dd79bf9f8b0b8a86baca">count</a> (const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;key) const</td></tr>
 <tr class="memdesc:a95c568c142c3dd79bf9f8b0b8a86baca"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计具有指定键的元素数量  <br /></td></tr>
 <tr class="memitem:a432ac6d552cccd598088eb071cbdf8ae" id="r_a432ac6d552cccd598088eb071cbdf8ae"><td class="memItemLeft"><a class="el" href="#ade09a54d6df8affbd84e64e226099424">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a432ac6d552cccd598088eb071cbdf8ae">lower_bound</a> (const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;key)</td></tr>
@@ -254,8 +288,8 @@ void&#160;</td><td class="memItemRight"><b>clear</b> () noexcept(<a class="el" h
 <tr class="memdesc:a964581621a38a7abbf10fae07120cb4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取等于指定键的元素范围  <br /></td></tr>
 <tr class="memitem:a99f8c1a31f0fa63e2ff3b2010aef7192" id="r_a99f8c1a31f0fa63e2ff3b2010aef7192"><td class="memItemLeft"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="#ad1c913568b5fe36333f6a5f0339301f1">const_iterator</a>, <a class="el" href="#ad1c913568b5fe36333f6a5f0339301f1">const_iterator</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a99f8c1a31f0fa63e2ff3b2010aef7192">equal_range</a> (const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;key) const</td></tr>
 <tr class="memdesc:a99f8c1a31f0fa63e2ff3b2010aef7192"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取等于指定键的元素范围（常量版本）  <br /></td></tr>
-<tr class="memitem:a63c93c9783f9d88aafd77dd7ca90f378" id="r_a63c93c9783f9d88aafd77dd7ca90f378"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63c93c9783f9d88aafd77dd7ca90f378">swap</a> (<a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;other) noexcept(<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; Compare &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; KeyOfValue &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &gt;)</td></tr>
-<tr class="memdesc:a63c93c9783f9d88aafd77dd7ca90f378"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个红黑树的内容  <br /></td></tr>
+<tr class="memitem:a644e4d90c4416f53eae60f5b9669b0ff" id="r_a644e4d90c4416f53eae60f5b9669b0ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a644e4d90c4416f53eae60f5b9669b0ff">swap</a> (<a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;other) noexcept(<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; Compare &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; KeyOfValue &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a>, size_t &gt; &gt;)</td></tr>
+<tr class="memdesc:a644e4d90c4416f53eae60f5b9669b0ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个红黑树的内容  <br /></td></tr>
 <tr class="memitem:a9b3a608e707a506cd631f19a6641731f" id="r_a9b3a608e707a506cd631f19a6641731f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9b3a608e707a506cd631f19a6641731f">equal_to</a> (const <a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga4d20d5f9031c99a84a45fe39db9fbb78">equal</a>(<a class="el" href="#a7db374e90fd932bdfdb2e986c053794f">cbegin</a>(), <a class="el" href="#aa8b97efc43856c9923817efc73f7e523">cend</a>(), rhs.cbegin())))</td></tr>
 <tr class="memdesc:a9b3a608e707a506cd631f19a6641731f"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较操作符  <br /></td></tr>
 <tr class="memitem:ab702e77ff909214031cffbe84e29d9b7" id="r_ab702e77ff909214031cffbe84e29d9b7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab702e77ff909214031cffbe84e29d9b7">less_than</a> (const <a class="el" href="#a69ce1829edc7504ab9d25285f337918a">rb_tree</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga7ec7e4cc2238e4a9f86b2d646d7cd032">lexicographical_compare</a>(<a class="el" href="#a7db374e90fd932bdfdb2e986c053794f">cbegin</a>(), <a class="el" href="#aa8b97efc43856c9923817efc73f7e523">cend</a>(), rhs.cbegin(), rhs.cend())))</td></tr>
@@ -276,10 +310,10 @@ class neforce::rb_tree&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;</div><p>�
 </dl>
 <p>红黑树是一种自平衡二叉搜索树，作为关联式容器的底层实现。 </p>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00619">619</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00620">620</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="afc602582245c74384ce65e1325ac41b7" name="afc602582245c74384ce65e1325ac41b7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc602582245c74384ce65e1325ac41b7">&#9670;&#160;</a></span>rb_tree() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afc602582245c74384ce65e1325ac41b7">&#9670;&#160;</a></span>rb_tree() <span class="overload">[1/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,12 +345,12 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00956">956</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01104">1104</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a66c2120457475bdc20334cbe1086c9b2" name="a66c2120457475bdc20334cbe1086c9b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66c2120457475bdc20334cbe1086c9b2">&#9670;&#160;</a></span>rb_tree() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c2120457475bdc20334cbe1086c9b2">&#9670;&#160;</a></span>rb_tree() <span class="overload">[2/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -348,12 +382,12 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00965">965</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01113">1113</a> 行定义.</p>
 
 </div>
 </div>
 <a id="ac1927c342a8c2e63520554778bc326d1" name="ac1927c342a8c2e63520554778bc326d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1927c342a8c2e63520554778bc326d1">&#9670;&#160;</a></span>rb_tree() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1927c342a8c2e63520554778bc326d1">&#9670;&#160;</a></span>rb_tree() <span class="overload">[3/7]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -385,7 +419,170 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00991">991</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01133">1133</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2c54b7f444eaa3e941e0b70f49731be4" name="a2c54b7f444eaa3e941e0b70f49731be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c54b7f444eaa3e941e0b70f49731be4">&#9670;&#160;</a></span>rb_tree() <span class="overload">[4/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare, typename Alloc = allocator&lt;rb_tree_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1rb__tree.html">neforce::rb_tree</a>&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;::rb_tree </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造空红黑树 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01169">1169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3241e1e2d17a893baa82c438a73f9c70" name="a3241e1e2d17a893baa82c438a73f9c70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3241e1e2d17a893baa82c438a73f9c70">&#9670;&#160;</a></span>rb_tree() <span class="overload">[5/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare, typename Alloc = allocator&lt;rb_tree_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1rb__tree.html">neforce::rb_tree</a>&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;::rb_tree </td>
+          <td>(</td>
+          <td class="paramtype">const Compare &amp;</td>          <td class="paramname"><span class="paramname"><em>comp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定比较函数和分配器构造空红黑树 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">comp</td><td>比较函数对象 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01179">1179</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a92691d9f3f2342bd0deb04ad5b80bc0a" name="a92691d9f3f2342bd0deb04ad5b80bc0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92691d9f3f2342bd0deb04ad5b80bc0a">&#9670;&#160;</a></span>rb_tree() <span class="overload">[6/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare, typename Alloc = allocator&lt;rb_tree_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1rb__tree.html">neforce::rb_tree</a>&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;::rb_tree </td>
+          <td>(</td>
+          <td class="paramtype">const rb_tree&lt; Key, Value, KeyOfValue, Compare, Alloc &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源红黑树 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01190">1190</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad88b142d759c44f94647236bbda7be0e" name="ad88b142d759c44f94647236bbda7be0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad88b142d759c44f94647236bbda7be0e">&#9670;&#160;</a></span>rb_tree() <span class="overload">[7/7]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare, typename Alloc = allocator&lt;rb_tree_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1rb__tree.html">neforce::rb_tree</a>&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;::rb_tree </td>
+          <td>(</td>
+          <td class="paramtype">rb_tree&lt; Key, Value, KeyOfValue, Compare, Alloc &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a1120f099bdc6d0bea47b8fc634f09fd5">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源红黑树 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01203">1203</a> 行定义.</p>
 
 </div>
 </div>
@@ -418,7 +615,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01042">1042</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01252">1252</a> 行定义.</p>
 
 </div>
 </div>
@@ -450,7 +647,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01030">1030</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01240">1240</a> 行定义.</p>
 
 </div>
 </div>
@@ -482,7 +679,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01054">1054</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01264">1264</a> 行定义.</p>
 
 </div>
 </div>
@@ -514,7 +711,45 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向头节点的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01060">1060</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01270">1270</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aaaf44c0cf69945ab54c84b0303a702d9" name="aaaf44c0cf69945ab54c84b0303a702d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaf44c0cf69945ab54c84b0303a702d9">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare, typename Alloc = allocator&lt;rb_tree_node&lt;Value&gt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1rb__tree.html">neforce::rb_tree</a>&lt; Key, Value, KeyOfValue, Compare, Alloc &gt;::contains </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#aef573fbbd32a98cc2c93218f6e8563ec">key_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断是否存在指定键的元素 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>要查找的键 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>存在返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01662">1662</a> 行定义.</p>
 
 </div>
 </div>
@@ -552,7 +787,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>匹配的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01448">1448</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01681">1681</a> 行定义.</p>
 
 </div>
 </div>
@@ -584,7 +819,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01090">1090</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01300">1300</a> 行定义.</p>
 
 </div>
 </div>
@@ -616,7 +851,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01096">1096</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01306">1306</a> 行定义.</p>
 
 </div>
 </div>
@@ -662,9 +897,9 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01239">1239</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01454">1454</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01249">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01256">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01464">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01471">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a>.</p>
 
 </div>
 </div>
@@ -715,9 +950,9 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01266">1266</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01481">1481</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01311">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01321">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01526">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01536">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_equal()</a>.</p>
 
 </div>
 </div>
@@ -763,9 +998,9 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01131">1131</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01346">1346</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01141">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01148">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01356">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01363">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a>.</p>
 
 </div>
 </div>
@@ -816,9 +1051,9 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01158">1158</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01373">1373</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01205">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01215">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01420">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01430">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::insert_unique()</a>.</p>
 
 </div>
 </div>
@@ -850,7 +1085,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01114">1114</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01329">1329</a> 行定义.</p>
 
 </div>
 </div>
@@ -882,7 +1117,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向头节点的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01048">1048</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01258">1258</a> 行定义.</p>
 
 </div>
 </div>
@@ -914,7 +1149,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向头节点的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01036">1036</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01246">1246</a> 行定义.</p>
 
 </div>
 </div>
@@ -952,9 +1187,9 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含lower_bound和upper_bound的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01543">1543</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01793">1793</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01448">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::count()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01343">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01558">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a>.</p>
 
 </div>
 </div>
@@ -992,7 +1227,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含lower_bound和upper_bound的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01552">1552</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01802">1802</a> 行定义.</p>
 
 </div>
 </div>
@@ -1030,7 +1265,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果两个红黑树大小相等且对应元素相等返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01573">1573</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01823">1823</a> 行定义.</p>
 
 </div>
 </div>
@@ -1068,9 +1303,9 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>删除的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01343">1343</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01558">1558</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01343">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01366">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01558">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01581">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::erase()</a>.</p>
 
 </div>
 </div>
@@ -1112,7 +1347,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01366">1366</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01581">1581</a> 行定义.</p>
 
 </div>
 </div>
@@ -1149,7 +1384,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01354">1354</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01569">1569</a> 行定义.</p>
 
 </div>
 </div>
@@ -1187,7 +1422,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的迭代器，未找到则返回end() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01398">1398</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01614">1614</a> 行定义.</p>
 
 </div>
 </div>
@@ -1225,7 +1460,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的常量迭代器，未找到则返回cend() </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01423">1423</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01638">1638</a> 行定义.</p>
 
 </div>
 </div>
@@ -1263,7 +1498,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01249">1249</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01464">1464</a> 行定义.</p>
 
 </div>
 </div>
@@ -1313,7 +1548,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01332">1332</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01547">1547</a> 行定义.</p>
 
 </div>
 </div>
@@ -1356,7 +1591,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01311">1311</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01526">1526</a> 行定义.</p>
 
 </div>
 </div>
@@ -1399,7 +1634,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01321">1321</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01536">1536</a> 行定义.</p>
 
 </div>
 </div>
@@ -1437,7 +1672,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01256">1256</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01471">1471</a> 行定义.</p>
 
 </div>
 </div>
@@ -1475,7 +1710,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01141">1141</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01356">1356</a> 行定义.</p>
 
 </div>
 </div>
@@ -1525,7 +1760,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01226">1226</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01441">1441</a> 行定义.</p>
 
 </div>
 </div>
@@ -1568,7 +1803,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01205">1205</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01420">1420</a> 行定义.</p>
 
 </div>
 </div>
@@ -1611,7 +1846,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01215">1215</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01430">1430</a> 行定义.</p>
 
 </div>
 </div>
@@ -1649,7 +1884,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01148">1148</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01363">1363</a> 行定义.</p>
 
 </div>
 </div>
@@ -1681,7 +1916,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取键比较函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>键比较函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01120">1120</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01335">1335</a> 行定义.</p>
 
 </div>
 </div>
@@ -1719,7 +1954,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>按字典序比较结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01583">1583</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01833">1833</a> 行定义.</p>
 
 </div>
 </div>
@@ -1757,9 +1992,9 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个不小于key的元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01459">1459</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01709">1709</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01543">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01552">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01793">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01802">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a>.</p>
 
 </div>
 </div>
@@ -1797,7 +2032,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个不小于key的元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01480">1480</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01730">1730</a> 行定义.</p>
 
 </div>
 </div>
@@ -1829,7 +2064,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取最大可能大小 </p>
 <dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01108">1108</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01318">1318</a> 行定义.</p>
 
 </div>
 </div>
@@ -1867,12 +2102,12 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l00978">978</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01121">1121</a> 行定义.</p>
 
 </div>
 </div>
-<a id="acaad202db23cf9a42e0e6179434a7bf7" name="acaad202db23cf9a42e0e6179434a7bf7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acaad202db23cf9a42e0e6179434a7bf7">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="af0600a71ccf71287a088e408c4e15c5f" name="af0600a71ccf71287a088e408c4e15c5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0600a71ccf71287a088e408c4e15c5f">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1905,7 +2140,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01007">1007</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01153">1153</a> 行定义.</p>
 
 </div>
 </div>
@@ -1937,7 +2172,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01078">1078</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01288">1288</a> 行定义.</p>
 
 </div>
 </div>
@@ -1969,7 +2204,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最大元素的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01066">1066</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01276">1276</a> 行定义.</p>
 
 </div>
 </div>
@@ -2001,7 +2236,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01084">1084</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01294">1294</a> 行定义.</p>
 
 </div>
 </div>
@@ -2033,7 +2268,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最小元素之前位置的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01072">1072</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01282">1282</a> 行定义.</p>
 
 </div>
 </div>
@@ -2065,12 +2300,12 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <p>获取元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>树中元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01102">1102</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01312">1312</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a63c93c9783f9d88aafd77dd7ca90f378" name="a63c93c9783f9d88aafd77dd7ca90f378"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63c93c9783f9d88aafd77dd7ca90f378">&#9670;&#160;</a></span>swap()</h2>
+<a id="a644e4d90c4416f53eae60f5b9669b0ff" name="a644e4d90c4416f53eae60f5b9669b0ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a644e4d90c4416f53eae60f5b9669b0ff">&#9670;&#160;</a></span>swap()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2102,9 +2337,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01560">1560</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l00978">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::operator=()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01007">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::operator=()</a>.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01810">1810</a> 行定义.</p>
 
 </div>
 </div>
@@ -2142,9 +2375,9 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个大于key的元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01501">1501</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01751">1751</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01543">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01552">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="rb__tree_8hpp_source.html#l01793">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a> , 以及 <a class="el" href="rb__tree_8hpp_source.html#l01802">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::equal_range()</a>.</p>
 
 </div>
 </div>
@@ -2182,7 +2415,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个大于key的元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01522">1522</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="rb__tree_8hpp_source.html">rb_tree.hpp</a> 第 <a class="el" href="rb__tree_8hpp_source.html#l01772">1772</a> 行定义.</p>
 
 </div>
 </div>
@@ -2203,7 +2436,7 @@ template&lt;typename Key, typename Value, typename KeyOfValue, typename Compare,
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1rb__tree.html">rb_tree</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

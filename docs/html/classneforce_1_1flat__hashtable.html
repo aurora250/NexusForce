@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1flat__hashtable.html','','classneforce_1_1flat__hashtable-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1flat__hashtable.html','','classneforce_1_1flat__hashtable-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,44 +127,47 @@ $(function(){initNavTree('classneforce_1_1flat__hashtable.html','','classneforce
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:aaddbde1409dc372771b2318b97f1ef31" id="r_aaddbde1409dc372771b2318b97f1ef31"><td class="memItemLeft"><a id="aaddbde1409dc372771b2318b97f1ef31" name="aaddbde1409dc372771b2318b97f1ef31"></a>
-using&#160;</td><td class="memItemRight"><b>key_type</b> = Key</td></tr>
+using&#160;</td><td class="memItemRight"><b>key_type</b></td></tr>
 <tr class="memdesc:aaddbde1409dc372771b2318b97f1ef31"><td class="mdescLeft">&#160;</td><td class="mdescRight">键类型 <br /></td></tr>
 <tr class="memitem:a2b84a35a2d700d6bd89cb49eed9abd26" id="r_a2b84a35a2d700d6bd89cb49eed9abd26"><td class="memItemLeft"><a id="a2b84a35a2d700d6bd89cb49eed9abd26" name="a2b84a35a2d700d6bd89cb49eed9abd26"></a>
-using&#160;</td><td class="memItemRight"><b>hasher</b> = HashFcn</td></tr>
+using&#160;</td><td class="memItemRight"><b>hasher</b></td></tr>
 <tr class="memdesc:a2b84a35a2d700d6bd89cb49eed9abd26"><td class="mdescLeft">&#160;</td><td class="mdescRight">哈希函数类型 <br /></td></tr>
 <tr class="memitem:a52bd74b08690462bee02eb14963da42f" id="r_a52bd74b08690462bee02eb14963da42f"><td class="memItemLeft"><a id="a52bd74b08690462bee02eb14963da42f" name="a52bd74b08690462bee02eb14963da42f"></a>
-using&#160;</td><td class="memItemRight"><b>key_equal</b> = EqualKey</td></tr>
+using&#160;</td><td class="memItemRight"><b>key_equal</b></td></tr>
 <tr class="memdesc:a52bd74b08690462bee02eb14963da42f"><td class="mdescLeft">&#160;</td><td class="mdescRight">键相等比较函数类型 <br /></td></tr>
 <tr class="memitem:afb699c9370e4411e76743720dcbbdf6f" id="r_afb699c9370e4411e76743720dcbbdf6f"><td class="memItemLeft"><a id="afb699c9370e4411e76743720dcbbdf6f" name="afb699c9370e4411e76743720dcbbdf6f"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = Value</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:afb699c9370e4411e76743720dcbbdf6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:a51ec27a65626947e5ec83e3c65456af1" id="r_a51ec27a65626947e5ec83e3c65456af1"><td class="memItemLeft"><a id="a51ec27a65626947e5ec83e3c65456af1" name="a51ec27a65626947e5ec83e3c65456af1"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = Value*</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:a51ec27a65626947e5ec83e3c65456af1"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:a96869542a5c8b4daff92801e45b5544d" id="r_a96869542a5c8b4daff92801e45b5544d"><td class="memItemLeft"><a id="a96869542a5c8b4daff92801e45b5544d" name="a96869542a5c8b4daff92801e45b5544d"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = Value&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:a96869542a5c8b4daff92801e45b5544d"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:afa0b9f7c7374e11990aeede5d08eb0e5" id="r_afa0b9f7c7374e11990aeede5d08eb0e5"><td class="memItemLeft"><a id="afa0b9f7c7374e11990aeede5d08eb0e5" name="afa0b9f7c7374e11990aeede5d08eb0e5"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = const Value*</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:afa0b9f7c7374e11990aeede5d08eb0e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:adaf9791d203557c01990d19c67e546af" id="r_adaf9791d203557c01990d19c67e546af"><td class="memItemLeft"><a id="adaf9791d203557c01990d19c67e546af" name="adaf9791d203557c01990d19c67e546af"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = const Value&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:adaf9791d203557c01990d19c67e546af"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:a95f3b53c706f059014fac7959b9d1cb9" id="r_a95f3b53c706f059014fac7959b9d1cb9"><td class="memItemLeft"><a id="a95f3b53c706f059014fac7959b9d1cb9" name="a95f3b53c706f059014fac7959b9d1cb9"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:a95f3b53c706f059014fac7959b9d1cb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:a96b10b8d69ed57a98f772c8f1a609212" id="r_a96b10b8d69ed57a98f772c8f1a609212"><td class="memItemLeft"><a id="a96b10b8d69ed57a98f772c8f1a609212" name="a96b10b8d69ed57a98f772c8f1a609212"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:a96b10b8d69ed57a98f772c8f1a609212"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:ad865e090e1e39a824201aefbad2a53b1" id="r_ad865e090e1e39a824201aefbad2a53b1"><td class="memItemLeft"><a id="ad865e090e1e39a824201aefbad2a53b1" name="ad865e090e1e39a824201aefbad2a53b1"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = flat_hashtable_iterator&lt;false, <a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:ad865e090e1e39a824201aefbad2a53b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:a448903ac9560ae181d1eb5657051891b" id="r_a448903ac9560ae181d1eb5657051891b"><td class="memItemLeft"><a id="a448903ac9560ae181d1eb5657051891b" name="a448903ac9560ae181d1eb5657051891b"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = flat_hashtable_iterator&lt;true, <a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:a448903ac9560ae181d1eb5657051891b"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:a04f935609e52e3c424590806b89e2021" id="r_a04f935609e52e3c424590806b89e2021"><td class="memItemLeft"><a id="a04f935609e52e3c424590806b89e2021" name="a04f935609e52e3c424590806b89e2021"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = Alloc</td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:a04f935609e52e3c424590806b89e2021"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
+<tr class="memitem:a44a72f0da0664e5e8af04d09b2c2bcef" id="r_a44a72f0da0664e5e8af04d09b2c2bcef"><td class="memItemLeft"><a id="a44a72f0da0664e5e8af04d09b2c2bcef" name="a44a72f0da0664e5e8af04d09b2c2bcef"></a>
+using&#160;</td><td class="memItemRight"><b>byte_allocator_type</b></td></tr>
+<tr class="memdesc:a44a72f0da0664e5e8af04d09b2c2bcef"><td class="mdescLeft">&#160;</td><td class="mdescRight">元数据数组使用的重绑定分配器 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
@@ -161,8 +185,22 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a50defd8a0a6ffdada4407e0a761b714b"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝赋值运算符  <br /></td></tr>
 <tr class="memitem:a713120c11992e1a12c09186844aae31d" id="r_a713120c11992e1a12c09186844aae31d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a713120c11992e1a12c09186844aae31d">flat_hashtable</a> (flat_hashtable &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a713120c11992e1a12c09186844aae31d"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:ac21d8487e3c267360f0412990ebd54b9" id="r_ac21d8487e3c267360f0412990ebd54b9"><td class="memItemLeft"><a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac21d8487e3c267360f0412990ebd54b9">operator=</a> (<a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:ac21d8487e3c267360f0412990ebd54b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:a00a3db58f371df27d2b91c99cccef3f7" id="r_a00a3db58f371df27d2b91c99cccef3f7"><td class="memItemLeft"><a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a00a3db58f371df27d2b91c99cccef3f7">operator=</a> (<a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a> &amp;&amp;other) noexcept(<a class="el" href="structneforce_1_1allocator__traits.html">allocator_traits</a>&lt; <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &gt;::is_always_equal::value &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="#a2b84a35a2d700d6bd89cb49eed9abd26">hasher</a> &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="#a52bd74b08690462bee02eb14963da42f">key_equal</a> &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; ExtractKey &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a>, float &gt; &gt;)</td></tr>
+<tr class="memdesc:a00a3db58f371df27d2b91c99cccef3f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:a393a7e15745d793810c65576a9c3931f" id="r_a393a7e15745d793810c65576a9c3931f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a393a7e15745d793810c65576a9c3931f">flat_hashtable</a> (const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a393a7e15745d793810c65576a9c3931f"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造空哈希表  <br /></td></tr>
+<tr class="memitem:a05148d6440bbbdadc30fd3d9aa417edf" id="r_a05148d6440bbbdadc30fd3d9aa417edf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a05148d6440bbbdadc30fd3d9aa417edf">flat_hashtable</a> (const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a> n, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a05148d6440bbbdadc30fd3d9aa417edf"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器和初始容量构造  <br /></td></tr>
+<tr class="memitem:a4e3ff8015d446e3b592b5a7987aa1266" id="r_a4e3ff8015d446e3b592b5a7987aa1266"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4e3ff8015d446e3b592b5a7987aa1266">flat_hashtable</a> (const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a> n, const HashFcn &amp;hf, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a4e3ff8015d446e3b592b5a7987aa1266"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器、初始容量和哈希函数构造  <br /></td></tr>
+<tr class="memitem:a1223ce856070d496b2dcb2cf5c85382c" id="r_a1223ce856070d496b2dcb2cf5c85382c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1223ce856070d496b2dcb2cf5c85382c">flat_hashtable</a> (const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a> n, const HashFcn &amp;hf, const EqualKey &amp;eql, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a1223ce856070d496b2dcb2cf5c85382c"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器、初始容量、哈希函数和相等比较函数构造  <br /></td></tr>
+<tr class="memitem:a379bec93e882b83a3609ed2df2a051cb" id="r_a379bec93e882b83a3609ed2df2a051cb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a379bec93e882b83a3609ed2df2a051cb">flat_hashtable</a> (const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a> n, const HashFcn &amp;hf, const EqualKey &amp;eql, const ExtractKey &amp;ext, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a379bec93e882b83a3609ed2df2a051cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器和所有函数对象构造  <br /></td></tr>
+<tr class="memitem:afcf53eaf1618015e55c5b936f97a7b05" id="r_afcf53eaf1618015e55c5b936f97a7b05"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afcf53eaf1618015e55c5b936f97a7b05">flat_hashtable</a> (const flat_hashtable &amp;other, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:afcf53eaf1618015e55c5b936f97a7b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造并指定分配器  <br /></td></tr>
+<tr class="memitem:aefb766a37dccb825ffe3db00d9dad1d5" id="r_aefb766a37dccb825ffe3db00d9dad1d5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aefb766a37dccb825ffe3db00d9dad1d5">flat_hashtable</a> (flat_hashtable &amp;&amp;other, const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:aefb766a37dccb825ffe3db00d9dad1d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造并指定分配器  <br /></td></tr>
 <tr class="memitem:a5d44972d6c53c373df26ac1ed693fa0a" id="r_a5d44972d6c53c373df26ac1ed693fa0a"><td class="memItemLeft"><a id="a5d44972d6c53c373df26ac1ed693fa0a" name="a5d44972d6c53c373df26ac1ed693fa0a"></a>
 &#160;</td><td class="memItemRight"><b>~flat_hashtable</b> ()</td></tr>
 <tr class="memdesc:a5d44972d6c53c373df26ac1ed693fa0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
@@ -186,6 +224,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a63c66494038ef10789cd5ee6a224524c"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为空  <br /></td></tr>
 <tr class="memitem:aae6e752049a3dc93cb6504b37c686f1e" id="r_aae6e752049a3dc93cb6504b37c686f1e"><td class="memItemLeft"><a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#aae6e752049a3dc93cb6504b37c686f1e">capacity</a> () const noexcept</td></tr>
 <tr class="memdesc:aae6e752049a3dc93cb6504b37c686f1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取容量（slot 总数）  <br /></td></tr>
+<tr class="memitem:af583ec733f55e6012190fb0d02ee8f3c" id="r_af583ec733f55e6012190fb0d02ee8f3c"><td class="memItemLeft"><a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af583ec733f55e6012190fb0d02ee8f3c">get_allocator</a> () const noexcept</td></tr>
+<tr class="memdesc:af583ec733f55e6012190fb0d02ee8f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取分配器  <br /></td></tr>
 <tr class="memitem:a28e5bc05b369e18e24db3a18ed4d923c" id="r_a28e5bc05b369e18e24db3a18ed4d923c"><td class="memItemLeft"><a class="el" href="#a2b84a35a2d700d6bd89cb49eed9abd26">hasher</a>&#160;</td><td class="memItemRight"><a class="el" href="#a28e5bc05b369e18e24db3a18ed4d923c">hash_function</a> () const noexcept(<a class="el" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt; <a class="el" href="#a2b84a35a2d700d6bd89cb49eed9abd26">hasher</a> &gt;)</td></tr>
 <tr class="memdesc:a28e5bc05b369e18e24db3a18ed4d923c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取哈希函数对象  <br /></td></tr>
 <tr class="memitem:aba28a667dd2f9f5e25349e0842e4729b" id="r_aba28a667dd2f9f5e25349e0842e4729b"><td class="memItemLeft"><a class="el" href="#a52bd74b08690462bee02eb14963da42f">key_equal</a>&#160;</td><td class="memItemRight"><a class="el" href="#aba28a667dd2f9f5e25349e0842e4729b">key_eql</a> () const noexcept(<a class="el" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt; <a class="el" href="#a52bd74b08690462bee02eb14963da42f">key_equal</a> &gt;)</td></tr>
@@ -200,6 +240,9 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a94783c82c90aa5c314e8182bef1e0b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">重新哈希，调整容量  <br /></td></tr>
 <tr class="memitem:acd927da3aa9eb3795dcc730e4c50310e" id="r_acd927da3aa9eb3795dcc730e4c50310e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acd927da3aa9eb3795dcc730e4c50310e">reserve</a> (const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a> n)</td></tr>
 <tr class="memdesc:acd927da3aa9eb3795dcc730e4c50310e"><td class="mdescLeft">&#160;</td><td class="mdescRight">预留空间  <br /></td></tr>
+<tr class="memitem:a66851f7e082ad5d1c16b619aa9524e77" id="r_a66851f7e082ad5d1c16b619aa9524e77"><td class="memItemLeft"><a id="a66851f7e082ad5d1c16b619aa9524e77" name="a66851f7e082ad5d1c16b619aa9524e77"></a>
+<a class="el" href="group___performance_hints.html#ga8f167147a676fc393f00fc1e78815204">NEFORCE_NOINLINE</a> <a class="el" href="group___performance_hints.html#ga784399590400d45b343d128e0f883065">NEFORCE_COLD</a> void&#160;</td><td class="memItemRight"><b>grow_for_insert</b> ()</td></tr>
+<tr class="memdesc:a66851f7e082ad5d1c16b619aa9524e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">为插入一个元素腾出空间 <br /></td></tr>
 <tr class="memitem:a5250c24d4865251b5b68aa6325b93524" id="r_a5250c24d4865251b5b68aa6325b93524"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a5250c24d4865251b5b68aa6325b93524 template"><td class="memItemLeft"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="#ad865e090e1e39a824201aefbad2a53b1">iterator</a>, bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5250c24d4865251b5b68aa6325b93524">emplace_unique</a> (Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:a5250c24d4865251b5b68aa6325b93524"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造元素（唯一键版本）  <br /></td></tr>
@@ -261,36 +304,42 @@ void&#160;</td><td class="memItemRight"><b>clear</b> () noexcept</td></tr>
 <tr class="memdesc:ab67c251915af73317725708769322e49"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较操作符  <br /></td></tr>
 <tr class="memitem:aaf803be18bc2d7bc1be69c46de9e31a9" id="r_aaf803be18bc2d7bc1be69c46de9e31a9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaf803be18bc2d7bc1be69c46de9e31a9">less_than</a> (const <a class="el" href="#aa97f49c867916787b799b84bf0f584d6">flat_hashtable</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga7ec7e4cc2238e4a9f86b2d646d7cd032">lexicographical_compare</a>(<a class="el" href="#aec75b3efe2bbf5e00bb5a63f79eb44c2">cbegin</a>(), <a class="el" href="#a020af0a3c5d0ce8145fe8b39b25c22d2">cend</a>(), rhs.cbegin(), rhs.cend())))</td></tr>
 <tr class="memdesc:aaf803be18bc2d7bc1be69c46de9e31a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较操作符  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icollector')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td></tr>
-<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
-<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
-<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
-<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icomparable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td></tr>
-<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
-<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
-<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
-<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
-<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
-<tr class="memitem:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
-<tr class="memdesc:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
-<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
-<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
-<tr class="memitem:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
-<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td></tr>
+<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
+<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
+<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
+<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td></tr>
+<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
+<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
+<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
+<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
+<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
+<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
+<tr class="memitem:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
+<tr class="memdesc:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
+<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
+<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
+<tr class="memitem:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1flat__hashtable.html">flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
+<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
 <tr class="memitem:a6d6097b04549ac39d53299cc21d647a6" id="r_a6d6097b04549ac39d53299cc21d647a6"><td class="memItemLeft"><a id="a6d6097b04549ac39d53299cc21d647a6" name="a6d6097b04549ac39d53299cc21d647a6"></a>
-static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_EMPTY</b> = 0x80</td></tr>
+static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_EMPTY</b></td></tr>
 <tr class="memdesc:a6d6097b04549ac39d53299cc21d647a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">EMPTY 元数据标记 <br /></td></tr>
 <tr class="memitem:a84e0fbcc765eeb8170b6edfea5ae00d0" id="r_a84e0fbcc765eeb8170b6edfea5ae00d0"><td class="memItemLeft"><a id="a84e0fbcc765eeb8170b6edfea5ae00d0" name="a84e0fbcc765eeb8170b6edfea5ae00d0"></a>
-static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_DELETED</b> = 0xFE</td></tr>
+static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_DELETED</b></td></tr>
 <tr class="memdesc:a84e0fbcc765eeb8170b6edfea5ae00d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">DELETED 元数据标记 <br /></td></tr>
 <tr class="memitem:a47e63822536571a7a734a3c405268a24" id="r_a47e63822536571a7a734a3c405268a24"><td class="memItemLeft"><a id="a47e63822536571a7a734a3c405268a24" name="a47e63822536571a7a734a3c405268a24"></a>
-static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_H2_MASK</b> = 0x7F</td></tr>
+static constexpr <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>&#160;</td><td class="memItemRight"><b>FLAT_HT_H2_MASK</b></td></tr>
 <tr class="memdesc:a47e63822536571a7a734a3c405268a24"><td class="mdescLeft">&#160;</td><td class="mdescRight">H2 标签位掩码 <br /></td></tr>
+<tr class="memitem:ab456221d7614b2c499bdbb68b007794d" id="r_ab456221d7614b2c499bdbb68b007794d"><td class="memItemLeft"><a id="ab456221d7614b2c499bdbb68b007794d" name="ab456221d7614b2c499bdbb68b007794d"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>FLAT_HT_GROUP</b></td></tr>
+<tr class="memdesc:ab456221d7614b2c499bdbb68b007794d"><td class="mdescLeft">&#160;</td><td class="mdescRight">SIMD 组扫描宽度 <br /></td></tr>
+<tr class="memitem:a30a6af01c6643c6ebca5973a4009951b" id="r_a30a6af01c6643c6ebca5973a4009951b"><td class="memItemLeft"><a id="a30a6af01c6643c6ebca5973a4009951b" name="a30a6af01c6643c6ebca5973a4009951b"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>FLAT_HT_PAD</b></td></tr>
+<tr class="memdesc:a30a6af01c6643c6ebca5973a4009951b"><td class="mdescLeft">&#160;</td><td class="mdescRight">元数据尾部哨兵字节数 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt;<br />
@@ -308,10 +357,10 @@ class neforce::flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, All
 </dl>
 <p>平坦哈希表使用开放寻址法处理冲突，采用元数据控制块实现 H2 预过滤， 提供平均常数时间复杂度的插入、删除和查找操作。 </p>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00179">179</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00197">197</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="aa97f49c867916787b799b84bf0f584d6" name="aa97f49c867916787b799b84bf0f584d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa97f49c867916787b799b84bf0f584d6">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[1/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa97f49c867916787b799b84bf0f584d6">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[1/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -343,12 +392,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00667">667</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01059">1059</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a1e7ebdc142acf74b888ae36ba68a5755" name="a1e7ebdc142acf74b888ae36ba68a5755"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e7ebdc142acf74b888ae36ba68a5755">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[2/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e7ebdc142acf74b888ae36ba68a5755">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[2/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -385,12 +434,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00681">681</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01071">1071</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a2a37441be73e997dd1d08a5ffd50ce3b" name="a2a37441be73e997dd1d08a5ffd50ce3b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a37441be73e997dd1d08a5ffd50ce3b">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[3/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a37441be73e997dd1d08a5ffd50ce3b">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[3/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -433,12 +482,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00697">697</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01085">1085</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a7f7fd50b0396ee5b12bb779344541413" name="a7f7fd50b0396ee5b12bb779344541413"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f7fd50b0396ee5b12bb779344541413">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[4/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f7fd50b0396ee5b12bb779344541413">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[4/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -487,12 +536,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00715">715</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01101">1101</a> 行定义.</p>
 
 </div>
 </div>
 <a id="aa97a41be90533a4b1f097a124732c05e" name="aa97a41be90533a4b1f097a124732c05e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa97a41be90533a4b1f097a124732c05e">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[5/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa97a41be90533a4b1f097a124732c05e">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[5/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -524,12 +573,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00731">731</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01115">1115</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a713120c11992e1a12c09186844aae31d" name="a713120c11992e1a12c09186844aae31d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a713120c11992e1a12c09186844aae31d">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[6/6]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a713120c11992e1a12c09186844aae31d">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[6/13]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -561,7 +610,332 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00761">761</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01139">1139</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a393a7e15745d793810c65576a9c3931f" name="a393a7e15745d793810c65576a9c3931f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a393a7e15745d793810c65576a9c3931f">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[7/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造空哈希表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01180">1180</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a05148d6440bbbdadc30fd3d9aa417edf" name="a05148d6440bbbdadc30fd3d9aa417edf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05148d6440bbbdadc30fd3d9aa417edf">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[8/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器和初始容量构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始容量提示 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01188">1188</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4e3ff8015d446e3b592b5a7987aa1266" name="a4e3ff8015d446e3b592b5a7987aa1266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e3ff8015d446e3b592b5a7987aa1266">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashFcn &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器、初始容量和哈希函数构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始容量提示 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01202">1202</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1223ce856070d496b2dcb2cf5c85382c" name="a1223ce856070d496b2dcb2cf5c85382c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1223ce856070d496b2dcb2cf5c85382c">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[10/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashFcn &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const EqualKey &amp;</td>          <td class="paramname"><span class="paramname"><em>eql</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器、初始容量、哈希函数和相等比较函数构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始容量提示 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">eql</td><td>相等比较函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01218">1218</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a379bec93e882b83a3609ed2df2a051cb" name="a379bec93e882b83a3609ed2df2a051cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a379bec93e882b83a3609ed2df2a051cb">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[11/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a95f3b53c706f059014fac7959b9d1cb9">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const HashFcn &amp;</td>          <td class="paramname"><span class="paramname"><em>hf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const EqualKey &amp;</td>          <td class="paramname"><span class="paramname"><em>eql</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ExtractKey &amp;</td>          <td class="paramname"><span class="paramname"><em>ext</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器和所有函数对象构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>初始容量提示 </td></tr>
+    <tr><td class="paramname">hf</td><td>哈希函数 </td></tr>
+    <tr><td class="paramname">eql</td><td>相等比较函数 </td></tr>
+    <tr><td class="paramname">ext</td><td>值提取函数 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01236">1236</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afcf53eaf1618015e55c5b936f97a7b05" name="afcf53eaf1618015e55c5b936f97a7b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcf53eaf1618015e55c5b936f97a7b05">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[12/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">const flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源哈希表 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01253">1253</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aefb766a37dccb825ffe3db00d9dad1d5" name="aefb766a37dccb825ffe3db00d9dad1d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefb766a37dccb825ffe3db00d9dad1d5">&#9670;&#160;</a></span>flat_hashtable() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::flat_hashtable </td>
+          <td>(</td>
+          <td class="paramtype">flat_hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源哈希表 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01266">1266</a> 行定义.</p>
 
 </div>
 </div>
@@ -594,7 +968,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00821">821</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01324">1324</a> 行定义.</p>
 
 </div>
 </div>
@@ -626,7 +1000,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00801">801</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01304">1304</a> 行定义.</p>
 
 </div>
 </div>
@@ -658,7 +1032,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取容量（slot 总数） </p>
 <dl class="section return"><dt>返回</dt><dd>容量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00871">871</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01374">1374</a> 行定义.</p>
 
 </div>
 </div>
@@ -690,7 +1064,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00833">833</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01336">1336</a> 行定义.</p>
 
 </div>
 </div>
@@ -722,7 +1096,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向末尾的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00847">847</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01350">1350</a> 行定义.</p>
 
 </div>
 </div>
@@ -760,7 +1134,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否包含 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01330">1330</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01853">1853</a> 行定义.</p>
 
 </div>
 </div>
@@ -798,7 +1172,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>匹配的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01303">1303</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01840">1840</a> 行定义.</p>
 
 </div>
 </div>
@@ -844,7 +1218,7 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00971">971</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01493">1493</a> 行定义.</p>
 
 </div>
 </div>
@@ -890,7 +1264,7 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00935">935</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01456">1456</a> 行定义.</p>
 
 </div>
 </div>
@@ -922,7 +1296,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00865">865</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01368">1368</a> 行定义.</p>
 
 </div>
 </div>
@@ -954,7 +1328,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向末尾的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00827">827</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01330">1330</a> 行定义.</p>
 
 </div>
 </div>
@@ -986,7 +1360,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向末尾的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00815">815</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01318">1318</a> 行定义.</p>
 
 </div>
 </div>
@@ -1024,7 +1398,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含范围起始和结束的 pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01337">1337</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01866">1866</a> 行定义.</p>
 
 </div>
 </div>
@@ -1062,7 +1436,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含范围起始和结束的 pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01387">1387</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01913">1913</a> 行定义.</p>
 
 </div>
 </div>
@@ -1100,7 +1474,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果两个哈希表大小相等且对应元素相等返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01454">1454</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01972">1972</a> 行定义.</p>
 
 </div>
 </div>
@@ -1138,7 +1512,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向被删除元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01218">1218</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01779">1779</a> 行定义.</p>
 
 </div>
 </div>
@@ -1176,7 +1550,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01164">1164</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01731">1731</a> 行定义.</p>
 
 </div>
 </div>
@@ -1214,7 +1588,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>删除的元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01133">1133</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01658">1658</a> 行定义.</p>
 
 </div>
 </div>
@@ -1257,7 +1631,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个被删除元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01228">1228</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01789">1789</a> 行定义.</p>
 
 </div>
 </div>
@@ -1300,7 +1674,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01194">1194</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01754">1754</a> 行定义.</p>
 
 </div>
 </div>
@@ -1338,7 +1712,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的常量迭代器，未找到则返回 <a class="el" href="#a020af0a3c5d0ce8145fe8b39b25c22d2" title="获取常量结束迭代器">cend()</a> </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01277">1277</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01826">1826</a> 行定义.</p>
 
 </div>
 </div>
@@ -1376,7 +1750,39 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向第一个匹配元素的迭代器，未找到则返回 <a class="el" href="#a0f2f12c5d6db237f8fc348d6d610a3d7" title="获取结束迭代器">end()</a> </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01251">1251</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01812">1812</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af583ec733f55e6012190fb0d02ee8f3c" name="af583ec733f55e6012190fb0d02ee8f3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af583ec733f55e6012190fb0d02ee8f3c">&#9670;&#160;</a></span>get_allocator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey, typename EqualKey, typename Alloc&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a04f935609e52e3c424590806b89e2021">allocator_type</a> <a class="el" href="classneforce_1_1flat__hashtable.html">neforce::flat_hashtable</a>&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;::get_allocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取分配器 </p>
+<dl class="section return"><dt>返回</dt><dd>分配器引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01380">1380</a> 行定义.</p>
 
 </div>
 </div>
@@ -1408,7 +1814,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取哈希函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>哈希函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00877">877</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01386">1386</a> 行定义.</p>
 
 </div>
 </div>
@@ -1446,7 +1852,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01047">1047</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01568">1568</a> 行定义.</p>
 
 </div>
 </div>
@@ -1496,7 +1902,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01116">1116</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01640">1640</a> 行定义.</p>
 
 </div>
 </div>
@@ -1546,7 +1952,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01099">1099</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01622">1622</a> 行定义.</p>
 
 </div>
 </div>
@@ -1583,9 +1989,9 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01126">1126</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01651">1651</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="flat__hashtable_8hpp_source.html#l01126">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::insert_equal()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="flat__hashtable_8hpp_source.html#l01651">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::insert_equal()</a>.</p>
 
 </div>
 </div>
@@ -1623,7 +2029,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01054">1054</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01575">1575</a> 行定义.</p>
 
 </div>
 </div>
@@ -1661,7 +2067,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01033">1033</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01554">1554</a> 行定义.</p>
 
 </div>
 </div>
@@ -1711,7 +2117,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01080">1080</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01602">1602</a> 行定义.</p>
 
 </div>
 </div>
@@ -1761,7 +2167,7 @@ template&lt;typename Iterator&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01063">1063</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01584">1584</a> 行定义.</p>
 
 </div>
 </div>
@@ -1798,9 +2204,9 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01090">1090</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01613">1613</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="flat__hashtable_8hpp_source.html#l01090">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::insert_unique()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="flat__hashtable_8hpp_source.html#l01613">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::insert_unique()</a>.</p>
 
 </div>
 </div>
@@ -1838,7 +2244,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>插入结果（迭代器和是否成功） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01040">1040</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01561">1561</a> 行定义.</p>
 
 </div>
 </div>
@@ -1870,7 +2276,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取键相等比较函数对象 </p>
 <dl class="section return"><dt>返回</dt><dd>键相等比较函数对象的副本 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00883">883</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01392">1392</a> 行定义.</p>
 
 </div>
 </div>
@@ -1908,7 +2314,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>按字典序比较结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01475">1475</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01993">1993</a> 行定义.</p>
 
 </div>
 </div>
@@ -1940,7 +2346,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取当前负载因子 </p>
 <dl class="section return"><dt>返回</dt><dd>负载因子（元素数量/容量） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00889">889</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01398">1398</a> 行定义.</p>
 
 </div>
 </div>
@@ -1972,7 +2378,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取最大负载因子 </p>
 <dl class="section return"><dt>返回</dt><dd>最大负载因子 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00897">897</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01406">1406</a> 行定义.</p>
 
 </div>
 </div>
@@ -2009,7 +2415,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00903">903</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01412">1412</a> 行定义.</p>
 
 </div>
 </div>
@@ -2041,7 +2447,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取最大可能大小 </p>
 <dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00859">859</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01362">1362</a> 行定义.</p>
 
 </div>
 </div>
@@ -2079,12 +2485,12 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00744">744</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01124">1124</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ac21d8487e3c267360f0412990ebd54b9" name="ac21d8487e3c267360f0412990ebd54b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac21d8487e3c267360f0412990ebd54b9">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="a00a3db58f371df27d2b91c99cccef3f7" name="a00a3db58f371df27d2b91c99cccef3f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00a3db58f371df27d2b91c99cccef3f7">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2117,7 +2523,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00783">783</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01164">1164</a> 行定义.</p>
 
 </div>
 </div>
@@ -2154,7 +2560,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00913">913</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01422">1422</a> 行定义.</p>
 
 </div>
 </div>
@@ -2192,7 +2598,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 </dl>
 <p>确保哈希表至少能容纳 n 个元素而不触发 rehash。 </p>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00921">921</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01430">1430</a> 行定义.</p>
 
 </div>
 </div>
@@ -2224,7 +2630,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <p>获取元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l00853">853</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01356">1356</a> 行定义.</p>
 
 </div>
 </div>
@@ -2261,7 +2667,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01434">1434</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="flat__hashtable_8hpp_source.html">flat_hashtable.hpp</a> 第 <a class="el" href="flat__hashtable_8hpp_source.html#l01960">1960</a> 行定义.</p>
 
 </div>
 </div>
@@ -2282,7 +2688,7 @@ template&lt;typename Value, typename Key, typename HashFcn, typename ExtractKey,
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1flat__hashtable.html">flat_hashtable</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

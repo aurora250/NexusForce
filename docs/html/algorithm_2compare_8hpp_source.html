@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: compare.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -156,28 +177,28 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> Compare&gt;</div>
 <div class="foldopen" id="foldopen00133" data-start="{" data-end="}">
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">  133</a></span><span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b, Compare comp) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(comp(a, b))) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">  133</a></span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b, Compare comp) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(comp(a, b))) {</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">return</span> comp(a, b) ? b : a;</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
 </div>
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00145" data-start="{" data-end="}">
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gaf3436b4f9b905e64af861c11f72d303e">  145</a></span><span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(a &lt; b)) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gaf3436b4f9b905e64af861c11f72d303e">  145</a></span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(a &lt; b)) {</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> a &lt; b ? b : a;</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>}</div>
 </div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
 <div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> Compare&gt;</div>
 <div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">  163</a></span><span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">min</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b, Compare comp) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(comp(b, a))) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">  163</a></span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">min</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b, Compare comp) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(comp(b, a))) {</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">return</span> comp(b, a) ? b : a;</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
 </div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#ga6184e006fb01c20d14d16ff0a7bc7168">  175</a></span><span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">min</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(b &lt; a)) {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#ga6184e006fb01c20d14d16ff0a7bc7168">  175</a></span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keyword">const</span> T&amp; <a class="code hl_function" href="group___compare_algorithms.html#ga7bddcf59f3f004edc5551486bdbf5595">min</a>(<span class="keyword">const</span> T&amp; a, <span class="keyword">const</span> T&amp; b) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(b &lt; a)) {</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">return</span> b &lt; a ? b : a;</div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
 </div>
@@ -217,13 +238,13 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keywordflow">if</span> (first == last) {</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        <span class="keywordflow">return</span> first;</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    }</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    Iterator result = first;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    Iterator <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = first;</div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="keywordflow">while</span> (++first != last) {</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (comp(*result, *first)) {</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            result = first;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (comp(*<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, *first)) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = first;</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    }</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>}</div>
 </div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span></div>
@@ -248,13 +269,13 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">if</span> (first == last) {</div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="keywordflow">return</span> first;</div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    }</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    Iterator result = first;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    Iterator <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = first;</div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordflow">while</span> (++first != last) {</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">if</span> (comp(*first, *result)) {</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            result = first;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">if</span> (comp(*first, *<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>)) {</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = first;</div>
 <div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        }</div>
 <div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    }</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>}</div>
 </div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span></div>
@@ -326,11 +347,11 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> Compare&gt;</div>
 <div class="foldopen" id="foldopen00408" data-start="{" data-end="}">
 <div class="line"><a id="l00408" name="l00408"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">  408</a></span><span class="keyword">constexpr</span> T <a class="code hl_function" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">clamp</a>(<span class="keyword">const</span> T&amp; value, <span class="keyword">const</span> T&amp; lower, <span class="keyword">const</span> T&amp; upper, Compare comp) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(comp(value, lower))) {</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keywordflow">if</span> (comp(value, lower)) {</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        <span class="keywordflow">return</span> lower;</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keywordflow">if</span> (comp(value, <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a">lower</a>)) {</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a">lower</a>;</div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    }</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keywordflow">if</span> (comp(upper, value)) {</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="keywordflow">return</span> upper;</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="keywordflow">if</span> (comp(<a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a">upper</a>, value)) {</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a">upper</a>;</div>
 <div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    }</div>
 <div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    <span class="keywordflow">return</span> value;</div>
 <div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>}</div>
@@ -338,8 +359,8 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span></div>
 <div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="foldopen" id="foldopen00427" data-start="{" data-end="}">
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gac6c8e2d0764b677343256950f704174a">  427</a></span><span class="keyword">constexpr</span> T <a class="code hl_function" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">clamp</a>(<span class="keyword">const</span> T&amp; value, <span class="keyword">const</span> T&amp; lower, <span class="keyword">const</span> T&amp; upper) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(lower &lt; upper)) {</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">clamp</a>(value, lower, upper, _NEFORCE <a class="code hl_struct" href="structneforce_1_1less.html">less&lt;&gt;</a>());</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno"><a class="line" href="group___compare_algorithms.html#gac6c8e2d0764b677343256950f704174a">  427</a></span><span class="keyword">constexpr</span> T <a class="code hl_function" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">clamp</a>(<span class="keyword">const</span> T&amp; value, <span class="keyword">const</span> T&amp; lower, <span class="keyword">const</span> T&amp; upper) <span class="keyword">noexcept</span>(<span class="keyword">noexcept</span>(<a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a">lower</a> &lt; <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a">upper</a>)) {</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___compare_algorithms.html#gaa8be707d774b471b7ec29aaf462c31c1">clamp</a>(value, <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a">lower</a>, <a class="code hl_enumvalue" href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a">upper</a>, _NEFORCE <a class="code hl_struct" href="structneforce_1_1less.html">less&lt;&gt;</a>());</div>
 <div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>}</div>
 </div>
 <div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span></div>
@@ -416,14 +437,56 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___compare_algorithms.html#ga75c13416a546f3f72bb1d5bec9ae5ab0">mismatch</a>(first1, last1, first2, _NEFORCE <a class="code hl_struct" href="structneforce_1_1equal__to.html">equal_to&lt;&gt;</a>());</div>
 <div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>}</div>
 </div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span> <span class="comment">// CompareAlgorithms</span></div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span> <span class="comment">// StandardAlgorithms</span></div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span> </div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ALGORITHM_COMPARE_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1list_html"><div class="ttname"><a href="classneforce_1_1list.html">neforce::list</a></div><div class="ttdoc">双向链表容器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00185">list.hpp:185</a></div></div>
-<div class="ttc" id="aclassneforce_1_1list_html_a202307b17eaf5ebb2a853faec4b10e42"><div class="ttname"><a href="classneforce_1_1list.html#a202307b17eaf5ebb2a853faec4b10e42">neforce::list::begin</a></div><div class="ttdeci">iterator begin() noexcept</div><div class="ttdoc">获取起始迭代器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00396">list.hpp:396</a></div></div>
-<div class="ttc" id="aclassneforce_1_1list_html_ad324ccc01be09a167fdda863fce62e0f"><div class="ttname"><a href="classneforce_1_1list.html#ad324ccc01be09a167fdda863fce62e0f">neforce::list::end</a></div><div class="ttdeci">iterator end() noexcept</div><div class="ttdoc">获取结束迭代器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00402">list.hpp:402</a></div></div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span> </div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_equal(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>    <span class="keyword">static_assert</span>(is_standard_integral_v&lt;T&gt;, <span class="stringliteral">&quot;T must be standard integer type&quot;</span>);</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>    <span class="keyword">static_assert</span>(is_standard_integral_v&lt;U&gt;, <span class="stringliteral">&quot;U must be standard integer type&quot;</span>);</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span> </div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    NEFORCE_IF_CONSTEXPR(is_signed_v&lt;T&gt; == is_signed_v&lt;U&gt;)</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    <span class="keywordflow">return</span> t == u;</div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>    <span class="keywordflow">else</span> NEFORCE_IF_CONSTEXPR(is_signed_v&lt;T&gt;) <span class="keywordflow">return</span> t &gt;= 0 &amp;&amp; make_unsigned_t&lt;T&gt;(t) == u;</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>    <span class="keywordflow">else</span> <span class="keywordflow">return</span> u &gt;= 0 &amp;&amp; t == make_unsigned_t&lt;U&gt;(u);</div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>}</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span> </div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_not_equal(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>    <span class="keywordflow">return</span> !_NEFORCE compare_equal(t, u);</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>}</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span> </div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_less(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>    <span class="keyword">static_assert</span>(is_standard_integral_v&lt;T&gt;, <span class="stringliteral">&quot;T must be standard integer type&quot;</span>);</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    <span class="keyword">static_assert</span>(is_standard_integral_v&lt;U&gt;, <span class="stringliteral">&quot;U must be standard integer type&quot;</span>);</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span> </div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    NEFORCE_IF_CONSTEXPR(is_signed_v&lt;T&gt; == is_signed_v&lt;U&gt;)</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    <span class="keywordflow">return</span> t &lt; u;</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>    <span class="keywordflow">else</span> NEFORCE_IF_CONSTEXPR(is_signed_v&lt;T&gt;) <span class="keywordflow">return</span> t &lt; 0 || make_unsigned_t&lt;T&gt;(t) &lt; u;</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    <span class="keywordflow">else</span> <span class="keywordflow">return</span> u &gt;= 0 &amp;&amp; t &lt; make_unsigned_t&lt;U&gt;(u);</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>}</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span> </div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_greater(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    <span class="keywordflow">return</span> _NEFORCE compare_less(u, t);</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>}</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span> </div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_less_equal(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>    <span class="keywordflow">return</span> !_NEFORCE compare_less(u, t);</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>}</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span> </div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span><a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> compare_greater_equal(T t, U u) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    <span class="keywordflow">return</span> !_NEFORCE compare_less(t, u);</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>}</div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span> <span class="comment">// CompareAlgorithms</span></div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span> <span class="comment">// StandardAlgorithms</span></div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span> </div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ALGORITHM_COMPARE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1list_html"><div class="ttname"><a href="classneforce_1_1list.html">neforce::list</a></div><div class="ttdoc">双向链表容器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00186">list.hpp:186</a></div></div>
+<div class="ttc" id="aclassneforce_1_1list_html_a202307b17eaf5ebb2a853faec4b10e42"><div class="ttname"><a href="classneforce_1_1list.html#a202307b17eaf5ebb2a853faec4b10e42">neforce::list::begin</a></div><div class="ttdeci">iterator begin() noexcept</div><div class="ttdoc">获取起始迭代器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00610">list.hpp:610</a></div></div>
+<div class="ttc" id="aclassneforce_1_1list_html_ad324ccc01be09a167fdda863fce62e0f"><div class="ttname"><a href="classneforce_1_1list.html#ad324ccc01be09a167fdda863fce62e0f">neforce::list::end</a></div><div class="ttdeci">iterator end() noexcept</div><div class="ttdoc">获取结束迭代器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00616">list.hpp:616</a></div></div>
 <div class="ttc" id="agroup___bound_algorithms_html_ga7b3b1a5476a623e135ea53851cdc80bd"><div class="ttname"><a href="group___bound_algorithms.html#ga7b3b1a5476a623e135ea53851cdc80bd">neforce::lower_bound</a></div><div class="ttdeci">constexpr Iterator lower_bound(Iterator first, Iterator last, const T &amp;value, Compare comp)</div><div class="ttdoc">查找有序范围中第一个不小于指定值的元素位置</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00043">search.hpp:43</a></div></div>
 <div class="ttc" id="agroup___bound_algorithms_html_gac921ba98c610b6c4496a8824e7241c57"><div class="ttname"><a href="group___bound_algorithms.html#gac921ba98c610b6c4496a8824e7241c57">neforce::upper_bound</a></div><div class="ttdeci">constexpr Iterator upper_bound(Iterator first, Iterator last, const T &amp;value, Compare comp)</div><div class="ttdoc">查找有序范围中第一个大于指定值的元素位置</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00096">search.hpp:96</a></div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_ga01cef81098318a2152246c3d836c1545"><div class="ttname"><a href="group___compare_algorithms.html#ga01cef81098318a2152246c3d836c1545">neforce::minmax_element</a></div><div class="ttdeci">constexpr pair&lt; Iterator, Iterator &gt; minmax_element(Iterator first, Iterator last, Compare comp)</div><div class="ttdoc">同时查找范围中的最小和最大元素</div><div class="ttdef"><b>定义</b> <a href="#l00337">algorithm/compare.hpp:337</a></div></div>
@@ -437,10 +500,14 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___compare_algorithms_html_gabf30f4f3f5ee42067cfbed72e96e1b61"><div class="ttname"><a href="group___compare_algorithms.html#gabf30f4f3f5ee42067cfbed72e96e1b61">neforce::median</a></div><div class="ttdeci">constexpr T median(const T &amp;a, const T &amp;b, const T &amp;c, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回三个值的中位数</div><div class="ttdef"><b>定义</b> <a href="#l00193">algorithm/compare.hpp:193</a></div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_gacc7ec6cd2134fb437b992f481b7e5057"><div class="ttname"><a href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">neforce::max</a></div><div class="ttdeci">constexpr const T &amp; max(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回两个值中的较大者</div><div class="ttdef"><b>定义</b> <a href="#l00133">algorithm/compare.hpp:133</a></div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_gae2b6457d8fa4446ee08f0a363e022766"><div class="ttname"><a href="group___compare_algorithms.html#gae2b6457d8fa4446ee08f0a363e022766">neforce::min_element</a></div><div class="ttdeci">constexpr Iterator min_element(Iterator first, Iterator last, Compare comp)</div><div class="ttdoc">查找范围中的最小元素</div><div class="ttdef"><b>定义</b> <a href="#l00287">algorithm/compare.hpp:287</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00561">concepts.hpp:561</a></div></div>
-<div class="ttc" id="agroup___iterator_category_checks_html_gad4ad20a0181ba7c28b10d7f297497fe9"><div class="ttname"><a href="group___iterator_category_checks.html#gad4ad20a0181ba7c28b10d7f297497fe9">neforce::is_ranges_input_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_input_iter_v</div><div class="ttdoc">检查是否为范围输入迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00540">concepts.hpp:540</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___hexadecimal_html_gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a"><div class="ttname"><a href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a">neforce::hex_case::upper</a></div><div class="ttdeci">@ upper</div><div class="ttdoc">大写 A-F</div><div class="ttdef"><b>定义</b> <a href="hexadecimal_8hpp_source.html#l00313">hexadecimal.hpp:313</a></div></div>
+<div class="ttc" id="agroup___hexadecimal_html_gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a"><div class="ttname"><a href="group___hexadecimal.html#gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a">neforce::hex_case::lower</a></div><div class="ttdeci">@ lower</div><div class="ttdoc">小写 a-f</div><div class="ttdef"><b>定义</b> <a href="hexadecimal_8hpp_source.html#l00312">hexadecimal.hpp:312</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gace1b5811f58b26e736680d8234eb5627"><div class="ttname"><a href="group___iterator_category_checks.html#gace1b5811f58b26e736680d8234eb5627">neforce::is_ranges_fwd_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_fwd_iter_v</div><div class="ttdoc">检查是否为范围前向迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00573">concepts.hpp:573</a></div></div>
+<div class="ttc" id="agroup___iterator_category_checks_html_gad4ad20a0181ba7c28b10d7f297497fe9"><div class="ttname"><a href="group___iterator_category_checks.html#gad4ad20a0181ba7c28b10d7f297497fe9">neforce::is_ranges_input_iter_v</a></div><div class="ttdeci">constexpr bool is_ranges_input_iter_v</div><div class="ttdoc">检查是否为范围输入迭代器</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00552">concepts.hpp:552</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_gaec610c752e80ab2196ab3377eb84e06b"><div class="ttname"><a href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">neforce::next</a></div><div class="ttdeci">constexpr Iterator next(Iterator iter, iter_difference_t&lt; Iterator &gt; n=1)</div><div class="ttdoc">获取迭代器的后一个位置</div><div class="ttdef"><b>定义</b> <a href="iterator_8hpp_source.html#l00157">iterator.hpp:157</a></div></div>
 <div class="ttc" id="agroup___pair_html_ga8ba7be57322c36c8bc13d6c50dbc0c4c"><div class="ttname"><a href="group___pair.html#ga8ba7be57322c36c8bc13d6c50dbc0c4c">neforce::make_pair</a></div><div class="ttdeci">constexpr pair&lt; unwrap_ref_decay_t&lt; T1 &gt;, unwrap_ref_decay_t&lt; T2 &gt; &gt; make_pair(T1 &amp;&amp;x, T2 &amp;&amp;y) noexcept(conjunction&lt; is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T1 &gt;, T1 &gt;, is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T2 &gt;, T2 &gt; &gt;::value)</div><div class="ttdoc">创建pair的辅助函数</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00471">pair.hpp:471</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga92c50bf8e7847d7337041d7de81c3336"><div class="ttname"><a href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">neforce::enable_if_t</a></div><div class="ttdeci">typename enable_if&lt; Test, T &gt;::type enable_if_t</div><div class="ttdoc">enable_if的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00118">type_traits.hpp:118</a></div></div>
 <div class="ttc" id="amemory_2memory_8hpp_html"><div class="ttname"><a href="memory_2memory_8hpp.html">memory.hpp</a></div><div class="ttdoc">内存操作函数</div></div>
 <div class="ttc" id="apair_8hpp_html"><div class="ttname"><a href="pair_8hpp.html">pair.hpp</a></div><div class="ttdoc">键值对</div></div>
@@ -455,7 +522,7 @@ $(function(){initNavTree('algorithm_2compare_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>algorithm</b></li><li class="navelem"><a href="algorithm_2compare_8hpp.html">compare.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

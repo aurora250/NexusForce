@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::thread_pool::timer_scheduler::scheduled_task</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1a954550a5f52516ebb4b331d93558bd73" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1thread__pool_1_1timer__scheduler_1a58cdbb43caaeaf20b3b0aacaaf847490" kindref="member">handler_type</ref></type>
+        <definition>handler_type neforce::thread_pool::timer_scheduler::scheduled_task::handler</definition>
+        <argsstring></argsstring>
+        <name>handler</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::scheduled_task::handler</qualifiedname>
+        <briefdescription>
+<para>包装后的回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="454" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="454" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1abed491f2c384a733c10942bfebdc3c66" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt; &gt;</type>
+        <definition>shared_ptr&lt;atomic&lt;bool&gt; &gt; neforce::thread_pool::timer_scheduler::scheduled_task::cancelled</definition>
+        <argsstring></argsstring>
+        <name>cancelled</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::scheduled_task::cancelled</qualifiedname>
+        <briefdescription>
+<para>取消标志 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="455" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="455" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1abaa80c6e47ba64ab0775c9853db13302" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; _NEFORCE <ref refid="classneforce_1_1promise" kindref="compound">promise</ref>&lt; void &gt; &gt;</type>
+        <definition>shared_ptr&lt;_NEFORCE promise&lt;void&gt; &gt; neforce::thread_pool::timer_scheduler::scheduled_task::done</definition>
+        <argsstring></argsstring>
+        <name>done</name>
+        <qualifiedname>neforce::thread_pool::timer_scheduler::scheduled_task::done</qualifiedname>
+        <briefdescription>
+<para>执行完成信号 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="456" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="456" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>已排期的定时任务 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>neforce::shared_ptr&lt; _NEFORCE neforce::promise&lt; void &gt; &gt;</label>
+        <link refid="classneforce_1_1shared__ptr"/>
+      </node>
+      <node id="2">
+        <label>neforce::shared_ptr&lt; neforce::atomic&lt; bool &gt; &gt;</label>
+        <link refid="classneforce_1_1shared__ptr"/>
+      </node>
+      <node id="1">
+        <label>neforce::thread_pool::timer_scheduler::scheduled_task</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>cancelled</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>done</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="453" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="453" bodyend="457"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1abed491f2c384a733c10942bfebdc3c66" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler::scheduled_task</scope><name>cancelled</name></member>
+      <member refid="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1abaa80c6e47ba64ab0775c9853db13302" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler::scheduled_task</scope><name>done</name></member>
+      <member refid="structneforce_1_1thread__pool_1_1timer__scheduler_1_1scheduled__task_1a954550a5f52516ebb4b331d93558bd73" prot="public" virt="non-virtual"><scope>neforce::thread_pool::timer_scheduler::scheduled_task</scope><name>handler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

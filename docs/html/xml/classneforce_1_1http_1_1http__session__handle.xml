@@ -1,0 +1,572 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__session__handle" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_session_handle</compoundname>
+    <includes refid="http__server__message_8hpp" local="no">http_server_message.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http__session__handle_1a59a84fc784f2c2912692051266701781" prot="public" static="no">
+        <type>function&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *()&gt;</type>
+        <definition>using neforce::http::http_session_handle::resolver_t = function&lt;http_session*()&gt;</definition>
+        <argsstring></argsstring>
+        <name>resolver_t</name>
+        <qualifiedname>neforce::http::http_session_handle::resolver_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="111" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http__session__handle_1a5b21f2036e2a5dcd808dc65bdbbf7e2b" prot="public" static="no">
+        <type>function&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;()&gt;</type>
+        <definition>using neforce::http::http_session_handle::shared_resolver_t = function&lt;shared_ptr&lt;http_session&gt;()&gt;</definition>
+        <argsstring></argsstring>
+        <name>shared_resolver_t</name>
+        <qualifiedname>neforce::http::http_session_handle::shared_resolver_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="112" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__session__handle_1a644e20a37b97c674781c15853a863d86" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
+        <definition>shared_ptr&lt;http_session&gt; neforce::http::http_session_handle::owner_</definition>
+        <argsstring></argsstring>
+        <name>owner_</name>
+        <qualifiedname>neforce::http::http_session_handle::owner_</qualifiedname>
+        <briefdescription>
+<para>会话所有权 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="181" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__session__handle_1aea93745267d6ff18a4a005eb81905bc5" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+        <definition>http_session* neforce::http::http_session_handle::session_</definition>
+        <argsstring></argsstring>
+        <name>session_</name>
+        <qualifiedname>neforce::http::http_session_handle::session_</qualifiedname>
+        <briefdescription>
+<para>已创建的会话 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="182" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="182" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__session__handle_1afa52cfaaccc4756097366cf10ea8ca62" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session_handle::created_</definition>
+        <argsstring></argsstring>
+        <name>created_</name>
+        <qualifiedname>neforce::http::http_session_handle::created_</qualifiedname>
+        <briefdescription>
+<para>会话是否由本请求创建 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="183" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="183" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__session__handle_1af2d7f1f6939699f0549a62ced3c8b70e" prot="private" static="no" mutable="no">
+        <type>resolver_t</type>
+        <definition>resolver_t neforce::http::http_session_handle::resolver_</definition>
+        <argsstring></argsstring>
+        <name>resolver_</name>
+        <qualifiedname>neforce::http::http_session_handle::resolver_</qualifiedname>
+        <briefdescription>
+<para>按需创建解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="184" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__session__handle_1ac499d5e055889a46821247aaa00c4859" prot="private" static="no" mutable="no">
+        <type>shared_resolver_t</type>
+        <definition>shared_resolver_t neforce::http::http_session_handle::shared_resolver_</definition>
+        <argsstring></argsstring>
+        <name>shared_resolver_</name>
+        <qualifiedname>neforce::http::http_session_handle::shared_resolver_</qualifiedname>
+        <briefdescription>
+<para>按需创建解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="185" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="185" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a0aad79ca346a98aa14141ed3290dbb74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::http_session_handle</definition>
+        <argsstring>()=default</argsstring>
+        <name>http_session_handle</name>
+        <qualifiedname>neforce::http::http_session_handle::http_session_handle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="114" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1acc89c083e33f622d5b0c45f05cb7c5db" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::http_session_handle</definition>
+        <argsstring>(http_session *session) noexcept</argsstring>
+        <name>http_session_handle</name>
+        <qualifiedname>neforce::http::http_session_handle::http_session_handle</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="116" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a2966038b42722686ba9d51432b1f7c4f" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::http_session_handle</definition>
+        <argsstring>(shared_ptr&lt; http_session &gt; session) noexcept</argsstring>
+        <name>http_session_handle</name>
+        <qualifiedname>neforce::http::http_session_handle::http_session_handle</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="117" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1aa2b22645e8fad43e7ff8358be4e07955" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>http_session_handle &amp;</type>
+        <definition>http_session_handle &amp; neforce::http::http_session_handle::operator=</definition>
+        <argsstring>(http_session *session) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_session_handle::operator=</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="119" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a855e720cef66d186683b44d98bde9771" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>http_session_handle &amp;</type>
+        <definition>http_session_handle &amp; neforce::http::http_session_handle::operator=</definition>
+        <argsstring>(shared_ptr&lt; http_session &gt; session) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_session_handle::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="120" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1ae9a9de945147b729d209adec0c78c1a2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>http_session_handle &amp;</type>
+        <definition>http_session_handle &amp; neforce::http::http_session_handle::operator=</definition>
+        <argsstring>(nullptr_t) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_session_handle::operator=</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gacb98a47b9e384b2934a9c2dbd3c2d598" kindref="member">nullptr_t</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="121" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a02d5cea2c40ba51d98360cd23326b7a1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+        <definition>http_session * neforce::http::http_session_handle::get</definition>
+        <argsstring>()</argsstring>
+        <name>get</name>
+        <qualifiedname>neforce::http::http_session_handle::get</qualifiedname>
+        <briefdescription>
+<para>获取会话，必要时按需创建 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="127" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a4bd76d4e369cacd069ae9e5e3d1d52f0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+        <definition>http_session * neforce::http::http_session_handle::materialized</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>materialized</name>
+        <qualifiedname>neforce::http::http_session_handle::materialized</qualifiedname>
+        <briefdescription>
+<para>获取已创建的会话，不触发按需创建 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已创建的会话指针，未创建返回nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="133" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a8776bf762b9c98c0ed09390398718e0f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session_handle::created</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>created</name>
+        <qualifiedname>neforce::http::http_session_handle::created</qualifiedname>
+        <briefdescription>
+<para>检查会话是否由本请求按需创建 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>本请求创建了会话返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="139" column="11"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1a8776bf762b9c98c0ed09390398718e0f">created</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1a8776bf762b9c98c0ed09390398718e0f">created</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a10eeed6f3a4f9c888110374b4464f6a1" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session_handle::mark_created</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>mark_created</name>
+        <qualifiedname>neforce::http::http_session_handle::mark_created</qualifiedname>
+        <briefdescription>
+<para>标记会话由本请求创建 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="144" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1a10eeed6f3a4f9c888110374b4464f6a1">mark_created</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1a10eeed6f3a4f9c888110374b4464f6a1">mark_created</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a9e9c4b06145e633cc58d397c9eb196c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session_handle::set_resolver</definition>
+        <argsstring>(resolver_t resolver)</argsstring>
+        <name>set_resolver</name>
+        <qualifiedname>neforce::http::http_session_handle::set_resolver</qualifiedname>
+        <param>
+          <type>resolver_t</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>设置按需创建解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="150" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1a9e9c4b06145e633cc58d397c9eb196c0">set_resolver</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1a9e9c4b06145e633cc58d397c9eb196c0">set_resolver</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a95acd9b3b904b15700c1a5b252da750d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session_handle::set_shared_resolver</definition>
+        <argsstring>(shared_resolver_t resolver)</argsstring>
+        <name>set_shared_resolver</name>
+        <qualifiedname>neforce::http::http_session_handle::set_shared_resolver</qualifiedname>
+        <param>
+          <type>shared_resolver_t</type>
+          <declname>resolver</declname>
+        </param>
+        <briefdescription>
+<para>设置共享所有权解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resolver</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>返回 <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref> 的解析器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="156" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1a95acd9b3b904b15700c1a5b252da750d">set_shared_resolver</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1a95acd9b3b904b15700c1a5b252da750d">set_shared_resolver</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1aaa16d50980d51742c6965c1a69402c20" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session_handle::set_session</definition>
+        <argsstring>(shared_ptr&lt; http_session &gt; session) noexcept</argsstring>
+        <name>set_session</name>
+        <qualifiedname>neforce::http::http_session_handle::set_session</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &gt;</type>
+          <declname>session</declname>
+        </param>
+        <briefdescription>
+<para>直接绑定已取得的会话，并持有其所有权 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>session</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话共享指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="162" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1aaa16d50980d51742c6965c1a69402c20">set_session</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1aaa16d50980d51742c6965c1a69402c20">set_session</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a238b45f4ae5d6beb11752e8b5670589d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session_handle::reset</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::http::http_session_handle::reset</qualifiedname>
+        <briefdescription>
+<para>清空句柄与解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="167" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__session__handle_1a238b45f4ae5d6beb11752e8b5670589d">reset</references>
+        <referencedby refid="classneforce_1_1http_1_1http__session__handle_1a238b45f4ae5d6beb11752e8b5670589d">reset</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a18fa41a064be6a68afdaf4ec7ffc3ff4" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::operator http_session *</definition>
+        <argsstring>()</argsstring>
+        <name>operator http_session *</name>
+        <qualifiedname>neforce::http::http_session_handle::operator http_session *</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="169" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1ae6d68606f63dfa6f3ec9f0c1290531db" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::operator const http_session *</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator const http_session *</name>
+        <qualifiedname>neforce::http::http_session_handle::operator const http_session *</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="170" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a2d9f19e9934b385cbc1d5473347f626b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+        <definition>http_session * neforce::http::http_session_handle::operator-&gt;</definition>
+        <argsstring>()</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::http::http_session_handle::operator-&gt;</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="171" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a98f3c7a0ede7c25d7547cb773430fdc2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> *</type>
+        <definition>const http_session * neforce::http::http_session_handle::operator-&gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::http::http_session_handle::operator-&gt;</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="172" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1ab565d019a386fca333b6c5489dceab9f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &amp;</type>
+        <definition>http_session &amp; neforce::http::http_session_handle::operator*</definition>
+        <argsstring>()</argsstring>
+        <name>operator*</name>
+        <qualifiedname>neforce::http::http_session_handle::operator*</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="173" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1ae9a54e5296dab4ca736fe633721a061e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref> &amp;</type>
+        <definition>const http_session &amp; neforce::http::http_session_handle::operator*</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator*</name>
+        <qualifiedname>neforce::http::http_session_handle::operator*</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="174" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a21fa8ddba441f4009a0779caee20ad29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session_handle::operator==</definition>
+        <argsstring>(nullptr_t) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::http::http_session_handle::operator==</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gacb98a47b9e384b2934a9c2dbd3c2d598" kindref="member">nullptr_t</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="176" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1ab57f17d65574eb18e87feff1f16c5fbf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session_handle::operator!=</definition>
+        <argsstring>(nullptr_t) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::http::http_session_handle::operator!=</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gacb98a47b9e384b2934a9c2dbd3c2d598" kindref="member">nullptr_t</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="177" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__session__handle_1a7f4a6ee7d1991c892d23389ddf3195dd" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_session_handle::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>neforce::http::http_session_handle::operator bool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="178" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>惰性会话句柄 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" line="109" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_server_message.hpp" bodystart="109" bodyend="186"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a8776bf762b9c98c0ed09390398718e0f" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>created</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1afa52cfaaccc4756097366cf10ea8ca62" prot="private" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>created_</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a02d5cea2c40ba51d98360cd23326b7a1" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>get</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a0aad79ca346a98aa14141ed3290dbb74" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>http_session_handle</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1acc89c083e33f622d5b0c45f05cb7c5db" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>http_session_handle</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a2966038b42722686ba9d51432b1f7c4f" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>http_session_handle</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a10eeed6f3a4f9c888110374b4464f6a1" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>mark_created</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a4bd76d4e369cacd069ae9e5e3d1d52f0" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>materialized</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a7f4a6ee7d1991c892d23389ddf3195dd" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator bool</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ae6d68606f63dfa6f3ec9f0c1290531db" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator const http_session *</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a18fa41a064be6a68afdaf4ec7ffc3ff4" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator http_session *</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ab57f17d65574eb18e87feff1f16c5fbf" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ab565d019a386fca333b6c5489dceab9f" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator*</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ae9a54e5296dab4ca736fe633721a061e" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator*</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a2d9f19e9934b385cbc1d5473347f626b" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a98f3c7a0ede7c25d7547cb773430fdc2" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1aa2b22645e8fad43e7ff8358be4e07955" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a855e720cef66d186683b44d98bde9771" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ae9a9de945147b729d209adec0c78c1a2" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a21fa8ddba441f4009a0779caee20ad29" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a644e20a37b97c674781c15853a863d86" prot="private" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>owner_</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a238b45f4ae5d6beb11752e8b5670589d" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>reset</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1af2d7f1f6939699f0549a62ced3c8b70e" prot="private" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>resolver_</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a59a84fc784f2c2912692051266701781" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>resolver_t</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1aea93745267d6ff18a4a005eb81905bc5" prot="private" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>session_</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a9e9c4b06145e633cc58d397c9eb196c0" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>set_resolver</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1aaa16d50980d51742c6965c1a69402c20" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>set_session</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a95acd9b3b904b15700c1a5b252da750d" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>set_shared_resolver</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1ac499d5e055889a46821247aaa00c4859" prot="private" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>shared_resolver_</name></member>
+      <member refid="classneforce_1_1http_1_1http__session__handle_1a5b21f2036e2a5dcd808dc65bdbbf7e2b" prot="public" virt="non-virtual"><scope>neforce::http::http_session_handle</scope><name>shared_resolver_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

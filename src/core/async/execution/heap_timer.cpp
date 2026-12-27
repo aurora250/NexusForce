@@ -19,10 +19,10 @@ heap_timer::token heap_timer::insert(const steady_clock::time_point& deadline, c
 
     // The hint only needs to be early enough to wake a parked thread;
     // a later deadline must not overwrite an earlier one.
-    const int64_t ns = deadline.since_epoch().count();
-    const int64_t hint = next_deadline_ns_.load(memory_order_relaxed);
-    if (hint == 0 || ns < hint) {
-        next_deadline_ns_.store(ns, memory_order_release);
+    const nanoseconds ns = deadline.since_epoch();
+    const nanoseconds hint = next_deadline_.load(memory_order_relaxed);
+    if (hint.count() == 0 || ns < hint) {
+        next_deadline_.store(ns, memory_order_release);
     }
     return id;
 }
@@ -37,10 +37,10 @@ bool heap_timer::cancel(const token id) {
     --live_;
 
     if (live_ == 0) {
-        next_deadline_ns_.store(0, memory_order_release);
+        next_deadline_.store(0, memory_order_release);
         return true;
     }
-    // The cancelled entry may still sit at the top, which only makes the hint earlier than necessary;
+    // The canceled entry may still sit at the top, which only makes the hint earlier than necessary;
     // compaction keeps the heap from growing without bound.
     if (heap_.size() > live_ * 2 + 64) {
         drop_cancelled_locked();
@@ -53,7 +53,7 @@ bool heap_timer::next_deadline(steady_clock::time_point& out) const {
     lock<mutex> guard{mutex_};
     auto* self = const_cast<heap_timer*>(this);
     // A precise query is also the natural place to refresh the lock-free hint:
-    // dropping cancelled tops here keeps later parks from waking on an already dead deadline.
+    // dropping canceled tops here keeps later parks from waking on an already dead deadline.
     self->refresh_hint_locked();
     if (heap_.empty()) {
         return false;
@@ -62,7 +62,7 @@ bool heap_timer::next_deadline(steady_clock::time_point& out) const {
     return true;
 }
 
-int64_t heap_timer::next_deadline_ns() const noexcept { return next_deadline_ns_.load(memory_order_acquire); }
+nanoseconds heap_timer::next_deadline() const noexcept { return next_deadline_.load(memory_order_acquire); }
 
 size_t heap_timer::drain_expired(const steady_clock::time_point& now, expired_entry* out, const size_t max_count) {
     lock<mutex> guard{mutex_};
@@ -109,7 +109,7 @@ void heap_timer::clear() {
     heap_.clear();
     states_.clear();
     live_ = 0;
-    next_deadline_ns_.store(0, memory_order_release);
+    next_deadline_.store(0, memory_order_release);
 }
 
 void heap_timer::drop_cancelled_locked() {
@@ -144,8 +144,8 @@ void heap_timer::drop_cancelled_locked() {
 
 void heap_timer::refresh_hint_locked() {
     drop_cancelled_locked();
-    const int64_t ns = heap_.empty() ? 0 : heap_.front().deadline.since_epoch().count();
-    next_deadline_ns_.store(ns, memory_order_release);
+    const nanoseconds ns = heap_.empty() ? 0 : heap_.front().deadline.since_epoch();
+    next_deadline_.store(ns, memory_order_release);
 }
 
 NEFORCE_END_NAMESPACE__

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['引用包装_0',['引用包装',['../group___reference_wrapper.html',1,'']]]
+  ['崩溃转储_0',['崩溃转储',['../group___crash_dump.html',1,'']]]
 ];

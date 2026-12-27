@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: memory.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('simd_2memory_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('simd_2memory_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,56 +116,17 @@ $(function(){initNavTree('simd_2memory_8hpp.html','',''); });
 
 <p>跨平台 SIMD 内存操作  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="simd_2types_8hpp_source.html">NeForce/core/simd/types.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;NeForce/core/simd/arch/x86/memory.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/arch/arm/memory.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/arch/riscv/memory.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/arch/loongarch/memory.hpp&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 simd/memory.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="simd_2memory_8hpp__incl.svg" width="290" height="384"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="simd_2memory_8hpp__incl.svg" width="1470" height="1003"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="simd_2memory_8hpp_source.html">浏览该文件的源代码.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-函数</h2></td></tr>
-<tr class="memitem:ga570ba1e6cb3cd8503d1c358eeb2f94c5" id="r_ga570ba1e6cb3cd8503d1c358eeb2f94c5"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga570ba1e6cb3cd8503d1c358eeb2f94c5">neforce::simd::load_aligned</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga570ba1e6cb3cd8503d1c358eeb2f94c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐加载 128-bit 向量  <br /></td></tr>
-<tr class="memitem:ga3b3e174dfaa7ce9e6d9b8895dddfd133" id="r_ga3b3e174dfaa7ce9e6d9b8895dddfd133"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga3b3e174dfaa7ce9e6d9b8895dddfd133">neforce::simd::loadu_si128</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga3b3e174dfaa7ce9e6d9b8895dddfd133"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐加载 128-bit 向量  <br /></td></tr>
-<tr class="memitem:ga801e1957f674595892a4dca0e643346a" id="r_ga801e1957f674595892a4dca0e643346a"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga801e1957f674595892a4dca0e643346a">neforce::simd::loadu_si256</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga801e1957f674595892a4dca0e643346a"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐加载 256-bit 向量  <br /></td></tr>
-<tr class="memitem:ga81639bc6e781af9b00f3986615b3fa2f" id="r_ga81639bc6e781af9b00f3986615b3fa2f"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga81639bc6e781af9b00f3986615b3fa2f">neforce::simd::loadu_si512</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga81639bc6e781af9b00f3986615b3fa2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐加载 512-bit 向量  <br /></td></tr>
-<tr class="memitem:ga934fc18f17d70aa695ce106ced741d50" id="r_ga934fc18f17d70aa695ce106ced741d50"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga1681da5853ce1ba8d9ce275cafba4090">vec128f_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga934fc18f17d70aa695ce106ced741d50">neforce::simd::loadu_ps</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga934fc18f17d70aa695ce106ced741d50"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐加载单精度浮点向量（128-bit）  <br /></td></tr>
-<tr class="memitem:ga94374dab6d8b18425423ae40d0a93a36" id="r_ga94374dab6d8b18425423ae40d0a93a36"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga2f96202fcf0f211c17663e817baaee94">vec128d_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga94374dab6d8b18425423ae40d0a93a36">neforce::simd::loadu_pd</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga94374dab6d8b18425423ae40d0a93a36"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐加载双精度浮点向量（128-bit）  <br /></td></tr>
-<tr class="memitem:ga03838832d5b42f3c39044ea2c19edd01" id="r_ga03838832d5b42f3c39044ea2c19edd01"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga03838832d5b42f3c39044ea2c19edd01">neforce::simd::store_aligned</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga03838832d5b42f3c39044ea2c19edd01"><td class="mdescLeft">&#160;</td><td class="mdescRight">对齐存储 128-bit 向量  <br /></td></tr>
-<tr class="memitem:ga65f5087f4fffffc6fda6daff97dd9530" id="r_ga65f5087f4fffffc6fda6daff97dd9530"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga65f5087f4fffffc6fda6daff97dd9530">neforce::simd::storeu_si128</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga65f5087f4fffffc6fda6daff97dd9530"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐存储 128-bit 向量  <br /></td></tr>
-<tr class="memitem:ga3bfba464cd1c2d15b9b7170b906564d3" id="r_ga3bfba464cd1c2d15b9b7170b906564d3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga3bfba464cd1c2d15b9b7170b906564d3">neforce::simd::storeu_si256</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga3bfba464cd1c2d15b9b7170b906564d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐存储 256-bit 向量  <br /></td></tr>
-<tr class="memitem:ga6c90f7d24979172cc254c11829128a27" id="r_ga6c90f7d24979172cc254c11829128a27"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga6c90f7d24979172cc254c11829128a27">neforce::simd::storeu_si512</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga6c90f7d24979172cc254c11829128a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">非对齐存储 512-bit 向量  <br /></td></tr>
-<tr class="memitem:gadbed3e4052ea422d621c586d7de81247" id="r_gadbed3e4052ea422d621c586d7de81247"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gadbed3e4052ea422d621c586d7de81247">neforce::simd::store_stream</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:gadbed3e4052ea422d621c586d7de81247"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式存储 128-bit 向量，绕过缓存  <br /></td></tr>
-<tr class="memitem:gacc0534ba0c7fc24e3c86ea8c911f4f49" id="r_gacc0534ba0c7fc24e3c86ea8c911f4f49"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gacc0534ba0c7fc24e3c86ea8c911f4f49">neforce::simd::store_stream256</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> v) noexcept</td></tr>
-<tr class="memdesc:gacc0534ba0c7fc24e3c86ea8c911f4f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式存储 256-bit 向量，绕过缓存  <br /></td></tr>
-<tr class="memitem:ga5bf852dedaaa3d2218b9459e7eae5c04" id="r_ga5bf852dedaaa3d2218b9459e7eae5c04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga5bf852dedaaa3d2218b9459e7eae5c04">neforce::simd::store_stream512</a> (void *ptr, <a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga5bf852dedaaa3d2218b9459e7eae5c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式存储 512-bit 向量，绕过缓存  <br /></td></tr>
-<tr class="memitem:gac9f9fbaec4cda7d9c8b499bd30fc52c7" id="r_gac9f9fbaec4cda7d9c8b499bd30fc52c7"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gac9f9fbaec4cda7d9c8b499bd30fc52c7">neforce::simd::load_stream</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:gac9f9fbaec4cda7d9c8b499bd30fc52c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式加载 128-bit 向量  <br /></td></tr>
-<tr class="memitem:gae99a2244be376659ba3aab6a1c64e510" id="r_gae99a2244be376659ba3aab6a1c64e510"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gae99a2244be376659ba3aab6a1c64e510">neforce::simd::prefetch_read</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:gae99a2244be376659ba3aab6a1c64e510"><td class="mdescLeft">&#160;</td><td class="mdescRight">预取数据到所有缓存层级以供读取  <br /></td></tr>
-<tr class="memitem:ga802291ce9d8ce3967d215ff0a5ac2454" id="r_ga802291ce9d8ce3967d215ff0a5ac2454"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga802291ce9d8ce3967d215ff0a5ac2454">neforce::simd::prefetch_write</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga802291ce9d8ce3967d215ff0a5ac2454"><td class="mdescLeft">&#160;</td><td class="mdescRight">预取数据到所有缓存层级以供写入  <br /></td></tr>
-<tr class="memitem:ga5631fb579119fd4b70831e130fe0f401" id="r_ga5631fb579119fd4b70831e130fe0f401"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga5631fb579119fd4b70831e130fe0f401">neforce::simd::prefetch_l1</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:ga5631fb579119fd4b70831e130fe0f401"><td class="mdescLeft">&#160;</td><td class="mdescRight">预取数据到 L1 缓存以供读取  <br /></td></tr>
-<tr class="memitem:gad321e84c4d9d251cc5644ddabe4f9fde" id="r_gad321e84c4d9d251cc5644ddabe4f9fde"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gad321e84c4d9d251cc5644ddabe4f9fde">neforce::simd::prefetch_l2</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:gad321e84c4d9d251cc5644ddabe4f9fde"><td class="mdescLeft">&#160;</td><td class="mdescRight">预取数据到 L2 缓存  <br /></td></tr>
-<tr class="memitem:gaa5332bf27b16d5730def9fcc213b65d9" id="r_gaa5332bf27b16d5730def9fcc213b65d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa5332bf27b16d5730def9fcc213b65d9">neforce::simd::prefetch_nta</a> (const void *ptr) noexcept</td></tr>
-<tr class="memdesc:gaa5332bf27b16d5730def9fcc213b65d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">预取数据到缓存槽  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>跨平台 SIMD 内存操作 </p>
 <p>提供对齐/非对齐加载与存储、流式访问及软件预取操作。 </p>
@@ -164,7 +146,7 @@ simd/memory.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><a href="simd_2memory_8hpp.html">memory.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

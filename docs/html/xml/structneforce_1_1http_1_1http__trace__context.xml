@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1http__trace__context" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::http_trace_context</compoundname>
+    <includes refid="http__metrics_8hpp" local="no">http_metrics.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__trace__context_1ae3f3120a8e03dbd91dc9de9cebe2d62c" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_trace_context::trace_id</definition>
+        <argsstring></argsstring>
+        <name>trace_id</name>
+        <qualifiedname>neforce::http::http_trace_context::trace_id</qualifiedname>
+        <briefdescription>
+<para>32 位十六进制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="113" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__trace__context_1aad7c61a0d403878029e3c75c0c2ec8d1" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_trace_context::span_id</definition>
+        <argsstring></argsstring>
+        <name>span_id</name>
+        <qualifiedname>neforce::http::http_trace_context::span_id</qualifiedname>
+        <briefdescription>
+<para>16 位十六进制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="114" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__trace__context_1a3f6bccfc3c0dae6d0ab19afd098921af" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::http::http_trace_context::flags</definition>
+        <argsstring></argsstring>
+        <name>flags</name>
+        <qualifiedname>neforce::http::http_trace_context::flags</qualifiedname>
+        <briefdescription>
+<para>trace flags </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="115" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="115" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__trace__context_1a5e9dea42cfa8695c10d5528666ef8e55" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1http__trace__context" kindref="compound">http_trace_context</ref> &gt;</type>
+        <definition>static optional&lt; http_trace_context &gt; neforce::http::http_trace_context::parse</definition>
+        <argsstring>(string_view value)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::http::http_trace_context::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>解析 traceparent </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>traceparent 头 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法返回上下文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="122" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__trace__context_1aaa9ea5a8a29825e364f0d0a1ab0a2a1d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_trace_context::to_traceparent</definition>
+        <argsstring>() const</argsstring>
+        <name>to_traceparent</name>
+        <qualifiedname>neforce::http::http_trace_context::to_traceparent</qualifiedname>
+        <briefdescription>
+<para>生成 traceparent </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>traceparent 头 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="128" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>W3C TraceContext </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::http::http_trace_context</label>
+        <link refid="structneforce_1_1http_1_1http__trace__context"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>span_id</edgelabel>
+          <edgelabel>trace_id</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="112" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="112" bodyend="129"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__trace__context_1a3f6bccfc3c0dae6d0ab19afd098921af" prot="public" virt="non-virtual"><scope>neforce::http::http_trace_context</scope><name>flags</name></member>
+      <member refid="structneforce_1_1http_1_1http__trace__context_1a5e9dea42cfa8695c10d5528666ef8e55" prot="public" virt="non-virtual"><scope>neforce::http::http_trace_context</scope><name>parse</name></member>
+      <member refid="structneforce_1_1http_1_1http__trace__context_1aad7c61a0d403878029e3c75c0c2ec8d1" prot="public" virt="non-virtual"><scope>neforce::http::http_trace_context</scope><name>span_id</name></member>
+      <member refid="structneforce_1_1http_1_1http__trace__context_1aaa9ea5a8a29825e364f0d0a1ab0a2a1d" prot="public" virt="non-virtual"><scope>neforce::http::http_trace_context</scope><name>to_traceparent</name></member>
+      <member refid="structneforce_1_1http_1_1http__trace__context_1ae3f3120a8e03dbd91dc9de9cebe2d62c" prot="public" virt="non-virtual"><scope>neforce::http::http_trace_context</scope><name>trace_id</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

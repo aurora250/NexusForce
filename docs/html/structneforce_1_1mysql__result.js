@@ -1,12 +1,12 @@
 var structneforce_1_1mysql__result =
 [
     [ "mysql_result", "structneforce_1_1mysql__result.html#a861087427f5aff06cc844d1ca55a73e1", null ],
-    [ "mysql_result", "structneforce_1_1mysql__result.html#a70092d2cdeabaca83d0a85461d05d10e", null ],
+    [ "mysql_result", "structneforce_1_1mysql__result.html#a9778beaff994a0f83d8873b5de75d82a", null ],
     [ "~mysql_result", "structneforce_1_1mysql__result.html#ad3f333d8d90c60ddeed076651a05ca1b", null ],
     [ "column_count", "structneforce_1_1mysql__result.html#a2fa2470f682423727303dbea2a386fc6", null ],
     [ "column_metadata", "structneforce_1_1mysql__result.html#a067cb1babd7ae130a0d7f4b20bad9c63", null ],
     [ "column_names", "structneforce_1_1mysql__result.html#a88d2bcc76927f1ab2376969f828a8368", null ],
-    [ "column_types", "structneforce_1_1mysql__result.html#ad75ba92b0b4dd6aaaca718b7093c0e82", null ],
+    [ "column_types", "structneforce_1_1mysql__result.html#a81f9adf5a55af6a29f217708b032c722", null ],
     [ "empty", "structneforce_1_1mysql__result.html#af33f8b035f15a1086b23445009a07309", null ],
     [ "get", "structneforce_1_1mysql__result.html#a0d605285474741e97e97e0955ee6c4af", null ],
     [ "get_bit", "structneforce_1_1mysql__result.html#a504e9f5423181cd513fc1e90a9978bf7", null ],

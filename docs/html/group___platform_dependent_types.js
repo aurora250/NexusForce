@@ -9,10 +9,6 @@ var group___platform_dependent_types =
     [ "neforce::int_least64_t", "group___platform_dependent_types.html#ga5ba13e97b6cfc875b2d007a76ee4c866", null ],
     [ "neforce::int_least8_t", "group___platform_dependent_types.html#ga4c8dba61e26247e8151eaf8748d55f5e", null ],
     [ "neforce::intmax_t", "group___platform_dependent_types.html#gaf791f51377e0355ca3db92eb7d546a8e", null ],
-    [ "neforce::intptr_t", "group___platform_dependent_types.html#ga9a9cab2273dea86d2dd992fc1d3d2c8c", null ],
-    [ "neforce::ptrdiff_t", "group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58", null ],
-    [ "neforce::size_t", "group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717", null ],
-    [ "neforce::ssize_t", "group___platform_dependent_types.html#gaee9aeee261c91caa424e5eb0ec5bb749", null ],
     [ "neforce::uint_fast16_t", "group___platform_dependent_types.html#gad7a1a42870cbeb1ed16b69aa09c9c9e5", null ],
     [ "neforce::uint_fast32_t", "group___platform_dependent_types.html#ga4083b95d7895c10cc8538b5a9023a1a3", null ],
     [ "neforce::uint_fast64_t", "group___platform_dependent_types.html#ga228541db0a570c48ed507731fa77e55a", null ],
@@ -22,5 +18,5 @@ var group___platform_dependent_types =
     [ "neforce::uint_least64_t", "group___platform_dependent_types.html#gac69bcd8f508dcc5a923d03bbf1383f13", null ],
     [ "neforce::uint_least8_t", "group___platform_dependent_types.html#ga185d416ec29d234c1ad6e83b1ffa4cca", null ],
     [ "neforce::uintmax_t", "group___platform_dependent_types.html#ga6b799fca75477134492afc81da80d464", null ],
-    [ "neforce::uintptr_t", "group___platform_dependent_types.html#gaa03798c82727c805d232ff715aa36c1d", null ]
+    [ "neforce::align_t", "group___platform_dependent_types.html#gaae17eeb7524eb3f89f6bc5e64b9b2898", null ]
 ];

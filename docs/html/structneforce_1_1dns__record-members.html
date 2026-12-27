@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1dns__record.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1dns__record.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -97,28 +118,49 @@ $(function(){initNavTree('structneforce_1_1dns__record.html','',''); });
 <table class="directory">
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">A</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a1bfb5bacebcce15040018f3ccf5d58e3">AAAA</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a03c158f1bde458e9be6dbb473e7d796b">ANY</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a225e7e414200acafa1da0500dd4f725a">CAA</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#aeac4b605209bdb3a5a70897d15f4e165">class_type</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a7777541bc446baafd900e56be271dfde">CNAME</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a8b8fb17c9fc80622a7005225a7ea867b">data</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a8c34354dec050aca18e755d1cf621c46">dns_record</a>()=default</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#afa067f0d368172495c81d231743a14fb">dns_record</a>(string n, const raw t, const dns_class c, const uint32_t ttl_val, string d) noexcept</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#aa65c106aeee214310fe28063b5bfcad6">dns_record</a>(string n, raw t, dns_class c, uint32_t ttl_val, string d)</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a2f4603c43438398cd683cbdedef16c6e">DNSKEY</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a0234bbfb21acae413f1ac4060db84793">DS</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a4958f6fcde9640f3e830c135267cb2c6">effective_type</a>() const noexcept</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435ae65c2549610725a29d3017a8de0a807a">HINFO</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a93515963f183aa45a79bfeaaffb79f5d">HTTPS</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a3c664fd85387cbca373c05db3e988d05">MX</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#ac087666e1c452a42a79960c62a88407a">name</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9fd6696cac7c9d4037c2cd61155efc23">NS</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a5f374e999746b950bb3884d2287b253e">NAPTR</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9fd6696cac7c9d4037c2cd61155efc23">NS</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a0098ca0d04950a3e0eb64caa825a85a0">NSEC</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a89bb61cfa4ab47923319f680c3fa646c">NSEC3</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a3a337cd5d51df1478887aacee54475fe">NSEC3PARAM</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a92d1e6055a192028d9d483d9b30bdb72">PTR</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">raw</a> 枚举名称</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#abeb2f59de66f0221b64f50622577e016">raw_record</a>(string n, uint16_t type, dns_class c, seconds ttl, byte_vector rdata)</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435af9bcb8c04a23b034b5b570a6d5eee0e1">RAW_RR</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a842dbf788aeb68982e976e430a9ca67d">rdata</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a4ab156fb32e6a52cc2356e5cf87c0ad6">RRSIG</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#aa925256ee1470738d2f122bb260bf0ba">serialize_record</a>(const dns_record &amp;record)</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a33b6c34a8625daba60c02bcc869ca028">SIG</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a556ecbc1c46f94488afd231e78be0695">SOA</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435aad8480a7b1c42012aa57e8de759a74b0">SRV</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a82660a9363319aaadeec407152f69778">ttl</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9a05a2060cdedb3db6fc2e7b12c78cfe">TXT</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a45e5bd9d30fd495a6825cbe5ef163adf">type</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a31f00cfc512d533f6009fdbb73ea66ae">SSHFP</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a4a6f2510c329944ca2c694f0762dd907">SVCB</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435aecf21dc5ed9343bf6d9fffaf07f43e1a">TLSA</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a9bb9dae4a668849dffdcbc086c59e66f">ttl</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9a05a2060cdedb3db6fc2e7b12c78cfe">TXT</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a45e5bd9d30fd495a6825cbe5ef163adf">type</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435ad29e64e435a046126ef96a633beeb0f2">URI</a> 枚举值</td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1dns__record.html#a691fbe73afa04f63356c7e4d2c5629f0">wire_type</a></td><td class="entry"><a class="el" href="structneforce_1_1dns__record.html">neforce::dns_record</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

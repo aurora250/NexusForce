@@ -1,5 +1,6 @@
 var group___memory_functions =
 [
+    [ "neforce::constant_time_equal", "group___memory_functions.html#ga52ddbed325ff2c2527f0b094850413ce", null ],
     [ "neforce::memory_cast", "group___memory_functions.html#ga00796bd51f127d25f5291c15f35a8946", null ],
     [ "neforce::memory_compare", "group___memory_functions.html#ga32b854ce6d0ab3d6efa934fa79e683bf", null ],
     [ "neforce::memory_compare", "group___memory_functions.html#ga8211a331e086472eec2629de2ea7f163", null ],

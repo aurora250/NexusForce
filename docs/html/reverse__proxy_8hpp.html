@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: reverse_proxy.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('reverse__proxy_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('reverse__proxy_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,25 +116,65 @@ $(function(){initNavTree('reverse__proxy_8hpp.html','',''); });
 
 <p>HTTP 反向代理过滤器  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="mutex_8hpp_source.html">NeForce/core/async/mutex.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="unordered__map_8hpp_source.html">NeForce/core/container/unordered_map.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="flat__unordered__map_8hpp_source.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="functional_2function_8hpp_source.html">NeForce/core/functional/function.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="shared__ptr_8hpp_source.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="condition__variable_8hpp_source.html">NeForce/core/sync/condition_variable.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="thread_8hpp_source.html">NeForce/core/thread/thread.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="clocks_8hpp_source.html">NeForce/core/time/clocks.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="byte__size_8hpp_source.html">NeForce/core/utility/byte_size.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="async__filter_8hpp_source.html">NeForce/network/http/async_filter.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="http__client_8hpp_source.html">NeForce/network/http/http_client.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="http__filter_8hpp_source.html">NeForce/network/http/http_filter.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ports_8hpp_source.html">NeForce/network/util/ports.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 reverse_proxy.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="reverse__proxy_8hpp__incl.svg" width="3467" height="1942"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="reverse__proxy_8hpp__incl.svg" width="3892" height="1398"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="reverse__proxy_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fcancel_5Ftoken" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fcancel_5Ftoken"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__cancel__token.html">neforce::http::proxy_cancel_token</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理请求取消令牌  <a href="structneforce_1_1http_1_1proxy__cancel__token.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fbackend" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fbackend"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__backend.html">neforce::http::proxy_backend</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理后端服务器配置  <a href="structneforce_1_1http_1_1proxy__backend.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fcircuit_5Fbreaker" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fcircuit_5Fbreaker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1proxy__circuit__breaker.html">neforce::http::proxy_circuit_breaker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">单后端熔断器  <a href="classneforce_1_1http_1_1proxy__circuit__breaker.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Frewrite_5Frule" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Frewrite_5Frule"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__rewrite__rule.html">neforce::http::proxy_rewrite_rule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应改写使用的字面替换规则  <a href="structneforce_1_1http_1_1proxy__rewrite__rule.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fresponse_5Ftransform" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fresponse_5Ftransform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__response__transform.html">neforce::http::proxy_response_transform</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理响应转换配置  <a href="structneforce_1_1http_1_1proxy__response__transform.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fforward_5Foptions" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fforward_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__forward__options.html">neforce::http::proxy_forward_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理转发选项  <a href="structneforce_1_1http_1_1proxy__forward__options.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP反向代理过滤器  <a href="classneforce_1_1http_1_1reverse__proxy__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter_3A_3Astats" id="r_neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter_3A_3Astats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html">neforce::http::reverse_proxy_filter::stats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理连接池统计  <a href="structneforce_1_1http_1_1reverse__proxy__filter_1_1stats.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gacdf032fc14d38bfb55e254115aaf07d1" id="r_gacdf032fc14d38bfb55e254115aaf07d1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_filter.html#gacdf032fc14d38bfb55e254115aaf07d1">neforce::http::proxy_error</a> { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a334c4a4c42fdb79d7ebc3e73b517e6f8">proxy_error::none</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a75e1a290623918967656121b50d5322b">proxy_error::invalid_request</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a003c8a0349a32a6746b3309d0b1e3e36">proxy_error::connect_failed</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a547a8fe4bdfbdf149aad7a2009677f47">proxy_error::send_failed</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a70fe633ca8edeafe1a6a66cf83ac3ba0">proxy_error::receive_failed</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a56c27b1ab1a5a5a0eae853cabb4dc0c1">proxy_error::timed_out</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1ac7537d6d48ecf261749c09a9f284bd45">proxy_error::rejected</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a7f7f09c794cd89cfb66f5cbc6434c88a">proxy_error::circuit_open</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p_filter.html#ggacdf032fc14d38bfb55e254115aaf07d1a38881e0a24039dc2621e1d6f86cb71f7">proxy_error::cancelled</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gacdf032fc14d38bfb55e254115aaf07d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理失败类别  <a href="group___h_t_t_p_filter.html#gacdf032fc14d38bfb55e254115aaf07d1">更多...</a><br /></td></tr>
+<tr class="memitem:gae558c54d8dd59188f441e5795482f49b" id="r_gae558c54d8dd59188f441e5795482f49b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_filter.html#gae558c54d8dd59188f441e5795482f49b">neforce::http::circuit_state</a> { <a class="el" href="group___h_t_t_p_filter.html#ggae558c54d8dd59188f441e5795482f49ba349e686330723975502e9ef4f939a5ac">circuit_state::closed</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggae558c54d8dd59188f441e5795482f49ba7cef8a734855777c2a9d0caf42666e69">circuit_state::open</a>
+, <a class="el" href="group___h_t_t_p_filter.html#ggae558c54d8dd59188f441e5795482f49ba19b68b9675242d0153b6085920a5dad8">circuit_state::half_open</a>
+ }</td></tr>
+<tr class="memdesc:gae558c54d8dd59188f441e5795482f49b"><td class="mdescLeft">&#160;</td><td class="mdescRight">熔断器状态  <a href="group___h_t_t_p_filter.html#gae558c54d8dd59188f441e5795482f49b">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP 反向代理过滤器 </p>
@@ -132,8 +193,8 @@ reverse_proxy.hpp 的引用(Include)关系图:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="reverse__proxy_8hpp.html">reverse_proxy.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>proxy</b></li><li class="navelem"><a href="reverse__proxy_8hpp.html">reverse_proxy.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

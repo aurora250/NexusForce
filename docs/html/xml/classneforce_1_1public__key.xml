@@ -1,0 +1,361 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1public__key" kind="class" language="C++" prot="public">
+    <compoundname>neforce::public_key</compoundname>
+    <includes refid="key_8hpp" local="no">key.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>algorithm</name>
+        <qualifiedname>neforce::public_key::algorithm</qualifiedname>
+        <enumvalue id="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2aef31070d66440687a73beb6242f298bc" prot="public">
+          <name>rsa</name>
+          <briefdescription>
+<para>RSA </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2a2f53e6f3f2acb041a4e0737e58c45321" prot="public">
+          <name>ec</name>
+          <briefdescription>
+<para>NIST </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2a8183aa2c95dc1385c8f58bf1917fcb0b" prot="public">
+          <name>ed25519</name>
+          <briefdescription>
+<para>Ed25519 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>公钥算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="33" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1public__key_1a2a0a9efa8475dcc871e30af9447ea835" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2" kindref="member">algorithm</ref></type>
+        <definition>algorithm neforce::public_key::type_</definition>
+        <argsstring></argsstring>
+        <name>type_</name>
+        <qualifiedname>neforce::public_key::type_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="69" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1public__key_1ae1fbe06cd4e2a33f408be36b45e25c33" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1rsa__public__key" kindref="compound">rsa_public_key</ref> &gt;</type>
+        <definition>optional&lt;rsa_public_key&gt; neforce::public_key::rsa_</definition>
+        <argsstring></argsstring>
+        <name>rsa_</name>
+        <qualifiedname>neforce::public_key::rsa_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="70" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1public__key_1a7b0419b39b669e1f7a26d502f567fbb3" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ec__public__key" kindref="compound">ec_public_key</ref> &gt;</type>
+        <definition>optional&lt;ec_public_key&gt; neforce::public_key::ec_</definition>
+        <argsstring></argsstring>
+        <name>ec_</name>
+        <qualifiedname>neforce::public_key::ec_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="71" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1public__key_1a902bd3af9c7cc8366c01b2079e0657dc" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" kindref="member">ed25519_public_key</ref> &gt;</type>
+        <definition>optional&lt;ed25519_public_key&gt; neforce::public_key::ed_</definition>
+        <argsstring></argsstring>
+        <name>ed_</name>
+        <qualifiedname>neforce::public_key::ed_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="72" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1public__key_1a78c5a29c21798e36a888d42774b89c99" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::public_key::public_key</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>public_key</name>
+        <qualifiedname>neforce::public_key::public_key</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="39" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1a7d6ad96063c519639baf5546b4edfbd5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::public_key::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::public_key::is_valid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="52" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1a00feb3122bdfa416989a318ef8de3ff3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2" kindref="member">algorithm</ref></type>
+        <definition>algorithm neforce::public_key::type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>type</name>
+        <qualifiedname>neforce::public_key::type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="53" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1adb220223cb7d12c90c8bbf608546e7fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1rsa__public__key" kindref="compound">rsa_public_key</ref> &gt;</type>
+        <definition>optional&lt; rsa_public_key &gt; neforce::public_key::as_rsa</definition>
+        <argsstring>() const</argsstring>
+        <name>as_rsa</name>
+        <qualifiedname>neforce::public_key::as_rsa</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="54" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1a053d49ea2ce5a03b41eb60d2dcc8ad48" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ec__public__key" kindref="compound">ec_public_key</ref> &gt;</type>
+        <definition>optional&lt; ec_public_key &gt; neforce::public_key::as_ec</definition>
+        <argsstring>() const</argsstring>
+        <name>as_ec</name>
+        <qualifiedname>neforce::public_key::as_ec</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="55" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1af9d556a83ce556d67bbb533298af878f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" kindref="member">ed25519_public_key</ref> &gt;</type>
+        <definition>optional&lt; ed25519_public_key &gt; neforce::public_key::as_ed25519</definition>
+        <argsstring>() const</argsstring>
+        <name>as_ed25519</name>
+        <qualifiedname>neforce::public_key::as_ed25519</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="56" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1a8f70691590a83802c361ab5710f4dbf8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::public_key::verify</definition>
+        <argsstring>(signature_algorithm algorithm, const_byte_view message, const_byte_view signature) const</argsstring>
+        <name>verify</name>
+        <qualifiedname>neforce::public_key::verify</qualifiedname>
+        <param>
+          <type><ref refid="group___crypto_1ga978915431a6b31aed365b0087ac9854c" kindref="member">signature_algorithm</ref></type>
+          <declname>algorithm</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>signature</declname>
+        </param>
+        <briefdescription>
+<para>验证签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名算法 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>signature</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证通过返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="65" column="11"/>
+        <references refid="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2aef31070d66440687a73beb6242f298bc" compoundref="key_8hpp" startline="34">rsa</references>
+        <references refid="classneforce_1_1public__key_1a8f70691590a83802c361ab5710f4dbf8">verify</references>
+        <referencedby refid="classneforce_1_1public__key_1a8f70691590a83802c361ab5710f4dbf8">verify</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1public__key_1af0b35fe95debce3b30ff441d04854438" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; public_key &gt;</type>
+        <definition>static optional&lt; public_key &gt; neforce::public_key::parse</definition>
+        <argsstring>(const_byte_view spki)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::public_key::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>spki</declname>
+        </param>
+        <briefdescription>
+<para>解析 SubjectPublicKeyInfo </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>spki</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>公钥，算法不支持或数据非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="46" column="22"/>
+        <references refid="classneforce_1_1public__key_1af0b35fe95debce3b30ff441d04854438">parse</references>
+        <referencedby refid="classneforce_1_1public__key_1af0b35fe95debce3b30ff441d04854438">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1ac919d92c9ac6897abf61b21969f149e5" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; public_key &gt;</type>
+        <definition>static optional&lt; public_key &gt; neforce::public_key::from_rsa</definition>
+        <argsstring>(const rsa_public_key &amp;key)</argsstring>
+        <name>from_rsa</name>
+        <qualifiedname>neforce::public_key::from_rsa</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1rsa__public__key" kindref="compound">rsa_public_key</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="48" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1a995bbfc134e2fe21f364cbbfaafa4165" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; public_key &gt;</type>
+        <definition>static optional&lt; public_key &gt; neforce::public_key::from_ec</definition>
+        <argsstring>(const ec_public_key &amp;key)</argsstring>
+        <name>from_ec</name>
+        <qualifiedname>neforce::public_key::from_ec</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ec__public__key" kindref="compound">ec_public_key</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="49" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1public__key_1ab3fead1a3db1b7d13505f1c37af3d32c" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; public_key &gt;</type>
+        <definition>static optional&lt; public_key &gt; neforce::public_key::from_ed25519</definition>
+        <argsstring>(const ed25519_public_key &amp;key)</argsstring>
+        <name>from_ed25519</name>
+        <qualifiedname>neforce::public_key::from_ed25519</qualifiedname>
+        <param>
+          <type>const <ref refid="group___crypto_1ga83dfb8caa76d95a22ecceb02452b15e4" kindref="member">ed25519_public_key</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="50" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>公钥 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/key.hpp" bodystart="27" bodyend="73"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1public__key_1a88bc58f25adf9923df1b48e7e92549c2" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>algorithm</name></member>
+      <member refid="classneforce_1_1public__key_1a053d49ea2ce5a03b41eb60d2dcc8ad48" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>as_ec</name></member>
+      <member refid="classneforce_1_1public__key_1af9d556a83ce556d67bbb533298af878f" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>as_ed25519</name></member>
+      <member refid="classneforce_1_1public__key_1adb220223cb7d12c90c8bbf608546e7fa" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>as_rsa</name></member>
+      <member refid="classneforce_1_1public__key_1a7b0419b39b669e1f7a26d502f567fbb3" prot="private" virt="non-virtual"><scope>neforce::public_key</scope><name>ec_</name></member>
+      <member refid="classneforce_1_1public__key_1a902bd3af9c7cc8366c01b2079e0657dc" prot="private" virt="non-virtual"><scope>neforce::public_key</scope><name>ed_</name></member>
+      <member refid="classneforce_1_1public__key_1a995bbfc134e2fe21f364cbbfaafa4165" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>from_ec</name></member>
+      <member refid="classneforce_1_1public__key_1ab3fead1a3db1b7d13505f1c37af3d32c" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>from_ed25519</name></member>
+      <member refid="classneforce_1_1public__key_1ac919d92c9ac6897abf61b21969f149e5" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>from_rsa</name></member>
+      <member refid="classneforce_1_1public__key_1a7d6ad96063c519639baf5546b4edfbd5" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1public__key_1af0b35fe95debce3b30ff441d04854438" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>parse</name></member>
+      <member refid="classneforce_1_1public__key_1a78c5a29c21798e36a888d42774b89c99" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>public_key</name></member>
+      <member refid="classneforce_1_1public__key_1ae1fbe06cd4e2a33f408be36b45e25c33" prot="private" virt="non-virtual"><scope>neforce::public_key</scope><name>rsa_</name></member>
+      <member refid="classneforce_1_1public__key_1a00feb3122bdfa416989a318ef8de3ff3" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>type</name></member>
+      <member refid="classneforce_1_1public__key_1a2a0a9efa8475dcc871e30af9447ea835" prot="private" virt="non-virtual"><scope>neforce::public_key</scope><name>type_</name></member>
+      <member refid="classneforce_1_1public__key_1a8f70691590a83802c361ab5710f4dbf8" prot="public" virt="non-virtual"><scope>neforce::public_key</scope><name>verify</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

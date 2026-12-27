@@ -49,7 +49,7 @@ element streaming_text_view::render() {
     return el;
 }
 
-void streaming_text_view::on_animation(const int64_t delta) {
+void streaming_text_view::on_animation(const milliseconds delta) {
     ignore = delta;
     commit();
 }

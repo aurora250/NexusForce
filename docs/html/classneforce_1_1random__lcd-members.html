@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1random__lcd.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1random__lcd.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,16 +116,16 @@ $(function(){initNavTree('classneforce_1_1random__lcd.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a38a9f7f75782bd569e59a021e64cb48d">next_float</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a88663e6e4967f81e0a758fcf5e97e99b">next_float</a>(T min, T max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a38ca74b583997c13be12b9a4f0c76415">next_float</a>(T max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a2d1c4295fc24a61f629ea4baedf65685">next_int</a>(T max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#afa7951477db3bdde32b12c89d804fdbf">next_int</a>(T min, T max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#ac5ddb3caa68b2b6a8cfaf0bc93825ab6">next_int</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#aedfadbd8569b5f03f5e23cc168aceab5">next_uint64</a>(uint64_t max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a4e64fca7cbceed6cb77f45578a85db34">next_uint64</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#ab0a0ed295853dc275e02018b4b1cb8ae">random_lcd</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#aa487ea928117b36eefbad54af888b316">random_lcd</a>(const seed_type seed) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#acda16235d5e0feb9be9d092329cc9dcc">discard</a>(const uint64_t count) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#a9f466a830a07fdcef93da8a795a765fa">max</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#aa56b5be446f85ddc5767168d6d2e7e7a">min</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#a4862ef33e2e41fa6953b97bd487b9377">next_float</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#ac579c504b1e609d3533bc955b1f85d9f">next_int</a>(T max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#afae9bd4c55f0bd0eadb358c740216d49">next_uint64</a>(uint64_t max) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__engine.html#ad0970a0490a33eb958e5169476a19a32">operator()</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__engine.html">neforce::random_engine&lt; random_lcd &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#ab0a0ed295853dc275e02018b4b1cb8ae">random_lcd</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#aa487ea928117b36eefbad54af888b316">random_lcd</a>(const seed_type seed) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a031ba16b8c7710af86dae71f80e4cba1">result_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html#a5e8ccaf2019f4244f1241f3cc7614c2b">seed_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1random__lcd.html">neforce::random_lcd</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
@@ -112,7 +133,7 @@ $(function(){initNavTree('classneforce_1_1random__lcd.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

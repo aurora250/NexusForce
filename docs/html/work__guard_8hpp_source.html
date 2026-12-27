@@ -1,0 +1,206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: work_guard.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('work__guard_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">work_guard.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="work__guard_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_EXECUTION_WORK_GUARD_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_EXECUTION_WORK_GUARD_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="c_09_09config_8hpp.html">NeForce/core/config/c++config.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html">   31</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a> {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">using </span>release_handle = void (*)(<span class="keywordtype">void</span>*) NEFORCE_NOEXCEPT17;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">   38</a></span>    <a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a>() noexcept = default;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a3ea009713f3fffb6b2186607ee2d2f84">   45</a></span>    <a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a>(<span class="keywordtype">void</span>* <a class="code hl_class" href="classneforce_1_1context.html">context</a>, release_handle release) noexcept :</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    context_(<a class="code hl_class" href="classneforce_1_1context.html">context</a>),</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    release_(release) {}</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_class" href="classneforce_1_1work__handle.html">work_handle</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1work__handle.html">work_handle</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_class" href="classneforce_1_1work__handle.html">work_handle</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1work__handle.html">work_handle</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a1dc16bfd1fec71c7e005a22cd2f841a0">   56</a></span>    <a class="code hl_function" href="classneforce_1_1work__handle.html#a1dc16bfd1fec71c7e005a22cd2f841a0">work_handle</a>(<a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a>&amp;&amp; other) noexcept :</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    context_(other.context_),</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    release_(other.release_) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        other.context_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        other.release_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a7bf8e3b6f37868934ead6da9f41fe3e0">   68</a></span>    <a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a>&amp; <a class="code hl_function" href="classneforce_1_1work__handle.html#a7bf8e3b6f37868934ead6da9f41fe3e0">operator=</a>(<a class="code hl_function" href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">work_handle</a>&amp;&amp; other) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (<span class="keyword">this</span> != &amp;other) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <a class="code hl_function" href="classneforce_1_1work__handle.html#a8fe3ce09be78df29260ef623bf5f821e">reset</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            context_ = other.context_;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            release_ = other.release_;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            other.context_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            other.release_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a65a1efebca654e1b7ce99d7989de77a3">   82</a></span>    <a class="code hl_function" href="classneforce_1_1work__handle.html#a65a1efebca654e1b7ce99d7989de77a3">~work_handle</a>() { <a class="code hl_function" href="classneforce_1_1work__handle.html#a8fe3ce09be78df29260ef623bf5f821e">reset</a>(); }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a8fe3ce09be78df29260ef623bf5f821e">   87</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1work__handle.html#a8fe3ce09be78df29260ef623bf5f821e">reset</a>() noexcept {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">if</span> (release_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            release_(context_);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            release_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            context_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classneforce_1_1work__handle.html#a032e07b9387629557b99eead04a633ad">   99</a></span>    <span class="keyword">explicit</span> <span class="keyword">operator</span> bool() const noexcept { <span class="keywordflow">return</span> release_ != <span class="keyword">nullptr</span>; }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordtype">void</span>* context_{<span class="keyword">nullptr</span>};          </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    release_handle release_{<span class="keyword">nullptr</span>}; </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>};</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> <span class="comment">// WorkGuard</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_EXECUTION_WORK_GUARD_HPP__</span></div>
+<div class="ttc" id="ac_09_09config_8hpp_html"><div class="ttname"><a href="c_09_09config_8hpp.html">c++config.hpp</a></div><div class="ttdoc">核心配置头文件</div></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html"><div class="ttname"><a href="classneforce_1_1work__handle.html">neforce::work_handle</a></div><div class="ttdoc">类型擦除的存活计数句柄</div><div class="ttdef"><b>定义</b> <a href="#l00031">work_guard.hpp:31</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html_a1b918f9ed1b760e3e1f0a3e2e74b1b08"><div class="ttname"><a href="classneforce_1_1work__handle.html#a1b918f9ed1b760e3e1f0a3e2e74b1b08">neforce::work_handle::work_handle</a></div><div class="ttdeci">work_handle() noexcept=default</div><div class="ttdoc">构造空句柄</div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html_a1dc16bfd1fec71c7e005a22cd2f841a0"><div class="ttname"><a href="classneforce_1_1work__handle.html#a1dc16bfd1fec71c7e005a22cd2f841a0">neforce::work_handle::work_handle</a></div><div class="ttdeci">work_handle(work_handle &amp;&amp;other) noexcept</div><div class="ttdoc">移动构造</div><div class="ttdef"><b>定义</b> <a href="#l00056">work_guard.hpp:56</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html_a65a1efebca654e1b7ce99d7989de77a3"><div class="ttname"><a href="classneforce_1_1work__handle.html#a65a1efebca654e1b7ce99d7989de77a3">neforce::work_handle::~work_handle</a></div><div class="ttdeci">~work_handle()</div><div class="ttdoc">析构，释放计数</div><div class="ttdef"><b>定义</b> <a href="#l00082">work_guard.hpp:82</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html_a7bf8e3b6f37868934ead6da9f41fe3e0"><div class="ttname"><a href="classneforce_1_1work__handle.html#a7bf8e3b6f37868934ead6da9f41fe3e0">neforce::work_handle::operator=</a></div><div class="ttdeci">work_handle &amp; operator=(work_handle &amp;&amp;other) noexcept</div><div class="ttdoc">移动赋值</div><div class="ttdef"><b>定义</b> <a href="#l00068">work_guard.hpp:68</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html_a8fe3ce09be78df29260ef623bf5f821e"><div class="ttname"><a href="classneforce_1_1work__handle.html#a8fe3ce09be78df29260ef623bf5f821e">neforce::work_handle::reset</a></div><div class="ttdeci">void reset() noexcept</div><div class="ttdoc">释放计数并置空</div><div class="ttdef"><b>定义</b> <a href="#l00087">work_guard.hpp:87</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>execution</b></li><li class="navelem"><a href="work__guard_8hpp.html">work_guard.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

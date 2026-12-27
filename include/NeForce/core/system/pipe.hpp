@@ -10,6 +10,7 @@
 
 #include "NeForce/core/exception/system_exception.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
+#include "NeForce/core/time/duration.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -218,7 +219,7 @@ public:
 
     /**
      * @brief 创建命名管道服务端
-     * @param name 管道名称（不含平台前缀）
+     * @param name 不含平台前缀的管道名称
      * @param nonblocking 是否非阻塞模式
      * @return 是否创建成功
      * @throws pipe_exception 创建失败时抛出
@@ -226,13 +227,13 @@ public:
     bool create(const string& name, bool nonblocking = false);
 
     /**
-     * @brief 连接到已存在的命名管道（客户端）
+     * @brief 连接到已存在的命名管道
      * @param name 管道名称
-     * @param timeout_ms 连接超时毫秒（仅 Windows），-1 表示无限等待
+     * @param timeout 连接超时时间（Windows），-1 表示无限等待
      * @return 是否连接成功
      * @throws pipe_exception 连接失败时抛出
      */
-    bool connect(const string& name, int timeout_ms = -1);
+    bool connect(const string& name, milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 等待客户端连接（服务端）

@@ -1235,8 +1235,8 @@ public:
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 datetime format."));
         }
 
-        const _NEFORCE date d = date::parse(view.substr(0, 10));
-        const _NEFORCE time t = time::parse(view.substr(11, 8));
+        const auto d = date::parse(view.substr(0, 10));
+        const auto t = time::parse(view.substr(11, 8));
 
         size_t pos = 19;
         if (pos < view.size() && view[pos] == '.') {
@@ -1311,8 +1311,9 @@ public:
 
         constexpr string_view weekdays_string[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
 
-        const _NEFORCE date utc_date = date();
-        const _NEFORCE time utc_time = time();
+        const datetime utc = to_UTC();
+        const auto utc_date = utc.date();
+        const auto utc_time = utc.time();
 
         int wday = utc_date.days_of_week();
         if (wday < 0 || wday >= 7) {

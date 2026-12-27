@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: executor.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('executor_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('executor_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,98 +113,92 @@ $(function(){initNavTree('executor_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">executor.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="executor_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_EXECUTOR_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_EXECUTOR_HPP__</span></div>
+<a href="executor_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_EXECUTION_EXECUTOR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_EXECUTION_EXECUTOR_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html">   36</a></span><span class="keyword">class </span>executor {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">   39</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">handler_type</a> = <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void()&gt;;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="work__guard_8hpp.html">NeForce/core/async/execution/work_guard.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Executor&gt;</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">   36</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">post</a>(Executor&amp; ex, function&lt;<span class="keywordtype">void</span>()&gt; handler) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    ex.execute(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(handler));</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1executor_1_1executor__base.html">   44</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1executor_1_1executor__base.html">executor_base</a> {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">virtual</span> <a class="code hl_struct" href="structneforce_1_1executor_1_1executor__base.html">~executor_base</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keyword">virtual</span> <span class="keywordtype">void</span> execute(<a class="code hl_typedef" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">handler_type</a> handler) = 0;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    };</div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1inline__executor.html">   47</a></span><span class="keyword">class </span><a class="code hl_class" href="classneforce_1_1inline__executor.html">inline_executor</a> {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="comment">// NOLINTNEXTLINE(modernize-use-nodiscard)</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1inline__executor.html#a464641f5bcb33ed4b48cc397fc502116">   55</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1inline__executor.html#a464641f5bcb33ed4b48cc397fc502116">execute</a>(function&lt;<span class="keywordtype">void</span>()&gt; handler)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        handler();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
 </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;executor_base&gt;</a> exec_;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    executor() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Exec, enable_if_t&lt;!is_same_v&lt;decay_t&lt;Exec&gt;, executor&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
-<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#a19242779e816818c934db0cf20cf525a">   61</a></span>    <a class="code hl_function" href="classneforce_1_1executor.html#a19242779e816818c934db0cf20cf525a">executor</a>(Exec exec) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">struct </span>wrapper final : <a class="code hl_struct" href="structneforce_1_1executor_1_1executor__base.html">executor_base</a> {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            Exec exec_;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keyword">explicit</span> wrapper(Exec e) :</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            exec_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(e)) {}</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1executor.html#a7f6613da9e4ec8816911e87fe2160da9">execute</a>(<a class="code hl_typedef" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">handler_type</a> handler)<span class="keyword"> override </span>{ exec_.execute(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(handler)); }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        };</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        exec_ = _NEFORCE <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;wrapper&gt;</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(exec));</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">// NOLINTNEXTLINE(modernize-use-nodiscard)</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1inline__executor.html#a9b7d8c9a3153f69a77e3eb336f03242a">   65</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1inline__executor.html#a9b7d8c9a3153f69a77e3eb336f03242a">schedule_at</a>(<a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;steady_clock&gt;</a> <span class="comment">/*unused*/</span>, function&lt;<span class="keywordtype">void</span>()&gt; <span class="comment">/*unused*/</span>)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classneforce_1_1inline__executor.html#aa60f282dbdeaf4f7d4fde5286ec57d85">   71</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1inline__executor.html#aa60f282dbdeaf4f7d4fde5286ec57d85">running_in_this_thread</a>() const noexcept { <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1inline__executor.html#a6f27d604a0f08e0c5806b48a3d36df50">   77</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1work__handle.html">work_handle</a> <a class="code hl_function" href="classneforce_1_1inline__executor.html#a6f27d604a0f08e0c5806b48a3d36df50">acquire_work</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> {}; }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>};</div>
 </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
-<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#a7f6613da9e4ec8816911e87fe2160da9">   75</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1executor.html#a7f6613da9e4ec8816911e87fe2160da9">execute</a>(<a class="code hl_typedef" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">handler_type</a> handler)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">if</span> (exec_) {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            exec_-&gt;execute(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(handler));</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        }</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
-</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#a56afdae804f894cfbb3bd8ab4b205fb4">   85</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1executor.html#a56afdae804f894cfbb3bd8ab4b205fb4">post</a>(<a class="code hl_typedef" href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">handler_type</a> handler)<span class="keyword"> const </span>{ <a class="code hl_function" href="classneforce_1_1executor.html#a7f6613da9e4ec8816911e87fe2160da9">execute</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(handler)); }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">   84</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1inline__executor.html">inline_executor</a>&amp; <a class="code hl_function" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">make_inline_executor</a>() noexcept;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#abd32321ae26c810ae76dd777ec98018f">   90</a></span>    <span class="keyword">explicit</span> <span class="keyword">operator</span> bool() const noexcept { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(exec_); }</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#a49b773886eec6c245644d1b27c96479c">   95</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1executor.html#a49b773886eec6c245644d1b27c96479c">operator==</a>(<span class="keyword">const</span> executor&amp; other) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> exec_ == other.exec_; }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>template &lt;typename T, typename = <span class="keywordtype">void</span>&gt;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>struct __is_executor_impl : <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> {};</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">struct </span>__is_executor_impl&lt;T, void_t&lt;decltype(declval&lt;T&amp;&gt;().execute(declval&lt;function&lt;<span class="keywordtype">void</span>()&gt;&gt;()))&gt;&gt; : true_type {};</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>NEFORCE_END_INNER__</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1executor.html#aad1f17f6690f55c1b83563ee08c80d05">  100</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1executor.html#aad1f17f6690f55c1b83563ee08c80d05">operator!=</a>(<span class="keyword">const</span> executor&amp; other) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> exec_ != other.exec_; }</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
-</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Executor&gt;</div>
-<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">  112</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">post</a>(Executor&amp; ex, <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;<span class="keywordtype">void</span>()&gt; handler) {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    ex.execute(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(handler));</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>}</div>
-</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> <span class="comment">// Executor</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> <span class="comment">// AsyncComponents</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_EXECUTOR_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_a19242779e816818c934db0cf20cf525a"><div class="ttname"><a href="classneforce_1_1executor.html#a19242779e816818c934db0cf20cf525a">neforce::executor::executor</a></div><div class="ttdeci">executor(Exec exec)</div><div class="ttdoc">从任意满足 executor 概念的类型构造</div><div class="ttdef"><b>定义</b> <a href="#l00061">executor.hpp:61</a></div></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_a49b773886eec6c245644d1b27c96479c"><div class="ttname"><a href="classneforce_1_1executor.html#a49b773886eec6c245644d1b27c96479c">neforce::executor::operator==</a></div><div class="ttdeci">bool operator==(const executor &amp;other) const noexcept</div><div class="ttdoc">相等比较</div><div class="ttdef"><b>定义</b> <a href="#l00095">executor.hpp:95</a></div></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_a56afdae804f894cfbb3bd8ab4b205fb4"><div class="ttname"><a href="classneforce_1_1executor.html#a56afdae804f894cfbb3bd8ab4b205fb4">neforce::executor::post</a></div><div class="ttdeci">void post(handler_type handler) const</div><div class="ttdoc">投递 handler 到执行器</div><div class="ttdef"><b>定义</b> <a href="#l00085">executor.hpp:85</a></div></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_a7f6613da9e4ec8816911e87fe2160da9"><div class="ttname"><a href="classneforce_1_1executor.html#a7f6613da9e4ec8816911e87fe2160da9">neforce::executor::execute</a></div><div class="ttdeci">void execute(handler_type handler) const</div><div class="ttdoc">投递 handler 到执行器</div><div class="ttdef"><b>定义</b> <a href="#l00075">executor.hpp:75</a></div></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_aad1f17f6690f55c1b83563ee08c80d05"><div class="ttname"><a href="classneforce_1_1executor.html#aad1f17f6690f55c1b83563ee08c80d05">neforce::executor::operator!=</a></div><div class="ttdeci">bool operator!=(const executor &amp;other) const noexcept</div><div class="ttdoc">不等比较</div><div class="ttdef"><b>定义</b> <a href="#l00100">executor.hpp:100</a></div></div>
-<div class="ttc" id="aclassneforce_1_1executor_html_acc5b6921e05143c0e670418919c91291"><div class="ttname"><a href="classneforce_1_1executor.html#acc5b6921e05143c0e670418919c91291">neforce::executor::handler_type</a></div><div class="ttdeci">function&lt; void()&gt; handler_type</div><div class="ttdoc">handler 类型</div><div class="ttdef"><b>定义</b> <a href="#l00039">executor.hpp:39</a></div></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1is__executor.html">  102</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1is__executor.html">is_executor</a> : inner::__is_executor_impl&lt;decay_t&lt;T&gt;&gt; {};</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="group___executor.html#ga2d95a9d4660af60181d06584dfbaea55">  109</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___executor.html#ga2d95a9d4660af60181d06584dfbaea55">is_executor_v</a> = <a class="code hl_struct" href="structneforce_1_1is__executor.html">is_executor&lt;T&gt;::value</a>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> <span class="comment">// Executor</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_EXECUTION_EXECUTOR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1inline__executor_html"><div class="ttname"><a href="classneforce_1_1inline__executor.html">neforce::inline_executor</a></div><div class="ttdoc">在调用线程上同步执行</div><div class="ttdef"><b>定义</b> <a href="#l00047">executor.hpp:47</a></div></div>
+<div class="ttc" id="aclassneforce_1_1inline__executor_html_a464641f5bcb33ed4b48cc397fc502116"><div class="ttname"><a href="classneforce_1_1inline__executor.html#a464641f5bcb33ed4b48cc397fc502116">neforce::inline_executor::execute</a></div><div class="ttdeci">bool execute(function&lt; void()&gt; handler) const</div><div class="ttdoc">立即执行 handler</div><div class="ttdef"><b>定义</b> <a href="#l00055">executor.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1inline__executor_html_a6f27d604a0f08e0c5806b48a3d36df50"><div class="ttname"><a href="classneforce_1_1inline__executor.html#a6f27d604a0f08e0c5806b48a3d36df50">neforce::inline_executor::acquire_work</a></div><div class="ttdeci">work_handle acquire_work() const</div><div class="ttdoc">无存活计数</div><div class="ttdef"><b>定义</b> <a href="#l00077">executor.hpp:77</a></div></div>
+<div class="ttc" id="aclassneforce_1_1inline__executor_html_a9b7d8c9a3153f69a77e3eb336f03242a"><div class="ttname"><a href="classneforce_1_1inline__executor.html#a9b7d8c9a3153f69a77e3eb336f03242a">neforce::inline_executor::schedule_at</a></div><div class="ttdeci">bool schedule_at(time_point&lt; steady_clock &gt;, function&lt; void()&gt;) const</div><div class="ttdoc">不支持定时</div><div class="ttdef"><b>定义</b> <a href="#l00065">executor.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1inline__executor_html_aa60f282dbdeaf4f7d4fde5286ec57d85"><div class="ttname"><a href="classneforce_1_1inline__executor.html#aa60f282dbdeaf4f7d4fde5286ec57d85">neforce::inline_executor::running_in_this_thread</a></div><div class="ttdeci">bool running_in_this_thread() const noexcept</div><div class="ttdoc">始终在调用线程执行</div><div class="ttdef"><b>定义</b> <a href="#l00071">executor.hpp:71</a></div></div>
+<div class="ttc" id="aclassneforce_1_1work__handle_html"><div class="ttname"><a href="classneforce_1_1work__handle.html">neforce::work_handle</a></div><div class="ttdoc">类型擦除的存活计数句柄</div><div class="ttdef"><b>定义</b> <a href="work__guard_8hpp_source.html#l00031">work_guard.hpp:31</a></div></div>
+<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
-<div class="ttc" id="agroup___executor_html_gaeed212374a5b8ed0d2cdda90e7bbb4f9"><div class="ttname"><a href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">neforce::post</a></div><div class="ttdeci">void post(Executor &amp;ex, function&lt; void()&gt; handler)</div><div class="ttdoc">向执行器投递 handler</div><div class="ttdef"><b>定义</b> <a href="#l00112">executor.hpp:112</a></div></div>
-<div class="ttc" id="agroup___shared_pointer_html_gacdaa04ead5936b6c9e0f024297dcf54f"><div class="ttname"><a href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">neforce::make_shared</a></div><div class="ttdeci">enable_if_t&lt;!is_unbounded_array_v&lt; T &gt; &amp;&amp;is_constructible_v&lt; T, Args... &gt;, shared_ptr&lt; T &gt; &gt; make_shared(Args &amp;&amp;... args)</div><div class="ttdoc">融合分配创建共享指针</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00849">shared_ptr.hpp:849</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___executor_html_ga2d95a9d4660af60181d06584dfbaea55"><div class="ttname"><a href="group___executor.html#ga2d95a9d4660af60181d06584dfbaea55">neforce::is_executor_v</a></div><div class="ttdeci">constexpr bool is_executor_v</div><div class="ttdoc">is_executor的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00109">executor.hpp:109</a></div></div>
+<div class="ttc" id="agroup___executor_html_ga593de793d8249b335a696ee93d9f2ae7"><div class="ttname"><a href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</a></div><div class="ttdeci">inline_executor &amp; make_inline_executor() noexcept</div><div class="ttdoc">获取进程级内联执行器</div></div>
+<div class="ttc" id="agroup___executor_html_gaeed212374a5b8ed0d2cdda90e7bbb4f9"><div class="ttname"><a href="group___executor.html#gaeed212374a5b8ed0d2cdda90e7bbb4f9">neforce::post</a></div><div class="ttdeci">void post(Executor &amp;ex, function&lt; void()&gt; handler)</div><div class="ttdoc">向执行器投递 handler</div><div class="ttdef"><b>定义</b> <a href="#l00036">executor.hpp:36</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___type_traits_utilities_html_gabe23a8513afb2a33b34d814dea498c1f"><div class="ttname"><a href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">neforce::false_type</a></div><div class="ttdeci">bool_constant&lt; false &gt; false_type</div><div class="ttdoc">表示false的类型</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00065">type_traits.hpp:65</a></div></div>
 <div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
-<div class="ttc" id="astructneforce_1_1executor_1_1executor__base_html"><div class="ttname"><a href="structneforce_1_1executor_1_1executor__base.html">neforce::executor::executor_base</a></div><div class="ttdoc">执行器概念基类</div><div class="ttdef"><b>定义</b> <a href="#l00044">executor.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1is__executor_html"><div class="ttname"><a href="structneforce_1_1is__executor.html">neforce::is_executor</a></div><div class="ttdoc">判断类型是否为执行器</div><div class="ttdef"><b>定义</b> <a href="#l00102">executor.hpp:102</a></div></div>
+<div class="ttc" id="astructneforce_1_1time__point_html"><div class="ttname"><a href="structneforce_1_1time__point.html">neforce::time_point</a></div><div class="ttdoc">时间点类模板</div><div class="ttdef"><b>定义</b> <a href="time__point_8hpp_source.html#l00084">time_point.hpp:84</a></div></div>
+<div class="ttc" id="awork__guard_8hpp_html"><div class="ttname"><a href="work__guard_8hpp.html">work_guard.hpp</a></div><div class="ttdoc">类型擦除的存活计数句柄</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="executor_8hpp.html">executor.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>execution</b></li><li class="navelem"><a href="executor_8hpp.html">executor.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

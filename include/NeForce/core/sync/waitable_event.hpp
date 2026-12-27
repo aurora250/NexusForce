@@ -11,6 +11,7 @@
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/memory/unique_ptr.hpp"
 #include "NeForce/core/numeric/numeric_traits.hpp"
+#include "NeForce/core/time/duration.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -90,14 +91,14 @@ public:
 
     /**
      * @brief 等待事件变为有信号状态
-     * @param timeout_ms 超时时间（毫秒），默认无限等待
+     * @param timeout 超时时间，默认无限等待
      * @return 等待是否成功
      *
      * 阻塞当前线程直到事件被设置或超时。
      * 对于自动重置事件，唤醒后事件自动重置。
      * 对于手动重置事件，唤醒后事件保持有信号状态。
      */
-    bool wait(uint32_t timeout_ms = numeric_traits<uint32_t>::max());
+    bool wait(milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 尝试获取事件（非阻塞）

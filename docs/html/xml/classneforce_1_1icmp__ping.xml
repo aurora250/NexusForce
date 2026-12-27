@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1icmp__ping" kind="class" language="C++" prot="public">
+    <compoundname>neforce::icmp_ping</compoundname>
+    <includes refid="icmp__ping_8hpp" local="no">icmp_ping.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1icmp__ping_1ad0a00813ee15498e6b74d55208cfd486" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1icmp__socket" kindref="compound">icmp_socket</ref> *</type>
+        <definition>icmp_socket* neforce::icmp_ping::socket_</definition>
+        <argsstring></argsstring>
+        <name>socket_</name>
+        <qualifiedname>neforce::icmp_ping::socket_</qualifiedname>
+        <briefdescription>
+<para>ICMP Socket </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="24" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_ping::icmp_ping</definition>
+        <argsstring>(icmp_socket &amp;socket) noexcept</argsstring>
+        <name>icmp_ping</name>
+        <qualifiedname>neforce::icmp_ping::icmp_ping</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1icmp__socket" kindref="compound">icmp_socket</ref> &amp;</type>
+          <declname>socket</declname>
+        </param>
+        <briefdescription>
+<para>构造 Ping 引擎 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>socket</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已打开或可打开的 ICMP Socket </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="31" column="14"/>
+        <references refid="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f">icmp_ping</references>
+        <referencedby refid="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f">icmp_ping</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1a387ce355d9192036c0b70404f2564708" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::icmp_ping::icmp_ping</definition>
+        <argsstring>(const icmp_ping &amp;)=delete</argsstring>
+        <name>icmp_ping</name>
+        <qualifiedname>neforce::icmp_ping::icmp_ping</qualifiedname>
+        <param>
+          <type>const icmp_ping &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="33" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1ae5f845f18927ba2915177649226268d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f" kindref="member">icmp_ping</ref> &amp;</type>
+        <definition>icmp_ping &amp; neforce::icmp_ping::operator=</definition>
+        <argsstring>(const icmp_ping &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::icmp_ping::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f" kindref="member">icmp_ping</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="34" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1a6e09d990cdcddf708e65d5748982efac" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref></type>
+        <definition>ping_result neforce::icmp_ping::ping</definition>
+        <argsstring>(const ip_address &amp;destination, const ping_options &amp;options={})</argsstring>
+        <name>ping</name>
+        <qualifiedname>neforce::icmp_ping::ping</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>destination</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>执行单次 Ping </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ping 配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ping 结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="44" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1a48ac5d1ffe1c0c531ad5ba795f6405aa" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ping__report" kindref="compound">ping_report</ref></type>
+        <definition>ping_report neforce::icmp_ping::run</definition>
+        <argsstring>(const ip_address &amp;destination, const ping_options &amp;options={})</argsstring>
+        <name>run</name>
+        <qualifiedname>neforce::icmp_ping::run</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref> &amp;</type>
+          <declname>destination</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref> &amp;</type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>执行多次 Ping 并统计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ping 配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果统计 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>count 为 0 或参数非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1socket__exception" kindref="compound">socket_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送/接收失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="54" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1icmp__ping_1ab58e7d22513701dc2a58ec2b65642a9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; <ref refid="structneforce_1_1ping__report" kindref="compound">ping_report</ref> &gt; &gt;</type>
+        <definition>task&lt; result&lt; ping_report &gt; &gt; neforce::icmp_ping::async_run</definition>
+        <argsstring>(ip_address destination, ping_options options={}, cancellation_slot slot={})</argsstring>
+        <name>async_run</name>
+        <qualifiedname>neforce::icmp_ping::async_run</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+          <declname>destination</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ping__options" kindref="compound">ping_options</ref></type>
+          <declname>options</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步执行多次 Ping 并统计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>destination</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标 IPv4 地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ping 配置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>结果统计或错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="64" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Ping 引擎 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" line="22" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_ping.hpp" bodystart="22" bodyend="66"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1icmp__ping_1ab58e7d22513701dc2a58ec2b65642a9c" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>async_run</name></member>
+      <member refid="classneforce_1_1icmp__ping_1a20404957a653aa8027097318bedc8a5f" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>icmp_ping</name></member>
+      <member refid="classneforce_1_1icmp__ping_1a387ce355d9192036c0b70404f2564708" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>icmp_ping</name></member>
+      <member refid="classneforce_1_1icmp__ping_1ae5f845f18927ba2915177649226268d5" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1icmp__ping_1a6e09d990cdcddf708e65d5748982efac" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>ping</name></member>
+      <member refid="classneforce_1_1icmp__ping_1a48ac5d1ffe1c0c531ad5ba795f6405aa" prot="public" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>run</name></member>
+      <member refid="classneforce_1_1icmp__ping_1ad0a00813ee15498e6b74d55208cfd486" prot="private" virt="non-virtual"><scope>neforce::icmp_ping</scope><name>socket_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

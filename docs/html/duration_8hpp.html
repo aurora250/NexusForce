@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: duration.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('duration_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('duration_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,7 +121,7 @@ $(function(){initNavTree('duration_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 duration.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="duration_8hpp__incl.svg" width="511" height="672"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="duration_8hpp__incl.svg" width="1907" height="1200"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="duration_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -120,34 +141,34 @@ duration.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
 <tr class="memitem:ga2f6a67b4ec57cd92a9212f6489d42b81" id="r_ga2f6a67b4ec57cd92a9212f6489d42b81"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::nanoseconds</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="group___s_i_units.html#gaf9e7185cc3bf397169b897bac382142f">nano</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::nanoseconds</b></td></tr>
 <tr class="memdesc:ga2f6a67b4ec57cd92a9212f6489d42b81"><td class="mdescLeft">&#160;</td><td class="mdescRight">纳秒持续时间 <br /></td></tr>
 <tr class="memitem:ga991a5fa6fe1226d6faaf0decaac398d8" id="r_ga991a5fa6fe1226d6faaf0decaac398d8"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::microseconds</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="group___s_i_units.html#ga677de0aceba1eae86725748768f31f2e">micro</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::microseconds</b></td></tr>
 <tr class="memdesc:ga991a5fa6fe1226d6faaf0decaac398d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">微秒持续时间 <br /></td></tr>
 <tr class="memitem:gaa97729fe53f9bafafb607a9e01cf1fa4" id="r_gaa97729fe53f9bafafb607a9e01cf1fa4"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::milliseconds</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="group___s_i_units.html#gadcf1175398493ec8806d79552e0d1cb4">milli</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::milliseconds</b></td></tr>
 <tr class="memdesc:gaa97729fe53f9bafafb607a9e01cf1fa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">毫秒持续时间 <br /></td></tr>
 <tr class="memitem:ga8254730759b00eba24c4a01b0c8e10c3" id="r_ga8254730759b00eba24c4a01b0c8e10c3"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::seconds</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::seconds</b></td></tr>
 <tr class="memdesc:ga8254730759b00eba24c4a01b0c8e10c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">秒持续时间 <br /></td></tr>
 <tr class="memitem:ga163aaf69cee249abe95e308e2e81d347" id="r_ga163aaf69cee249abe95e308e2e81d347"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::minutes</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;60&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::minutes</b></td></tr>
 <tr class="memdesc:ga163aaf69cee249abe95e308e2e81d347"><td class="mdescLeft">&#160;</td><td class="mdescRight">分钟持续时间 <br /></td></tr>
 <tr class="memitem:ga8b61d1f7bc8103ad4b6078074b2fe95c" id="r_ga8b61d1f7bc8103ad4b6078074b2fe95c"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::hours</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;3600&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::hours</b></td></tr>
 <tr class="memdesc:ga8b61d1f7bc8103ad4b6078074b2fe95c"><td class="mdescLeft">&#160;</td><td class="mdescRight">小时持续时间 <br /></td></tr>
 <tr class="memitem:gad50d1e09821540c558daa09eaab8ce4d" id="r_gad50d1e09821540c558daa09eaab8ce4d"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::days</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;86400&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::days</b></td></tr>
 <tr class="memdesc:gad50d1e09821540c558daa09eaab8ce4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">天持续时间 <br /></td></tr>
 <tr class="memitem:ga4bc75fa1e61154f6d637a8e1f8651f8c" id="r_ga4bc75fa1e61154f6d637a8e1f8651f8c"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::weeks</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;604800&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::weeks</b></td></tr>
 <tr class="memdesc:ga4bc75fa1e61154f6d637a8e1f8651f8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">周持续时间 <br /></td></tr>
 <tr class="memitem:gaa30502afe902eeaa68dd33b63270b0ad" id="r_gaa30502afe902eeaa68dd33b63270b0ad"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::years</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;31556952&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::years</b></td></tr>
 <tr class="memdesc:gaa30502afe902eeaa68dd33b63270b0ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">年持续时间（天文年） <br /></td></tr>
 <tr class="memitem:gaab7c01b078252848ff7c4c8a65aff6d5" id="r_gaab7c01b078252848ff7c4c8a65aff6d5"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>neforce::months</b> = <a class="el" href="structneforce_1_1duration.html">duration</a>&lt;<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt;2629746&gt;&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::months</b></td></tr>
 <tr class="memdesc:gaab7c01b078252848ff7c4c8a65aff6d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">月持续时间（平均月） <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -203,7 +224,7 @@ using&#160;</td><td class="memItemRight"><b>neforce::months</b> = <a class="el" 
 <tr class="memitem:ga77736cc86606a3829e12b1d7ace94753" id="r_ga77736cc86606a3829e12b1d7ace94753"><td class="memTemplParams" colspan="2">template&lt;typename ToDur, typename Rep, typename Period&gt; </td></tr>
 <tr class="memitem:ga77736cc86606a3829e12b1d7ace94753 template"><td class="memItemLeft">constexpr <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___duration.html#gaa617e1783a20152a1bd44dee1be8a9fb">is_duration_v</a>&lt; ToDur &gt;, ToDur &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___duration.html#ga77736cc86606a3829e12b1d7ace94753">neforce::ceil</a> (const <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; Rep, Period &gt; &amp;dur)</td></tr>
 <tr class="memdesc:ga77736cc86606a3829e12b1d7ace94753"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上取整持续时间转换  <br /></td></tr>
-<tr class="memitem:ga1a96241b2f50d3e0d9f603be855b1e62" id="r_ga1a96241b2f50d3e0d9f603be855b1e62"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt; 3600, 1 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#ga1a96241b2f50d3e0d9f603be855b1e62">neforce::operator&quot;&quot;_h</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> <a class="el" href="group___duration.html#ga8b61d1f7bc8103ad4b6078074b2fe95c">hours</a>) noexcept</td></tr>
+<tr class="memitem:ga1a96241b2f50d3e0d9f603be855b1e62" id="r_ga1a96241b2f50d3e0d9f603be855b1e62"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>, <a class="el" href="structneforce_1_1ratio.html">ratio</a>&lt; 3600, 1 &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#ga1a96241b2f50d3e0d9f603be855b1e62">neforce::operator&quot;&quot;_h</a> (const <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a> hours<a class="el" href="group___duration.html#ga8b61d1f7bc8103ad4b6078074b2fe95c">hours</a>) noexcept</td></tr>
 <tr class="memdesc:ga1a96241b2f50d3e0d9f603be855b1e62"><td class="mdescLeft">&#160;</td><td class="mdescRight">小时字面量（浮点版本）  <br /></td></tr>
 <tr class="memitem:gacaad37327051e56d30fa66a67e95b965" id="r_gacaad37327051e56d30fa66a67e95b965"><td class="memTemplParams" colspan="2">template&lt;char... Digits&gt; </td></tr>
 <tr class="memitem:gacaad37327051e56d30fa66a67e95b965 template"><td class="memItemLeft">constexpr <a class="el" href="group___duration.html#ga8b61d1f7bc8103ad4b6078074b2fe95c">hours</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#gacaad37327051e56d30fa66a67e95b965">neforce::operator&quot;&quot;_h</a> () noexcept</td></tr>
@@ -233,15 +254,15 @@ using&#160;</td><td class="memItemRight"><b>neforce::months</b> = <a class="el" 
 <tr class="memitem:gaa811b6a8e6f23798bddade500e7e0835" id="r_gaa811b6a8e6f23798bddade500e7e0835"><td class="memTemplParams" colspan="2">template&lt;char... Digits&gt; </td></tr>
 <tr class="memitem:gaa811b6a8e6f23798bddade500e7e0835 template"><td class="memItemLeft">constexpr <a class="el" href="group___duration.html#ga2f6a67b4ec57cd92a9212f6489d42b81">nanoseconds</a>&#160;</td><td class="memItemRight"><a class="el" href="group___user_literals.html#gaa811b6a8e6f23798bddade500e7e0835">neforce::operator&quot;&quot;_ns</a> () noexcept</td></tr>
 <tr class="memdesc:gaa811b6a8e6f23798bddade500e7e0835"><td class="mdescLeft">&#160;</td><td class="mdescRight">纳秒字面量（整型版本）  <br /></td></tr>
-<tr class="memitem:ga6766cb5de385633df0df100446f3c544" id="r_ga6766cb5de385633df0df100446f3c544"><td class="memTemplParams" colspan="2">template&lt;typename Rep, typename Period&gt; </td></tr>
-<tr class="memitem:ga6766cb5de385633df0df100446f3c544 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___thread.html#ga6766cb5de385633df0df100446f3c544">neforce::this_thread::sleep_for</a> (const <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; Rep, Period &gt; <a class="el" href="classneforce_1_1time.html">time</a>)</td></tr>
-<tr class="memdesc:ga6766cb5de385633df0df100446f3c544"><td class="mdescLeft">&#160;</td><td class="mdescRight">使当前线程睡眠指定时间  <br /></td></tr>
+<tr class="memitem:ga1aa58440b70656320de94e93172e6bfb" id="r_ga1aa58440b70656320de94e93172e6bfb"><td class="memTemplParams" colspan="2">template&lt;typename Rep, typename Period&gt; </td></tr>
+<tr class="memitem:ga1aa58440b70656320de94e93172e6bfb template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___thread.html#ga1aa58440b70656320de94e93172e6bfb">neforce::this_thread::sleep_for</a> (const <a class="el" href="structneforce_1_1duration.html">duration</a>&lt; Rep, Period &gt; time) noexcept</td></tr>
+<tr class="memdesc:ga1aa58440b70656320de94e93172e6bfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">使当前线程睡眠指定时间  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:gaa617e1783a20152a1bd44dee1be8a9fb" id="r_gaa617e1783a20152a1bd44dee1be8a9fb"><td class="memTemplParams" colspan="2">
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gaa617e1783a20152a1bd44dee1be8a9fb template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_duration_v</b> = <a class="el" href="structneforce_1_1is__duration.html">is_duration</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gaa617e1783a20152a1bd44dee1be8a9fb template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_duration_v</b></td></tr>
 <tr class="memdesc:gaa617e1783a20152a1bd44dee1be8a9fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_duration的便捷变量模板 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -263,7 +284,7 @@ template&lt;typename T&gt; </td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>time</b></li><li class="navelem"><a href="duration_8hpp.html">duration.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,16 +1,25 @@
 var dir_f0608a55ed15d54399505739f0b587dd =
 [
+    [ "canvas.hpp", "canvas_8hpp.html", null ],
+    [ "code_block.hpp", "code__block_8hpp.html", "code__block_8hpp" ],
+    [ "diff.hpp", "diff_8hpp.html", "diff_8hpp" ],
     [ "element.hpp", "element_8hpp.html", "element_8hpp" ],
     [ "gauge.hpp", "gauge_8hpp.html", "gauge_8hpp" ],
     [ "graph.hpp", "graph_8hpp.html", "graph_8hpp" ],
+    [ "highlight.hpp", "highlight_8hpp.html", "highlight_8hpp" ],
+    [ "latex.hpp", "latex_8hpp.html", "latex_8hpp" ],
     [ "layout.hpp", "layout_8hpp.html", "layout_8hpp" ],
     [ "layout_types.hpp", "layout__types_8hpp.html", null ],
     [ "linear_gradient.hpp", "linear__gradient_8hpp.html", null ],
+    [ "markdown.hpp", "markdown_8hpp.html", "markdown_8hpp" ],
     [ "paragraph.hpp", "paragraph_8hpp.html", "paragraph_8hpp" ],
     [ "ref.hpp", "ref_8hpp.html", null ],
     [ "scroll_indicator.hpp", "scroll__indicator_8hpp.html", "scroll__indicator_8hpp" ],
     [ "spinner.hpp", "spinner_8hpp.html", "spinner_8hpp" ],
     [ "state.hpp", "state_8hpp.html", null ],
     [ "style.hpp", "style_8hpp.html", "style_8hpp" ],
-    [ "table.hpp", "table_8hpp.html", null ]
+    [ "table.hpp", "table_8hpp.html", null ],
+    [ "text_layout.hpp", "text__layout_8hpp.html", "text__layout_8hpp" ],
+    [ "theme.hpp", "theme_8hpp.html", "theme_8hpp" ],
+    [ "theme_role.hpp", "theme__role_8hpp.html", "theme__role_8hpp" ]
 ];

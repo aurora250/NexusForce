@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: dns_zone_transfer.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dns__zone__transfer_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dns_zone_transfer.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dns__zone__transfer_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_DNS_DNS_ZONE_TRANSFER_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_DNS_DNS_ZONE_TRANSFER_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="dns__message_8hpp.html">NeForce/network/dns/dns_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>NEFORCE_BEGIN_DNS__</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__zone__transfer.html">   45</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1dns__zone__transfer.html#a34b08df8440974a993940bbe4d38484b">dns_zone_transfer</a> {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html">   51</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dns__zone__transfer_1_1config.html">config</a> {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a3c5a670974ecb6c996a60b64bb078118">   52</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a3c5a670974ecb6c996a60b64bb078118">server</a>{<span class="stringliteral">&quot;8.8.8.8&quot;</span>};             </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#aedf098c122ae2696e977a35fcfa9898a">   53</a></span>        <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#aedf098c122ae2696e977a35fcfa9898a">port</a>{<a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">ports::dns</a>};               </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a59621e681c64734f931bda1d542c5860">   54</a></span>        <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a59621e681c64734f931bda1d542c5860">dot_port</a>{<a class="code hl_enumvalue" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaa21f571771a6474d37735e769094ef6f0">ports::dot</a>};           </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a46a7f1306e8142fdd96f8a43f092d110">   55</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a46a7f1306e8142fdd96f8a43f092d110">timeout</a>{10000};          </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#ac137fee2fc430b398573b90df0306b8b">   56</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#ac137fee2fc430b398573b90df0306b8b">total_timeout</a>{120000};   </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a502334f9bbade6cc2c9f8b8f5e3130ce">   57</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a502334f9bbade6cc2c9f8b8f5e3130ce">use_tls</a>{<span class="keyword">false</span>};                  </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a4729266bac765bb3f0cafec8f5bdf990">   58</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a4729266bac765bb3f0cafec8f5bdf990">tls_server_name</a>;               </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a591d534a59f19273d97ed7dab2182ebb">   59</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a591d534a59f19273d97ed7dab2182ebb">verify_tls</a>{<span class="keyword">true</span>};                </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#aa261b007b8b9d5e745cb879c0ecbf3f1">   60</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#aa261b007b8b9d5e745cb879c0ecbf3f1">tsig_key_name</a>;                 </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a0a2d0372b9352c95f82c9de1c7435f82">   61</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a0a2d0372b9352c95f82c9de1c7435f82">tsig_algorithm</a>{<span class="stringliteral">&quot;hmac-sha256&quot;</span>}; </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#aed1550602905a9359ab9e2faf896346c">   62</a></span>        <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#aed1550602905a9359ab9e2faf896346c">tsig_secret</a>;              </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a4f45fac79c0dab7e874577e56f14e657">   63</a></span>        <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a4f45fac79c0dab7e874577e56f14e657">tsig_fudge</a>{300};              </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1config.html#a506827ad58168adaf804aef37563b8db">   64</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1config.html#a506827ad58168adaf804aef37563b8db">ixfr_fallback_to_axfr</a>{<span class="keyword">true</span>};     </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    };</div>
+</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="};">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html">   71</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dns__zone__transfer_1_1result.html">result</a> {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#aa79c5bf8e5b0ed8feadc4b8c26ff672d">   72</a></span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#aa79c5bf8e5b0ed8feadc4b8c26ff672d">records</a>;  </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#a6fb31397fad590610d29489a46870fbe">   73</a></span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#a6fb31397fad590610d29489a46870fbe">deleted</a>;  </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#a25cae6592dc15616c385525702df5657">   74</a></span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#a25cae6592dc15616c385525702df5657">added</a>;    </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#a1055a8edbf62b036d898f3e7f7c72265">   75</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#a1055a8edbf62b036d898f3e7f7c72265">incremental</a>{<span class="keyword">false</span>};     </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#a8f3b9e56753eebb69419922398b67eff">   76</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#a8f3b9e56753eebb69419922398b67eff">current_serial</a>{0};  </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structneforce_1_1dns__zone__transfer_1_1result.html#ad54688bbf62cf4c2caf5f7441fe585ea">   77</a></span>        <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> <a class="code hl_variable" href="structneforce_1_1dns__zone__transfer_1_1result.html#ad54688bbf62cf4c2caf5f7441fe585ea">previous_serial</a>{0}; </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    };</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    config config_;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__zone__transfer.html#a34b08df8440974a993940bbe4d38484b">   89</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dns__zone__transfer.html#a34b08df8440974a993940bbe4d38484b">dns_zone_transfer</a>(<a class="code hl_struct" href="structneforce_1_1dns__zone__transfer_1_1config.html">config</a> cfg);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__zone__transfer.html#a8c65dfbcc3ff446b67537a2d0726364a">   98</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1dns__zone__transfer_1_1result.html">result</a> <a class="code hl_function" href="classneforce_1_1dns__zone__transfer.html#a8c65dfbcc3ff446b67537a2d0726364a">axfr</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> zone, function&lt;<span class="keywordtype">void</span>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp;)&gt; on_record = {});</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__zone__transfer.html#a9ef5412e9a4f5eca20f896d7a62c70fd">  109</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1dns__zone__transfer_1_1result.html">result</a> <a class="code hl_function" href="classneforce_1_1dns__zone__transfer.html#a9ef5412e9a4f5eca20f896d7a62c70fd">ixfr</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> zone, <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> serial, function&lt;<span class="keywordtype">void</span>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp;)&gt; on_record = {});</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>};</div>
+</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> <span class="comment">// DNS</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>NEFORCE_END_DNS__</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_DNS_DNS_ZONE_TRANSFER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1dns__zone__transfer_html_a34b08df8440974a993940bbe4d38484b"><div class="ttname"><a href="classneforce_1_1dns__zone__transfer.html#a34b08df8440974a993940bbe4d38484b">neforce::dns_zone_transfer::dns_zone_transfer</a></div><div class="ttdeci">dns_zone_transfer(config cfg)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__zone__transfer_html_a8c65dfbcc3ff446b67537a2d0726364a"><div class="ttname"><a href="classneforce_1_1dns__zone__transfer.html#a8c65dfbcc3ff446b67537a2d0726364a">neforce::dns_zone_transfer::axfr</a></div><div class="ttdeci">result axfr(string_view zone, function&lt; void(const dns_record &amp;)&gt; on_record={})</div><div class="ttdoc">执行 AXFR 完整区域传输</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__zone__transfer_html_a9ef5412e9a4f5eca20f896d7a62c70fd"><div class="ttname"><a href="classneforce_1_1dns__zone__transfer.html#a9ef5412e9a4f5eca20f896d7a62c70fd">neforce::dns_zone_transfer::ixfr</a></div><div class="ttdeci">result ixfr(string_view zone, uint32_t serial, function&lt; void(const dns_record &amp;)&gt; on_record={})</div><div class="ttdoc">执行 IXFR 增量区域传输</div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="adns__message_8hpp_html"><div class="ttname"><a href="dns__message_8hpp.html">dns_message.hpp</a></div><div class="ttdoc">DNS协议消息定义</div></div>
+<div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___duration_html_ga8254730759b00eba24c4a01b0c8e10c3"><div class="ttname"><a href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">neforce::seconds</a></div><div class="ttdeci">duration&lt; int64_t &gt; seconds</div><div class="ttdoc">秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00158">duration.hpp:158</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
+<div class="ttc" id="astructneforce_1_1dns__record_html"><div class="ttname"><a href="structneforce_1_1dns__record.html">neforce::dns_record</a></div><div class="ttdoc">DNS资源记录结构</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00316">dns_message.hpp:316</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html">neforce::dns_zone_transfer::config</a></div><div class="ttdoc">区域传输配置</div><div class="ttdef"><b>定义</b> <a href="#l00051">dns_zone_transfer.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a0a2d0372b9352c95f82c9de1c7435f82"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a0a2d0372b9352c95f82c9de1c7435f82">neforce::dns_zone_transfer::config::tsig_algorithm</a></div><div class="ttdeci">string tsig_algorithm</div><div class="ttdoc">TSIG 算法：hmac-md5、hmac-sha1、hmac-sha256、hmac-sha512</div><div class="ttdef"><b>定义</b> <a href="#l00061">dns_zone_transfer.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a3c5a670974ecb6c996a60b64bb078118"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a3c5a670974ecb6c996a60b64bb078118">neforce::dns_zone_transfer::config::server</a></div><div class="ttdeci">string server</div><div class="ttdoc">授权服务器地址</div><div class="ttdef"><b>定义</b> <a href="#l00052">dns_zone_transfer.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a46a7f1306e8142fdd96f8a43f092d110"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a46a7f1306e8142fdd96f8a43f092d110">neforce::dns_zone_transfer::config::timeout</a></div><div class="ttdeci">milliseconds timeout</div><div class="ttdoc">连接与单次读取超时</div><div class="ttdef"><b>定义</b> <a href="#l00055">dns_zone_transfer.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a4729266bac765bb3f0cafec8f5bdf990"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a4729266bac765bb3f0cafec8f5bdf990">neforce::dns_zone_transfer::config::tls_server_name</a></div><div class="ttdeci">string tls_server_name</div><div class="ttdoc">DoT SNI/证书校验名，空时使用 server</div><div class="ttdef"><b>定义</b> <a href="#l00058">dns_zone_transfer.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a4f45fac79c0dab7e874577e56f14e657"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a4f45fac79c0dab7e874577e56f14e657">neforce::dns_zone_transfer::config::tsig_fudge</a></div><div class="ttdeci">seconds tsig_fudge</div><div class="ttdoc">TSIG 允许的时钟偏差</div><div class="ttdef"><b>定义</b> <a href="#l00063">dns_zone_transfer.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a502334f9bbade6cc2c9f8b8f5e3130ce"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a502334f9bbade6cc2c9f8b8f5e3130ce">neforce::dns_zone_transfer::config::use_tls</a></div><div class="ttdeci">bool use_tls</div><div class="ttdoc">是否使用 DNS over TLS</div><div class="ttdef"><b>定义</b> <a href="#l00057">dns_zone_transfer.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a506827ad58168adaf804aef37563b8db"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a506827ad58168adaf804aef37563b8db">neforce::dns_zone_transfer::config::ixfr_fallback_to_axfr</a></div><div class="ttdeci">bool ixfr_fallback_to_axfr</div><div class="ttdoc">IXFR 被拒绝或应答不可解析时是否自动回退 AXFR</div><div class="ttdef"><b>定义</b> <a href="#l00064">dns_zone_transfer.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a591d534a59f19273d97ed7dab2182ebb"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a591d534a59f19273d97ed7dab2182ebb">neforce::dns_zone_transfer::config::verify_tls</a></div><div class="ttdeci">bool verify_tls</div><div class="ttdoc">是否校验 DoT 证书</div><div class="ttdef"><b>定义</b> <a href="#l00059">dns_zone_transfer.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_a59621e681c64734f931bda1d542c5860"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#a59621e681c64734f931bda1d542c5860">neforce::dns_zone_transfer::config::dot_port</a></div><div class="ttdeci">ports dot_port</div><div class="ttdoc">DoT 端口</div><div class="ttdef"><b>定义</b> <a href="#l00054">dns_zone_transfer.hpp:54</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_aa261b007b8b9d5e745cb879c0ecbf3f1"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#aa261b007b8b9d5e745cb879c0ecbf3f1">neforce::dns_zone_transfer::config::tsig_key_name</a></div><div class="ttdeci">string tsig_key_name</div><div class="ttdoc">TSIG 密钥名，空表示不启用 TSIG</div><div class="ttdef"><b>定义</b> <a href="#l00060">dns_zone_transfer.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_ac137fee2fc430b398573b90df0306b8b"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#ac137fee2fc430b398573b90df0306b8b">neforce::dns_zone_transfer::config::total_timeout</a></div><div class="ttdeci">milliseconds total_timeout</div><div class="ttdoc">连接与全部消息读取共享的截止时间，0 表示不限</div><div class="ttdef"><b>定义</b> <a href="#l00056">dns_zone_transfer.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_aed1550602905a9359ab9e2faf896346c"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#aed1550602905a9359ab9e2faf896346c">neforce::dns_zone_transfer::config::tsig_secret</a></div><div class="ttdeci">byte_vector tsig_secret</div><div class="ttdoc">TSIG 共享密钥</div><div class="ttdef"><b>定义</b> <a href="#l00062">dns_zone_transfer.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1config_html_aedf098c122ae2696e977a35fcfa9898a"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1config.html#aedf098c122ae2696e977a35fcfa9898a">neforce::dns_zone_transfer::config::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">服务器端口</div><div class="ttdef"><b>定义</b> <a href="#l00053">dns_zone_transfer.hpp:53</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html">neforce::dns_zone_transfer::result</a></div><div class="ttdoc">区域传输结果</div><div class="ttdef"><b>定义</b> <a href="#l00071">dns_zone_transfer.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_a1055a8edbf62b036d898f3e7f7c72265"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#a1055a8edbf62b036d898f3e7f7c72265">neforce::dns_zone_transfer::result::incremental</a></div><div class="ttdeci">bool incremental</div><div class="ttdoc">是否为 IXFR 增量应答</div><div class="ttdef"><b>定义</b> <a href="#l00075">dns_zone_transfer.hpp:75</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_a25cae6592dc15616c385525702df5657"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#a25cae6592dc15616c385525702df5657">neforce::dns_zone_transfer::result::added</a></div><div class="ttdeci">vector&lt; dns_record &gt; added</div><div class="ttdoc">IXFR 新增记录，不含 SOA 标记</div><div class="ttdef"><b>定义</b> <a href="#l00074">dns_zone_transfer.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_a6fb31397fad590610d29489a46870fbe"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#a6fb31397fad590610d29489a46870fbe">neforce::dns_zone_transfer::result::deleted</a></div><div class="ttdeci">vector&lt; dns_record &gt; deleted</div><div class="ttdoc">IXFR 删除记录，不含 SOA 标记</div><div class="ttdef"><b>定义</b> <a href="#l00073">dns_zone_transfer.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_a8f3b9e56753eebb69419922398b67eff"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#a8f3b9e56753eebb69419922398b67eff">neforce::dns_zone_transfer::result::current_serial</a></div><div class="ttdeci">uint32_t current_serial</div><div class="ttdoc">区域当前 SOA 序列号</div><div class="ttdef"><b>定义</b> <a href="#l00076">dns_zone_transfer.hpp:76</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_aa79c5bf8e5b0ed8feadc4b8c26ff672d"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#aa79c5bf8e5b0ed8feadc4b8c26ff672d">neforce::dns_zone_transfer::result::records</a></div><div class="ttdeci">vector&lt; dns_record &gt; records</div><div class="ttdoc">AXFR 全部记录，含起始 SOA 不含结束 SOA</div><div class="ttdef"><b>定义</b> <a href="#l00072">dns_zone_transfer.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__zone__transfer_1_1result_html_ad54688bbf62cf4c2caf5f7441fe585ea"><div class="ttname"><a href="structneforce_1_1dns__zone__transfer_1_1result.html#ad54688bbf62cf4c2caf5f7441fe585ea">neforce::dns_zone_transfer::result::previous_serial</a></div><div class="ttdeci">uint32_t previous_serial</div><div class="ttdoc">IXFR 起始 SOA 序列号</div><div class="ttdef"><b>定义</b> <a href="#l00077">dns_zone_transfer.hpp:77</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaa21f571771a6474d37735e769094ef6f0"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaa21f571771a6474d37735e769094ef6f0">neforce::ports::dot</a></div><div class="ttdeci">@ dot</div><div class="ttdoc">DNS over TLS 端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00156">ports.hpp:156</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8"><div class="ttname"><a href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaf4b7adebf62ad8ad78f5b7889a171db8">neforce::ports::dns</a></div><div class="ttdeci">@ dns</div><div class="ttdoc">DNS协议端口</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00138">ports.hpp:138</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>dns</b></li><li class="navelem"><a href="dns__zone__transfer_8hpp.html">dns_zone_transfer.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

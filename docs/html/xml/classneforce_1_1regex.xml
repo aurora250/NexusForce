@@ -1,43 +1,43 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1regex" kind="class" language="C++" prot="public">
     <compoundname>neforce::regex</compoundname>
     <includes refid="regex_8hpp" local="no">regex.hpp</includes>
-    <innerclass refid="structneforce_1_1regex_1_1pcre2__code__deleter" prot="private">neforce::regex::pcre2_code_deleter</innerclass>
+    <innerclass refid="structneforce_1_1regex_1_1analysis__result" prot="public">neforce::regex::analysis_result</innerclass>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1regex_1adb46e02854a3680d130ea813a29a9b42" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt;::pcre2_code, pcre2_code_deleter &gt;</type>
-        <definition>unique_ptr&lt;::pcre2_code, pcre2_code_deleter&gt; neforce::regex::code_</definition>
+      <memberdef kind="variable" id="classneforce_1_1regex_1ae136ac46769358e5756aeafc3fef8e21" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::regex::code_</definition>
         <argsstring></argsstring>
         <name>code_</name>
         <qualifiedname>neforce::regex::code_</qualifiedname>
         <briefdescription>
-<para>PCRE2编译后的正则表达式 </para>
+<para>正则表达式 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="197" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="197" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="516" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="516" bodyend="516"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1regex_1a44bbf412f40885f256bf07d5bc761dfe" prot="private" static="no" mutable="no">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::regex::pattern_</definition>
+      <memberdef kind="variable" id="classneforce_1_1regex_1ad068115fe6978fc5e27da508b485ee7f" prot="private" static="no" mutable="no">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> *</type>
+        <definition>const string* neforce::regex::pattern_</definition>
         <argsstring></argsstring>
         <name>pattern_</name>
         <qualifiedname>neforce::regex::pattern_</qualifiedname>
         <briefdescription>
-<para>原始正则表达式模式 </para>
+<para>编译程序持有的原始模式 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="198" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="198" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="517" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="517" bodyend="517"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1regex_1a3703debd602b4ba71bd078075070862c" prot="private" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::regex::options_</definition>
+      <memberdef kind="variable" id="classneforce_1_1regex_1ab41ca42353049e0b915e94a1a34435c0" prot="private" static="no" mutable="no">
+        <type><ref refid="group___regex_1ga388ff6dfcf432f462ad470b1ce7b87fb" kindref="member">regex_option</ref></type>
+        <definition>regex_option neforce::regex::options_</definition>
         <argsstring></argsstring>
         <name>options_</name>
         <qualifiedname>neforce::regex::options_</qualifiedname>
@@ -48,7 +48,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="199" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="199" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="518" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="518" bodyend="518"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1regex_1abcc37e3a5b31a4d37c62a64bc4657d1b" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1regex_1_1analysis__result" kindref="compound">analysis_result</ref></type>
+        <definition>analysis_result neforce::regex::analysis_</definition>
+        <argsstring></argsstring>
+        <name>analysis_</name>
+        <qualifiedname>neforce::regex::analysis_</qualifiedname>
+        <briefdescription>
+<para>编译期结构分析 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="519" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="519" bodyend="519"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1regex_1ab755128684cd1c2633062a5838416b41" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -56,7 +71,6 @@
         <argsstring></argsstring>
         <name>capture_count_</name>
         <qualifiedname>neforce::regex::capture_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>捕获组数量 </para>
         </briefdescription>
@@ -64,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="200" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="200" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="520" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="520" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -83,7 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="202" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="202" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="522" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="522" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1regex_1a3c4cd74b0e744ae1ce26370721a872b9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -100,14 +114,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="203" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="203" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="523" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="523" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1regex_1a7f6a32cc10574872ba90ab6463808fea" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1regex_1a1907deb85a8d9c07054f0a8808acf870" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::regex::compile</definition>
-        <argsstring>(const string &amp;pattern, uint32_t options=0)</argsstring>
+        <argsstring>(const string &amp;pattern, regex_option options)</argsstring>
         <name>compile</name>
         <qualifiedname>neforce::regex::compile</qualifiedname>
         <param>
@@ -115,9 +129,8 @@
           <declname>pattern</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <type><ref refid="group___regex_1ga388ff6dfcf432f462ad470b1ce7b87fb" kindref="member">regex_option</ref></type>
           <declname>options</declname>
-          <defval>0</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -125,24 +138,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="206" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="526" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1regex_1ae7548c2f567fc28c757abfa25f1a8ca7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1regex_1aafe31dee9d87cfebea575b5a2a5f0602" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref></type>
         <definition>match_result neforce::regex::do_match</definition>
-        <argsstring>(::PCRE2_SPTR subject, size_t length, size_t start_offset, uint32_t options, const string &amp;subject_str) const</argsstring>
+        <argsstring>(const void *subject, size_t length, size_t start_offset, uint32_t options, const string &amp;subject_str) const</argsstring>
         <name>do_match</name>
         <qualifiedname>neforce::regex::do_match</qualifiedname>
         <param>
-          <type>::PCRE2_SPTR</type>
+          <type>const void *</type>
           <declname>subject</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>length</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>start_offset</declname>
         </param>
         <param>
@@ -159,14 +172,78 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="208" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="529" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a57b21e1fb8543fffcf88c3acb1eb76c9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref></type>
+        <definition>match_result neforce::regex::do_match_borrowed</definition>
+        <argsstring>(const void *subject, size_t length, size_t start_offset, uint32_t options, string_view subject_view) const</argsstring>
+        <name>do_match_borrowed</name>
+        <qualifiedname>neforce::regex::do_match_borrowed</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>subject</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>start_offset</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>subject_view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="533" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a5a3124e11416864c631c9664ece15e92" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref></type>
+        <definition>match_result neforce::regex::do_match_owned</definition>
+        <argsstring>(const shared_ptr&lt; string &gt; &amp;owner, size_t length, size_t start_offset, uint32_t options) const</argsstring>
+        <name>do_match_owned</name>
+        <qualifiedname>neforce::regex::do_match_owned</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>start_offset</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="537" column="18"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::regex::regex</definition>
-        <argsstring>(const string &amp;pattern, uint32_t options=0)</argsstring>
+        <argsstring>(const string &amp;pattern, regex_option options=regex_option::none)</argsstring>
         <name>regex</name>
         <qualifiedname>neforce::regex::regex</qualifiedname>
         <param>
@@ -174,9 +251,9 @@
           <declname>pattern</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <type><ref refid="group___regex_1ga388ff6dfcf432f462ad470b1ce7b87fb" kindref="member">regex_option</ref></type>
           <declname>options</declname>
-          <defval>0</defval>
+          <defval><ref refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8" kindref="member">regex_option::none</ref></defval>
         </param>
         <briefdescription>
 <para>从字符串构造正则表达式 </para>
@@ -195,13 +272,13 @@
 <parametername>options</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>编译选项（PCRE2选项标志） </para>
+<para>编译选项 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1regex__exception" kindref="compound">regex_exception</ref></parametername>
+<parametername><ref refid="structregex__exception" kindref="compound">regex_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>编译失败时抛出 </para>
@@ -212,12 +289,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="218" column="14"/>
-        <references refid="classneforce_1_1regex_1ae99e413c189befcee14e47f35373c847" compoundref="regex_8hpp" startline="312" endline="312">pattern</references>
-        <references refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7">regex</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="547" column="14"/>
+        <references refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8" compoundref="regex_8hpp" startline="462">none</references>
+        <references refid="classneforce_1_1regex_1a27cc7900162415b576cfd55c28e9104f" compoundref="regex_8hpp" startline="643" endline="643">pattern</references>
+        <references refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71">regex</references>
         <referencedby refid="classneforce_1_1regex_1adc0d900711f027eb0a25da770099beaa">operator=</referencedby>
         <referencedby refid="classneforce_1_1regex_1a98e16df94526ccee95da5225f99cc9d5">regex</referencedby>
-        <referencedby refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7">regex</referencedby>
+        <referencedby refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71">regex</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a889d17cde3af86b9e3fdbf855c5fd6a6" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -235,16 +313,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="220" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="549" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a328ef48d726aa8cdd930fc2ec7d89408" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" kindref="member">regex</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" kindref="member">regex</ref> &amp;</type>
         <definition>regex &amp; neforce::regex::operator=</definition>
         <argsstring>(regex &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::regex::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" kindref="member">regex</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" kindref="member">regex</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -253,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="221" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="550" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a98e16df94526ccee95da5225f99cc9d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -280,7 +358,7 @@
 </parameterlist>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1regex__exception" kindref="compound">regex_exception</ref></parametername>
+<parametername><ref refid="structregex__exception" kindref="compound">regex_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>编译失败时抛出 </para>
@@ -291,17 +369,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="228" column="5"/>
-        <references refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7">regex</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="557" column="5"/>
+        <references refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71">regex</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1adc0d900711f027eb0a25da770099beaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" kindref="member">regex</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" kindref="member">regex</ref> &amp;</type>
         <definition>regex &amp; neforce::regex::operator=</definition>
         <argsstring>(const regex &amp;other)</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::regex::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" kindref="member">regex</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" kindref="member">regex</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -321,7 +399,7 @@
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1regex__exception" kindref="compound">regex_exception</ref></parametername>
+<parametername><ref refid="structregex__exception" kindref="compound">regex_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>编译失败时抛出 </para>
@@ -332,8 +410,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="236" column="11"/>
-        <references refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7">regex</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="565" column="11"/>
+        <references refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71">regex</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a677b85790335c21b4182dcfefd22e95f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::regex::~regex</definition>
+        <argsstring>()</argsstring>
+        <name>~regex</name>
+        <qualifiedname>neforce::regex::~regex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="567" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1ad732e7f63e24a5b46c42519bb69ec69c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref></type>
@@ -364,7 +456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="245" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="576" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a8e8d0770f45b5cdda3d3b8ec49d03e3e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -395,7 +487,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="252" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="583" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1ae4684b245fa4b1896b33da9208394243" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref></type>
@@ -408,7 +500,7 @@
           <declname>str</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>pos</declname>
           <defval>0</defval>
         </param>
@@ -439,7 +531,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="260" column="19"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="591" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a70e7003042226204ea4b488214a84250" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref> &gt;</type>
@@ -470,7 +562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="267" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="598" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a13fbd323a6fad74ed9ffe266c377a4cb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -513,7 +605,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="275" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="606" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a91350884ff680d30d4285d9c9847e8e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -556,7 +648,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="283" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="614" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a96902a0ee1aceef07d54c24d62a2a343" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -569,7 +661,7 @@
           <declname>str</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>(const <ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref> &amp;)&gt;</type>
+          <type>function&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>(const <ref refid="classneforce_1_1match__result" kindref="compound">match_result</ref> &amp;)&gt;</type>
           <declname>callback</declname>
         </param>
         <briefdescription>
@@ -599,7 +691,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="291" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="622" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a64b9094b897fae9e2791117598a157e5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
@@ -643,7 +735,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="300" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="631" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a5ff6a0795998772f1bff9fe5bd0b56df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -661,11 +753,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="306" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="306" bodyend="306"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="637" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="637" bodyend="637"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1regex_1ae99e413c189befcee14e47f35373c847" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-        <definition>const string &amp; neforce::regex::pattern</definition>
+      <memberdef kind="function" id="classneforce_1_1regex_1a27cc7900162415b576cfd55c28e9104f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::regex::pattern</definition>
         <argsstring>() const noexcept</argsstring>
         <name>pattern</name>
         <qualifiedname>neforce::regex::pattern</qualifiedname>
@@ -679,8 +771,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="312" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="312" bodyend="312"/>
-        <referencedby refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7">regex</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="643" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="643" bodyend="643"/>
+        <references refid="classneforce_1_1basic__string__view_1a408e3901f938826935ae66d0617e1f6a" compoundref="basic__string__view_8hpp" startline="447" endline="450">neforce::basic_string_view&lt; CharT, Traits &gt;::view</references>
+        <referencedby refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71">regex</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1aaba5a5ba8fc104732bda56b7989d4bc9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -698,7 +791,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="318" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="318" bodyend="318"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="649" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="649" bodyend="649"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a25314fbcc78a6e55d1787734e5265867" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1regex_1_1analysis__result" kindref="compound">analysis_result</ref> &amp;</type>
+        <definition>const analysis_result &amp; neforce::regex::analysis</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>analysis</name>
+        <qualifiedname>neforce::regex::analysis</qualifiedname>
+        <briefdescription>
+<para>获取模式的结构分析结果 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>编译期计算的分析结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="655" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="655" bodyend="655"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a449731d4ee1ad2d15bbd1ac3bdb52588" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::regex::group_index</definition>
+        <argsstring>(string_view name) const noexcept</argsstring>
+        <name>group_index</name>
+        <qualifiedname>neforce::regex::group_index</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>按名称查找命名捕获组的编号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>捕获组名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>捕获组编号（从 1 开始），未找到或对象未编译时返回 -1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="662" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1a29ad19085fcebb22026e6e1af2875c5e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>regex_iterator</type>
@@ -729,7 +871,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="325" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="669" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1regex_1ac390f34cc5c9b8f79b051b789a122ad3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>regex_iterator</type>
@@ -760,41 +902,68 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="332" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="676" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1regex_1a8209ef42afd3cfe2731f315cd2e6c1f2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::regex::reset</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::regex::reset</qualifiedname>
+        <briefdescription>
+<para>重置正则表达式指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="681" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>正则表达式类 </para>
     </briefdescription>
     <detaileddescription>
-<para>PCRE2正则表达式引擎，提供编译、匹配、查找、替换、分割等操作。 支持正则表达式的完整功能，包括捕获组、向后引用、断言等。 </para>
+<para>内置回溯式正则引擎，提供编译、匹配、查找、替换、分割等操作。</para>
+<para><simplesect kind="note"><para>匹配采用左最先（leftmost-first）回溯语义，不提供 POSIX 的最长匹配（leftmost-longest）语义。 </para>
+</simplesect>
+<simplesect kind="note"><para><computeroutput>$</computeroutput> 默认匹配串尾或串尾换行符之前；需要严格串尾语义时使用 <computeroutput><ref refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04" kindref="member">regex_option::dollar_endonly</ref></computeroutput>。 </para>
+</simplesect>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="187" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="187" bodyend="333"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="502" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="502" bodyend="682"/>
     <listofallmembers>
+      <member refid="classneforce_1_1regex_1a25314fbcc78a6e55d1787734e5265867" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>analysis</name></member>
+      <member refid="classneforce_1_1regex_1abcc37e3a5b31a4d37c62a64bc4657d1b" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>analysis_</name></member>
       <member refid="classneforce_1_1regex_1a29ad19085fcebb22026e6e1af2875c5e" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>begin</name></member>
       <member refid="classneforce_1_1regex_1a5ff6a0795998772f1bff9fe5bd0b56df" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>capture_count</name></member>
       <member refid="classneforce_1_1regex_1ab755128684cd1c2633062a5838416b41" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>capture_count_</name></member>
-      <member refid="classneforce_1_1regex_1adb46e02854a3680d130ea813a29a9b42" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>code_</name></member>
-      <member refid="classneforce_1_1regex_1a7f6a32cc10574872ba90ab6463808fea" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>compile</name></member>
-      <member refid="classneforce_1_1regex_1ae7548c2f567fc28c757abfa25f1a8ca7" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>do_match</name></member>
+      <member refid="classneforce_1_1regex_1ae136ac46769358e5756aeafc3fef8e21" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>code_</name></member>
+      <member refid="classneforce_1_1regex_1a1907deb85a8d9c07054f0a8808acf870" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>compile</name></member>
+      <member refid="classneforce_1_1regex_1aafe31dee9d87cfebea575b5a2a5f0602" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>do_match</name></member>
       <member refid="classneforce_1_1regex_1ad732e7f63e24a5b46c42519bb69ec69c" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>do_match</name></member>
+      <member refid="classneforce_1_1regex_1a57b21e1fb8543fffcf88c3acb1eb76c9" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>do_match_borrowed</name></member>
+      <member refid="classneforce_1_1regex_1a5a3124e11416864c631c9664ece15e92" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>do_match_owned</name></member>
       <member refid="classneforce_1_1regex_1ac390f34cc5c9b8f79b051b789a122ad3" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>end</name></member>
       <member refid="classneforce_1_1regex_1a70e7003042226204ea4b488214a84250" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>find_all</name></member>
+      <member refid="classneforce_1_1regex_1a449731d4ee1ad2d15bbd1ac3bdb52588" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>group_index</name></member>
       <member refid="classneforce_1_1regex_1a8e8d0770f45b5cdda3d3b8ec49d03e3e" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>match</name></member>
       <member refid="classneforce_1_1regex_1a328ef48d726aa8cdd930fc2ec7d89408" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>operator=</name></member>
       <member refid="classneforce_1_1regex_1adc0d900711f027eb0a25da770099beaa" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1regex_1a3703debd602b4ba71bd078075070862c" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>options_</name></member>
-      <member refid="classneforce_1_1regex_1ae99e413c189befcee14e47f35373c847" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>pattern</name></member>
-      <member refid="classneforce_1_1regex_1a44bbf412f40885f256bf07d5bc761dfe" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>pattern_</name></member>
-      <member refid="classneforce_1_1regex_1aec751a1fac0bd28843427e884cdc17d7" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>regex</name></member>
+      <member refid="classneforce_1_1regex_1ab41ca42353049e0b915e94a1a34435c0" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>options_</name></member>
+      <member refid="classneforce_1_1regex_1a27cc7900162415b576cfd55c28e9104f" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>pattern</name></member>
+      <member refid="classneforce_1_1regex_1ad068115fe6978fc5e27da508b485ee7f" prot="private" virt="non-virtual"><scope>neforce::regex</scope><name>pattern_</name></member>
+      <member refid="classneforce_1_1regex_1ae52c4d487a7a832b77bec57a0785ae71" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>regex</name></member>
       <member refid="classneforce_1_1regex_1a889d17cde3af86b9e3fdbf855c5fd6a6" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>regex</name></member>
       <member refid="classneforce_1_1regex_1a98e16df94526ccee95da5225f99cc9d5" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>regex</name></member>
       <member refid="classneforce_1_1regex_1a91350884ff680d30d4285d9c9847e8e4" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>replace_all</name></member>
       <member refid="classneforce_1_1regex_1a96902a0ee1aceef07d54c24d62a2a343" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>replace_all_callback</name></member>
       <member refid="classneforce_1_1regex_1a13fbd323a6fad74ed9ffe266c377a4cb" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>replace_first</name></member>
+      <member refid="classneforce_1_1regex_1a8209ef42afd3cfe2731f315cd2e6c1f2" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>reset</name></member>
       <member refid="classneforce_1_1regex_1ae4684b245fa4b1896b33da9208394243" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>search</name></member>
       <member refid="classneforce_1_1regex_1a64b9094b897fae9e2791117598a157e5" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>split</name></member>
       <member refid="classneforce_1_1regex_1aaba5a5ba8fc104732bda56b7989d4bc9" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>valid</name></member>
+      <member refid="classneforce_1_1regex_1a677b85790335c21b4182dcfefd22e95f" prot="public" virt="non-virtual"><scope>neforce::regex</scope><name>~regex</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

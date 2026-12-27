@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: grpc.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('grpc_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('grpc_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,35 +114,85 @@ $(function(){initNavTree('grpc_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>gRPC 协议支持（基于 HTTP/2）  
+<p>基于 HTTP/2 的 gRPC 协议支持  
 <a href="#details">更多...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="functional_2function_8hpp_source.html">NeForce/core/functional/function.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="byte__size_8hpp_source.html">NeForce/core/utility/byte_size.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="http2__client_8hpp_source.html">NeForce/network/http/http2/http2_client.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="http__server__message_8hpp_source.html">NeForce/network/http/http_server_message.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 grpc.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="grpc_8hpp__incl.svg" width="3156" height="2304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="grpc_8hpp__incl.svg" width="3920" height="1579"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="grpc_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Agrpc_5Fexception" id="r_neforce_3A_3Agrpc_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1grpc__exception.html">neforce::grpc_exception</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">携带 gRPC 状态码的异常  <a href="structneforce_1_1grpc__exception.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fmessage" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fmessage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">neforce::http::grpc_message</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 消息帧  <a href="structneforce_1_1http_1_1grpc__message.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Finterceptor_5Fchain" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Finterceptor_5Fchain"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__interceptor__chain.html">neforce::http::grpc_interceptor_chain</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 拦截器链  <a href="classneforce_1_1http_1_1grpc__interceptor__chain.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Flogging_5Finterceptor" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Flogging_5Finterceptor"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__logging__interceptor.html">neforce::http::grpc_logging_interceptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志拦截器示例  <a href="classneforce_1_1http_1_1grpc__logging__interceptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fauth_5Finterceptor" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fauth_5Finterceptor"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__auth__interceptor.html">neforce::http::grpc_auth_interceptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">认证拦截器示例  <a href="classneforce_1_1http_1_1grpc__auth__interceptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fmetrics_5Finterceptor" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fmetrics_5Finterceptor"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__metrics__interceptor.html">neforce::http::grpc_metrics_interceptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">指标拦截器示例  <a href="classneforce_1_1http_1_1grpc__metrics__interceptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fmetrics_5Finterceptor_3A_3Ametrics_5Fsnapshot" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fmetrics_5Finterceptor_3A_3Ametrics_5Fsnapshot"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__snapshot.html">neforce::http::grpc_metrics_interceptor::metrics_snapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">指标快照  <a href="structneforce_1_1http_1_1grpc__metrics__interceptor_1_1metrics__snapshot.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fframer" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fframer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__framer.html">neforce::http::grpc_framer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC消息帧编解码器  <a href="classneforce_1_1http_1_1grpc__framer.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fstream_5Fwriter" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fstream_5Fwriter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__stream__writer.html">neforce::http::grpc_stream_writer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC over HTTP/2 服务端流写入器  <a href="classneforce_1_1http_1_1grpc__stream__writer.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fbidi_5Fsession" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fbidi_5Fsession"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__bidi__session.html">neforce::http::grpc_bidi_session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 双向流会话  <a href="classneforce_1_1http_1_1grpc__bidi__session.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fclient_5Fstream_5Fsession" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fclient_5Fstream_5Fsession"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__client__stream__session.html">neforce::http::grpc_client_stream_session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 客户端流式服务端会话  <a href="classneforce_1_1http_1_1grpc__client__stream__session.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fstream_5Fsettings" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fstream_5Fsettings"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1grpc__stream__settings.html">neforce::http::grpc_stream_settings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">服务端流式调用的压缩协商与拦截器配置  <a href="structneforce_1_1http_1_1grpc__stream__settings.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fhandler" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fhandler"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__handler.html">neforce::http::grpc_handler</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC服务处理器基类  <a href="classneforce_1_1http_1_1grpc__handler.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 服务处理器基类  <a href="classneforce_1_1http_1_1grpc__handler.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Agrpc_5Fclient_5Fstream" id="r_neforce_3A_3Ahttp_3A_3Agrpc_5Fclient_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1grpc__client__stream.html">neforce::http::grpc_client_stream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 客户端流式调用  <a href="classneforce_1_1http_1_1grpc__client__stream.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:ga378303fcd24ae4ab20722b9fc6ba3e94" id="r_ga378303fcd24ae4ab20722b9fc6ba3e94"><td class="memItemLeft"><a id="ga378303fcd24ae4ab20722b9fc6ba3e94" name="ga378303fcd24ae4ab20722b9fc6ba3e94"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">neforce::http::grpc_status</a> : uint8_t </td></tr>
-<tr class="memdesc:ga378303fcd24ae4ab20722b9fc6ba3e94"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 状态码 <br /></td></tr>
+<tr class="memitem:gaf47818c717c6781014bf8e31002f86c1" id="r_gaf47818c717c6781014bf8e31002f86c1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">neforce::http::grpc_compression</a> : uint8_t { <a class="el" href="group__g_r_p_c.html#ggaf47818c717c6781014bf8e31002f86c1aff483d1ff591898a9942916050d2ca3f">grpc_compression::identity</a>
+, <a class="el" href="group__g_r_p_c.html#ggaf47818c717c6781014bf8e31002f86c1a749cadba7b2ed8d4a2aaa91a9cb1896c">grpc_compression::gzip</a>
+ }</td></tr>
+<tr class="memdesc:gaf47818c717c6781014bf8e31002f86c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 消息压缩算法  <a href="group__g_r_p_c.html#gaf47818c717c6781014bf8e31002f86c1">更多...</a><br /></td></tr>
+<tr class="memitem:ga378303fcd24ae4ab20722b9fc6ba3e94" id="r_ga378303fcd24ae4ab20722b9fc6ba3e94"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">neforce::http::grpc_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a444bcb3a3fcf8389296c49467f27e1d6">grpc_status::ok</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a38881e0a24039dc2621e1d6f86cb71f7">grpc_status::cancelled</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94aad921d60486366258809553a3db49a4a">grpc_status::unknown</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94ae55d43eabeefe5a8271b4a3c898bd18f">grpc_status::invalid_argument</a>
+, <br />
+&#160;&#160;<a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a3cef844c7982c2acb28d67b35e5bacc7">grpc_status::deadline_exceeded</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a7500611bf7030bc99d25c354e7b64714">grpc_status::not_found</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a7a6f43ded24333b44b8a5d5dc159c4ea">grpc_status::already_exists</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94ae8ee838822072f02738dbd7d97ea03fc">grpc_status::permission_denied</a>
+, <br />
+&#160;&#160;<a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94af4c1197058f696c2a362915e5413633d">grpc_status::resource_exhausted</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94ad3941b1d10787a697a0c93f75da9dbfd">grpc_status::failed_precondition</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94adfb7069bfc6e0064a6c667626eca07b4">grpc_status::aborted</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a4fb901c70a0fdc05b55d95985f3300b0">grpc_status::out_of_range</a>
+, <br />
+&#160;&#160;<a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a4316423dfe3ade85c292aa38185f9817">grpc_status::unimplemented</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94ad1efad72dc5b17dc66a46767c32fff40">grpc_status::internal</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a7060e0481896e00b3f7d20f1e8e2749a">grpc_status::unavailable</a>
+, <a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94acbbf8da386678804fd426ffec228dfcd">grpc_status::data_loss</a>
+, <br />
+&#160;&#160;<a class="el" href="group__g_r_p_c.html#gga378303fcd24ae4ab20722b9fc6ba3e94a903f2b6f5726145e68a75638b60ec94a">grpc_status::unauthenticated</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga378303fcd24ae4ab20722b9fc6ba3e94"><td class="mdescLeft">&#160;</td><td class="mdescRight">gRPC 状态码  <a href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>gRPC 协议支持（基于 HTTP/2） </p>
+<div class="textblock"><p>基于 HTTP/2 的 gRPC 协议支持 </p>
 
 <p class="definition">在文件 <a class="el" href="grpc_8hpp_source.html">grpc.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -137,8 +208,8 @@ grpc.hpp 的引用(Include)关系图:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="grpc_8hpp.html">grpc.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>grpc</b></li><li class="navelem"><a href="grpc_8hpp.html">grpc.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

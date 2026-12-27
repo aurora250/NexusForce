@@ -1,13 +1,79 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___thread" kind="group">
     <compoundname>Thread</compoundname>
     <title>线程</title>
+    <innerclass refid="structneforce_1_1task__group" prot="public">neforce::task_group</innerclass>
+    <innerclass refid="classneforce_1_1local__queue" prot="public">neforce::local_queue</innerclass>
+    <innerclass refid="structneforce_1_1worker__context" prot="public">neforce::worker_context</innerclass>
+    <innerclass refid="structneforce_1_1task__info" prot="public">neforce::task_info</innerclass>
+    <innerclass refid="structneforce_1_1submit__result" prot="public">neforce::submit_result</innerclass>
+    <innerclass refid="classneforce_1_1thread__pool" prot="public">neforce::thread_pool</innerclass>
     <innerclass refid="classneforce_1_1lazy__thread" prot="public">neforce::lazy_thread</innerclass>
     <innerclass refid="classneforce_1_1scope__thread" prot="public">neforce::scope_thread</innerclass>
     <innerclass refid="classneforce_1_1thread" prot="public">neforce::thread</innerclass>
     <innerclass refid="classneforce_1_1thread__tracker" prot="public">neforce::thread_tracker</innerclass>
     <sectiondef kind="func">
+      <memberdef kind="function" id="group___thread_1ga2656590bd84d79d876899536ede35501" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>worker_context *&amp;</type>
+        <definition>worker_context *&amp; neforce::get_worker_context</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get_worker_context</name>
+        <qualifiedname>neforce::get_worker_context</qualifiedname>
+        <briefdescription>
+<para>获取当前线程的工作线程上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>工作线程上下文指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="940" column="17" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" declline="940" declcolumn="17"/>
+        <references refid="group___thread_1ga2656590bd84d79d876899536ede35501">neforce::get_worker_context</references>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
+        <referencedby refid="group___thread_1ga2656590bd84d79d876899536ede35501">neforce::get_worker_context</referencedby>
+        <referencedby refid="classneforce_1_1runtime_1_1executor_1a3bdd265a15f882d3e991f9e392e2156d" compoundref="runtime_8hpp" startline="83" endline="83">neforce::runtime::executor::running_in_this_thread</referencedby>
+        <referencedby refid="structneforce_1_1thread__pool__executor_1ae8cb5b78d46bad78215a7cd123ee271a" compoundref="thread__pool_8hpp" startline="1213" endline="1213">neforce::thread_pool_executor::running_in_this_thread</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___thread_1gac0f18cc77f10e8256399e872c945265d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>shared_ptr&lt; task_group &gt; &amp;</type>
+        <definition>shared_ptr&lt; task_group &gt; &amp; neforce::get_current_task_group</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get_current_task_group</name>
+        <qualifiedname>neforce::get_current_task_group</qualifiedname>
+        <briefdescription>
+<para>获取当前线程的任务组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>任务组共享指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="946" column="13" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" declline="946" declcolumn="13"/>
+        <references refid="group___tuple_1ga9bdada483ccc40dfa86524d0a621734e" compoundref="apply_8hpp" startline="63" endline="66">neforce::apply</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a38881e0a24039dc2621e1d6f86cb71f7" compoundref="thread__pool_8hpp" startline="285">neforce::task_info::cancelled</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2aaa8fb77e57d1ca18d593e909729871fe" compoundref="thread__pool_8hpp" startline="283">neforce::task_info::completed</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a26934eb377001f66e37289a5c93fe284" compoundref="thread__pool_8hpp" startline="284">neforce::task_info::failed</references>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</references>
+        <references refid="group___thread_1ga2656590bd84d79d876899536ede35501">neforce::get_worker_context</references>
+        <references refid="structneforce_1_1worker__context_1ab484cdb6fa55a364da7f6f5069c71be3" compoundref="thread__pool_8hpp" startline="213" endline="213">neforce::worker_context::id</references>
+        <references refid="group___invoke_function_1gaa3688183bfd2e86a0a9073acc02f3c2d" compoundref="invoke_8hpp" startline="396">neforce::is_invocable_v</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="classneforce_1_1timestamp_1ad85cc1e3d02a50caabc4d5d430ff465c">neforce::timestamp::now</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a75101dcdfc88455bcafc9e53e0b06689" compoundref="thread__pool_8hpp" startline="282">neforce::task_info::running</references>
+        <referencedby refid="group___thread_1gac0f18cc77f10e8256399e872c945265d">neforce::get_current_task_group</referencedby>
+      </memberdef>
       <memberdef kind="function" id="group___thread_1ga3f5f18dd9f9aef77501ba561fef1e49a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>int64_t</type>
         <definition>int64_t neforce::this_thread::current_cpu</definition>
@@ -20,13 +86,17 @@
         <detaileddescription>
 <para><simplesect kind="return"><para>当前线程运行的CPU核心编号</para>
 </simplesect>
-返回当前线程正在运行的CPU核心的逻辑编号。 </para>
+返回当前线程正在运行的CPU核心的逻辑编号。</para>
+<para><simplesect kind="note"><para>macOS 不提供公开的线程到核心映射接口 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="60" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" bodystart="60" bodyend="66"/>
-        <references refid="group___thread_1ga3f5f18dd9f9aef77501ba561fef1e49a" compoundref="this__thread_8hpp" startline="60" endline="66">neforce::this_thread::current_cpu</references>
-        <referencedby refid="group___thread_1ga3f5f18dd9f9aef77501ba561fef1e49a" compoundref="this__thread_8hpp" startline="60" endline="66">neforce::this_thread::current_cpu</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="62" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" bodystart="62" bodyend="70"/>
+        <references refid="group___thread_1ga3f5f18dd9f9aef77501ba561fef1e49a" compoundref="this__thread_8hpp" startline="62" endline="70">neforce::this_thread::current_cpu</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___thread_1ga3f5f18dd9f9aef77501ba561fef1e49a" compoundref="this__thread_8hpp" startline="62" endline="70">neforce::this_thread::current_cpu</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga51c16e91210951d30fc268938d47b353" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -42,10 +112,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="73" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" bodystart="73" bodyend="79"/>
-        <references refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="73" endline="79">neforce::this_thread::yield</references>
-        <referencedby refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="87" endline="111">neforce::this_thread::relax</referencedby>
-        <referencedby refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="73" endline="79">neforce::this_thread::yield</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="77" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" bodystart="77" bodyend="83"/>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="77" endline="83">neforce::this_thread::yield</references>
+        <referencedby refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="91" endline="115">neforce::this_thread::relax</referencedby>
+        <referencedby refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="77" endline="83">neforce::this_thread::yield</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga904c3132c439386f7bf28897b7893f7b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -61,12 +132,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="87" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" bodystart="87" bodyend="111"/>
-        <references refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="87" endline="111">neforce::this_thread::relax</references>
-        <references refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="73" endline="79">neforce::this_thread::yield</references>
-        <referencedby refid="classneforce_1_1lock__free__queue_1a58c91946d1a2f292c5a9f55e10ad06f8" compoundref="lock__free__queue_8hpp" startline="867" endline="871">neforce::lock_free_queue&lt; T &gt;::clear</referencedby>
-        <referencedby refid="classneforce_1_1lock__free__queue_1a275837ae20f9953448cfdb1672410595" compoundref="lock__free__queue_8hpp" startline="826" endline="834">neforce::lock_free_queue&lt; T &gt;::pop</referencedby>
-        <referencedby refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="87" endline="111">neforce::this_thread::relax</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="91" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" bodystart="91" bodyend="115"/>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="91" endline="115">neforce::this_thread::relax</references>
+        <references refid="group___thread_1ga51c16e91210951d30fc268938d47b353" compoundref="this__thread_8hpp" startline="77" endline="83">neforce::this_thread::yield</references>
+        <referencedby refid="classneforce_1_1lock__free__queue_1aeccbb20903aa640b81a66b9379d63521" compoundref="lock__free__queue_8hpp" startline="1002" endline="1006">neforce::lock_free_queue&lt; T, Traits &gt;::clear</referencedby>
+        <referencedby refid="classneforce_1_1lock__free__queue_1aec169b319f2e70295789455d4021d870" compoundref="lock__free__queue_8hpp" startline="974" endline="982">neforce::lock_free_queue&lt; T, Traits &gt;::pop</referencedby>
+        <referencedby refid="group___thread_1ga904c3132c439386f7bf28897b7893f7b" compoundref="this__thread_8hpp" startline="91" endline="115">neforce::this_thread::relax</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -98,9 +170,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="121" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" bodystart="121" bodyend="130"/>
-        <references refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="121" endline="130">neforce::this_thread::sleep_for_ms</references>
-        <referencedby refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="121" endline="130">neforce::this_thread::sleep_for_ms</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="125" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" bodystart="125" bodyend="134"/>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="125" endline="134">neforce::this_thread::sleep_for_ms</references>
+        <referencedby refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="125" endline="134">neforce::this_thread::sleep_for_ms</referencedby>
         <referencedby refid="group___thread_1gadf94ca5a2a00a1ddc73fbe32fc092598">neforce::this_thread::sleep_for_ms</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1gadf94ca5a2a00a1ddc73fbe32fc092598" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -145,8 +218,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="142" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="142" declcolumn="7"/>
-        <references refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="121" endline="130">neforce::this_thread::sleep_for_ms</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="146" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="146" declcolumn="7"/>
+        <references refid="group___thread_1ga0be529322db96fec4f49ce1e65304b6f" compoundref="this__thread_8hpp" startline="125" endline="134">neforce::this_thread::sleep_for_ms</references>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga1e6b5062aa20ae3ddf8d8fcbcec67409" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -178,7 +251,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="152" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="152" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="156" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="156" declcolumn="7"/>
         <references refid="group___thread_1ga1e6b5062aa20ae3ddf8d8fcbcec67409">neforce::this_thread::sleep_for_us</references>
         <referencedby refid="group___thread_1ga1e6b5062aa20ae3ddf8d8fcbcec67409">neforce::this_thread::sleep_for_us</referencedby>
       </memberdef>
@@ -212,7 +285,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="162" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="162" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="166" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="166" declcolumn="7"/>
         <references refid="group___thread_1ga7984834d50014c978f1149b04be6af72">neforce::this_thread::sleep_for_ns</references>
         <referencedby refid="group___thread_1ga7984834d50014c978f1149b04be6af72">neforce::this_thread::sleep_for_ns</referencedby>
       </memberdef>
@@ -245,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="171" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="171" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="175" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="175" declcolumn="7"/>
         <references refid="group___thread_1gab108689f8fd126eb3ad699b322f44556">neforce::this_thread::set_affinity</references>
         <referencedby refid="group___thread_1gab108689f8fd126eb3ad699b322f44556">neforce::this_thread::set_affinity</referencedby>
       </memberdef>
@@ -278,9 +351,42 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="178" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="178" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="182" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="182" declcolumn="7"/>
         <references refid="group___thread_1ga1d6257f328be0eef7a1266323e8182fb">neforce::this_thread::affinity</references>
         <referencedby refid="group___thread_1ga1d6257f328be0eef7a1266323e8182fb">neforce::this_thread::affinity</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___thread_1gae1d45c1e6d301bc89dd711d615443d98" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::this_thread::bind_core</definition>
+        <argsstring>(uint32_t core_index) noexcept</argsstring>
+        <name>bind_core</name>
+        <qualifiedname>neforce::this_thread::bind_core</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>core_index</declname>
+        </param>
+        <briefdescription>
+<para>将线程绑定在指定 CPU </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>core_index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CPU 序号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>绑定是否成功 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="189" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="189" declcolumn="7"/>
+        <references refid="group___thread_1gae1d45c1e6d301bc89dd711d615443d98">neforce::this_thread::bind_core</references>
+        <referencedby refid="group___thread_1gae1d45c1e6d301bc89dd711d615443d98">neforce::this_thread::bind_core</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga1469e44dade7587ae9a0b8eeb44a0fea" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -311,7 +417,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="185" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="185" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="196" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="196" declcolumn="7"/>
         <references refid="group___thread_1ga1469e44dade7587ae9a0b8eeb44a0fea">neforce::this_thread::cpu_time</references>
         <referencedby refid="group___thread_1ga1469e44dade7587ae9a0b8eeb44a0fea">neforce::this_thread::cpu_time</referencedby>
       </memberdef>
@@ -344,7 +450,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="194" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="194" declcolumn="7"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="205" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="205" declcolumn="7"/>
         <references refid="group___thread_1gab04be946716641ba33e2fdffa03445ae">neforce::this_thread::priority</references>
         <references refid="group___thread_1ga1920bc513fb69471ccc9858f446422b8">neforce::this_thread::set_priority</references>
         <referencedby refid="group___thread_1ga1920bc513fb69471ccc9858f446422b8">neforce::this_thread::set_priority</referencedby>
@@ -365,7 +471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" line="203" column="6" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/this_thread.hpp" declline="203" declcolumn="6"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" line="214" column="6" declfile="D:/Workspace/NexusForce/include/NeForce/core/thread/this_thread.hpp" declline="214" declcolumn="6"/>
         <references refid="group___thread_1gab04be946716641ba33e2fdffa03445ae">neforce::this_thread::priority</references>
         <referencedby refid="group___thread_1gab04be946716641ba33e2fdffa03445ae">neforce::this_thread::priority</referencedby>
         <referencedby refid="group___thread_1ga1920bc513fb69471ccc9858f446422b8">neforce::this_thread::set_priority</referencedby>
@@ -386,10 +492,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="449" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="449" bodyend="455"/>
-        <references refid="group___thread_1ga3c2969f91e75bf621e2a3a1437f0bc46" compoundref="thread_8hpp" startline="449" endline="455">neforce::this_thread::id</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="422" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="422" bodyend="428"/>
+        <references refid="group___thread_1ga3c2969f91e75bf621e2a3a1437f0bc46" compoundref="thread_8hpp" startline="422" endline="428">neforce::this_thread::id</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
         <referencedby refid="classneforce_1_1tree__barrier_1a8e86b8282173c7b192d5925899e94f36" compoundref="barrier_8hpp" startline="150" endline="168">neforce::tree_barrier&lt; CmplFunc &gt;::arrive</referencedby>
-        <referencedby refid="group___thread_1ga3c2969f91e75bf621e2a3a1437f0bc46" compoundref="thread_8hpp" startline="449" endline="455">neforce::this_thread::id</referencedby>
+        <referencedby refid="group___thread_1ga3c2969f91e75bf621e2a3a1437f0bc46" compoundref="thread_8hpp" startline="422" endline="428">neforce::this_thread::id</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>thread::native_handle_type</type>
@@ -407,11 +515,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="461" column="35" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="461" bodyend="467"/>
-        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="461" endline="467">neforce::this_thread::handle</references>
-        <referencedby refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="461" endline="467">neforce::this_thread::handle</referencedby>
-        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="475" endline="477">neforce::this_thread::name</referencedby>
-        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="484" endline="484">neforce::this_thread::set_name</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="434" column="36" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="434" bodyend="440"/>
+        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="434" endline="440">neforce::this_thread::handle</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
+        <referencedby refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="434" endline="440">neforce::this_thread::handle</referencedby>
+        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="448" endline="450">neforce::this_thread::name</referencedby>
+        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="457" endline="457">neforce::this_thread::set_name</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1gae22491028626239a3fd9b668cbe8fcae" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -454,13 +564,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="475" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="475" bodyend="477"/>
-        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="461" endline="467">neforce::this_thread::handle</references>
-        <references refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="475" endline="477">neforce::this_thread::name</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="448" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="448" bodyend="450"/>
+        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="434" endline="440">neforce::this_thread::handle</references>
+        <references refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="448" endline="450">neforce::this_thread::name</references>
         <references refid="classneforce_1_1thread_1a395d871236ced87510463b114d606dae">neforce::thread::name</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
-        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="475" endline="477">neforce::this_thread::name</referencedby>
-        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="484" endline="484">neforce::this_thread::set_name</referencedby>
+        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="448" endline="450">neforce::this_thread::name</referencedby>
+        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="457" endline="457">neforce::this_thread::set_name</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -491,12 +602,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="484" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="484" bodyend="484"/>
-        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="461" endline="467">neforce::this_thread::handle</references>
-        <references refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="475" endline="477">neforce::this_thread::name</references>
-        <references refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="484" endline="484">neforce::this_thread::set_name</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="457" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="457" bodyend="457"/>
+        <references refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" compoundref="thread_8hpp" startline="434" endline="440">neforce::this_thread::handle</references>
+        <references refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="448" endline="450">neforce::this_thread::name</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <references refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="457" endline="457">neforce::this_thread::set_name</references>
         <references refid="classneforce_1_1thread_1ad56188d6feaa4a84fb36e3183b8518d1">neforce::thread::set_name</references>
-        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="484" endline="484">neforce::this_thread::set_name</referencedby>
+        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="457" endline="457">neforce::this_thread::set_name</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1gabeff08a2db027815193dba39b0fdf9c1" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -514,9 +626,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_tracker.hpp" line="86" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_tracker.hpp" bodystart="86" bodyend="86"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread_tracker.hpp" line="86" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread_tracker.hpp" bodystart="86" bodyend="86"/>
         <references refid="group___thread_1gabeff08a2db027815193dba39b0fdf9c1" compoundref="thread__tracker_8hpp" startline="86" endline="86">neforce::is_single_threaded</references>
         <references refid="classneforce_1_1thread__tracker_1a1f60d21016a141409e9bb0c3b6c61d95" compoundref="thread__tracker_8hpp" startline="70" endline="70">neforce::thread_tracker::is_single_threaded</references>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
         <referencedby refid="group___thread_1gabeff08a2db027815193dba39b0fdf9c1" compoundref="thread__tracker_8hpp" startline="86" endline="86">neforce::is_single_threaded</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___thread_1ga6e98f43caf4609192ef39dac9de1529c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -535,7 +648,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_tracker.hpp" line="92" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_tracker.hpp" bodystart="92" bodyend="92"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread_tracker.hpp" line="92" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread_tracker.hpp" bodystart="92" bodyend="92"/>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
         <references refid="group___thread_1ga6e98f43caf4609192ef39dac9de1529c" compoundref="thread__tracker_8hpp" startline="92" endline="92">neforce::thread_count</references>
         <references refid="classneforce_1_1thread__tracker_1afa87abd978582029916fb04f8e88c1bd" compoundref="thread__tracker_8hpp" startline="78" endline="78">neforce::thread_tracker::thread_count</references>
         <referencedby refid="group___thread_1ga6e98f43caf4609192ef39dac9de1529c" compoundref="thread__tracker_8hpp" startline="92" endline="92">neforce::thread_count</referencedby>
@@ -596,12 +710,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="174" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="174" bodyend="186"/>
-        <references refid="group___thread_1ga6766cb5de385633df0df100446f3c544" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</references>
-        <references refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="174" endline="186">neforce::this_thread::sleep_until</references>
-        <referencedby refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="174" endline="186">neforce::this_thread::sleep_until</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="210" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="210" bodyend="222"/>
+        <references refid="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000" compoundref="file__constants_8hpp" startline="190">current</references>
+        <references refid="group___thread_1ga1aa58440b70656320de94e93172e6bfb" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</references>
+        <references refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="210" endline="222">neforce::this_thread::sleep_until</references>
+        <referencedby refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="210" endline="222">neforce::this_thread::sleep_until</referencedby>
       </memberdef>
-      <memberdef kind="function" id="group___thread_1ga6766cb5de385633df0df100446f3c544" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group___thread_1ga1aa58440b70656320de94e93172e6bfb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Rep</type>
@@ -612,7 +727,7 @@
         </templateparamlist>
         <type>void</type>
         <definition>void neforce::this_thread::sleep_for</definition>
-        <argsstring>(const duration&lt; Rep, Period &gt; time)</argsstring>
+        <argsstring>(const duration&lt; Rep, Period &gt; time) noexcept</argsstring>
         <name>sleep_for</name>
         <qualifiedname>neforce::this_thread::sleep_for</qualifiedname>
         <param>
@@ -655,11 +770,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" line="886" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/duration.hpp" bodystart="886" bodyend="899"/>
         <references refid="structneforce_1_1duration_1a584154c5ff25bd86179dd3fd78f29d56" compoundref="duration_8hpp" startline="266" endline="266">neforce::duration&lt; Rep, Period &gt;::count</references>
-        <references refid="group___thread_1ga6766cb5de385633df0df100446f3c544" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</references>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1_1promise__type_1ad96759272509eb21339ef3ac659c918c" compoundref="virtual__thread_8hpp" startline="599" endline="617">neforce::virtual_thread_task&lt; T &gt;::promise_type::await_transform</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1_1promise__type_1a60c2e26f7ce02ae7b87d23b5b68fb34a" compoundref="virtual__thread_8hpp" startline="321" endline="339">neforce::virtual_thread_task&lt; void &gt;::promise_type::await_transform</referencedby>
-        <referencedby refid="group___thread_1ga6766cb5de385633df0df100446f3c544" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</referencedby>
-        <referencedby refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="174" endline="186">neforce::this_thread::sleep_until</referencedby>
+        <references refid="group___thread_1ga1aa58440b70656320de94e93172e6bfb" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</references>
+        <referencedby refid="group___thread_1ga1aa58440b70656320de94e93172e6bfb" compoundref="duration_8hpp" startline="886" endline="899">neforce::this_thread::sleep_for</referencedby>
+        <referencedby refid="group___thread_1ga1afad8787a2d960e0fbc8dd8a26d4ca8" compoundref="clocks_8hpp" startline="210" endline="222">neforce::this_thread::sleep_until</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['算术运算仿函数_0',['算术运算仿函数',['../group___arithmetic_functors.html',1,'']]]
+  ['独占智能指针_0',['独占智能指针',['../group___unique_pointer.html',1,'']]]
 ];

@@ -10,8 +10,8 @@ var classneforce_1_1mutable__buffers =
     [ "empty", "classneforce_1_1mutable__buffers.html#a7512de3af65baaa90c4ba462107951b5", null ],
     [ "end", "classneforce_1_1mutable__buffers.html#a51c8a7242edbb19e694d7d14927cf26c", null ],
     [ "end", "classneforce_1_1mutable__buffers.html#a856ff72527516c5458cd4f12cbe071e8", null ],
-    [ "operator[]", "classneforce_1_1mutable__buffers.html#a69ecf0e98fbab2e55f019a5b484d4b7c", null ],
-    [ "operator[]", "classneforce_1_1mutable__buffers.html#adbb9eac2793826a046f4f7bfe45d0d92", null ],
+    [ "operator[]", "classneforce_1_1mutable__buffers.html#aedd9c25ff246ed88424bbe4461848a24", null ],
+    [ "operator[]", "classneforce_1_1mutable__buffers.html#ad1a53b28da0e6c2daae78b6b96ec8e32", null ],
     [ "push_back", "classneforce_1_1mutable__buffers.html#a7213098d1b881362cfb32b280cf04abb", null ],
     [ "size", "classneforce_1_1mutable__buffers.html#a5671c51aa5fd85f7a7a2a1afffe81183", null ]
 ];

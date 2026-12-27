@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 数学常量</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___math_constants.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___math_constants.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,105 +117,63 @@ $(function(){initNavTree('group___math_constants.html','',''); });
 <p>常用数学常量定义  
 <a href="#details">更多...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Aconstants_3A_3Aexponential_5Fcoefficients_5Ftable_3C_20T_20_3E" id="r_neforce_3A_3Aconstants_3A_3Aexponential_5Fcoefficients_5Ftable_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1constants_1_1exponential__coefficients__table.html">neforce::constants::exponential_coefficients_table&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">e^x 泰勒展开系数表（1/n!，n = 0..19）  <a href="structneforce_1_1constants_1_1exponential__coefficients__table.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aconstants_3A_3Alogarithm_5Fcoefficients_5Ftable_3C_20T_20_3E" id="r_neforce_3A_3Aconstants_3A_3Alogarithm_5Fcoefficients_5Ftable_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1constants_1_1logarithm__coefficients__table.html">neforce::constants::logarithm_coefficients_table&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">自然对数级数系数表（1/3、1/5 … 1/29）  <a href="structneforce_1_1constants_1_1logarithm__coefficients__table.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aconstants_3A_3Alogarithm_5F1p_5Fcoefficients_5Ftable_3C_20T_20_3E" id="r_neforce_3A_3Aconstants_3A_3Alogarithm_5F1p_5Fcoefficients_5Ftable_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1constants_1_1logarithm__1p__coefficients__table.html">neforce::constants::logarithm_1p_coefficients_table&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">log(1 + x) 级数系数表（1/1、1/2 … 1/22）  <a href="structneforce_1_1constants_1_1logarithm__1p__coefficients__table.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aconstants_3A_3Alogarithm_5Ffactorial_5Ftable_3C_20T_20_3E" id="r_neforce_3A_3Aconstants_3A_3Alogarithm_5Ffactorial_5Ftable_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1constants_1_1logarithm__factorial__table.html">neforce::constants::logarithm_factorial_table&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ln(n!) 查表值（n = 0..32）  <a href="structneforce_1_1constants_1_1logarithm__factorial__table.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
-<tr class="memitem:gabc0180af76e928c95b713b386cabc5fe" id="r_gabc0180af76e928c95b713b386cabc5fe"><td class="memItemLeft"><a id="gabc0180af76e928c95b713b386cabc5fe" name="gabc0180af76e928c95b713b386cabc5fe"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::EULER</b> = 2.71828182845904523536L</td></tr>
-<tr class="memdesc:gabc0180af76e928c95b713b386cabc5fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">自然常数 e <br /></td></tr>
-<tr class="memitem:ga0b8083f84702c7b4a6e2029fd6ff31bc" id="r_ga0b8083f84702c7b4a6e2029fd6ff31bc"><td class="memItemLeft"><a id="ga0b8083f84702c7b4a6e2029fd6ff31bc" name="ga0b8083f84702c7b4a6e2029fd6ff31bc"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::PI</b> = 3.14159265358979323846L</td></tr>
-<tr class="memdesc:ga0b8083f84702c7b4a6e2029fd6ff31bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">圆周率 π (弧度制) <br /></td></tr>
-<tr class="memitem:ga3e74b0abd6602caee7dbdfa9568449f1" id="r_ga3e74b0abd6602caee7dbdfa9568449f1"><td class="memItemLeft"><a id="ga3e74b0abd6602caee7dbdfa9568449f1" name="ga3e74b0abd6602caee7dbdfa9568449f1"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::PHI</b> = 1.61803398874989484820L</td></tr>
-<tr class="memdesc:ga3e74b0abd6602caee7dbdfa9568449f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">黄金分割比 φ <br /></td></tr>
-<tr class="memitem:ga01421da451c281b0925aa91e96778eee" id="r_ga01421da451c281b0925aa91e96778eee"><td class="memItemLeft"><a id="ga01421da451c281b0925aa91e96778eee" name="ga01421da451c281b0925aa91e96778eee"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::SEMI_CIRCLE</b> = 180.0L</td></tr>
-<tr class="memdesc:ga01421da451c281b0925aa91e96778eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">半圆角度 180° (角度制) <br /></td></tr>
-<tr class="memitem:gaa3919fd6c1b9c6659194707fdc875703" id="r_gaa3919fd6c1b9c6659194707fdc875703"><td class="memItemLeft"><a id="gaa3919fd6c1b9c6659194707fdc875703" name="gaa3919fd6c1b9c6659194707fdc875703"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::CIRCLE</b> = 360.0L</td></tr>
-<tr class="memdesc:gaa3919fd6c1b9c6659194707fdc875703"><td class="mdescLeft">&#160;</td><td class="mdescRight">全圆角度 360° (角度制) <br /></td></tr>
-<tr class="memitem:ga48acde106c0267bf6446f26649e49214" id="r_ga48acde106c0267bf6446f26649e49214"><td class="memItemLeft"><a id="ga48acde106c0267bf6446f26649e49214" name="ga48acde106c0267bf6446f26649e49214"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::TWO_PI_HI</b> = 6.28318530717958647692L</td></tr>
-<tr class="memdesc:ga48acde106c0267bf6446f26649e49214"><td class="mdescLeft">&#160;</td><td class="mdescRight">高精度 2π 高位 <br /></td></tr>
-<tr class="memitem:ga8a80b907f18a6a1ba38fb1b1818adc6d" id="r_ga8a80b907f18a6a1ba38fb1b1818adc6d"><td class="memItemLeft"><a id="ga8a80b907f18a6a1ba38fb1b1818adc6d" name="ga8a80b907f18a6a1ba38fb1b1818adc6d"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::TWO_PI_LO</b> = 2.44929359829470641435e-16L</td></tr>
-<tr class="memdesc:ga8a80b907f18a6a1ba38fb1b1818adc6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">高精度 2π 低位 <br /></td></tr>
-<tr class="memitem:ga7091c52270e3d84044528fcb5c99f9ea" id="r_ga7091c52270e3d84044528fcb5c99f9ea"><td class="memItemLeft"><a id="ga7091c52270e3d84044528fcb5c99f9ea" name="ga7091c52270e3d84044528fcb5c99f9ea"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::MACHINE_EPSILON</b> = <a class="el" href="classneforce_1_1numeric__traits.html">numeric_traits</a>&lt;<a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&gt;::epsilon()</td></tr>
-<tr class="memdesc:ga7091c52270e3d84044528fcb5c99f9ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">机器精度 <br /></td></tr>
-<tr class="memitem:ga4941b41cd281b5a5da16c1a4bda67dee" id="r_ga4941b41cd281b5a5da16c1a4bda67dee"><td class="memItemLeft"><a id="ga4941b41cd281b5a5da16c1a4bda67dee" name="ga4941b41cd281b5a5da16c1a4bda67dee"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::DEFAULT_TOLERANCE</b> = 1e-12L</td></tr>
-<tr class="memdesc:ga4941b41cd281b5a5da16c1a4bda67dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认容差 <br /></td></tr>
-<tr class="memitem:ga628a1a9dc3ee8e6672dd5cb1e51699bd" id="r_ga628a1a9dc3ee8e6672dd5cb1e51699bd"><td class="memItemLeft"><a id="ga628a1a9dc3ee8e6672dd5cb1e51699bd" name="ga628a1a9dc3ee8e6672dd5cb1e51699bd"></a>
-constexpr <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1">decimal_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::LOOSE_TOLERANCE</b> = 1e-9L</td></tr>
-<tr class="memdesc:ga628a1a9dc3ee8e6672dd5cb1e51699bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">宽松容差 <br /></td></tr>
-<tr class="memitem:ga47424f27742041be5f1675c5239f7fbd" id="r_ga47424f27742041be5f1675c5239f7fbd"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga47424f27742041be5f1675c5239f7fbd">neforce::constants::FIBONACCI_LIST</a> []</td></tr>
-<tr class="memdesc:ga47424f27742041be5f1675c5239f7fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">预计算的斐波那契数列  <br /></td></tr>
-<tr class="memitem:ga214efcd05bdec2a7890ca44e03ac5cdc" id="r_ga214efcd05bdec2a7890ca44e03ac5cdc"><td class="memItemLeft"><a id="ga214efcd05bdec2a7890ca44e03ac5cdc" name="ga214efcd05bdec2a7890ca44e03ac5cdc"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::FIBONACCI_COUNT</b> = <a class="el" href="group___array_properties.html#ga23c219df31b58b6fe3545bd8fdf2b986">extent_v</a>&lt;decltype(<a class="el" href="#ga47424f27742041be5f1675c5239f7fbd">FIBONACCI_LIST</a>)&gt;</td></tr>
-<tr class="memdesc:ga214efcd05bdec2a7890ca44e03ac5cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">斐波那契数列预计算数量 <br /></td></tr>
+<tr class="memitem:ga99df1099ed01112a1724211774011b7d" id="r_ga99df1099ed01112a1724211774011b7d"><td class="memItemLeft"><a id="ga99df1099ed01112a1724211774011b7d" name="ga99df1099ed01112a1724211774011b7d"></a>
+constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><b>neforce::constants::fibonacci_table</b> []</td></tr>
+<tr class="memdesc:ga99df1099ed01112a1724211774011b7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">预计算的斐波那契数列 <br /></td></tr>
+<tr class="memitem:gacfd581122c9d7969d69126170e2140bd" id="r_gacfd581122c9d7969d69126170e2140bd"><td class="memItemLeft"><a id="gacfd581122c9d7969d69126170e2140bd" name="gacfd581122c9d7969d69126170e2140bd"></a>
+constexpr size_t&#160;</td><td class="memItemRight"><b>neforce::constants::fnv_offset_basis64</b></td></tr>
+<tr class="memdesc:gacfd581122c9d7969d69126170e2140bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV64 哈希算法的偏移基础值 <br /></td></tr>
+<tr class="memitem:gadbb6292bf58712622f60fb2f779454aa" id="r_gadbb6292bf58712622f60fb2f779454aa"><td class="memItemLeft"><a id="gadbb6292bf58712622f60fb2f779454aa" name="gadbb6292bf58712622f60fb2f779454aa"></a>
+constexpr size_t&#160;</td><td class="memItemRight"><b>neforce::constants::fnv_prime64</b></td></tr>
+<tr class="memdesc:gadbb6292bf58712622f60fb2f779454aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV64 哈希算法的质数乘数 <br /></td></tr>
+<tr class="memitem:gaec2204ad3dfe4c3b601107b71331acae" id="r_gaec2204ad3dfe4c3b601107b71331acae"><td class="memItemLeft"><a id="gaec2204ad3dfe4c3b601107b71331acae" name="gaec2204ad3dfe4c3b601107b71331acae"></a>
+constexpr size_t&#160;</td><td class="memItemRight"><b>neforce::constants::fnv_offset_basis32</b></td></tr>
+<tr class="memdesc:gaec2204ad3dfe4c3b601107b71331acae"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV32 哈希算法的偏移基础值 <br /></td></tr>
+<tr class="memitem:gae7794c404d1cb336c61c2f35b9e4260e" id="r_gae7794c404d1cb336c61c2f35b9e4260e"><td class="memItemLeft"><a id="gae7794c404d1cb336c61c2f35b9e4260e" name="gae7794c404d1cb336c61c2f35b9e4260e"></a>
+constexpr size_t&#160;</td><td class="memItemRight"><b>neforce::constants::fnv_prime32</b></td></tr>
+<tr class="memdesc:gae7794c404d1cb336c61c2f35b9e4260e"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV32 哈希算法的质数乘数 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>常用数学常量定义 </p>
-<h1 class="doxsection"><a class="anchor" id="math_constants"></a>
-数学常量定义</h1>
 <p>根据 ISO/IEC 10967-2 和 IEEE 754，提供以下高精度常量：</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">常量  </th><th class="markdownTableHeadNone">符号  </th><th class="markdownTableHeadNone">值（高精度）  </th><th class="markdownTableHeadNone">说明  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">EULER  </td><td class="markdownTableBodyNone">e  </td><td class="markdownTableBodyNone">2.71828182845904523536  </td><td class="markdownTableBodyNone">自然对数的底  </td></tr>
+<td class="markdownTableBodyNone">e_v&lt;T&gt;  </td><td class="markdownTableBodyNone">e  </td><td class="markdownTableBodyNone">2.71828182845904523536  </td><td class="markdownTableBodyNone">自然对数的底  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">PI  </td><td class="markdownTableBodyNone">π  </td><td class="markdownTableBodyNone">3.14159265358979323846  </td><td class="markdownTableBodyNone">圆周率  </td></tr>
+<td class="markdownTableBodyNone">pi_v&lt;T&gt;  </td><td class="markdownTableBodyNone">π  </td><td class="markdownTableBodyNone">3.14159265358979323846  </td><td class="markdownTableBodyNone">圆周率  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">PHI  </td><td class="markdownTableBodyNone">φ  </td><td class="markdownTableBodyNone">1.61803398874989484820  </td><td class="markdownTableBodyNone">黄金分割比  </td></tr>
+<td class="markdownTableBodyNone">phi_v&lt;T&gt;  </td><td class="markdownTableBodyNone">φ  </td><td class="markdownTableBodyNone">1.61803398874989484820  </td><td class="markdownTableBodyNone">黄金分割比  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">TWO_PI_HI  </td><td class="markdownTableBodyNone">2π  </td><td class="markdownTableBodyNone">6.28318530717958647692  </td><td class="markdownTableBodyNone">2π 高位部分（用于精确归约）  </td></tr>
+<td class="markdownTableBodyNone">two_pi_hi/two_pi_lo  </td><td class="markdownTableBodyNone">2π  </td><td class="markdownTableBodyNone">6.28318530717958647692  </td><td class="markdownTableBodyNone">2π 高位部分与低位补偿  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">TWO_PI_LO  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">2.44929359829470641435e-16  </td><td class="markdownTableBodyNone">2π 低位部分（补偿）  </td></tr>
+<td class="markdownTableBodyNone">ln2_v&lt;T&gt;  </td><td class="markdownTableBodyNone">ln2  </td><td class="markdownTableBodyNone">0.69314718055994530942  </td><td class="markdownTableBodyNone">2 的自然对数  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">MACHINE_EPSILON  </td><td class="markdownTableBodyNone">ε  </td><td class="markdownTableBodyNone">取决于 <a class="el" href="group___core_types.html#ga9826f42a5c348e197df1f2395f4471b1" title="扩展精度浮点数类型">decimal_t</a>  </td><td class="markdownTableBodyNone">机器精度（最小正数差）  </td></tr>
+<td class="markdownTableBodyNone">log2e_v&lt;T&gt;  </td><td class="markdownTableBodyNone">log₂e  </td><td class="markdownTableBodyNone">1.44269504088896340736  </td><td class="markdownTableBodyNone">log₂(e)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">DEFAULT_TOLERANCE  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">1e-12  </td><td class="markdownTableBodyNone">默认数值容差  </td></tr>
+<td class="markdownTableBodyNone">sqrt2_v&lt;T&gt;  </td><td class="markdownTableBodyNone">√2  </td><td class="markdownTableBodyNone">1.41421356237309504880  </td><td class="markdownTableBodyNone">2 的平方根  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">machine_epsilon_v&lt;T&gt;  </td><td class="markdownTableBodyNone">ε  </td><td class="markdownTableBodyNone">取决于 T  </td><td class="markdownTableBodyNone">机器精度（1 与最小正数差）  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">default_tolerance_v&lt;T&gt;  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">float 1e-6，其余 1e-12  </td><td class="markdownTableBodyNone">默认数值容差  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">loose_tolerance_v&lt;T&gt;  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">float 1e-5，其余 1e-9  </td><td class="markdownTableBodyNone">宽松数值容差  </td></tr>
 </table>
-</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">变量说明</h2>
-<a id="ga47424f27742041be5f1675c5239f7fbd" name="ga47424f27742041be5f1675c5239f7fbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga47424f27742041be5f1675c5239f7fbd">&#9670;&#160;</a></span>FIBONACCI_LIST</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> neforce::constants::FIBONACCI_LIST[]</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<b>初始值:</b><div class="fragment"><div class="line">                                 = {</div>
-<div class="line">0,          1,          1,          2,          3,         5,         8,         13,        21,</div>
-<div class="line">34,         55,         89,         144,        233,       377,       610,       987,       1597,</div>
-<div class="line">2584,       4181,       6765,       10946,      17711,     28657,     46368,     75025,     121393,</div>
-<div class="line">196418,     317811,     514229,     832040,     1346269,   2178309,   3524578,   5702887,   9227465,</div>
-<div class="line">14930352,   24157817,   39088169,   63245986,   102334155, 165580141, 267914296, 433494437, 701408733,</div>
-<div class="line">1134903170, 1836311903, 2971215073, 4807526976, 7778742049}</div>
-</div><!-- fragment -->
-<p>预计算的斐波那契数列 </p>
-<p>包含前50个斐波那契数，用于快速查找。 </p>
-
-<p class="definition">在文件 <a class="el" href="math_8hpp_source.html">math.hpp</a> 第 <a class="el" href="math_8hpp_source.html#l00061">61</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="math_8hpp_source.html#l00190">neforce::fibonacci()</a>.</p>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -207,7 +186,7 @@ constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a6
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

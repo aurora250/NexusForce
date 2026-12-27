@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::ini_document类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1ini__document.html','','classneforce_1_1ini__document-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ini__document.html','','classneforce_1_1ini__document-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,11 +110,11 @@ $(function(){initNavTree('classneforce_1_1ini__document.html','','classneforce_1
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::ini_document类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___config_format.html">配置格式操作</a> &raquo; <a class="el" href="group___ini_config.html">INI配置</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::ini_document类 参考<div class="ingroups"><a class="el" href="group___config_format.html">配置格式操作</a> &raquo; <a class="el" href="group___ini_config.html">INI配置</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>INI文档类  
+<p>拥有 DOM 内存的 INI 文档，可移动不可拷贝  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a>&gt;</code></p>
@@ -105,161 +126,58 @@ $(function(){initNavTree('classneforce_1_1ini__document.html','','classneforce_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a1055ad75db2b36300e60db4e04d8519e" id="r_a1055ad75db2b36300e60db4e04d8519e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1055ad75db2b36300e60db4e04d8519e">ini_document</a> ()</td></tr>
-<tr class="memdesc:a1055ad75db2b36300e60db4e04d8519e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
-<tr class="memitem:a41058d3be76e573bea961c273d63525e" id="r_a41058d3be76e573bea961c273d63525e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a41058d3be76e573bea961c273d63525e">ini_document</a> (ini_document &amp;&amp;other) noexcept=default</td></tr>
-<tr class="memdesc:a41058d3be76e573bea961c273d63525e"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:aad44b3f02645a1fce364a35f8aec61e8" id="r_aad44b3f02645a1fce364a35f8aec61e8"><td class="memItemLeft"><a class="el" href="#a1055ad75db2b36300e60db4e04d8519e">ini_document</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aad44b3f02645a1fce364a35f8aec61e8">operator=</a> (<a class="el" href="#a1055ad75db2b36300e60db4e04d8519e">ini_document</a> &amp;&amp;other) noexcept=default</td></tr>
-<tr class="memdesc:aad44b3f02645a1fce364a35f8aec61e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:add88340bf25341e33468b4cda0da9601" id="r_add88340bf25341e33468b4cda0da9601"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#add88340bf25341e33468b4cda0da9601">add_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name, <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> &gt; section)</td></tr>
-<tr class="memdesc:add88340bf25341e33468b4cda0da9601"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加节  <br /></td></tr>
-<tr class="memitem:a5f45a1e8dd57664949501eddfe74840d" id="r_a5f45a1e8dd57664949501eddfe74840d"><td class="memItemLeft">const <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a5f45a1e8dd57664949501eddfe74840d">get_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name) const</td></tr>
-<tr class="memdesc:a5f45a1e8dd57664949501eddfe74840d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取常量节指针  <br /></td></tr>
-<tr class="memitem:a56982f8c992b832c9f92f2f30abcc961" id="r_a56982f8c992b832c9f92f2f30abcc961"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a56982f8c992b832c9f92f2f30abcc961">get_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name)</td></tr>
-<tr class="memdesc:a56982f8c992b832c9f92f2f30abcc961"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取节指针  <br /></td></tr>
-<tr class="memitem:a624a28a344001e137b72256fa1ab417a" id="r_a624a28a344001e137b72256fa1ab417a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a624a28a344001e137b72256fa1ab417a">has_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name) const</td></tr>
-<tr class="memdesc:a624a28a344001e137b72256fa1ab417a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查节是否存在  <br /></td></tr>
-<tr class="memitem:a9eed03dd4863b3b081cb49b377ffaf3a" id="r_a9eed03dd4863b3b081cb49b377ffaf3a"><td class="memItemLeft">const <a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9eed03dd4863b3b081cb49b377ffaf3a">get_sections</a> () const noexcept</td></tr>
-<tr class="memdesc:a9eed03dd4863b3b081cb49b377ffaf3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所有节的常量引用  <br /></td></tr>
-<tr class="memitem:a418ab23a2c2cd7d5b043be799a105eeb" id="r_a418ab23a2c2cd7d5b043be799a105eeb"><td class="memItemLeft">const <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a418ab23a2c2cd7d5b043be799a105eeb">get_global_section</a> () const noexcept</td></tr>
-<tr class="memdesc:a418ab23a2c2cd7d5b043be799a105eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全局节的常量指针  <br /></td></tr>
-<tr class="memitem:a6ac9bbb797f87e9ad993a167b5b622df" id="r_a6ac9bbb797f87e9ad993a167b5b622df"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a6ac9bbb797f87e9ad993a167b5b622df">get_global_section</a> () noexcept</td></tr>
-<tr class="memdesc:a6ac9bbb797f87e9ad993a167b5b622df"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全局节的指针  <br /></td></tr>
-<tr class="memitem:a06e9f9316beda6a47c797609d88b9454" id="r_a06e9f9316beda6a47c797609d88b9454"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a06e9f9316beda6a47c797609d88b9454">get_string</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;section, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;default_value=&quot;&quot;) const</td></tr>
-<tr class="memdesc:a06e9f9316beda6a47c797609d88b9454"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取字符串值  <br /></td></tr>
-<tr class="memitem:a8d608dc2e06fdfc67ad095623e21c22d" id="r_a8d608dc2e06fdfc67ad095623e21c22d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8d608dc2e06fdfc67ad095623e21c22d">get_int</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;section, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, int default_value=0) const</td></tr>
-<tr class="memdesc:a8d608dc2e06fdfc67ad095623e21c22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取整数值  <br /></td></tr>
-<tr class="memitem:a20980afa3507b23cc960d987b829898c" id="r_a20980afa3507b23cc960d987b829898c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a20980afa3507b23cc960d987b829898c">get_double</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;section, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, double default_value=0.0) const</td></tr>
-<tr class="memdesc:a20980afa3507b23cc960d987b829898c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取双精度浮点值  <br /></td></tr>
-<tr class="memitem:ab64ba2450da6eeaa913c6a4a381c1a43" id="r_ab64ba2450da6eeaa913c6a4a381c1a43"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab64ba2450da6eeaa913c6a4a381c1a43">get_bool</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;section, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, bool default_value=false) const</td></tr>
-<tr class="memdesc:ab64ba2450da6eeaa913c6a4a381c1a43"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取布尔值  <br /></td></tr>
+<tr class="memitem:a1055ad75db2b36300e60db4e04d8519e" id="r_a1055ad75db2b36300e60db4e04d8519e"><td class="memItemLeft"><a id="a1055ad75db2b36300e60db4e04d8519e" name="a1055ad75db2b36300e60db4e04d8519e"></a>
+&#160;</td><td class="memItemRight"><b>ini_document</b> ()</td></tr>
+<tr class="memdesc:a1055ad75db2b36300e60db4e04d8519e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造空文档 <br /></td></tr>
+<tr class="memitem:a0a4370fe247410b3fc4f756bd00d9be6" id="r_a0a4370fe247410b3fc4f756bd00d9be6"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0a4370fe247410b3fc4f756bd00d9be6">get_global_section</a> () const noexcept</td></tr>
+<tr class="memdesc:a0a4370fe247410b3fc4f756bd00d9be6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全局节  <br /></td></tr>
+<tr class="memitem:ad0efab586e1003991b4b11c387ef9f82" id="r_ad0efab586e1003991b4b11c387ef9f82"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name) const noexcept</td></tr>
+<tr class="memdesc:ad0efab586e1003991b4b11c387ef9f82"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名称查找节  <br /></td></tr>
+<tr class="memitem:acfd249d1769601c209c207e4b1905f72" id="r_acfd249d1769601c209c207e4b1905f72"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a>&#160;</td><td class="memItemRight"><a class="el" href="#acfd249d1769601c209c207e4b1905f72">get_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name) const noexcept</td></tr>
+<tr class="memdesc:acfd249d1769601c209c207e4b1905f72"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名称查找节  <br /></td></tr>
+<tr class="memitem:a5cc1c5cb24bcbc061547ab1878638ee0" id="r_a5cc1c5cb24bcbc061547ab1878638ee0"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5cc1c5cb24bcbc061547ab1878638ee0">get_section</a> (const char *name) const noexcept</td></tr>
+<tr class="memdesc:a5cc1c5cb24bcbc061547ab1878638ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名称查找节  <br /></td></tr>
+<tr class="memitem:a35d8352dceed28f63da8bd0c3c587db8" id="r_a35d8352dceed28f63da8bd0c3c587db8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a35d8352dceed28f63da8bd0c3c587db8">has_section</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name) const noexcept</td></tr>
+<tr class="memdesc:a35d8352dceed28f63da8bd0c3c587db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查节是否存在  <br /></td></tr>
+<tr class="memitem:ae2081970ce9390e9953fd8bcaa277578" id="r_ae2081970ce9390e9953fd8bcaa277578"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2081970ce9390e9953fd8bcaa277578">has_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name) const noexcept</td></tr>
+<tr class="memdesc:ae2081970ce9390e9953fd8bcaa277578"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查节是否存在  <br /></td></tr>
+<tr class="memitem:a9eee7e99d9c9b484a68e42d239ece65f" id="r_a9eee7e99d9c9b484a68e42d239ece65f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9eee7e99d9c9b484a68e42d239ece65f">has_section</a> (const char *name) const noexcept</td></tr>
+<tr class="memdesc:a9eee7e99d9c9b484a68e42d239ece65f"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查节是否存在  <br /></td></tr>
+<tr class="memitem:af4cf836fbd63e1a350249bfcff6b82a7" id="r_af4cf836fbd63e1a350249bfcff6b82a7"><td class="memItemLeft"><a class="el" href="classneforce_1_1ini__sections.html">ini_sections</a>&#160;</td><td class="memItemRight"><a class="el" href="#af4cf836fbd63e1a350249bfcff6b82a7">get_sections</a> () const noexcept</td></tr>
+<tr class="memdesc:af4cf836fbd63e1a350249bfcff6b82a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所有节  <br /></td></tr>
+<tr class="memitem:adb175a0b50eed0504992fd603897cc8c" id="r_adb175a0b50eed0504992fd603897cc8c"><td class="memItemLeft">ini_section_mut&#160;</td><td class="memItemRight"><a class="el" href="#adb175a0b50eed0504992fd603897cc8c">global_section_mut</a> () noexcept</td></tr>
+<tr class="memdesc:adb175a0b50eed0504992fd603897cc8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全局节的可变视图  <br /></td></tr>
+<tr class="memitem:a3e5acfe6e264b539a8548f10b09f9b77" id="r_a3e5acfe6e264b539a8548f10b09f9b77"><td class="memItemLeft">ini_section_mut&#160;</td><td class="memItemRight"><a class="el" href="#a3e5acfe6e264b539a8548f10b09f9b77">new_section</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name, bool copy=true)</td></tr>
+<tr class="memdesc:a3e5acfe6e264b539a8548f10b09f9b77"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建或重置一个命名节  <br /></td></tr>
+<tr class="memitem:ad512501e99377f4a906dbbbe0619698a" id="r_ad512501e99377f4a906dbbbe0619698a"><td class="memItemLeft">ini_section_mut&#160;</td><td class="memItemRight"><a class="el" href="#ad512501e99377f4a906dbbbe0619698a">new_section</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name, const bool copy=true)</td></tr>
+<tr class="memdesc:ad512501e99377f4a906dbbbe0619698a"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建或重置一个命名节  <br /></td></tr>
+<tr class="memitem:ae5a1894f1e3afc81d831623ebd02e6e1" id="r_ae5a1894f1e3afc81d831623ebd02e6e1"><td class="memItemLeft">ini_section_mut&#160;</td><td class="memItemRight"><a class="el" href="#ae5a1894f1e3afc81d831623ebd02e6e1">new_section</a> (const char *name)</td></tr>
+<tr class="memdesc:ae5a1894f1e3afc81d831623ebd02e6e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建或重置一个命名节  <br /></td></tr>
+<tr class="memitem:aace7481110781474a11a0f1376dada7a" id="r_aace7481110781474a11a0f1376dada7a"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aace7481110781474a11a0f1376dada7a">get_string</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> section, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> default_value=&quot;&quot;) const</td></tr>
+<tr class="memdesc:aace7481110781474a11a0f1376dada7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取字符串值  <br /></td></tr>
+<tr class="memitem:a9789a7ffb8743f22237e534806c833f6" id="r_a9789a7ffb8743f22237e534806c833f6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9789a7ffb8743f22237e534806c833f6">get_int</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> section, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, const int default_value=0) const</td></tr>
+<tr class="memdesc:a9789a7ffb8743f22237e534806c833f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取整数值  <br /></td></tr>
+<tr class="memitem:aebe840d57467523dc76815d4ad9dc1f8" id="r_aebe840d57467523dc76815d4ad9dc1f8"><td class="memItemLeft"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aebe840d57467523dc76815d4ad9dc1f8">get_int64</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> section, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> default_value=0) const noexcept</td></tr>
+<tr class="memdesc:aebe840d57467523dc76815d4ad9dc1f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 64 位整数值  <br /></td></tr>
+<tr class="memitem:a2ac8eaeab37dcf198e62b3b1bfae1bc0" id="r_a2ac8eaeab37dcf198e62b3b1bfae1bc0"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2ac8eaeab37dcf198e62b3b1bfae1bc0">get_double</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> section, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, const double default_value=0.0) const</td></tr>
+<tr class="memdesc:a2ac8eaeab37dcf198e62b3b1bfae1bc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取双精度浮点值  <br /></td></tr>
+<tr class="memitem:a7ac9e641296e4aefb413b1ddd9daee5a" id="r_a7ac9e641296e4aefb413b1ddd9daee5a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7ac9e641296e4aefb413b1ddd9daee5a">get_bool</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> section, const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key, const bool default_value=false) const</td></tr>
+<tr class="memdesc:a7ac9e641296e4aefb413b1ddd9daee5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取布尔值  <br /></td></tr>
 <tr class="memitem:a558262b3e264ddf6365cd5a6491049e4" id="r_a558262b3e264ddf6365cd5a6491049e4"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a558262b3e264ddf6365cd5a6491049e4">to_string</a> () const</td></tr>
 <tr class="memdesc:a558262b3e264ddf6365cd5a6491049e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1istringify')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; ini_document &gt;</a></td></tr>
-<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
-<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
+<tr class="memitem:a2170e7e9d142fd23318255e13b99dbed" id="r_a2170e7e9d142fd23318255e13b99dbed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2170e7e9d142fd23318255e13b99dbed">reserve</a> (size_t bytes)</td></tr>
+<tr class="memdesc:a2170e7e9d142fd23318255e13b99dbed"><td class="mdescLeft">&#160;</td><td class="mdescRight">预留文档内存块  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; ini_document &gt;</a></td></tr>
+<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
+<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>INI文档类 </p>
-<p>管理整个INI配置文件，包含多个节(section)和一个全局节。 提供节的增删改查操作和类型安全的属性访问接口。 </p>
+<div class="textblock"><p>拥有 DOM 内存的 INI 文档，可移动不可拷贝 </p>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00361">361</a> 行定义.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a1055ad75db2b36300e60db4e04d8519e" name="a1055ad75db2b36300e60db4e04d8519e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1055ad75db2b36300e60db4e04d8519e">&#9670;&#160;</a></span>ini_document() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">neforce::ini_document::ini_document </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>构造函数 </p>
-<p>创建空文档，初始化全局节。 </p>
-
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00372">372</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="#a41058d3be76e573bea961c273d63525e">ini_document()</a> , 以及 <a class="el" href="#aad44b3f02645a1fce364a35f8aec61e8">operator=()</a>.</p>
-
-</div>
-</div>
-<a id="a41058d3be76e573bea961c273d63525e" name="a41058d3be76e573bea961c273d63525e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41058d3be76e573bea961c273d63525e">&#9670;&#160;</a></span>ini_document() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">neforce::ini_document::ini_document </td>
-          <td>(</td>
-          <td class="paramtype">ini_document &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>移动构造函数 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">other</td><td>源文档 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00372">ini_document()</a>.</p>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="add88340bf25341e33468b4cda0da9601" name="add88340bf25341e33468b4cda0da9601"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add88340bf25341e33468b4cda0da9601">&#9670;&#160;</a></span>add_section()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void neforce::ini_document::add_section </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>section</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>添加节 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>节名称 </td></tr>
-    <tr><td class="paramname">section</td><td>节智能指针</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>如果名称为空，则设置为全局节。 </p>
-
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00398">398</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
-
-</div>
-</div>
-<a id="ab64ba2450da6eeaa913c6a4a381c1a43" name="ab64ba2450da6eeaa913c6a4a381c1a43"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab64ba2450da6eeaa913c6a4a381c1a43">&#9670;&#160;</a></span>get_bool()</h2>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00761">761</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a7ac9e641296e4aefb413b1ddd9daee5a" name="a7ac9e641296e4aefb413b1ddd9daee5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ac9e641296e4aefb413b1ddd9daee5a">&#9670;&#160;</a></span>get_bool()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -270,17 +188,17 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">bool neforce::ini_document::get_bool </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;) const</td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -301,14 +219,14 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定属性的布尔值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00514">514</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00918">918</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00347">neforce::ini_section::get_bool()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00411">get_section()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00058">section</a>.</p>
 
 </div>
 </div>
-<a id="a20980afa3507b23cc960d987b829898c" name="a20980afa3507b23cc960d987b829898c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20980afa3507b23cc960d987b829898c">&#9670;&#160;</a></span>get_double()</h2>
+<a id="a2ac8eaeab37dcf198e62b3b1bfae1bc0" name="a2ac8eaeab37dcf198e62b3b1bfae1bc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ac8eaeab37dcf198e62b3b1bfae1bc0">&#9670;&#160;</a></span>get_double()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -319,17 +237,17 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">double neforce::ini_document::get_double </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;) const</td>
+          <td class="paramtype">const double</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -350,14 +268,16 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定属性的双精度浮点值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00502">502</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00906">906</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00336">neforce::ini_section::get_double()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00411">get_section()</a>.</p>
+<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00906">get_double()</a>, <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00058">section</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00906">get_double()</a>.</p>
 
 </div>
 </div>
-<a id="a418ab23a2c2cd7d5b043be799a105eeb" name="a418ab23a2c2cd7d5b043be799a105eeb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a418ab23a2c2cd7d5b043be799a105eeb">&#9670;&#160;</a></span>get_global_section() <span class="overload">[1/2]</span></h2>
+<a id="a0a4370fe247410b3fc4f756bd00d9be6" name="a0a4370fe247410b3fc4f756bd00d9be6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a4370fe247410b3fc4f756bd00d9be6">&#9670;&#160;</a></span>get_global_section()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -366,7 +286,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> * neforce::ini_document::get_global_section </td>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> neforce::ini_document::get_global_section </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -379,45 +299,19 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取全局节的常量指针 </p>
-<dl class="section return"><dt>返回</dt><dd>全局节的常量指针 </dd></dl>
+<p>获取全局节 </p>
+<dl class="section return"><dt>返回</dt><dd>全局节视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00462">462</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00780">780</a> 行定义.</p>
 
-</div>
-</div>
-<a id="a6ac9bbb797f87e9ad993a167b5b622df" name="a6ac9bbb797f87e9ad993a167b5b622df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ac9bbb797f87e9ad993a167b5b622df">&#9670;&#160;</a></span>get_global_section() <span class="overload">[2/2]</span></h2>
+<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00780">get_global_section()</a>.</p>
 
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> * neforce::ini_document::get_global_section </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>获取全局节的指针 </p>
-<dl class="section return"><dt>返回</dt><dd>全局节的指针 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00468">468</a> 行定义.</p>
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00780">get_global_section()</a>.</p>
 
 </div>
 </div>
-<a id="a8d608dc2e06fdfc67ad095623e21c22d" name="a8d608dc2e06fdfc67ad095623e21c22d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d608dc2e06fdfc67ad095623e21c22d">&#9670;&#160;</a></span>get_int()</h2>
+<a id="a9789a7ffb8743f22237e534806c833f6" name="a9789a7ffb8743f22237e534806c833f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9789a7ffb8743f22237e534806c833f6">&#9670;&#160;</a></span>get_int()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -428,17 +322,17 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">int neforce::ini_document::get_int </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;) const</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -459,14 +353,14 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定属性的整数值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00490">490</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00886">886</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00325">neforce::ini_section::get_int()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00411">get_section()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00058">section</a>.</p>
 
 </div>
 </div>
-<a id="a56982f8c992b832c9f92f2f30abcc961" name="a56982f8c992b832c9f92f2f30abcc961"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a56982f8c992b832c9f92f2f30abcc961">&#9670;&#160;</a></span>get_section() <span class="overload">[1/2]</span></h2>
+<a id="aebe840d57467523dc76815d4ad9dc1f8" name="aebe840d57467523dc76815d4ad9dc1f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebe840d57467523dc76815d4ad9dc1f8">&#9670;&#160;</a></span>get_int64()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -475,34 +369,81 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> * neforce::ini_document::get_section </td>
+          <td class="memname"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> neforce::ini_document::get_int64 </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;) const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取节指针 </p>
+<p>获取 64 位整数值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">section</td><td>节名称 </td></tr>
+    <tr><td class="paramname">key</td><td>属性键名 </td></tr>
+    <tr><td class="paramname">default_value</td><td>默认值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>指定属性的 64 位整数值 </dd></dl>
+
+</div>
+</div>
+<a id="a5cc1c5cb24bcbc061547ab1878638ee0" name="a5cc1c5cb24bcbc061547ab1878638ee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc1c5cb24bcbc061547ab1878638ee0">&#9670;&#160;</a></span>get_section() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> neforce::ini_document::get_section </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按名称查找节 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>节名称 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>节的指针，不存在返回nullptr </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>节视图，不存在时返回空视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00427">427</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00803">803</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a>.</p>
 
 </div>
 </div>
-<a id="a5f45a1e8dd57664949501eddfe74840d" name="a5f45a1e8dd57664949501eddfe74840d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5f45a1e8dd57664949501eddfe74840d">&#9670;&#160;</a></span>get_section() <span class="overload">[2/2]</span></h2>
+<a id="acfd249d1769601c209c207e4b1905f72" name="acfd249d1769601c209c207e4b1905f72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfd249d1769601c209c207e4b1905f72">&#9670;&#160;</a></span>get_section() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -511,7 +452,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> * neforce::ini_document::get_section </td>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> neforce::ini_document::get_section </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
           <td> const</td>
@@ -519,28 +460,28 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取常量节指针 </p>
+<p>按名称查找节 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>节名称 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>节的常量指针，不存在返回nullptr </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>节视图，不存在时返回空视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00411">411</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00794">794</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00514">get_bool()</a>, <a class="el" href="ini__value_8hpp_source.html#l00502">get_double()</a>, <a class="el" href="ini__value_8hpp_source.html#l00490">get_int()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00477">get_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a>.</p>
 
 </div>
 </div>
-<a id="a9eed03dd4863b3b081cb49b377ffaf3a" name="a9eed03dd4863b3b081cb49b377ffaf3a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9eed03dd4863b3b081cb49b377ffaf3a">&#9670;&#160;</a></span>get_sections()</h2>
+<a id="ad0efab586e1003991b4b11c387ef9f82" name="ad0efab586e1003991b4b11c387ef9f82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0efab586e1003991b4b11c387ef9f82">&#9670;&#160;</a></span>get_section() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -549,7 +490,43 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1ini__section.html">ini_section</a> &gt; &gt; &amp; neforce::ini_document::get_sections </td>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__section.html">ini_section</a> neforce::ini_document::get_section </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按名称查找节 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>节视图，不存在时返回空视图 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00918">get_bool()</a>, <a class="el" href="ini__value_8hpp_source.html#l00906">get_double()</a>, <a class="el" href="ini__value_8hpp_source.html#l00886">get_int()</a>, <a class="el" href="ini__value_8hpp_source.html#l00803">get_section()</a>, <a class="el" href="ini__value_8hpp_source.html#l00794">get_section()</a>, <a class="el" href="ini__value_8hpp_source.html#l00874">get_string()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00812">has_section()</a>.</p>
+
+</div>
+</div>
+<a id="af4cf836fbd63e1a350249bfcff6b82a7" name="af4cf836fbd63e1a350249bfcff6b82a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4cf836fbd63e1a350249bfcff6b82a7">&#9670;&#160;</a></span>get_sections()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ini__sections.html">ini_sections</a> neforce::ini_document::get_sections </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -562,15 +539,15 @@ Public 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取所有节的常量引用 </p>
-<dl class="section return"><dt>返回</dt><dd>节映射表的常量引用 </dd></dl>
+<p>获取所有节 </p>
+<dl class="section return"><dt>返回</dt><dd>节列表视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00454">454</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00834">834</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a06e9f9316beda6a47c797609d88b9454" name="a06e9f9316beda6a47c797609d88b9454"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a06e9f9316beda6a47c797609d88b9454">&#9670;&#160;</a></span>get_string()</h2>
+<a id="aace7481110781474a11a0f1376dada7a" name="aace7481110781474a11a0f1376dada7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace7481110781474a11a0f1376dada7a">&#9670;&#160;</a></span>get_string()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -581,17 +558,17 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::ini_document::get_string </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>section</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;) const</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>default_value</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -612,14 +589,82 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定属性的字符串值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00477">477</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00874">874</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00411">get_section()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00314">neforce::ini_section::get_string()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a> , 以及 <a class="el" href="ini__value_8hpp_source.html#l00058">section</a>.</p>
 
 </div>
 </div>
-<a id="a624a28a344001e137b72256fa1ab417a" name="a624a28a344001e137b72256fa1ab417a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a624a28a344001e137b72256fa1ab417a">&#9670;&#160;</a></span>has_section()</h2>
+<a id="adb175a0b50eed0504992fd603897cc8c" name="adb175a0b50eed0504992fd603897cc8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb175a0b50eed0504992fd603897cc8c">&#9670;&#160;</a></span>global_section_mut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ini_section_mut neforce::ini_document::global_section_mut </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取全局节的可变视图 </p>
+<dl class="section return"><dt>返回</dt><dd>全局节可变视图 </dd></dl>
+
+</div>
+</div>
+<a id="a9eee7e99d9c9b484a68e42d239ece65f" name="a9eee7e99d9c9b484a68e42d239ece65f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eee7e99d9c9b484a68e42d239ece65f">&#9670;&#160;</a></span>has_section() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::ini_document::has_section </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查节是否存在 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>是否存在 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00828">828</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00828">has_section()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00828">has_section()</a>.</p>
+
+</div>
+</div>
+<a id="ae2081970ce9390e9953fd8bcaa277578" name="ae2081970ce9390e9953fd8bcaa277578"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2081970ce9390e9953fd8bcaa277578">&#9670;&#160;</a></span>has_section() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -636,7 +681,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -650,12 +695,14 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否存在 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00443">443</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00819">819</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00812">has_section()</a>.</p>
 
 </div>
 </div>
-<a id="aad44b3f02645a1fce364a35f8aec61e8" name="aad44b3f02645a1fce364a35f8aec61e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad44b3f02645a1fce364a35f8aec61e8">&#9670;&#160;</a></span>operator=()</h2>
+<a id="a35d8352dceed28f63da8bd0c3c587db8" name="a35d8352dceed28f63da8bd0c3c587db8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35d8352dceed28f63da8bd0c3c587db8">&#9670;&#160;</a></span>has_section() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -664,29 +711,186 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a1055ad75db2b36300e60db4e04d8519e">ini_document</a> &amp; neforce::ini_document::operator= </td>
+          <td class="memname">bool neforce::ini_document::has_section </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a1055ad75db2b36300e60db4e04d8519e">ini_document</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查节是否存在 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>是否存在 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00812">812</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#ad0efab586e1003991b4b11c387ef9f82">get_section()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00819">has_section()</a>.</p>
+
+</div>
+</div>
+<a id="ae5a1894f1e3afc81d831623ebd02e6e1" name="ae5a1894f1e3afc81d831623ebd02e6e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5a1894f1e3afc81d831623ebd02e6e1">&#9670;&#160;</a></span>new_section() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ini_section_mut neforce::ini_document::new_section </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>移动赋值运算符 </p>
+<p>创建或重置一个命名节 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td>源文档 </td></tr>
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>节可变视图 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00372">ini_document()</a>.</p>
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00865">865</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ini__value_8hpp_source.html#l00865">new_section()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00865">new_section()</a>.</p>
+
+</div>
+</div>
+<a id="ad512501e99377f4a906dbbbe0619698a" name="ad512501e99377f4a906dbbbe0619698a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad512501e99377f4a906dbbbe0619698a">&#9670;&#160;</a></span>new_section() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ini_section_mut neforce::ini_document::new_section </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>copy</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>创建或重置一个命名节 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
+    <tr><td class="paramname">copy</td><td>是否复制节名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>节可变视图 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 第 <a class="el" href="ini__value_8hpp_source.html#l00856">856</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a> , 以及 <a class="el" href="#a3e5acfe6e264b539a8548f10b09f9b77">new_section()</a>.</p>
+
+</div>
+</div>
+<a id="a3e5acfe6e264b539a8548f10b09f9b77" name="a3e5acfe6e264b539a8548f10b09f9b77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e5acfe6e264b539a8548f10b09f9b77">&#9670;&#160;</a></span>new_section() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ini_section_mut neforce::ini_document::new_section </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>copy</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>创建或重置一个命名节 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>节名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>节可变视图 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>同名节会被重置 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a> , 以及 <a class="el" href="#a3e5acfe6e264b539a8548f10b09f9b77">new_section()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ini__value_8hpp_source.html#l00856">new_section()</a> , 以及 <a class="el" href="#a3e5acfe6e264b539a8548f10b09f9b77">new_section()</a>.</p>
+
+</div>
+</div>
+<a id="a2170e7e9d142fd23318255e13b99dbed" name="a2170e7e9d142fd23318255e13b99dbed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2170e7e9d142fd23318255e13b99dbed">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::ini_document::reserve </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>预留文档内存块 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>期望的可用字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
 </div>
 </div>
@@ -735,7 +939,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1ini__document.html">ini_document</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="indexpage" kind="page">
     <compoundname>index</compoundname>
     <title>NexusForce</title>
@@ -8,14 +8,14 @@
     <detaileddescription>
 <para><anchor id="index_1md__m_a_i_n_p_a_g_e"/></para>
 <para><ulink url="https://vcpkg.io"><image type="html" name="https://img.shields.io/badge/vcpkg-Enabled-0A7FAA?style=flat-square&amp;logo=vcpkg&amp;logoColor=white" alt="vcpkg" inline="yes"></image>
-</ulink> <ulink url="https://cmake.org"><image type="html" name="https://img.shields.io/badge/CMake-3.19+-064C8B?style=flat-square&amp;logo=cmake&amp;logoColor=white" alt="CMake" inline="yes"></image>
+</ulink> <ulink url="https://cmake.org"><image type="html" name="https://img.shields.io/badge/CMake-3.21+-064C8B?style=flat-square&amp;logo=cmake&amp;logoColor=white" alt="CMake" inline="yes"></image>
 </ulink> <ulink url="https://isocpp.org"><image type="html" name="https://img.shields.io/badge/C++-14/17/20-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++" inline="yes"></image>
 </ulink> <ulink url="https://github.com/aurora250/NexusForce/actions/workflows/codeql.yml"><image type="html" name="https://github.com/aurora250/NexusForce/workflows/CodeQL%20Analysis/badge.svg" alt="CodeQL" inline="yes"></image>
 </ulink> <ulink url="https://clang.llvm.org/docs/ClangFormat.html"><image type="html" name="https://img.shields.io/badge/Clang--Format-19.0-blue?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Format" inline="yes"></image>
 </ulink> <ulink url="https://clang.llvm.org/extra/clang-tidy/"><image type="html" name="https://img.shields.io/badge/Clang--Tidy-Passed-brightgreen?style=flat-square&amp;logo=llvm&amp;logoColor=white" alt="Clang Tidy" inline="yes"></image>
 </ulink> <ulink url="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"><image type="html" name="https://img.shields.io/badge/C%2B%2B%20Core%20Guidelines-Checked-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++ Core Guidelines" inline="yes"></image>
 </ulink> <ulink url="https://valgrind.org"><image type="html" name="https://img.shields.io/badge/Valgrind-Passed-2E8B57?style=flat-square&amp;logo=valgrind&amp;logoColor=white" alt="Valgrind" inline="yes"></image>
-</ulink> <ulink url="https://opensource.org/licenses/MIT"><image type="html" name="https://img.shields.io/badge/License-MIT-F9A825?style=flat-square" alt="License" inline="yes"></image>
+</ulink> <ulink url="https://github.com/the-shop/mitnc/blob/main/LICENSE"><image type="html" name="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License" inline="yes"></image>
 </ulink> <ulink url="https://nexusforce.org.cn"><image type="html" name="https://img.shields.io/badge/Docs-Website-1565C0?style=flat-square&amp;logo=readthedocs&amp;logoColor=white" alt="Docs" inline="yes"></image>
 </ulink> <ulink url="https://github.com/aurora250/NexusForce/pulls"><image type="html" name="https://img.shields.io/badge/PRs-Welcome-4CAF50?style=flat-square&amp;logo=git&amp;logoColor=white" alt="PRs Welcome" inline="yes"></image>
 </ulink></para>
@@ -23,33 +23,222 @@
 </para>
 <sect1 id="index_1autotoc_md2">
 <title>📖 项目简介</title><para>本项目旨在建立**功能健全、风格统一、可读性强、社区共建、跨平台兼容**的工业级现代 C++ 开发库。通过清晰的架构设计、规范的代码实现、丰富的设计模式应用， 为项目开发提供实用的工具集，同时也为学习者提供理解底层原理的实践载体，建立从学习到生产的连接点。</para>
+<para>v1.0.0 开始承诺：**次版本号更新保持 API 兼容，主版本号更新包含不兼容变更**</para>
 <para><hruler/>
 </para>
 </sect1>
 <sect1 id="index_1autotoc_md4">
-<title>🖥️ 支持环境</title><para><table rows="6" cols="2"><row>
-<entry thead="yes"><para>项目  </para>
-</entry><entry thead="yes"><para>详情  </para>
+<title>🖥️ 支持环境</title><para>所有支持组合均为 **64 位**，支持 **C++14 / 17 / 20**。</para>
+<para><blockquote><para>建议使用 C++17 及以上获得最佳的性能体验；使用 C++ 20 体验 NexusForce 高度集成的高性能协程架构。 </para>
+</blockquote></para>
+<para><table rows="5" cols="4"><row>
+<entry thead="yes"><para>操作系统  </para>
+</entry><entry thead="yes"><para>MSVC  </para>
+</entry><entry thead="yes"><para>Clang  </para>
+</entry><entry thead="yes"><para>GCC  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>操作系统  </para>
-</entry><entry thead="no"><para>🪟 WINDOWS / 🐧 LINUX  </para>
+<entry thead="no"><para><bold>Windows</bold>  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64  </para>
+</entry><entry thead="no"><para>—  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>架构  </para>
-</entry><entry thead="no"><para>X86 / ARM / RISC-V (LINUX) / LOONGARCH (LINUX)  </para>
+<entry thead="no"><para><bold>Linux</bold>  </para>
+</entry><entry thead="no"><para>—  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64 · RISC-V · LoongArch  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64 · RISC-V · LoongArch  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>位宽  </para>
-</entry><entry thead="no"><para>64位  </para>
+<entry thead="no"><para><bold>macOS</bold>  </para>
+</entry><entry thead="no"><para>—  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64  </para>
+</entry><entry thead="no"><para>—  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>编译器  </para>
-</entry><entry thead="no"><para>MSVC (Windows) / ClangCL (Windows) / Clang (Windows, Linux) / GCC (Linux)  </para>
+<entry thead="no"><para><bold>FreeBSD</bold>  </para>
+</entry><entry thead="no"><para>—  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64  </para>
+</entry><entry thead="no"><para>x86_64 · ARM64  </para>
+</entry></row>
+</table>
+</para>
+<sect2 id="index_1autotoc_md5">
+<title>组合清单</title><para><table rows="19" cols="6"><row>
+<entry thead="yes"><para>#  </para>
+</entry><entry thead="yes"><para>操作系统  </para>
+</entry><entry thead="yes"><para>编译器  </para>
+</entry><entry thead="yes"><para>架构  </para>
+</entry><entry thead="yes"><para>Target Triple  </para>
+</entry><entry thead="yes"><para>支持等级  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>C++ 标准  </para>
-</entry><entry thead="no"><para>14 / 17 / 20  </para>
+<entry thead="no"><para>1  </para>
+</entry><entry thead="no"><para>Windows  </para>
+</entry><entry thead="no"><para>MSVC  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-pc-windows-msvc</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>2  </para>
+</entry><entry thead="no"><para>Windows  </para>
+</entry><entry thead="no"><para>MSVC  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-pc-windows-msvc</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>3  </para>
+</entry><entry thead="no"><para>Windows  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-pc-windows-msvc</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>4  </para>
+</entry><entry thead="no"><para>Windows  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-pc-windows-msvc</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>5  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>6  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>7  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>RISC-V  </para>
+</entry><entry thead="no"><para><computeroutput>riscv64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>8  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>LoongArch  </para>
+</entry><entry thead="no"><para><computeroutput>loongarch64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>9  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>10  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>11  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>RISC-V  </para>
+</entry><entry thead="no"><para><computeroutput>riscv64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>12  </para>
+</entry><entry thead="no"><para>Linux  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>LoongArch  </para>
+</entry><entry thead="no"><para><computeroutput>loongarch64-unknown-linux-gnu</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>13  </para>
+</entry><entry thead="no"><para>macOS  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>arm64-apple-darwin25.5</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>14  </para>
+</entry><entry thead="no"><para>macOS  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-apple-darwin25.5</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>15  </para>
+</entry><entry thead="no"><para>FreeBSD  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-unknown-freebsd</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>16  </para>
+</entry><entry thead="no"><para>FreeBSD  </para>
+</entry><entry thead="no"><para>Clang  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-unknown-freebsd</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>17  </para>
+</entry><entry thead="no"><para>FreeBSD  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>x86_64  </para>
+</entry><entry thead="no"><para><computeroutput>x86_64-unknown-freebsd</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>18  </para>
+</entry><entry thead="no"><para>FreeBSD  </para>
+</entry><entry thead="no"><para>GCC  </para>
+</entry><entry thead="no"><para>ARM64  </para>
+</entry><entry thead="no"><para><computeroutput>aarch64-unknown-freebsd</computeroutput>  </para>
+</entry><entry thead="no"><para>Tier 1  </para>
+</entry></row>
+</table>
+</para>
+<para><blockquote><para>¹ Windows 上 Clang 指 **ClangCL**。</para>
+<para>² RISC-V / LoongArch 需 GCC ≥ 13 或 Clang ≥ 17；FreeBSD GCC 建议 ≥ 13。</para>
+<para>³ FreeBSD 的 Clang 链接 libc++，GCC 链接 libstdc++，ABI 不通用，不要在同一进程中混用二者的二进制。 </para>
+</blockquote></para>
+</sect2>
+<sect2 id="index_1autotoc_md6">
+<title>支持等级</title><para><table rows="4" cols="2"><row>
+<entry thead="yes"><para>等级  </para>
+</entry><entry thead="yes"><para>含义  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>Tier 1  </para>
+</entry><entry thead="no"><para>CI 保证  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>Tier 2  </para>
+</entry><entry thead="no"><para>发布前验证  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>Tier 3  </para>
+</entry><entry thead="no"><para>自行编译  </para>
 </entry></row>
 </table>
 </para>
@@ -57,18 +246,19 @@
 </blockquote></para>
 <para><hruler/>
 </para>
+</sect2>
 </sect1>
-<sect1 id="index_1autotoc_md6">
+<sect1 id="index_1autotoc_md8">
 <title>✨ 工程质量</title><para>NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化检查确保代码健壮性与可读性。</para>
-<para><table rows="6" cols="3"><row>
+<para><table rows="7" cols="3"><row>
 <entry thead="yes"><para>指标  </para>
 </entry><entry thead="yes"><para>状态  </para>
 </entry><entry thead="yes"><para>说明  </para>
 </entry></row>
 <row>
 <entry thead="no"><para>📊 <bold>代码规模</bold>  </para>
-</entry><entry thead="no"><para>18万+ 行  </para>
-</entry><entry thead="no"><para>核心库源码与头文件 11万+ 行，测试代码 6万+ 行  </para>
+</entry><entry thead="no"><para>38万+ 行  </para>
+</entry><entry thead="no"><para>源码与头文件 25万+ 行，测试代码 13万+ 行  </para>
 </entry></row>
 <row>
 <entry thead="no"><para>🔒 <bold>CodeQL 安全分析</bold>  </para>
@@ -86,20 +276,25 @@
 </entry><entry thead="no"><para>配置严格，格式统一  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>💧 <bold>动态内存检查</bold>  </para>
+<entry thead="no"><para>💧 <bold>valgrind 内存检查</bold>  </para>
 </entry><entry thead="no"><para><bold>0 泄漏</bold>  </para>
 </entry><entry thead="no"><para>全量测试  </para>
 </entry></row>
+<row>
+<entry thead="no"><para>🧪 <bold>Sanitizer 检查</bold>  </para>
+</entry><entry thead="no"><para><bold>已接入</bold>  </para>
+</entry><entry thead="no"><para>ASan / UBSan / TSan 独立 CI 矩阵  </para>
+</entry></row>
 </table>
 </para>
-<para><blockquote><para><ulink url=".clang-tidy"><computeroutput>.clang-tidy</computeroutput></ulink> 包含约 60 项显式豁免，<ulink url=".clang-format"><computeroutput>.clang-format</computeroutput></ulink> 包含多项风格定制。 每一项均针对底层系统编程的固有需求，遵循&quot;默认严格，按需放开&quot;原则。 </para>
+<para><blockquote><para><ulink url="https://github.com/aurora250/NexusForce/blob/dev/.clang-tidy"><computeroutput>.clang-tidy</computeroutput></ulink> 包含约 60 项显式豁免，<ulink url="https://github.com/aurora250/NexusForce/blob/dev/.clang-format"><computeroutput>.clang-format</computeroutput></ulink> 包含多项风格定制。 每一项均针对底层系统编程的固有需求，遵循&quot;默认严格，按需放开&quot;原则。 </para>
 </blockquote></para>
 <para><hruler/>
 </para>
 </sect1>
-<sect1 id="index_1autotoc_md8">
+<sect1 id="index_1autotoc_md10">
 <title>📡 标准合规</title><para>NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，确保行为可预测、互操作性强且安全可靠。以下为关键组件的标准映射：</para>
-<sect2 id="index_1autotoc_md9">
+<sect2 id="index_1autotoc_md11">
 <title>🌐 网络协议与互联网标准</title><para><table rows="9" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
@@ -148,7 +343,7 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md10">
+<sect2 id="index_1autotoc_md12">
 <title>📁 配置文件格式</title><para><table rows="5" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
@@ -177,8 +372,8 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md11">
-<title>🔐 密码学与安全算法</title><para><table rows="7" cols="3"><row>
+<sect2 id="index_1autotoc_md13">
+<title>🔐 密码学与安全算法</title><para><table rows="21" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
 </entry><entry thead="yes"><para>说明  </para>
@@ -187,6 +382,11 @@
 <entry thead="no"><para><bold>AES-256 加密</bold>  </para>
 </entry><entry thead="no"><para><ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197</ulink>, <ulink url="https://www.iso.org/standard/54531.html">ISO/IEC 18033-3</ulink>  </para>
 </entry><entry thead="no"><para>高级加密标准，支持 ECB/CBC/GCM 模式（<ulink url="https://csrc.nist.gov/pubs/sp/800/38/a/final">NIST SP 800-38A</ulink> / <ulink url="https://csrc.nist.gov/pubs/sp/800/38/d/final">SP 800-38D</ulink>）  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>AES-128/192/256-GCM</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197</ulink>, <ulink url="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D</ulink>  </para>
+</entry><entry thead="no"><para>面向 TLS 记录的 AEAD；x86_64 使用 AES-NI + PCLMUL，aarch64 使用 ARMv8 Crypto Extensions，其余架构使用常数时间标量实现  </para>
 </entry></row>
 <row>
 <entry thead="no"><para><bold>ChaCha20-Poly1305 AEAD</bold>  </para>
@@ -199,6 +399,61 @@
 </entry><entry thead="no"><para>安全哈希算法（SHA-2 家族），256 位输出  </para>
 </entry></row>
 <row>
+<entry thead="no"><para><bold>SHA-384 哈希</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc6234">RFC 6234</ulink>  </para>
+</entry><entry thead="no"><para>安全哈希算法（SHA-2 家族），384 位输出，供 TLS 1.2/1.3 套件使用  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>SHA-512 哈希</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc6234">RFC 6234</ulink>  </para>
+</entry><entry thead="no"><para>安全哈希算法（SHA-2 家族），512 位输出，面向 64 位平台  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>BLAKE2b / BLAKE2s</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc7693.html">IETF RFC 7693</ulink>  </para>
+</entry><entry thead="no"><para>可变长度输出（1-64 / 1-32 字节），支持密钥化，12 / 10 轮  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>BLAKE3</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">BLAKE3 规范</ulink>  </para>
+</entry><entry thead="no"><para>Merkle 树哈希、可扩展输出、密钥化与密钥派生模式，AVX2 八路并行压缩  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>HKDF</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc5869.html">IETF RFC 5869</ulink>  </para>
+</entry><entry thead="no"><para>基于 HMAC-SHA256 / SHA-384 / SHA-512 的提取-扩展密钥派生  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>RSA</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc8017.html">IETF RFC 8017</ulink>  </para>
+</entry><entry thead="no"><para>RSASSA-PKCS1-v1_5 / RSASSA-PSS 签名验签、CRT 加速与 RSA blinding、PKCS#1 / PKCS#8 解析、Miller-Rabin 密钥生成  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>ECDSA / ECDH</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.secg.org/sec2-v2.pdf">SEC 2</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc6979.html">IETF RFC 6979</ulink>  </para>
+</entry><entry thead="no"><para>P-256 / P-384 / P-521、RFC 6979 确定性 ECDSA、ECDH 共享密钥与压缩点解析  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>Ed25519 / X25519</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc8032.html">IETF RFC 8032</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc7748.html">IETF RFC 7748</ulink>  </para>
+</entry><entry thead="no"><para>爱德华兹曲线签名与蒙哥马利曲线密钥交换  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>X.509</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc5280.html">IETF RFC 5280</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc6125.html">IETF RFC 6125</ulink>  </para>
+</entry><entry thead="no"><para>证书解析、SAN/CN 主机名校验、证书链验证与系统根证书  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>ASN.1 DER / PEM</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.itu.int/rec/T-REC-X.690">ITU-T X.690</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc7468.html">IETF RFC 7468</ulink>  </para>
+</entry><entry thead="no"><para>严格 DER 读写（context 标签、深度/长度上限）与 PEM 编解码  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>bcrypt</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.usenix.org/legacy/events/usenix99/provos/provos_html/">Provos &amp; Mazières (1999)</ulink>  </para>
+</entry><entry thead="no"><para>自适应口令哈希，<computeroutput>$2b$</computeroutput> 格式，cost 4-31，常数时间校验  </para>
+</entry></row>
+<row>
 <entry thead="no"><para><bold>SHA-1 哈希</bold>  </para>
 </entry><entry thead="no"><para><ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4</ulink> (历史兼容)  </para>
 </entry><entry thead="no"><para>⚠️ 已标注安全警告（<ulink url="https://shattered.io/">SHAttered</ulink> 碰撞攻击）  </para>
@@ -209,6 +464,16 @@
 </entry><entry thead="no"><para>⚠️ 已标注安全警告，仅用于非安全校验场景  </para>
 </entry></row>
 <row>
+<entry thead="no"><para><bold>百分号编码</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1">RFC 3986 §2.1</ulink>, <ulink url="https://url.spec.whatwg.org/">WHATWG URL</ulink>  </para>
+</entry><entry thead="no"><para>URI 分量百分号编码与 <computeroutput>application/x-www-form-urlencoded</computeroutput>（空格转 <computeroutput>+</computeroutput>）变体  </para>
+</entry></row>
+<row>
+<entry thead="no"><para><bold>Base32 编码</bold>  </para>
+</entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc4648.html#section-6">RFC 4648 §6</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc4648.html#section-7">RFC 4648 §7</ulink>  </para>
+</entry><entry thead="no"><para>标准与 base32hex 编解码，大小写不敏感且兼容省略填充  </para>
+</entry></row>
+<row>
 <entry thead="no"><para><bold>Base64 编码</bold>  </para>
 </entry><entry thead="no"><para><ulink url="https://www.rfc-editor.org/rfc/rfc4648.html#section-4">RFC 4648 §4</ulink>, <ulink url="https://www.rfc-editor.org/rfc/rfc4648.html#section-5">RFC 4648 §5</ulink>  </para>
 </entry><entry thead="no"><para>标准与 URL 安全 Base64 编解码，严格填充规则与非法字符检测  </para>
@@ -216,7 +481,7 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md12">
+<sect2 id="index_1autotoc_md14">
 <title>🔤 字符编码与国际化</title><para><table rows="4" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
@@ -240,7 +505,7 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md13">
+<sect2 id="index_1autotoc_md15">
 <title>📐 数据结构与算法</title><para><table rows="7" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准 / 学术文献  </para>
@@ -279,7 +544,7 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md14">
+<sect2 id="index_1autotoc_md16">
 <title>⚙️ 系统、并发与命令行</title><para><table rows="4" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
@@ -303,7 +568,7 @@
 </table>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md15">
+<sect2 id="index_1autotoc_md17">
 <title>🎨 图形、色彩与数学</title><para><table rows="5" cols="3"><row>
 <entry thead="yes"><para>组件  </para>
 </entry><entry thead="yes"><para>遵循标准  </para>
@@ -337,35 +602,35 @@
 </para>
 </sect2>
 </sect1>
-<sect1 id="index_1autotoc_md17">
-<title>🚀 特性</title><sect2 id="index_1autotoc_md18">
+<sect1 id="index_1autotoc_md19">
+<title>🚀 特性</title><sect2 id="index_1autotoc_md20">
 <title>🔄 并发与异步 (Async)</title><para><itemizedlist>
-<listitem><para><bold><computeroutput>thread_pool</computeroutput></bold> - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 线程池性能测试记录</para>
-</listitem><listitem><para><bold><computeroutput>io_context</computeroutput></bold> - 异步 I/O 执行上下文，统一事件循环、定时器与取消模型</para>
-</listitem><listitem><para><bold><computeroutput>cancellation_slot</computeroutput></bold> - 支持 <computeroutput>async_connect</computeroutput> / <computeroutput>async_read</computeroutput> / <computeroutput>async_write</computeroutput> 可中断异步 I/O</para>
-</listitem><listitem><para><bold><computeroutput>timer_scheduler</computeroutput>/<computeroutput>basic_timer</computeroutput></bold> - 基于红黑树的定时任务调度，支持任务取消标志</para>
-</listitem><listitem><para><bold><computeroutput>async_stream</computeroutput></bold> - 异步流抽象接口，统一读写协议</para>
-</listitem><listitem><para><bold><computeroutput>async_read()</computeroutput> / <computeroutput>async_write()</computeroutput></bold> - 自由函数组合器，基于 <computeroutput>shared_from_this</computeroutput> 自动处理部分读写重试</para>
+<listitem><para><bold><computeroutput>thread_pool</computeroutput></bold> - 基于 NUMA 感知任务窃取与多策略定制的高性能线程池，性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/async/thread_pool/PERFORMANCE.md">线程池性能测试记录</ulink></para>
+</listitem><listitem><para><bold><computeroutput>reactor</computeroutput></bold> - 异步 I/O 执行上下文，支持 readiness/completion 双后端，统一事件循环、定时器与取消模型</para>
+</listitem><listitem><para><bold><computeroutput>cancellation_slot</computeroutput></bold> - 可中断的协程 I/O</para>
+</listitem><listitem><para><bold><computeroutput>heap_timer</computeroutput></bold> - 最小堆定时器</para>
+</listitem><listitem><para><bold><computeroutput>stream</computeroutput></bold> - 完成契约接口，每次 <computeroutput>async_read_some</computeroutput> / <computeroutput>async_write_some</computeroutput> 恰好一次完成，<computeroutput>read_into</computeroutput> 支持注册缓冲零拷贝读</para>
+</listitem><listitem><para><bold><computeroutput>async_read()</computeroutput> / <computeroutput>async_write()</computeroutput></bold> - 协程组合器，持续读写直到填满或写完，并提供 scatter-gather 与 <computeroutput>dynamic_buffer</computeroutput> 重载</para>
 </listitem><listitem><para><bold><computeroutput>thread_pool_executor</computeroutput></bold> - 将 <computeroutput>thread_pool::submit_task()</computeroutput> 适配为标准 executor 接口</para>
 </listitem><listitem><para><bold><computeroutput>generator</computeroutput>/<computeroutput>task</computeroutput></bold> - 协程原语和任务生成器</para>
-</listitem><listitem><para><bold><computeroutput>virtual_thread</computeroutput></bold> - C#风格的轻量级协程</para>
+</listitem><listitem><para><bold><computeroutput>fiber</computeroutput></bold> - 有栈协程原语 <computeroutput>context</computeroutput> / <computeroutput>virtual_stack_allocator</computeroutput> / <computeroutput>task</computeroutput></para>
 </listitem><listitem><para><bold><computeroutput>connection</computeroutput>/<computeroutput>signal</computeroutput>/<computeroutput>signal_base</computeroutput></bold> - 观察者模式的信号槽，<computeroutput>signal_base</computeroutput> 提供类型擦除基类支持反射驱动的动态连接</para>
 </listitem><listitem><para><bold><computeroutput>call_once</computeroutput></bold> - 基于FUTEX的多线程单次调用实现</para>
-</listitem><listitem><para><bold>停止令牌</bold> - 可取消的异步操作 <computeroutput>stop_token</computeroutput>/<computeroutput>stop_source</computeroutput>/<computeroutput>stop_callback</computeroutput></para>
+</listitem><listitem><para><bold>异步取消</bold> - <computeroutput>cancellation_source</computeroutput>/<computeroutput>cancellation_signal</computeroutput>/<computeroutput>cancellation_slot</computeroutput>/<computeroutput>cancellation_state</computeroutput>，取消沿任务链自动继承</para>
 </listitem><listitem><para><bold>同步原语</bold> - 互斥锁 <computeroutput>mutex</computeroutput>、读写锁 <computeroutput>shared_mutex</computeroutput>、信号量 <computeroutput>semaphore</computeroutput>/<computeroutput>atomic_semaphore</computeroutput>、线程屏障 <computeroutput>barrier</computeroutput>与闩锁 <computeroutput>latch</computeroutput></para>
 </listitem><listitem><para><bold>原子操作</bold> - 原子类型 <computeroutput>atomic</computeroutput>、原子FUTEX <computeroutput>atomic_futex</computeroutput>、全局原子操作函数体系</para>
-</listitem><listitem><para><bold>多策略线程</bold> - 通用线程 <computeroutput>thread</computeroutput>、携带停止令牌的作用域线程 <computeroutput>scope_thread</computeroutput>、手动开启的惰性线程 <computeroutput>lazy_thread</computeroutput></para>
+</listitem><listitem><para><bold>多策略线程</bold> - 通用线程 <computeroutput>thread</computeroutput>、携带取消槽的作用域线程 <computeroutput>scope_thread</computeroutput>、手动开启的惰性线程 <computeroutput>lazy_thread</computeroutput></para>
 </listitem><listitem><para><bold>基本异步模型</bold> - <computeroutput>async</computeroutput> 及其配套的 <computeroutput>future</computeroutput>/<computeroutput>promise</computeroutput>/<computeroutput>packaged_task</computeroutput> 结构</para>
 </listitem><listitem><para><bold>危险指针</bold> - 无锁数据结构的内存管理 <computeroutput>hazard_ptr</computeroutput>/<computeroutput>hazard_pointer_domain</computeroutput></para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md19">
+<sect2 id="index_1autotoc_md21">
 <title>📦 容器 (Container)</title><para><itemizedlist>
 <listitem><para><bold>标准容器</bold> - <computeroutput>array</computeroutput>/<computeroutput>vector</computeroutput>/<computeroutput>list</computeroutput>/<computeroutput>deque</computeroutput>/<computeroutput>map</computeroutput>/<computeroutput>set</computeroutput>/<computeroutput>unordered_map</computeroutput>/<computeroutput>unordered_set</computeroutput>/<computeroutput>sparse_map</computeroutput>/<computeroutput>sparse_set</computeroutput>/<computeroutput>flat_unordered_map</computeroutput>/<computeroutput>flat_unordered_set</computeroutput> 等</para>
-</listitem><listitem><para><bold><computeroutput>rb_tree</computeroutput></bold> - 自平衡二叉搜索树实现</para>
+</listitem><listitem><para><bold><computeroutput>rb_tree</computeroutput></bold> - 自平衡二叉搜索树，性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/rb_tree/PERFORMANCE.md">红黑树性能测试记录</ulink></para>
 </listitem><listitem><para><bold><computeroutput>hashtable</computeroutput></bold> - 链地址法哈希表</para>
-</listitem><listitem><para><bold><computeroutput>flat_hashtable</computeroutput></bold> - SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测</para>
+</listitem><listitem><para><bold><computeroutput>flat_hashtable</computeroutput></bold> - 高性能 SwissTable 开放寻址平坦哈希表，H2 预过滤 + SIMD 批量探测，性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/container/hashtable/PERFORMANCE.md">平坦哈希表性能测试记录</ulink></para>
 </listitem><listitem><para><bold><computeroutput>bloom_filter</computeroutput></bold> - 概率性数据结构</para>
 </listitem><listitem><para><bold><computeroutput>lru_cache</computeroutput>/<computeroutput>ttl_cache</computeroutput></bold> - 基于最近最少使用/过期时间的缓存策略</para>
 </listitem><listitem><para><bold><computeroutput>buffer_chain</computeroutput></bold> - 零拷贝链式缓冲区，支持 writev 聚合输出</para>
@@ -374,44 +639,76 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md20">
+<sect2 id="index_1autotoc_md22">
 <title>🔐 加密与安全 (Encrypt)</title><para><itemizedlist>
 <listitem><para><bold><computeroutput><ref refid="group___a_e_s256" kindref="compound">AES-256</ref></computeroutput></bold> - 高级加密标准实现</para>
+</listitem><listitem><para><bold><computeroutput>AES_GCM</computeroutput></bold> - AES-128/192/256-GCM，x86_64 AES-NI/PCLMUL、aarch64 ARMv8 Crypto Extensions 与常数时间标量路径</para>
 </listitem><listitem><para><bold><computeroutput><ref refid="group___cha_cha20_poly1305" kindref="compound">ChaCha20-Poly1305</ref></computeroutput></bold> - ChaCha20-Poly1305 AEAD 认证加密，支持 AAD</para>
-</listitem><listitem><para><bold><computeroutput><ref refid="group___s_h_a1" kindref="compound">SHA-1</ref></computeroutput>/<computeroutput><ref refid="group___s_h_a256" kindref="compound">SHA-256</ref></computeroutput></bold> - 安全哈希算法</para>
-</listitem><listitem><para><bold><computeroutput><ref refid="group___m_d5" kindref="compound">MD5</ref></computeroutput></bold> - 消息摘要算法</para>
-</listitem><listitem><para><bold><computeroutput>base64</computeroutput></bold> - 二进制数据编码</para>
+</listitem><listitem><para><bold><computeroutput>RSA</computeroutput></bold> - PKCS#1 v1.5 / PSS 签名，CRT + blinding，密钥生成</para>
+</listitem><listitem><para><bold><computeroutput>EC</computeroutput></bold> - P-256/384/521 ECDSA（RFC 6979）与 ECDH</para>
+</listitem><listitem><para><bold><computeroutput>Ed25519</computeroutput>/<computeroutput>X25519</computeroutput></bold> - 爱德华兹签名与蒙哥马利密钥交换</para>
+</listitem><listitem><para><bold><computeroutput>X509</computeroutput></bold> - 证书解析、主机名匹配与证书链验证</para>
+</listitem><listitem><para><bold><computeroutput>Bigint</computeroutput></bold> - 常数时间 Montgomery 模运算</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md21">
+<sect2 id="index_1autotoc_md23">
+<title>🧮 哈希 (Hash)</title><para><itemizedlist>
+<listitem><para><bold><computeroutput>hash</computeroutput>/<computeroutput>hash_combine</computeroutput></bold> - 面向容器的哈希函数对象、组合工具与可哈希性 traits</para>
+</listitem><listitem><para><bold><computeroutput>FNV-1a</computeroutput>/<computeroutput>DJB2</computeroutput>/<computeroutput>MurmurHash3</computeroutput>/<computeroutput>XXH32</computeroutput>/<computeroutput>XXH64</computeroutput>/<computeroutput>XXH3</computeroutput>/<computeroutput>wyhash</computeroutput>/<computeroutput>CityHash64</computeroutput></bold> - 非加密哈希算法</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="group___s_h_a1" kindref="compound">SHA-1</ref></computeroutput>/<computeroutput><ref refid="group___s_h_a256" kindref="compound">SHA-256</ref></computeroutput>/<computeroutput>SHA384</computeroutput>/<computeroutput><ref refid="group___s_h_a512" kindref="compound">SHA-512</ref></computeroutput></bold> - 密码学摘要</para>
+</listitem><listitem><para><bold><computeroutput>BLAKE2b</computeroutput>/<computeroutput>BLAKE2s</computeroutput></bold> - RFC 7693 BLAKE2，可变长度输出与密钥化哈希</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="group___b_l_a_k_e3" kindref="compound">BLAKE3</ref></computeroutput></bold> - Merkle 树哈希，支持 XOF、密钥化与密钥派生；AVX2 八路分块压缩</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="group___m_d5" kindref="compound">MD5</ref></computeroutput></bold> - 消息摘要算法（历史兼容，仅限非安全场景）</para>
+</listitem></itemizedlist>
+</para>
+</sect2>
+<sect2 id="index_1autotoc_md24">
+<title>🔑 密钥派生 (KDF)</title><para><itemizedlist>
+<listitem><para><bold><computeroutput><ref refid="group___h_k_d_f" kindref="compound">HKDF</ref></computeroutput>/<computeroutput>HKDF_SHA384</computeroutput>/<computeroutput>HKDF_SHA512</computeroutput></bold> - RFC 5869 提取-扩展密钥派生</para>
+</listitem><listitem><para><bold><computeroutput>bcrypt</computeroutput></bold> - 自适应口令哈希，<computeroutput>$2b$</computeroutput> 输出与常数时间校验</para>
+</listitem></itemizedlist>
+</para>
+</sect2>
+<sect2 id="index_1autotoc_md25">
+<title>🔤 编码 (Encoding)</title><para><itemizedlist>
+<listitem><para><bold><computeroutput>percent</computeroutput></bold> - RFC 3986 百分号编码与 form-urlencoded 变体</para>
+</listitem><listitem><para><bold><computeroutput>base32</computeroutput></bold> - RFC 4648 标准与 base32hex 编解码</para>
+</listitem><listitem><para><bold><computeroutput>base64</computeroutput></bold> - 二进制与文本互转，支持标准与 URL 安全变体</para>
+</listitem></itemizedlist>
+</para>
+</sect2>
+<sect2 id="index_1autotoc_md26">
 <title>📁 文件系统 (File)</title><para><itemizedlist>
 <listitem><para><bold>路径/文件操作</bold> - 路径/文件系统操作 <computeroutput>path</computeroutput>/<computeroutput>path_tree</computeroutput>/<computeroutput>file</computeroutput>/<computeroutput>file_async</computeroutput>/<computeroutput>file_diff</computeroutput>/<computeroutput>file_locker</computeroutput>/<computeroutput>file_mapper</computeroutput></para>
-</listitem><listitem><para><bold><computeroutput>file_async</computeroutput></bold> - 基于 <computeroutput>io_context</computeroutput> 与 <computeroutput>io_uring</computeroutput> 的异步文件 I/O，支持指定偏移量与取消槽</para>
+</listitem><listitem><para><bold><computeroutput>file_async</computeroutput></bold> - 基于 <computeroutput>reactor</computeroutput> 与 I/O 队列的协程异步文件 I/O</para>
 </listitem><listitem><para><bold><computeroutput>file_watcher</computeroutput></bold> - 实时文件系统变更监控</para>
 </listitem><listitem><para><bold>配置文件解析</bold> - JSON/TOML/YAML/INI/ENV 值系统、格式解析与流式构建</para>
 </listitem><listitem><para><bold><computeroutput>temp_file</computeroutput></bold> - 安全的临时文件管理</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md22">
-<title>🌐 网络库 (Network)</title><para><itemizedlist>
+<sect2 id="index_1autotoc_md27">
+<title>🌐 高性能网络库 (Network)</title><para>HTTP/1.1 530.1k QPS、HTTP/2 1.018M QPS / 3.89 GiB/s、64 KiB 大响应 7.39 GiB/s、 WebSocket 流水线 910k messages/s、gRPC 流式 918k messages/s、TLS 1.3 keep-alive 338.0k QPS、 反向代理 158k–175k QPS、同进程 direct-backend 达直连 99.3。 覆盖 HTTP/1.1、HTTP/2、WebSocket、gRPC、TLS 与反向代理六类真实协议路径的端到端实测。</para>
+<para>HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/network/http/PERFORMANCE.md">HTTP/HTTPS 性能测试记录</ulink></para>
+<para><itemizedlist>
 <listitem><para><bold>HTTP/1.1 服务器</bold> - 完整协议实现：<computeroutput>http_server</computeroutput> / <computeroutput>http_router</computeroutput> / <computeroutput>http_filter</computeroutput> 中间件链</para>
-</listitem><listitem><para><bold>HTTP/2 支持</bold> - 帧层与 HPACK 头部压缩（RFC 7540/7541），9 种帧类型，流状态机，流量控制，TLS+ALPN 协商</para>
+</listitem><listitem><para><bold>HTTP/2 支持</bold> - 帧层与 HPACK 头部压缩（RFC 7540/7541），10 种帧类型，流状态机，流量控制，TLS+ALPN 协商</para>
 </listitem><listitem><para><bold>Radix Tree 路由</bold> - 基于压缩前缀树的 O(k) 路由匹配，支持静态路径、:param 参数、* 通配符、正则回退</para>
-</listitem><listitem><para><bold>HTTP 高级特性</bold> - Range 请求（206 单/多范围）、gzip/deflate 响应压缩、Chunked 分块传输、CONNECT 隧道</para>
-</listitem><listitem><para><bold><computeroutput>multipart_parser</computeroutput> / <computeroutput>chunked_reader</computeroutput></bold> - 多部分表单解析与分块传输读取</para>
+</listitem><listitem><para><bold>HTTP 高级特性</bold> - Range 请求、gzip/deflate/br 响应压缩、&lt;tt&gt;.br</para>
+</listitem></itemizedlist>
+/<computeroutput>.gz</computeroutput> 预压缩静态资源、Chunked 分块传输、CONNECT 隧道<itemizedlist>
+<listitem><para><bold><computeroutput>multipart_parser</computeroutput> / <computeroutput>chunked_reader</computeroutput></bold> - 多部分表单解析与分块传输读取</para>
 </listitem><listitem><para><bold>会话管理</bold> - 可插拔 session_store（内存/Redis），CSRF Double-Submit Cookie 防护，Session Fixation 防护</para>
 </listitem><listitem><para><bold>安全中间件</bold> - <computeroutput>csrf_filter</computeroutput> CSRF 防护、<computeroutput>http_security</computeroutput> 安全响应头、<computeroutput>http_cache</computeroutput> HTTP 缓存策略</para>
 </listitem><listitem><para><bold>WebSocket</bold> - RFC 6455/7692 全双工通信 <computeroutput>websocket_session</computeroutput> / <computeroutput>websocket_server</computeroutput>，事件驱动零线程模式</para>
 </listitem><listitem><para><bold>WebSocket 压缩</bold> - permessage-deflate（RFC 7692），窗口比特位协商与上下文接管控制</para>
-</listitem><listitem><para><bold>HTTP 客户端</bold> - <computeroutput>http_client</computeroutput> scheme 感知模式（https 自动 SSL），请求/响应处理</para>
-</listitem><listitem><para><bold>TCP/UDP 套接字</bold> - 高性能网络通信 <computeroutput>tcp_socket</computeroutput> / <computeroutput>udp_socket</computeroutput>，支持 <computeroutput>async_connect()</computeroutput> / <computeroutput>async_read()</computeroutput> / <computeroutput>async_write()</computeroutput> 异步操作</para>
+</listitem><listitem><para><bold>HTTP 客户端</bold> - <computeroutput>http_client</computeroutput> scheme 感知模式（https 自动 SSL），请求/响应处理，连接复用 + 重试退避</para>
+</listitem><listitem><para><bold>TCP/UDP 套接字</bold> - 高性能网络通信 <computeroutput>tcp_socket</computeroutput> / <computeroutput>udp_socket</computeroutput>，提供无上下文参数的协程操作</para>
 </listitem><listitem><para><bold>SSL/TLS</bold> - 加密网络传输 <computeroutput>ssl_context</computeroutput> / <computeroutput>ssl_stream</computeroutput>，SNI 多证书管理 <computeroutput>sni_manager</computeroutput>，ALPN 协议协商</para>
-</listitem><listitem><para><bold><computeroutput>dns_client</computeroutput></bold> - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API（回调/取消槽/future/awaitable）</para>
-</listitem><listitem><para><bold><computeroutput>io_context</computeroutput></bold> - 统一事件循环（Linux epoll 边缘触发 + min-heap 定时器），异步 I/O 回调驱动，取消模型</para>
+</listitem><listitem><para><bold><computeroutput>dns_resolver</computeroutput></bold> - 域名解析，per-operation 异步状态对象架构，completion-token 异步 API</para>
+</listitem><listitem><para><bold><computeroutput>reactor</computeroutput></bold> - 统一事件循环（Linux epoll readiness + io_uring completion + min-heap 定时器），协程 I/O 与取消模型</para>
 </listitem><listitem><para><bold><computeroutput>async_filter</computeroutput></bold> - 异步 pre/post 过滤链框架</para>
-</listitem><listitem><para><bold><computeroutput>byte_cursor</computeroutput></bold> - 无拷贝字节级协议解析游标，带边界检查与位级缓冲</para>
 </listitem><listitem><para><bold><computeroutput>load_balancer</computeroutput></bold> - 连接池 + 轮询负载均衡</para>
 </listitem><listitem><para><bold>FTP</bold> - FTP 服务器与客户端</para>
 </listitem><listitem><para><bold>ICMP/SMTP</bold> - ICMP 和 SMTP 协议操作</para>
@@ -419,7 +716,7 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md23">
+<sect2 id="index_1autotoc_md28">
 <title>🗄️ 数据库 (DB)</title><para><itemizedlist>
 <listitem><para><bold><computeroutput>database_pool</computeroutput></bold> - 数据库连接复用与管理，支持 <computeroutput>warm_up()</computeroutput> 预热 / <computeroutput>active_count()</computeroutput> 活跃查询 / <computeroutput>get_tb_connect_for()</computeroutput> 自定义超时</para>
 </listitem><listitem><para><bold><computeroutput>sql_builder</computeroutput></bold> - 标准 SQL 语句流式构建，支持**方言感知占位符**（Generic <computeroutput>?</computeroutput> / PgSQL <computeroutput>$N</computeroutput> / Oracle <computeroutput>:N</computeroutput>）和**方言感知 DDL**（AUTO_INCREMENT / SERIAL / IDENTITY 自动适配）</para>
@@ -438,7 +735,7 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md24">
+<sect2 id="index_1autotoc_md29">
 <title>📝 日志系统 (Logging)</title><para><itemizedlist>
 <listitem><para><bold><computeroutput>log_sink</computeroutput></bold> - 可扩展的日志输出目标</para>
 </listitem><listitem><para><bold><computeroutput>file_sink</computeroutput></bold> - 日志文件管理与轮转</para>
@@ -447,35 +744,34 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md25">
+<sect2 id="index_1autotoc_md30">
 <title>🔤 字符串处理 (String)</title><para><itemizedlist>
-<listitem><para><bold>PCRE2 正则表达式</bold> - 支持 JIT 的高效正则匹配 <computeroutput>regex</computeroutput>/<computeroutput>match_result</computeroutput>/<computeroutput>regex_iterator</computeroutput>/<computeroutput>regex_token_iterator</computeroutput>，支持拷贝</para>
+<listitem><para><bold>正则表达式</bold> - 正则匹配 <computeroutput>regex</computeroutput>/<computeroutput>match_result</computeroutput>/<computeroutput>regex_iterator</computeroutput>/<computeroutput>regex_token_iterator</computeroutput></para>
 </listitem><listitem><para><bold>Unicode 支持</bold> - UTF 转换系统、码点操作类 <computeroutput>codepoint</computeroutput>、UTF-8 码点迭代器 <computeroutput>utf8_iterator</computeroutput> / <computeroutput>utf8_view</computeroutput></para>
-</listitem><listitem><para><bold><computeroutput>formatter</computeroutput>/<computeroutput>format</computeroutput></bold> - 类型安全的格式化输出，支持位置参数 <computeroutput>{0}</computeroutput> <computeroutput>{1}</computeroutput> 和命名参数 <computeroutput>format_named()</computeroutput></para>
+</listitem><listitem><para><bold><computeroutput>formatter</computeroutput>/<computeroutput>format</computeroutput></bold> - 高性能的类型安全格式化输出，支持位置参数 <computeroutput>{0}</computeroutput> <computeroutput>{1}</computeroutput> 和命名参数 <computeroutput>format_named()</computeroutput>，性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/string/format/PERFORMANCE.md">格式化性能测试记录</ulink></para>
 </listitem><listitem><para><bold><computeroutput>string_view</computeroutput></bold> - 大量使用字符串视图优化操作</para>
-</listitem><listitem><para><bold>数值转换</bold> - 可扩展的字符串与数值互转体系</para>
-</listitem><listitem><para><bold>Boyer-Moore-Horspool</bold> - 窄字符子串搜索加速</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md26">
+<sect2 id="index_1autotoc_md31">
 <title>⚙️ 系统接口 (System)</title><para><itemizedlist>
-<listitem><para><bold><computeroutput>process</computeroutput></bold> - 进程创建与控制</para>
-</listitem><listitem><para><bold><computeroutput>pipe</computeroutput></bold> - 管道创建与管理</para>
-</listitem><listitem><para><bold><computeroutput>dynamic_library</computeroutput></bold> - 运行时库加载</para>
+<listitem><para><bold><computeroutput><ref refid="classprocess" kindref="compound">process</ref></computeroutput></bold> - 进程创建与控制</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classpipe" kindref="compound">pipe</ref></computeroutput></bold> - 管道创建与管理</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classdynamic__library" kindref="compound">dynamic_library</ref></computeroutput></bold> - 运行时库加载</para>
 </listitem><listitem><para><bold><computeroutput>console</computeroutput></bold> - 高集成度的终端交互</para>
-</listitem><listitem><para><bold><computeroutput>cmdline</computeroutput></bold> - 进程参数分析与操作</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classcmdline" kindref="compound">cmdline</ref></computeroutput></bold> - 进程参数分析与操作</para>
 </listitem><listitem><para><bold><computeroutput>stacktrace</computeroutput></bold> - 异常调试</para>
-</listitem><listitem><para><bold><computeroutput>share_memory</computeroutput></bold> - 跨进程共享内存</para>
-</listitem><listitem><para><bold><computeroutput>locale</computeroutput></bold> - 本地化设置与解析</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classshare__memory" kindref="compound">share_memory</ref></computeroutput></bold> - 跨进程共享内存</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classlocale" kindref="compound">locale</ref></computeroutput></bold> - 本地化设置与解析</para>
 </listitem><listitem><para><bold><computeroutput>sysinfo</computeroutput></bold> - 硬件与 OS 信息</para>
 </listitem><listitem><para><bold><computeroutput>environment</computeroutput></bold> - 环境变量操作</para>
 </listitem><listitem><para><bold><computeroutput>system_signal_manager</computeroutput></bold> - 系统信号控制</para>
 </listitem><listitem><para><bold><computeroutput>system_event</computeroutput></bold> - 系统事件管理</para>
+</listitem><listitem><para><bold><computeroutput>io_queue</computeroutput></bold> - Linux 异步 I/O 队列</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md27">
+<sect2 id="index_1autotoc_md32">
 <title>⏰ 时间处理 (Time)</title><para><itemizedlist>
 <listitem><para><bold><computeroutput>steady_clock</computeroutput> / <computeroutput>system_clock</computeroutput></bold> - 多种时钟源高精度时钟</para>
 </listitem><listitem><para><bold><computeroutput>duration</computeroutput></bold> - 时间跨度计算</para>
@@ -484,13 +780,13 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md28">
+<sect2 id="index_1autotoc_md33">
 <title>🛠️ 工具库 (Utility)</title><para><itemizedlist>
 <listitem><para><bold>字面类型包装类</bold> - 字面类型的高级封装</para>
 </listitem><listitem><para><bold><computeroutput>optional</computeroutput></bold> - 可选值处理</para>
 </listitem><listitem><para><bold><computeroutput>variant</computeroutput></bold> - 类型安全联合体</para>
 </listitem><listitem><para><bold><computeroutput>expected</computeroutput></bold> - 错误状态处理</para>
-</listitem><listitem><para><bold><computeroutput>any</computeroutput></bold> - 类型擦除容器</para>
+</listitem><listitem><para><bold><computeroutput><ref refid="classany" kindref="compound">any</ref></computeroutput></bold> - 类型擦除容器</para>
 </listitem><listitem><para><bold><computeroutput>pair</computeroutput>/<computeroutput>tuple</computeroutput></bold> - 编译期键值对/元组</para>
 </listitem><listitem><para><bold><computeroutput>color</computeroutput></bold> - RGB 颜色操作</para>
 </listitem><listitem><para><bold><computeroutput>scope_exit</computeroutput> / <computeroutput>scope_fail</computeroutput> / <computeroutput>scope_success</computeroutput></bold> - 作用域守卫</para>
@@ -501,9 +797,9 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md29">
+<sect2 id="index_1autotoc_md34">
 <title>🔍 反射系统 (Reflection)</title><para><itemizedlist>
-<listitem><para><bold><computeroutput>NFRS</computeroutput></bold> - 预编译代码生成器，扫描 <computeroutput>NEFORCE_REFLECT_*</computeroutput> 标记自动生成类型注册代码，支持增量扫描</para>
+<listitem><para><bold><computeroutput>NexusRsvp</computeroutput></bold> - 预编译代码生成器，扫描 <computeroutput>NEFORCE_REFLECT_*</computeroutput> 标记自动生成类型注册代码，支持增量扫描</para>
 </listitem><listitem><para><bold><computeroutput>registry</computeroutput></bold> - 全局类型反射注册表，支持名称/type_id 双重查找、线程安全注册、动态信号槽连接 <computeroutput>connect_signal_to_slot()</computeroutput></para>
 </listitem><listitem><para><bold><computeroutput>meta_type</computeroutput></bold> - 运行时类型元数据：基类列表、属性/函数映射、构造/克隆工厂、枚举/容器信息、信号名称列表、动态属性注册 <computeroutput>add_property()</computeroutput></para>
 </listitem><listitem><para><bold><computeroutput>meta_property</computeroutput></bold> - 属性反射描述符，支持注解标志、变更通知信号</para>
@@ -513,25 +809,41 @@
 </listitem><listitem><para><bold>JSON 序列化器</bold> - 反射驱动的对象↔JSON 序列化与反序列化，递归处理嵌套类型与容器</para>
 </listitem><listitem><para><bold>二进制序列化器</bold> - 大端格式（Magic &quot;NEBF&quot; + 类型表 + 数据段），属性注解控制序列化行为</para>
 </listitem><listitem><para><bold>类型识别</bold> - 基于 type_name 特化 + 编译器函数签名的 hash-based type_id，非侵入式类型注册</para>
-</listitem><listitem><para><bold>反射宏</bold> - <computeroutput><ref refid="group___reflection_1ga8e300ceae3db692c23e28487a0d79756" kindref="member">NEFORCE_REFLECT_OBJ</ref></computeroutput> / <computeroutput>PROP</computeroutput> / <computeroutput>FUNC</computeroutput> / <computeroutput>SIGNAL</computeroutput> / <computeroutput>ENUM</computeroutput> / <computeroutput>ENUM_VAL</computeroutput> 类体内标记，供 NFRS 扫描器识别</para>
+</listitem><listitem><para><bold>反射宏</bold> - <computeroutput><ref refid="group___reflection_1ga8e300ceae3db692c23e28487a0d79756" kindref="member">NEFORCE_REFLECT_OBJ</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1ga9f2f247e3f218411a3a72ba60ba83367" kindref="member">NEFORCE_REFLECT_PROP</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1gab4945e6e33ddcbaae53515e967721cd5" kindref="member">NEFORCE_REFLECT_PROP_ATTR</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1ga70162fcbdc111236a5b5c3656407b80c" kindref="member">NEFORCE_REFLECT_FUNC</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1ga77c72595fbb38db93a3f8723f95b78b3" kindref="member">NEFORCE_REFLECT_SIGNAL</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1ga1762d432f7ea30c46083a2f992dccf05" kindref="member">NEFORCE_REFLECT_ENUM</ref></computeroutput> / <computeroutput><ref refid="group___reflection_1ga7df1cbdc6536deab37a43b7fec1276d0" kindref="member">NEFORCE_REFLECT_ENUM_VAL</ref></computeroutput> 类体内标记，供 NexusRsvp 扫描器识别</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md30">
-<title>🖥️ 终端UI框架 (TUI)</title><para><itemizedlist>
+<sect2 id="index_1autotoc_md35">
+<title>🖥️ 高性能终端UI框架 (TUI)</title><para>40 行全帧渲染 ASCII 3.6 µs / CJK 12.6 µs / 富文本 19.3 µs（240×40）， 帧差量空闲 5.3 µs、单行变化仅多 0.1–0.14 µs，布局命中 60 ns、单点脏 65 ns， virtual_list 每可见行 0.42 µs 且与数据量无关， 最重组合约 0.047 ms/帧，相对 60 fps 有约 350 倍余量。</para>
+<para>TUI 渲染性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/tui/PERFORMANCE.md">TUI 性能测试记录</ulink></para>
+<para><itemizedlist>
 <listitem><para><bold><computeroutput>application</computeroutput></bold> - 应用入口，Builder 模式配置（主题/FPS/标题），驱动事件循环与动画计时器</para>
 </listitem><listitem><para><bold><computeroutput>reconciler</computeroutput></bold> - 声明式渲染引擎，Cell 级终端帧差分与增量 ANSI 输出，焦点链遍历，鼠标命中测试与滚动条交互</para>
 </listitem><listitem><para><bold><computeroutput>screen</computeroutput></bold> - 终端帧缓冲，逐 Cell 差分生成最小 ANSI 转义序列</para>
-</listitem><listitem><para><bold><computeroutput>input_driver</computeroutput></bold> - 跨平台终端输入驱动，解析 ANSI/鼠标/UTF-8 序列</para>
+</listitem><listitem><para><bold><computeroutput>input_driver</computeroutput></bold> - 跨平台终端输入驱动，监听 stdin 并分发按键/鼠标/粘贴事件</para>
+</listitem><listitem><para><bold><computeroutput>input_parser</computeroutput></bold> - 无 I/O 的输入解析状态机，识别 ASCII/UTF-8、控制键、CSI/SS3、带修饰键序列、Alt+字符、SGR 鼠标与括号粘贴</para>
+</listitem><listitem><para><bold><computeroutput>headless</computeroutput></bold> - 无终端驱动：固定尺寸、帧输出回收到内存、字节级输入注入，作为快照测试与离屏渲染底座</para>
+</listitem><listitem><para><bold><computeroutput>log_view</computeroutput></bold> - 对话记录：变高消息、流式合并、贴底跟随与「N 条新消息」提示</para>
+</listitem><listitem><para><bold><computeroutput>composer</computeroutput></bold> - 输入编排：多行编辑器 + 补全弹层 + 提示行，提交/换行/中断语义</para>
+</listitem><listitem><para><bold><computeroutput>tool_runner</computeroutput></bold> - 工具执行组件：PTY/管道子进程 + 逐帧合并输出 + 环形裁剪 + 状态回写</para>
+</listitem><listitem><para><bold><computeroutput>pty</computeroutput> / <computeroutput>process_watcher</computeroutput></bold> - 伪终端封装与异步子进程监视器</para>
+</listitem><listitem><para><bold>剪贴板 / 鼠标选择</bold> - OSC 52 写入与读取，<computeroutput>text_area</computeroutput> 拖拽选区、<computeroutput>log_view</computeroutput> 点击选中复制、<computeroutput>composer</computeroutput> 单行上下键浏览提交历史</para>
 </listitem><listitem><para><bold><computeroutput>element</computeroutput></bold> - 不可变虚拟元素树，14+ 节点类型，装饰器链式组合，完整 Flexbox + Gridbox 网格布局</para>
-</listitem><listitem><para><bold><computeroutput>style</computeroutput> / <computeroutput>theme</computeroutput></bold> - 样式系统 + 语义化主题，预置暗色主题</para>
+</listitem><listitem><para><bold>主题角色</bold> - 81 个语义颜色角色 + 六套调色板（雾蓝/樱）+ 用户主题 JSON + 按终端背景自动明暗</para>
+</listitem><listitem><para><bold>动效原语</bold> - 共享帧时钟、扫光（shimmer）、平滑揭示（reveal）、旋转动画帧集</para>
+</listitem><listitem><para><bold>富文本</bold> - Markdown 表格/引用悬挂缩进/链接 OSC-8/图片占位、流式增量渲染、<computeroutput>$…$</computeroutput> 与 <computeroutput>$$…$$</computeroutput> 数学公式</para>
+</listitem><listitem><para><bold>语法高亮</bold> - 20 种语言的表驱动高亮，代码块按语言自动着色</para>
+</listitem><listitem><para><bold>LaTeX</bold> - TeX 子集排版为多行 Unicode（分数/根式/上下标/矩阵/cases/大运算符上下限）</para>
+</listitem><listitem><para><bold>Mermaid</bold> - flowchart / sequence / state / class / ER / gitGraph / pie / mindmap / timeline / gantt / journey / quadrant / requirement 子集渲染为框线字符图，Markdown 围栏自动接入</para>
+</listitem><listitem><para><bold>终端协议</bold> - 终端画像探测、OSC 11 背景查询、通知（OSC 9/777/99/BEL）、光标形状、焦点事件、Kitty 键盘开关</para>
+</listitem><listitem><para><bold>图像协议</bold> - PNG 解码（8 位 RGB/RGBA）与 Kitty / iTerm2 / Sixel 编码</para>
+</listitem><listitem><para><bold>键盘与焦点</bold> - Kitty <computeroutput>CSI-u</computeroutput> 与 modifyOtherKeys 解析（含按下/重复/释放）、窗口焦点事件、根组件按键预览</para>
+</listitem><listitem><para><bold>选区跟随</bold> - 拖选即复制、滚动后选区平移、<computeroutput>selection_text()</computeroutput> 取文本</para>
 </listitem><listitem><para><bold><computeroutput>state&lt;T&gt;</computeroutput></bold> - 响应式状态管理，写操作自动脏标记 + strand 合并调度重渲染</para>
-</listitem><listitem><para><bold><computeroutput>component_base</computeroutput> / <computeroutput>component&lt;P&gt;</computeroutput></bold> - 组件基类，焦点管理、上下文注入（<computeroutput>provide_context</computeroutput>/<computeroutput>context</computeroutput>，沿父链查找）、响应式状态工厂</para>
-</listitem><listitem><para><bold><computeroutput>animator</computeroutput> / <computeroutput>easing</computeroutput></bold> - 属性动画器 + 缓动函数</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md31">
+<sect2 id="index_1autotoc_md36">
 <title>🧬 类型与特性 (TypeInfo)</title><para><itemizedlist>
 <listitem><para><bold>类型萃取</bold> - 完备的编译期类型判断</para>
 </listitem><listitem><para><bold>概念约束</bold> - 概念集支持</para>
@@ -540,7 +852,7 @@
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md32">
+<sect2 id="index_1autotoc_md37">
 <title>💾 内存管理 (Memory)</title><para><itemizedlist>
 <listitem><para><bold><computeroutput>shared_ptr</computeroutput>、<computeroutput>unique_ptr</computeroutput>、<computeroutput>weak_ptr</computeroutput></bold> - 智能指针结构</para>
 </listitem><listitem><para><bold><computeroutput>atomic&lt;shared_ptr/weak_ptr&gt;</computeroutput></bold> - 原子智能指针无锁操作</para>
@@ -549,71 +861,88 @@
 </listitem><listitem><para><bold>构造/析构工具</bold> - 对象生命周期管理</para>
 </listitem><listitem><para><bold><computeroutput>trace_allocator</computeroutput> ** - 调试用内存监控</bold></para>
 </listitem><listitem><para><bold>**<computeroutput>standard_allocator</computeroutput></bold> - 基于编译器特性的策略特化分配器</para>
+</listitem><listitem><para><bold><computeroutput>memory_pool</computeroutput> / <computeroutput>pool_allocator</computeroutput></bold> - 高性能内存池：零块头 span + 尺寸类 + 线程本地缓存，大对象直接映射操作系统内存，性能测试详见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/benchmark/memory/PERFORMANCE.md">内存池性能测试记录</ulink></para>
+</listitem><listitem><para><bold><computeroutput>byte_reader</computeroutput> / <computeroutput>byte_writer</computeroutput></bold> - 对称的字节读写，带边界检查、端序转换、字节视图与位级缓冲</para>
 </listitem></itemizedlist>
 </para>
+<sect3 id="index_1autotoc_md38">
+<title>分配器模型</title><para><itemizedlist>
+<listitem><para>库容器（<computeroutput>basic_string</computeroutput>、<computeroutput>vector</computeroutput> 等）默认经 C 运行时分配：<computeroutput>standard_allocator</computeroutput> 不会自行路由到内存池</para>
+</listitem><listitem><para>需要内存池时按容器显式使用 <computeroutput>pool_allocator</computeroutput>，它是内存池唯一的分配器入口</para>
+</listitem><listitem><para>显式打开 <computeroutput>NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE</computeroutput> 并让每个会跨模块传递所有权的 C++ 模块链接 <computeroutput>NexusForceMemoryPoolOverrideStatic</computeroutput> 以使全进程使用全局内存池；此时默认分配器经被覆盖的全局 <computeroutput>operator new</computeroutput> / <computeroutput>delete</computeroutput> 进入内存池</para>
+</listitem></itemizedlist>
+</para>
+</sect3>
 </sect2>
-<sect2 id="index_1autotoc_md33">
+<sect2 id="index_1autotoc_md39">
 <title>📦 压缩 (Compress)</title><para><itemizedlist>
-<listitem><para><bold>lz4 压缩</bold> - <computeroutput>lz4_compressor</computeroutput> 高速数据压缩/解压</para>
+<listitem><para><bold>lz4 压缩</bold> - <computeroutput><ref refid="classlz4__compressor" kindref="compound">lz4_compressor</ref></computeroutput> 高速数据压缩/解压</para>
 </listitem><listitem><para><bold>zlib 压缩</bold> - <computeroutput>zlib_compressor</computeroutput> 多策略通用数据压缩/解压</para>
+</listitem><listitem><para><bold>Brotli 压缩</bold> - HTTP <computeroutput>compress_filter</computeroutput> 通过 vcpkg Brotli 支持 <computeroutput>br</computeroutput>，并提供 gzip/deflate 回退</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md34">
+<sect2 id="index_1autotoc_md40">
 <title>🔌 插件系统 (Plugin)</title><para><itemizedlist>
 <listitem><para><bold>动态插件管理</bold> - <computeroutput>plugin_manager</computeroutput> 运行时加载卸载插件</para>
 </listitem><listitem><para><bold>插件接口</bold> - 标准化插件开发</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md35">
+<sect2 id="index_1autotoc_md41">
 <title>❗ 异常处理 (Exception)</title><para><itemizedlist>
 <listitem><para><bold>异常指针</bold> - <computeroutput>exception_ptr</computeroutput> 跨线程异常传递</para>
 </listitem><listitem><para><bold>终止处理</bold> - 多状态程序终止方式与对应回调</para>
 </listitem><listitem><para><bold>异常/错误码系统</bold> - 自定义的异常与错误码体系</para>
 </listitem><listitem><para><bold>断点处理</bold> - 调试断点触发与处理</para>
+</listitem><listitem><para><bold>崩溃转储</bold> - <computeroutput>crash_dump</computeroutput> 崩溃捕获：Windows 写 minidump（&lt;tt&gt;.dmp</para>
 </listitem></itemizedlist>
-</para>
+），Linux / FreeBSD x86-64 与 AArch64 写 ELF core（&lt;tt&gt;.core）</para>
 </sect2>
-<sect2 id="index_1autotoc_md36">
+<sect2 id="index_1autotoc_md42">
 <title>📐 算法库 (Algorithm)</title><para><itemizedlist>
 <listitem><para><bold>标准算法</bold> - 基于迭代器系统的范围迭代算法</para>
 </listitem><listitem><para><bold>并行算法</bold> - 并行执行策略</para>
 </listitem><listitem><para><bold>数值算法</bold> - 数值计算与累加</para>
 </listitem><listitem><para><bold>堆算法</bold> - 堆操作与优先级队列</para>
 </listitem><listitem><para><bold>范围操作</bold> - ranges 支持</para>
+</listitem><listitem><para><bold>链式查询 (C++20)</bold> - 由 <computeroutput>ranges::from(container)</computeroutput> 构造 LINQ / Stream 风格惰性链，例如 <computeroutput>ranges::from(container).filter(...).transform(...).take(...).to_vector()</computeroutput>，示例见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/examples/iterator/query_example.cpp">链式查询示例</ulink></para>
 </listitem><listitem><para><bold>哈希算法</bold> - 多种哈希函数实现</para>
 </listitem></itemizedlist>
 </para>
 </sect2>
-<sect2 id="index_1autotoc_md37">
+<sect2 id="index_1autotoc_md43">
 <title>📊 数学库 (Math)</title><para><itemizedlist>
 <listitem><para><bold>数学常量</bold> - 常用数学常数</para>
 </listitem><listitem><para><bold>数学函数</bold> - 超越函数与数值计算</para>
-</listitem><listitem><para><bold>随机数生成</bold> - LC、梅森旋转、硬件噪声算法 <computeroutput>random_lcd</computeroutput> / <computeroutput>random_mt</computeroutput> / <computeroutput>secret</computeroutput></para>
+</listitem><listitem><para><bold>随机数生成</bold> - LC、梅森旋转、PCG、异或移位旋转、位宽适配与硬件噪声算法</para>
+</listitem><listitem><para><bold>随机数分布</bold> - 均匀、伯努利、正态、指数、对数均匀与泊松分布，引擎符合标准库 UniformRandomBitGenerator 概念</para>
 </listitem><listitem><para><bold>128位数学计算</bold> - 128位有符号/无符号数值操作 <computeroutput>int128_t</computeroutput> / <computeroutput>uint128_t</computeroutput></para>
 </listitem></itemizedlist>
 </para>
+<para><blockquote><para>AI Agent 请阅读 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/docs/ai/README.md">AI Agent 文档</ulink> 获取快速索引并分析 NexusForce 组件的方案 </para>
+</blockquote></para>
 <para><hruler/>
 </para>
 </sect2>
 </sect1>
-<sect1 id="index_1autotoc_md39">
+<sect1 id="index_1autotoc_md45">
 <title>❓ 常见问题</title><para>关于 NexusForce 的定位、设计理念、功能选型等，参见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/Q%26A.md">Q&amp;A</ulink>。</para>
 <para><hruler/>
 </para>
 </sect1>
-<sect1 id="index_1autotoc_md41">
-<title>⚖️ 协议</title><para>本项目基于 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/LICENSE">MIT 开源协议</ulink> 发布。</para>
+<sect1 id="index_1autotoc_md47">
+<title>⚖️ 协议</title><para>本项目基于 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/LICENSE">MIT + NO CLAUDE 许可协议（MITNC-1.0）</ulink> 发布。</para>
+<para>本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</ulink>。 分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。</para>
 <para><hruler/>
 </para>
 </sect1>
-<sect1 id="index_1autotoc_md43">
+<sect1 id="index_1autotoc_md49">
 <title>📝 更新日志</title><para>详细更新记录参见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/CHANGELOG.md">CHANGELOG</ulink>。</para>
 <para><hruler/>
 </para>
 </sect1>
-<sect1 id="index_1autotoc_md45">
+<sect1 id="index_1autotoc_md51">
 <title>👥 贡献者</title><para>感谢所有为本项目做出贡献的开发者！参见 <ulink url="https://github.com/aurora250/NexusForce/blob/dev/CONTRIBUTORS.md">CONTRIBUTORS</ulink>。</para>
 <para><hruler/>
  </para>

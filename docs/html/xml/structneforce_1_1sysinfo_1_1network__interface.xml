@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1sysinfo_1_1network__interface" kind="struct" language="C++" prot="public">
     <compoundname>neforce::sysinfo::network_interface</compoundname>
     <includes refid="sysinfo_8hpp" local="no">sysinfo.hpp</includes>
@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="156" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="156" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="317" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="317" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a9c6450e72f83be82f0a8411d4094ed0f" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -26,13 +26,13 @@
         <name>address</name>
         <qualifiedname>neforce::sysinfo::network_interface::address</qualifiedname>
         <briefdescription>
-<para>IP 地址 </para>
+<para>首选单播 IP 地址 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="157" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="157" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="318" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="318" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a542b4054a29c080c2e313bc06277c600" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -41,13 +41,13 @@
         <name>netmask</name>
         <qualifiedname>neforce::sysinfo::network_interface::netmask</qualifiedname>
         <briefdescription>
-<para>子网掩码 </para>
+<para>该地址的子网掩码，IPv6 下为空 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="158" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="158" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="319" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="319" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1ae759042abecfa5eac6744a6b60bf8cfe" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -56,13 +56,208 @@
         <name>mac</name>
         <qualifiedname>neforce::sysinfo::network_interface::mac</qualifiedname>
         <briefdescription>
-<para>MAC 地址（格式 xx:xx:xx:xx:xx:xx） </para>
+<para>MAC 地址，无法获取时为空 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="159" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="159" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="320" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="320" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1acd986e164371061229967e55465a3c23" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::sysinfo::network_interface::operstate</definition>
+        <argsstring></argsstring>
+        <name>operstate</name>
+        <qualifiedname>neforce::sysinfo::network_interface::operstate</qualifiedname>
+        <briefdescription>
+<para>运行状态（&quot;up&quot;/&quot;down&quot;/&quot;unknown&quot; 等） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="321" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="321" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a10cfe693e2a308e512e34788e670bc8b" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::sysinfo::network_interface::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>neforce::sysinfo::network_interface::index</qualifiedname>
+        <briefdescription>
+<para>接口索引 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="322" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="322" bodyend="322"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a672022952dd9561dc73e303397f7d91e" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::sysinfo::network_interface::prefix_length</definition>
+        <argsstring></argsstring>
+        <name>prefix_length</name>
+        <qualifiedname>neforce::sysinfo::network_interface::prefix_length</qualifiedname>
+        <briefdescription>
+<para>首选地址的前缀长度 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="323" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="323" bodyend="323"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a01b7f7de91c245af1dd2243e8e313d90" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::mtu</definition>
+        <argsstring></argsstring>
+        <name>mtu</name>
+        <qualifiedname>neforce::sysinfo::network_interface::mtu</qualifiedname>
+        <briefdescription>
+<para>MTU（字节），无法获取时为 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="324" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="324" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1ae6bd1331d45a09ea45151b1264b1b58c" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::speed_bps</definition>
+        <argsstring></argsstring>
+        <name>speed_bps</name>
+        <qualifiedname>neforce::sysinfo::network_interface::speed_bps</qualifiedname>
+        <briefdescription>
+<para>链路速率（bit/s），无法获取时为 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="325" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="325" bodyend="325"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1acc2aef5232af7e531b6a1151f56d1826" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::rx_bytes</definition>
+        <argsstring></argsstring>
+        <name>rx_bytes</name>
+        <qualifiedname>neforce::sysinfo::network_interface::rx_bytes</qualifiedname>
+        <briefdescription>
+<para>累计接收字节 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="326" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="326" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a1274baaa88db08b7878843b1e469483a" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::tx_bytes</definition>
+        <argsstring></argsstring>
+        <name>tx_bytes</name>
+        <qualifiedname>neforce::sysinfo::network_interface::tx_bytes</qualifiedname>
+        <briefdescription>
+<para>累计发送字节 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="327" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="327" bodyend="327"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a1bb677599906620f8f38c9cdb240c086" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::rx_packets</definition>
+        <argsstring></argsstring>
+        <name>rx_packets</name>
+        <qualifiedname>neforce::sysinfo::network_interface::rx_packets</qualifiedname>
+        <briefdescription>
+<para>累计接收包 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="328" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="328" bodyend="328"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1ad13c1bff0cb5f3fb8accfa2432b09c43" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::tx_packets</definition>
+        <argsstring></argsstring>
+        <name>tx_packets</name>
+        <qualifiedname>neforce::sysinfo::network_interface::tx_packets</qualifiedname>
+        <briefdescription>
+<para>累计发送包 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="329" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="329" bodyend="329"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a9c13322faaded5f75cccbe7e045e0611" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::rx_errors</definition>
+        <argsstring></argsstring>
+        <name>rx_errors</name>
+        <qualifiedname>neforce::sysinfo::network_interface::rx_errors</qualifiedname>
+        <briefdescription>
+<para>接收错误数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="330" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="330" bodyend="330"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a25493dc34803aac4a97fb685ef06552d" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::tx_errors</definition>
+        <argsstring></argsstring>
+        <name>tx_errors</name>
+        <qualifiedname>neforce::sysinfo::network_interface::tx_errors</qualifiedname>
+        <briefdescription>
+<para>发送错误数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="331" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="331" bodyend="331"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1aa502c6b6c07490632972b6bb4d22341b" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::rx_dropped</definition>
+        <argsstring></argsstring>
+        <name>rx_dropped</name>
+        <qualifiedname>neforce::sysinfo::network_interface::rx_dropped</qualifiedname>
+        <briefdescription>
+<para>接收丢包数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="332" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="332" bodyend="332"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1acaa5d307addfe8285c85ac867b929c67" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::sysinfo::network_interface::tx_dropped</definition>
+        <argsstring></argsstring>
+        <name>tx_dropped</name>
+        <qualifiedname>neforce::sysinfo::network_interface::tx_dropped</qualifiedname>
+        <briefdescription>
+<para>发送丢包数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="333" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="333" bodyend="333"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1ae8d45a7da58955e50bc8dad4b0d2b37e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -70,7 +265,6 @@
         <argsstring></argsstring>
         <name>is_up</name>
         <qualifiedname>neforce::sysinfo::network_interface::is_up</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>接口是否启用 </para>
         </briefdescription>
@@ -78,7 +272,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="160" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="160" bodyend="160"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="334" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="334" bodyend="334"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1sysinfo_1_1network__interface_1a4115ce7c62ff768d1b993fd183595c8f" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::sysinfo::network_interface::is_loopback</definition>
+        <argsstring></argsstring>
+        <name>is_loopback</name>
+        <qualifiedname>neforce::sysinfo::network_interface::is_loopback</qualifiedname>
+        <briefdescription>
+<para>是否为回环接口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="335" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="335" bodyend="335"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -117,16 +326,31 @@
           <edgelabel>mac</edgelabel>
           <edgelabel>name</edgelabel>
           <edgelabel>netmask</edgelabel>
+          <edgelabel>operstate</edgelabel>
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="155" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="155" bodyend="161"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" line="316" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/sysinfo.hpp" bodystart="316" bodyend="336"/>
     <listofallmembers>
       <member refid="structneforce_1_1sysinfo_1_1network__interface_1a9c6450e72f83be82f0a8411d4094ed0f" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>address</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a10cfe693e2a308e512e34788e670bc8b" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>index</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a4115ce7c62ff768d1b993fd183595c8f" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>is_loopback</name></member>
       <member refid="structneforce_1_1sysinfo_1_1network__interface_1ae8d45a7da58955e50bc8dad4b0d2b37e" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>is_up</name></member>
       <member refid="structneforce_1_1sysinfo_1_1network__interface_1ae759042abecfa5eac6744a6b60bf8cfe" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>mac</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a01b7f7de91c245af1dd2243e8e313d90" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>mtu</name></member>
       <member refid="structneforce_1_1sysinfo_1_1network__interface_1a0158c2d2aa1d2c17811519713f00837c" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>name</name></member>
       <member refid="structneforce_1_1sysinfo_1_1network__interface_1a542b4054a29c080c2e313bc06277c600" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>netmask</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1acd986e164371061229967e55465a3c23" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>operstate</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a672022952dd9561dc73e303397f7d91e" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>prefix_length</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1acc2aef5232af7e531b6a1151f56d1826" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>rx_bytes</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1aa502c6b6c07490632972b6bb4d22341b" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>rx_dropped</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a9c13322faaded5f75cccbe7e045e0611" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>rx_errors</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a1bb677599906620f8f38c9cdb240c086" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>rx_packets</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1ae6bd1331d45a09ea45151b1264b1b58c" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>speed_bps</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a1274baaa88db08b7878843b1e469483a" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>tx_bytes</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1acaa5d307addfe8285c85ac867b929c67" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>tx_dropped</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1a25493dc34803aac4a97fb685ef06552d" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>tx_errors</name></member>
+      <member refid="structneforce_1_1sysinfo_1_1network__interface_1ad13c1bff0cb5f3fb8accfa2432b09c43" prot="public" virt="non-virtual"><scope>neforce::sysinfo::network_interface</scope><name>tx_packets</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -1,0 +1,430 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1random__pcg64" kind="class" language="C++" prot="public">
+    <compoundname>neforce::random_pcg64</compoundname>
+    <basecompoundref refid="classneforce_1_1random__engine" prot="public" virt="non-virtual">neforce::random_engine&lt; random_pcg64 &gt;</basecompoundref>
+    <includes refid="pcg_8hpp" local="no">pcg.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1random__pcg64_1ae6320a427ec9016920dcc2da955d9601" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::random_pcg64::result_type = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>result_type</name>
+        <qualifiedname>neforce::random_pcg64::result_type</qualifiedname>
+        <briefdescription>
+<para>结果类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="98" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::random_pcg64::seed_type = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>seed_type</name>
+        <qualifiedname>neforce::random_pcg64::seed_type</qualifiedname>
+        <briefdescription>
+<para>种子类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="99" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1random__pcg64_1acc2e5606f437757bcc9ee29c3d7b3639" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class random_engine</definition>
+        <argsstring></argsstring>
+        <name>random_engine</name>
+        <qualifiedname>neforce::random_pcg64::random_engine</qualifiedname>
+        <param>
+          <type>random_engine</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="103" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1adf5d5578ebec7418394d55c23706db12" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::multiplier_hi</definition>
+        <argsstring></argsstring>
+        <name>multiplier_hi</name>
+        <qualifiedname>neforce::random_pcg64::multiplier_hi</qualifiedname>
+        <briefdescription>
+<para>128 位乘数高位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="105" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1a72075f521f2fca198ad8108cb0eda6a8" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::multiplier_lo</definition>
+        <argsstring></argsstring>
+        <name>multiplier_lo</name>
+        <qualifiedname>neforce::random_pcg64::multiplier_lo</qualifiedname>
+        <briefdescription>
+<para>128 位乘数低位= </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="106" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1a5e87252de1db4af1ddb89f9672963212" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::state_hi_</definition>
+        <argsstring></argsstring>
+        <name>state_hi_</name>
+        <qualifiedname>neforce::random_pcg64::state_hi_</qualifiedname>
+        <briefdescription>
+<para>状态高位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="108" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1a3089790a9b980bb97d2fbccd8a094928" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::state_lo_</definition>
+        <argsstring></argsstring>
+        <name>state_lo_</name>
+        <qualifiedname>neforce::random_pcg64::state_lo_</qualifiedname>
+        <briefdescription>
+<para>状态低位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="109" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1aa859391886249d8eb74b43f7b92c2a80" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::increment_hi_</definition>
+        <argsstring></argsstring>
+        <name>increment_hi_</name>
+        <qualifiedname>neforce::random_pcg64::increment_hi_</qualifiedname>
+        <briefdescription>
+<para>增量高位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="110" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1random__pcg64_1abdc08910265707d9831818351ae3bdb9" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+        <definition>seed_type neforce::random_pcg64::increment_lo_</definition>
+        <argsstring></argsstring>
+        <name>increment_lo_</name>
+        <qualifiedname>neforce::random_pcg64::increment_lo_</qualifiedname>
+        <briefdescription>
+<para>增量低位（奇数） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="111" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1aa4a09c07be22b74ef7b5ee2e7e4ea1e0" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static constexpr size_t neforce::random_pcg64::word_bits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>word_bits</name>
+        <qualifiedname>neforce::random_pcg64::word_bits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="113" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="113" bodyend="113"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1a62ef40ea80a8cfd6e8fae152c8730b1a" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::random_pcg64::step</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>step</name>
+        <qualifiedname>neforce::random_pcg64::step</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="115" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="115" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1aa9bcb701734213daf8b12ba85d4be388" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1random__pcg64_1ae6320a427ec9016920dcc2da955d9601" kindref="member">result_type</ref></type>
+        <definition>result_type neforce::random_pcg64::generate_word</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>generate_word</name>
+        <qualifiedname>neforce::random_pcg64::generate_word</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="125" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="125" bodyend="131"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1ae44c45932001002981eb09b501201965" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::random_pcg64::random_pcg64</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>random_pcg64</name>
+        <qualifiedname>neforce::random_pcg64::random_pcg64</qualifiedname>
+        <briefdescription>
+<para>默认构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="137" column="5"/>
+        <referencedby refid="classneforce_1_1random__pcg64_1a13c23e9fbef72d9b22e725ee46bf7591">random_pcg64</referencedby>
+        <referencedby refid="classneforce_1_1random__pcg64_1aad69e08a9f77ebfc2da58d11fc4fcaeb">random_pcg64</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1a13c23e9fbef72d9b22e725ee46bf7591" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::random_pcg64::random_pcg64</definition>
+        <argsstring>(seed_type seed) noexcept</argsstring>
+        <name>random_pcg64</name>
+        <qualifiedname>neforce::random_pcg64::random_pcg64</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>带种子构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初始种子值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="143" column="14"/>
+        <references refid="classneforce_1_1random__pcg64_1ae44c45932001002981eb09b501201965">random_pcg64</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1aad69e08a9f77ebfc2da58d11fc4fcaeb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::random_pcg64::random_pcg64</definition>
+        <argsstring>(seed_type seed, seed_type stream) noexcept</argsstring>
+        <name>random_pcg64</name>
+        <qualifiedname>neforce::random_pcg64::random_pcg64</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+<para>带种子和流构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>初始种子值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流标识，不同流之间序列相互独立 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="150" column="5"/>
+        <references refid="classneforce_1_1random__pcg64_1ae44c45932001002981eb09b501201965">random_pcg64</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1a4fbf1baa489ff3600bd46e1c02b87ca8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::random_pcg64::set_seed</definition>
+        <argsstring>(seed_type seed) noexcept</argsstring>
+        <name>set_seed</name>
+        <qualifiedname>neforce::random_pcg64::set_seed</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>设置随机数种子 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新种子值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="156" column="10"/>
+        <references refid="classneforce_1_1random__pcg64_1a4fbf1baa489ff3600bd46e1c02b87ca8">set_seed</references>
+        <referencedby refid="classneforce_1_1random__pcg64_1a4fbf1baa489ff3600bd46e1c02b87ca8">set_seed</referencedby>
+        <referencedby refid="classneforce_1_1random__pcg64_1a4a471c58e1e18badfb6ff1c51ba72c47">set_seed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1random__pcg64_1a4a471c58e1e18badfb6ff1c51ba72c47" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::random_pcg64::set_seed</definition>
+        <argsstring>(seed_type seed, seed_type stream) noexcept</argsstring>
+        <name>set_seed</name>
+        <qualifiedname>neforce::random_pcg64::set_seed</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" kindref="member">seed_type</ref></type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+<para>设置随机数种子和流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新种子值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流标识，不同流之间序列相互独立 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="163" column="10"/>
+        <references refid="classneforce_1_1random__pcg64_1a4fbf1baa489ff3600bd46e1c02b87ca8">set_seed</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>PCG 系列 64 位随机数生成器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>采用 PCG XSL-RR 128/64 算法：128 位线性同余状态配合异或移位循环输出函数，周期为 2^128， 适合大规模蒙特卡洛等需要超长周期与高维均匀性的场景。</para>
+<para><simplesect kind="note"><para>同一 seed 配合不同 stream 会得到相互独立的随机序列，可用于多线程并行 </para>
+</simplesect>
+<simplesect kind="warning"><para>该生成器不具备密码学安全性 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_pcg64 &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_pcg64</label>
+        <link refid="classneforce_1_1random__pcg64"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_pcg64 &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_pcg64</label>
+        <link refid="classneforce_1_1random__pcg64"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" line="96" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/pcg.hpp" bodystart="96" bodyend="164"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1random__engine_1acda16235d5e0feb9be9d092329cc9dcc" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>discard</name></member>
+      <member refid="classneforce_1_1random__pcg64_1aa9bcb701734213daf8b12ba85d4be388" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>generate_word</name></member>
+      <member refid="classneforce_1_1random__pcg64_1aa859391886249d8eb74b43f7b92c2a80" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>increment_hi_</name></member>
+      <member refid="classneforce_1_1random__pcg64_1abdc08910265707d9831818351ae3bdb9" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>increment_lo_</name></member>
+      <member refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>max</name></member>
+      <member refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>min</name></member>
+      <member refid="classneforce_1_1random__pcg64_1adf5d5578ebec7418394d55c23706db12" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>multiplier_hi</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a72075f521f2fca198ad8108cb0eda6a8" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>multiplier_lo</name></member>
+      <member refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1ad0970a0490a33eb958e5169476a19a32" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>operator()</name></member>
+      <member refid="classneforce_1_1random__pcg64_1ae44c45932001002981eb09b501201965" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>random_pcg64</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a13c23e9fbef72d9b22e725ee46bf7591" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>random_pcg64</name></member>
+      <member refid="classneforce_1_1random__pcg64_1aad69e08a9f77ebfc2da58d11fc4fcaeb" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>random_pcg64</name></member>
+      <member refid="classneforce_1_1random__pcg64_1ae6320a427ec9016920dcc2da955d9601" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>result_type</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a6c57e6d810e67d9e58f75ab18dd5bb87" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>seed_type</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a4fbf1baa489ff3600bd46e1c02b87ca8" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>set_seed</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a4a471c58e1e18badfb6ff1c51ba72c47" prot="public" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>set_seed</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a5e87252de1db4af1ddb89f9672963212" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>state_hi_</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a3089790a9b980bb97d2fbccd8a094928" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>state_lo_</name></member>
+      <member refid="classneforce_1_1random__pcg64_1a62ef40ea80a8cfd6e8fae152c8730b1a" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>step</name></member>
+      <member refid="classneforce_1_1random__pcg64_1aa4a09c07be22b74ef7b5ee2e7e4ea1e0" prot="private" virt="non-virtual"><scope>neforce::random_pcg64</scope><name>word_bits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

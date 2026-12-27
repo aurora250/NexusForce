@@ -5,8 +5,8 @@ using namespace neforce;
 TEST(ThreadPoolTimerScheduler, AddTaskAndExecute) {
     promise<void> done;
     thread_pool::timer_scheduler sched;
-    sched.add_task(steady_clock::now() + 10_ms, [&] { done.set_value(); });
-    EXPECT_EQ(done.get_future().wait_for(500_ms), future_status::ready);
+    sched.add_task(steady_clock::now() + milliseconds{10}, [&] { done.set_value(); });
+    EXPECT_EQ(done.get_future().wait_for(milliseconds{500}), future_status::ready);
 }
 
 TEST(ThreadPoolTimerScheduler, AddMultipleTasksExecuteInOrder) {
@@ -662,18 +662,18 @@ TEST(ThreadPool, CachedModeScalesWithBacklog) {
 
 TEST(ThreadPool, WarmupWindowConfiguration) {
     thread_pool pool;
-    EXPECT_EQ(pool.warmup_window(), 200);
+    EXPECT_EQ(pool.warmup_window().count(), 200);
 
     EXPECT_TRUE(pool.set_warmup_window(0));
-    EXPECT_EQ(pool.warmup_window(), 0);
+    EXPECT_EQ(pool.warmup_window().count(), 0);
     EXPECT_TRUE(pool.set_warmup_window(-10));
-    EXPECT_EQ(pool.warmup_window(), 0);
+    EXPECT_EQ(pool.warmup_window().count(), 0);
     EXPECT_TRUE(pool.set_warmup_window(500));
-    EXPECT_EQ(pool.warmup_window(), 500);
+    EXPECT_EQ(pool.warmup_window().count(), 500);
 
     pool.start(2);
     EXPECT_FALSE(pool.set_warmup_window(100));
-    EXPECT_EQ(pool.warmup_window(), 500);
+    EXPECT_EQ(pool.warmup_window().count(), 500);
     pool.stop();
 }
 

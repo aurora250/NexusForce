@@ -14,8 +14,8 @@ namespace {
     constexpr charset comment_chars = charset::from_chars("#;", 2);
     constexpr charset list_separators = charset::from_chars(",; \t\r\n", 6);
 
-    constexpr uint32_t min_timeout_seconds = 1;
-    constexpr uint32_t max_timeout_seconds = 30;
+    constexpr seconds min_timeout = 1;
+    constexpr seconds max_timeout = 30;
     constexpr uint32_t max_attempts = 5;
     constexpr uint32_t max_ndots = 15;
 
@@ -195,8 +195,8 @@ namespace {
             }
         } else if (name == "timeout") {
             if (parse_unsigned(value_view.trim(), number)) {
-                number = max(number, min_timeout_seconds);
-                number = min(number, max_timeout_seconds);
+                number = max<uint32_t>(number, min_timeout.count());
+                number = min<uint32_t>(number, max_timeout.count());
                 cfg.timeout = milliseconds{static_cast<int64_t>(number) * 1000};
             }
         } else if (name == "attempts") {

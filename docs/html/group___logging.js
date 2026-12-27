@@ -1,42 +1,64 @@
 var group___logging =
 [
     [ "neforce::file_sink", "classneforce_1_1file__sink.html", [
-      [ "file_sink", "classneforce_1_1file__sink.html#ac55418b0c0973e03bc64a0db7516663b", null ],
+      [ "file_sink", "classneforce_1_1file__sink.html#a4b94efb7a85f95a7a4489f4e528b1e87", null ],
       [ "flush", "classneforce_1_1file__sink.html#a14888eff02c12e08ef8fbac34bac6475", null ],
+      [ "is_thread_safe", "classneforce_1_1file__sink.html#a53d045f341678b5e09570e09444ce30b", null ],
       [ "log", "classneforce_1_1file__sink.html#a8e270409f9b5d112a9c4fd36ce1feffd", null ]
     ] ],
     [ "neforce::mdc", "classneforce_1_1mdc.html", null ],
+    [ "neforce::source_location_storage", "structneforce_1_1source__location__storage.html", [
+      [ "file", "structneforce_1_1source__location__storage.html#a59d792bd4c9930e4445bd10ec9fe5f16", null ],
+      [ "func", "structneforce_1_1source__location__storage.html#aa7bdeab84deb4235be0a25de696bdf74", null ]
+    ] ],
     [ "neforce::log_event", "structneforce_1_1log__event.html", [
-      [ "context", "structneforce_1_1log__event.html#a5b61792963db2ec8f60e54672c6fc1ca", null ],
+      [ "context", "structneforce_1_1log__event.html#af1d4ad10b92e181561bfd81b84d36ec7", null ],
       [ "dt", "structneforce_1_1log__event.html#ac0caf595a1ab874ab008a7411523c065", null ],
       [ "level", "structneforce_1_1log__event.html#a6fc71a9ab6d73ea7edc9dfbd3552420d", null ],
       [ "loc", "structneforce_1_1log__event.html#a0bb77a3f831060f26027f8671d9187cc", null ],
+      [ "location_storage", "structneforce_1_1log__event.html#a1fa55b3a9323509bb8dff9ac0df4f348", null ],
       [ "logger_name", "structneforce_1_1log__event.html#a823af509c9207216cd20f8a3d436eb57", null ],
       [ "message", "structneforce_1_1log__event.html#abaeea5338ba76d82d5c1ce7eeb7549be", null ],
       [ "thread_id", "structneforce_1_1log__event.html#ab059bb9c0439404439d3023e6fc581e2", null ]
     ] ],
     [ "neforce::log_formatter", "classneforce_1_1log__formatter.html", [
       [ "log_formatter", "classneforce_1_1log__formatter.html#a59aa84cb6fd30cdbf6f3eb88a2520308", null ],
-      [ "format", "classneforce_1_1log__formatter.html#aeafc5915786bc3710283a72e8b22d7f2", null ]
+      [ "format", "classneforce_1_1log__formatter.html#a5025336ff4b8b61acaf39ee3a7c276d0", null ],
+      [ "format_to", "classneforce_1_1log__formatter.html#afc4d49bfe6931c61e0957fad960b92fe", null ]
     ] ],
     [ "neforce::log_sink", "classneforce_1_1log__sink.html", [
       [ "flush", "classneforce_1_1log__sink.html#ad75d03906fa55c216cd627aac8c73b65", null ],
+      [ "format_event", "classneforce_1_1log__sink.html#ab9a99f287458840ca482d5f5ad7c3fdd", null ],
+      [ "format_event_into", "classneforce_1_1log__sink.html#a267702fbb2fe1300d025ec60aa89306e", null ],
+      [ "is_fork_safe", "classneforce_1_1log__sink.html#a7e6dca536fdf016c5893b3125fbe79f2", null ],
+      [ "is_thread_safe", "classneforce_1_1log__sink.html#a696d164f81c15c8fcf84355338737b2a", null ],
       [ "log", "classneforce_1_1log__sink.html#a1d218dd0300f52850b79fac7bce68c2b", null ],
       [ "set_flush_interval", "classneforce_1_1log__sink.html#a38e0cb3009f5cb19d39dffb1d318ba04", null ],
       [ "set_formatter", "classneforce_1_1log__sink.html#af0b4935ff56015fe69ceb1a8fa5e95b3", null ],
       [ "should_auto_flush", "classneforce_1_1log__sink.html#a40f707cb6305b81f8bc526b3ab02513a", null ],
-      [ "flush_interval_ms_", "classneforce_1_1log__sink.html#a20202837f41ea67c95a482da70dcdf24", null ],
-      [ "formatter_", "classneforce_1_1log__sink.html#aa87bf6d5f55e3913491eb4f90ef54645", null ],
-      [ "last_flush_", "classneforce_1_1log__sink.html#a19e8a905a3619df08d8c0d4f447c3ddb", null ]
+      [ "current_formatter_", "classneforce_1_1log__sink.html#a4029a1729896a32ef031f998fabd744a", null ],
+      [ "flush_interval_ms_", "classneforce_1_1log__sink.html#a3eb771187d87ede4eacc863eba08ff9f", null ],
+      [ "formatter_", "classneforce_1_1log__sink.html#aa736837de7da620540378877dfeb0022", null ],
+      [ "formatter_mutex_", "classneforce_1_1log__sink.html#a58656c8a45ef3b121dbb73e25e5a80a2", null ],
+      [ "last_flush_", "classneforce_1_1log__sink.html#aa7b3dae3a7d90cbb4954865f538133b6", null ],
+      [ "retired_formatters_", "classneforce_1_1log__sink.html#a8f88e8c969751f552cb333f3574fdab7", null ]
     ] ],
     [ "neforce::console_sink", "classneforce_1_1console__sink.html", [
       [ "flush", "classneforce_1_1console__sink.html#a081522f092c5429036faa4b72dadd711", null ],
+      [ "is_thread_safe", "classneforce_1_1console__sink.html#af50891890192e6adf45b9977f4627333", null ],
       [ "log", "classneforce_1_1console__sink.html#aef5c912eb4fe0b0f07323685b8934dfc", null ]
     ] ],
     [ "neforce::syslog_sink", "classneforce_1_1syslog__sink.html", [
-      [ "syslog_sink", "classneforce_1_1syslog__sink.html#aa708a273997a49dff506f2520e2b9eef", null ],
+      [ "syslog_sink", "classneforce_1_1syslog__sink.html#aeb891cd400dbc47b8c5ea08661bb4e9d", null ],
       [ "flush", "classneforce_1_1syslog__sink.html#aa7ee711c390cf4bf44b7cc478c205a17", null ],
+      [ "is_thread_safe", "classneforce_1_1syslog__sink.html#a0d0f57edfa0a725abd6f3aea7c8262ba", null ],
       [ "log", "classneforce_1_1syslog__sink.html#ad26fc37a3f3e21caa33aa25f3c199628", null ]
+    ] ],
+    [ "neforce::logger_statistics", "structneforce_1_1logger__statistics.html", [
+      [ "accepted_events", "structneforce_1_1logger__statistics.html#a3debba48aed48c36bde21e57faf59a0e", null ],
+      [ "dropped_events", "structneforce_1_1logger__statistics.html#a48c3c5c9bd975a0c1131d11c80ac13c9", null ],
+      [ "filter_errors", "structneforce_1_1logger__statistics.html#a6e04d3470722b9c0ff9a40ba92bd4ae4", null ],
+      [ "sink_errors", "structneforce_1_1logger__statistics.html#ac5e038f8d752f7e2672510556a5047e4", null ]
     ] ],
     [ "neforce::logger", "classneforce_1_1logger.html", [
       [ "logger", "classneforce_1_1logger.html#a7c78bd721bc0c1d9e3fded433304b704", null ],
@@ -54,14 +76,17 @@ var group___logging =
       [ "info", "classneforce_1_1logger.html#af4bad028743ee60c859551147bc6351f", null ],
       [ "is_async", "classneforce_1_1logger.html#aef1de33e629444452c772c1575d202a8", null ],
       [ "level", "classneforce_1_1logger.html#a9b0b91555a373dc80e200cc2cbeaa6bb", null ],
+      [ "log", "classneforce_1_1logger.html#acca5dce7b573476d87f8c7695354a055", null ],
       [ "log", "classneforce_1_1logger.html#a8169e6e08c8a0de05db59c37b0682c16", null ],
+      [ "log_formatted", "classneforce_1_1logger.html#a71c85cf59afbf516d6859d1e94f6cf71", null ],
       [ "name", "classneforce_1_1logger.html#ad2c32e6ce2531a01198001bf9ec323ca", null ],
       [ "parent", "classneforce_1_1logger.html#aec5191bb161ad0ad4637e4d516d3e800", null ],
       [ "remove_context", "classneforce_1_1logger.html#a6d8a67952352c8140a6ac2a7632bb9de", null ],
       [ "set_auto_flush", "classneforce_1_1logger.html#a7ab5ece5ae210ab66caadaa5f0b20609", null ],
       [ "set_filter", "classneforce_1_1logger.html#aa204e73cf6f06d37cc2f3aded61c57ae", null ],
       [ "set_level", "classneforce_1_1logger.html#aa5380e8af1d871a8565de99daeacdb2f", null ],
-      [ "should_log", "classneforce_1_1logger.html#a736f977b8d0ee87e1cfdcb1a14c1ec1f", null ],
+      [ "should_log", "classneforce_1_1logger.html#aad84e03b07d477473f7545bc6585632f", null ],
+      [ "statistics", "classneforce_1_1logger.html#adbcfb422f97dceb24412a0761498ab01", null ],
       [ "trace", "classneforce_1_1logger.html#a0a39217354bc035b386d595706534ac9", null ],
       [ "warn", "classneforce_1_1logger.html#ae9e74422c4d9dc8e93cf3360305032d4", null ]
     ] ],
@@ -69,7 +94,8 @@ var group___logging =
       [ "default_logger", "classneforce_1_1logger__registry.html#ae2c8838898edc3c52539834ef540ea5f", null ],
       [ "flush_all", "classneforce_1_1logger__registry.html#ab6e18c0918ba7ac7d85b898762dd19d2", null ],
       [ "get_logger", "classneforce_1_1logger__registry.html#ad62c1e5e2d39a8adbdeaa5b1b9cc03cb", null ],
-      [ "root_logger", "classneforce_1_1logger__registry.html#ad9e3f6493c653434e120730f5834c875", null ]
+      [ "root_logger", "classneforce_1_1logger__registry.html#ad9e3f6493c653434e120730f5834c875", null ],
+      [ "shutdown", "classneforce_1_1logger__registry.html#a62f69ab45efc1a7b9220f70f07525a8a", null ]
     ] ],
     [ "NEFORCE_ACTIVE_LOG_LEVEL", "group___logging.html#ga64fa989f20a658de5373cb3a1161ae86", null ],
     [ "NEFORCE_GET_LOGGER", "group___logging.html#ga4903ba74c9a8264d6a58f866f9af6505", null ],
@@ -125,32 +151,47 @@ var group___logging =
       [ "neforce::log_level::FATAL", "group___logging.html#gga557cc9a846608949719d490774ea6daca19da7170bea36556dde582519795f3fc", null ],
       [ "neforce::log_level::OFF", "group___logging.html#gga557cc9a846608949719d490774ea6daca88559a0cfd8250c9d65970cc145c92d4", null ]
     ] ],
+    [ "neforce::log_placeholder_kind", "group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1", [
+      [ "neforce::log_placeholder_kind::literal", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1af0d674f1e0ed4292267f149c5983db02", null ],
+      [ "neforce::log_placeholder_kind::context", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a5c18ef72771564b7f43c497dc507aeab", null ],
+      [ "neforce::log_placeholder_kind::time", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a07cc694b9b3fc636710fa08b6922c42b", null ],
+      [ "neforce::log_placeholder_kind::level", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ac9e9a848920877e76685b2e4e76de38d", null ],
+      [ "neforce::log_placeholder_kind::file", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a8c7dd922ad47494fc02c388e12c00eac", null ],
+      [ "neforce::log_placeholder_kind::filepath", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6a2a431fe8b621037ea949531c28551d", null ],
+      [ "neforce::log_placeholder_kind::line", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a6438c669e0d0de98e6929c2cc0fac474", null ],
+      [ "neforce::log_placeholder_kind::func", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754", null ],
+      [ "neforce::log_placeholder_kind::thread", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2", null ],
+      [ "neforce::log_placeholder_kind::name", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1ab068931cc450442b63f5b3d276ea4297", null ],
+      [ "neforce::log_placeholder_kind::message", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3", null ],
+      [ "neforce::log_placeholder_kind::unknown", "group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1aad921d60486366258809553a3db49a4a", null ]
+    ] ],
     [ "neforce::overflow_policy", "group___logging.html#ga74035bba10d32b5f917afed3aac51aab", [
       [ "neforce::overflow_policy::block", "group___logging.html#gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278", null ],
       [ "neforce::overflow_policy::discard", "group___logging.html#gga74035bba10d32b5f917afed3aac51aaba70f68bb2f748b85de6526bfe236ea1e9", null ],
       [ "neforce::overflow_policy::overrun_oldest", "group___logging.html#gga74035bba10d32b5f917afed3aac51aaba6d09cc54ae10145444aa2f43fe46d9f2", null ]
     ] ],
     [ "neforce::syslog_facility", "group___logging.html#gae1f9af284e3c8dd57f067be57ac0b421", [
-      [ "neforce::syslog_facility::LOG_AUTH", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ac3c25247e1f58da6ac26e5b5b869dad0", null ],
-      [ "neforce::syslog_facility::LOG_CRON", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a467eba43a2c97950c5e001f37bb93b6c", null ],
-      [ "neforce::syslog_facility::LOG_DAEMON", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421adddfb02a9895273131d1c11a65bd87af", null ],
-      [ "neforce::syslog_facility::LOG_KERN", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a42f3669d41672b549ed5d14cb6c84950", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL0", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a41b5125d8b3fec34749034ccd2d4ee90", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL1", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a3608d8201becc662e6f4595be5a356b6", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL2", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1805631215f33f33822540c0d69c20d0", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL3", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421affe3767d931eb40746e269cf26e3f9a2", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL4", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a128040d81ea265c3e817f995ebd02909", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL5", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a2a2e6a7178198d71e1463d4f1ed8fd04", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL6", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ae6a3079952865c1f34e3ee684b01cbd4", null ],
-      [ "neforce::syslog_facility::LOG_LOCAL7", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a855809328e0cdc07b575ab3cb4b3023a", null ],
-      [ "neforce::syslog_facility::LOG_LPR", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a99680fbee9fe8fc0c6e3d0f9ea0732b6", null ],
-      [ "neforce::syslog_facility::LOG_MAIL", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9e67adb26f136e1cad33efc7712891d6", null ],
-      [ "neforce::syslog_facility::LOG_NEWS", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421aefc0221ca8b580d93db90f2a850d0e07", null ],
-      [ "neforce::syslog_facility::LOG_SYSLOG", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a5c7bd379a25f9fb8591ce63a5be5ee8c", null ],
-      [ "neforce::syslog_facility::LOG_USER", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a36489c5bd64137a0a97d8e0bbd19d351", null ],
-      [ "neforce::syslog_facility::LOG_UUCP", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a3f29e6ef6790b2e19a70a44e7afc1b64", null ]
+      [ "neforce::syslog_facility::auth", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421afa53b91ccc1b78668d5af58e1ed3a485", null ],
+      [ "neforce::syslog_facility::cron", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9d3bb895f22bf0afa958d68c2a58ded7", null ],
+      [ "neforce::syslog_facility::daemon", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1f15fcf5421eecd6ca1b61337c319495", null ],
+      [ "neforce::syslog_facility::kernel", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a50484c19f1afdaf3841a0d821ed393d2", null ],
+      [ "neforce::syslog_facility::local0", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a5383337459a9ea598578681bcb0480db", null ],
+      [ "neforce::syslog_facility::local1", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a0b38c3f207fab673809810d9e049414c", null ],
+      [ "neforce::syslog_facility::local2", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a35e9bee79b773c9023fe5f1df96624f0", null ],
+      [ "neforce::syslog_facility::local3", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ae1bc28e8f1beac9d97588c9447c48353", null ],
+      [ "neforce::syslog_facility::local4", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a9bd88603540bcee76ec0374a17bd6730", null ],
+      [ "neforce::syslog_facility::local5", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1274d108a43d042dccf76d44de99e186", null ],
+      [ "neforce::syslog_facility::local6", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a51ba87b7504c20a3ebbce00aacf4b5e1", null ],
+      [ "neforce::syslog_facility::local7", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a1830d14f102923840362ae13e7f7f937", null ],
+      [ "neforce::syslog_facility::lpr", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a6db6c23450f8f6dafe05759f08aa6a98", null ],
+      [ "neforce::syslog_facility::mail", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421ab83a886a5c437ccd9ac15473fd6f1788", null ],
+      [ "neforce::syslog_facility::news", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a508c75c8507a2ae5223dfd2faeb98122", null ],
+      [ "neforce::syslog_facility::syslog", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a098181024c2e968b16b5cf85107c1b7e", null ],
+      [ "neforce::syslog_facility::user", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421aee11cbb19052e40b07aac0ca060c23ee", null ],
+      [ "neforce::syslog_facility::uucp", "group___logging.html#ggae1f9af284e3c8dd57f067be57ac0b421a45b9cfabd8945aa221eb15c629bbf760", null ]
     ] ],
     [ "neforce::default_sink_format", "group___logging.html#ga91c817601024d3b815eb4bc44e4c17c4", null ],
     [ "neforce::level_color", "group___logging.html#ga020ce808f46d11f7641aa01ff81e6c95", null ],
+    [ "neforce::log_format_args", "group___logging.html#ga4a1a2f4966dfb5127de96a1eea0fb126", null ],
     [ "neforce::to_string", "group___logging.html#ga26ccc87120faa7840aaae70fcbd1fc27", null ]
 ];

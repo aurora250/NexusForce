@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::local_queue类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1local__queue.html','','classneforce_1_1local__queue-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1local__queue.html','','classneforce_1_1local__queue-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1local__queue.html','','classneforce_1_
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::local_queue类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___thread_pool.html">线程池</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::local_queue类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___thread.html">线程</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -109,34 +130,34 @@ Public 类型</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ada31a177a8359e473cbb497aa479672a" id="r_ada31a177a8359e473cbb497aa479672a"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ada31a177a8359e473cbb497aa479672a">capacity</a> () const noexcept</td></tr>
+<tr class="memitem:ada31a177a8359e473cbb497aa479672a" id="r_ada31a177a8359e473cbb497aa479672a"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ada31a177a8359e473cbb497aa479672a">capacity</a> () const noexcept</td></tr>
 <tr class="memdesc:ada31a177a8359e473cbb497aa479672a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列容量  <br /></td></tr>
 <tr class="memitem:a087328cf17082b5a39a87384c4a54211" id="r_a087328cf17082b5a39a87384c4a54211"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a087328cf17082b5a39a87384c4a54211">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:a087328cf17082b5a39a87384c4a54211"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查队列是否为空  <br /></td></tr>
-<tr class="memitem:a62bddf2fa482efb1326996f5e4db0c47" id="r_a62bddf2fa482efb1326996f5e4db0c47"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a62bddf2fa482efb1326996f5e4db0c47">remain_size</a> () const noexcept</td></tr>
+<tr class="memitem:a62bddf2fa482efb1326996f5e4db0c47" id="r_a62bddf2fa482efb1326996f5e4db0c47"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a62bddf2fa482efb1326996f5e4db0c47">remain_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a62bddf2fa482efb1326996f5e4db0c47"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取剩余容量  <br /></td></tr>
-<tr class="memitem:a5208c66ea317d82341e3c05fd9dcce08" id="r_a5208c66ea317d82341e3c05fd9dcce08"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5208c66ea317d82341e3c05fd9dcce08">size</a> () const noexcept</td></tr>
+<tr class="memitem:a5208c66ea317d82341e3c05fd9dcce08" id="r_a5208c66ea317d82341e3c05fd9dcce08"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a5208c66ea317d82341e3c05fd9dcce08">size</a> () const noexcept</td></tr>
 <tr class="memdesc:a5208c66ea317d82341e3c05fd9dcce08"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列当前大小  <br /></td></tr>
 <tr class="memitem:a2bb4ea8d30bd157dcf55b8e1d64936ae" id="r_a2bb4ea8d30bd157dcf55b8e1d64936ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2bb4ea8d30bd157dcf55b8e1d64936ae">set_steal_strategy</a> (const <a class="el" href="#afe459baddb3762b3c5614a42f609aa5c">steal_strategy</a> strategy, const <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> batch_size=4)</td></tr>
 <tr class="memdesc:a2bb4ea8d30bd157dcf55b8e1d64936ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置窃取策略  <br /></td></tr>
-<tr class="memitem:a477c781e7b5e354340e5251bb6938232" id="r_a477c781e7b5e354340e5251bb6938232"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a477c781e7b5e354340e5251bb6938232">push_back</a> (<a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt; <a class="el" href="classneforce_1_1task.html">task</a>)</td></tr>
+<tr class="memitem:a477c781e7b5e354340e5251bb6938232" id="r_a477c781e7b5e354340e5251bb6938232"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a477c781e7b5e354340e5251bb6938232">push_back</a> (function&lt; void()&gt; task)</td></tr>
 <tr class="memdesc:a477c781e7b5e354340e5251bb6938232"><td class="mdescLeft">&#160;</td><td class="mdescRight">推送任务到队列尾部  <br /></td></tr>
-<tr class="memitem:ac12661ba3ab9496dc2892d7a0492ba7f" id="r_ac12661ba3ab9496dc2892d7a0492ba7f"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac12661ba3ab9496dc2892d7a0492ba7f">try_pop</a> ()</td></tr>
+<tr class="memitem:ac12661ba3ab9496dc2892d7a0492ba7f" id="r_ac12661ba3ab9496dc2892d7a0492ba7f"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; function&lt; void()&gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac12661ba3ab9496dc2892d7a0492ba7f">try_pop</a> ()</td></tr>
 <tr class="memdesc:ac12661ba3ab9496dc2892d7a0492ba7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">从队列头部弹出任务  <br /></td></tr>
-<tr class="memitem:a6f2b3e7226ce0f8874311ab2ed9cd29a" id="r_a6f2b3e7226ce0f8874311ab2ed9cd29a"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6f2b3e7226ce0f8874311ab2ed9cd29a">be_stolen_by</a> (local_queue &amp;dst_queue)</td></tr>
+<tr class="memitem:a6f2b3e7226ce0f8874311ab2ed9cd29a" id="r_a6f2b3e7226ce0f8874311ab2ed9cd29a"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; function&lt; void()&gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6f2b3e7226ce0f8874311ab2ed9cd29a">be_stolen_by</a> (local_queue &amp;dst_queue)</td></tr>
 <tr class="memdesc:a6f2b3e7226ce0f8874311ab2ed9cd29a"><td class="mdescLeft">&#160;</td><td class="mdescRight">被其他队列窃取任务  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
 <tr class="memitem:a138e557407fb9413f06afb3c53cc6ae7" id="r_a138e557407fb9413f06afb3c53cc6ae7"><td class="memItemLeft"><a id="a138e557407fb9413f06afb3c53cc6ae7" name="a138e557407fb9413f06afb3c53cc6ae7"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>queue_size</b> = 256</td></tr>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>queue_size</b></td></tr>
 <tr class="memdesc:a138e557407fb9413f06afb3c53cc6ae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">队列容量 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>线程本地任务队列 </p>
 <p>每个工作线程的本地任务队列，支持无锁的任务推送、弹出和任务窃取。 采用环形缓冲区实现，支持多种窃取策略。 </p>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00084">84</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00089">89</a> 行定义.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
 <a id="afe459baddb3762b3c5614a42f609aa5c" name="afe459baddb3762b3c5614a42f609aa5c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afe459baddb3762b3c5614a42f609aa5c">&#9670;&#160;</a></span>steal_strategy</h2>
@@ -170,7 +191,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00090">90</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00095">95</a> 行定义.</p>
 
 </div>
 </div>
@@ -182,7 +203,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt; &gt; neforce::local_queue::be_stolen_by </td>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; function&lt; void()&gt; &gt; neforce::local_queue::be_stolen_by </td>
           <td>(</td>
           <td class="paramtype">local_queue &amp;</td>          <td class="paramname"><span class="paramname"><em>dst_queue</em></span></td><td>)</td>
           <td></td>
@@ -211,7 +232,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::local_queue::capacity </td>
+          <td class="memname">size_t neforce::local_queue::capacity </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -227,9 +248,9 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <p>获取队列容量 </p>
 <dl class="section return"><dt>返回</dt><dd>队列最大容量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00132">132</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00137">137</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="thread__pool_8hpp_source.html#l00144">remain_size()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="thread__pool_8hpp_source.html#l00149">remain_size()</a>.</p>
 
 </div>
 </div>
@@ -259,9 +280,9 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <p>检查队列是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>队列为空返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00138">138</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00143">143</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="thread__pool_8hpp_source.html#l00157">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="thread__pool_8hpp_source.html#l00162">size()</a>.</p>
 
 </div>
 </div>
@@ -277,7 +298,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
         <tr>
           <td class="memname">void neforce::local_queue::push_back </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>task</em></span></td><td>)</td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>task</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -296,9 +317,9 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00178">178</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00183">183</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00173">neforce::memory_order_relaxed</a>, <a class="el" href="memory__order_8hpp_source.html#l00179">neforce::memory_order_release</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>, <a class="el" href="memory__order_8hpp_source.html#l00178">neforce::memory_order_release</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -312,7 +333,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::local_queue::remain_size </td>
+          <td class="memname">size_t neforce::local_queue::remain_size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -328,9 +349,9 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <p>获取剩余容量 </p>
 <dl class="section return"><dt>返回</dt><dd>队列剩余可用空间 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00144">144</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00149">149</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="thread__pool_8hpp_source.html#l00132">capacity()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a>.</p>
+<p class="reference">引用了 <a class="el" href="thread__pool_8hpp_source.html#l00137">capacity()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
 
 </div>
 </div>
@@ -370,7 +391,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00169">169</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00174">174</a> 行定义.</p>
 
 </div>
 </div>
@@ -384,7 +405,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::local_queue::size </td>
+          <td class="memname">size_t neforce::local_queue::size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -400,11 +421,11 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <p>获取队列当前大小 </p>
 <dl class="section return"><dt>返回</dt><dd>队列中的任务数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00157">157</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00162">162</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00177">neforce::memory_order_acquire</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="thread__pool_8hpp_source.html#l00138">empty()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="thread__pool_8hpp_source.html#l00143">empty()</a>.</p>
 
 </div>
 </div>
@@ -415,7 +436,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="classneforce_1_1function.html">function</a>&lt; void()&gt; &gt; neforce::local_queue::try_pop </td>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; function&lt; void()&gt; &gt; neforce::local_queue::try_pop </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -445,7 +466,7 @@ static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1local__queue.html">local_queue</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

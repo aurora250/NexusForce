@@ -351,12 +351,12 @@ TEST(TlsCryptoDifferentialTest, UnknownCipherSuiteNeverSeals) {
 }
 
 TEST(TlsCryptoDifferentialTest, TicketAgeArithmeticMatchesRfc8446) {
-    EXPECT_EQ(tls_obfuscated_ticket_age(0, 0), 0u);
-    EXPECT_EQ(tls_obfuscated_ticket_age(0, 1234), 1234u);
-    EXPECT_EQ(tls_obfuscated_ticket_age(0xFFFFFFFEu, 1), 0xFFFFFFFFu);
-    EXPECT_EQ(tls_obfuscated_ticket_age(0xFFFFFFFFu, 1), 0u);
-    EXPECT_EQ(tls_obfuscated_ticket_age(7, -5), 7u);
-    EXPECT_EQ(tls_obfuscated_ticket_age(7, -1), 7u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(0, 0).count(), 0u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(0, 1234).count(), 1234u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(0xFFFFFFFEu, 1).count(), 0xFFFFFFFFu);
+    EXPECT_EQ(tls_obfuscated_ticket_age(0xFFFFFFFFu, 1).count(), 0u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(7, -5).count(), 7u);
+    EXPECT_EQ(tls_obfuscated_ticket_age(7, -1).count(), 7u);
     EXPECT_TRUE(tls_ticket_age_valid(1000, 500, 500, 0));
     EXPECT_TRUE(tls_ticket_age_valid(1000, 500, 500, 10));
     EXPECT_FALSE(tls_ticket_age_valid(1000, 500, 511, 10));

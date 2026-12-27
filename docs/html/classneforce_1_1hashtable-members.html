@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1hashtable.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1hashtable.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -126,14 +147,22 @@ $(function(){initNavTree('classneforce_1_1hashtable.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a65cdc6fa5b9c363cbd2af3f82a957d2c">erase</a>(const_iterator first, const_iterator last) noexcept(is_nothrow_hashable_v&lt; key_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a7b1c7657a926eb20ddc7903834fcf520">find</a>(const key_type &amp;key) noexcept(is_nothrow_hashable_v&lt; key_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a926e62481251dd424a2f24a2ae27f3db">find</a>(const key_type &amp;key) const noexcept(is_nothrow_hashable_v&lt; key_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a580c7fb17368ab8128fdc719da6eeb19">hash_function</a>() const noexcept(is_nothrow_copy_constructible_v&lt; hasher &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ad157fb75879f334c6f51fee5c9024901">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#aec04f4dc6432fecebe18764488ae665d">hashtable</a>(const size_type n, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a11668cdbbcf3866091e3cce919e0d9d5">hashtable</a>(const size_type n, const HashFcn &amp;hf, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ae3fa4ba8ef85713ee60113515a00b366">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a8304b71160c459760f0b2cd989b628ab">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, const ExtractKey &amp;ext, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ab8b823f946222c46b0d0f1e911c940b6">hashtable</a>(const hashtable &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a8f4cca1b5ba7dc37ab49481811570e2a">hashtable</a>(hashtable &amp;&amp;other) noexcept(noexcept(hashtable::swap(other)))</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a98bf46da4b47ea33c7c3aae4cfbff51e">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a580c7fb17368ab8128fdc719da6eeb19">hash_function</a>() const noexcept(is_nothrow_copy_constructible_v&lt; hasher &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ad157fb75879f334c6f51fee5c9024901">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#aec04f4dc6432fecebe18764488ae665d">hashtable</a>(const size_type n, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a11668cdbbcf3866091e3cce919e0d9d5">hashtable</a>(const size_type n, const HashFcn &amp;hf, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ae3fa4ba8ef85713ee60113515a00b366">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a8304b71160c459760f0b2cd989b628ab">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, const ExtractKey &amp;ext, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ab8b823f946222c46b0d0f1e911c940b6">hashtable</a>(const hashtable &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a8f4cca1b5ba7dc37ab49481811570e2a">hashtable</a>(hashtable &amp;&amp;other) noexcept(noexcept(hashtable::swap(other)))</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a67408d31dd731fe4858c2a50a3713244">hashtable</a>(const allocator_type &amp;alloc, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a62c07445bf56b41c3f2149db1032b515">hashtable</a>(const size_type n, const allocator_type &amp;alloc, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a20bb6a477173de0afd44a5ee060d2c75">hashtable</a>(const size_type n, const HashFcn &amp;hf, const allocator_type &amp;alloc, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ab6a2e8a00f535d3a273aacbdc0ef8852">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, const allocator_type &amp;alloc, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a9e53c82b4cc6b7deacd86d96fc1efbb0">hashtable</a>(const size_type n, const HashFcn &amp;hf, const EqualKey &amp;eql, const ExtractKey &amp;ext, const allocator_type &amp;alloc, float max_lf=1.0F)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#adc03731d18bc61ec491b9b3f1c8676cd">hashtable</a>(const hashtable &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#af85661cbe3f9cd1d701b282a8ede86ce">hashtable</a>(hashtable &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#af65b7b70294a029fe651b0024aaaeea0">insert_equal</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a8e7c70864632133d2594a45ad32834b3">insert_equal</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a1377cea328b80f121e4e7fd90d7ae19a">insert_equal</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -155,7 +184,7 @@ $(function(){initNavTree('classneforce_1_1hashtable.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a>(const hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a>(const hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a427d8a0597f923c2f6b045f8650775db">operator=</a>(const hashtable &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#adc88ebd9cf1e06499792d95c23cf5bcf">operator=</a>(hashtable &amp;&amp;other) noexcept(noexcept(hashtable::swap(other)))</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a79afef59c8b0728800d07cdb937001c4">operator=</a>(hashtable &amp;&amp;other) noexcept(allocator_traits&lt; allocator_type &gt;::is_always_equal::value &amp;&amp;is_nothrow_swappable_v&lt; HashFcn &gt; &amp;&amp;is_nothrow_swappable_v&lt; EqualKey &gt; &amp;&amp;is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, float &gt; &gt; &amp;&amp;is_nothrow_swappable_v&lt; bucket_container &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a>(const hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(derived().equal_to(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a>(const hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a>(const hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt; &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -165,7 +194,7 @@ $(function(){initNavTree('classneforce_1_1hashtable.html','',''); });
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ac37b4b36ec82f0ed42949dc774c19dca">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a92b6d88f95faabf2eb9b31b556d1f2ec">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#ad6a89b2717b7877f9160bd3b6f3d2043">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a6ad7b84bc8808117c1d3ca458c88a835">swap</a>(hashtable &amp;other) noexcept(is_nothrow_swappable_v&lt; HashFcn &gt; &amp;&amp;is_nothrow_swappable_v&lt; EqualKey &gt; &amp;&amp;is_nothrow_swappable_v&lt; allocator_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a10c908fbb8151b735b1055b6eaaba09a">swap</a>(hashtable &amp;other) noexcept(is_nothrow_swappable_v&lt; HashFcn &gt; &amp;&amp;is_nothrow_swappable_v&lt; EqualKey &gt; &amp;&amp;is_nothrow_swappable_v&lt; compressed_pair&lt; allocator_type, float &gt; &gt; &amp;&amp;is_nothrow_swappable_v&lt; bucket_container &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a36229d31e40396ad7a453f2e7761d633">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1hashtable.html#a91b0be6eaebbdc15513e210ef7fc2a61">~hashtable</a>()</td><td class="entry"><a class="el" href="classneforce_1_1hashtable.html">neforce::hashtable&lt; Value, Key, HashFcn, ExtractKey, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
@@ -174,7 +203,7 @@ $(function(){initNavTree('classneforce_1_1hashtable.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

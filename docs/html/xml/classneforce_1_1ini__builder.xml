@@ -1,39 +1,38 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ini__builder" kind="class" language="C++" prot="public">
     <compoundname>neforce::ini_builder</compoundname>
     <includes refid="ini__builder_8hpp" local="no">ini_builder.hpp</includes>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1ini__builder_1af0f988984f3598ec4409e7591b7d2dcb" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__document" kindref="compound">ini_document</ref> &gt;</type>
-        <definition>unique_ptr&lt;ini_document&gt; neforce::ini_builder::root_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ini__builder_1abde2714889f2a17a5b35784465c1cf10" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ini__document" kindref="compound">ini_document</ref></type>
+        <definition>ini_document neforce::ini_builder::document_</definition>
         <argsstring></argsstring>
-        <name>root_</name>
-        <qualifiedname>neforce::ini_builder::root_</qualifiedname>
+        <name>document_</name>
+        <qualifiedname>neforce::ini_builder::document_</qualifiedname>
         <briefdescription>
-<para>正在构建的文档对象 </para>
+<para>正在构建的文档 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="40" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="40" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="29" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1ini__builder_1a00c48ff10696390e4d4b2d428e36c97f" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1ini__section" kindref="compound">ini_section</ref> *</type>
-        <definition>ini_section* neforce::ini_builder::current_section_</definition>
+      <memberdef kind="variable" id="classneforce_1_1ini__builder_1a31ab0f3215ff70dc0225fffb898ca07e" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1ini__section__data" kindref="compound">ini_section_data</ref> *</type>
+        <definition>ini_section_data* neforce::ini_builder::current_</definition>
         <argsstring></argsstring>
-        <name>current_section_</name>
-        <qualifiedname>neforce::ini_builder::current_section_</qualifiedname>
-        <initializer>= nullptr</initializer>
+        <name>current_</name>
+        <qualifiedname>neforce::ini_builder::current_</qualifiedname>
         <briefdescription>
-<para>当前正在操作的节 </para>
+<para>当前节 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="41" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="41" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="30" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ini__builder_1ab705ab627d7fe4f6138843c8da8862b8" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -42,13 +41,13 @@
         <name>current_key_</name>
         <qualifiedname>neforce::ini_builder::current_key_</qualifiedname>
         <briefdescription>
-<para>当前正在设置的键名 </para>
+<para>待写入的键 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="42" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="42" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="31" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -59,23 +58,12 @@
         <name>test_exception</name>
         <qualifiedname>neforce::ini_builder::test_exception</qualifiedname>
         <briefdescription>
-<para>测试当前上下文是否有效 </para>
         </briefdescription>
         <detaileddescription>
-<para><parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当没有有效的节或键名时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-检查是否存在有效的节和键名设置。 如果上下文无效则抛出异常。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="51" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="33" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -86,24 +74,23 @@
         <name>ini_builder</name>
         <qualifiedname>neforce::ini_builder::ini_builder</qualifiedname>
         <briefdescription>
-<para>构造函数 </para>
+<para>构造构建器，当前节为全局节 </para>
         </briefdescription>
         <detaileddescription>
-<para>创建一个新的构建器实例，初始化空文档， 并将当前节设置为全局节。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="60" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="39" column="5"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <referencedby refid="classneforce_1_1ini__builder_1ae502f406a5f4eb9067a13a1c6c0aaeeb">begin_section</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1ab55275a012eb726e691e560c5b84b1c2">end_section</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1a235d07c9dbf13bf0a91750859ace1c0c">ini_builder</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1a6f2d9c86ccd4eadd77901fb39187f08b">ini_builder</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1abd9acddb83f68f65424a1bdeeb458d94">key</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1ad3ea4509dc1d6572da5872a8e8591d76">operator=</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1abd51d48d79f7849d87e1f14f9353df7b">operator=</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1a366614b6315a7217ebe8faba81aeea83">value</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="120" endline="120">value</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="128" endline="128">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="92" endline="92">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="100" endline="100">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1a90b4955dbce5ae73216ee928e9de86e9">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1afddb876789046448291bcb26a76a37a8">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1aabee63c7dc66a14a4818e6f69cb41456">value</referencedby>
@@ -126,7 +113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="62" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="41" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1a79202b961e1256e20f07ef989c01ebdf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;</type>
@@ -143,12 +130,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="63" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="42" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__builder_1a235d07c9dbf13bf0a91750859ace1c0c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__builder_1a6f2d9c86ccd4eadd77901fb39187f08b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::ini_builder::ini_builder</definition>
-        <argsstring>(ini_builder &amp;&amp;other)=default</argsstring>
+        <argsstring>(ini_builder &amp;&amp;other) noexcept=default</argsstring>
         <name>ini_builder</name>
         <qualifiedname>neforce::ini_builder::ini_builder</qualifiedname>
         <param>
@@ -156,7 +143,7 @@
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>移动构造函数 </para>
+<para>移动构造 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -172,13 +159,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="69" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="48" column="5"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__builder_1ad3ea4509dc1d6572da5872a8e8591d76" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ini__builder_1abd51d48d79f7849d87e1f14f9353df7b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;</type>
         <definition>ini_builder &amp; neforce::ini_builder::operator=</definition>
-        <argsstring>(ini_builder &amp;&amp;other)=default</argsstring>
+        <argsstring>(ini_builder &amp;&amp;other) noexcept=default</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::ini_builder::operator=</qualifiedname>
         <param>
@@ -186,7 +173,7 @@
           <declname>other</declname>
         </param>
         <briefdescription>
-<para>移动赋值运算符 </para>
+<para>移动赋值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -204,7 +191,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="76" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="55" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1ae502f406a5f4eb9067a13a1c6c0aaeeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -218,7 +205,7 @@
           <declname>name</declname>
         </param>
         <briefdescription>
-<para>开始一个新节 </para>
+<para>开始一个节 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -230,13 +217,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用</para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
-创建指定名称的新节，并将其设置为当前节。 后续的键值对操作将添加到此节中。 </para>
+<simplesect kind="note"><para>同名节会被重置 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="86" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="63" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1ab55275a012eb726e691e560c5b84b1c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -246,16 +235,16 @@
         <name>end_section</name>
         <qualifiedname>neforce::ini_builder::end_section</qualifiedname>
         <briefdescription>
-<para>结束当前节 </para>
+<para>结束当前节，回到全局节 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>自身引用，支持链式调用</para>
+<para><simplesect kind="return"><para>自身引用 </para>
 </simplesect>
-将当前节切换回全局节。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="94" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="69" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1abd9acddb83f68f65424a1bdeeb458d94" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -269,7 +258,7 @@
           <declname>key</declname>
         </param>
         <briefdescription>
-<para>设置当前键名 </para>
+<para>设置键名 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -277,26 +266,17 @@
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>属性键名 </para>
+<para>键名 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当没有有效的节上下文时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-设置当前要操作的键名，后续的 value 调用将使用此键名。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="104" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="76" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1abd9acddb83f68f65424a1bdeeb458d94">key</references>
         <referencedby refid="classneforce_1_1ini__builder_1abd9acddb83f68f65424a1bdeeb458d94">key</referencedby>
@@ -312,7 +292,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（字符串版本） </para>
+<para>设置当前键的字符串值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -320,18 +300,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>属性值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -339,12 +319,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="112" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="84" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
         <referencedby refid="classneforce_1_1ini__builder_1a366614b6315a7217ebe8faba81aeea83">value</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="120" endline="120">value</referencedby>
-        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="128" endline="128">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="92" endline="92">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="100" endline="100">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1a90b4955dbce5ae73216ee928e9de86e9">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1afddb876789046448291bcb26a76a37a8">value</referencedby>
         <referencedby refid="classneforce_1_1ini__builder_1aabee63c7dc66a14a4818e6f69cb41456">value</referencedby>
@@ -362,7 +342,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（C字符串版本） </para>
+<para>设置当前键的 C 字符串值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -370,18 +350,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>属性值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -389,11 +369,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="120" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="120" bodyend="120"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="92" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="92" bodyend="92"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
-        <references refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="120" endline="120">value</references>
+        <references refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="92" endline="92">value</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
-        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="120" endline="120">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" compoundref="ini__builder_8hpp" startline="92" endline="92">value</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;</type>
@@ -406,7 +386,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（字符串视图版本） </para>
+<para>设置当前键的字符串视图值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -414,18 +394,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>属性值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -433,11 +413,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="128" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="128" bodyend="128"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="100" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="100" bodyend="100"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
-        <references refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="128" endline="128">value</references>
+        <references refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="100" endline="100">value</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
-        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="128" endline="128">value</referencedby>
+        <referencedby refid="classneforce_1_1ini__builder_1ad7e609f82eb27d41e4bc448ca0fcefa6" compoundref="ini__builder_8hpp" startline="100" endline="100">value</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ini__builder_1aabee63c7dc66a14a4818e6f69cb41456" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;</type>
@@ -450,7 +430,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（整数版本） </para>
+<para>设置当前键的整数值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -458,18 +438,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>整数值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -477,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="136" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="108" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
       </memberdef>
@@ -488,11 +468,11 @@
         <name>value</name>
         <qualifiedname>neforce::ini_builder::value</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（64位整数版本） </para>
+<para>设置当前键的 64 位整数值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -500,18 +480,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>64位整数值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -519,7 +499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="144" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="116" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
       </memberdef>
@@ -534,7 +514,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（浮点数版本） </para>
+<para>设置当前键的双精度浮点值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -542,18 +522,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>浮点数值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -561,7 +541,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="152" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="124" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
       </memberdef>
@@ -576,7 +556,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（布尔值版本） </para>
+<para>设置当前键的布尔值 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -584,18 +564,18 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>布尔值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -603,7 +583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="160" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="132" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
       </memberdef>
@@ -622,7 +602,7 @@
           <declname>precision</declname>
         </param>
         <briefdescription>
-<para>设置当前键的值（浮点数版本，指定精度） </para>
+<para>设置当前键的浮点值，指定精度 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -630,7 +610,7 @@
 <parametername>value</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>浮点数值 </para>
+<para>值 </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -638,18 +618,18 @@
 <parametername>precision</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>小数精度 </para>
+<para>小数位数 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
 <parameterlist kind="exception"><parameteritem>
 <parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
+<parametername><ref refid="structini__exception" kindref="compound">ini_exception</ref></parametername>
 </parameternamelist>
 <parameterdescription>
-<para>当没有有效的节或键名时抛出 </para>
+<para>未设置键名时抛出 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -657,7 +637,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="169" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="141" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
         <references refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249">value</references>
       </memberdef>
@@ -672,11 +652,11 @@
           <declname>name</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;)&gt;</type>
+          <type>function&lt; void(<ref refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" kindref="member">ini_builder</ref> &amp;)&gt;</type>
           <declname>func</declname>
         </param>
         <briefdescription>
-<para>使用函数式方式定义值节 </para>
+<para>在函数作用域内构建一个节 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -692,31 +672,22 @@
 <parametername>func</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>配置函数，接收ini_builder引用作为参数 </para>
+<para>构建函数 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>自身引用，支持链式调用 </para>
+<simplesect kind="return"><para>自身引用 </para>
 </simplesect>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1ini__exception" kindref="compound">ini_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>当节创建或配置过程中出错时抛出</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-在一个独立的函数作用域内定义节的内容， 函数执行完毕后自动返回当前节。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="181" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="149" column="17"/>
         <references refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e">ini_builder</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ini__builder_1a8eafc547dcc54b1c0bd9b0266ea19fd9" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ini__document" kindref="compound">ini_document</ref> &gt;</type>
-        <definition>unique_ptr&lt; ini_document &gt; neforce::ini_builder::build</definition>
+      <memberdef kind="function" id="classneforce_1_1ini__builder_1a2cf4740a37d2a6ba8d613b64f56994fb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ini__document" kindref="compound">ini_document</ref></type>
+        <definition>ini_document neforce::ini_builder::build</definition>
         <argsstring>() noexcept</argsstring>
         <name>build</name>
         <qualifiedname>neforce::ini_builder::build</qualifiedname>
@@ -724,42 +695,34 @@
 <para>构建文档 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>构建完成的文档对象</para>
+<para><simplesect kind="return"><para>构建完成的文档 </para>
 </simplesect>
-完成构建过程，返回构建好的INI文档。 调用后构建器状态被移动，不应继续使用。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="190" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="155" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>INI配置格式构建器 </para>
+<para>流式构建 INI 文档 </para>
     </briefdescription>
     <detaileddescription>
-<para>提供流式接口构建INI配置格式，支持以下特性：<itemizedlist>
-<listitem><para>链式调用设置节和键值对</para>
-</listitem><listitem><para>支持多种数据类型自动转换</para>
-</listitem><listitem><para>支持嵌套节的函数式定义</para>
-</listitem><listitem><para>浮点数精度控制</para>
-</listitem><listitem><para>自动维护当前节上下文 </para>
-</listitem></itemizedlist>
-</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="38" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="38" bodyend="191"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_builder.hpp" bodystart="27" bodyend="156"/>
     <listofallmembers>
       <member refid="classneforce_1_1ini__builder_1ae502f406a5f4eb9067a13a1c6c0aaeeb" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>begin_section</name></member>
-      <member refid="classneforce_1_1ini__builder_1a8eafc547dcc54b1c0bd9b0266ea19fd9" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>build</name></member>
+      <member refid="classneforce_1_1ini__builder_1a2cf4740a37d2a6ba8d613b64f56994fb" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>build</name></member>
+      <member refid="classneforce_1_1ini__builder_1a31ab0f3215ff70dc0225fffb898ca07e" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>current_</name></member>
       <member refid="classneforce_1_1ini__builder_1ab705ab627d7fe4f6138843c8da8862b8" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>current_key_</name></member>
-      <member refid="classneforce_1_1ini__builder_1a00c48ff10696390e4d4b2d428e36c97f" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>current_section_</name></member>
+      <member refid="classneforce_1_1ini__builder_1abde2714889f2a17a5b35784465c1cf10" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>document_</name></member>
       <member refid="classneforce_1_1ini__builder_1ab55275a012eb726e691e560c5b84b1c2" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>end_section</name></member>
       <member refid="classneforce_1_1ini__builder_1a7db8f0ef8e7b5759245ecd478fde1c9e" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>ini_builder</name></member>
       <member refid="classneforce_1_1ini__builder_1a65e5f76a1d8f1ed1fcb639556b31a53c" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>ini_builder</name></member>
-      <member refid="classneforce_1_1ini__builder_1a235d07c9dbf13bf0a91750859ace1c0c" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>ini_builder</name></member>
+      <member refid="classneforce_1_1ini__builder_1a6f2d9c86ccd4eadd77901fb39187f08b" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>ini_builder</name></member>
       <member refid="classneforce_1_1ini__builder_1abd9acddb83f68f65424a1bdeeb458d94" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>key</name></member>
       <member refid="classneforce_1_1ini__builder_1a79202b961e1256e20f07ef989c01ebdf" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ini__builder_1ad3ea4509dc1d6572da5872a8e8591d76" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>operator=</name></member>
-      <member refid="classneforce_1_1ini__builder_1af0f988984f3598ec4409e7591b7d2dcb" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>root_</name></member>
+      <member refid="classneforce_1_1ini__builder_1abd51d48d79f7849d87e1f14f9353df7b" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>operator=</name></member>
       <member refid="classneforce_1_1ini__builder_1a6faae7586d656bee7ef43b61956e0993" prot="private" virt="non-virtual"><scope>neforce::ini_builder</scope><name>test_exception</name></member>
       <member refid="classneforce_1_1ini__builder_1a91d9e23e97672b7bbf2e01e8b378c249" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>value</name></member>
       <member refid="classneforce_1_1ini__builder_1a1be5c13d5b9ddd3273f401b8731ae933" prot="public" virt="non-virtual"><scope>neforce::ini_builder</scope><name>value</name></member>

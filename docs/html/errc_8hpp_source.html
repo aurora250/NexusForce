@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: errc.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('errc_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('errc_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -103,7 +124,7 @@ $(function(){initNavTree('errc_8hpp_source.html','',''); });
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
 <div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">   29</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">errc</a> : <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">   30</a></span>    <a class="code hl_enumvalue" href="group___condition_variables.html#gga7042881af869b8f1ddb32322ab46a9ffa260ca9dd8a4577fc00b7bd5810298076">success</a> = 0, </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">   30</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">success</a> = 0, </div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a8ab69162f060cc46b805b3265ad1cdf1">   32</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a8ab69162f060cc46b805b3265ad1cdf1">address_family_not_supported</a> = EAFNOSUPPORT, </div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a8e2bc80599069d337b43dff6edfb6891">   33</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a8e2bc80599069d337b43dff6edfb6891">address_in_use</a> = EADDRINUSE,                 </div>
@@ -195,8 +216,7 @@ $(function(){initNavTree('errc_8hpp_source.html','',''); });
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_EXCEPTION_ERRC_HPP__</span></div>
-<div class="ttc" id="agroup___condition_variables_html_gga7042881af869b8f1ddb32322ab46a9ffa260ca9dd8a4577fc00b7bd5810298076"><div class="ttname"><a href="group___condition_variables.html#gga7042881af869b8f1ddb32322ab46a9ffa260ca9dd8a4577fc00b7bd5810298076">neforce::cv_status::success</a></div><div class="ttdeci">@ success</div><div class="ttdoc">等待成功</div><div class="ttdef"><b>定义</b> <a href="condition__variable_8hpp_source.html#l00034">condition_variable.hpp:34</a></div></div>
-<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00078">typeinfo/types.hpp:78</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
 <div class="ttc" id="agroup___error_code_html_ga38f004367057c8366c3e941dd4070681"><div class="ttname"><a href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">neforce::errc</a></div><div class="ttdeci">errc</div><div class="ttdoc">系统错误码枚举</div><div class="ttdef"><b>定义</b> <a href="#l00029">errc.hpp:29</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a054e5b4ff59331386872de744d661719"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a054e5b4ff59331386872de744d661719">neforce::errc::identifier_removed</a></div><div class="ttdeci">@ identifier_removed</div><div class="ttdoc">标识符已移除</div><div class="ttdef"><b>定义</b> <a href="#l00113">errc.hpp:113</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a06108efce8ef1cd8aa4cc440f8b4317f"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a06108efce8ef1cd8aa4cc440f8b4317f">neforce::errc::read_only_file_system</a></div><div class="ttdeci">@ read_only_file_system</div><div class="ttdoc">只读文件系统</div><div class="ttdef"><b>定义</b> <a href="#l00082">errc.hpp:82</a></div></div>
@@ -207,6 +227,7 @@ $(function(){initNavTree('errc_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a20abf2ffbf6e82e36405843f269d6438"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a20abf2ffbf6e82e36405843f269d6438">neforce::errc::address_not_available</a></div><div class="ttdeci">@ address_not_available</div><div class="ttdoc">地址不可用</div><div class="ttdef"><b>定义</b> <a href="#l00034">errc.hpp:34</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a21e867ca95e1dfecff4701863547dcec"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a21e867ca95e1dfecff4701863547dcec">neforce::errc::not_a_directory</a></div><div class="ttdeci">@ not_a_directory</div><div class="ttdoc">不是目录</div><div class="ttdef"><b>定义</b> <a href="#l00081">errc.hpp:81</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a22ac64bb14c46bcbc338a21950b6e722"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a22ac64bb14c46bcbc338a21950b6e722">neforce::errc::not_a_socket</a></div><div class="ttdeci">@ not_a_socket</div><div class="ttdoc">不是套接字</div><div class="ttdef"><b>定义</b> <a href="#l00115">errc.hpp:115</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">neforce::errc::success</a></div><div class="ttdeci">@ success</div><div class="ttdoc">操作成功</div><div class="ttdef"><b>定义</b> <a href="#l00030">errc.hpp:30</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a2abac2fa6722c56b2ea17ac6c4097f68"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2abac2fa6722c56b2ea17ac6c4097f68">neforce::errc::owner_dead</a></div><div class="ttdeci">@ owner_dead</div><div class="ttdoc">所有者已死</div><div class="ttdef"><b>定义</b> <a href="#l00098">errc.hpp:98</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a2e70fc89b08f26fa3fc77694c91e8f7a"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2e70fc89b08f26fa3fc77694c91e8f7a">neforce::errc::no_such_file_or_directory</a></div><div class="ttdeci">@ no_such_file_or_directory</div><div class="ttdoc">无此文件或目录</div><div class="ttdef"><b>定义</b> <a href="#l00080">errc.hpp:80</a></div></div>
 <div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">neforce::errc::broken_pipe</a></div><div class="ttdeci">@ broken_pipe</div><div class="ttdoc">管道破裂</div><div class="ttdef"><b>定义</b> <a href="#l00045">errc.hpp:45</a></div></div>
@@ -281,7 +302,7 @@ $(function(){initNavTree('errc_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="errc_8hpp.html">errc.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,7 +1,7 @@
 var msvc__intrinsic_8hpp =
 [
-    [ "neforce::_addcarry_u64", "group___m_s_v_c_compiler_intrinsics.html#ga614c4159eb02aa57e2d4aaa46537fb21", null ],
-    [ "neforce::_subborrow_u64", "group___m_s_v_c_compiler_intrinsics.html#ga00c9643a61c2c6a7f209f39a5a8e2d9a", null ],
-    [ "neforce::_udiv128", "group___m_s_v_c_compiler_intrinsics.html#gac14362f64ac5b042cff208cfdc11654e", null ],
-    [ "neforce::_umul128", "group___m_s_v_c_compiler_intrinsics.html#ga9bbdcd35f77973b7d9f8c7411efe5a50", null ]
+    [ "neforce::__addcarry_u64", "group___m_s_v_c_compiler_intrinsics.html#ga56bb19296b14ffd2010307bbafc328ea", null ],
+    [ "neforce::__subborrow_u64", "group___m_s_v_c_compiler_intrinsics.html#ga4e37bd3d7065550c2519f684f768a7d5", null ],
+    [ "neforce::__udiv128", "group___m_s_v_c_compiler_intrinsics.html#ga02eba0929e2091783c7b095d8459273c", null ],
+    [ "neforce::__umul128", "group___m_s_v_c_compiler_intrinsics.html#ga21b0dbf9ccb844a937336db8f3c24e22", null ]
 ];

@@ -1,7 +1,7 @@
 #include <NeForce/db/redis/redis_result.hpp>
 #include <gtest/gtest.h>
-#include <hiredis/hiredis.h>
 #ifdef NEFORCE_SUPPORT_HIREDIS
+#    include <hiredis/hiredis.h>
 using namespace neforce;
 
 namespace {

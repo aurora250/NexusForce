@@ -1,97 +1,73 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
-  <compounddef id="classneforce_1_1json__number" kind="class" language="C++" prot="public" final="yes">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1json__number" kind="class" language="C++" prot="public">
     <compoundname>neforce::json_number</compoundname>
-    <basecompoundref refid="classneforce_1_1json__value" prot="public" virt="non-virtual">neforce::json_value</basecompoundref>
     <includes refid="json__value_8hpp" local="no">json_value.hpp</includes>
-    <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1json__number_1abf45950166aee04030dc37db9c7fb978" prot="private" static="no" mutable="no">
-        <type>double</type>
-        <definition>double neforce::json_number::value_</definition>
+    <innerclass refid="unionneforce_1_1json__number_1_1integer" prot="private">neforce::json_number::integer</innerclass>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1json__number_1acb10af32f791cb3170b377634b72e914" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class json_value</definition>
         <argsstring></argsstring>
-        <name>value_</name>
-        <qualifiedname>neforce::json_number::value_</qualifiedname>
+        <name>json_value</name>
+        <qualifiedname>neforce::json_number::json_value</qualifiedname>
+        <param>
+          <type>json_value</type>
+        </param>
         <briefdescription>
-<para>数字值 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="321" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="321" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="517" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="517" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1json__number_1af86de1c13f45082e218a1786282a5730" prot="private" static="no" mutable="no">
+        <type><ref refid="group___json_config_1ga99c788c7b78d1b86d9155e2cfef7a4c0" kindref="member">json_kind</ref></type>
+        <definition>json_kind neforce::json_number::kind_</definition>
+        <argsstring></argsstring>
+        <name>kind_</name>
+        <qualifiedname>neforce::json_number::kind_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="519" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="519" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__number_1aabbe13beb0e70761deea9dc23b150c34" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double neforce::json_number::real_</definition>
+        <argsstring></argsstring>
+        <name>real_</name>
+        <qualifiedname>neforce::json_number::real_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="520" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="520" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1json__number_1a14a541c69eee5cb82d06e01ada60e99b" prot="private" static="no" mutable="no">
+        <type>union neforce::json_number::integer</type>
+        <definition>union neforce::json_number::integer neforce::json_number::raw_</definition>
+        <argsstring></argsstring>
+        <name>raw_</name>
+        <qualifiedname>neforce::json_number::raw_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="524" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1json__number_1aeb8136709b7300da574eb587bfdc3f8f" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
-        <type></type>
-        <definition>neforce::json_number::json_number</definition>
-        <argsstring>(const double value) noexcept</argsstring>
-        <name>json_number</name>
-        <qualifiedname>neforce::json_number::json_number</qualifiedname>
-        <param>
-          <type>const double</type>
-          <declname>value</declname>
-        </param>
-        <briefdescription>
-<para>构造函数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>value</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>双精度浮点数值 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="328" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="328" bodyend="329"/>
-        <referencedby refid="classneforce_1_1json__number_1af8c02ac494deacd435716b3c234a09eb" compoundref="json__value_8hpp" startline="341" endline="341">as_number</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__number_1a26d18b88eb082c73b078d862412563c2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
-        <type><ref refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5b" kindref="member">types</ref></type>
-        <definition>types neforce::json_number::type</definition>
-        <argsstring>() const noexcept override</argsstring>
-        <name>type</name>
-        <qualifiedname>neforce::json_number::type</qualifiedname>
-        <reimplements refid="classneforce_1_1json__value_1a21b62290b69ad4339e7568a1b691a4bf">type</reimplements>
-        <briefdescription>
-<para>获取类型 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>返回Number类型 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="335" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="335" bodyend="335"/>
-        <references refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba96b04ce0d1ae70997ea13a4c8706b3d3" compoundref="json__value_8hpp" startline="150">neforce::json_value::Number</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1json__number_1af8c02ac494deacd435716b3c234a09eb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
-        <type>const <ref refid="classneforce_1_1json__number_1aeb8136709b7300da574eb587bfdc3f8f" kindref="member">json_number</ref> *</type>
-        <definition>const json_number * neforce::json_number::as_number</definition>
-        <argsstring>() const noexcept override</argsstring>
-        <name>as_number</name>
-        <qualifiedname>neforce::json_number::as_number</qualifiedname>
-        <reimplements refid="classneforce_1_1json__value_1aa825567db2142a0a2a8776c2e4983136">as_number</reimplements>
-        <briefdescription>
-<para>转换为数字指针 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>返回自身指针 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="341" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="341" bodyend="341"/>
-        <references refid="classneforce_1_1json__number_1aeb8136709b7300da574eb587bfdc3f8f" compoundref="json__value_8hpp" startline="328" endline="329">json_number</references>
-      </memberdef>
       <memberdef kind="function" id="classneforce_1_1json__number_1a1ae863b10180174df2f78dfa75025bcc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>double</type>
         <definition>double neforce::json_number::get_value</definition>
@@ -99,88 +75,125 @@
         <name>get_value</name>
         <qualifiedname>neforce::json_number::get_value</qualifiedname>
         <briefdescription>
-<para>获取数字值 </para>
+<para>以浮点形式获取数值 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>存储的双精度浮点数值 </para>
+<para><simplesect kind="return"><para>浮点值 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="347" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="347" bodyend="347"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="484" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="484" bodyend="484"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__number_1a27ac27a48446fd9baf1ed9425c06c40a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+        <definition>int64_t neforce::json_number::as_integer</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_integer</name>
+        <qualifiedname>neforce::json_number::as_integer</qualifiedname>
+        <briefdescription>
+<para>获取有符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>整数视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="490" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="490" bodyend="490"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__number_1ad2b7b487c4bfda58eb0484e0508e6b0c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::json_number::as_uinteger</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_uinteger</name>
+        <qualifiedname>neforce::json_number::as_uinteger</qualifiedname>
+        <briefdescription>
+<para>获取无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>无符号整数视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="496" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="496" bodyend="496"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__number_1a4c49fa8051c9b2f7561383495fbd9378" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double neforce::json_number::as_real</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_real</name>
+        <qualifiedname>neforce::json_number::as_real</qualifiedname>
+        <briefdescription>
+<para>获取浮点值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>浮点值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="502" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="502" bodyend="502"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__number_1a53e78c145df455987a86ece8b70eea0d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::json_number::is_integral</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_integral</name>
+        <qualifiedname>neforce::json_number::is_integral</qualifiedname>
+        <briefdescription>
+<para>判断是否来自整数类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否为整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="508" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="508" bodyend="508"/>
+        <references refid="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a4bca24304861acde5770fdbe3cc2503b" compoundref="json__value_8hpp" startline="133">real</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1json__number_1a0ad0f36a0036c38302e6d616c3169f7c" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1json__number" kindref="compound">json_number</ref> *</type>
+        <definition>const json_number * neforce::json_number::operator-&gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::json_number::operator-&gt;</qualifiedname>
+        <briefdescription>
+<para>兼容指针写法的成员访问运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>自身指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="514" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="514" bodyend="514"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>JSON数字值类 </para>
+<para>数值视图，保留整数/无符号整数/浮点三种来源 </para>
     </briefdescription>
     <detaileddescription>
-<para>表示JSON中的数字类型。 内部使用double存储，支持整数和浮点数。 </para>
     </detaileddescription>
-    <inheritancegraph>
-      <node id="3">
-        <label>neforce::istringify&lt; json_value &gt;</label>
-        <link refid="structneforce_1_1istringify"/>
-      </node>
-      <node id="1">
-        <label>neforce::json_number</label>
-        <link refid="classneforce_1_1json__number"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>neforce::json_value</label>
-        <link refid="classneforce_1_1json__value"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-    </inheritancegraph>
-    <collaborationgraph>
-      <node id="3">
-        <label>neforce::istringify&lt; json_value &gt;</label>
-        <link refid="structneforce_1_1istringify"/>
-      </node>
-      <node id="1">
-        <label>neforce::json_number</label>
-        <link refid="classneforce_1_1json__number"/>
-        <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>neforce::json_value</label>
-        <link refid="classneforce_1_1json__value"/>
-        <childnode refid="3" relation="public-inheritance">
-        </childnode>
-      </node>
-    </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="319" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="319" bodyend="348"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="478" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="478" bodyend="525"/>
     <listofallmembers>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5baa7e13f35a92853aad62a913b019c567f" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>Array</name></member>
-      <member refid="classneforce_1_1json__value_1a903dcb64981ff86029ff730c9d2193a8" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_array</name></member>
-      <member refid="classneforce_1_1json__value_1a80f1f1cecd0b1e999067eb8d7f3418cf" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_bool</name></member>
-      <member refid="classneforce_1_1json__value_1aa13e8d932d1401adb426385b7cfa5477" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_null</name></member>
-      <member refid="classneforce_1_1json__number_1af8c02ac494deacd435716b3c234a09eb" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_number</name></member>
-      <member refid="classneforce_1_1json__value_1a98ec6c685b78021c757e719800280760" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_object</name></member>
-      <member refid="classneforce_1_1json__value_1a5171de0d78b29816faf4da87bb285786" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>as_string</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba22163022962170ac324393f1c3f4bfc4" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>Bool</name></member>
+      <member refid="classneforce_1_1json__number_1a27ac27a48446fd9baf1ed9425c06c40a" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>as_integer</name></member>
+      <member refid="classneforce_1_1json__number_1a4c49fa8051c9b2f7561383495fbd9378" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>as_real</name></member>
+      <member refid="classneforce_1_1json__number_1ad2b7b487c4bfda58eb0484e0508e6b0c" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>as_uinteger</name></member>
       <member refid="classneforce_1_1json__number_1a1ae863b10180174df2f78dfa75025bcc" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>get_value</name></member>
-      <member refid="classneforce_1_1json__value_1ada8ac54444b05c66ca87a8ffe3c42bcd" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_array</name></member>
-      <member refid="classneforce_1_1json__value_1a02962e407ce22918f27c2ecafb2e23b9" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_bool</name></member>
-      <member refid="classneforce_1_1json__value_1adde3626795f5af96b93489c1a7de29fc" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_null</name></member>
-      <member refid="classneforce_1_1json__value_1a9ec03a65b106ed4882b15c9c56f6291c" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_number</name></member>
-      <member refid="classneforce_1_1json__value_1afb12a40def31f6815d349bb135bda675" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_object</name></member>
-      <member refid="classneforce_1_1json__value_1a203d40bd4ce96570f83d54ae2d9a11ac" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_string</name></member>
-      <member refid="classneforce_1_1json__number_1aeb8136709b7300da574eb587bfdc3f8f" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>json_number</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba0d2e0473887f30604fbf44dd3519dc09" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>Null</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba96b04ce0d1ae70997ea13a4c8706b3d3" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>Number</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba5732fe5562a8b4c6222c4ac63bb9123b" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>Object</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5ba481bfa747d94c62ae5ef7c2c8fcc7737" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>String</name></member>
-      <member refid="classneforce_1_1json__value_1ae2c77b7db8c471b9bf7e52633e447cea" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>to_indent_string</name></member>
-      <member refid="classneforce_1_1json__value_1a16c0d766a3eee03f39b9c56ea63ecc64" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>to_string</name></member>
-      <member refid="classneforce_1_1json__number_1a26d18b88eb082c73b078d862412563c2" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>type</name></member>
-      <member refid="classneforce_1_1json__value_1a2d371a5b996a36a7cfefef569935bf5b" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>types</name></member>
-      <member refid="classneforce_1_1json__number_1abf45950166aee04030dc37db9c7fb978" prot="private" virt="non-virtual"><scope>neforce::json_number</scope><name>value_</name></member>
-      <member refid="classneforce_1_1json__value_1a81823b5a309e9557bd3dd03115476735" prot="public" virt="virtual"><scope>neforce::json_number</scope><name>~json_value</name></member>
+      <member refid="classneforce_1_1json__number_1a53e78c145df455987a86ece8b70eea0d" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>is_integral</name></member>
+      <member refid="classneforce_1_1json__number_1af86de1c13f45082e218a1786282a5730" prot="private" virt="non-virtual"><scope>neforce::json_number</scope><name>kind_</name></member>
+      <member refid="classneforce_1_1json__number_1a0ad0f36a0036c38302e6d616c3169f7c" prot="public" virt="non-virtual"><scope>neforce::json_number</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1json__number_1a14a541c69eee5cb82d06e01ada60e99b" prot="private" virt="non-virtual"><scope>neforce::json_number</scope><name>raw_</name></member>
+      <member refid="classneforce_1_1json__number_1aabbe13beb0e70761deea9dc23b150c34" prot="private" virt="non-virtual"><scope>neforce::json_number</scope><name>real_</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

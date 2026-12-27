@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::file_mapper类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1file__mapper.html','','classneforce_1_1file__mapper-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1file__mapper.html','','classneforce_1_1file__mapper-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,35 +121,43 @@ $(function(){initNavTree('classneforce_1_1file__mapper.html','','classneforce_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:map_5Finfo" id="r_map_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1file__mapper_1_1map__info.html">map_info</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射状态快照  <a href="structneforce_1_1file__mapper_1_1map__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:snapshot" id="r_snapshot"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1file__mapper_1_1snapshot.html">snapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射状态快照  <a href="structneforce_1_1file__mapper_1_1snapshot.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:a0be1f02324599c25be068742c80fd7c0" id="r_a0be1f02324599c25be068742c80fd7c0"><td class="memItemLeft"><a id="a0be1f02324599c25be068742c80fd7c0" name="a0be1f02324599c25be068742c80fd7c0"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = ::DWORD</td></tr>
-<tr class="memdesc:a0be1f02324599c25be068742c80fd7c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
+<tr class="memitem:a0723335d3b8736940f4ebbc1c35db434" id="r_a0723335d3b8736940f4ebbc1c35db434"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a0723335d3b8736940f4ebbc1c35db434">hint</a> { <a class="el" href="#a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555">normal</a>
+, <a class="el" href="#a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e">sequential</a>
+, <a class="el" href="#a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509">random</a>
+ }</td></tr>
+<tr class="memdesc:a0723335d3b8736940f4ebbc1c35db434"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存映射文件访问提示枚举  <a href="#a0723335d3b8736940f4ebbc1c35db434">更多...</a><br /></td></tr>
+<tr class="memitem:ad98daba65ac5774a35e0ddcbccc75646" id="r_ad98daba65ac5774a35e0ddcbccc75646"><td class="memItemLeft"><a id="ad98daba65ac5774a35e0ddcbccc75646" name="ad98daba65ac5774a35e0ddcbccc75646"></a>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
+<tr class="memdesc:ad98daba65ac5774a35e0ddcbccc75646"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
+<tr class="memitem:a277537f2fea816a4524037845757643d" id="r_a277537f2fea816a4524037845757643d"><td class="memItemLeft"><a id="a277537f2fea816a4524037845757643d" name="a277537f2fea816a4524037845757643d"></a>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
+<tr class="memdesc:a277537f2fea816a4524037845757643d"><td class="mdescLeft">&#160;</td><td class="mdescRight">偏移量类型 <br /></td></tr>
 <tr class="memitem:ad0cc72b48e4f83d991d4e93df7b3725b" id="r_ad0cc72b48e4f83d991d4e93df7b3725b"><td class="memItemLeft"><a id="ad0cc72b48e4f83d991d4e93df7b3725b" name="ad0cc72b48e4f83d991d4e93df7b3725b"></a>
-using&#160;</td><td class="memItemRight"><b>native_handle_type</b> = _NEFORCE <a class="el" href="#ad0cc72b48e4f83d991d4e93df7b3725b">native_handle_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>native_handle_type</b></td></tr>
 <tr class="memdesc:ad0cc72b48e4f83d991d4e93df7b3725b"><td class="mdescLeft">&#160;</td><td class="mdescRight">原生文件句柄类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a03ae3986546ade3ce21c9ab5f6488f64" id="r_a03ae3986546ade3ce21c9ab5f6488f64"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</a> (<a class="el" href="#ad0cc72b48e4f83d991d4e93df7b3725b">native_handle_type</a> file_handle)</td></tr>
-<tr class="memdesc:a03ae3986546ade3ce21c9ab5f6488f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a4644dee594ab15e14d490ec6e22fe6ac" id="r_a4644dee594ab15e14d490ec6e22fe6ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</a> (<a class="el" href="#ad0cc72b48e4f83d991d4e93df7b3725b">native_handle_type</a> file_handle) noexcept</td></tr>
+<tr class="memdesc:a4644dee594ab15e14d490ec6e22fe6ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:ae773c76c0a97fa0fcb4c2b3b8eff5104" id="r_ae773c76c0a97fa0fcb4c2b3b8eff5104"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae773c76c0a97fa0fcb4c2b3b8eff5104">~file_mapper</a> ()</td></tr>
 <tr class="memdesc:ae773c76c0a97fa0fcb4c2b3b8eff5104"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
 <tr class="memitem:a58de08db8828d70258bef898e5b25826" id="r_a58de08db8828d70258bef898e5b25826"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a58de08db8828d70258bef898e5b25826">file_mapper</a> (file_mapper &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a58de08db8828d70258bef898e5b25826"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:afc6b9e0c3d5397116650c79f3f741911" id="r_afc6b9e0c3d5397116650c79f3f741911"><td class="memItemLeft"><a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afc6b9e0c3d5397116650c79f3f741911">operator=</a> (<a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memitem:afc6b9e0c3d5397116650c79f3f741911" id="r_afc6b9e0c3d5397116650c79f3f741911"><td class="memItemLeft"><a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afc6b9e0c3d5397116650c79f3f741911">operator=</a> (<a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:afc6b9e0c3d5397116650c79f3f741911"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
-<tr class="memitem:aca470eec36db5c36b4ba0a183fd5fabd" id="r_aca470eec36db5c36b4ba0a183fd5fabd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aca470eec36db5c36b4ba0a183fd5fabd">map</a> (<a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a> <a class="el" href="#a5d302a5461c5776f3f5174692f16d6a0">offset</a>=0, <a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a> <a class="el" href="#adf4a65d81b7410d341656a23a7e893d6">size</a>=0, <a class="el" href="group___file.html#gaf69b29599e7335c104e563f1e2c7057f">file_access</a> <a class="el" href="#a49e83861dd83df4881398a46f075c4e2">access</a>=<a class="el" href="group___file.html#ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4">file_access::READ</a>, <a class="el" href="group___file.html#ga99194a9bdc017af4c8530be2975b4693">file_map_hint</a> hint=<a class="el" href="group___file.html#gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb">file_map_hint::SEQUENTIAL</a>)</td></tr>
-<tr class="memdesc:aca470eec36db5c36b4ba0a183fd5fabd"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射文件到内存  <br /></td></tr>
+<tr class="memitem:a0865d4f81354e1510cf400166ac32c2a" id="r_a0865d4f81354e1510cf400166ac32c2a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0865d4f81354e1510cf400166ac32c2a">map</a> (<a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a> offset=0, <a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a> size=0, <a class="el" href="group___file.html#ga4f9516d10d4618b3ceab734ced941b93">file_access</a> access=<a class="el" href="group___file.html#gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e">file_access::read</a>, <a class="el" href="#a0723335d3b8736940f4ebbc1c35db434">file_mapper::hint</a> hint<a class="el" href="#a0723335d3b8736940f4ebbc1c35db434">hint</a>=<a class="el" href="#a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e">file_mapper::hint::sequential</a>)</td></tr>
+<tr class="memdesc:a0865d4f81354e1510cf400166ac32c2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射文件到内存  <br /></td></tr>
 <tr class="memitem:aa05938b8db00bcc2ff84f33bcd70f65b" id="r_aa05938b8db00bcc2ff84f33bcd70f65b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa05938b8db00bcc2ff84f33bcd70f65b">unmap</a> () noexcept</td></tr>
 <tr class="memdesc:aa05938b8db00bcc2ff84f33bcd70f65b"><td class="mdescLeft">&#160;</td><td class="mdescRight">解除映射  <br /></td></tr>
-<tr class="memitem:accb15b1990c3c4d7c8b21a7d16a21c68" id="r_accb15b1990c3c4d7c8b21a7d16a21c68"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#accb15b1990c3c4d7c8b21a7d16a21c68">remap</a> (<a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a> new_offset, <a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a> new_size)</td></tr>
+<tr class="memitem:accb15b1990c3c4d7c8b21a7d16a21c68" id="r_accb15b1990c3c4d7c8b21a7d16a21c68"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#accb15b1990c3c4d7c8b21a7d16a21c68">remap</a> (<a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a> new_offset, <a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a> new_size)</td></tr>
 <tr class="memdesc:accb15b1990c3c4d7c8b21a7d16a21c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">重新映射到新区域  <br /></td></tr>
-<tr class="memitem:aec636fb0486d7b064e3740a799c6c2dd" id="r_aec636fb0486d7b064e3740a799c6c2dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aec636fb0486d7b064e3740a799c6c2dd">flush</a> (bool <a class="el" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>=false) noexcept</td></tr>
+<tr class="memitem:aec636fb0486d7b064e3740a799c6c2dd" id="r_aec636fb0486d7b064e3740a799c6c2dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aec636fb0486d7b064e3740a799c6c2dd">flush</a> (bool async=false) noexcept</td></tr>
 <tr class="memdesc:aec636fb0486d7b064e3740a799c6c2dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">刷新映射区域到磁盘  <br /></td></tr>
 <tr class="memitem:a3f64abc9527fc4f64281cacf4dc0eb2f" id="r_a3f64abc9527fc4f64281cacf4dc0eb2f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3f64abc9527fc4f64281cacf4dc0eb2f">lock_pages</a> (bool lock_in_memory) const noexcept</td></tr>
 <tr class="memdesc:a3f64abc9527fc4f64281cacf4dc0eb2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">锁定/解锁映射页到物理内存  <br /></td></tr>
@@ -136,20 +165,20 @@ Public 成员函数</h2></td></tr>
 void *&#160;</td><td class="memItemRight"><b>data</b> () const noexcept</td></tr>
 <tr class="memdesc:a5c6de48829293f032de17f2bd0a7edb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取映射起始地址指针 <br /></td></tr>
 <tr class="memitem:adf4a65d81b7410d341656a23a7e893d6" id="r_adf4a65d81b7410d341656a23a7e893d6"><td class="memItemLeft"><a id="adf4a65d81b7410d341656a23a7e893d6" name="adf4a65d81b7410d341656a23a7e893d6"></a>
-<a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a>&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
+<a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a>&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
 <tr class="memdesc:adf4a65d81b7410d341656a23a7e893d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取映射字节大小 <br /></td></tr>
 <tr class="memitem:a5d302a5461c5776f3f5174692f16d6a0" id="r_a5d302a5461c5776f3f5174692f16d6a0"><td class="memItemLeft"><a id="a5d302a5461c5776f3f5174692f16d6a0" name="a5d302a5461c5776f3f5174692f16d6a0"></a>
-<a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a>&#160;</td><td class="memItemRight"><b>offset</b> () const noexcept</td></tr>
+<a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a>&#160;</td><td class="memItemRight"><b>offset</b> () const noexcept</td></tr>
 <tr class="memdesc:a5d302a5461c5776f3f5174692f16d6a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取映射偏移 <br /></td></tr>
 <tr class="memitem:a49e83861dd83df4881398a46f075c4e2" id="r_a49e83861dd83df4881398a46f075c4e2"><td class="memItemLeft"><a id="a49e83861dd83df4881398a46f075c4e2" name="a49e83861dd83df4881398a46f075c4e2"></a>
-<a class="el" href="group___file.html#gaf69b29599e7335c104e563f1e2c7057f">file_access</a>&#160;</td><td class="memItemRight"><b>access</b> () const noexcept</td></tr>
+<a class="el" href="group___file.html#ga4f9516d10d4618b3ceab734ced941b93">file_access</a>&#160;</td><td class="memItemRight"><b>access</b> () const noexcept</td></tr>
 <tr class="memdesc:a49e83861dd83df4881398a46f075c4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取访问权限 <br /></td></tr>
 <tr class="memitem:a9ce718714ec729afc612e75b1b04fa89" id="r_a9ce718714ec729afc612e75b1b04fa89"><td class="memItemLeft"><a id="a9ce718714ec729afc612e75b1b04fa89" name="a9ce718714ec729afc612e75b1b04fa89"></a>
 bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td></tr>
 <tr class="memdesc:a9ce718714ec729afc612e75b1b04fa89"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已映射 <br /></td></tr>
-<tr class="memitem:ab8c474de3376c5aa22f9113af746b188" id="r_ab8c474de3376c5aa22f9113af746b188"><td class="memItemLeft"><a id="ab8c474de3376c5aa22f9113af746b188" name="ab8c474de3376c5aa22f9113af746b188"></a>
-<a class="el" href="structneforce_1_1file__mapper_1_1map__info.html">map_info</a>&#160;</td><td class="memItemRight"><b>info</b> () const noexcept</td></tr>
-<tr class="memdesc:ab8c474de3376c5aa22f9113af746b188"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取映射状态快照 <br /></td></tr>
+<tr class="memitem:a126e867af7bfdc81d726d8ef413e2050" id="r_a126e867af7bfdc81d726d8ef413e2050"><td class="memItemLeft"><a id="a126e867af7bfdc81d726d8ef413e2050" name="a126e867af7bfdc81d726d8ef413e2050"></a>
+<a class="el" href="structneforce_1_1file__mapper_1_1snapshot.html">snapshot</a>&#160;</td><td class="memItemRight"><b>get_snapshot</b> () const noexcept</td></tr>
+<tr class="memdesc:a126e867af7bfdc81d726d8ef413e2050"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取映射状态快照 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>内存映射文件工具类 </p>
@@ -173,9 +202,44 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 不持有文件句柄所有权，句柄生命周期由调用方保证。 </dd></dl>
 
 <p class="definition">在文件 <a class="el" href="file__mapper_8hpp_source.html">file_mapper.hpp</a> 第 <a class="el" href="file__mapper_8hpp_source.html#l00045">45</a> 行定义.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a03ae3986546ade3ce21c9ab5f6488f64" name="a03ae3986546ade3ce21c9ab5f6488f64"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a03ae3986546ade3ce21c9ab5f6488f64">&#9670;&#160;</a></span>file_mapper() <span class="overload">[1/2]</span></h2>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a0723335d3b8736940f4ebbc1c35db434" name="a0723335d3b8736940f4ebbc1c35db434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0723335d3b8736940f4ebbc1c35db434">&#9670;&#160;</a></span>hint</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a0723335d3b8736940f4ebbc1c35db434">neforce::file_mapper::hint</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>内存映射文件访问提示枚举 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555" name="a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555"></a>normal&#160;</td><td class="fielddoc"><p>常规访问模式 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" name="a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e"></a>sequential&#160;</td><td class="fielddoc"><p>顺序访问模式 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509" name="a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509"></a>random&#160;</td><td class="fielddoc"><p>随机访问模式 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="file__mapper_8hpp_source.html">file_mapper.hpp</a> 第 <a class="el" href="file__mapper_8hpp_source.html#l00067">67</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a4644dee594ab15e14d490ec6e22fe6ac" name="a4644dee594ab15e14d490ec6e22fe6ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4644dee594ab15e14d490ec6e22fe6ac">&#9670;&#160;</a></span>file_mapper() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -192,7 +256,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -228,7 +292,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 <p>析构函数 </p>
 <p>自动解除映射并释放相关资源。 </p>
 
-<p class="reference">引用了 <a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper()</a>.</p>
 
 </div>
 </div>
@@ -263,7 +327,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper()</a>.</p>
 
 </div>
 </div>
@@ -349,8 +413,8 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 
 </div>
 </div>
-<a id="aca470eec36db5c36b4ba0a183fd5fabd" name="aca470eec36db5c36b4ba0a183fd5fabd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca470eec36db5c36b4ba0a183fd5fabd">&#9670;&#160;</a></span>map()</h2>
+<a id="a0865d4f81354e1510cf400166ac32c2a" name="a0865d4f81354e1510cf400166ac32c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0865d4f81354e1510cf400166ac32c2a">&#9670;&#160;</a></span>map()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -358,22 +422,22 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
         <tr>
           <td class="memname">bool neforce::file_mapper::map </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+          <td class="paramtype"><a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+          <td class="paramtype"><a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___file.html#gaf69b29599e7335c104e563f1e2c7057f">file_access</a></td>          <td class="paramname"><span class="paramname"><em>access</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___file.html#ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4">file_access::READ</a></span>, </td>
+          <td class="paramtype"><a class="el" href="group___file.html#ga4f9516d10d4618b3ceab734ced941b93">file_access</a></td>          <td class="paramname"><span class="paramname"><em>access</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___file.html#gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e">file_access::read</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___file.html#ga99194a9bdc017af4c8530be2975b4693">file_map_hint</a></td>          <td class="paramname"><span class="paramname"><em>hint</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___file.html#gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb">file_map_hint::SEQUENTIAL</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a0723335d3b8736940f4ebbc1c35db434">file_mapper::hint</a></td>          <td class="paramname"><span class="paramname"><em>hint</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e">file_mapper::hint::sequential</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -394,7 +458,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 <dd>
 写操作可能需要权限。 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="file__mapper_8hpp_source.html#l00191">access()</a>, <a class="el" href="file__mapper_8hpp_source.html#l00186">offset()</a>, <a class="el" href="file__constants_8hpp_source.html#l00057">READ</a>, <a class="el" href="file__constants_8hpp_source.html#l00263">SEQUENTIAL</a> , 以及 <a class="el" href="file__mapper_8hpp_source.html#l00181">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="file__mapper_8hpp_source.html#l00192">access()</a>, <a class="el" href="file__mapper_8hpp_source.html#l00187">offset()</a>, <a class="el" href="file__constants_8hpp_source.html#l00045">read</a>, <a class="el" href="file__mapper_8hpp_source.html#l00069">sequential</a> , 以及 <a class="el" href="file__mapper_8hpp_source.html#l00182">size()</a>.</p>
 
 </div>
 </div>
@@ -408,9 +472,9 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</a> &amp; neforce::file_mapper::operator= </td>
+          <td class="memname"><a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</a> &amp; neforce::file_mapper::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -430,7 +494,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#a03ae3986546ade3ce21c9ab5f6488f64">file_mapper()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a4644dee594ab15e14d490ec6e22fe6ac">file_mapper()</a>.</p>
 
 </div>
 </div>
@@ -443,12 +507,12 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
         <tr>
           <td class="memname">bool neforce::file_mapper::remap </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a></td>          <td class="paramname"><span class="paramname"><em>new_offset</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a></td>          <td class="paramname"><span class="paramname"><em>new_offset</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a0be1f02324599c25be068742c80fd7c0">size_type</a></td>          <td class="paramname"><span class="paramname"><em>new_size</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#ad98daba65ac5774a35e0ddcbccc75646">size_type</a></td>          <td class="paramname"><span class="paramname"><em>new_size</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -515,7 +579,7 @@ bool&#160;</td><td class="memItemRight"><b>is_mapped</b> () const noexcept</td><
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1file__mapper.html">file_mapper</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

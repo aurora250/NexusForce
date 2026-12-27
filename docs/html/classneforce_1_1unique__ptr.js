@@ -22,7 +22,7 @@ var classneforce_1_1unique__ptr =
     [ "operator=", "classneforce_1_1unique__ptr.html#a6b6fac9d04973edf2d76b01a52e24abf", null ],
     [ "operator=", "classneforce_1_1unique__ptr.html#ae3f6a119172aab59b768e1e3af9111a2", null ],
     [ "operator=", "classneforce_1_1unique__ptr.html#ae3d234c6c8056a6a0e45437a3c96ed37", null ],
-    [ "release", "classneforce_1_1unique__ptr.html#ad6923036e4ee2baab7ea6217ff45da3e", null ],
+    [ "release", "classneforce_1_1unique__ptr.html#ad46771c24c51f0da61274122e69009cb", null ],
     [ "reset", "classneforce_1_1unique__ptr.html#a056ed7d7096f7361e51c3d4e57a57d34", null ],
     [ "swap", "classneforce_1_1unique__ptr.html#a01c832787b1b107ddde67f5b873efe89", null ]
 ];

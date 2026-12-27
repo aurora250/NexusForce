@@ -1,29 +1,15 @@
 var classneforce_1_1smtp__socket =
 [
-    [ "response", "structneforce_1_1smtp__socket_1_1response.html", "structneforce_1_1smtp__socket_1_1response" ],
-    [ "starttls_result", "structneforce_1_1smtp__socket_1_1starttls__result.html", "structneforce_1_1smtp__socket_1_1starttls__result" ],
-    [ "auth_method", "classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3", [
-      [ "none", "classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
-      [ "plain", "classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3aac7938d40cfc2307e2bf325d28e7884e", null ],
-      [ "login", "classneforce_1_1smtp__socket.html#a12fb3c05e73748be054496cdef21f2f3ad56b699830e77ba53855679cb1d252da", null ]
-    ] ],
-    [ "tls_mode", "classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523ca", [
-      [ "none", "classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
-      [ "implicit", "classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caacd1fed5e3277af3a9210b25059d86ff9", null ],
-      [ "starttls", "classneforce_1_1smtp__socket.html#a1c56b165196193c28697bcddb22523caa637dd61b00a5ae25ea8d50639f100e7a", null ]
-    ] ],
-    [ "smtp_socket", "classneforce_1_1smtp__socket.html#a1fdc23068731f08120a0f283f03f7c07", null ],
-    [ "smtp_socket", "classneforce_1_1smtp__socket.html#aa730a8666b5bec8f8d2d8e24bb8c145a", null ],
-    [ "authenticate", "classneforce_1_1smtp__socket.html#a3204ed4001533cebcb7c957fcf6b508f", null ],
+    [ "smtp_socket", "classneforce_1_1smtp__socket.html#ab2a4c6c1b3b618dcf0c71d7cdc2237fd", null ],
+    [ "smtp_socket", "classneforce_1_1smtp__socket.html#ae28b210961cb7893c55c8b0aa5aad8a8", null ],
     [ "cipher_name", "classneforce_1_1smtp__socket.html#a015a40c3ec33b73f6dcee48033a65681", null ],
-    [ "connect", "classneforce_1_1smtp__socket.html#ab87bf78f45a3da770ef0b67f445e4d5d", null ],
-    [ "connect", "classneforce_1_1smtp__socket.html#a5acba0c3eb856f7c5eba89d6736fc525", null ],
-    [ "disconnect", "classneforce_1_1smtp__socket.html#a9b27ee30ab1cf41933f36ac4b47c1c0e", null ],
-    [ "is_connected", "classneforce_1_1smtp__socket.html#a53df2885f3a67794894beb73f9eef761", null ],
     [ "is_tls_active", "classneforce_1_1smtp__socket.html#aa3f84fadb2b61562f2a410d80be6be81", null ],
-    [ "noop", "classneforce_1_1smtp__socket.html#a9489bafa39fccfc40e7b78f4ffc3e40e", null ],
-    [ "send", "classneforce_1_1smtp__socket.html#a6762355fe3bf4f7b724e17c6682d3bd0", null ],
-    [ "starttls", "classneforce_1_1smtp__socket.html#add64cdcf4ec180508ceb1d990502a8e3", null ],
     [ "tls_version", "classneforce_1_1smtp__socket.html#aebc059d5f8487f6874c43a182abcce55", null ],
-    [ "verify_peer", "classneforce_1_1smtp__socket.html#aa6f3f7d28df5232ef96aaddb7782074b", null ]
+    [ "verify_peer", "classneforce_1_1smtp__socket.html#aa6f3f7d28df5232ef96aaddb7782074b", null ],
+    [ "ctx_", "classneforce_1_1smtp__socket.html#ac8274a47f111b42fafa4824df68afb4f", null ],
+    [ "read_buffer_", "classneforce_1_1smtp__socket.html#a08dedc3325ca55ee093b5195e95046e1", null ],
+    [ "read_pos_", "classneforce_1_1smtp__socket.html#aa16d753eddb8973e045ef0bd98a8d306", null ],
+    [ "read_size_", "classneforce_1_1smtp__socket.html#ae4b83ab9a7d2c2ea166cc208b8cb6eea", null ],
+    [ "ssl_", "classneforce_1_1smtp__socket.html#a541cb6abab7ae0479b01242b52ea3bf7", null ],
+    [ "tls_active_", "classneforce_1_1smtp__socket.html#a69b7f82b7c8f9de7ef8b8de8c48ad649", null ]
 ];

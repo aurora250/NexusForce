@@ -92,7 +92,7 @@ public:
 
     element render() override;
 
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
 private:
     streaming_text_option opt_;

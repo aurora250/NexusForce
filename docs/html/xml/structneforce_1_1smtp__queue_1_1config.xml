@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1smtp__queue_1_1config" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::smtp_queue::config</compoundname>
+    <includes refid="smtp__queue_8hpp" local="no">smtp_queue.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1config_1a32bbe4e71ea7864a6e8c50d27bddcba4" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>path neforce::smtp_queue::config::directory</definition>
+        <argsstring></argsstring>
+        <name>directory</name>
+        <qualifiedname>neforce::smtp_queue::config::directory</qualifiedname>
+        <briefdescription>
+<para>spool 目录 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="53" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1config_1ad90c2f979ea6fd94ad3ab30a7c65fb79" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::smtp_queue::config::max_attempts</definition>
+        <argsstring></argsstring>
+        <name>max_attempts</name>
+        <qualifiedname>neforce::smtp_queue::config::max_attempts</qualifiedname>
+        <briefdescription>
+<para>单封邮件最大投递尝试次数，0 表示不限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="54" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1config_1a27a94bc34a54e6b7c85fb8c8b1ad816e" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::smtp_queue::config::retry_interval</definition>
+        <argsstring></argsstring>
+        <name>retry_interval</name>
+        <qualifiedname>neforce::smtp_queue::config::retry_interval</qualifiedname>
+        <briefdescription>
+<para>两次投递尝试之间的默认间隔 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="55" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="55" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1config_1af60703eff13070dedd287283f22ce3bc" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::smtp_queue::config::max_message_size</definition>
+        <argsstring></argsstring>
+        <name>max_message_size</name>
+        <qualifiedname>neforce::smtp_queue::config::max_message_size</qualifiedname>
+        <briefdescription>
+<para>单封邮件序列化后的最大字节数，0 表示不限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="56" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="56" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>SMTP 队列配置 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="7">
+        <label>neforce::basic_string_view&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string__view"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>neforce::byte_size</label>
+        <link refid="classneforce_1_1byte__size"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>neforce::duration&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="8">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>neforce::icommon&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; path &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="16">
+        <label>neforce::icomparable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; path &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="10">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="17">
+        <label>neforce::ihashable&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; path &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="13">
+        <label>neforce::iobject&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>neforce::istringify&lt; byte_size &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="6">
+        <label>neforce::istringify&lt; path &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="2">
+        <label>neforce::path</label>
+        <link refid="classneforce_1_1path"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>spliter</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::smtp_queue::config</label>
+        <link refid="structneforce_1_1smtp__queue_1_1config"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>directory</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>retry_interval</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>max_message_size</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="52" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="52" bodyend="57"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1smtp__queue_1_1config_1a32bbe4e71ea7864a6e8c50d27bddcba4" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::config</scope><name>directory</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1config_1ad90c2f979ea6fd94ad3ab30a7c65fb79" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::config</scope><name>max_attempts</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1config_1af60703eff13070dedd287283f22ce3bc" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::config</scope><name>max_message_size</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1config_1a27a94bc34a54e6b7c85fb8c8b1ad816e" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::config</scope><name>retry_interval</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

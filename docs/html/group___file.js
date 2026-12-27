@@ -21,14 +21,14 @@ var group___file =
         [ "offset", "structneforce_1_1file_1_1chunk__info.html#aa0c6fee05096d5a829200fd76bd9662d", null ],
         [ "size", "structneforce_1_1file_1_1chunk__info.html#ad8fdfb44e70187d163fd06ca50d26de4", null ]
       ] ],
-      [ "difference_type", "classneforce_1_1file.html#ae893e22b81ff139184d4f5db1cdc78cc", null ],
-      [ "native_handle_type", "classneforce_1_1file.html#af5b53e43a0d05deccb511185452945c3", null ],
-      [ "size_type", "classneforce_1_1file.html#a7eb11e1e9e3235ceca5d1879bf908f51", null ],
+      [ "difference_type", "classneforce_1_1file.html#a76773b3f09c459e4cb266f18d0f82ed5", null ],
+      [ "native_handle_type", "classneforce_1_1file.html#a8d5d3f9a7d42da53df002375418f75d6", null ],
+      [ "size_type", "classneforce_1_1file.html#a4a4eef3c431a2894df587c3714c37193", null ],
       [ "file", "classneforce_1_1file.html#a7dd3f5bf8d874dd0fd6da27b15ad9109", null ],
-      [ "file", "classneforce_1_1file.html#ac00ad947c3815b7d74704302690e94cb", null ],
+      [ "file", "classneforce_1_1file.html#af34cbf5dbe64f13c32d6a031d65e60d4", null ],
       [ "file", "classneforce_1_1file.html#a1834ad568664a0a9febbf37519c955c9", null ],
       [ "~file", "classneforce_1_1file.html#a8dda3d90b786fec2eef8ce902fcf9240", null ],
-      [ "async", "classneforce_1_1file.html#ac704c419e32735ae23d38dd8cacc4ec9", null ],
+      [ "async", "classneforce_1_1file.html#a61f1a00eaadc7bb22105d17f61c52837", null ],
       [ "begin_lines", "classneforce_1_1file.html#a51dc81f945166a6a0b5f42d018b3f43e", null ],
       [ "chunks_info", "classneforce_1_1file.html#aa522ca4d4fd6fd3ee09942dbd59e3d83", null ],
       [ "clear_error", "classneforce_1_1file.html#a57a5e6468f531f67b7e4abd16e6fb119", null ],
@@ -36,15 +36,15 @@ var group___file =
       [ "end_lines", "classneforce_1_1file.html#ac284b57cfea15f7246e7450bf7f6d952", null ],
       [ "file_path", "classneforce_1_1file.html#a6ce83041face6bcb5f397cba848c320c", null ],
       [ "flush", "classneforce_1_1file.html#aa72a538356e8e57e518690ee9ae262f8", null ],
-      [ "info", "classneforce_1_1file.html#ae2653c887ec3e5604d08fa2747885dea", null ],
+      [ "info", "classneforce_1_1file.html#a0c9bf8db9fac5559ac1841e433fadb13", null ],
       [ "is_append", "classneforce_1_1file.html#aac7f77b3e4943baea9fc6c1b56382858", null ],
       [ "is_opened", "classneforce_1_1file.html#a60f704405fcb4c2837f054842cf994dd", null ],
       [ "last_error_code", "classneforce_1_1file.html#a91622356280125b622fce8c98cc2e4fa", null ],
-      [ "locker", "classneforce_1_1file.html#ae9cfb4fc7f0e8990bf53ca6042d98eea", null ],
-      [ "mapper", "classneforce_1_1file.html#a34169b02d8039ae11e457647870a2693", null ],
+      [ "locker", "classneforce_1_1file.html#a1514bae3368b2bb58914f3e7a390a598", null ],
+      [ "mapper", "classneforce_1_1file.html#a003f19f33a0ebd38cc6b732ccb8cb90b", null ],
       [ "native_handle", "classneforce_1_1file.html#ad6e0e78778d0bf799173d1deec982928", null ],
-      [ "open", "classneforce_1_1file.html#a87e36e55d7cefc3e1c8f6eb6cac4fe38", null ],
-      [ "open", "classneforce_1_1file.html#a87dc50750edaa785b40fcc9a4252bc66", null ],
+      [ "open", "classneforce_1_1file.html#ab6719e07552d4f7ddee87801ebca5edc", null ],
+      [ "open", "classneforce_1_1file.html#a252b7a76db73f8e8b8fcc4746c4d7c61", null ],
       [ "operator=", "classneforce_1_1file.html#af570529be126f3488e981dc9acc5987b", null ],
       [ "prefetch", "classneforce_1_1file.html#a73eb2715b3fefa45c2adf37b20d33332", null ],
       [ "read", "classneforce_1_1file.html#a0b0d096733836d518416c3342d2b1dae", null ],
@@ -60,7 +60,7 @@ var group___file =
       [ "read_line", "classneforce_1_1file.html#a8ca03b9adb0461c926b57075476ba8bc", null ],
       [ "read_line", "classneforce_1_1file.html#a3be041546bc937fccc9419b205e023f8", null ],
       [ "read_lines", "classneforce_1_1file.html#a8f998dd33d176c6dfdee4db7a8b67e82", null ],
-      [ "seek", "classneforce_1_1file.html#a51433e5e833412d2b0f371b10a569cd9", null ],
+      [ "seek", "classneforce_1_1file.html#aa785d3ec17c4e907d50826592183876d", null ],
       [ "size", "classneforce_1_1file.html#acec80b89a321a229757f61201a0873ed", null ],
       [ "size", "classneforce_1_1file.html#ada156c35bfa75a94db21c728b3e4523e", null ],
       [ "size64", "classneforce_1_1file.html#a12ec7876c415ee64e402ff3c2df99fb3", null ],
@@ -73,18 +73,14 @@ var group___file =
       [ "write_chunks", "classneforce_1_1file.html#a5c921e416855c987cb5570f781fcd06f", null ]
     ] ],
     [ "neforce::file_async", "classneforce_1_1file__async.html", [
-      [ "difference_type", "classneforce_1_1file__async.html#a0084dffc6d8c044ea6465453afad8c21", null ],
+      [ "difference_type", "classneforce_1_1file__async.html#a1c3d19d9ddfefbb5686bd33e37787293", null ],
       [ "native_handle_type", "classneforce_1_1file__async.html#a05bb92b1a32893fbcbcfa673b0d46a57", null ],
-      [ "size_type", "classneforce_1_1file__async.html#a02767dfe6c2e3fbce082c91231e2094a", null ],
+      [ "size_type", "classneforce_1_1file__async.html#add74559ea3f02fed8fd86ff6cfca6024", null ],
       [ "file_async", "classneforce_1_1file__async.html#a12d369cd25415adfd8c4fe92c675b025", null ],
       [ "~file_async", "classneforce_1_1file__async.html#a4c7cdb286f86503341ce08a845902590", null ],
       [ "file_async", "classneforce_1_1file__async.html#af3f35d178979b49aa12cee580dbc28a4", null ],
-      [ "async_read", "classneforce_1_1file__async.html#a96b39dd3e53c70c6bf5f8b2c44e46c99", null ],
-      [ "async_read", "classneforce_1_1file__async.html#afde960bfefd4d33c60cb21d12302469d", null ],
-      [ "async_read", "classneforce_1_1file__async.html#a10ed1fff1578c4496f4b8bef044bae8d", null ],
-      [ "async_write", "classneforce_1_1file__async.html#a098d3b285704a59e05e9783546472cc8", null ],
-      [ "async_write", "classneforce_1_1file__async.html#afdb5e5fc4d46133e21c4336b579d6b9f", null ],
-      [ "async_write", "classneforce_1_1file__async.html#ab4bb39f88a391b4568c0798b5927762a", null ],
+      [ "async_read", "classneforce_1_1file__async.html#a6c8f9bab4beb177ba91b08069818888b", null ],
+      [ "async_write", "classneforce_1_1file__async.html#a71d7e0e2b255049e3276e991407a846d", null ],
       [ "native_handle", "classneforce_1_1file__async.html#abb50c5226af0d707f37b4f6731ed4f80", null ],
       [ "operator=", "classneforce_1_1file__async.html#a127bf30a38747083454d8d99a10f7c9e", null ]
     ] ],
@@ -97,11 +93,13 @@ var group___file =
         [ "size_diff", "structneforce_1_1file__diff_1_1binary__diff__entry.html#ad4927e074b1512a2c78682d7e2cd6feb", null ]
       ] ],
       [ "difference_type", "classneforce_1_1file__diff.html#a27fd908d062a00d6fc456dd4386def66", null ],
-      [ "size_type", "classneforce_1_1file__diff.html#a5c93da0f456ca548667710e7ee60d19c", null ]
+      [ "native_handle_type", "classneforce_1_1file__diff.html#a16a19a8e0f4e8b53e7dadebfe0db207f", null ],
+      [ "size_type", "classneforce_1_1file__diff.html#a675c9468175d9fe0408e0c5979eebfbf", null ]
     ] ],
     [ "neforce::file_info", "classneforce_1_1file__info.html", [
+      [ "difference_type", "classneforce_1_1file__info.html#ae8cea78b3b98074b87a20b48147e4549", null ],
       [ "native_handle_type", "classneforce_1_1file__info.html#a2678ab16a788ae5811a045e4b7ee9f30", null ],
-      [ "size_type", "classneforce_1_1file__info.html#a84bc32a81408aac4a469927c9ea51115", null ],
+      [ "size_type", "classneforce_1_1file__info.html#a760a3f9d106c6db955896780c3576291", null ],
       [ "file_info", "classneforce_1_1file__info.html#ae7b12dbe614acf29899a925866acf094", null ],
       [ "attributes", "classneforce_1_1file__info.html#a53d861d80d1328e5e3cd70b241a87579", null ],
       [ "creation_time", "classneforce_1_1file__info.html#a2be202c51bbd20748db899e294851189", null ],
@@ -119,10 +117,11 @@ var group___file =
     [ "neforce::file_locker", "classneforce_1_1file__locker.html", [
       [ "difference_type", "classneforce_1_1file__locker.html#a133990b287a0573e1dada9cbea2ec250", null ],
       [ "native_handle_type", "classneforce_1_1file__locker.html#a33f8303bad111ec667afd43009d487ac", null ],
+      [ "size_type", "classneforce_1_1file__locker.html#a37e90929672e370ef92d75daa84a8ccc", null ],
       [ "file_locker", "classneforce_1_1file__locker.html#adc50128eb619b49c04eacf5e44b21b6b", null ],
       [ "is_locked", "classneforce_1_1file__locker.html#acbf27c1b883a71f667e5eda216c4b0fb", null ],
-      [ "lock", "classneforce_1_1file__locker.html#a95992e8b7881970e66db0b9a14eab9b1", null ],
-      [ "lock_whole", "classneforce_1_1file__locker.html#a5ca9bf7f953c284d5f281a59ec61199e", null ],
+      [ "lock", "classneforce_1_1file__locker.html#a78183a454d729f6639f90df6094ed3d4", null ],
+      [ "lock_whole", "classneforce_1_1file__locker.html#acfcaaf0282e6324fe11c2fe8febb8440", null ],
       [ "try_lock", "classneforce_1_1file__locker.html#a9be0f519322185619928833b04af6acf", null ],
       [ "unlock", "classneforce_1_1file__locker.html#a07c009f44a6ce9666c2f2d5167a72c35", null ],
       [ "unlock_whole", "classneforce_1_1file__locker.html#ad1bb978caf6a596a1d0ec7171be910e8", null ]
@@ -135,25 +134,31 @@ var group___file =
       [ "unlock", "classneforce_1_1file__lock__guard.html#a297b363c8f84d7bc569446816c0b53cc", null ]
     ] ],
     [ "neforce::file_mapper", "classneforce_1_1file__mapper.html", [
-      [ "map_info", "structneforce_1_1file__mapper_1_1map__info.html", [
-        [ "access", "structneforce_1_1file__mapper_1_1map__info.html#a35d3e3ec3414aad4e2ddaf3d17246927", null ],
-        [ "address", "structneforce_1_1file__mapper_1_1map__info.html#a3604fdc65b54b8dddef1dfb239dd74a3", null ],
-        [ "is_mapped", "structneforce_1_1file__mapper_1_1map__info.html#a7bc4f3e769b733fb62fe9de7302530e1", null ],
-        [ "offset", "structneforce_1_1file__mapper_1_1map__info.html#a91ddd840e52223a48b2ebca655388e50", null ],
-        [ "size", "structneforce_1_1file__mapper_1_1map__info.html#ad7191bbbc7727a1cf38a15a4789955df", null ]
+      [ "snapshot", "structneforce_1_1file__mapper_1_1snapshot.html", [
+        [ "access", "structneforce_1_1file__mapper_1_1snapshot.html#a6189cf0307d1bccc7a20c46d2fe37478", null ],
+        [ "address", "structneforce_1_1file__mapper_1_1snapshot.html#ace1fecfe51c7986c0bf837349cd8b71a", null ],
+        [ "is_mapped", "structneforce_1_1file__mapper_1_1snapshot.html#a5fea7108ca3867c3565eff929b8c9f32", null ],
+        [ "offset", "structneforce_1_1file__mapper_1_1snapshot.html#a25313c6ec789add9986a047d7c21825b", null ],
+        [ "size", "structneforce_1_1file__mapper_1_1snapshot.html#a70a2464328c349e0dcef27789250351b", null ]
       ] ],
+      [ "difference_type", "classneforce_1_1file__mapper.html#a277537f2fea816a4524037845757643d", null ],
       [ "native_handle_type", "classneforce_1_1file__mapper.html#ad0cc72b48e4f83d991d4e93df7b3725b", null ],
-      [ "size_type", "classneforce_1_1file__mapper.html#a0be1f02324599c25be068742c80fd7c0", null ],
-      [ "file_mapper", "classneforce_1_1file__mapper.html#a03ae3986546ade3ce21c9ab5f6488f64", null ],
+      [ "size_type", "classneforce_1_1file__mapper.html#ad98daba65ac5774a35e0ddcbccc75646", null ],
+      [ "hint", "classneforce_1_1file__mapper.html#a0723335d3b8736940f4ebbc1c35db434", [
+        [ "normal", "classneforce_1_1file__mapper.html#a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555", null ],
+        [ "sequential", "classneforce_1_1file__mapper.html#a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e", null ],
+        [ "random", "classneforce_1_1file__mapper.html#a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509", null ]
+      ] ],
+      [ "file_mapper", "classneforce_1_1file__mapper.html#a4644dee594ab15e14d490ec6e22fe6ac", null ],
       [ "~file_mapper", "classneforce_1_1file__mapper.html#ae773c76c0a97fa0fcb4c2b3b8eff5104", null ],
       [ "file_mapper", "classneforce_1_1file__mapper.html#a58de08db8828d70258bef898e5b25826", null ],
       [ "access", "classneforce_1_1file__mapper.html#a49e83861dd83df4881398a46f075c4e2", null ],
       [ "data", "classneforce_1_1file__mapper.html#a5c6de48829293f032de17f2bd0a7edb3", null ],
       [ "flush", "classneforce_1_1file__mapper.html#aec636fb0486d7b064e3740a799c6c2dd", null ],
-      [ "info", "classneforce_1_1file__mapper.html#ab8c474de3376c5aa22f9113af746b188", null ],
+      [ "get_snapshot", "classneforce_1_1file__mapper.html#a126e867af7bfdc81d726d8ef413e2050", null ],
       [ "is_mapped", "classneforce_1_1file__mapper.html#a9ce718714ec729afc612e75b1b04fa89", null ],
       [ "lock_pages", "classneforce_1_1file__mapper.html#a3f64abc9527fc4f64281cacf4dc0eb2f", null ],
-      [ "map", "classneforce_1_1file__mapper.html#aca470eec36db5c36b4ba0a183fd5fabd", null ],
+      [ "map", "classneforce_1_1file__mapper.html#a0865d4f81354e1510cf400166ac32c2a", null ],
       [ "offset", "classneforce_1_1file__mapper.html#a5d302a5461c5776f3f5174692f16d6a0", null ],
       [ "operator=", "classneforce_1_1file__mapper.html#afc6b9e0c3d5397116650c79f3f741911", null ],
       [ "remap", "classneforce_1_1file__mapper.html#accb15b1990c3c4d7c8b21a7d16a21c68", null ],
@@ -161,15 +166,23 @@ var group___file =
       [ "unmap", "classneforce_1_1file__mapper.html#aa05938b8db00bcc2ff84f33bcd70f65b", null ]
     ] ],
     [ "neforce::file_watcher", "classneforce_1_1file__watcher.html", [
+      [ "event", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6", [
+        [ "created", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6ae2fa538867c3830a859a5b17ab24644b", null ],
+        [ "deleted", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6ada602f0b162fccbf6b150cfcfc7a7379", null ],
+        [ "modified", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6a9ae73c65f418e6f79ceb4f0e4a4b98d5", null ],
+        [ "renamed", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aacca362a48577269b87ef58cd46e2c3a", null ],
+        [ "accessed", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6a342d671021cebdca17bd07e7b1db8eef", null ],
+        [ "all", "classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51", null ]
+      ] ],
       [ "file_watcher", "classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704", null ],
       [ "~file_watcher", "classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d", null ],
-      [ "current_events", "classneforce_1_1file__watcher.html#afff9ade76d5d213342ad6140808b0493", null ],
+      [ "current_events", "classneforce_1_1file__watcher.html#a11909cec3aea430517fdd0d02f7efa1f", null ],
       [ "is_recursive", "classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69", null ],
       [ "is_watching", "classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987", null ],
-      [ "start", "classneforce_1_1file__watcher.html#a2c3393d41909f30e01501e130fa29149", null ],
+      [ "start", "classneforce_1_1file__watcher.html#aa9c91559f81f797de7afeb1f358dfd82", null ],
       [ "stop", "classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0", null ],
       [ "update_recursive", "classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2", null ],
-      [ "update_watch", "classneforce_1_1file__watcher.html#ae26aa4341263de2f8af05af52e530522", null ],
+      [ "update_watch", "classneforce_1_1file__watcher.html#af5fff95c24b6bc258ec17e1636fb717d", null ],
       [ "watch_path", "classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84", null ]
     ] ],
     [ "neforce::filesystem", "classneforce_1_1filesystem.html", null ],
@@ -194,34 +207,43 @@ var group___file =
       [ "path", "classneforce_1_1path.html#a642e5703ef07225216544bc68cfd8dc0", null ],
       [ "absolute", "classneforce_1_1path.html#af1dee36e7c27c231bf3963da595bc426", null ],
       [ "begin", "classneforce_1_1path.html#aec1433a5b05a2d2ef5e0d5090fc47ced", null ],
+      [ "canonical", "classneforce_1_1path.html#a32f6373635613bf4640a04579888af5e", null ],
       [ "child_dirs", "classneforce_1_1path.html#a6a78b40d3da7e809757ae83fd1f7db66", null ],
       [ "child_files", "classneforce_1_1path.html#ad2ce72798d792e4ff936ba3e83647574", null ],
       [ "children", "classneforce_1_1path.html#afe598d8b88f5197ac120fb7f627a184b", null ],
+      [ "clear", "classneforce_1_1path.html#a9e554beb1eed23cadb1a6d2438d02974", null ],
+      [ "components", "classneforce_1_1path.html#a76d777af104883fb00144b0b0df06f5c", null ],
       [ "data", "classneforce_1_1path.html#a34b08dad9b3b2f7e2ba934b91093a472", null ],
       [ "empty", "classneforce_1_1path.html#a8e78d768bba5d798f7b06d0814610302", null ],
       [ "end", "classneforce_1_1path.html#ae5d0e054d08023c2d3098b31e202c94c", null ],
       [ "equal_to", "classneforce_1_1path.html#a7f7f95176a59645c6a9a5ce0c9cc8b08", null ],
-      [ "exists", "classneforce_1_1path.html#a43bb97ee39021859977afbe0e45ab396", null ],
+      [ "exists", "classneforce_1_1path.html#a8030834ce4153f88ae7c51282745775b", null ],
       [ "extension", "classneforce_1_1path.html#ae49cf158507b1504452134dab4f816e3", null ],
       [ "filename", "classneforce_1_1path.html#a900b004fa43053dcd894233a0c4868ff", null ],
-      [ "is_directory", "classneforce_1_1path.html#a48ad13b6595a6cf6a59021404c57f5e7", null ],
-      [ "is_file", "classneforce_1_1path.html#a872671383da2e6cfbb259dca6cb67b32", null ],
+      [ "is_absolute", "classneforce_1_1path.html#a439d84de98084472ec119389f6118eab", null ],
+      [ "is_directory", "classneforce_1_1path.html#a07009c1c0cb7ed45187ad83c8f1176a2", null ],
+      [ "is_file", "classneforce_1_1path.html#acd3a8cbefd0e198f02d399be924f1df8", null ],
+      [ "is_within", "classneforce_1_1path.html#a61d9d5a4604ab3432e0341d6f586feda", null ],
       [ "less_than", "classneforce_1_1path.html#a2af42951a4dafdbb3d392837987409a6", null ],
       [ "lexically_normal", "classneforce_1_1path.html#a90d844afa5370b49209054182287f621", null ],
       [ "operator string_view", "classneforce_1_1path.html#a79f19a7126d1befa83591a2b04671861", null ],
+      [ "operator+=", "classneforce_1_1path.html#a989eabdb45ed0fc1eeff1505de9ba855", null ],
+      [ "operator+=", "classneforce_1_1path.html#aaa8a3cda2810066148b80dacdb0138a6", null ],
       [ "operator/", "classneforce_1_1path.html#af5ff0a5a7329571ffb5454bf7636b2e1", null ],
       [ "operator/", "classneforce_1_1path.html#a7ea9ed8b6241297082315b150a79f524", null ],
       [ "operator/=", "classneforce_1_1path.html#a8ae5ad56b5c737b7bdd6fa84577cfadc", null ],
       [ "operator/=", "classneforce_1_1path.html#a8d0444e40b01da48c69aeb2b2e4a4cd6", null ],
       [ "parent_path", "classneforce_1_1path.html#a3a2be41fa2b2a0588d8e40942ff5bb4d", null ],
       [ "relative", "classneforce_1_1path.html#a32639a37680433a72c26a620688276ba", null ],
+      [ "release", "classneforce_1_1path.html#a12a98af6a1c6e07ee04e6d3501fab63d", null ],
       [ "stem", "classneforce_1_1path.html#a0360c25d4769c1f7cc54fd2c0afbd02b", null ],
       [ "str", "classneforce_1_1path.html#a3d95808d2d75066f875bfe54afa274e2", null ],
       [ "swap", "classneforce_1_1path.html#aec45905d35fe8756aa1f08db9eb9c112", null ],
       [ "to_hash", "classneforce_1_1path.html#a8d11f200ebc3537c215a79ddc1be9c9e", null ],
       [ "to_string", "classneforce_1_1path.html#afe1e32c0fdb96f337e37d60fa190f260", null ],
       [ "to_tree", "classneforce_1_1path.html#a6d9a8cd82e3db796ecde6f249d42ae0c", null ],
-      [ "view", "classneforce_1_1path.html#a827c66c1903c8e4e21033932058c1e49", null ]
+      [ "view", "classneforce_1_1path.html#a827c66c1903c8e4e21033932058c1e49", null ],
+      [ "weakly_canonical", "classneforce_1_1path.html#a2ba0d69aa9d44fcf2b3141006c459fbc", null ]
     ] ],
     [ "neforce::path_tree", "classneforce_1_1path__tree.html", [
       [ "node", "classneforce_1_1path__tree_1_1node.html", [
@@ -289,14 +311,40 @@ var group___file =
       [ "traverse_dirs", "classneforce_1_1path__tree.html#a7e8d1933ebb4899bad1b088cc3b47218", null ],
       [ "traverse_files", "classneforce_1_1path__tree.html#a0b0e4d0905d930eea8a21afa315700b8", null ]
     ] ],
+    [ "neforce::rotating_file", "classneforce_1_1rotating__file.html", [
+      [ "options", "structneforce_1_1rotating__file_1_1options.html", [
+        [ "append", "structneforce_1_1rotating__file_1_1options.html#a7f6685906d76a9ac51aab0d8d8fb7555", null ],
+        [ "append_rotated", "structneforce_1_1rotating__file_1_1options.html#aa542ddcc5e4320244a3e4265729249fc", null ],
+        [ "async_cleanup", "structneforce_1_1rotating__file_1_1options.html#aa542a00701f7ef5ed439765bbf141c5a", null ],
+        [ "cleanup_error_handler", "structneforce_1_1rotating__file_1_1options.html#a43a375e81986a6f8193f4dde072735ac", null ],
+        [ "date_provider", "structneforce_1_1rotating__file_1_1options.html#a01fd59aac646841012a56bab6c431ab0", null ],
+        [ "max_bytes", "structneforce_1_1rotating__file_1_1options.html#a8c68e5edb366873f1a0ec8837faf856f", null ],
+        [ "max_files", "structneforce_1_1rotating__file_1_1options.html#a4b433414beb17e1079afadba895759ff", null ],
+        [ "max_files_includes_current", "structneforce_1_1rotating__file_1_1options.html#a2664187bd8fe19d2b00283f71971eac7", null ],
+        [ "naming", "structneforce_1_1rotating__file_1_1options.html#a0e86f8a87fae89501e0181ece63dd188", null ],
+        [ "reopen_if_missing", "structneforce_1_1rotating__file_1_1options.html#a663234f339f3c59daf6330455df11709", null ],
+        [ "rotation_policy", "structneforce_1_1rotating__file_1_1options.html#a32f99eb3d51e612073152c702b6a3034", null ]
+      ] ],
+      [ "naming", "classneforce_1_1rotating__file.html#ac88221814a223eb7a1b31afeefecea0b", [
+        [ "rollover", "classneforce_1_1rotating__file.html#ac88221814a223eb7a1b31afeefecea0ba6d8710f59b81f08bacfbb940aedf03a0", null ],
+        [ "indexed", "classneforce_1_1rotating__file.html#ac88221814a223eb7a1b31afeefecea0ba7efb96e1de8fcda98dee6e2a29a521f0", null ],
+        [ "dated", "classneforce_1_1rotating__file.html#ac88221814a223eb7a1b31afeefecea0ba9fdb22c02cef180d7fd326993a39aada", null ]
+      ] ],
+      [ "rotating_file", "classneforce_1_1rotating__file.html#ac6aefb956096559c0af57d79662317c1", null ],
+      [ "current_path", "classneforce_1_1rotating__file.html#a9b2a7ac1124a055f664377fc743ae2b7", null ],
+      [ "flush", "classneforce_1_1rotating__file.html#a83b719ae36606ea3947f98d7589cc39a", null ],
+      [ "rotate", "classneforce_1_1rotating__file.html#aab909bd5acd0793c6a932ee847adac27", null ],
+      [ "size", "classneforce_1_1rotating__file.html#aad3db24a64dd4e9716435c31c1327195", null ],
+      [ "write", "classneforce_1_1rotating__file.html#a055982b4ad91446cde2a97f69807ec82", null ]
+    ] ],
     [ "neforce::temp_file", "classneforce_1_1temp__file.html", [
       [ "delete_policy", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715", [
-        [ "AUTO_DELETE", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3", null ],
-        [ "MANUAL_DELETE", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a826068b2bd64b20514626d0163dd5d9e", null ],
-        [ "KEEP_ON_EXIT", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a7c9e034a3c48134bebebc66e362a6221", null ]
+        [ "auto_delete", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e", null ],
+        [ "manual_delete", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a65db3e64037395f4800238540f737fcf", null ],
+        [ "keep_on_exit", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a81bd350c7618af740fbc984a55aa5ba5", null ]
       ] ],
-      [ "temp_file", "classneforce_1_1temp__file.html#a51df0c71b757b35b027b4cf09cb9a08c", null ],
-      [ "temp_file", "classneforce_1_1temp__file.html#a1814656a3c82cbd44f682a41dff3b6aa", null ],
+      [ "temp_file", "classneforce_1_1temp__file.html#a9b206bdb783ed0eb0c95673ef1af5fbd", null ],
+      [ "temp_file", "classneforce_1_1temp__file.html#a0f11969606fd31b3cf2722dba6441414", null ],
       [ "~temp_file", "classneforce_1_1temp__file.html#a13fca269357947a44a589fdc6ea6bb47", null ],
       [ "temp_file", "classneforce_1_1temp__file.html#a7859d662530e4fcd789237f753677ae1", null ],
       [ "cleanup", "classneforce_1_1temp__file.html#a91a8d93e747d0b403f888e4f36ec3cba", null ],
@@ -308,71 +356,57 @@ var group___file =
       [ "release", "classneforce_1_1temp__file.html#a9452b4b7c7df75d15803a841a950a0b9", null ],
       [ "set_delete_policy", "classneforce_1_1temp__file.html#a606a0ea498adf48142c0b6179a1a6c5e", null ]
     ] ],
-    [ "neforce::fud_t", "group___file.html#gaa33b95e3608d6dcceeff522a621c61e0", null ],
-    [ "neforce::file_access", "group___file.html#gaf69b29599e7335c104e563f1e2c7057f", [
-      [ "neforce::file_access::READ", "group___file.html#ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4", null ],
-      [ "neforce::file_access::WRITE", "group___file.html#ggaf69b29599e7335c104e563f1e2c7057fad4b9e47f65b6e79b010582f15785867e", null ],
-      [ "neforce::file_access::READ_WRITE", "group___file.html#ggaf69b29599e7335c104e563f1e2c7057faa7b843fb734e3b3fea8e5f902d3f4144", null ],
-      [ "neforce::file_access::APPEND", "group___file.html#ggaf69b29599e7335c104e563f1e2c7057fa375ffb668aa90f1c7fcae55e9734a752", null ]
+    [ "neforce::file_access", "group___file.html#ga4f9516d10d4618b3ceab734ced941b93", [
+      [ "neforce::file_access::read", "group___file.html#gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e", null ],
+      [ "neforce::file_access::write", "group___file.html#gga4f9516d10d4618b3ceab734ced941b93aefb2a684e4afb7d55e6147fbe5a332ee", null ],
+      [ "neforce::file_access::read_write", "group___file.html#gga4f9516d10d4618b3ceab734ced941b93a06ad287ea83b37a6f9db3d8d10d72c8f", null ],
+      [ "neforce::file_access::append", "group___file.html#gga4f9516d10d4618b3ceab734ced941b93a9516dfb15f51c7ee19a4d46b8c0dbe1d", null ]
     ] ],
-    [ "neforce::file_attri", "group___file.html#gad473675e86fd7e57eaee495b73a926b5", [
-      [ "neforce::file_attri::NORMAL", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a1e23852820b9154316c7c06e2b7ba051", null ],
-      [ "neforce::file_attri::READONLY", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a34db6698cff32ac89724758fdaa5512e", null ],
-      [ "neforce::file_attri::HIDDEN", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a347e628a8f72626a0611ef842fe9d304", null ],
-      [ "neforce::file_attri::SYSTEM", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5afa177138f94a7ea01f549b1aa7893d03", null ],
-      [ "neforce::file_attri::DIRECTORY", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a28766b4be065d0c806c2e9c9d914af48", null ],
-      [ "neforce::file_attri::ARCHIVE", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a71f01f32e90440fd6039511dde69e995", null ],
-      [ "neforce::file_attri::DEVICE", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5ae10b6ab6a278644ce40631f62f360b6d", null ],
-      [ "neforce::file_attri::TEMPORARY", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a39e02cdeda38ebf7d4a898b900cf0776", null ],
-      [ "neforce::file_attri::REPARSE_POINT", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a3102e1ef56da08a1f6f199b6f8cb472d", null ],
-      [ "neforce::file_attri::COMPRESSED", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a724ba27218714b182f22d5b24b5e4317", null ],
-      [ "neforce::file_attri::OFFLINE", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a7ed929f45ba34eff59d81d74d4f80a58", null ],
-      [ "neforce::file_attri::ENCRYPTED", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a3fe1c5068682cdee737d379207ab631f", null ],
-      [ "neforce::file_attri::VIRTUAL", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a05470727787aa721cf53222b5d3d40f3", null ],
-      [ "neforce::file_attri::OVERLAPPED", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a9cfe110ae43252e200f2d562efc30ce4", null ],
-      [ "neforce::file_attri::NO_BUFFERING", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a63c5a1202e435a488d11461119c447fe", null ],
-      [ "neforce::file_attri::WRITE_THROUGH", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a5ede152f40f45823747e8c6e90422bc1", null ],
-      [ "neforce::file_attri::OTHERS", "group___file.html#ggad473675e86fd7e57eaee495b73a926b5a8606ac74fd2decc1899004c49b226fae", null ]
+    [ "neforce::file_attri", "group___file.html#ga6f1e2319024b851243835d4ccf377d17", [
+      [ "neforce::file_attri::normal", "group___file.html#gga6f1e2319024b851243835d4ccf377d17afea087517c26fadd409bd4b9dc642555", null ],
+      [ "neforce::file_attri::readonly", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a336ebbb2179beaa7340a4f1620f3af40", null ],
+      [ "neforce::file_attri::hidden", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a662f707d5491e9bce8238a6c0be92190", null ],
+      [ "neforce::file_attri::system", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a54b53072540eeeb8f8e9343e71f28176", null ],
+      [ "neforce::file_attri::directory", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a5f8f22b8cdbaeee8cf857673a9b6ba20", null ],
+      [ "neforce::file_attri::archive", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a888d0ee361af3603736f32131e7b20a2", null ],
+      [ "neforce::file_attri::device", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a913f9c49dcb544e2087cee284f4a00b7", null ],
+      [ "neforce::file_attri::temporary", "group___file.html#gga6f1e2319024b851243835d4ccf377d17ad5197d93c063a2b1e22d1630a39b7aef", null ],
+      [ "neforce::file_attri::reparse_point", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a743bffc262a9112070a242986438e294", null ],
+      [ "neforce::file_attri::compressed", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a2b98a4ad988a18c42682f388901f2672", null ],
+      [ "neforce::file_attri::offline", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a27a21354321dfbc28f0cb17b995bb9ca", null ],
+      [ "neforce::file_attri::encrypted", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a5031e9989ae1ab3ba509b7d4220c0ddf", null ],
+      [ "neforce::file_attri::virtual_", "group___file.html#gga6f1e2319024b851243835d4ccf377d17aec157f860661c09797430816d24bc6bd", null ],
+      [ "neforce::file_attri::overlapped", "group___file.html#gga6f1e2319024b851243835d4ccf377d17af19155784c00c0c252a8b4dba353c5b8", null ],
+      [ "neforce::file_attri::no_buffering", "group___file.html#gga6f1e2319024b851243835d4ccf377d17acccf43e895649f7207ec30a53d3fe168", null ],
+      [ "neforce::file_attri::write_through", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a99f2e1bde3d240b180ae0b0b9ccfc135", null ],
+      [ "neforce::file_attri::others", "group___file.html#gga6f1e2319024b851243835d4ccf377d17a5e2bab0ecb94c4ea40777733195abe1b", null ]
     ] ],
-    [ "neforce::file_creation", "group___file.html#ga02c9507077ab0817ada742f77992ce56", [
-      [ "neforce::file_creation::CREATE_FORCE", "group___file.html#gga02c9507077ab0817ada742f77992ce56a2f44c48596198fcb93b5224b0d1d1e80", null ],
-      [ "neforce::file_creation::CREATE_NO_EXIST", "group___file.html#gga02c9507077ab0817ada742f77992ce56ad371e1779deb36155b5a9ceff025226a", null ],
-      [ "neforce::file_creation::OPEN_FORCE", "group___file.html#gga02c9507077ab0817ada742f77992ce56a5e4067b50d7834bb5ab5421449bad9b4", null ],
-      [ "neforce::file_creation::OPEN_EXIST", "group___file.html#gga02c9507077ab0817ada742f77992ce56adb93b4f44dd58007a0e7d89b7baa4690", null ],
-      [ "neforce::file_creation::TRUNCATE_EXIST", "group___file.html#gga02c9507077ab0817ada742f77992ce56a97cec37e07a66dd6a2f4841bd5d13b30", null ]
+    [ "neforce::file_creation", "group___file.html#gaae93d8a9cc427ebe31c4338343292b40", [
+      [ "neforce::file_creation::create_force", "group___file.html#ggaae93d8a9cc427ebe31c4338343292b40a2bfc15f0b70dab26624090f1196ca9e6", null ],
+      [ "neforce::file_creation::create_no_exist", "group___file.html#ggaae93d8a9cc427ebe31c4338343292b40abb649a2f85a58fec5296189073c11040", null ],
+      [ "neforce::file_creation::open_force", "group___file.html#ggaae93d8a9cc427ebe31c4338343292b40ae67ed852cd5a4d27c701e8a0a247919b", null ],
+      [ "neforce::file_creation::open_exist", "group___file.html#ggaae93d8a9cc427ebe31c4338343292b40a4978cb70447a4323310eb729d58adc5a", null ],
+      [ "neforce::file_creation::truncate_exist", "group___file.html#ggaae93d8a9cc427ebe31c4338343292b40a57808b2635f57082fdafe61f56ae863c", null ]
     ] ],
-    [ "neforce::file_lock", "group___file.html#ga60ace78d3bd4c2b6a496d97310bf4ddc", [
-      [ "neforce::file_lock::SHARED", "group___file.html#gga60ace78d3bd4c2b6a496d97310bf4ddca049518eb4dc1859c7cebbe15876cfd63", null ],
-      [ "neforce::file_lock::EXCLUSIVE", "group___file.html#gga60ace78d3bd4c2b6a496d97310bf4ddcaf45c3a0bb3687ed8e221253b3fd4a2ce", null ],
-      [ "neforce::file_lock::FAIL_IMMEDIATELY", "group___file.html#gga60ace78d3bd4c2b6a496d97310bf4ddca91a532cc7963546e8ea9686743f6a277", null ],
-      [ "neforce::file_lock::SHARED_NB", "group___file.html#gga60ace78d3bd4c2b6a496d97310bf4ddcacf442cffd430815051b1d69196d57aaf", null ],
-      [ "neforce::file_lock::EXCLUSIVE_NB", "group___file.html#gga60ace78d3bd4c2b6a496d97310bf4ddcaec7817304af2e516f4ba7d65e6cdc63b", null ]
+    [ "neforce::file_lock", "group___file.html#ga6979e1292f76c54002397b9630caa386", [
+      [ "neforce::file_lock::shared", "group___file.html#gga6979e1292f76c54002397b9630caa386a9e81e7b963c71363e2fb3eefcfecfc0e", null ],
+      [ "neforce::file_lock::exclusive", "group___file.html#gga6979e1292f76c54002397b9630caa386aa4293995cfbfa9ce60ce71ade2ff75f7", null ],
+      [ "neforce::file_lock::fail_immediately", "group___file.html#gga6979e1292f76c54002397b9630caa386a7f3f1b58c7258329fb2c00f4c650f234", null ],
+      [ "neforce::file_lock::shared_nb", "group___file.html#gga6979e1292f76c54002397b9630caa386a561fa79f3f6b10651d2aaac4f75dc564", null ],
+      [ "neforce::file_lock::exclusive_nb", "group___file.html#gga6979e1292f76c54002397b9630caa386a3995a4c1d39900e1b64faeb13367a765", null ]
     ] ],
-    [ "neforce::file_map_hint", "group___file.html#ga99194a9bdc017af4c8530be2975b4693", [
-      [ "neforce::file_map_hint::NORMAL", "group___file.html#gga99194a9bdc017af4c8530be2975b4693a1e23852820b9154316c7c06e2b7ba051", null ],
-      [ "neforce::file_map_hint::SEQUENTIAL", "group___file.html#gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb", null ],
-      [ "neforce::file_map_hint::RANDOM", "group___file.html#gga99194a9bdc017af4c8530be2975b4693a170e02e86972c2be8559884cc3c12254", null ]
+    [ "neforce::file_pointer", "group___file.html#ga59bf04aad37b76dacb9f25a18f666b35", [
+      [ "neforce::file_pointer::begin", "group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a8d589afa4dfaeeed85fff5aa78e5ff6a", null ],
+      [ "neforce::file_pointer::current", "group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000", null ],
+      [ "neforce::file_pointer::end", "group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a7f021a1415b86f2d013b2618fb31ae53", null ]
     ] ],
-    [ "neforce::file_pointer", "group___file.html#gabbfb9c71c709656a9c803e3f6e08b6f0", [
-      [ "neforce::file_pointer::BEGIN", "group___file.html#ggabbfb9c71c709656a9c803e3f6e08b6f0a19aad9f2fe3ce0023298ab83f7e75775", null ],
-      [ "neforce::file_pointer::CURRENT", "group___file.html#ggabbfb9c71c709656a9c803e3f6e08b6f0aa2770969c827f0f2910f6179418462df", null ],
-      [ "neforce::file_pointer::END", "group___file.html#ggabbfb9c71c709656a9c803e3f6e08b6f0ab1a326c06d88bf042f73d70f50197905", null ]
-    ] ],
-    [ "neforce::file_shared", "group___file.html#ga018dc904f872bc2bb3527bff6ca668e6", [
-      [ "neforce::file_shared::SHARE_READ", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6abfba508a0527c128dc812fda6f57cc14", null ],
-      [ "neforce::file_shared::SHARE_WRITE", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6a25243c198ae883813b4275039307d47a", null ],
-      [ "neforce::file_shared::SHARE_READ_WRITE", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6aa7fb68a7df7bad917e3686f900f1e179", null ],
-      [ "neforce::file_shared::SHARE_DELETE", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6aede250e232c3195050f4eaa485f1a395", null ],
-      [ "neforce::file_shared::SHARE_ALL", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6a1cce1ec8e196c2f881693930d2c14475", null ],
-      [ "neforce::file_shared::NO_SHARE", "group___file.html#gga018dc904f872bc2bb3527bff6ca668e6a44d94a6023de73e0b4ab722105b2ca45", null ]
-    ] ],
-    [ "neforce::file_watch_event", "group___file.html#gaef1668c6bc60132ead74a495cef136dc", [
-      [ "neforce::file_watch_event::CREATED", "group___file.html#ggaef1668c6bc60132ead74a495cef136dca98690bf632c29c17c9e4c5a64069903c", null ],
-      [ "neforce::file_watch_event::DELETED", "group___file.html#ggaef1668c6bc60132ead74a495cef136dca63c2867fdcae0e8e8413d7ac21b69b59", null ],
-      [ "neforce::file_watch_event::MODIFIED", "group___file.html#ggaef1668c6bc60132ead74a495cef136dca40e3819215b52841e19a7cac06b5f065", null ],
-      [ "neforce::file_watch_event::RENAMED", "group___file.html#ggaef1668c6bc60132ead74a495cef136dcaa25e78d8d98c26f0fd73aa560f93c828", null ],
-      [ "neforce::file_watch_event::ACCESSED", "group___file.html#ggaef1668c6bc60132ead74a495cef136dca86e694e287d2c453e981896da405b512", null ],
-      [ "neforce::file_watch_event::ALL", "group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d", null ]
+    [ "neforce::file_shared", "group___file.html#gadfc1d933cb412849f66ae1b210cf92e8", [
+      [ "neforce::file_shared::share_read", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8aeffb6e1bb5157f765b7228aa4c289df2", null ],
+      [ "neforce::file_shared::share_write", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8aa5854efc13f316327eb83b25d95dbb2d", null ],
+      [ "neforce::file_shared::share_read_write", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8a3d989629eeed706d0633eada9bd863c6", null ],
+      [ "neforce::file_shared::share_delete", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8a2ce7bf308655faf68ed5385ce09448f4", null ],
+      [ "neforce::file_shared::share_all", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8ae623d06bfddd2cb0b227fd6195af0521", null ],
+      [ "neforce::file_shared::no_share", "group___file.html#ggadfc1d933cb412849f66ae1b210cf92e8a7cc26f5192ae020efd62d5a7fc5acaa8", null ]
     ] ],
     [ "neforce::path::buffer_size", "group___file.html#gaf87f008f4df41888e4bbfad10d56f69f", null ],
     [ "neforce::path::spliter", "group___file.html#gabb8373c5e2fc5b80398251f6296ef80c", null ]

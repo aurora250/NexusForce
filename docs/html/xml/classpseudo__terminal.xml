@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classpseudo__terminal" kind="class" language="C++" prot="public">
+    <compoundname>pseudo_terminal</compoundname>
+    <includes refid="pseudo__terminal_8hpp" local="no">pseudo_terminal.hpp</includes>
+    <briefdescription>
+<para>伪终端会话 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><programlisting><codeline><highlight class="normal">pseudo_terminal<sp/>session;</highlight></codeline>
+<codeline><highlight class="normal">session.open(pty::console_size{120,<sp/>40});<sp/><sp/></highlight><highlight class="comment">//<sp/>终端尺寸</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">session.start(</highlight><highlight class="stringliteral">&quot;/bin/bash&quot;</highlight><highlight class="normal">,<sp/>{</highlight><highlight class="stringliteral">&quot;-lc&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;ls<sp/>--color=auto&quot;</highlight><highlight class="normal">});</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>output<sp/>=<sp/>session.read_available();<sp/><sp/></highlight><highlight class="comment">//<sp/>或接入<sp/>reactor</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>code<sp/>=<sp/>session.wait(5000);</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/pseudo_terminal.hpp" line="41" column="1"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

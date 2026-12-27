@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::deque&lt; T, Alloc, BufSize &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1deque.html','','classneforce_1_1deque-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1deque.html','','classneforce_1_1deque-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,40 +127,40 @@ $(function(){initNavTree('classneforce_1_1deque.html','','classneforce_1_1deque-
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a813339fc76daed3135f73f2862288601" id="r_a813339fc76daed3135f73f2862288601"><td class="memItemLeft"><a id="a813339fc76daed3135f73f2862288601" name="a813339fc76daed3135f73f2862288601"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = T*</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:a813339fc76daed3135f73f2862288601"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:acd7487d6c95358c7ff1e96b56d165440" id="r_acd7487d6c95358c7ff1e96b56d165440"><td class="memItemLeft"><a id="acd7487d6c95358c7ff1e96b56d165440" name="acd7487d6c95358c7ff1e96b56d165440"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = T&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:acd7487d6c95358c7ff1e96b56d165440"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a32736585038f30e10082033e1956aab4" id="r_a32736585038f30e10082033e1956aab4"><td class="memItemLeft"><a id="a32736585038f30e10082033e1956aab4" name="a32736585038f30e10082033e1956aab4"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = const T*</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:a32736585038f30e10082033e1956aab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:a271da9bba9b1816a22e1960596b29f71" id="r_a271da9bba9b1816a22e1960596b29f71"><td class="memItemLeft"><a id="a271da9bba9b1816a22e1960596b29f71" name="a271da9bba9b1816a22e1960596b29f71"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = const T&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a271da9bba9b1816a22e1960596b29f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:aec79474695a09234142b1fc4a6510d49" id="r_aec79474695a09234142b1fc4a6510d49"><td class="memItemLeft"><a id="aec79474695a09234142b1fc4a6510d49" name="aec79474695a09234142b1fc4a6510d49"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = T</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:aec79474695a09234142b1fc4a6510d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:ad364273336da796c8b810a43536bca99" id="r_ad364273336da796c8b810a43536bca99"><td class="memItemLeft"><a id="ad364273336da796c8b810a43536bca99" name="ad364273336da796c8b810a43536bca99"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:ad364273336da796c8b810a43536bca99"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:a1bee63aab2cc00079a1b0b275b0ff337" id="r_a1bee63aab2cc00079a1b0b275b0ff337"><td class="memItemLeft"><a id="a1bee63aab2cc00079a1b0b275b0ff337" name="a1bee63aab2cc00079a1b0b275b0ff337"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:a1bee63aab2cc00079a1b0b275b0ff337"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:a3998faceb5dd2a43773885b571e13979" id="r_a3998faceb5dd2a43773885b571e13979"><td class="memItemLeft"><a id="a3998faceb5dd2a43773885b571e13979" name="a3998faceb5dd2a43773885b571e13979"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = <a class="el" href="structneforce_1_1deque__iterator.html">deque_iterator</a>&lt;false, <a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a>, BufSize&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:a3998faceb5dd2a43773885b571e13979"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:a8ee78988e5d476ab6e689fbd5267cda3" id="r_a8ee78988e5d476ab6e689fbd5267cda3"><td class="memItemLeft"><a id="a8ee78988e5d476ab6e689fbd5267cda3" name="a8ee78988e5d476ab6e689fbd5267cda3"></a>
-using&#160;</td><td class="memItemRight"><b>const_iterator</b> = <a class="el" href="structneforce_1_1deque__iterator.html">deque_iterator</a>&lt;true, <a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a>, BufSize&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
 <tr class="memdesc:a8ee78988e5d476ab6e689fbd5267cda3"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
 <tr class="memitem:a4ccd1ccf41df67b8a1456d1e24406a9f" id="r_a4ccd1ccf41df67b8a1456d1e24406a9f"><td class="memItemLeft"><a id="a4ccd1ccf41df67b8a1456d1e24406a9f" name="a4ccd1ccf41df67b8a1456d1e24406a9f"></a>
-using&#160;</td><td class="memItemRight"><b>reverse_iterator</b> = _NEFORCE <a class="el" href="#a4ccd1ccf41df67b8a1456d1e24406a9f">reverse_iterator</a>&lt;<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reverse_iterator</b></td></tr>
 <tr class="memdesc:a4ccd1ccf41df67b8a1456d1e24406a9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向迭代器类型 <br /></td></tr>
 <tr class="memitem:af899db57179beb81c0b30253641bcd3b" id="r_af899db57179beb81c0b30253641bcd3b"><td class="memItemLeft"><a id="af899db57179beb81c0b30253641bcd3b" name="af899db57179beb81c0b30253641bcd3b"></a>
-using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b> = _NEFORCE <a class="el" href="#a4ccd1ccf41df67b8a1456d1e24406a9f">reverse_iterator</a>&lt;<a class="el" href="#a8ee78988e5d476ab6e689fbd5267cda3">const_iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reverse_iterator</b></td></tr>
 <tr class="memdesc:af899db57179beb81c0b30253641bcd3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量反向迭代器类型 <br /></td></tr>
 <tr class="memitem:a6b56ed17b5b6e370dd8f8ebfe1a190f7" id="r_a6b56ed17b5b6e370dd8f8ebfe1a190f7"><td class="memItemLeft"><a id="a6b56ed17b5b6e370dd8f8ebfe1a190f7" name="a6b56ed17b5b6e370dd8f8ebfe1a190f7"></a>
-using&#160;</td><td class="memItemRight"><b>allocator_type</b> = Alloc</td></tr>
+using&#160;</td><td class="memItemRight"><b>allocator_type</b></td></tr>
 <tr class="memdesc:a6b56ed17b5b6e370dd8f8ebfe1a190f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -161,10 +182,25 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a058f9748aa573587735756670156ff1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造函数  <br /></td></tr>
 <tr class="memitem:a7c2780d7cc9c1e07c04625d0104547e0" id="r_a7c2780d7cc9c1e07c04625d0104547e0"><td class="memItemLeft"><a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7c2780d7cc9c1e07c04625d0104547e0">operator=</a> (const <a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;other)</td></tr>
 <tr class="memdesc:a7c2780d7cc9c1e07c04625d0104547e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝赋值运算符  <br /></td></tr>
-<tr class="memitem:a672e40b39feea49e21e32526c4214850" id="r_a672e40b39feea49e21e32526c4214850"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a672e40b39feea49e21e32526c4214850">deque</a> (deque &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a672e40b39feea49e21e32526c4214850"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
-<tr class="memitem:ae9d5a8a283b262c020622ac45eae26bb" id="r_ae9d5a8a283b262c020622ac45eae26bb"><td class="memItemLeft"><a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae9d5a8a283b262c020622ac45eae26bb">operator=</a> (<a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:ae9d5a8a283b262c020622ac45eae26bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:aac737040c0709f6d35e5ee54e85b17f0" id="r_aac737040c0709f6d35e5ee54e85b17f0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aac737040c0709f6d35e5ee54e85b17f0">deque</a> (deque &amp;&amp;other) noexcept(<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a>, <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> &gt; &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; map_allocator, map_pointer &gt; &gt;)</td></tr>
+<tr class="memdesc:aac737040c0709f6d35e5ee54e85b17f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
+<tr class="memitem:a279bec3a63647a862f03546d6aacca17" id="r_a279bec3a63647a862f03546d6aacca17"><td class="memItemLeft"><a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a279bec3a63647a862f03546d6aacca17">operator=</a> (<a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;&amp;other) noexcept((<a class="el" href="structneforce_1_1allocator__traits.html">allocator_traits</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &gt;::propagate_on_container_move_assignment::value||<a class="el" href="structneforce_1_1allocator__traits.html">allocator_traits</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &gt;::is_always_equal::value) &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a>, <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> &gt; &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; map_allocator, map_pointer &gt; &gt;)</td></tr>
+<tr class="memdesc:a279bec3a63647a862f03546d6aacca17"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:a2dd5da76183200414ec7babde74a3028" id="r_a2dd5da76183200414ec7babde74a3028"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2dd5da76183200414ec7babde74a3028">deque</a> (const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a2dd5da76183200414ec7babde74a3028"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造空双端队列  <br /></td></tr>
+<tr class="memitem:aee65957cd2fb0be86f8e36f960657f7c" id="r_aee65957cd2fb0be86f8e36f960657f7c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aee65957cd2fb0be86f8e36f960657f7c">deque</a> (const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> n, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:aee65957cd2fb0be86f8e36f960657f7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造 n 个默认构造元素的双端队列  <br /></td></tr>
+<tr class="memitem:a81500770a3f381405f7c728a01da01ac" id="r_a81500770a3f381405f7c728a01da01ac"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a81500770a3f381405f7c728a01da01ac">deque</a> (const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> n, const T &amp;value, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:a81500770a3f381405f7c728a01da01ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定分配器构造 n 个指定值元素的双端队列  <br /></td></tr>
+<tr class="memitem:ad7f3804f24dc60b4110775b9a2729864" id="r_ad7f3804f24dc60b4110775b9a2729864"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
+<tr class="memitem:ad7f3804f24dc60b4110775b9a2729864 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad7f3804f24dc60b4110775b9a2729864">deque</a> (Iterator first, Iterator last, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ad7f3804f24dc60b4110775b9a2729864"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ab65a1bb4b4d6a59b5b34c327229b8208" id="r_ab65a1bb4b4d6a59b5b34c327229b8208"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab65a1bb4b4d6a59b5b34c327229b8208">deque</a> (std::initializer_list&lt; T &gt; ilist, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ab65a1bb4b4d6a59b5b34c327229b8208"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ae1d85fae8f2269ec21b4b109b8849ed5" id="r_ae1d85fae8f2269ec21b4b109b8849ed5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae1d85fae8f2269ec21b4b109b8849ed5">deque</a> (const deque &amp;other, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ae1d85fae8f2269ec21b4b109b8849ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造并指定分配器  <br /></td></tr>
+<tr class="memitem:ab951b1d5b97b5e76baf2d97b6ee07855" id="r_ab951b1d5b97b5e76baf2d97b6ee07855"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab951b1d5b97b5e76baf2d97b6ee07855">deque</a> (deque &amp;&amp;other, const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;alloc)</td></tr>
+<tr class="memdesc:ab951b1d5b97b5e76baf2d97b6ee07855"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造并指定分配器  <br /></td></tr>
 <tr class="memitem:a545ee30deadcff16f81a52dce2766064" id="r_a545ee30deadcff16f81a52dce2766064"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a545ee30deadcff16f81a52dce2766064">~deque</a> ()</td></tr>
 <tr class="memdesc:a545ee30deadcff16f81a52dce2766064"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
 <tr class="memitem:a7ddca9626b658d640b7dec9946531277" id="r_a7ddca9626b658d640b7dec9946531277"><td class="memItemLeft"><a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7ddca9626b658d640b7dec9946531277">begin</a> () noexcept</td></tr>
@@ -195,6 +231,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a81dffbe2a558000c51e3eb8713245741"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前元素数量  <br /></td></tr>
 <tr class="memitem:a29d3c3c8568681b3eb018bfdc7d4f71a" id="r_a29d3c3c8568681b3eb018bfdc7d4f71a"><td class="memItemLeft"><a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a29d3c3c8568681b3eb018bfdc7d4f71a">max_size</a> () const noexcept</td></tr>
 <tr class="memdesc:a29d3c3c8568681b3eb018bfdc7d4f71a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最大可能大小  <br /></td></tr>
+<tr class="memitem:a3f2411e0786a91c41dce772f8ddca32c" id="r_a3f2411e0786a91c41dce772f8ddca32c"><td class="memItemLeft"><a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3f2411e0786a91c41dce772f8ddca32c">get_allocator</a> () const noexcept</td></tr>
+<tr class="memdesc:a3f2411e0786a91c41dce772f8ddca32c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前分配器  <br /></td></tr>
 <tr class="memitem:ac8ccf56c048a8de312b39b4e1fd69f54" id="r_ac8ccf56c048a8de312b39b4e1fd69f54"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac8ccf56c048a8de312b39b4e1fd69f54">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:ac8ccf56c048a8de312b39b4e1fd69f54"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为空  <br /></td></tr>
 <tr class="memitem:a0546adfe339bb7b507b176e5f77f68a2" id="r_a0546adfe339bb7b507b176e5f77f68a2"><td class="memItemLeft"><a class="el" href="#acd7487d6c95358c7ff1e96b56d165440">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0546adfe339bb7b507b176e5f77f68a2">front</a> () noexcept</td></tr>
@@ -232,7 +270,7 @@ void&#160;</td><td class="memItemRight"><b>pop_back</b> () noexcept(<a class="el
 <tr class="memitem:a368429928f489becd8cd8e7840b82880" id="r_a368429928f489becd8cd8e7840b82880"><td class="memItemLeft"><a id="a368429928f489becd8cd8e7840b82880" name="a368429928f489becd8cd8e7840b82880"></a>
 void&#160;</td><td class="memItemRight"><b>pop_front</b> () noexcept(<a class="el" href="group___type_special_member_function_checks.html#gab65bc375c5b6653c7fccd521711478c5">is_nothrow_destructible_v</a>&lt; <a class="el" href="#aec79474695a09234142b1fc4a6510d49">value_type</a> &gt;)</td></tr>
 <tr class="memdesc:a368429928f489becd8cd8e7840b82880"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除开头元素 <br /></td></tr>
-<tr class="memitem:a884d0c4700270824b35f2d8ca57b2a7e" id="r_a884d0c4700270824b35f2d8ca57b2a7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a884d0c4700270824b35f2d8ca57b2a7e">assign</a> (const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>, const T &amp;value)</td></tr>
+<tr class="memitem:a884d0c4700270824b35f2d8ca57b2a7e" id="r_a884d0c4700270824b35f2d8ca57b2a7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a884d0c4700270824b35f2d8ca57b2a7e">assign</a> (const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> count, const T &amp;value)</td></tr>
 <tr class="memdesc:a884d0c4700270824b35f2d8ca57b2a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">赋值n个指定值的元素  <br /></td></tr>
 <tr class="memitem:a7c4516ff3cc90fbbd8d4abf99e01e773" id="r_a7c4516ff3cc90fbbd8d4abf99e01e773"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:a7c4516ff3cc90fbbd8d4abf99e01e773 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c4516ff3cc90fbbd8d4abf99e01e773">assign</a> (Iterator first, Iterator last)</td></tr>
@@ -246,9 +284,9 @@ void&#160;</td><td class="memItemRight"><b>pop_front</b> () noexcept(<a class="e
 <tr class="memitem:a9764857b22b5a400127c80262f7da191" id="r_a9764857b22b5a400127c80262f7da191"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
 <tr class="memitem:a9764857b22b5a400127c80262f7da191 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9764857b22b5a400127c80262f7da191">insert</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position, Iterator first, Iterator last)</td></tr>
 <tr class="memdesc:a9764857b22b5a400127c80262f7da191"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围插入  <br /></td></tr>
-<tr class="memitem:a59f5decf7ce283e1f86051cb2d44ec78" id="r_a59f5decf7ce283e1f86051cb2d44ec78"><td class="memItemLeft"><a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59f5decf7ce283e1f86051cb2d44ec78">insert</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position, std::initializer_list&lt; T &gt; <a class="el" href="classneforce_1_1list.html">list</a>)</td></tr>
+<tr class="memitem:a59f5decf7ce283e1f86051cb2d44ec78" id="r_a59f5decf7ce283e1f86051cb2d44ec78"><td class="memItemLeft"><a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a59f5decf7ce283e1f86051cb2d44ec78">insert</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position, std::initializer_list&lt; T &gt; list)</td></tr>
 <tr class="memdesc:a59f5decf7ce283e1f86051cb2d44ec78"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化列表插入  <br /></td></tr>
-<tr class="memitem:ab6d5fa07c17f333ad6f06b9a0c76eb9d" id="r_ab6d5fa07c17f333ad6f06b9a0c76eb9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6d5fa07c17f333ad6f06b9a0c76eb9d">insert</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> n, const T &amp;value)</td></tr>
+<tr class="memitem:ab6d5fa07c17f333ad6f06b9a0c76eb9d" id="r_ab6d5fa07c17f333ad6f06b9a0c76eb9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6d5fa07c17f333ad6f06b9a0c76eb9d">insert</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position, const size_t n, const T &amp;value)</td></tr>
 <tr class="memdesc:ab6d5fa07c17f333ad6f06b9a0c76eb9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入n个指定值的元素  <br /></td></tr>
 <tr class="memitem:a01e8552dea322ceb95174a68a8c242ae" id="r_a01e8552dea322ceb95174a68a8c242ae"><td class="memItemLeft"><a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a01e8552dea322ceb95174a68a8c242ae">erase</a> (<a class="el" href="#a3998faceb5dd2a43773885b571e13979">iterator</a> position)</td></tr>
 <tr class="memdesc:a01e8552dea322ceb95174a68a8c242ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除指定位置的元素  <br /></td></tr>
@@ -266,39 +304,39 @@ void&#160;</td><td class="memItemRight"><b>pop_front</b> () noexcept(<a class="e
 <tr class="memdesc:a753d6eba118ed7b96abfcbb33121b6b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量下标访问操作符  <br /></td></tr>
 <tr class="memitem:a7bb7dad30cf9732c8ef22040a0fd6d9b" id="r_a7bb7dad30cf9732c8ef22040a0fd6d9b"><td class="memItemLeft"><a class="el" href="#acd7487d6c95358c7ff1e96b56d165440">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7bb7dad30cf9732c8ef22040a0fd6d9b">operator[]</a> (const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> position) noexcept</td></tr>
 <tr class="memdesc:a7bb7dad30cf9732c8ef22040a0fd6d9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">下标访问操作符  <br /></td></tr>
-<tr class="memitem:a077989e7eb2888c738b2d4169af55094" id="r_a077989e7eb2888c738b2d4169af55094"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a077989e7eb2888c738b2d4169af55094">swap</a> (<a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;other) noexcept(<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; map_allocator &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &gt;)</td></tr>
-<tr class="memdesc:a077989e7eb2888c738b2d4169af55094"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个双端队列的内容  <br /></td></tr>
+<tr class="memitem:aa20bc7ca7d8b066a7c7f0b1116b26771" id="r_aa20bc7ca7d8b066a7c7f0b1116b26771"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa20bc7ca7d8b066a7c7f0b1116b26771">swap</a> (<a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;other) noexcept(<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a>, <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a> &gt; &gt; &amp;&amp;<a class="el" href="group___swap_utility.html#gafcc46bf052d9d5c47c99d6a20dadd5bc">is_nothrow_swappable_v</a>&lt; <a class="el" href="structneforce_1_1compressed__pair.html">compressed_pair</a>&lt; map_allocator, map_pointer &gt; &gt;)</td></tr>
+<tr class="memdesc:aa20bc7ca7d8b066a7c7f0b1116b26771"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个双端队列的内容  <br /></td></tr>
 <tr class="memitem:aad0fe68fd946a484c472f55c1958ba1f" id="r_aad0fe68fd946a484c472f55c1958ba1f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aad0fe68fd946a484c472f55c1958ba1f">equal_to</a> (const <a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga4d20d5f9031c99a84a45fe39db9fbb78">equal</a>(<a class="el" href="#a4a0a1e41ce23575a039cdaab4a82a974">cbegin</a>(), <a class="el" href="#a59ab5c18fcb69ee22c53e218863e7355">cend</a>(), rhs.cbegin())))</td></tr>
 <tr class="memdesc:aad0fe68fd946a484c472f55c1958ba1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较操作符  <br /></td></tr>
 <tr class="memitem:af3870e2c767127577c7b1c2821bf46c7" id="r_af3870e2c767127577c7b1c2821bf46c7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af3870e2c767127577c7b1c2821bf46c7">less_than</a> (const <a class="el" href="#a38852b54d77d088c6cd648c6c00c3c27">deque</a> &amp;rhs) const noexcept(noexcept(_NEFORCE <a class="el" href="group___compare_algorithms.html#ga7ec7e4cc2238e4a9f86b2d646d7cd032">lexicographical_compare</a>(<a class="el" href="#a4a0a1e41ce23575a039cdaab4a82a974">cbegin</a>(), <a class="el" href="#a59ab5c18fcb69ee22c53e218863e7355">cend</a>(), rhs.cbegin(), rhs.cend())))</td></tr>
 <tr class="memdesc:af3870e2c767127577c7b1c2821bf46c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较操作符  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icollector')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; T &gt;</a></td></tr>
-<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
-<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
-<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
-<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 inherit pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icomparable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td></tr>
-<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const T &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
-<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
-<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
-<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
-<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
-<tr class="memitem:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
-<tr class="memdesc:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
-<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
-<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
-<tr class="memitem:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
-<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icollector"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icollector.html">neforce::icollector&lt; T &gt;</a></td></tr>
+<tr class="memitem:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector" id="r_a07058c394c65c6521a2449e13ec694a9"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a07058c394c65c6521a2449e13ec694a9">size</a> () const noexcept(noexcept(derived().size()))</td></tr>
+<tr class="memdesc:a07058c394c65c6521a2449e13ec694a9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取集合大小  <br /></td></tr>
+<tr class="memitem:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector" id="r_a315b414618fa1a38644c21d73f4806e9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icollector.html#a315b414618fa1a38644c21d73f4806e9">empty</a> () const noexcept(noexcept(derived().empty()))</td></tr>
+<tr class="memdesc:a315b414618fa1a38644c21d73f4806e9 pub_methods_structneforce_1_1icollector"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查集合是否为空  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td></tr>
+<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const T &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
+<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
+<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
+<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
+<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
+<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
+<tr class="memitem:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
+<tr class="memdesc:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
+<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
+<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
+<tr class="memitem:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
+<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
 <tr class="memitem:ac2da50ec8b196932c3ba12d961f98fec" id="r_ac2da50ec8b196932c3ba12d961f98fec"><td class="memItemLeft"><a id="ac2da50ec8b196932c3ba12d961f98fec" name="ac2da50ec8b196932c3ba12d961f98fec"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a>&#160;</td><td class="memItemRight"><b>buffer_size</b> = <a class="el" href="structneforce_1_1deque__iterator.html#aad81c62c00a7d6f9185f2dec2b5d1622">iterator::buffer_size</a></td></tr>
+static constexpr ptrdiff_t&#160;</td><td class="memItemRight"><b>buffer_size</b></td></tr>
 <tr class="memdesc:ac2da50ec8b196932c3ba12d961f98fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">缓冲区大小 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt;<br />
 class neforce::deque&lt; T, Alloc, BufSize &gt;</div><p>双端队列容器 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
@@ -310,15 +348,15 @@ class neforce::deque&lt; T, Alloc, BufSize &gt;</div><p>双端队列容器 </p>
 </dl>
 <p>双端队列是一种支持在两端高效插入和删除的序列容器。 采用分块存储结构：元素被分割成多个固定大小的缓冲区， 这些缓冲区的指针存储在中控器中，从而实现动态增长和两端操作。 提供随机访问迭代器，但迭代器可能因重新分配而失效。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00266">266</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00267">267</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a38852b54d77d088c6cd648c6c00c3c27" name="a38852b54d77d088c6cd648c6c00c3c27"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38852b54d77d088c6cd648c6c00c3c27">&#9670;&#160;</a></span>deque() <span class="overload">[1/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a38852b54d77d088c6cd648c6c00c3c27">&#9670;&#160;</a></span>deque() <span class="overload">[1/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -340,21 +378,21 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>默认构造函数 </p>
 <p>构造一个空双端队列。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00810">810</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01027">1027</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04339">neforce::initialize()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">neforce::initialize()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00857">deque()</a>, <a class="el" href="deque_8hpp_source.html#l00884">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01427">equal_to()</a>, <a class="el" href="deque_8hpp_source.html#l01437">less_than()</a>, <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a>, <a class="el" href="deque_8hpp_source.html#l00891">operator=()</a>, <a class="el" href="deque_8hpp_source.html#l00847">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01074">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01185">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01094">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01199">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01177">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01748">equal_to()</a>, <a class="el" href="deque_8hpp_source.html#l01758">less_than()</a>, <a class="el" href="deque_8hpp_source.html#l01082">operator=()</a>, <a class="el" href="deque_8hpp_source.html#l01112">operator=()</a>, <a class="el" href="deque_8hpp_source.html#l01064">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01735">swap()</a>.</p>
 
 </div>
 </div>
 <a id="a4c9edc565269faeafc2c618074e1dac9" name="a4c9edc565269faeafc2c618074e1dac9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4c9edc565269faeafc2c618074e1dac9">&#9670;&#160;</a></span>deque() <span class="overload">[2/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c9edc565269faeafc2c618074e1dac9">&#9670;&#160;</a></span>deque() <span class="overload">[2/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -381,19 +419,19 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00816">816</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01033">1033</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04339">neforce::initialize()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">neforce::initialize()</a>.</p>
 
 </div>
 </div>
 <a id="a4fdfac8403730a45888d994d1258a416" name="a4fdfac8403730a45888d994d1258a416"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fdfac8403730a45888d994d1258a416">&#9670;&#160;</a></span>deque() <span class="overload">[3/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fdfac8403730a45888d994d1258a416">&#9670;&#160;</a></span>deque() <span class="overload">[3/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -425,17 +463,17 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00823">823</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01040">1040</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a13e9a79f7734d286c7100b7d8a81ded5" name="a13e9a79f7734d286c7100b7d8a81ded5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a13e9a79f7734d286c7100b7d8a81ded5">&#9670;&#160;</a></span>deque() <span class="overload">[4/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a13e9a79f7734d286c7100b7d8a81ded5">&#9670;&#160;</a></span>deque() <span class="overload">[4/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
 <table class="mlabels">
@@ -475,17 +513,17 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00832">832</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01049">1049</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a38b9c2a412755f4c61580a04f0a33b1b" name="a38b9c2a412755f4c61580a04f0a33b1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38b9c2a412755f4c61580a04f0a33b1b">&#9670;&#160;</a></span>deque() <span class="overload">[5/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a38b9c2a412755f4c61580a04f0a33b1b">&#9670;&#160;</a></span>deque() <span class="overload">[5/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -512,17 +550,17 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00840">840</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01057">1057</a> 行定义.</p>
 
 </div>
 </div>
 <a id="a058f9748aa573587735756670156ff1b" name="a058f9748aa573587735756670156ff1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a058f9748aa573587735756670156ff1b">&#9670;&#160;</a></span>deque() <span class="overload">[6/7]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a058f9748aa573587735756670156ff1b">&#9670;&#160;</a></span>deque() <span class="overload">[6/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -549,19 +587,19 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00857">857</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01074">1074</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00952">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l00958">cend()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l00810">deque()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01340">get_allocator()</a>.</p>
 
 </div>
 </div>
-<a id="a672e40b39feea49e21e32526c4214850" name="a672e40b39feea49e21e32526c4214850"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a672e40b39feea49e21e32526c4214850">&#9670;&#160;</a></span>deque() <span class="overload">[7/7]</span></h2>
+<a id="aac737040c0709f6d35e5ee54e85b17f0" name="aac737040c0709f6d35e5ee54e85b17f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac737040c0709f6d35e5ee54e85b17f0">&#9670;&#160;</a></span>deque() <span class="overload">[7/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -588,9 +626,329 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00884">884</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01094">1094</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00810">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a>, <a class="el" href="type__traits_8hpp_source.html#l02862">neforce::is_nothrow_move_constructible_v</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a2dd5da76183200414ec7babde74a3028" name="a2dd5da76183200414ec7babde74a3028"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dd5da76183200414ec7babde74a3028">&#9670;&#160;</a></span>deque() <span class="overload">[8/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造空双端队列 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01129">1129</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">neforce::initialize()</a>.</p>
+
+</div>
+</div>
+<a id="aee65957cd2fb0be86f8e36f960657f7c" name="aee65957cd2fb0be86f8e36f960657f7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee65957cd2fb0be86f8e36f960657f7c">&#9670;&#160;</a></span>deque() <span class="overload">[9/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造 n 个默认构造元素的双端队列 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>元素数量 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01140">1140</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">neforce::initialize()</a>.</p>
+
+</div>
+</div>
+<a id="a81500770a3f381405f7c728a01da01ac" name="a81500770a3f381405f7c728a01da01ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81500770a3f381405f7c728a01da01ac">&#9670;&#160;</a></span>deque() <span class="overload">[10/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ad364273336da796c8b810a43536bca99">size_type</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定分配器构造 n 个指定值元素的双端队列 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>元素数量 </td></tr>
+    <tr><td class="paramname">value</td><td>初始值 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01152">1152</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad7f3804f24dc60b4110775b9a2729864" name="ad7f3804f24dc60b4110775b9a2729864"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7f3804f24dc60b4110775b9a2729864">&#9670;&#160;</a></span>deque() <span class="overload">[11/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<div class="memtemplate">
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Iterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>范围构造并指定分配器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Iterator</td><td>迭代器类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>起始迭代器 </td></tr>
+    <tr><td class="paramname">last</td><td>结束迭代器 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01166">1166</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab65a1bb4b4d6a59b5b34c327229b8208" name="ab65a1bb4b4d6a59b5b34c327229b8208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab65a1bb4b4d6a59b5b34c327229b8208">&#9670;&#160;</a></span>deque() <span class="overload">[12/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>ilist</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>初始化列表构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ilist</td><td>初始化列表 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01177">1177</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01256">begin()</a>, <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01262">end()</a>.</p>
+
+</div>
+</div>
+<a id="ae1d85fae8f2269ec21b4b109b8849ed5" name="ae1d85fae8f2269ec21b4b109b8849ed5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1d85fae8f2269ec21b4b109b8849ed5">&#9670;&#160;</a></span>deque() <span class="overload">[13/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">const deque&lt; T, Alloc, BufSize &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源双端队列 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01185">1185</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01280">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l01286">cend()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a>.</p>
+
+</div>
+</div>
+<a id="ab951b1d5b97b5e76baf2d97b6ee07855" name="ab951b1d5b97b5e76baf2d97b6ee07855"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab951b1d5b97b5e76baf2d97b6ee07855">&#9670;&#160;</a></span>deque() <span class="overload">[14/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::deque </td>
+          <td>(</td>
+          <td class="paramtype">deque&lt; T, Alloc, BufSize &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>alloc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造并指定分配器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源双端队列 </td></tr>
+    <tr><td class="paramname">alloc</td><td>分配器</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>分配器相等时直接窃取 other 的内部结构（常数时间）； 否则逐元素移动构造，源 deque 被清空。 </p>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01199">1199</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01340">get_allocator()</a>.</p>
 
 </div>
 </div>
@@ -600,7 +958,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -622,9 +980,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>析构函数 </p>
 <p>销毁所有元素并释放所有内存。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00905">905</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01233">1233</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00286">buffer_size</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01363">clear()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00287">buffer_size</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01697">clear()</a>.</p>
 
 </div>
 </div>
@@ -635,7 +993,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -667,7 +1025,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01192">1192</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01526">1526</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>.</p>
 
@@ -679,7 +1037,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
 <table class="mlabels">
@@ -719,7 +1077,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01201">1201</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01535">1535</a> 行定义.</p>
 
 </div>
 </div>
@@ -729,7 +1087,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -756,7 +1114,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01209">1209</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01543">1543</a> 行定义.</p>
 
 </div>
 </div>
@@ -766,7 +1124,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -794,7 +1152,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01391">1391</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01715">1715</a> 行定义.</p>
 
 </div>
 </div>
@@ -804,7 +1162,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -832,9 +1190,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01384">1384</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01708">1708</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01398">operator[]()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01405">operator[]()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01722">operator[]()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01729">operator[]()</a>.</p>
 
 </div>
 </div>
@@ -844,7 +1202,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -866,9 +1224,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>访问最后一个常量元素 </p>
 <dl class="section return"><dt>返回</dt><dd>最后一个元素的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01045">1045</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01379">1379</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01012">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01346">empty()</a>.</p>
 
 </div>
 </div>
@@ -878,7 +1236,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -900,9 +1258,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>访问最后一个元素 </p>
 <dl class="section return"><dt>返回</dt><dd>最后一个元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01036">1036</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01370">1370</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01012">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01346">empty()</a>.</p>
 
 </div>
 </div>
@@ -912,7 +1270,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -934,9 +1292,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00940">940</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01268">1268</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00952">cbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01280">cbegin()</a>.</p>
 
 </div>
 </div>
@@ -946,7 +1304,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -968,9 +1326,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00928">928</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01256">1256</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l00970">rend()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01177">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01298">rend()</a>.</p>
 
 </div>
 </div>
@@ -980,7 +1338,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1002,9 +1360,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00952">952</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01280">1280</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00940">begin()</a>, <a class="el" href="deque_8hpp_source.html#l00994">crend()</a>, <a class="el" href="deque_8hpp_source.html#l00857">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01427">equal_to()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01437">less_than()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01268">begin()</a>, <a class="el" href="deque_8hpp_source.html#l01322">crend()</a>, <a class="el" href="deque_8hpp_source.html#l01185">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01748">equal_to()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01758">less_than()</a>.</p>
 
 </div>
 </div>
@@ -1014,7 +1372,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1036,9 +1394,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00958">958</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01286">1286</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00988">crbegin()</a>, <a class="el" href="deque_8hpp_source.html#l00857">deque()</a>, <a class="el" href="deque_8hpp_source.html#l00946">end()</a>, <a class="el" href="deque_8hpp_source.html#l01427">equal_to()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01437">less_than()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01316">crbegin()</a>, <a class="el" href="deque_8hpp_source.html#l01185">deque()</a>, <a class="el" href="deque_8hpp_source.html#l01274">end()</a>, <a class="el" href="deque_8hpp_source.html#l01748">equal_to()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01758">less_than()</a>.</p>
 
 </div>
 </div>
@@ -1048,7 +1406,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1070,11 +1428,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>清空双端队列 </p>
 <p>销毁所有元素，释放所有缓冲区，重置迭代器。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01363">1363</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01697">1697</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02987">neforce::is_nothrow_destructible_v</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01341">shrink_to_fit()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02987">neforce::is_nothrow_destructible_v</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01675">shrink_to_fit()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01314">erase()</a>, <a class="el" href="deque_8hpp_source.html#l00891">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l00905">~deque()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01648">erase()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01233">~deque()</a>.</p>
 
 </div>
 </div>
@@ -1084,7 +1442,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1106,11 +1464,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00988">988</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01316">1316</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00958">cend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01286">cend()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00976">rbegin()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01304">rbegin()</a>.</p>
 
 </div>
 </div>
@@ -1120,7 +1478,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1142,11 +1500,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00994">994</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01322">1322</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00952">cbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01280">cbegin()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00982">rend()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01310">rend()</a>.</p>
 
 </div>
 </div>
@@ -1156,7 +1514,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
 <table class="mlabels">
@@ -1197,9 +1555,9 @@ template&lt;typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01081">1081</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01415">1415</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01099">emplace_back()</a>, <a class="el" href="deque_8hpp_source.html#l01116">emplace_front()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01433">emplace_back()</a>, <a class="el" href="deque_8hpp_source.html#l01450">emplace_front()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1567,7 @@ template&lt;typename... Args&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
 <table class="mlabels">
@@ -1244,11 +1602,11 @@ template&lt;typename... Args&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01099">1099</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01433">1433</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00033">neforce::construct()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
+<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00039">neforce::construct()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01081">emplace()</a>, <a class="el" href="deque_8hpp_source.html#l01235">insert()</a>, <a class="el" href="deque_8hpp_source.html#l01131">push_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01143">push_back()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01415">emplace()</a>, <a class="el" href="deque_8hpp_source.html#l01569">insert()</a>, <a class="el" href="deque_8hpp_source.html#l01465">push_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01477">push_back()</a>.</p>
 
 </div>
 </div>
@@ -1258,7 +1616,7 @@ template&lt;typename... Args&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename... Args&gt; </div>
 <table class="mlabels">
@@ -1293,11 +1651,11 @@ template&lt;typename... Args&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01116">1116</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01450">1450</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00033">neforce::construct()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
+<p class="reference">引用了 <a class="el" href="construct_8hpp_source.html#l00039">neforce::construct()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01081">emplace()</a>, <a class="el" href="deque_8hpp_source.html#l01235">insert()</a>, <a class="el" href="deque_8hpp_source.html#l01137">push_front()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01149">push_front()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01415">emplace()</a>, <a class="el" href="deque_8hpp_source.html#l01569">insert()</a>, <a class="el" href="deque_8hpp_source.html#l01471">push_front()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01483">push_front()</a>.</p>
 
 </div>
 </div>
@@ -1307,7 +1665,7 @@ template&lt;typename... Args&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1329,9 +1687,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01012">1012</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01346">1346</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01045">back()</a>, <a class="el" href="deque_8hpp_source.html#l01036">back()</a>, <a class="el" href="deque_8hpp_source.html#l01027">front()</a>, <a class="el" href="deque_8hpp_source.html#l01018">front()</a>, <a class="el" href="deque_8hpp_source.html#l01154">pop_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01172">pop_front()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01379">back()</a>, <a class="el" href="deque_8hpp_source.html#l01370">back()</a>, <a class="el" href="deque_8hpp_source.html#l01361">front()</a>, <a class="el" href="deque_8hpp_source.html#l01352">front()</a>, <a class="el" href="deque_8hpp_source.html#l01488">pop_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01506">pop_front()</a>.</p>
 
 </div>
 </div>
@@ -1341,7 +1699,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1363,9 +1721,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的常量迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00946">946</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01274">1274</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00958">cend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01286">cend()</a>.</p>
 
 </div>
 </div>
@@ -1375,7 +1733,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1397,9 +1755,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00934">934</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01262">1262</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l00964">rbegin()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01177">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01292">rbegin()</a>.</p>
 
 </div>
 </div>
@@ -1409,7 +1767,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1437,9 +1795,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>如果两个双端队列大小相等且对应元素相等返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01427">1427</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01748">1748</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00952">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l00958">cend()</a>, <a class="el" href="deque_8hpp_source.html#l00810">deque()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00054">neforce::equal()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01000">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01280">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l01286">cend()</a>, <a class="el" href="deque_8hpp_source.html#l01027">deque()</a>, <a class="el" href="algorithm_2compare_8hpp_source.html#l00054">neforce::equal()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01328">size()</a>.</p>
 
 </div>
 </div>
@@ -1449,7 +1807,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1482,9 +1840,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01314">1314</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01648">1648</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01363">clear()</a>, <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="shift_8hpp_source.html#l00245">neforce::copy_backward()</a>, <a class="el" href="construct_8hpp_source.html#l00046">neforce::destroy()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01000">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01697">clear()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01328">size()</a>.</p>
 
 </div>
 </div>
@@ -1494,7 +1852,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1522,11 +1880,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向被删除元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01295">1295</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01629">1629</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="shift_8hpp_source.html#l00245">neforce::copy_backward()</a>, <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a>, <a class="el" href="deque_8hpp_source.html#l01154">pop_back()</a>, <a class="el" href="deque_8hpp_source.html#l01172">pop_front()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01000">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="iterator_8hpp_source.html#l00157">neforce::next()</a>, <a class="el" href="deque_8hpp_source.html#l01488">pop_back()</a>, <a class="el" href="deque_8hpp_source.html#l01506">pop_front()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01328">size()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01058">resize()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01392">resize()</a>.</p>
 
 </div>
 </div>
@@ -1536,7 +1894,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1558,9 +1916,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>访问第一个常量元素 </p>
 <dl class="section return"><dt>返回</dt><dd>第一个元素的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01027">1027</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01361">1361</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01012">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01346">empty()</a>.</p>
 
 </div>
 </div>
@@ -1570,7 +1928,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1592,9 +1950,43 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>访问第一个元素 </p>
 <dl class="section return"><dt>返回</dt><dd>第一个元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01018">1018</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01352">1352</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01012">empty()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01346">empty()</a>.</p>
+
+</div>
+</div>
+<a id="a3f2411e0786a91c41dce772f8ddca32c" name="a3f2411e0786a91c41dce772f8ddca32c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f2411e0786a91c41dce772f8ddca32c">&#9670;&#160;</a></span>get_allocator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6b56ed17b5b6e370dd8f8ebfe1a190f7">allocator_type</a> <a class="el" href="classneforce_1_1deque.html">neforce::deque</a>&lt; T, Alloc, BufSize &gt;::get_allocator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前分配器 </p>
+<dl class="section return"><dt>返回</dt><dd>分配器副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01340">1340</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01074">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01199">deque()</a>.</p>
 
 </div>
 </div>
@@ -1604,7 +1996,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1617,7 +2009,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1642,9 +2034,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01274">1274</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01608">1608</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="uninitialized_8hpp_source.html#l00288">neforce::uninitialized_fill_n()</a>.</p>
+<p class="reference">引用了 <a class="el" href="uninitialized_8hpp_source.html#l00326">neforce::uninitialized_fill_n()</a>.</p>
 
 </div>
 </div>
@@ -1654,7 +2046,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1687,11 +2079,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01217">1217</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01551">1551</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>, <a class="el" href="deque_8hpp_source.html#l01131">push_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01137">push_front()</a>.</p>
+<p class="reference">引用了 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>, <a class="el" href="deque_8hpp_source.html#l01465">push_back()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01471">push_front()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01264">insert()</a>, <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01058">resize()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01598">insert()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01392">resize()</a>.</p>
 
 </div>
 </div>
@@ -1701,7 +2093,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <div class="memtemplate">
 template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#ga4f7b2f70ba1539ec3326d52e89698f13">is_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
 <table class="mlabels">
@@ -1747,7 +2139,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01255">1255</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01589">1589</a> 行定义.</p>
 
 </div>
 </div>
@@ -1757,7 +2149,7 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1789,9 +2181,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01264">1264</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01598">1598</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="list_8hpp_source.html#l00396">neforce::list&lt; T, Alloc &gt;::begin()</a>, <a class="el" href="list_8hpp_source.html#l00402">neforce::list&lt; T, Alloc &gt;::end()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01217">insert()</a>.</p>
+<p class="reference">引用了 <a class="el" href="list_8hpp_source.html#l00610">neforce::list&lt; T, Alloc &gt;::begin()</a>, <a class="el" href="list_8hpp_source.html#l00616">neforce::list&lt; T, Alloc &gt;::end()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01551">insert()</a>.</p>
 
 </div>
 </div>
@@ -1801,7 +2193,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1834,9 +2226,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指向插入元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01235">1235</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01569">1569</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01099">emplace_back()</a>, <a class="el" href="deque_8hpp_source.html#l01116">emplace_front()</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01433">emplace_back()</a>, <a class="el" href="deque_8hpp_source.html#l01450">emplace_front()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="iterator_8hpp_source.html#l00141">neforce::prev()</a>.</p>
 
 </div>
 </div>
@@ -1846,7 +2238,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1874,9 +2266,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>按字典序比较结果 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01437">1437</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01758">1758</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00952">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l00958">cend()</a>, <a class="el" href="deque_8hpp_source.html#l00810">deque()</a> , 以及 <a class="el" href="algorithm_2compare_8hpp_source.html#l00450">neforce::lexicographical_compare()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01280">cbegin()</a>, <a class="el" href="deque_8hpp_source.html#l01286">cend()</a>, <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="algorithm_2compare_8hpp_source.html#l00450">neforce::lexicographical_compare()</a>.</p>
 
 </div>
 </div>
@@ -1886,7 +2278,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1908,7 +2300,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取最大可能大小 </p>
 <dl class="section return"><dt>返回</dt><dd>最大元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01006">1006</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01334">1334</a> 行定义.</p>
 
 </div>
 </div>
@@ -1918,7 +2310,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1946,19 +2338,19 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00864">864</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01082">1082</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="deque_8hpp_source.html#l00928">begin()</a>, <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="deque_8hpp_source.html#l00810">deque()</a>, <a class="el" href="deque_8hpp_source.html#l00934">end()</a>, <a class="el" href="deque_8hpp_source.html#l01295">erase()</a>, <a class="el" href="deque_8hpp_source.html#l01217">insert()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01000">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a>.</p>
 
 </div>
 </div>
-<a id="ae9d5a8a283b262c020622ac45eae26bb" name="ae9d5a8a283b262c020622ac45eae26bb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9d5a8a283b262c020622ac45eae26bb">&#9670;&#160;</a></span>operator=() <span class="overload">[2/3]</span></h2>
+<a id="a279bec3a63647a862f03546d6aacca17" name="a279bec3a63647a862f03546d6aacca17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a279bec3a63647a862f03546d6aacca17">&#9670;&#160;</a></span>operator=() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1986,9 +2378,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00891">891</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01112">1112</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="deque_8hpp_source.html#l01363">clear()</a>, <a class="el" href="deque_8hpp_source.html#l00810">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="deque_8hpp_source.html#l01027">deque()</a>, <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -1998,7 +2390,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2026,9 +2418,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00847">847</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01064">1064</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00810">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01735">swap()</a>.</p>
 
 </div>
 </div>
@@ -2038,7 +2430,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2066,9 +2458,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01398">1398</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01722">1722</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01384">at()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01708">at()</a>.</p>
 
 </div>
 </div>
@@ -2078,7 +2470,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2106,9 +2498,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01405">1405</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01729">1729</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01384">at()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01708">at()</a>.</p>
 
 </div>
 </div>
@@ -2118,7 +2510,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2145,11 +2537,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01131">1131</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01465">1465</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01099">emplace_back()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01433">emplace_back()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01217">insert()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01551">insert()</a>.</p>
 
 </div>
 </div>
@@ -2159,7 +2551,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2186,9 +2578,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01143">1143</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01477">1477</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01099">emplace_back()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01433">emplace_back()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -2198,7 +2590,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2225,11 +2617,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01137">1137</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01471">1471</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01116">emplace_front()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01450">emplace_front()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01217">insert()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01551">insert()</a>.</p>
 
 </div>
 </div>
@@ -2239,7 +2631,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2266,9 +2658,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01149">1149</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01483">1483</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01116">emplace_front()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01450">emplace_front()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -2278,7 +2670,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2300,9 +2692,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00976">976</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01304">1304</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00988">crbegin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01316">crbegin()</a>.</p>
 
 </div>
 </div>
@@ -2312,7 +2704,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2334,9 +2726,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00964">964</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01292">1292</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00934">end()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01262">end()</a>.</p>
 
 </div>
 </div>
@@ -2346,7 +2738,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2368,9 +2760,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取常量反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素之前位置的常量反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00982">982</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01310">1310</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00994">crend()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01322">crend()</a>.</p>
 
 </div>
 </div>
@@ -2380,7 +2772,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2402,9 +2794,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素之前位置的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l00970">970</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01298">1298</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00928">begin()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01256">begin()</a>.</p>
 
 </div>
 </div>
@@ -2414,7 +2806,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2441,9 +2833,9 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01071">1071</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01405">1405</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04339">neforce::initialize()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01058">resize()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l04355">neforce::initialize()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01392">resize()</a>.</p>
 
 </div>
 </div>
@@ -2453,7 +2845,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2486,11 +2878,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 </dl>
 <p>如果新大小小于当前大小，删除多余元素； 如果大于当前大小，在末尾插入指定值的副本。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01058">1058</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01392">1392</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01295">erase()</a>, <a class="el" href="deque_8hpp_source.html#l01217">insert()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01000">size()</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l01629">erase()</a>, <a class="el" href="deque_8hpp_source.html#l01551">insert()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01328">size()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01071">resize()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01405">resize()</a>.</p>
 
 </div>
 </div>
@@ -2500,7 +2892,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2522,11 +2914,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>收缩容量以适应当前大小 </p>
 <p>释放两端未使用的缓冲区，但保留中控器。 </p>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01341">1341</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01675">1675</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00286">buffer_size</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l02987">neforce::is_nothrow_destructible_v</a>.</p>
+<p class="reference">引用了 <a class="el" href="deque_8hpp_source.html#l00287">buffer_size</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l02987">neforce::is_nothrow_destructible_v</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01363">clear()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01697">clear()</a>.</p>
 
 </div>
 </div>
@@ -2536,7 +2928,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2558,19 +2950,19 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <p>获取当前元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01000">1000</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01328">1328</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01427">equal_to()</a>, <a class="el" href="deque_8hpp_source.html#l01314">erase()</a>, <a class="el" href="deque_8hpp_source.html#l01295">erase()</a>, <a class="el" href="deque_8hpp_source.html#l00864">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01058">resize()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01748">equal_to()</a>, <a class="el" href="deque_8hpp_source.html#l01648">erase()</a>, <a class="el" href="deque_8hpp_source.html#l01629">erase()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01392">resize()</a>.</p>
 
 </div>
 </div>
-<a id="a077989e7eb2888c738b2d4169af55094" name="a077989e7eb2888c738b2d4169af55094"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a077989e7eb2888c738b2d4169af55094">&#9670;&#160;</a></span>swap()</h2>
+<a id="aa20bc7ca7d8b066a7c7f0b1116b26771" name="aa20bc7ca7d8b066a7c7f0b1116b26771"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa20bc7ca7d8b066a7c7f0b1116b26771">&#9670;&#160;</a></span>swap()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> BufSize = 0&gt; </div>
+template&lt;typename T, typename Alloc = allocator&lt;T&gt;, size_t BufSize = 0&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -2597,11 +2989,11 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01411">1411</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="deque_8hpp_source.html">deque.hpp</a> 第 <a class="el" href="deque_8hpp_source.html#l01735">1735</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="deque_8hpp_source.html#l00810">deque()</a>, <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03084">neforce::addressof()</a>, <a class="el" href="deque_8hpp_source.html#l01027">deque()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l03967">neforce::is_nothrow_swappable_v</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l00884">deque()</a>, <a class="el" href="deque_8hpp_source.html#l00891">operator=()</a>, <a class="el" href="deque_8hpp_source.html#l00847">operator=()</a> , 以及 <a class="el" href="deque_8hpp_source.html#l01411">swap()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="deque_8hpp_source.html#l01064">operator=()</a>.</p>
 
 </div>
 </div>
@@ -2622,7 +3014,7 @@ template&lt;typename T, typename Alloc = allocator&lt;T&gt;, <a class="el" href=
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1deque.html">deque</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

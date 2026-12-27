@@ -47,8 +47,9 @@ public:
      * @param other 右操作数
      * @return 两个对象相加的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator+(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator+=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator+=(other))) {
         T tmp(derived());
         tmp += other;
         return tmp;
@@ -59,8 +60,9 @@ public:
      * @param other 右操作数
      * @return 两个对象相减的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator-(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator-=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator-=(other))) {
         T tmp(derived());
         tmp -= other;
         return tmp;
@@ -71,8 +73,9 @@ public:
      * @param other 右操作数
      * @return 两个对象相乘的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator*(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator*=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator*=(other))) {
         T tmp(derived());
         tmp *= other;
         return tmp;
@@ -83,8 +86,9 @@ public:
      * @param other 右操作数
      * @return 两个对象相除的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator/(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator/=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator/=(other))) {
         T tmp(derived());
         tmp /= other;
         return tmp;
@@ -95,8 +99,9 @@ public:
      * @param other 右操作数
      * @return 两个对象取模的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator%(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator%=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator%=(other))) {
         T tmp(derived());
         tmp %= other;
         return tmp;
@@ -107,7 +112,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator+=(const T& other) noexcept(noexcept(derived().operator+=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator+=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator+=(other))) {
         return derived().operator+=(other);
     }
 
@@ -116,7 +122,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator-=(const T& other) noexcept(noexcept(derived().operator-=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator-=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator-=(other))) {
         return derived().operator-=(other);
     }
 
@@ -125,7 +132,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator*=(const T& other) noexcept(noexcept(derived().operator*=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator*=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator*=(other))) {
         return derived().operator*=(other);
     }
 
@@ -147,13 +155,17 @@ public:
      * @brief 前置自增运算符
      * @return 自增后的对象引用
      */
-    NEFORCE_CONSTEXPR14 T& operator++() noexcept(noexcept(derived().operator++())) { return derived().operator++(); }
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator++() noexcept(noexcept(static_cast<U&>(*this).operator++())) {
+        return derived().operator++();
+    }
 
     /**
      * @brief 后置自增运算符
      * @return 自增前的对象副本
      */
-    NEFORCE_CONSTEXPR14 T operator++(int) noexcept(noexcept(derived().operator++())) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T operator++(int) noexcept(noexcept(static_cast<U&>(*this).operator++())) {
         T tmp(derived());
         ++derived();
         return tmp;
@@ -163,13 +175,17 @@ public:
      * @brief 前置自减运算符
      * @return 自减后的对象引用
      */
-    NEFORCE_CONSTEXPR14 T& operator--() noexcept(noexcept(derived().operator--())) { return derived().operator--(); }
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator--() noexcept(noexcept(static_cast<U&>(*this).operator--())) {
+        return derived().operator--();
+    }
 
     /**
      * @brief 后置自减运算符
      * @return 自减前的对象副本
      */
-    NEFORCE_CONSTEXPR14 T operator--(int) noexcept(noexcept(derived().operator--())) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T operator--(int) noexcept(noexcept(static_cast<U&>(*this).operator--())) {
         T tmp(derived());
         --derived();
         return tmp;
@@ -206,8 +222,9 @@ public:
      * @param other 右操作数
      * @return 两个对象按位与的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator&(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator&=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator&=(other))) {
         T tmp(derived());
         tmp &= other;
         return tmp;
@@ -218,8 +235,9 @@ public:
      * @param other 右操作数
      * @return 两个对象按位或的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator|(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator|=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator|=(other))) {
         T tmp(derived());
         tmp |= other;
         return tmp;
@@ -230,8 +248,9 @@ public:
      * @param other 右操作数
      * @return 两个对象按位异或的结果
      */
+    template <typename U = T>
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator^(const T& other) const
-            noexcept(noexcept(const_cast<T&>(derived()).operator^=(other))) {
+            noexcept(noexcept(const_cast<U&>(static_cast<const U&>(*this)).operator^=(other))) {
         T tmp(derived());
         tmp ^= other;
         return tmp;
@@ -241,7 +260,9 @@ public:
      * @brief 按位取反运算符
      * @return 对象按位取反的结果
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator~() const noexcept(noexcept(derived().operator~())) {
+    template <typename U = T>
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR14 T operator~() const
+            noexcept(noexcept(static_cast<const U&>(*this).operator~())) {
         return derived().operator~();
     }
 
@@ -271,7 +292,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator&=(const T& other) noexcept(noexcept(derived().operator&=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator&=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator&=(other))) {
         return derived().operator&=(other);
     }
 
@@ -280,7 +302,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator|=(const T& other) noexcept(noexcept(derived().operator|=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator|=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator|=(other))) {
         return derived().operator|=(other);
     }
 
@@ -289,7 +312,8 @@ public:
      * @param other 右操作数
      * @return 当前对象的引用
      */
-    NEFORCE_CONSTEXPR14 T& operator^=(const T& other) noexcept(noexcept(derived().operator^=(other))) {
+    template <typename U = T>
+    NEFORCE_CONSTEXPR14 T& operator^=(const T& other) noexcept(noexcept(static_cast<U&>(*this).operator^=(other))) {
         return derived().operator^=(other);
     }
 

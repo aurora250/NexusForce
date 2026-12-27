@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: SQLite3</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___s_q_lite3.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___s_q_lite3.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -114,16 +135,16 @@ SQLite3 的协作图:</div>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:ga5c92cf678f3a9d8b17bb8baba6dade2b" id="r_ga5c92cf678f3a9d8b17bb8baba6dade2b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga5c92cf678f3a9d8b17bb8baba6dade2b">neforce::sqlite_cleanup_action</a> : uint8_t { <a class="el" href="#gga5c92cf678f3a9d8b17bb8baba6dade2ba12071b81bb60f781f9eb9672c5553bf0">sqlite_cleanup_action::finalize</a>
-, <a class="el" href="#gga5c92cf678f3a9d8b17bb8baba6dade2ba86266ee937d97f812a8e57d22b62ee29">sqlite_cleanup_action::reset</a>
+<tr class="memitem:ga340a9625678b3bdc97296713a85f1c06" id="r_ga340a9625678b3bdc97296713a85f1c06"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga340a9625678b3bdc97296713a85f1c06">neforce::sqlite_cleanup</a> : uint8_t { <a class="el" href="#gga340a9625678b3bdc97296713a85f1c06a12071b81bb60f781f9eb9672c5553bf0">sqlite_cleanup::finalize</a>
+, <a class="el" href="#gga340a9625678b3bdc97296713a85f1c06a86266ee937d97f812a8e57d22b62ee29">sqlite_cleanup::reset</a>
  }</td></tr>
-<tr class="memdesc:ga5c92cf678f3a9d8b17bb8baba6dade2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQLite语句清理方式  <a href="#ga5c92cf678f3a9d8b17bb8baba6dade2b">更多...</a><br /></td></tr>
+<tr class="memdesc:ga340a9625678b3bdc97296713a85f1c06"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQLite语句清理方式  <a href="#ga340a9625678b3bdc97296713a85f1c06">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>SQLite3数据库相关功能 </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
-<a id="ga5c92cf678f3a9d8b17bb8baba6dade2b" name="ga5c92cf678f3a9d8b17bb8baba6dade2b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga5c92cf678f3a9d8b17bb8baba6dade2b">&#9670;&#160;</a></span>sqlite_cleanup_action</h2>
+<a id="ga340a9625678b3bdc97296713a85f1c06" name="ga340a9625678b3bdc97296713a85f1c06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga340a9625678b3bdc97296713a85f1c06">&#9670;&#160;</a></span>sqlite_cleanup</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -132,7 +153,7 @@ SQLite3 的协作图:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#ga5c92cf678f3a9d8b17bb8baba6dade2b">neforce::sqlite_cleanup_action</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+          <td class="memname">enum class <a class="el" href="#ga340a9625678b3bdc97296713a85f1c06">neforce::sqlite_cleanup</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
         </tr>
       </table>
   </td>
@@ -144,13 +165,13 @@ SQLite3 的协作图:</div>
 
 <p>SQLite语句清理方式 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga5c92cf678f3a9d8b17bb8baba6dade2ba12071b81bb60f781f9eb9672c5553bf0" name="gga5c92cf678f3a9d8b17bb8baba6dade2ba12071b81bb60f781f9eb9672c5553bf0"></a>finalize&#160;</td><td class="fielddoc"><p>调用sqlite3_finalize释放语句（用于普通查询） </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga340a9625678b3bdc97296713a85f1c06a12071b81bb60f781f9eb9672c5553bf0" name="gga340a9625678b3bdc97296713a85f1c06a12071b81bb60f781f9eb9672c5553bf0"></a>finalize&#160;</td><td class="fielddoc"><p>释放语句 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga5c92cf678f3a9d8b17bb8baba6dade2ba86266ee937d97f812a8e57d22b62ee29" name="gga5c92cf678f3a9d8b17bb8baba6dade2ba86266ee937d97f812a8e57d22b62ee29"></a>reset&#160;</td><td class="fielddoc"><p>调用sqlite3_reset重置语句（用于预处理语句复用） </p>
+<tr><td class="fieldname"><a id="gga340a9625678b3bdc97296713a85f1c06a86266ee937d97f812a8e57d22b62ee29" name="gga340a9625678b3bdc97296713a85f1c06a86266ee937d97f812a8e57d22b62ee29"></a>reset&#160;</td><td class="fielddoc"><p>重置语句 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="sqlite__result_8hpp_source.html">sqlite_result.hpp</a> 第 <a class="el" href="sqlite__result_8hpp_source.html#l00035">35</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sqlite__result_8hpp_source.html">sqlite_result.hpp</a> 第 <a class="el" href="sqlite__result_8hpp_source.html#l00030">30</a> 行定义.</p>
 
 </div>
 </div>
@@ -167,7 +188,7 @@ SQLite3 的协作图:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

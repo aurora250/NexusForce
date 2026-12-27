@@ -31,6 +31,25 @@ TEST(ErrorCategoryTest, SystemSingletonIdentity) {
 
 TEST(ErrorCategoryTest, GenericAndSystemAreDistinct) { EXPECT_NE(&generic_category(), &system_category()); }
 
+TEST(ErrorCategoryTest, InheritedComparisonOperatorsOrderCategoriesByIdentity) {
+    EXPECT_TRUE(generic_category() == generic_category());
+    EXPECT_TRUE(system_category() == system_category());
+    EXPECT_FALSE(generic_category() == system_category());
+    EXPECT_TRUE(generic_category() != system_category());
+    EXPECT_FALSE(generic_category() < generic_category());
+    EXPECT_FALSE(system_category() < system_category());
+    EXPECT_TRUE(generic_category() <= generic_category());
+    EXPECT_TRUE(system_category() <= system_category());
+    EXPECT_TRUE(generic_category() >= generic_category());
+    EXPECT_TRUE(system_category() >= system_category());
+    const bool generic_before_system = generic_category() < system_category();
+    const bool system_before_generic = system_category() < generic_category();
+    EXPECT_NE(generic_before_system, system_before_generic);
+    EXPECT_EQ(generic_before_system, system_category() > generic_category());
+    EXPECT_EQ(system_before_generic, generic_category() > system_category());
+    EXPECT_EQ(generic_before_system, generic_category() <= system_category());
+}
+
 TEST(ErrorCategoryTest, CategoriesAreNonCopyable) {
     static_assert(!is_copy_constructible<error_category>::value, "error_category must be non-copyable");
     static_assert(!is_copy_assignable<error_category>::value, "error_category must be non-assignable");

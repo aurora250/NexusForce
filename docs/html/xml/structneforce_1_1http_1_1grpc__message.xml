@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1grpc__message" kind="struct" language="C++" prot="public">
     <compoundname>neforce::http::grpc_message</compoundname>
     <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
@@ -10,14 +10,14 @@
         <argsstring></argsstring>
         <name>compressed</name>
         <qualifiedname>neforce::http::grpc_message::compressed</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
+<para>压缩标志 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="89" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="89" bodyend="89"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="178" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="178" bodyend="178"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1grpc__message_1aa7110087af7d16c283874797b615bc52" prot="public" static="no" mutable="no">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -26,12 +26,13 @@
         <name>payload</name>
         <qualifiedname>neforce::http::grpc_message::payload</qualifiedname>
         <briefdescription>
+<para>消息负载 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="90" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="90" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="179" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="179" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -47,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="92" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="181" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1grpc__message_1a43df1535436c2f6b77b235e92aec9ebc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -70,14 +71,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="93" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="93" bodyend="95"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="182" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="182" bodyend="184"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>gRPC 消息帧 </para>
     </briefdescription>
     <detaileddescription>
-<para>gRPC消息格式（RFC标准）： [1 byte: compressed-flag (0=uncompressed, 1=compressed)] [4 bytes: message-length (big-endian)] [message-length bytes: payload] </para>
+<para>gRPC消息格式： [1 byte: compressed-flag (0=uncompressed, 1=compressed)] [4 bytes: message-length (big-endian)] [message-length bytes: payload] </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="1">
@@ -104,7 +105,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="88" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="88" bodyend="96"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="177" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="177" bodyend="185"/>
     <listofallmembers>
       <member refid="structneforce_1_1http_1_1grpc__message_1a8224533244fa6172913a19a95de806e1" prot="public" virt="non-virtual"><scope>neforce::http::grpc_message</scope><name>compressed</name></member>
       <member refid="structneforce_1_1http_1_1grpc__message_1ab342bd582f5c3b41019848245d7d9471" prot="public" virt="non-virtual"><scope>neforce::http::grpc_message</scope><name>grpc_message</name></member>

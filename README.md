@@ -508,6 +508,8 @@ Ensure that you have correctly installed and configured the prerequisites before
 >
 > In actual testing, on Linux, vcpkg requires libtirpc-dev libraries to build libmysql, libpq requires bison, flex, and autoconf libraries, and these libraries are not installed by default by the package manager.
 > If you need corresponding dependencies, you can install them in advance using the package manager to prevent cmake build failures.
+>
+> If every optional dependency switch in `config.json` and the tests/benchmarks are disabled, CMake does not select a vcpkg toolchain and no local vcpkg installation is required.
 
 ### ⚙️ config.json Options
 

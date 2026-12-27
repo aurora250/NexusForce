@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ORM</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___s_q_l_mapper.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___s_q_l_mapper.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -105,7 +126,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
 函数</h2></td></tr>
 <tr class="memitem:gaae77263383cf3e03dbdf7c1793d1a63d" id="r_gaae77263383cf3e03dbdf7c1793d1a63d"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaae77263383cf3e03dbdf7c1793d1a63d">neforce::cpp_type_to_sql_type</a> (const <a class="el" href="group___reflection.html#ga3680b21ef08e8497fc7255d54c682211">reflect::type_id</a> tid)</td></tr>
 <tr class="memdesc:gaae77263383cf3e03dbdf7c1793d1a63d"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 C++ 类型 ID 映射为 SQL 类型名称  <br /></td></tr>
-<tr class="memitem:gab12a3cb0a4edaf278522ce4adb05e44a" id="r_gab12a3cb0a4edaf278522ce4adb05e44a"><td class="memItemLeft"><a class="el" href="classneforce_1_1reflect_1_1meta__any.html">reflect::meta_any</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab12a3cb0a4edaf278522ce4adb05e44a">neforce::read_column_by_type</a> (const <a class="el" href="structneforce_1_1idb__tb__result.html">idb_tb_result</a> &amp;row, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> col, const <a class="el" href="group___reflection.html#ga3680b21ef08e8497fc7255d54c682211">reflect::type_id</a> tid)</td></tr>
+<tr class="memitem:gab12a3cb0a4edaf278522ce4adb05e44a" id="r_gab12a3cb0a4edaf278522ce4adb05e44a"><td class="memItemLeft"><a class="el" href="classneforce_1_1reflect_1_1meta__any.html">reflect::meta_any</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab12a3cb0a4edaf278522ce4adb05e44a">neforce::read_column_by_type</a> (const <a class="el" href="structneforce_1_1idb__tb__result.html">idb_tb_result</a> &amp;row, const size_t col, const <a class="el" href="group___reflection.html#ga3680b21ef08e8497fc7255d54c682211">reflect::type_id</a> tid)</td></tr>
 <tr class="memdesc:gab12a3cb0a4edaf278522ce4adb05e44a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从结果行中按类型ID读取值到 meta_any  <br /></td></tr>
 <tr class="memitem:gac850bc3d11ed21b2e553ef99fb71effd" id="r_gac850bc3d11ed21b2e553ef99fb71effd"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gac850bc3d11ed21b2e553ef99fb71effd">neforce::meta_any_to_sql_literal</a> (const <a class="el" href="classneforce_1_1reflect_1_1meta__any.html">reflect::meta_any</a> &amp;val)</td></tr>
 <tr class="memdesc:gac850bc3d11ed21b2e553ef99fb71effd"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 meta_any 值转换为 SQL 字面量字符串  <br /></td></tr>
@@ -147,7 +168,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="sql__mapper_8hpp_source.html">sql_mapper.hpp</a> 第 <a class="el" href="sql__mapper_8hpp_source.html#l00043">43</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sql__mapper_8hpp_source.html#l00043">cpp_type_to_sql_type()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sql__mapper_8hpp_source.html#l00043">cpp_type_to_sql_type()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="sql__mapper_8hpp_source.html#l00043">cpp_type_to_sql_type()</a> , 以及 <a class="el" href="sql__mapper_8hpp_source.html#l00238">neforce::sql_mapper&lt; T &gt;::create_table_sql()</a>.</p>
 
@@ -187,7 +208,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="sql__mapper_8hpp_source.html">sql_mapper.hpp</a> 第 <a class="el" href="sql__mapper_8hpp_source.html#l00126">126</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sql__mapper_8hpp_source.html#l00126">meta_any_to_sql_literal()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sql__mapper_8hpp_source.html#l00126">meta_any_to_sql_literal()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="repository_8hpp_source.html#l00177">neforce::repository&lt; T, Connect &gt;::find_by_id()</a>, <a class="el" href="sql__mapper_8hpp_source.html#l00382">neforce::sql_mapper&lt; T &gt;::get_values()</a> , 以及 <a class="el" href="sql__mapper_8hpp_source.html#l00126">meta_any_to_sql_literal()</a>.</p>
 
@@ -210,7 +231,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>col</em></span>, </td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>col</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -238,7 +259,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="sql__mapper_8hpp_source.html">sql_mapper.hpp</a> 第 <a class="el" href="sql__mapper_8hpp_source.html#l00100">100</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="structneforce_1_1idb__tb__result.html#a41434171e9b717e55de7907eed6d3e5f">neforce::idb_tb_result::get()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a11939064489f7227c9014a073b934225">neforce::idb_tb_result::get_bool()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#aeefac909e3fee952c69fc346d3d22844">neforce::idb_tb_result::get_float32()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#ab1c079a1e03c57ed9a50dcc1c1046350">neforce::idb_tb_result::get_float64()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a3b6ef4c03a0e22006be47885c3fbe936">neforce::idb_tb_result::get_int32()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a29946ee1a36ec9c164a54c6417b1de39">neforce::idb_tb_result::get_int64()</a>, <a class="el" href="sql__mapper_8hpp_source.html#l00100">read_column_by_type()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00060">neforce::reflect::type_id_for()</a>.</p>
+<p class="reference">引用了 <a class="el" href="structneforce_1_1idb__tb__result.html#a41434171e9b717e55de7907eed6d3e5f">neforce::idb_tb_result::get()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a11939064489f7227c9014a073b934225">neforce::idb_tb_result::get_bool()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#aeefac909e3fee952c69fc346d3d22844">neforce::idb_tb_result::get_float32()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#ab1c079a1e03c57ed9a50dcc1c1046350">neforce::idb_tb_result::get_float64()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a3b6ef4c03a0e22006be47885c3fbe936">neforce::idb_tb_result::get_int32()</a>, <a class="el" href="structneforce_1_1idb__tb__result.html#a29946ee1a36ec9c164a54c6417b1de39">neforce::idb_tb_result::get_int64()</a>, <a class="el" href="sql__mapper_8hpp_source.html#l00100">read_column_by_type()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="sql__mapper_8hpp_source.html#l00100">read_column_by_type()</a>.</p>
 
@@ -257,7 +278,7 @@ $(function(){initNavTree('group___s_q_l_mapper.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

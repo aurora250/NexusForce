@@ -1,255 +1,127 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___web_socket" kind="group">
     <compoundname>WebSocket</compoundname>
     <title>WebSocket</title>
-    <innerclass refid="structneforce_1_1http_1_1websocket__frame__header" prot="public">neforce::http::websocket_frame_header</innerclass>
-    <innerclass refid="classneforce_1_1http_1_1websocket__server" prot="public">neforce::http::websocket_server</innerclass>
-    <innerclass refid="classneforce_1_1http_1_1websocket__session" prot="public">neforce::http::websocket_session</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1websocket__client__message" prot="public">neforce::http::websocket_client_message</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1websocket__client" prot="public">neforce::http::websocket_client</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1websocket__deflate" prot="public">neforce::http::websocket_deflate</innerclass>
     <sectiondef kind="enum">
-      <memberdef kind="enum" id="group___web_socket_1gabf74590dcea32a891e0afcc69f6edccf" prot="public" static="no" strong="yes">
-        <type>uint16_t</type>
-        <name>websocket_status</name>
-        <qualifiedname>neforce::http::websocket_status</qualifiedname>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa459901592f44ead38af2f02c74a777d0" prot="public">
-          <name>NORMAL_CLOSURE</name>
-          <initializer>= 1000</initializer>
-          <briefdescription>
-<para>正常关闭 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfaa6e1cb42459297295699e44752d45c14" prot="public">
-          <name>GOING_AWAY</name>
-          <initializer>= 1001</initializer>
-          <briefdescription>
-<para>端点离开 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa23f149f0f9ae9ed9e0119e7209178a5d" prot="public">
-          <name>PROTOCOL_ERROR</name>
-          <initializer>= 1002</initializer>
-          <briefdescription>
-<para>协议错误 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa4a3d41a6e9890daf45664a52886157af" prot="public">
-          <name>UNSUPPORTED_DATA</name>
-          <initializer>= 1003</initializer>
-          <briefdescription>
-<para>不支持的数据类型 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa83c7f2aa8c3ac10ed8beb75cad162827" prot="public">
-          <name>RESERVED</name>
-          <initializer>= 1004</initializer>
-          <briefdescription>
-<para>保留 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa2908ecfb6cd537c33a242db6647e8ddb" prot="public">
-          <name>NO_STATUS_RCVD</name>
-          <initializer>= 1005</initializer>
-          <briefdescription>
-<para>未收到状态码 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa8918e2455215a97e6a775c2d70a1ccac" prot="public">
-          <name>ABNORMAL_CLOSURE</name>
-          <initializer>= 1006</initializer>
-          <briefdescription>
-<para>异常关闭 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa4555eb133a1b24f82885c2b5d47ea84d" prot="public">
-          <name>INVALID_FRAME_PAYLOAD_DATA</name>
-          <initializer>= 1007</initializer>
-          <briefdescription>
-<para>无效帧负载 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa169cb04bda558347b02294770e4b9e0c" prot="public">
-          <name>POLICY_VIOLATION</name>
-          <initializer>= 1008</initializer>
-          <briefdescription>
-<para>策略违规 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfab21fb07b059fe138857da9afbe0d752d" prot="public">
-          <name>MESSAGE_TOO_BIG</name>
-          <initializer>= 1009</initializer>
-          <briefdescription>
-<para>消息过大 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfaf0af0115bc1e1cac1043c17037630f33" prot="public">
-          <name>MANDATORY_EXT</name>
-          <initializer>= 1010</initializer>
-          <briefdescription>
-<para>缺少必要扩展 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfae8c0c70879b5895c615677261d64a1ee" prot="public">
-          <name>INTERNAL_ERROR</name>
-          <initializer>= 1011</initializer>
-          <briefdescription>
-<para>内部错误 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa49968046085b00aafd48d06c649bf7ce" prot="public">
-          <name>SERVICE_RESTART</name>
-          <initializer>= 1012</initializer>
-          <briefdescription>
-<para>服务重启 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa42fdd70ed4150a7f49cbb5da8954886f" prot="public">
-          <name>TRY_AGAIN_LATER</name>
-          <initializer>= 1013</initializer>
-          <briefdescription>
-<para>稍后重试 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfa2a685d68f06ec03e4b658cc0d6ca4e54" prot="public">
-          <name>BAD_GATEWAY</name>
-          <initializer>= 1014</initializer>
-          <briefdescription>
-<para>错误的网关 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <enumvalue id="group___web_socket_1ggabf74590dcea32a891e0afcc69f6edccfad0b068973fe9e92ef5ed81d9e1702133" prot="public">
-          <name>TLS_HANDSHAKE</name>
-          <initializer>= 1015</initializer>
-          <briefdescription>
-<para>TLS握手失败 </para>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <briefdescription>
-<para>WebSocket关闭状态码 </para>
-        </briefdescription>
-        <detaileddescription>
-<para>定义WebSocket协议标准关闭码。 </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket.hpp" line="54" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket.hpp" bodystart="54" bodyend="71"/>
-      </memberdef>
-      <memberdef kind="enum" id="group___web_socket_1gaa6e6a0ac548957aa24b1aa2c6b55d90c" prot="public" static="no" strong="yes">
+      <memberdef kind="enum" id="group___web_socket_1ga659f99d5bb67a7b8a83efdb623251adc" prot="public" static="no" strong="yes">
         <type>uint8_t</type>
-        <name>websocket_opcode</name>
-        <qualifiedname>neforce::http::websocket_opcode</qualifiedname>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90caa912ad8cd8aeb3f2762b4359d4c36583" prot="public">
-          <name>CONTINUATION</name>
-          <initializer>= 0x0</initializer>
+        <name>websocket_receive_status</name>
+        <qualifiedname>neforce::http::websocket_receive_status</qualifiedname>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3" prot="public">
+          <name>message</name>
+          <initializer>= 0</initializer>
           <briefdescription>
-<para>延续帧 </para>
+<para>收到完整的文本或二进制消息 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90ca61a96ffcb251bb9bf0abf8fec19d0ea8" prot="public">
-          <name>TEXT</name>
-          <initializer>= 0x1</initializer>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca349e686330723975502e9ef4f939a5ac" prot="public">
+          <name>closed</name>
+          <initializer>= 1</initializer>
           <briefdescription>
-<para>文本帧 </para>
+<para>收到关闭帧，或对端直接关闭了 TCP 连接 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90ca98ad0e8750ae10ad556ed7a62affb452" prot="public">
-          <name>BINARY</name>
-          <initializer>= 0x2</initializer>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <initializer>= 2</initializer>
           <briefdescription>
-<para>二进制帧 </para>
+<para>在超时时间内没有收到完整消息，连接仍然可用 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90ca7286293c9125ac7d7bace94c190bc16d" prot="public">
-          <name>CLOSE</name>
-          <initializer>= 0x8</initializer>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca9665c745d0a9132d8da6ed55e89a0564" prot="public">
+          <name>protocol_error</name>
+          <initializer>= 3</initializer>
           <briefdescription>
-<para>关闭帧 </para>
+<para>协议错误，连接已被中止 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90cae07ff41a486c27c095a15898dcca34d1" prot="public">
-          <name>PING</name>
-          <initializer>= 0x9</initializer>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adcae29a2a2925dfe92dacb79ff2755760e3" prot="public">
+          <name>message_too_big</name>
+          <initializer>= 4</initializer>
           <briefdescription>
-<para>Ping帧 </para>
+<para>消息超过大小上限，连接已被中止 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group___web_socket_1ggaa6e6a0ac548957aa24b1aa2c6b55d90ca15c94917c8795679ecb650ed760c27f0" prot="public">
-          <name>PONG</name>
-          <initializer>= 0xA</initializer>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adcab21de7b2b989cd74afd4fb49105320fb" prot="public">
+          <name>invalid_utf8</name>
+          <initializer>= 5</initializer>
           <briefdescription>
-<para>Pong帧 </para>
+<para>文本消息不是合法 UTF-8，连接已被中止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___web_socket_1gga659f99d5bb67a7b8a83efdb623251adca6a073a7bff2d0471178738aa4ab72b80" prot="public">
+          <name>transport_error</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>传输层失败，连接已被中止 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>WebSocket帧操作码 </para>
+<para>WebSocket 客户端接收结果状态 </para>
         </briefdescription>
         <detaileddescription>
-<para>定义WebSocket帧的类型。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket.hpp" line="79" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket.hpp" bodystart="79" bodyend="86"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="32" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" bodystart="32" bodyend="40"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___web_socket_1ga921a1a4ebe5a504fb6dcbcec90ef179c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::http::compute_websocket_accept</definition>
+        <argsstring>(string_view sec_websocket_key)</argsstring>
+        <name>compute_websocket_accept</name>
+        <qualifiedname>neforce::http::compute_websocket_accept</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>sec_websocket_key</declname>
+        </param>
+        <briefdescription>
+<para>计算 Sec-WebSocket-Accept 值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sec_websocket_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端 <computeroutput>Sec-WebSocket-Key</computeroutput> 头的值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Base64(SHA-1(key + GUID))，即服务端应当返回的 <computeroutput>Sec-WebSocket-Accept</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" line="64" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/network/http/websocket/websocket_client.hpp" declline="64" declcolumn="9"/>
+        <references refid="group___web_socket_1ga921a1a4ebe5a504fb6dcbcec90ef179c">neforce::http::compute_websocket_accept</references>
+        <referencedby refid="group___web_socket_1ga921a1a4ebe5a504fb6dcbcec90ef179c">neforce::http::compute_websocket_accept</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>WebSocket升级协议实现 </para>
     </briefdescription>
     <detaileddescription>
-<para>支持RFC 6455标准。包括WebSocket服务器、会话管理、帧解析、心跳检测等功能。</para>
-<para>主要功能：<itemizedlist>
-<listitem><para>WebSocket协议握手和升级</para>
-</listitem><listitem><para>文本/二进制消息收发</para>
-</listitem><listitem><para>分片消息处理</para>
-</listitem><listitem><para>心跳检测（Ping/Pong）</para>
-</listitem><listitem><para>关闭握手</para>
-</listitem><listitem><para>多路由支持</para>
-</listitem><listitem><para>广播消息</para>
-</listitem><listitem><para>线程安全的队列管理 </para>
-</listitem></itemizedlist>
-</para>
     </detaileddescription>
   </compounddef>
 </doxygen>

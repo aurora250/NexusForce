@@ -1,0 +1,570 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1input__parser" kind="class" language="C++" prot="public">
+    <compoundname>neforce::tui::input_parser</compoundname>
+    <includes refid="input__parser_8hpp" local="no">input_parser.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944d" prot="private" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>state</name>
+        <qualifiedname>neforce::tui::input_parser::state</qualifiedname>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944da578552719239a72a2d45ad422f67d24d" prot="private">
+          <name>ground</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944dae0ebc3c409070d07f1df0f2f4132509e" prot="private">
+          <name>escape</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944daa2a20311145545e816805093629f27c6" prot="private">
+          <name>csi</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944da817762db3c3de2706b1591b5b69f4fda" prot="private">
+          <name>ss3</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944da30df7f629fcf6b940bcaef5faf2490bb" prot="private">
+          <name>utf8</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944da2f73afad7f2480e30b484a13d08c8c95" prot="private">
+          <name>paste</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944da3af0e3bbc3d4c00ac8294887eef91280" prot="private">
+          <name>osc</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="98" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="98" bodyend="106"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1ad0f04b78f6a18caaef8a39fdb6e20d96" prot="private" static="no" mutable="no">
+        <type>state</type>
+        <definition>state neforce::tui::input_parser::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::tui::input_parser::state_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="108" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1a2984f44f301136e687a45c40b61d8684" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::input_parser::seq_</definition>
+        <argsstring></argsstring>
+        <name>seq_</name>
+        <qualifiedname>neforce::tui::input_parser::seq_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="109" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1a7a128f7314548549900b4a73c0e199f4" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::input_parser::utf8_</definition>
+        <argsstring></argsstring>
+        <name>utf8_</name>
+        <qualifiedname>neforce::tui::input_parser::utf8_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="110" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1aa4a28fb86ab4dcac1d455e7d38f3aadd" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::input_parser::paste_</definition>
+        <argsstring></argsstring>
+        <name>paste_</name>
+        <qualifiedname>neforce::tui::input_parser::paste_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="111" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1ac4a36d624f5710f7a019ef66d9231c0a" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::input_parser::osc_</definition>
+        <argsstring></argsstring>
+        <name>osc_</name>
+        <qualifiedname>neforce::tui::input_parser::osc_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="112" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1input__parser_1a41ec47cd9a9ab6295773178f2e5ac243" prot="private" static="no" mutable="no">
+        <type><ref refid="group___t_u_i_1gafec1c40799515c1ff06a2364b9ac9d41" kindref="member">key_modifier</ref></type>
+        <definition>key_modifier neforce::tui::input_parser::alt_</definition>
+        <argsstring></argsstring>
+        <name>alt_</name>
+        <qualifiedname>neforce::tui::input_parser::alt_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="113" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="113" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a522d57dd7be8c954a6ce32b355c1950b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed</name>
+        <qualifiedname>neforce::tui::input_parser::feed</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>输入一个字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>byte</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>产出的解析结果 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示 out 中有一个事件 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="73" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a3de74a1bfd2ed0e9ef2096108bfe732d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::flush</definition>
+        <argsstring>(parsed_input &amp;out)</argsstring>
+        <name>flush</name>
+        <qualifiedname>neforce::tui::input_parser::flush</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>结束当前批次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>产出的解析结果 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示 out 中有一个事件</para>
+</simplesect>
+用于在读取批次结束后冲刷悬挂状态： 单独的 <computeroutput>ESC</computeroutput> 会作为 Escape 键产出，未完成的转义序列被丢弃； 未结束的粘贴内容保留在缓冲区中等待后续字节。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="84" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1aa975d4901eec65928cfd179996b42712" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::input_parser::reset</definition>
+        <argsstring>()</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::tui::input_parser::reset</qualifiedname>
+        <briefdescription>
+<para>重置解析器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="89" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a546315f03ae411f30c91219117d72b88" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::in_paste</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>in_paste</name>
+        <qualifiedname>neforce::tui::input_parser::in_paste</qualifiedname>
+        <briefdescription>
+<para>是否正处于粘贴收集中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否处于粘贴状态 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="95" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="95" bodyend="95"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a017090a94cebcc38e7d42595923703ff" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::input_parser::emit_key</definition>
+        <argsstring>(parsed_input &amp;out, const key_event &amp;ke)</argsstring>
+        <name>emit_key</name>
+        <qualifiedname>neforce::tui::input_parser::emit_key</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1key__event" kindref="compound">key_event</ref> &amp;</type>
+          <declname>ke</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="115" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1ad3a2fd6a944a7baff663b5bad0f75090" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_ground</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_ground</name>
+        <qualifiedname>neforce::tui::input_parser::feed_ground</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="116" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a46ebd9b770586beacf1a2ceb23286ee4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_escape</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_escape</name>
+        <qualifiedname>neforce::tui::input_parser::feed_escape</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="117" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a76f7db22b25f892b4490c98171a125f2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_csi</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_csi</name>
+        <qualifiedname>neforce::tui::input_parser::feed_csi</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="118" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a66fb8e71b1408c2ad3955961a3642d64" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_ss3</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_ss3</name>
+        <qualifiedname>neforce::tui::input_parser::feed_ss3</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="119" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a81d6ff5c79710539209fb9a8e13596ec" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_utf8</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_utf8</name>
+        <qualifiedname>neforce::tui::input_parser::feed_utf8</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="120" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1abb60c5317babb125ceb33f050982dca0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_paste</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_paste</name>
+        <qualifiedname>neforce::tui::input_parser::feed_paste</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="121" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a8cd9d72f030f4261f46935a678ae175b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::feed_osc</definition>
+        <argsstring>(byte_t byte, parsed_input &amp;out)</argsstring>
+        <name>feed_osc</name>
+        <qualifiedname>neforce::tui::input_parser::feed_osc</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></type>
+          <declname>byte</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="122" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a005847644c3f0e91e46596135cdbb2a5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::finish_osc</definition>
+        <argsstring>(parsed_input &amp;out)</argsstring>
+        <name>finish_osc</name>
+        <qualifiedname>neforce::tui::input_parser::finish_osc</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1acf028c1e670d8b98bfc3bb844976575c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::complete_utf8</definition>
+        <argsstring>(parsed_input &amp;out)</argsstring>
+        <name>complete_utf8</name>
+        <qualifiedname>neforce::tui::input_parser::complete_utf8</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="124" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a443f88983bf2d020d30ee245dc6f734a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::finish_csi</definition>
+        <argsstring>(parsed_input &amp;out)</argsstring>
+        <name>finish_csi</name>
+        <qualifiedname>neforce::tui::input_parser::finish_csi</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="125" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1input__parser_1a549f1c1ef91e7eb065524472076c9339" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::input_parser::parse_sgr_mouse</definition>
+        <argsstring>(string_view body, parsed_input &amp;out, bool release)</argsstring>
+        <name>parse_sgr_mouse</name>
+        <qualifiedname>neforce::tui::input_parser::parse_sgr_mouse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1parsed__input" kindref="compound">parsed_input</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>release</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="126" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>终端输入序列解析器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>增量接收字节，识别以下输入形式：<itemizedlist>
+<listitem><para>可打印字符与 UTF-8 多字节字符</para>
+</listitem><listitem><para>控制字符（含 Ctrl 组合键）</para>
+</listitem><listitem><para>CSI / SS3 转义序列（方向键、Home/End、PgUp/PgDn、Insert/Delete、F1-F12、Shift+Tab）</para>
+</listitem><listitem><para>带修饰键的 CSI 序列（<computeroutput>ESC[1;5C</computeroutput> 等，解码为 Ctrl/Alt/Shift 修饰）</para>
+</listitem><listitem><para>Alt+字符（<computeroutput>ESC</computeroutput> 前缀）</para>
+</listitem><listitem><para>SGR 鼠标序列（<computeroutput>ESC[&lt;b;x;yM/m</computeroutput>）</para>
+</listitem><listitem><para>括号粘贴（<computeroutput>ESC[200~</computeroutput> … <computeroutput>ESC[201~</computeroutput>）</para>
+</listitem><listitem><para>OSC 52 剪贴板应答（<computeroutput>ESC]52;c;&lt;<ref refid="structneforce_1_1base64" kindref="compound">base64</ref>&gt;BEL</computeroutput> 或 <computeroutput>ESC \\</computeroutput> 结尾）</para>
+</listitem><listitem><para>焦点事件（<computeroutput>ESC[I</computeroutput> / <computeroutput>ESC[O</computeroutput>）</para>
+</listitem><listitem><para>Kitty 键盘协议（<computeroutput>ESC[&lt;code&gt;;&lt;mods&gt;[:&lt;event&gt;]u</computeroutput>）与 modifyOtherKeys（<computeroutput>ESC[27;&lt;mods&gt;;&lt;code&gt;~</computeroutput>）</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>解析器不持有任何终端资源，应用需自行开启 raw 模式、<computeroutput>?1006</computeroutput> 鼠标模式与 <computeroutput>?2004</computeroutput> 括号粘贴模式 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" line="65" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/input_parser.hpp" bodystart="65" bodyend="127"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a41ec47cd9a9ab6295773178f2e5ac243" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>alt_</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1acf028c1e670d8b98bfc3bb844976575c" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>complete_utf8</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a017090a94cebcc38e7d42595923703ff" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>emit_key</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a522d57dd7be8c954a6ce32b355c1950b" prot="public" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a76f7db22b25f892b4490c98171a125f2" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_csi</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a46ebd9b770586beacf1a2ceb23286ee4" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_escape</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1ad3a2fd6a944a7baff663b5bad0f75090" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_ground</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a8cd9d72f030f4261f46935a678ae175b" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_osc</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1abb60c5317babb125ceb33f050982dca0" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_paste</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a66fb8e71b1408c2ad3955961a3642d64" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_ss3</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a81d6ff5c79710539209fb9a8e13596ec" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>feed_utf8</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a443f88983bf2d020d30ee245dc6f734a" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>finish_csi</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a005847644c3f0e91e46596135cdbb2a5" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>finish_osc</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a3de74a1bfd2ed0e9ef2096108bfe732d" prot="public" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>flush</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a546315f03ae411f30c91219117d72b88" prot="public" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>in_paste</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1ac4a36d624f5710f7a019ef66d9231c0a" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>osc_</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a549f1c1ef91e7eb065524472076c9339" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>parse_sgr_mouse</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1aa4a28fb86ab4dcac1d455e7d38f3aadd" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>paste_</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1aa975d4901eec65928cfd179996b42712" prot="public" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>reset</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a2984f44f301136e687a45c40b61d8684" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>seq_</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1ab281149df377490fbe5025d6972e944d" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>state</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1ad0f04b78f6a18caaef8a39fdb6e20d96" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>state_</name></member>
+      <member refid="classneforce_1_1tui_1_1input__parser_1a7a128f7314548549900b4a73c0e199f4" prot="private" virt="non-virtual"><scope>neforce::tui::input_parser</scope><name>utf8_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

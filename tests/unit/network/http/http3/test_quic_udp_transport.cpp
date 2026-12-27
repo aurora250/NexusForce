@@ -7,6 +7,7 @@
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/network/http/http3/quic_protocol.hpp>
 #include <NeForce/network/http/http3/quic_udp_transport.hpp>
@@ -14,6 +15,7 @@
 #include <NeForce/network/http/http3/http3_client.hpp>
 #include <NeForce/network/http/http3/http3_server.hpp>
 #include <helper/http_helpers.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -41,7 +43,7 @@ namespace {
 
     void establish_direct(quic_udp_server& server, const ports connect_port, shared_ptr<quic_udp_transport>& client,
                           shared_ptr<quic_udp_transport>& accepted) {
-        thread accept_thread([&server, &accepted] { accepted = server.accept(milliseconds(5000)); });
+        scope_thread accept_thread([&server, &accepted] { accepted = server.accept(milliseconds(5000)); });
         this_thread::sleep_for(milliseconds(50));
         client = quic_udp_client::connect("127.0.0.1", connect_port, false, milliseconds(5000));
         accept_thread.join();
@@ -49,7 +51,7 @@ namespace {
 
     bool wait_settled(const shared_ptr<quic_udp_transport>& transport,
                       const milliseconds timeout = milliseconds(2000)) {
-        const auto deadline = steady_clock::now() + timeout;
+        const auto deadline = steady_clock::now() + neforce::test::slow_timeout(timeout);
         while (steady_clock::now() < deadline) {
             if (transport->bytes_in_flight() == 0 && transport->acked_packets() > 0) {
                 return true;
@@ -64,7 +66,8 @@ namespace {
         explicit quic_udp_proxy(const ports target_port) :
         target_(ip_address::parse("127.0.0.1", target_port).value()) {
             socket_.open(ip_family::inet4);
-            socket_.set_receive_timeout(milliseconds(1));
+            // Non-blocking receive avoids Windows discarding queued UDP datagrams on a 1ms recv timeout.
+            socket_.set_nonblocking(true);
             socket_.bind(ip_address::parse("127.0.0.1", ports(0)).value());
             port_ = socket_.local_endpoint().value().port();
             worker_ = thread([this] { run(); });
@@ -162,7 +165,7 @@ namespace {
 
     template <typename Predicate>
     bool wait_condition(Predicate&& predicate, const milliseconds timeout = milliseconds(5000)) {
-        const auto deadline = steady_clock::now() + timeout;
+        const auto deadline = steady_clock::now() + neforce::test::slow_timeout(timeout);
         while (steady_clock::now() < deadline) {
             if (predicate()) {
                 return true;
@@ -1022,7 +1025,9 @@ namespace {
             }
             client_scid_ = fixed_connection_id(0x21);
             socket_.open(ip_family::inet4);
-            socket_.set_receive_timeout(milliseconds(1));
+            // Windows discards queued UDP datagrams when a blocking recv hits a 1ms timeout.
+            // Poll non-blockingly in the test harness so handshake packets are not lost.
+            socket_.set_nonblocking(true);
             socket_.bind(ip_address::parse("127.0.0.1", ports(0)).value());
             quic_transport_parameters parameters = options_.parameters;
             if (!options_.raw_parameters) {
@@ -1056,6 +1061,7 @@ namespace {
                     break;
                 }
                 if (!pump_once()) {
+                    this_thread::sleep_for_ms(1);
                     continue;
                 }
                 if (wait_for_done && handshake_done_) {
@@ -1444,7 +1450,7 @@ TEST(QuicUdpReceiveLimitsTest, AcceptsDatagramsThroughAdvertisedPayloadLimit) {
 TEST(QuicUdpReceiveLimitsTest, ReassemblesOutOfOrderCryptoAtExactLimit) {
     using neforce::http::inner::quic_crypto_max_reassembly;
     neforce::http::inner::quic_crypto_reassembly reassembly;
-    const byte_vector prefix(quic_crypto_max_reassembly.bytes() - 2, 0x5a);
+    const byte_vector prefix(static_cast<size_t>(quic_crypto_max_reassembly.bytes() - 2), 0x5a);
     const byte_vector tail{0x5a, 0x7b, 0x9c};
     ASSERT_TRUE(reassembly.add(prefix.size() - 1, tail));
     EXPECT_TRUE(reassembly.contiguous().empty());
@@ -1476,7 +1482,7 @@ TEST(QuicUdpDeadlineTest, TimedOutHandshakeRouteAcceptsSameClientsRetry) {
     proxy.drop_server_packets(true);
     shared_ptr<quic_udp_transport> client;
     thread connecting(
-            [&] { client = quic_udp_client::connect("127.0.0.1", proxy.port(), false, milliseconds(10000)); });
+            [&] { client = quic_udp_client::connect("127.0.0.1", proxy.port(), false, milliseconds(16000)); });
     atomic<bool> done{false};
     server_thread_guard guard{done, connecting};
     const auto expired = server.accept(milliseconds(900));
@@ -1484,7 +1490,7 @@ TEST(QuicUdpDeadlineTest, TimedOutHandshakeRouteAcceptsSameClientsRetry) {
     EXPECT_TRUE(proxy.saw_server_packet());
 
     proxy.drop_server_packets(false);
-    const auto accepted = server.accept(milliseconds(6500));
+    const auto accepted = server.accept(milliseconds(14000));
     guard.join();
     ASSERT_NE(accepted, nullptr);
     ASSERT_NE(client, nullptr);
@@ -1558,7 +1564,7 @@ TEST(QuicUdpRecoveryTest, AckReducesBytesInFlightAndGrowsCwnd) {
     ASSERT_EQ(client->send_stream(stream_id, false, data.data(), data.size(), false), http3_send_result::accepted);
 
     bool completed = false;
-    const auto deadline = steady_clock::now() + milliseconds(3000);
+    const auto deadline = steady_clock::now() + neforce::test::slow_timeout(milliseconds(3000));
     while (steady_clock::now() < deadline) {
         if (client->acked_packets() > acked_before && client->bytes_in_flight() == 0) {
             completed = true;
@@ -1818,7 +1824,7 @@ TEST(RawQuicPeerTest, HandshakeWithInjectedRawClient) {
     }
     quic_udp_server server(ports{}, read_text_file(cert), read_text_file(key));
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
     raw_quic_client client(raw_quic_client::options{});
     const bool done = client.perform(server.port(), milliseconds(5000));
     accept_thread.join();
@@ -2941,7 +2947,7 @@ TEST(QuicUdpRawClientTest, ServerRejectsClientHelloWithoutTransportParameters) {
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(1500)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(1500)); });
     raw_quic_client::options options;
     options.include_parameters = false;
     raw_quic_client client(move(options));
@@ -2959,7 +2965,7 @@ TEST(QuicUdpRawClientTest, ServerRejectsInvalidClientTransportParameters) {
     const auto run_rejected = [&](raw_quic_client::options options) {
         quic_udp_server server(ports{}, cert, key);
         shared_ptr<quic_udp_transport> accepted;
-        thread accept_thread([&] { accepted = server.accept(milliseconds(250)); });
+        scope_thread accept_thread([&] { accepted = server.accept(milliseconds(250)); });
         raw_quic_client client(move(options));
         client.perform(server.port(), milliseconds(100), false);
         accept_thread.join();
@@ -3029,7 +3035,7 @@ TEST(QuicUdpRawClientTest, ServerRejectsIncompleteOrInvalidClientHello) {
     const auto run_rejected = [&](raw_quic_client::options options) {
         quic_udp_server server(ports{}, cert, key);
         shared_ptr<quic_udp_transport> accepted;
-        thread accept_thread([&] { accepted = server.accept(milliseconds(200)); });
+        scope_thread accept_thread([&] { accepted = server.accept(milliseconds(200)); });
         raw_quic_client client(move(options));
         client.perform(server.port(), milliseconds(100), false);
         accept_thread.join();
@@ -3077,7 +3083,7 @@ TEST(QuicUdpRawClientTest, ServerRejectsCorruptedClientFinished) {
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(3000)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(3000)); });
     raw_quic_client::options options;
     options.corrupt_finished = true;
     raw_quic_client client(move(options));
@@ -3106,9 +3112,9 @@ TEST(QuicUdpRawClientTest, ServerRejectsHandshakeDoneAndNewToken) {
     for (const auto type: {quic_frame_type::handshake_done, quic_frame_type::new_token}) {
         quic_udp_server server(ports{}, cert, key);
         shared_ptr<quic_udp_transport> accepted;
-        thread accept_thread([&] { accepted = server.accept(milliseconds(3000)); });
+        scope_thread accept_thread([&] { accepted = server.accept(milliseconds(8000)); });
         raw_quic_client client(raw_quic_client::options{});
-        ASSERT_TRUE(client.perform(server.port(), milliseconds(3000)));
+        ASSERT_TRUE(client.perform(server.port(), milliseconds(8000)));
         accept_thread.join();
         ASSERT_NE(accepted, nullptr);
         quic_frame frame;
@@ -3287,11 +3293,11 @@ TEST(QuicUdpRawClientTest, ServerRejectsIncompleteClientFinished) {
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(300)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(2000)); });
     raw_quic_client::options options;
     options.truncate_finished = true;
     raw_quic_client client(move(options));
-    EXPECT_TRUE(client.perform(server.port(), milliseconds(3000), false));
+    EXPECT_TRUE(client.perform(server.port(), milliseconds(8000), false));
     accept_thread.join();
     EXPECT_EQ(accepted, nullptr);
 }
@@ -3424,7 +3430,7 @@ TEST(QuicUdpHandshakeTest, AcceptsTwentyByteClientDestinationConnectionId) {
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
     raw_quic_client::options options;
     options.dcid_length = 20;
     raw_quic_client client(move(options));
@@ -3442,12 +3448,12 @@ TEST(QuicUdpHandshakeTest, RejectsEmptyTrailingTransportParameterExtensionWithPr
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(1000)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(4000)); });
     raw_quic_client::options options;
     options.override_client_hello = make_client_hello_with_empty_transport_parameters();
     ASSERT_FALSE(options.override_client_hello.empty());
     raw_quic_client client(move(options));
-    EXPECT_FALSE(client.perform(server.port(), milliseconds(2000)));
+    EXPECT_FALSE(client.perform(server.port(), milliseconds(8000)));
     accept_thread.join();
     EXPECT_EQ(accepted, nullptr);
     EXPECT_TRUE(client.closed());
@@ -3601,7 +3607,7 @@ TEST(QuicUdpHandshakeTest, RejectsClientHelloCompletenessAtEqualityBoundaries) {
     const auto run_rejected = [&](byte_vector hello) {
         quic_udp_server server(ports{}, cert, key);
         shared_ptr<quic_udp_transport> accepted;
-        thread accept_thread([&] { accepted = server.accept(milliseconds(400)); });
+        scope_thread accept_thread([&] { accepted = server.accept(milliseconds(400)); });
         raw_quic_client::options options;
         options.override_client_hello = move(hello);
         raw_quic_client client(move(options));
@@ -3832,7 +3838,11 @@ TEST(QuicUdpHandshakeTest, ConnectionStreamBoundaryFailuresReportExpectedTranspo
         server.clear_received();
         server.send_frames({frame});
         EXPECT_EQ(wait_close_code(server), expected);
-        EXPECT_EQ(client->connected(), expect_connected);
+        if (expect_connected) {
+            EXPECT_TRUE(client->connected());
+        } else {
+            EXPECT_TRUE(wait_condition([&] { return !client->connected(); }, milliseconds(2000)));
+        }
     };
     run(stream_frame(quic_varint_max, 0, byte_vector{0x61}), 0x04u, false);
     run(stream_frame(1, quic_varint_max, byte_vector{}), 0x03u, false);
@@ -3847,7 +3857,7 @@ TEST(QuicUdpHandshakeTest, RouteDatagramCapacityBoundaryDropsExtraPacket) {
     }
     quic_udp_server server(ports{}, cert, key);
     shared_ptr<quic_udp_transport> accepted;
-    thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
+    scope_thread accept_thread([&] { accepted = server.accept(milliseconds(5000)); });
     raw_quic_client client(raw_quic_client::options{});
     ASSERT_TRUE(client.perform(server.port(), milliseconds(5000)));
     accept_thread.join();
@@ -4294,4 +4304,40 @@ TEST(QuicUdpHandshakeTest, FlushQueueSendsAtExactCongestionBudgetBoundary) {
     server.send_frames({response_ack});
     ASSERT_TRUE(wait_condition([&] { return received_frame_count(server, quic_frame_type::path_response) >= 2; },
                                milliseconds(1000)));
+}
+
+TEST(QuicUdpReceiveLimitsTest, QueuedUnidirectionalFinDeliveredAfterStreamReclaimed) {
+    path cert;
+    path key;
+    if (!resolve_test_certificate(cert, key)) {
+        GTEST_SKIP() << "test certificate unavailable";
+    }
+    quic_udp_server server(ports{}, read_text_file(cert), read_text_file(key));
+    shared_ptr<quic_udp_transport> client;
+    shared_ptr<quic_udp_transport> accepted;
+    establish_direct(server, server.port(), client, accepted);
+    ASSERT_NE(client, nullptr);
+    ASSERT_NE(accepted, nullptr);
+
+    const auto stream_id = client->open_unidirectional();
+    ASSERT_NE(stream_id, numeric_traits<uint64_t>::max());
+    const string payload = "\x00\x04\x00";
+    ASSERT_EQ(
+            client->send_stream(stream_id, true, reinterpret_cast<const byte_t*>(payload.data()), payload.size(), true),
+            http3_send_result::accepted);
+    ASSERT_TRUE(wait_settled(client));
+
+    this_thread::sleep_for_ms(50);
+    string received;
+    bool finished = false;
+    accepted->set_receive_handler(
+            [&](const uint64_t id, const bool, const byte_t* data, const size_t size, const bool fin) {
+                if (id == stream_id) {
+                    received.append(reinterpret_cast<const char*>(data), size);
+                    finished = finished || fin;
+                }
+            });
+    EXPECT_EQ(received, payload);
+    EXPECT_TRUE(finished);
+    accepted->set_receive_handler({});
 }

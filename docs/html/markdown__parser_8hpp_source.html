@@ -1,0 +1,198 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: markdown_parser.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('markdown__parser_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">markdown_parser.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="markdown__parser_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_FILE_MD_MARKDOWN_PARSER_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_FILE_MD_MARKDOWN_PARSER_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="markdown__value_8hpp.html">NeForce/core/file/md/markdown_value.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html">   43</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a> {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="};">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html">   48</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1markdown__parser_1_1option.html">option</a> {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a7a650ad4b072e4613eea8feadc1dd39e">   49</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a7a650ad4b072e4613eea8feadc1dd39e">tables</a> = <span class="keyword">true</span>;          </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a1dcd1e26e7e80ecf40c3fee7c5484d28">   50</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a1dcd1e26e7e80ecf40c3fee7c5484d28">task_lists</a> = <span class="keyword">true</span>;      </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a5ad1d21b5d7db64548d9460743f98bd8">   51</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a5ad1d21b5d7db64548d9460743f98bd8">strikethrough</a> = <span class="keyword">true</span>;   </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#aab57775d028d2f3a370df02b2247673b">   52</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#aab57775d028d2f3a370df02b2247673b">indented_code</a> = <span class="keyword">true</span>;   </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a36b522b5828f415b3ec8c9802f7d2cc7">   53</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a36b522b5828f415b3ec8c9802f7d2cc7">html_blocks</a> = <span class="keyword">true</span>;     </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a6f20d55cde241dce73d465655fb835e7">   54</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a6f20d55cde241dce73d465655fb835e7">inline_html</a> = <span class="keyword">true</span>;     </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a57de954dbabc776b49c0866a75ddf009">   55</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a57de954dbabc776b49c0866a75ddf009">autolinks</a> = <span class="keyword">true</span>;       </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#af53b4a3f905a1a779eea337622b86715">   56</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#af53b4a3f905a1a779eea337622b86715">entities</a> = <span class="keyword">true</span>;        </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1markdown__parser_1_1option.html#a1dbed901b661d512c102d09dc20785e5">   57</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1markdown__parser_1_1option.html#a1dbed901b661d512c102d09dc20785e5">setext_headings</a> = <span class="keyword">true</span>; </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    };</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">string</span> text_; </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_struct" href="structneforce_1_1markdown__parser_1_1option.html">option</a> opt_;  </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">   69</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>(<span class="keywordtype">string</span> text) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#a89e2db745a11850371a7f9ad3e9acaac">   76</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a89e2db745a11850371a7f9ad3e9acaac">markdown_parser</a>(<span class="keywordtype">string</span> text, <a class="code hl_struct" href="structneforce_1_1markdown__parser_1_1option.html">option</a> opt) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>(<a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#a5752f6e61b58e6311337673cf074a15f">   87</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1markdown__document.html">markdown_document</a> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a5752f6e61b58e6311337673cf074a15f">parse</a>();</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#aa48a97fcd760da3f6b526b9318230021">   94</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">md_inlines</a> <a class="code hl_function" href="classneforce_1_1markdown__parser.html#aa48a97fcd760da3f6b526b9318230021">parse_inline</a>(const <a class="code hl_class" href="classneforce_1_1markdown__document.html">markdown_document</a>* document = <span class="keywordtype">nullptr</span>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#acbbdf47faa379ab9882c9e0d8e2946c8">  100</a></span>    NEFORCE_NODISCARD const <a class="code hl_struct" href="structneforce_1_1markdown__parser_1_1option.html">option</a>&amp; <a class="code hl_function" href="classneforce_1_1markdown__parser.html#acbbdf47faa379ab9882c9e0d8e2946c8">options</a>() const noexcept { <span class="keywordflow">return</span> opt_; }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1markdown__parser.html#aa1dd3d6f8d190125a3461dcfc13c8a40">  107</a></span>    <a class="code hl_function" href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">markdown_parser</a>&amp; <a class="code hl_function" href="classneforce_1_1markdown__parser.html#aa1dd3d6f8d190125a3461dcfc13c8a40">set_options</a>(<a class="code hl_struct" href="structneforce_1_1markdown__parser_1_1option.html">option</a> opt) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>};</div>
+</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> <span class="comment">// Markdown</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FILE_MD_MARKDOWN_PARSER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1markdown__document_html"><div class="ttname"><a href="classneforce_1_1markdown__document.html">neforce::markdown_document</a></div><div class="ttdoc">Markdown 文档</div><div class="ttdef"><b>定义</b> <a href="markdown__value_8hpp_source.html#l00466">markdown_value.hpp:466</a></div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_a2ea423734856fb4beb710012aa591314"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#a2ea423734856fb4beb710012aa591314">neforce::markdown_parser::markdown_parser</a></div><div class="ttdeci">markdown_parser(string text) noexcept</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_a5752f6e61b58e6311337673cf074a15f"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#a5752f6e61b58e6311337673cf074a15f">neforce::markdown_parser::parse</a></div><div class="ttdeci">markdown_document parse()</div><div class="ttdoc">执行解析</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_a89e2db745a11850371a7f9ad3e9acaac"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#a89e2db745a11850371a7f9ad3e9acaac">neforce::markdown_parser::markdown_parser</a></div><div class="ttdeci">markdown_parser(string text, option opt) noexcept</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_aa1dd3d6f8d190125a3461dcfc13c8a40"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#aa1dd3d6f8d190125a3461dcfc13c8a40">neforce::markdown_parser::set_options</a></div><div class="ttdeci">markdown_parser &amp; set_options(option opt) noexcept</div><div class="ttdoc">设置解析选项</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_aa48a97fcd760da3f6b526b9318230021"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#aa48a97fcd760da3f6b526b9318230021">neforce::markdown_parser::parse_inline</a></div><div class="ttdeci">md_inlines parse_inline(const markdown_document *document=nullptr)</div><div class="ttdoc">把整段文本作为单段行内内容解析</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__parser_html_acbbdf47faa379ab9882c9e0d8e2946c8"><div class="ttname"><a href="classneforce_1_1markdown__parser.html#acbbdf47faa379ab9882c9e0d8e2946c8">neforce::markdown_parser::options</a></div><div class="ttdeci">const option &amp; options() const noexcept</div><div class="ttdoc">获取解析选项</div><div class="ttdef"><b>定义</b> <a href="#l00100">markdown_parser.hpp:100</a></div></div>
+<div class="ttc" id="agroup___markdown_html_gabe7ca69fee286db6474acf4d742f96ec"><div class="ttname"><a href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">neforce::md_inlines</a></div><div class="ttdeci">md_list&lt; md_inline &gt; md_inlines</div><div class="ttdoc">行内节点列表</div><div class="ttdef"><b>定义</b> <a href="markdown__value_8hpp_source.html#l00236">markdown_value.hpp:236</a></div></div>
+<div class="ttc" id="amarkdown__value_8hpp_html"><div class="ttname"><a href="markdown__value_8hpp.html">markdown_value.hpp</a></div><div class="ttdoc">Markdown 文档模型</div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html">neforce::markdown_parser::option</a></div><div class="ttdoc">解析选项</div><div class="ttdef"><b>定义</b> <a href="#l00048">markdown_parser.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a1dbed901b661d512c102d09dc20785e5"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a1dbed901b661d512c102d09dc20785e5">neforce::markdown_parser::option::setext_headings</a></div><div class="ttdeci">bool setext_headings</div><div class="ttdoc">是否解析 Setext 标题</div><div class="ttdef"><b>定义</b> <a href="#l00057">markdown_parser.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a1dcd1e26e7e80ecf40c3fee7c5484d28"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a1dcd1e26e7e80ecf40c3fee7c5484d28">neforce::markdown_parser::option::task_lists</a></div><div class="ttdeci">bool task_lists</div><div class="ttdoc">是否解析任务列表</div><div class="ttdef"><b>定义</b> <a href="#l00050">markdown_parser.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a36b522b5828f415b3ec8c9802f7d2cc7"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a36b522b5828f415b3ec8c9802f7d2cc7">neforce::markdown_parser::option::html_blocks</a></div><div class="ttdeci">bool html_blocks</div><div class="ttdoc">是否解析 HTML 块</div><div class="ttdef"><b>定义</b> <a href="#l00053">markdown_parser.hpp:53</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a57de954dbabc776b49c0866a75ddf009"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a57de954dbabc776b49c0866a75ddf009">neforce::markdown_parser::option::autolinks</a></div><div class="ttdeci">bool autolinks</div><div class="ttdoc">是否解析自动链接</div><div class="ttdef"><b>定义</b> <a href="#l00055">markdown_parser.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a5ad1d21b5d7db64548d9460743f98bd8"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a5ad1d21b5d7db64548d9460743f98bd8">neforce::markdown_parser::option::strikethrough</a></div><div class="ttdeci">bool strikethrough</div><div class="ttdoc">是否解析删除线</div><div class="ttdef"><b>定义</b> <a href="#l00051">markdown_parser.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a6f20d55cde241dce73d465655fb835e7"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a6f20d55cde241dce73d465655fb835e7">neforce::markdown_parser::option::inline_html</a></div><div class="ttdeci">bool inline_html</div><div class="ttdoc">是否解析行内 HTML</div><div class="ttdef"><b>定义</b> <a href="#l00054">markdown_parser.hpp:54</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_a7a650ad4b072e4613eea8feadc1dd39e"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#a7a650ad4b072e4613eea8feadc1dd39e">neforce::markdown_parser::option::tables</a></div><div class="ttdeci">bool tables</div><div class="ttdoc">是否解析管道表格</div><div class="ttdef"><b>定义</b> <a href="#l00049">markdown_parser.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_aab57775d028d2f3a370df02b2247673b"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#aab57775d028d2f3a370df02b2247673b">neforce::markdown_parser::option::indented_code</a></div><div class="ttdeci">bool indented_code</div><div class="ttdoc">是否解析四空格缩进代码块</div><div class="ttdef"><b>定义</b> <a href="#l00052">markdown_parser.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1markdown__parser_1_1option_html_af53b4a3f905a1a779eea337622b86715"><div class="ttname"><a href="structneforce_1_1markdown__parser_1_1option.html#af53b4a3f905a1a779eea337622b86715">neforce::markdown_parser::option::entities</a></div><div class="ttdeci">bool entities</div><div class="ttdoc">是否解码实体引用</div><div class="ttdef"><b>定义</b> <a href="#l00056">markdown_parser.hpp:56</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><b>md</b></li><li class="navelem"><a href="markdown__parser_8hpp.html">markdown_parser.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

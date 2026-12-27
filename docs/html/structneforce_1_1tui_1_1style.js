@@ -13,7 +13,8 @@ var structneforce_1_1tui_1_1style =
       [ "none", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
       [ "single", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41add5c07036f2975ff4bce568b6511d3bc", null ],
       [ "double_", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a9ff848d203d671e297c98886f9fc0bd9", null ],
-      [ "rounded", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a990fcd0ba3c5c9e322c930c83a93be48", null ]
+      [ "rounded", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a990fcd0ba3c5c9e322c930c83a93be48", null ],
+      [ "ascii", "structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a5b7f33be48f19c25e1af2f96cffc569f", null ]
     ] ],
     [ "direction", "structneforce_1_1tui_1_1style.html#a194151bb3049cfbbf7db04d1320395d2", [
       [ "row", "structneforce_1_1tui_1_1style.html#a194151bb3049cfbbf7db04d1320395d2af1965a857bc285d26fe22023aa5ab50d", null ],
@@ -53,6 +54,7 @@ var structneforce_1_1tui_1_1style =
     [ "margin", "structneforce_1_1tui_1_1style.html#a805bf9e26c36b782c19ffdc9b2c51429", null ],
     [ "padding", "structneforce_1_1tui_1_1style.html#aa894165160cf38aa13412025c8bbc541", null ],
     [ "reverse", "structneforce_1_1tui_1_1style.html#aa1c48aac16670631b698a4d2a16f192c", null ],
+    [ "show_horizontal_scrollbar", "structneforce_1_1tui_1_1style.html#a03b4ca508ff8b9342fbe6b6cceb79c8c", null ],
     [ "strikethrough", "structneforce_1_1tui_1_1style.html#ad7969e2792d0c5d9b73b6afdcb5777db", null ],
     [ "text_wrap", "structneforce_1_1tui_1_1style.html#ad0499b5c6836cc173830a8bdce56f6a7", null ],
     [ "underline", "structneforce_1_1tui_1_1style.html#a0cf16846f050dab752e60e34e71c3169", null ],

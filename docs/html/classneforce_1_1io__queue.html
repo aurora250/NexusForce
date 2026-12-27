@@ -1,0 +1,866 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::io_queue类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1io__queue.html','','classneforce_1_1io__queue-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::io_queue类 参考<div class="ingroups"><a class="el" href="group___i_o_queue.html">Linux IO 队列</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Linux I/O 队列  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="io__queue_8hpp_source.html">io_queue.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a0379913200ac44777537415b46542e4e" id="r_a0379913200ac44777537415b46542e4e"><td class="memItemLeft"><a id="a0379913200ac44777537415b46542e4e" name="a0379913200ac44777537415b46542e4e"></a>
+using&#160;</td><td class="memItemRight"><b>token</b></td></tr>
+<tr class="memdesc:a0379913200ac44777537415b46542e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交令牌，0 表示无效 <br /></td></tr>
+<tr class="memitem:aea954f907e37466f3abae65245ad0b8c" id="r_aea954f907e37466f3abae65245ad0b8c"><td class="memItemLeft"><a id="aea954f907e37466f3abae65245ad0b8c" name="aea954f907e37466f3abae65245ad0b8c"></a>
+using&#160;</td><td class="memItemRight"><b>completion_handler</b></td></tr>
+<tr class="memdesc:aea954f907e37466f3abae65245ad0b8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">完成回调类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a3f420509d4888ca8219133970ea9b154" id="r_a3f420509d4888ca8219133970ea9b154"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3f420509d4888ca8219133970ea9b154">io_queue</a> (size_t entries=<a class="el" href="#aecabf3afff3fcacc15c5b85ade280162">default_entries</a>)</td></tr>
+<tr class="memdesc:a3f420509d4888ca8219133970ea9b154"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造队列并创建内核环  <br /></td></tr>
+<tr class="memitem:a3e7ac6fbe2c0ac97b847ad6ca2b535a8" id="r_a3e7ac6fbe2c0ac97b847ad6ca2b535a8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">~io_queue</a> ()</td></tr>
+<tr class="memdesc:a3e7ac6fbe2c0ac97b847ad6ca2b535a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构队列  <br /></td></tr>
+<tr class="memitem:aaed3c04437a2ba43d9a0385526f9abd6" id="r_aaed3c04437a2ba43d9a0385526f9abd6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaed3c04437a2ba43d9a0385526f9abd6">is_open</a> () const noexcept</td></tr>
+<tr class="memdesc:aaed3c04437a2ba43d9a0385526f9abd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询队列是否可用  <br /></td></tr>
+<tr class="memitem:aa2c73e93ed07b83100b88995d5727019" id="r_aa2c73e93ed07b83100b88995d5727019"><td class="memItemLeft"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa2c73e93ed07b83100b88995d5727019">native_handle</a> () const noexcept</td></tr>
+<tr class="memdesc:aa2c73e93ed07b83100b88995d5727019"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取环的文件描述符  <br /></td></tr>
+<tr class="memitem:a721fcfba8a1d0e6e71778db255090e28" id="r_a721fcfba8a1d0e6e71778db255090e28"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a721fcfba8a1d0e6e71778db255090e28">pending</a> () const noexcept</td></tr>
+<tr class="memdesc:a721fcfba8a1d0e6e71778db255090e28"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询未完成的提交数量  <br /></td></tr>
+<tr class="memitem:a62df58ba6d6d384ac7beace2bc4cc27d" id="r_a62df58ba6d6d384ac7beace2bc4cc27d"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a62df58ba6d6d384ac7beace2bc4cc27d">submit_read</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, void *buffer, size_t size, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:a62df58ba6d6d384ac7beace2bc4cc27d"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次定长读取  <br /></td></tr>
+<tr class="memitem:a5f2121a710472ad5cb736e66d8c39ee1" id="r_a5f2121a710472ad5cb736e66d8c39ee1"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5f2121a710472ad5cb736e66d8c39ee1">submit_write</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const void *buffer, size_t size, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:a5f2121a710472ad5cb736e66d8c39ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次定长写入  <br /></td></tr>
+<tr class="memitem:ae2fec3805bc9d6756cdfe8c24fedeef7" id="r_ae2fec3805bc9d6756cdfe8c24fedeef7"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:ae2fec3805bc9d6756cdfe8c24fedeef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次 accept  <br /></td></tr>
+<tr class="memitem:a27b5a1a6382da3660f71ca2f266bb263" id="r_a27b5a1a6382da3660f71ca2f266bb263"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a27b5a1a6382da3660f71ca2f266bb263">submit_connect</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const void *address, size_t address_length, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:a27b5a1a6382da3660f71ca2f266bb263"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次 connect  <br /></td></tr>
+<tr class="memitem:af044b0e5b5e2d3e1abee242ae1fa7de2" id="r_af044b0e5b5e2d3e1abee242ae1fa7de2"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, void *buffer, size_t size, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> buffer_index, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:af044b0e5b5e2d3e1abee242ae1fa7de2"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次使用注册缓冲槽的定长读取  <br /></td></tr>
+<tr class="memitem:a057500491da20cb239dabecc77a8dd60" id="r_a057500491da20cb239dabecc77a8dd60"><td class="memItemLeft"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a057500491da20cb239dabecc77a8dd60">submit_write_fixed</a> (<a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> fd, const void *buffer, size_t size, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> offset, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> buffer_index, <a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a> handler)</td></tr>
+<tr class="memdesc:a057500491da20cb239dabecc77a8dd60"><td class="mdescLeft">&#160;</td><td class="mdescRight">提交一次使用注册缓冲槽的定长写入  <br /></td></tr>
+<tr class="memitem:a5522c373b639ea7d34146d9bf18e4feb" id="r_a5522c373b639ea7d34146d9bf18e4feb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5522c373b639ea7d34146d9bf18e4feb">register_buffers</a> (const void *const *buffers, const size_t *sizes, size_t count)</td></tr>
+<tr class="memdesc:a5522c373b639ea7d34146d9bf18e4feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册固定缓冲  <br /></td></tr>
+<tr class="memitem:a89dc2a0690007fac2934efd1d17e37fa" id="r_a89dc2a0690007fac2934efd1d17e37fa"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a89dc2a0690007fac2934efd1d17e37fa">ready</a> () const noexcept</td></tr>
+<tr class="memdesc:a89dc2a0690007fac2934efd1d17e37fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询完成队列中待回收项的数量  <br /></td></tr>
+<tr class="memitem:a8ab3edd25add2b142ef509f1d06f7dec" id="r_a8ab3edd25add2b142ef509f1d06f7dec"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8ab3edd25add2b142ef509f1d06f7dec">drain</a> (size_t max_count)</td></tr>
+<tr class="memdesc:a8ab3edd25add2b142ef509f1d06f7dec"><td class="mdescLeft">&#160;</td><td class="mdescRight">回收完成队列中的完成项  <br /></td></tr>
+<tr class="memitem:a0a0fe8c2df697d38e8cbc2e0d72d4ab4" id="r_a0a0fe8c2df697d38e8cbc2e0d72d4ab4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel</a> (<a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> id) noexcept</td></tr>
+<tr class="memdesc:a0a0fe8c2df697d38e8cbc2e0d72d4ab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消一次尚未完成的提交  <br /></td></tr>
+<tr class="memitem:af52abee5a0bcfd453caeacb1b6a1f8e2" id="r_af52abee5a0bcfd453caeacb1b6a1f8e2"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#af52abee5a0bcfd453caeacb1b6a1f8e2">drain</a> ()</td></tr>
+<tr class="memdesc:af52abee5a0bcfd453caeacb1b6a1f8e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">回收完成队列中的全部完成项并调用各自回调  <br /></td></tr>
+<tr class="memitem:ad17e21c8f3122577601162b98e96977b" id="r_ad17e21c8f3122577601162b98e96977b"><td class="memItemLeft"><a id="ad17e21c8f3122577601162b98e96977b" name="ad17e21c8f3122577601162b98e96977b"></a>
+void&#160;</td><td class="memItemRight"><b>close</b> () noexcept</td></tr>
+<tr class="memdesc:ad17e21c8f3122577601162b98e96977b"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭内核环并释放映射 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a9803a71bbe0d75e6a7264870a9d28988" id="r_a9803a71bbe0d75e6a7264870a9d28988"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a9803a71bbe0d75e6a7264870a9d28988">available</a> () noexcept</td></tr>
+<tr class="memdesc:a9803a71bbe0d75e6a7264870a9d28988"><td class="mdescLeft">&#160;</td><td class="mdescRight">探测当前内核是否支持异步 I/O 环  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:aecabf3afff3fcacc15c5b85ade280162" id="r_aecabf3afff3fcacc15c5b85ade280162"><td class="memItemLeft"><a id="aecabf3afff3fcacc15c5b85ade280162" name="aecabf3afff3fcacc15c5b85ade280162"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>default_entries</b></td></tr>
+<tr class="memdesc:aecabf3afff3fcacc15c5b85ade280162"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认环容量 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>Linux I/O 队列 </p>
+<p>管理一个内核异步 I/O 环，对外提供定长读取与写入的提交接口， 完成项由 <a class="el" href="#af52abee5a0bcfd453caeacb1b6a1f8e2" title="回收完成队列中的全部完成项并调用各自回调">drain()</a> 回收并就地调用各自的回调。</p>
+<div class="fragment"><div class="line"><a class="code hl_function" href="#a3f420509d4888ca8219133970ea9b154">io_queue</a> <a class="code hl_class" href="classneforce_1_1queue.html">queue</a>;</div>
+<div class="line"><a class="code hl_class" href="classneforce_1_1queue.html">queue</a>.submit_read(fd, buffer.data(), <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>, offset, [](<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> ec, <span class="keywordtype">size_t</span> n) {});</div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1io__queue_html_a3f420509d4888ca8219133970ea9b154"><div class="ttname"><a href="#a3f420509d4888ca8219133970ea9b154">neforce::io_queue::io_queue</a></div><div class="ttdeci">io_queue(size_t entries=default_entries)</div><div class="ttdoc">构造队列并创建内核环</div></div>
+<div class="ttc" id="aclassneforce_1_1queue_html"><div class="ttname"><a href="classneforce_1_1queue.html">neforce::queue</a></div><div class="ttdoc">队列容器适配器</div><div class="ttdef"><b>定义</b> <a href="queue_8hpp_source.html#l00036">queue.hpp:36</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga69955a26617401117eaf53fa82162e2b"><div class="ttname"><a href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">neforce::size</a></div><div class="ttdeci">constexpr decltype(auto) size(const Container &amp;cont) noexcept(noexcept(cont.size()))</div><div class="ttdoc">获取容器的大小</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00292">type_erase.hpp:292</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="io__queue_8hpp_source.html">io_queue.hpp</a> 第 <a class="el" href="io__queue_8hpp_source.html#l00036">36</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a3f420509d4888ca8219133970ea9b154" name="a3f420509d4888ca8219133970ea9b154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f420509d4888ca8219133970ea9b154">&#9670;&#160;</a></span>io_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::io_queue::io_queue </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>entries</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#aecabf3afff3fcacc15c5b85ade280162">default_entries</a></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造队列并创建内核环 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entries</td><td>环容量，会向上取整到 2 的幂 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="io__queue_8hpp_source.html#l00045">default_entries</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">~io_queue()</a>.</p>
+
+</div>
+</div>
+<a id="a3e7ac6fbe2c0ac97b847ad6ca2b535a8" name="a3e7ac6fbe2c0ac97b847ad6ca2b535a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e7ac6fbe2c0ac97b847ad6ca2b535a8">&#9670;&#160;</a></span>~io_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::io_queue::~io_queue </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>析构队列 </p>
+<p>关闭环并释放映射，未完成的回调被丢弃。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a3f420509d4888ca8219133970ea9b154">io_queue()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a9803a71bbe0d75e6a7264870a9d28988" name="a9803a71bbe0d75e6a7264870a9d28988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9803a71bbe0d75e6a7264870a9d28988">&#9670;&#160;</a></span>available()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::io_queue::available </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>探测当前内核是否支持异步 I/O 环 </p>
+<dl class="section return"><dt>返回</dt><dd>支持返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a0a0fe8c2df697d38e8cbc2e0d72d4ab4" name="a0a0fe8c2df697d38e8cbc2e0d72d4ab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::io_queue::cancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取消一次尚未完成的提交 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>提交时返回的令牌 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>令牌有效并且取消请求已提交返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0a0fe8c2df697d38e8cbc2e0d72d4ab4">cancel()</a>.</p>
+
+</div>
+</div>
+<a id="af52abee5a0bcfd453caeacb1b6a1f8e2" name="af52abee5a0bcfd453caeacb1b6a1f8e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af52abee5a0bcfd453caeacb1b6a1f8e2">&#9670;&#160;</a></span>drain() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::io_queue::drain </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>回收完成队列中的全部完成项并调用各自回调 </p>
+<dl class="section return"><dt>返回</dt><dd>本次回收的完成项数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8ab3edd25add2b142ef509f1d06f7dec">drain()</a>.</p>
+
+</div>
+</div>
+<a id="a8ab3edd25add2b142ef509f1d06f7dec" name="a8ab3edd25add2b142ef509f1d06f7dec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ab3edd25add2b142ef509f1d06f7dec">&#9670;&#160;</a></span>drain() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::io_queue::drain </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>回收完成队列中的完成项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">max_count</td><td>本次最多回收的完成项数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>本次回收的完成项数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8ab3edd25add2b142ef509f1d06f7dec">drain()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af52abee5a0bcfd453caeacb1b6a1f8e2">drain()</a> , 以及 <a class="el" href="#a8ab3edd25add2b142ef509f1d06f7dec">drain()</a>.</p>
+
+</div>
+</div>
+<a id="aaed3c04437a2ba43d9a0385526f9abd6" name="aaed3c04437a2ba43d9a0385526f9abd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaed3c04437a2ba43d9a0385526f9abd6">&#9670;&#160;</a></span>is_open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::io_queue::is_open </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询队列是否可用 </p>
+<dl class="section return"><dt>返回</dt><dd>内核环创建成功返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aaed3c04437a2ba43d9a0385526f9abd6">is_open()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aaed3c04437a2ba43d9a0385526f9abd6">is_open()</a>.</p>
+
+</div>
+</div>
+<a id="aa2c73e93ed07b83100b88995d5727019" name="aa2c73e93ed07b83100b88995d5727019"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2c73e93ed07b83100b88995d5727019">&#9670;&#160;</a></span>native_handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> neforce::io_queue::native_handle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取环的文件描述符 </p>
+<dl class="section return"><dt>返回</dt><dd>环句柄，未打开时返回 -1 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa2c73e93ed07b83100b88995d5727019">native_handle()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa2c73e93ed07b83100b88995d5727019">native_handle()</a>.</p>
+
+</div>
+</div>
+<a id="a721fcfba8a1d0e6e71778db255090e28" name="a721fcfba8a1d0e6e71778db255090e28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a721fcfba8a1d0e6e71778db255090e28">&#9670;&#160;</a></span>pending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::io_queue::pending </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询未完成的提交数量 </p>
+<dl class="section return"><dt>返回</dt><dd>已提交但尚未回收的操作数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a721fcfba8a1d0e6e71778db255090e28">pending()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a721fcfba8a1d0e6e71778db255090e28">pending()</a>.</p>
+
+</div>
+</div>
+<a id="a89dc2a0690007fac2934efd1d17e37fa" name="a89dc2a0690007fac2934efd1d17e37fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89dc2a0690007fac2934efd1d17e37fa">&#9670;&#160;</a></span>ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::io_queue::ready </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询完成队列中待回收项的数量 </p>
+<dl class="section return"><dt>返回</dt><dd>待回收数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a89dc2a0690007fac2934efd1d17e37fa">ready()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a89dc2a0690007fac2934efd1d17e37fa">ready()</a>.</p>
+
+</div>
+</div>
+<a id="a5522c373b639ea7d34146d9bf18e4feb" name="a5522c373b639ea7d34146d9bf18e4feb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5522c373b639ea7d34146d9bf18e4feb">&#9670;&#160;</a></span>register_buffers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::io_queue::register_buffers </td>
+          <td>(</td>
+          <td class="paramtype">const void *const *</td>          <td class="paramname"><span class="paramname"><em>buffers</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t *</td>          <td class="paramname"><span class="paramname"><em>sizes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>注册固定缓冲 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">buffers</td><td>缓冲区地址数组 </td></tr>
+    <tr><td class="paramname">sizes</td><td>缓冲区长度数组 </td></tr>
+    <tr><td class="paramname">count</td><td>缓冲区数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>注册成功返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a> , 以及 <a class="el" href="#a5522c373b639ea7d34146d9bf18e4feb">register_buffers()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5522c373b639ea7d34146d9bf18e4feb">register_buffers()</a>.</p>
+
+</div>
+</div>
+<a id="ae2fec3805bc9d6756cdfe8c24fedeef7" name="ae2fec3805bc9d6756cdfe8c24fedeef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2fec3805bc9d6756cdfe8c24fedeef7">&#9670;&#160;</a></span>submit_accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_accept </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次 accept </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>监听句柄 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调，成功时携带新句柄 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae2fec3805bc9d6756cdfe8c24fedeef7">submit_accept()</a>.</p>
+
+</div>
+</div>
+<a id="a27b5a1a6382da3660f71ca2f266bb263" name="a27b5a1a6382da3660f71ca2f266bb263"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27b5a1a6382da3660f71ca2f266bb263">&#9670;&#160;</a></span>submit_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_connect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>address</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>address_length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次 connect </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>已创建的 socket 句柄 </td></tr>
+    <tr><td class="paramname">address</td><td>目标地址 </td></tr>
+    <tr><td class="paramname">address_length</td><td>地址长度 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a27b5a1a6382da3660f71ca2f266bb263">submit_connect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a27b5a1a6382da3660f71ca2f266bb263">submit_connect()</a>.</p>
+
+</div>
+</div>
+<a id="a62df58ba6d6d384ac7beace2bc4cc27d" name="a62df58ba6d6d384ac7beace2bc4cc27d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62df58ba6d6d384ac7beace2bc4cc27d">&#9670;&#160;</a></span>submit_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次定长读取 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>文件描述符 </td></tr>
+    <tr><td class="paramname">buffer</td><td>读入缓冲区，至少 size 字节 </td></tr>
+    <tr><td class="paramname">size</td><td>要读取的字节数 </td></tr>
+    <tr><td class="paramname">offset</td><td>文件偏移量 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a> , 以及 <a class="el" href="#a62df58ba6d6d384ac7beace2bc4cc27d">submit_read()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a62df58ba6d6d384ac7beace2bc4cc27d">submit_read()</a>.</p>
+
+</div>
+</div>
+<a id="af044b0e5b5e2d3e1abee242ae1fa7de2" name="af044b0e5b5e2d3e1abee242ae1fa7de2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af044b0e5b5e2d3e1abee242ae1fa7de2">&#9670;&#160;</a></span>submit_read_fixed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_read_fixed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>buffer_index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次使用注册缓冲槽的定长读取 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>文件或 socket 句柄 </td></tr>
+    <tr><td class="paramname">buffer</td><td>缓冲区（必须属于已注册的槽） </td></tr>
+    <tr><td class="paramname">size</td><td>读取字节数 </td></tr>
+    <tr><td class="paramname">offset</td><td>文件偏移量 </td></tr>
+    <tr><td class="paramname">buffer_index</td><td>注册缓冲槽索引 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a> , 以及 <a class="el" href="#af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af044b0e5b5e2d3e1abee242ae1fa7de2">submit_read_fixed()</a>.</p>
+
+</div>
+</div>
+<a id="a5f2121a710472ad5cb736e66d8c39ee1" name="a5f2121a710472ad5cb736e66d8c39ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f2121a710472ad5cb736e66d8c39ee1">&#9670;&#160;</a></span>submit_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次定长写入 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>文件描述符 </td></tr>
+    <tr><td class="paramname">buffer</td><td>要写入的数据，至少 size 字节 </td></tr>
+    <tr><td class="paramname">size</td><td>要写入的字节数 </td></tr>
+    <tr><td class="paramname">offset</td><td>文件偏移量 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a> , 以及 <a class="el" href="#a5f2121a710472ad5cb736e66d8c39ee1">submit_write()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5f2121a710472ad5cb736e66d8c39ee1">submit_write()</a>.</p>
+
+</div>
+</div>
+<a id="a057500491da20cb239dabecc77a8dd60" name="a057500491da20cb239dabecc77a8dd60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a057500491da20cb239dabecc77a8dd60">&#9670;&#160;</a></span>submit_write_fixed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0379913200ac44777537415b46542e4e">token</a> neforce::io_queue::submit_write_fixed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>buffer_index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aea954f907e37466f3abae65245ad0b8c">completion_handler</a></td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>提交一次使用注册缓冲槽的定长写入 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>文件或 socket 句柄 </td></tr>
+    <tr><td class="paramname">buffer</td><td>缓冲区（必须属于已注册的槽） </td></tr>
+    <tr><td class="paramname">size</td><td>写入字节数 </td></tr>
+    <tr><td class="paramname">offset</td><td>文件偏移量 </td></tr>
+    <tr><td class="paramname">buffer_index</td><td>注册缓冲槽索引 </td></tr>
+    <tr><td class="paramname">handler</td><td>完成回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>提交令牌，0 表示提交失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a> , 以及 <a class="el" href="#a057500491da20cb239dabecc77a8dd60">submit_write_fixed()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a057500491da20cb239dabecc77a8dd60">submit_write_fixed()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="io__queue_8hpp_source.html">io_queue.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1io__queue.html">io_queue</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

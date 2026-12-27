@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1quic__udp__client" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::quic_udp_client</compoundname>
+    <includes refid="quic__udp__transport_8hpp" local="no">quic_udp_transport.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__client_1acc28a6df2dbff2f2633be4193ca07a8f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1quic__udp__transport" kindref="compound">quic_udp_transport</ref> &gt;</type>
+        <definition>static shared_ptr&lt; quic_udp_transport &gt; neforce::http::quic_udp_client::connect</definition>
+        <argsstring>(const string &amp;host, ports port, bool verify_peer=true, milliseconds timeout=milliseconds(5000), const string &amp;certificate_pem={}, const string &amp;private_key_pem={}, shared_ptr&lt; const x509_store &gt; trust_store={})</argsstring>
+        <name>connect</name>
+        <qualifiedname>neforce::http::quic_udp_client::connect</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>verify_peer</declname>
+          <defval>true</defval>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(5000)</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>certificate_pem</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>private_key_pem</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const <ref refid="classneforce_1_1x509__store" kindref="compound">x509_store</ref> &gt;</type>
+          <declname>trust_store</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>建立 QUIC + TLS 1.3 连接 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>host</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务端地址，同时用于证书主机名校验 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务端端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>verify_peer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否校验证书链与主机名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>certificate_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>private_key_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>trust_store</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>传输对象，失败返回空</para>
+</simplesect>
+开启校验时使用系统根证书作为信任库，自签名或私有 CA 签发的服务端会在握手阶段失败。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="156" column="23"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>QUIC 客户端握手入口 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="141" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" bodystart="141" bodyend="161"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1quic__udp__client_1acc28a6df2dbff2f2633be4193ca07a8f" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_client</scope><name>connect</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

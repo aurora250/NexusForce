@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['插件_0',['插件',['../group___plugin.html',1,'']]],
-  ['插入迭代器_1',['插入迭代器',['../group___insert_iterators.html',1,'']]]
+  ['引用包装_0',['引用包装',['../group___reference_wrapper.html',1,'']]]
 ];

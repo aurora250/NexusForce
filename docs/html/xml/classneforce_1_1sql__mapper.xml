@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1sql__mapper" kind="class" language="C++" prot="public">
     <compoundname>neforce::sql_mapper</compoundname>
     <includes refid="sql__mapper_8hpp" local="no">sql_mapper.hpp</includes>
@@ -172,7 +172,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="274" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="274" bodyend="279"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
         <references refid="classneforce_1_1sql__builder_1ad0b143df9ed3d875fa20c93904e765a3">neforce::sql_builder::drop_table_if_exists</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
         <referencedby refid="classneforce_1_1repository_1a93b3e9b6cdd840a0a6170efdd80038a4" compoundref="repository_8hpp" startline="167" endline="170">neforce::repository&lt; T, Connect &gt;::drop_table</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1sql__mapper_1a0977e74bef4dea91aa0c0fe81c972f0a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -207,14 +207,14 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="286" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="286" bodyend="300"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
         <references refid="classneforce_1_1sql__builder_1a0718737b88d5b899750f0b7058f26fc9">neforce::sql_builder::from</references>
         <references refid="classneforce_1_1sql__builder_1ab418d44cdddaef9874640123b2a35914">neforce::sql_builder::select</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1sql__mapper_1aa0055a0bbb648d9153bd2e5fd81fd9c6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a1493ed99bfe9e08d80ee7120c4edbce2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
         <definition>static string neforce::sql_mapper&lt; T &gt;::insert_sql</definition>
-        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::GENERIC)</argsstring>
+        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::generic)</argsstring>
         <name>insert_sql</name>
         <qualifiedname>neforce::sql_mapper::insert_sql</qualifiedname>
         <param>
@@ -225,7 +225,7 @@
         <param>
           <type>const <ref refid="group___s_q_l_1gabf0d47e12afb120420fa3924bbbe2ff8" kindref="member">sql_dialect</ref></type>
           <declname>dialect</declname>
-          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" kindref="member">sql_dialect::GENERIC</ref></defval>
+          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" kindref="member">sql_dialect::generic</ref></defval>
         </param>
         <briefdescription>
 <para>生成 INSERT SQL（占位符由方言自动决定） </para>
@@ -256,17 +256,17 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="308" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="308" bodyend="322"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
-        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" compoundref="sql__builder_8hpp" startline="143">GENERIC</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" compoundref="sql__builder_8hpp" startline="131">generic</references>
         <references refid="classneforce_1_1sql__builder_1ad745c8a8297e33abe082a9d193690c66">neforce::sql_builder::insert_into</references>
-        <references refid="classneforce_1_1vector_1aaaf6ef9757003f129c44904ff01cf261" compoundref="vector_8hpp" startline="887" endline="887">neforce::vector&lt; T, Alloc &gt;::push_back</references>
-        <references refid="classneforce_1_1vector_1a69c7a4909e935658748ba812e9ff6104" compoundref="vector_8hpp" startline="775" endline="798">neforce::vector&lt; T, Alloc &gt;::reserve</references>
-        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1390" endline="1393">neforce::sql_builder::set_dialect</references>
+        <references refid="classneforce_1_1vector_1aaaf6ef9757003f129c44904ff01cf261" compoundref="vector_8hpp" startline="1168" endline="1175">neforce::vector&lt; T, Alloc &gt;::push_back</references>
+        <references refid="classneforce_1_1vector_1a69c7a4909e935658748ba812e9ff6104" compoundref="vector_8hpp" startline="1056" endline="1061">neforce::vector&lt; T, Alloc &gt;::reserve</references>
+        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1378" endline="1381">neforce::sql_builder::set_dialect</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a8dc3ba71a2c0e520cc332b7fc9aed03f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a6332405c6f912c3a9434a2d45d0ece66" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
         <definition>static string neforce::sql_mapper&lt; T &gt;::delete_sql</definition>
-        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::GENERIC)</argsstring>
+        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::generic)</argsstring>
         <name>delete_sql</name>
         <qualifiedname>neforce::sql_mapper::delete_sql</qualifiedname>
         <param>
@@ -277,7 +277,7 @@
         <param>
           <type>const <ref refid="group___s_q_l_1gabf0d47e12afb120420fa3924bbbe2ff8" kindref="member">sql_dialect</ref></type>
           <declname>dialect</declname>
-          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" kindref="member">sql_dialect::GENERIC</ref></defval>
+          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" kindref="member">sql_dialect::generic</ref></defval>
         </param>
         <briefdescription>
 <para>生成 DELETE SQL（按主键删除） </para>
@@ -318,16 +318,16 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="331" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="331" bodyend="343"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
         <references refid="classneforce_1_1sql__builder_1ace22e1de2bf8e3f967cb2c335be32a7b">neforce::sql_builder::delete_from</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
-        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" compoundref="sql__builder_8hpp" startline="143">GENERIC</references>
-        <references refid="classneforce_1_1sql__builder_1a79fbf38aab2b618746f472da5f9c431c" compoundref="sql__builder_8hpp" startline="1417" endline="1417">neforce::sql_builder::placeholder</references>
-        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1390" endline="1393">neforce::sql_builder::set_dialect</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" compoundref="sql__builder_8hpp" startline="131">generic</references>
+        <references refid="classneforce_1_1sql__builder_1a79fbf38aab2b618746f472da5f9c431c" compoundref="sql__builder_8hpp" startline="1405" endline="1405">neforce::sql_builder::placeholder</references>
+        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1378" endline="1381">neforce::sql_builder::set_dialect</references>
         <references refid="classneforce_1_1sql__builder_1a03f6ecb3f1a0ca37993a3e3778264075">neforce::sql_builder::where_eq</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1sql__mapper_1aed2feeced9a41dac5804f2016f615bd9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1sql__mapper_1af0f3b999cc51394c9e1ff7d9ec16ec77" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
         <definition>static string neforce::sql_mapper&lt; T &gt;::update_sql</definition>
-        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::GENERIC)</argsstring>
+        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::generic)</argsstring>
         <name>update_sql</name>
         <qualifiedname>neforce::sql_mapper::update_sql</qualifiedname>
         <param>
@@ -338,7 +338,7 @@
         <param>
           <type>const <ref refid="group___s_q_l_1gabf0d47e12afb120420fa3924bbbe2ff8" kindref="member">sql_dialect</ref></type>
           <declname>dialect</declname>
-          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" kindref="member">sql_dialect::GENERIC</ref></defval>
+          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" kindref="member">sql_dialect::generic</ref></defval>
         </param>
         <briefdescription>
 <para>生成 UPDATE SQL（按主键更新所有非主键字段） </para>
@@ -378,11 +378,11 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="352" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="352" bodyend="374"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
-        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" compoundref="sql__builder_8hpp" startline="143">GENERIC</references>
-        <references refid="classneforce_1_1sql__builder_1abbc6a8f4dbe4c53c464894ef5a1ab69f" compoundref="sql__builder_8hpp" startline="1427" endline="1427">neforce::sql_builder::next_placeholder</references>
-        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1390" endline="1393">neforce::sql_builder::set_dialect</references>
-        <references refid="classneforce_1_1sql__builder_1a20ae22ed564ac47b3d2f1541bb7d68b3" compoundref="sql__builder_8hpp" startline="1436" endline="1436">neforce::sql_builder::set_param</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" compoundref="sql__builder_8hpp" startline="131">generic</references>
+        <references refid="classneforce_1_1sql__builder_1abbc6a8f4dbe4c53c464894ef5a1ab69f" compoundref="sql__builder_8hpp" startline="1415" endline="1415">neforce::sql_builder::next_placeholder</references>
+        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1378" endline="1381">neforce::sql_builder::set_dialect</references>
+        <references refid="classneforce_1_1sql__builder_1a20ae22ed564ac47b3d2f1541bb7d68b3" compoundref="sql__builder_8hpp" startline="1424" endline="1424">neforce::sql_builder::set_param</references>
         <references refid="classneforce_1_1sql__builder_1abbd11419a3ae75adfc9b676bb0e0af61">neforce::sql_builder::update</references>
         <references refid="classneforce_1_1sql__builder_1a03f6ecb3f1a0ca37993a3e3778264075">neforce::sql_builder::where_eq</references>
       </memberdef>
@@ -462,10 +462,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="398" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="398" bodyend="404"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a5386d61e75737b69645fc2170f57c20e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a087f4da23b9a57a73ac767cf6f1f656f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>T</type>
         <definition>static T neforce::sql_mapper&lt; T &gt;::from_row</definition>
-        <argsstring>(const idb_tb_result &amp;row, const unordered_map&lt; string, size_t &gt; &amp;col_map={})</argsstring>
+        <argsstring>(const idb_tb_result &amp;row, const flat_unordered_map&lt; string, size_t &gt; &amp;col_map={})</argsstring>
         <name>from_row</name>
         <qualifiedname>neforce::sql_mapper::from_row</qualifiedname>
         <param>
@@ -473,7 +473,7 @@
           <declname>row</declname>
         </param>
         <param>
-          <type>const <ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, size_t &gt; &amp;</type>
           <declname>col_map</declname>
           <defval>{}</defval>
         </param>
@@ -538,16 +538,16 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="453" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="453" bodyend="469"/>
-        <references refid="classneforce_1_1sql__mapper_1a5386d61e75737b69645fc2170f57c20e" compoundref="sql__mapper_8hpp" startline="412" endline="446">neforce::sql_mapper&lt; T &gt;::from_row</references>
-        <references refid="classneforce_1_1vector_1aaaf6ef9757003f129c44904ff01cf261" compoundref="vector_8hpp" startline="887" endline="887">neforce::vector&lt; T, Alloc &gt;::push_back</references>
+        <references refid="classneforce_1_1sql__mapper_1a087f4da23b9a57a73ac767cf6f1f656f" compoundref="sql__mapper_8hpp" startline="412" endline="446">neforce::sql_mapper&lt; T &gt;::from_row</references>
+        <references refid="classneforce_1_1vector_1aaaf6ef9757003f129c44904ff01cf261" compoundref="vector_8hpp" startline="1168" endline="1175">neforce::vector&lt; T, Alloc &gt;::push_back</references>
         <referencedby refid="classneforce_1_1repository_1a6ff637ae99146b64b1232083741cec0b" compoundref="repository_8hpp" startline="218" endline="233">neforce::repository&lt; T, Connect &gt;::find_all</referencedby>
         <referencedby refid="classneforce_1_1repository_1a4f3828ed8a07aec91bd8786c468135aa" compoundref="repository_8hpp" startline="265" endline="286">neforce::repository&lt; T, Connect &gt;::find_page</referencedby>
         <referencedby refid="classneforce_1_1repository_1a40bf5aab09a10cf2c4e83b49871db763" compoundref="repository_8hpp" startline="240" endline="256">neforce::repository&lt; T, Connect &gt;::find_where</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1sql__mapper_1af1ea48c7e79ad4e66361b3d2db95ccdc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1sql__mapper_1a8a4f025569a4125098f56a073e70c0e2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
         <definition>static string neforce::sql_mapper&lt; T &gt;::select_by_pk_sql</definition>
-        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::GENERIC)</argsstring>
+        <argsstring>(string_view table_override=&quot;&quot;, const sql_dialect dialect=sql_dialect::generic)</argsstring>
         <name>select_by_pk_sql</name>
         <qualifiedname>neforce::sql_mapper::select_by_pk_sql</qualifiedname>
         <param>
@@ -558,7 +558,7 @@
         <param>
           <type>const <ref refid="group___s_q_l_1gabf0d47e12afb120420fa3924bbbe2ff8" kindref="member">sql_dialect</ref></type>
           <declname>dialect</declname>
-          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" kindref="member">sql_dialect::GENERIC</ref></defval>
+          <defval><ref refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" kindref="member">sql_dialect::generic</ref></defval>
         </param>
         <briefdescription>
 <para>生成按主键查询的 SELECT SQL </para>
@@ -589,12 +589,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" line="477" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/sql_mapper.hpp" bodystart="477" bodyend="496"/>
         <references refid="classneforce_1_1sql__builder_1aa21cb083ed93bd777b7e0ca3e57ce983">neforce::sql_builder::build</references>
-        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1269" endline="1269">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
+        <references refid="classneforce_1_1basic__string_1a6b3909ac25e4def09e6eec5e55a81e2a" compoundref="basic__string_8hpp" startline="1074" endline="1074">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::empty</references>
         <references refid="classneforce_1_1sql__builder_1a0718737b88d5b899750f0b7058f26fc9">neforce::sql_builder::from</references>
-        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b" compoundref="sql__builder_8hpp" startline="143">GENERIC</references>
-        <references refid="classneforce_1_1sql__builder_1a79fbf38aab2b618746f472da5f9c431c" compoundref="sql__builder_8hpp" startline="1417" endline="1417">neforce::sql_builder::placeholder</references>
+        <references refid="group___s_q_l_1ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9" compoundref="sql__builder_8hpp" startline="131">generic</references>
+        <references refid="classneforce_1_1sql__builder_1a79fbf38aab2b618746f472da5f9c431c" compoundref="sql__builder_8hpp" startline="1405" endline="1405">neforce::sql_builder::placeholder</references>
         <references refid="classneforce_1_1sql__builder_1ab418d44cdddaef9874640123b2a35914">neforce::sql_builder::select</references>
-        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1390" endline="1393">neforce::sql_builder::set_dialect</references>
+        <references refid="classneforce_1_1sql__builder_1a4d67bb3cc4add6c2e85a330b9ab20962" compoundref="sql__builder_8hpp" startline="1378" endline="1381">neforce::sql_builder::set_dialect</references>
         <references refid="classneforce_1_1sql__builder_1a03f6ecb3f1a0ca37993a3e3778264075">neforce::sql_builder::where_eq</references>
       </memberdef>
     </sectiondef>
@@ -617,20 +617,20 @@
     <listofallmembers>
       <member refid="classneforce_1_1sql__mapper_1ad53a977ed7e526f3a6f2886213b0034c" prot="private" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>collect_persistent_props</name></member>
       <member refid="classneforce_1_1sql__mapper_1a3be722a1b14ea8e3d5e87d4a88416cb3" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>create_table_sql</name></member>
-      <member refid="classneforce_1_1sql__mapper_1a8dc3ba71a2c0e520cc332b7fc9aed03f" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>delete_sql</name></member>
+      <member refid="classneforce_1_1sql__mapper_1a6332405c6f912c3a9434a2d45d0ece66" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>delete_sql</name></member>
       <member refid="classneforce_1_1sql__mapper_1abea742a785cf5135ec4ca6cd97681805" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>drop_table_sql</name></member>
       <member refid="classneforce_1_1sql__mapper_1a1c7473b49a0d8f917adac804d4354849" prot="private" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>find_pk_prop</name></member>
       <member refid="classneforce_1_1sql__mapper_1ab8149b8130e1cb3edfa2b6999ae86203" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>from_result</name></member>
-      <member refid="classneforce_1_1sql__mapper_1a5386d61e75737b69645fc2170f57c20e" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>from_row</name></member>
+      <member refid="classneforce_1_1sql__mapper_1a087f4da23b9a57a73ac767cf6f1f656f" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>from_row</name></member>
       <member refid="classneforce_1_1sql__mapper_1a755fee12437fc9056e0d1435e6787890" prot="private" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>get_meta</name></member>
       <member refid="classneforce_1_1sql__mapper_1a8a0a6192511208f509a96d802807ca4a" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>get_pk_value</name></member>
       <member refid="classneforce_1_1sql__mapper_1abe40d20bc24aa22ee214b7ac0f9e1dac" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>get_values</name></member>
-      <member refid="classneforce_1_1sql__mapper_1aa0055a0bbb648d9153bd2e5fd81fd9c6" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>insert_sql</name></member>
+      <member refid="classneforce_1_1sql__mapper_1a1493ed99bfe9e08d80ee7120c4edbce2" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>insert_sql</name></member>
       <member refid="classneforce_1_1sql__mapper_1a02f20f19fcdd9c9c52cf0a4da2b823f8" prot="private" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>resolve_table_name</name></member>
-      <member refid="classneforce_1_1sql__mapper_1af1ea48c7e79ad4e66361b3d2db95ccdc" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>select_by_pk_sql</name></member>
+      <member refid="classneforce_1_1sql__mapper_1a8a4f025569a4125098f56a073e70c0e2" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>select_by_pk_sql</name></member>
       <member refid="classneforce_1_1sql__mapper_1a0977e74bef4dea91aa0c0fe81c972f0a" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>select_sql</name></member>
       <member refid="classneforce_1_1sql__mapper_1aca1ba60d14eaf2512828dc9be34ef5a3" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>table_name</name></member>
-      <member refid="classneforce_1_1sql__mapper_1aed2feeced9a41dac5804f2016f615bd9" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>update_sql</name></member>
+      <member refid="classneforce_1_1sql__mapper_1af0f3b999cc51394c9e1ff7d9ec16ec77" prot="public" virt="non-virtual"><scope>neforce::sql_mapper</scope><name>update_sql</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

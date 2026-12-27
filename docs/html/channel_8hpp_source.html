@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: channel.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('channel_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('channel_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,157 +113,791 @@ $(function(){initNavTree('channel_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">channel.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="channel_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_CHANNEL_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_CHANNEL_HPP__</span></div>
+<a href="channel_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_COROUTINE_CHANNEL_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_COROUTINE_CHANNEL_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="condition__variable_8hpp.html">NeForce/core/async/condition_variable.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/async/mutex.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="deque_8hpp.html">NeForce/core/container/deque.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="deque_8hpp.html">NeForce/core/container/deque.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="error__code_8hpp.html">NeForce/core/exception/error_code.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="condition__variable_8hpp.html">NeForce/core/sync/condition_variable.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#    include &quot;<a class="code" href="task_8hpp.html">NeForce/core/async/coroutine/task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html">   34</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a> {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">size_t</span> capacity_;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">bool</span> closed_{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_class" href="classneforce_1_1condition__variable.html">condition_variable</a> cv_;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_class" href="classneforce_1_1deque.html">deque&lt;T&gt;</a> buffer_;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">   48</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>(<span class="keywordtype">size_t</span> capacity = <a class="code hl_variable" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a>) :</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    capacity_(capacity) {}</div>
-</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">class </span>channel;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">struct </span>channel_read_node {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">virtual</span> ~channel_read_node() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">   57</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a> = <a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;size_t&gt;::max</a>();</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">   64</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">try_write</a>(T value) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (closed_) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">if</span> (capacity_ &gt; 0 &amp;&amp; buffer_.size() &gt;= capacity_) {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        buffer_.push_back(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        cv_.notify_one();</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> claim() noexcept = 0;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    NEFORCE_NODISCARD virtual <span class="keywordtype">bool</span> claimed() const noexcept = 0;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    virtual <span class="keywordtype">void</span> set_value(T&amp;&amp; value) = 0;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    virtual <span class="keywordtype">void</span> set_error(error_code ec) = 0;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    virtual <span class="keywordtype">void</span> wake() noexcept = 0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>template &lt;typename T&gt;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>struct channel_write_node {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">virtual</span> ~channel_write_node() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> claim() noexcept = 0;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    NEFORCE_NODISCARD virtual <span class="keywordtype">bool</span> claimed() const noexcept = 0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    virtual <span class="keywordtype">bool</span> take_value(T&amp; out) = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    virtual <span class="keywordtype">void</span> set_error(error_code ec) = 0;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    virtual <span class="keywordtype">void</span> wake() noexcept = 0;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>template &lt;typename T&gt;</div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="};">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html">   93</a></span>class <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a> {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">   98</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_variable" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a> = <a class="code hl_function" href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">numeric_traits&lt;size_t&gt;::max</a>();</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">size_t</span> capacity_;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_class" href="classneforce_1_1deque.html">deque&lt;T&gt;</a> queue_;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> size_{0};</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> closed_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    optional&lt;T&gt; handoff_;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    deque&lt;inner::channel_read_node&lt;T&gt;*&gt; readers_;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    deque&lt;inner::channel_write_node&lt;T&gt;*&gt; writers_;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">mutable</span> mutex control_mutex_;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    condition_variable not_empty_;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    condition_variable not_full_;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">bool</span> take_ready_locked(optional&lt;T&gt;&amp; value, error_code&amp; error, inner::channel_write_node&lt;T&gt;*&amp; wake_writer) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        wake_writer = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            <span class="keywordflow">if</span> (handoff_.has_value()) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                value.emplace(_NEFORCE move(*handoff_));</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                handoff_.reset();</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                size_.<a class="code hl_function" href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">store</a>(0, memory_order_release);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                not_full_.notify_all();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            <span class="keywordflow">while</span> (!writers_.empty()) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                <span class="keyword">auto</span>* node = writers_.front();</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                writers_.pop_front();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                <span class="keywordflow">if</span> (!node-&gt;claim()) {</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                T taken;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                <span class="keywordflow">if</span> (!node-&gt;take_value(taken)) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                }</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                value.emplace(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(taken));</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                wake_writer = node;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            <span class="keywordflow">if</span> (closed_.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(memory_order_acquire)) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                <a class="code hl_enumvalue" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">error</a> = <a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::broken_pipe);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="keywordflow">if</span> (!queue_.<a class="code hl_function" href="classneforce_1_1deque.html#ac8ccf56c048a8de312b39b4e1fd69f54">empty</a>()) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            value.emplace(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(queue_.<a class="code hl_function" href="classneforce_1_1deque.html#a0546adfe339bb7b507b176e5f77f68a2">front</a>()));</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            queue_.<a class="code hl_function" href="classneforce_1_1deque.html#a368429928f489becd8cd8e7840b82880">pop_front</a>();</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            size_.fetch_sub(1, memory_order_relaxed);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            refill_buffer_locked(wake_writer);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordflow">if</span> (wake_writer == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                not_full_.notify_one();</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        }</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">if</span> (closed_.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(memory_order_acquire)) {</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            <a class="code hl_enumvalue" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">error</a> = <a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::broken_pipe);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">void</span> refill_buffer_locked(inner::channel_write_node&lt;T&gt;*&amp; wake_writer) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        wake_writer = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">if</span> (capacity_ == 0 || size_.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(memory_order_relaxed) &gt;= capacity_) {</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">while</span> (!writers_.empty()) {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            <span class="keyword">auto</span>* node = writers_.front();</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            writers_.pop_front();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            <span class="keywordflow">if</span> (!node-&gt;claim()) {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            T value;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            <span class="keywordflow">if</span> (!node-&gt;take_value(value)) {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            }</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            queue_.<a class="code hl_function" href="classneforce_1_1deque.html#a687050e9fc0ee7489014d011f03188a9">push_back</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            size_.fetch_add(1, memory_order_relaxed);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            wake_writer = node;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    }</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordtype">bool</span> deliver_locked(T&amp;&amp; value, inner::channel_read_node&lt;T&gt;*&amp; wake_reader) {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        wake_reader = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="keywordflow">while</span> (!readers_.empty()) {</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keyword">auto</span>* node = readers_.front();</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            readers_.pop_front();</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (!node-&gt;claim()) {</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            node-&gt;set_value(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            wake_reader = node;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">bool</span> try_start_write_locked(inner::channel_write_node&lt;T&gt;&amp; node) {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">if</span> (closed_.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(memory_order_acquire)) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <span class="keywordflow">if</span> (node.claim()) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                node.set_error(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::broken_pipe));</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            }</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            <span class="keywordflow">if</span> (readers_.empty()) {</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>            }</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            T value;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>            <span class="keywordflow">if</span> (!node.take_value(value)) {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            }</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            inner::channel_read_node&lt;T&gt;* wake_reader{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>            <span class="keywordflow">if</span> (deliver_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value), wake_reader)) {</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                <span class="keywordflow">if</span> (wake_reader != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                    wake_reader-&gt;wake();</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>                }</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            }</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="keywordflow">if</span> (size_.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(memory_order_relaxed) &gt;= capacity_) {</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        }</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        T value;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordflow">if</span> (!node.take_value(value)) {</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        inner::channel_read_node&lt;T&gt;* wake_reader{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">if</span> (deliver_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value), wake_reader)) {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>            <span class="keywordflow">if</span> (wake_reader != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>                wake_reader-&gt;wake();</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        queue_.<a class="code hl_function" href="classneforce_1_1deque.html#a687050e9fc0ee7489014d011f03188a9">push_back</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        size_.fetch_add(1, memory_order_relaxed);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        not_empty_.notify_one();</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    }</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordtype">void</span> take_back_locked(T&amp;&amp; value) {</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            <span class="keywordflow">if</span> (!handoff_.has_value()) {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                handoff_.emplace(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                size_.<a class="code hl_function" href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">store</a>(1, memory_order_release);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                not_empty_.notify_all();</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>            }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        queue_.<a class="code hl_function" href="classneforce_1_1deque.html#a900c49c6cba69cbe87a5bb4a51909d77">push_front</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        size_.fetch_add(1, memory_order_relaxed);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        not_empty_.notify_one();</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span><span class="preprocessor"></span></div>
+<div class="foldopen" id="foldopen00260" data-start="{" data-end="};">
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno"><a class="line" href="classneforce_1_1channel_1_1read__awaiter.html">  260</a></span>    <span class="keyword">class </span>read_awaiter final : <span class="keyword">public</span> inner::channel_read_node&lt;T&gt; {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>* owner_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;T&gt;</a> value_;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> error_;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <a class="code hl_typedef" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle&lt;&gt;</a> handle_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;int&gt;</a> state_{0}; </div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot_;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordtype">bool</span> armed_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keyword">using </span>element_type = T;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        <span class="keyword">using </span>value_type = <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;T&gt;</a>;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_read = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span> </div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keyword">explicit</span> read_awaiter(<a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>&amp; owner) :</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        owner_(&amp;owner) {}</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        NEFORCE_NODISCARD <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>* owner() <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> owner_; }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="keywordtype">bool</span> claim() <span class="keyword">noexcept</span> <span class="keyword">override</span> {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>            <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            <span class="keywordflow">return</span> state_.compare_exchange_strong(expected, 1, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        }</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> claimed() <span class="keyword">const</span> <span class="keyword">noexcept</span> <span class="keyword">override</span> { <span class="keywordflow">return</span> state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) != 0; }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keywordtype">void</span> set_value(T&amp;&amp; value)<span class="keyword"> override </span>{ value_.emplace(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value)); }</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keywordtype">void</span> set_error(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> ec)<span class="keyword"> override </span>{ error_ = ec; }</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="keywordtype">void</span> wake() <span class="keyword">noexcept</span> <span class="keyword">override</span> {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            <span class="keywordflow">if</span> (handle_) {</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>                handle_.resume();</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            }</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        <span class="keywordtype">void</span> cancel() <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>            <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>            <span class="keywordflow">if</span> (!state_.compare_exchange_strong(expected, 2, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>)) {</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>            }</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>            owner_-&gt;remove_reader(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>            <span class="keywordflow">if</span> (armed_ &amp;&amp; handle_) {</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>                handle_.resume();</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            }</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        }</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> await_ready() {</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{owner_-&gt;control_mutex_};</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            inner::channel_write_node&lt;T&gt;* wake_writer{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7">ready</a> = owner_-&gt;take_ready_locked(value_, error_, wake_writer);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>                wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>            }</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7">ready</a>;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        }</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Promise&gt;</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        <span class="keywordtype">bool</span> await_suspend(<a class="code hl_typedef" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle&lt;Promise&gt;</a> <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>            handle_ = <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>            {</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>                <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{owner_-&gt;control_mutex_};</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>                inner::channel_write_node&lt;T&gt;* wake_writer{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>                <span class="keywordflow">if</span> (owner_-&gt;take_ready_locked(value_, error_, wake_writer)) {</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>                    <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>                    <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>                        wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>                    }</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>                }</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>                owner_-&gt;readers_.push_back(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            }</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>            slot_ = <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>.promise().make_cancellation_slot();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>            <span class="keywordflow">if</span> (slot_.has_slot()) {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                <span class="keywordflow">if</span> (slot_.is_cancelled()) {</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>                    <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>                    <span class="keywordflow">if</span> (state_.compare_exchange_strong(expected, 2, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>)) {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>                        owner_-&gt;remove_reader(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                    }</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                }</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>                slot_.assign([<span class="keyword">this</span>] { cancel(); });</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                <span class="keywordflow">if</span> (state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) == 2) {</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            }</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            armed_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        }</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;T&gt;</a> await_resume() {</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>            <span class="keywordflow">if</span> (state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) == 2) {</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                <span class="keywordflow">return</span> unexpected(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a>), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>()));</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>            }</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>            <span class="keywordflow">if</span> (error_) {</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>                <span class="keywordflow">return</span> unexpected(error_);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>            }</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>            <span class="keywordflow">if</span> (!value_.has_value()) {</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>                <span class="keywordflow">return</span> unexpected(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a>), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>()));</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>            }</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>            <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value_);</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        }</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    };</div>
 </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">   82</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">write</a>(T value) {</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        cv_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>, [<span class="keyword">this</span>] {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">return</span> closed_ || (capacity_ == 0 &amp;&amp; buffer_.empty()) || (capacity_ &gt; 0 &amp;&amp; buffer_.size() &lt; capacity_);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        });</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span> (closed_) {</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        }</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        buffer_.push_back(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        cv_.notify_one();</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span></div>
+<div class="foldopen" id="foldopen00370" data-start="{" data-end="};">
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno"><a class="line" href="classneforce_1_1channel_1_1write__awaiter.html">  370</a></span>    <span class="keyword">class </span>write_awaiter final : <span class="keyword">public</span> inner::channel_write_node&lt;T&gt; {</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>* owner_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;T&gt;</a> value_;</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> error_;</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        <a class="code hl_typedef" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle&lt;&gt;</a> handle_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;int&gt;</a> state_{0};</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot_;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keywordtype">bool</span> armed_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        <span class="keyword">using </span>element_type = T;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        <span class="keyword">using </span>value_type = <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;void&gt;</a>;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> is_read = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> </div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        write_awaiter(<a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>&amp; owner, T value) :</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        owner_(&amp;owner),</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        value_(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value)) {}</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span> </div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        NEFORCE_NODISCARD <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>* owner() <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> owner_; }</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span> </div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        NEFORCE_NODISCARD T take_owned() {</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>            T <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a> = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value_);</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>            value_.reset();</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a>;</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        }</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span> </div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <span class="keywordtype">bool</span> claim() <span class="keyword">noexcept</span> <span class="keyword">override</span> {</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>            <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>            <span class="keywordflow">return</span> state_.compare_exchange_strong(expected, 1, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>);</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        }</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span> </div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> claimed() <span class="keyword">const</span> <span class="keyword">noexcept</span> <span class="keyword">override</span> { <span class="keywordflow">return</span> state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) != 0; }</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span> </div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>        <span class="keywordtype">bool</span> take_value(T&amp; <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a>)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>            <span class="keywordflow">if</span> (!value_.has_value()) {</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>            }</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>            <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a> = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value_);</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>            value_.reset();</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        }</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span> </div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>        <span class="keywordtype">void</span> set_error(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> ec)<span class="keyword"> override </span>{ error_ = ec; }</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span> </div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        <span class="keywordtype">void</span> wake() <span class="keyword">noexcept</span> <span class="keyword">override</span> {</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            <span class="keywordflow">if</span> (handle_) {</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>                handle_.resume();</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>            }</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>        }</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span> </div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>        <span class="keywordtype">void</span> cancel() <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>            <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>            <span class="keywordflow">if</span> (!state_.compare_exchange_strong(expected, 2, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>)) {</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>            }</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>            owner_-&gt;remove_writer(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>            <span class="keywordflow">if</span> (armed_ &amp;&amp; handle_) {</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>                handle_.resume();</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>            }</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>        }</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span> </div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>        NEFORCE_NODISCARD <span class="keywordtype">bool</span> await_ready() {</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>            <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{owner_-&gt;control_mutex_};</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>            <span class="keywordflow">return</span> owner_-&gt;try_start_write_locked(*<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>        }</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span> </div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Promise&gt;</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>        <span class="keywordtype">bool</span> await_suspend(<a class="code hl_typedef" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle&lt;Promise&gt;</a> <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>) {</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>            handle_ = <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>;</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>            {</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>                <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{owner_-&gt;control_mutex_};</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>                <span class="keywordflow">if</span> (owner_-&gt;try_start_write_locked(*<span class="keyword">this</span>)) {</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>                }</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>                owner_-&gt;writers_.push_back(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>                owner_-&gt;not_empty_.notify_all();</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>            }</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>            slot_ = <a class="code hl_class" href="classneforce_1_1handle.html">handle</a>.promise().make_cancellation_slot();</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>            <span class="keywordflow">if</span> (slot_.has_slot()) {</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>                <span class="keywordflow">if</span> (slot_.is_cancelled()) {</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>                    <span class="keywordtype">int</span> expected = 0;</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>                    <span class="keywordflow">if</span> (state_.compare_exchange_strong(expected, 2, <a class="code hl_variable" href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">memory_order_acq_rel</a>)) {</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>                        owner_-&gt;remove_writer(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>                    }</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>                }</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>                slot_.assign([<span class="keyword">this</span>] { cancel(); });</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>                <span class="keywordflow">if</span> (state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) == 2) {</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>                }</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>            }</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>            armed_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>        }</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span> </div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>        <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;void&gt;</a> await_resume() {</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>            <span class="keywordflow">if</span> (state_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) == 2) {</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>                <span class="keywordflow">return</span> unexpected(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a>), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>()));</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>            }</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>            <span class="keywordflow">if</span> (error_) {</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>                <span class="keywordflow">return</span> unexpected(error_);</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>            }</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>            <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>        }</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    };</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
-<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">  100</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">try_read</a>(T&amp; out) {</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">if</span> (buffer_.empty()) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        }</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        out = <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(buffer_.front());</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        buffer_.pop_front();</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        cv_.notify_one();</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span></div>
+<div class="foldopen" id="foldopen00482" data-start="{" data-end="}">
+<div class="line"><a id="l00482" name="l00482"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">  482</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a>(<span class="keywordtype">size_t</span> capacity = <a class="code hl_variable" href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a>) :</div>
+<div class="line"><a id="l00483" name="l00483"></a><span class="lineno">  483</span>    capacity_(capacity) {}</div>
 </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
-<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">  116</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">read</a>(T&amp; out) {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        cv_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>, [<span class="keyword">this</span>] { <span class="keywordflow">return</span> closed_ || !buffer_.empty(); });</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">if</span> (buffer_.empty()) {</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        out = <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(buffer_.front());</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        buffer_.pop_front();</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        cv_.notify_one();</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    }</div>
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span> </div>
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>    <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>    <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1channel.html">channel</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span></div>
+<div class="foldopen" id="foldopen00493" data-start="{" data-end="}">
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">  493</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">try_write</a>(T value) {</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>        <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>        }</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>        <span class="keywordflow">if</span> (closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) || size_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) &gt;= capacity_) {</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>        }</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>        inner::channel_read_node&lt;T&gt;* wake_reader{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>        <span class="keywordflow">if</span> (deliver_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value), wake_reader)) {</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>            <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>            <span class="keywordflow">if</span> (wake_reader != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>                wake_reader-&gt;wake();</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>            }</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>        }</div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>        queue_.push_back(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>        size_.fetch_add(1, <a class="code hl_variable" href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">memory_order_relaxed</a>);</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>        not_empty_.notify_one();</div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>    }</div>
 </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
-<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#ad339ddd5118594bf8710e7a0049aea4c">  134</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1channel.html#ad339ddd5118594bf8710e7a0049aea4c">close</a>() {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        closed_ = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        cv_.notify_all();</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span></div>
+<div class="foldopen" id="foldopen00521" data-start="{" data-end="}">
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">  521</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">write</a>(T value) {</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>        <span class="keywordflow">for</span> (;;) {</div>
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>            <span class="keywordflow">if</span> (closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>)) {</div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>            }</div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>            inner::channel_read_node&lt;T&gt;* wake_reader{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>            T <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value);</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>            <span class="keywordflow">if</span> (deliver_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>), wake_reader)) {</div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>                <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>                <span class="keywordflow">if</span> (wake_reader != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>                    wake_reader-&gt;wake();</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>                }</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>            }</div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>            <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>                <span class="keywordflow">if</span> (!handoff_.has_value()) {</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>                    handoff_.emplace(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>));</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>                    size_.store(1, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>                    not_empty_.notify_all();</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>                    not_full_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>,</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>                                   [<span class="keyword">this</span>] { <span class="keywordflow">return</span> !handoff_.has_value() || closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); });</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>                    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>                }</div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>                not_full_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>, [<span class="keyword">this</span>] { <span class="keywordflow">return</span> !handoff_.has_value() || closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); });</div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>            }</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>            <span class="keywordflow">if</span> (size_.load(<a class="code hl_variable" href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">memory_order_relaxed</a>) &lt; capacity_) {</div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>                queue_.push_back(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>));</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>                size_.fetch_add(1, <a class="code hl_variable" href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">memory_order_relaxed</a>);</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>                <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>                not_empty_.notify_one();</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>            }</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>            not_full_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>, [<span class="keyword">this</span>] {</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>                <span class="keywordflow">return</span> closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) || size_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) &lt; capacity_;</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>            });</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>        }</div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>    }</div>
 </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
-<div class="foldopen" id="foldopen00144" data-start="{" data-end="}">
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">  144</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">is_closed</a>() const noexcept {</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">return</span> closed_;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span></div>
+<div class="foldopen" id="foldopen00566" data-start="{" data-end="}">
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">  566</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">try_read</a>(T&amp; out) {</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;T&gt;</a> value;</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>        <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> error;</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        inner::channel_write_node&lt;T&gt;* wake_writer{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>        <span class="keywordflow">if</span> (!take_ready_locked(value, error, wake_writer)) {</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>        }</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>            wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>            not_full_.notify_one();</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>        }</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>        <span class="keywordflow">if</span> (!value.<a class="code hl_function" href="classneforce_1_1optional.html#a96e209c242abe7ed27535b794261fd25">has_value</a>()) {</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>        }</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>        <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a> = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value);</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>    }</div>
 </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
-<div class="foldopen" id="foldopen00153" data-start="{" data-end="}">
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">  153</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">size</a>() const noexcept {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">return</span> buffer_.size();</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span></div>
+<div class="foldopen" id="foldopen00591" data-start="{" data-end="}">
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">  591</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">read</a>(T&amp; out) {</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>        <span class="keywordflow">for</span> (;;) {</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>            <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;T&gt;</a> value;</div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>            <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> error;</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>            inner::channel_write_node&lt;T&gt;* wake_writer{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            <span class="keywordflow">if</span> (take_ready_locked(value, error, wake_writer)) {</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>                <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>                <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>                    wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>                    not_full_.notify_one();</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>                }</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>                <span class="keywordflow">if</span> (!value.<a class="code hl_function" href="classneforce_1_1optional.html#a96e209c242abe7ed27535b794261fd25">has_value</a>()) {</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>                }</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>                <a class="code hl_enumvalue" href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">out</a> = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value);</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>            }</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>            not_empty_.wait(<a class="code hl_class" href="classneforce_1_1lock.html">lock</a>, [<span class="keyword">this</span>] {</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>                <span class="keywordflow">return</span> closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>) || !queue_.empty() || !writers_.empty() ||</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>                       handoff_.has_value();</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>            });</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        }</div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>    }</div>
 </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
-<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">  162</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">empty</a>() const noexcept {</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{mutex_};</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">return</span> buffer_.empty();</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    }</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span></div>
+<div class="foldopen" id="foldopen00619" data-start="{" data-end="}">
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a2ab046b8bec66a5cc2840f28a53cd955">  619</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1channel.html#a2ab046b8bec66a5cc2840f28a53cd955">close</a>() noexcept {</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;inner::channel_read_node&lt;T&gt;</a>*&gt; readers;</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;inner::channel_write_node&lt;T&gt;</a>*&gt; writers;</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>        <span class="keyword">const</span> <span class="keyword">auto</span> aborted = <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a>), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>());</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        {</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>            <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>            closed_.store(<span class="keyword">true</span>, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>            readers.<a class="code hl_function" href="classneforce_1_1vector.html#a1addaafdf4da6b366935a461eb6bf4be">assign</a>(readers_.begin(), readers_.end());</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>            writers.<a class="code hl_function" href="classneforce_1_1vector.html#a1addaafdf4da6b366935a461eb6bf4be">assign</a>(writers_.begin(), writers_.end());</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>            readers_.clear();</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>            writers_.clear();</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>            handoff_.reset();</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>            size_.store(0, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span>* node: readers) {</div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>                <span class="keywordflow">if</span> (node-&gt;claim()) {</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>                    node-&gt;set_error(aborted);</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>                }</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>            }</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>            <span class="keywordflow">for</span> (<span class="keyword">auto</span>* node: writers) {</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>                <span class="keywordflow">if</span> (node-&gt;claim()) {</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>                    node-&gt;set_error(aborted);</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>                }</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>            }</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        }</div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>        not_empty_.notify_all();</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>        not_full_.notify_all();</div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>* node: readers) {</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>            node-&gt;wake();</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>        }</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>* node: writers) {</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>            node-&gt;wake();</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        }</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>    }</div>
 </div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>};</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span></div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">  656</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">is_closed</a>() const noexcept { <span class="keywordflow">return</span> closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); }</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span></div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">  661</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">size</a>() const noexcept { <span class="keywordflow">return</span> size_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); }</div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span></div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">  666</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">empty</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">size</a>() == 0; }</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span> </div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a5c14b14b25f7ccb86f4a0809e5b76c2a">  673</a></span>    <a class="code hl_class" href="classneforce_1_1channel_1_1read__awaiter.html">read_awaiter</a> <a class="code hl_function" href="classneforce_1_1channel.html#a5c14b14b25f7ccb86f4a0809e5b76c2a">async_read</a>() { <span class="keywordflow">return</span> <a class="code hl_class" href="classneforce_1_1channel_1_1read__awaiter.html">read_awaiter</a>{*<span class="keyword">this</span>}; }</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span></div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a2e36eb8ba340be39025c2a35345a39b8">  680</a></span>    <a class="code hl_class" href="classneforce_1_1channel_1_1write__awaiter.html">write_awaiter</a> <a class="code hl_function" href="classneforce_1_1channel.html#a2e36eb8ba340be39025c2a35345a39b8">async_write</a>(T value) { <span class="keywordflow">return</span> <a class="code hl_class" href="classneforce_1_1channel_1_1write__awaiter.html">write_awaiter</a>{*<span class="keyword">this</span>, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value)}; }</div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span></div>
+<div class="foldopen" id="foldopen00687" data-start="{" data-end="}">
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a36806eeb9f40c1de7acab6588056ccc8">  687</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a36806eeb9f40c1de7acab6588056ccc8">register_reader</a>(inner::channel_read_node&lt;T&gt;* node) {</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>        <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;T&gt;</a> value;</div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>        <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> error;</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>        inner::channel_write_node&lt;T&gt;* wake_writer{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>        <span class="keywordflow">if</span> (take_ready_locked(value, error, wake_writer)) {</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>            <span class="keywordflow">if</span> (!node-&gt;claim()) {</div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>                <span class="keywordflow">if</span> (!error) {</div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>                    take_back_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value));</div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>                }</div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>                <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>                <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>                    wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>                }</div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>            }</div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>            <span class="keywordflow">if</span> (error) {</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>                node-&gt;set_error(error);</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>                node-&gt;set_value(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*value));</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>            }</div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>            <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>            <span class="keywordflow">if</span> (wake_writer != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>                wake_writer-&gt;wake();</div>
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            }</div>
+<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>            node-&gt;wake();</div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>        }</div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>        readers_.push_back(node);</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>    }</div>
 </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> <span class="comment">// Channel</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_CHANNEL_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1channel_html"><div class="ttname"><a href="classneforce_1_1channel.html">neforce::channel</a></div><div class="ttdoc">有限容量的 CSP 消息通道</div><div class="ttdef"><b>定义</b> <a href="#l00034">channel.hpp:34</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_a096c8dde9767ab01c4bdc83213bd9130"><div class="ttname"><a href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">neforce::channel::read</a></div><div class="ttdeci">bool read(T &amp;out)</div><div class="ttdoc">读取消息（阻塞直到有数据或通道关闭）</div><div class="ttdef"><b>定义</b> <a href="#l00116">channel.hpp:116</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_a38b396a73521135ecc7b636f2d2ee7e3"><div class="ttname"><a href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">neforce::channel::is_closed</a></div><div class="ttdeci">bool is_closed() const noexcept</div><div class="ttdoc">检查通道是否已关闭</div><div class="ttdef"><b>定义</b> <a href="#l00144">channel.hpp:144</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_a598d731e1bd7c13fac998f9f3d1c53fa"><div class="ttname"><a href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">neforce::channel::channel</a></div><div class="ttdeci">channel(size_t capacity=capacity_max)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00048">channel.hpp:48</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_a7adaaf6ab1ccbe48b3d7dc1172dfaf0f"><div class="ttname"><a href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">neforce::channel::try_read</a></div><div class="ttdeci">bool try_read(T &amp;out)</div><div class="ttdoc">尝试读取消息（非阻塞）</div><div class="ttdef"><b>定义</b> <a href="#l00100">channel.hpp:100</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_a7b8ecd5e83a5799f654e6a9719ba7832"><div class="ttname"><a href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">neforce::channel::try_write</a></div><div class="ttdeci">bool try_write(T value)</div><div class="ttdoc">尝试发送消息（非阻塞）</div><div class="ttdef"><b>定义</b> <a href="#l00064">channel.hpp:64</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_aac2bc4d6d65fe46a6b1092e0edb69d61"><div class="ttname"><a href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">neforce::channel::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">检查缓冲区是否为空</div><div class="ttdef"><b>定义</b> <a href="#l00162">channel.hpp:162</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_ac20990ae649359037c3d42c58a2b5ca9"><div class="ttname"><a href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">neforce::channel::write</a></div><div class="ttdeci">bool write(T value)</div><div class="ttdoc">发送消息（阻塞直到空间可用或通道关闭）</div><div class="ttdef"><b>定义</b> <a href="#l00082">channel.hpp:82</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_ad339ddd5118594bf8710e7a0049aea4c"><div class="ttname"><a href="classneforce_1_1channel.html#ad339ddd5118594bf8710e7a0049aea4c">neforce::channel::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">关闭通道</div><div class="ttdef"><b>定义</b> <a href="#l00134">channel.hpp:134</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_ae6322a7c1e24181c2d4e14cd95955c1a"><div class="ttname"><a href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">neforce::channel::capacity_max</a></div><div class="ttdeci">static constexpr size_t capacity_max</div><div class="ttdoc">最大容量常量</div><div class="ttdef"><b>定义</b> <a href="#l00057">channel.hpp:57</a></div></div>
-<div class="ttc" id="aclassneforce_1_1channel_html_af140a5871fc486ef653dd96b5680ab6a"><div class="ttname"><a href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">neforce::channel::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">当前缓冲消息数量</div><div class="ttdef"><b>定义</b> <a href="#l00153">channel.hpp:153</a></div></div>
-<div class="ttc" id="aclassneforce_1_1condition__variable_html"><div class="ttname"><a href="classneforce_1_1condition__variable.html">neforce::condition_variable</a></div><div class="ttdoc">条件变量类</div><div class="ttdef"><b>定义</b> <a href="condition__variable_8hpp_source.html#l00129">condition_variable.hpp:129</a></div></div>
-<div class="ttc" id="aclassneforce_1_1deque_html"><div class="ttname"><a href="classneforce_1_1deque.html">neforce::deque</a></div><div class="ttdoc">双端队列容器</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l00266">deque.hpp:266</a></div></div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span></div>
+<div class="foldopen" id="foldopen00724" data-start="{" data-end="}">
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a3a480a58755e52e7b8bf36d943508378">  724</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1channel.html#a3a480a58755e52e7b8bf36d943508378">register_writer</a>(inner::channel_write_node&lt;T&gt;* node) {</div>
+<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>        <span class="keywordflow">if</span> (closed_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>)) {</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>            <span class="keywordflow">if</span> (node-&gt;claim()) {</div>
+<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>                node-&gt;set_error(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">errc::broken_pipe</a>));</div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>                node-&gt;wake();</div>
+<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>            }</div>
+<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>        }</div>
+<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>        <span class="keywordflow">if</span> (capacity_ == 0) {</div>
+<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>            writers_.push_back(node);</div>
+<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>            not_empty_.notify_all();</div>
+<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>        }</div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>        <span class="keywordflow">if</span> (size_.load(<a class="code hl_variable" href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">memory_order_relaxed</a>) &gt;= capacity_) {</div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>            writers_.push_back(node);</div>
+<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>            not_empty_.notify_all();</div>
+<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>        }</div>
+<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>        <span class="keywordflow">if</span> (!node-&gt;claim()) {</div>
+<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>        }</div>
+<div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span>        T value;</div>
+<div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span>        <span class="keywordflow">if</span> (!node-&gt;take_value(value)) {</div>
+<div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>        }</div>
+<div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>        inner::channel_read_node&lt;T&gt;* wake_reader{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>        <span class="keywordflow">if</span> (deliver_locked(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value), wake_reader)) {</div>
+<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>            <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>            <span class="keywordflow">if</span> (wake_reader != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>                wake_reader-&gt;wake();</div>
+<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>            }</div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>            node-&gt;wake();</div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>        }</div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span>        queue_.push_back(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>        size_.fetch_add(1, <a class="code hl_variable" href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">memory_order_relaxed</a>);</div>
+<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>.unlock_quiet();</div>
+<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>        not_empty_.notify_one();</div>
+<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>        node-&gt;wake();</div>
+<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>    }</div>
+</div>
+<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span></div>
+<div class="foldopen" id="foldopen00773" data-start="{" data-end="}">
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#aacd0445749b5dee87a099eeed693275c">  773</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1channel.html#aacd0445749b5dee87a099eeed693275c">remove_reader</a>(inner::channel_read_node&lt;T&gt;* node) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = readers_.begin(); it != readers_.end(); ++it) {</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>            <span class="keywordflow">if</span> (*it == node) {</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>                readers_.erase(it);</div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>            }</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>        }</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>    }</div>
+</div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span></div>
+<div class="foldopen" id="foldopen00787" data-start="{" data-end="}">
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno"><a class="line" href="classneforce_1_1channel.html#a9e2858ee1f1f54c6f3c3c6a7c85771c9">  787</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1channel.html#a9e2858ee1f1f54c6f3c3c6a7c85771c9">remove_writer</a>(inner::channel_write_node&lt;T&gt;* node) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>        <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> <a class="code hl_class" href="classneforce_1_1lock.html">lock</a>{control_mutex_};</div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = writers_.begin(); it != writers_.end(); ++it) {</div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>            <span class="keywordflow">if</span> (*it == node) {</div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>                writers_.erase(it);</div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>            }</div>
+<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>        }</div>
+<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>    }</div>
+</div>
+<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span>};</div>
+</div>
+<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span> <span class="comment">// Channel</span></div>
+<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span> </div>
+<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_COROUTINE_CHANNEL_HPP__</span></div>
+<div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__slot_html"><div class="ttname"><a href="classneforce_1_1cancellation__slot.html">neforce::cancellation_slot</a></div><div class="ttdoc">取消槽</div><div class="ttdef"><b>定义</b> <a href="cancellation_8hpp_source.html#l00065">cancellation.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_1_1read__awaiter_html"><div class="ttname"><a href="classneforce_1_1channel_1_1read__awaiter.html">neforce::channel::read_awaiter</a></div><div class="ttdoc">协程读等待器</div><div class="ttdef"><b>定义</b> <a href="#l00260">channel.hpp:260</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_1_1write__awaiter_html"><div class="ttname"><a href="classneforce_1_1channel_1_1write__awaiter.html">neforce::channel::write_awaiter</a></div><div class="ttdoc">协程写等待器</div><div class="ttdef"><b>定义</b> <a href="#l00370">channel.hpp:370</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html"><div class="ttname"><a href="classneforce_1_1channel.html">neforce::channel</a></div><div class="ttdoc">有限容量的 CSP 消息通道</div><div class="ttdef"><b>定义</b> <a href="#l00093">channel.hpp:93</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a096c8dde9767ab01c4bdc83213bd9130"><div class="ttname"><a href="classneforce_1_1channel.html#a096c8dde9767ab01c4bdc83213bd9130">neforce::channel::read</a></div><div class="ttdeci">bool read(T &amp;out)</div><div class="ttdoc">读取消息（阻塞直到有数据或通道关闭）</div><div class="ttdef"><b>定义</b> <a href="#l00591">channel.hpp:591</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a2ab046b8bec66a5cc2840f28a53cd955"><div class="ttname"><a href="classneforce_1_1channel.html#a2ab046b8bec66a5cc2840f28a53cd955">neforce::channel::close</a></div><div class="ttdeci">void close() noexcept</div><div class="ttdoc">关闭通道</div><div class="ttdef"><b>定义</b> <a href="#l00619">channel.hpp:619</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a2e36eb8ba340be39025c2a35345a39b8"><div class="ttname"><a href="classneforce_1_1channel.html#a2e36eb8ba340be39025c2a35345a39b8">neforce::channel::async_write</a></div><div class="ttdeci">write_awaiter async_write(T value)</div><div class="ttdoc">协程写入</div><div class="ttdef"><b>定义</b> <a href="#l00680">channel.hpp:680</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a36806eeb9f40c1de7acab6588056ccc8"><div class="ttname"><a href="classneforce_1_1channel.html#a36806eeb9f40c1de7acab6588056ccc8">neforce::channel::register_reader</a></div><div class="ttdeci">bool register_reader(inner::channel_read_node&lt; T &gt; *node)</div><div class="ttdoc">注册读节点</div><div class="ttdef"><b>定义</b> <a href="#l00687">channel.hpp:687</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a38b396a73521135ecc7b636f2d2ee7e3"><div class="ttname"><a href="classneforce_1_1channel.html#a38b396a73521135ecc7b636f2d2ee7e3">neforce::channel::is_closed</a></div><div class="ttdeci">bool is_closed() const noexcept</div><div class="ttdoc">检查通道是否已关闭</div><div class="ttdef"><b>定义</b> <a href="#l00656">channel.hpp:656</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a3a480a58755e52e7b8bf36d943508378"><div class="ttname"><a href="classneforce_1_1channel.html#a3a480a58755e52e7b8bf36d943508378">neforce::channel::register_writer</a></div><div class="ttdeci">bool register_writer(inner::channel_write_node&lt; T &gt; *node)</div><div class="ttdoc">注册写节点</div><div class="ttdef"><b>定义</b> <a href="#l00724">channel.hpp:724</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a598d731e1bd7c13fac998f9f3d1c53fa"><div class="ttname"><a href="classneforce_1_1channel.html#a598d731e1bd7c13fac998f9f3d1c53fa">neforce::channel::channel</a></div><div class="ttdeci">channel(size_t capacity=capacity_max)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00482">channel.hpp:482</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a5c14b14b25f7ccb86f4a0809e5b76c2a"><div class="ttname"><a href="classneforce_1_1channel.html#a5c14b14b25f7ccb86f4a0809e5b76c2a">neforce::channel::async_read</a></div><div class="ttdeci">read_awaiter async_read()</div><div class="ttdoc">协程读取</div><div class="ttdef"><b>定义</b> <a href="#l00673">channel.hpp:673</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a7adaaf6ab1ccbe48b3d7dc1172dfaf0f"><div class="ttname"><a href="classneforce_1_1channel.html#a7adaaf6ab1ccbe48b3d7dc1172dfaf0f">neforce::channel::try_read</a></div><div class="ttdeci">bool try_read(T &amp;out)</div><div class="ttdoc">尝试读取消息（非阻塞）</div><div class="ttdef"><b>定义</b> <a href="#l00566">channel.hpp:566</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a7b8ecd5e83a5799f654e6a9719ba7832"><div class="ttname"><a href="classneforce_1_1channel.html#a7b8ecd5e83a5799f654e6a9719ba7832">neforce::channel::try_write</a></div><div class="ttdeci">bool try_write(T value)</div><div class="ttdoc">尝试发送消息（非阻塞）</div><div class="ttdef"><b>定义</b> <a href="#l00493">channel.hpp:493</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_a9e2858ee1f1f54c6f3c3c6a7c85771c9"><div class="ttname"><a href="classneforce_1_1channel.html#a9e2858ee1f1f54c6f3c3c6a7c85771c9">neforce::channel::remove_writer</a></div><div class="ttdeci">void remove_writer(inner::channel_write_node&lt; T &gt; *node) noexcept</div><div class="ttdoc">从写队列移除节点</div><div class="ttdef"><b>定义</b> <a href="#l00787">channel.hpp:787</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_aac2bc4d6d65fe46a6b1092e0edb69d61"><div class="ttname"><a href="classneforce_1_1channel.html#aac2bc4d6d65fe46a6b1092e0edb69d61">neforce::channel::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">检查缓冲区是否为空</div><div class="ttdef"><b>定义</b> <a href="#l00666">channel.hpp:666</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_aacd0445749b5dee87a099eeed693275c"><div class="ttname"><a href="classneforce_1_1channel.html#aacd0445749b5dee87a099eeed693275c">neforce::channel::remove_reader</a></div><div class="ttdeci">void remove_reader(inner::channel_read_node&lt; T &gt; *node) noexcept</div><div class="ttdoc">从读队列移除节点</div><div class="ttdef"><b>定义</b> <a href="#l00773">channel.hpp:773</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_ac20990ae649359037c3d42c58a2b5ca9"><div class="ttname"><a href="classneforce_1_1channel.html#ac20990ae649359037c3d42c58a2b5ca9">neforce::channel::write</a></div><div class="ttdeci">bool write(T value)</div><div class="ttdoc">发送消息（阻塞直到空间可用或通道关闭）</div><div class="ttdef"><b>定义</b> <a href="#l00521">channel.hpp:521</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_ae6322a7c1e24181c2d4e14cd95955c1a"><div class="ttname"><a href="classneforce_1_1channel.html#ae6322a7c1e24181c2d4e14cd95955c1a">neforce::channel::capacity_max</a></div><div class="ttdeci">static constexpr size_t capacity_max</div><div class="ttdoc">最大容量常量</div><div class="ttdef"><b>定义</b> <a href="#l00098">channel.hpp:98</a></div></div>
+<div class="ttc" id="aclassneforce_1_1channel_html_af140a5871fc486ef653dd96b5680ab6a"><div class="ttname"><a href="classneforce_1_1channel.html#af140a5871fc486ef653dd96b5680ab6a">neforce::channel::size</a></div><div class="ttdeci">size_t size() const noexcept</div><div class="ttdoc">当前缓冲消息数量</div><div class="ttdef"><b>定义</b> <a href="#l00661">channel.hpp:661</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html"><div class="ttname"><a href="classneforce_1_1deque.html">neforce::deque</a></div><div class="ttdoc">双端队列容器</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l00267">deque.hpp:267</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html_a0546adfe339bb7b507b176e5f77f68a2"><div class="ttname"><a href="classneforce_1_1deque.html#a0546adfe339bb7b507b176e5f77f68a2">neforce::deque::front</a></div><div class="ttdeci">reference front() noexcept</div><div class="ttdoc">访问第一个元素</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l01352">deque.hpp:1352</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html_a368429928f489becd8cd8e7840b82880"><div class="ttname"><a href="classneforce_1_1deque.html#a368429928f489becd8cd8e7840b82880">neforce::deque::pop_front</a></div><div class="ttdeci">void pop_front() noexcept(is_nothrow_destructible_v&lt; value_type &gt;)</div><div class="ttdoc">移除开头元素</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l01506">deque.hpp:1506</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html_a687050e9fc0ee7489014d011f03188a9"><div class="ttname"><a href="classneforce_1_1deque.html#a687050e9fc0ee7489014d011f03188a9">neforce::deque::push_back</a></div><div class="ttdeci">void push_back(const T &amp;value)</div><div class="ttdoc">在末尾拷贝插入元素</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l01465">deque.hpp:1465</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html_a900c49c6cba69cbe87a5bb4a51909d77"><div class="ttname"><a href="classneforce_1_1deque.html#a900c49c6cba69cbe87a5bb4a51909d77">neforce::deque::push_front</a></div><div class="ttdeci">void push_front(const T &amp;value)</div><div class="ttdoc">在开头拷贝插入元素</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l01471">deque.hpp:1471</a></div></div>
+<div class="ttc" id="aclassneforce_1_1deque_html_ac8ccf56c048a8de312b39b4e1fd69f54"><div class="ttname"><a href="classneforce_1_1deque.html#ac8ccf56c048a8de312b39b4e1fd69f54">neforce::deque::empty</a></div><div class="ttdeci">bool empty() const noexcept</div><div class="ttdoc">检查是否为空</div><div class="ttdef"><b>定义</b> <a href="deque_8hpp_source.html#l01346">deque.hpp:1346</a></div></div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1handle_html"><div class="ttname"><a href="classneforce_1_1handle.html">neforce::handle</a></div><div class="ttdoc">类型擦除的帧句柄</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00070">frame.hpp:70</a></div></div>
 <div class="ttc" id="aclassneforce_1_1lock_html"><div class="ttname"><a href="classneforce_1_1lock.html">neforce::lock</a></div><div class="ttdoc">锁管理器模板</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00191">mutex.hpp:191</a></div></div>
-<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
-<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00153">numeric_traits.hpp:153</a></div></div>
+<div class="ttc" id="aclassneforce_1_1numeric__traits_html_a3a4cc2bdbf7e98a487d29367781db135"><div class="ttname"><a href="classneforce_1_1numeric__traits.html#a3a4cc2bdbf7e98a487d29367781db135">neforce::numeric_traits::max</a></div><div class="ttdeci">static constexpr T max() noexcept</div><div class="ttdoc">获取类型的最大值</div><div class="ttdef"><b>定义</b> <a href="numeric__traits_8hpp_source.html#l00155">numeric_traits.hpp:155</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html_a96e209c242abe7ed27535b794261fd25"><div class="ttname"><a href="classneforce_1_1optional.html#a96e209c242abe7ed27535b794261fd25">neforce::optional::has_value</a></div><div class="ttdeci">constexpr bool has_value() const noexcept</div><div class="ttdoc">检查是否包含值</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00483">optional.hpp:483</a></div></div>
 <div class="ttc" id="aclassneforce_1_1unique__lock_html"><div class="ttname"><a href="classneforce_1_1unique__lock.html">neforce::unique_lock</a></div><div class="ttdoc">独占锁管理器模板</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00263">mutex.hpp:263</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_a1addaafdf4da6b366935a461eb6bf4be"><div class="ttname"><a href="classneforce_1_1vector.html#a1addaafdf4da6b366935a461eb6bf4be">neforce::vector::assign</a></div><div class="ttdeci">constexpr void assign(size_type n, const value_type &amp;value)</div><div class="ttdoc">赋值n个指定值的元素</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01216">vector.hpp:1216</a></div></div>
 <div class="ttc" id="acondition__variable_8hpp_html"><div class="ttname"><a href="condition__variable_8hpp.html">condition_variable.hpp</a></div><div class="ttdoc">条件变量行为</div></div>
 <div class="ttc" id="adeque_8hpp_html"><div class="ttname"><a href="deque_8hpp.html">deque.hpp</a></div><div class="ttdoc">双端队列容器</div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
+<div class="ttc" id="aerror__code_8hpp_html"><div class="ttname"><a href="error__code_8hpp.html">error_code.hpp</a></div><div class="ttdoc">错误码</div></div>
+<div class="ttc" id="agroup___coroutine_html_ga256f3211b785b1c332316414931818dd"><div class="ttname"><a href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a></div><div class="ttdeci">error_code make_error_code(const async_error e) noexcept</div><div class="ttdoc">构造异步错误码</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00080">task.hpp:80</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gaeab1ef2c1054244fa37d634f805cf95d"><div class="ttname"><a href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">neforce::coroutine_handle</a></div><div class="ttdeci">std::coroutine_handle&lt; Promise &gt; coroutine_handle</div><div class="ttdoc">协程句柄</div><div class="ttdef"><b>定义</b> <a href="coroutine_8hpp_source.html#l00070">coroutine.hpp:70</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ab2fdab230a2c39f3595a947861863cb7">neforce::frame_status::ready</a></div><div class="ttdeci">@ ready</div><div class="ttdoc">子操作已同步完成</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00037">frame.hpp:37</a></div></div>
+<div class="ttc" id="agroup___error_code_html_ga309a6ebbc58242dc5e090f91d55387d4"><div class="ttname"><a href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</a></div><div class="ttdeci">const error_category &amp; generic_category() noexcept</div><div class="ttdoc">获取通用错误类别单例</div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">neforce::errc::broken_pipe</a></div><div class="ttdeci">@ broken_pipe</div><div class="ttdoc">管道破裂</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00045">errc.hpp:45</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">neforce::errc::operation_canceled</a></div><div class="ttdeci">@ operation_canceled</div><div class="ttdoc">操作已取消</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00109">errc.hpp:109</a></div></div>
+<div class="ttc" id="agroup___file_html_gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000"><div class="ttname"><a href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">neforce::file_pointer::current</a></div><div class="ttdeci">@ current</div><div class="ttdoc">从当前位置开始</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00190">file_constants.hpp:190</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_session_html_gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">neforce::http::redis_reply_type::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">错误字符串（-ERR/MOVED/ASK）</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00056">session_store_redis.hpp:56</a></div></div>
+<div class="ttc" id="agroup___i_o_context_html_gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275"><div class="ttname"><a href="group___i_o_context.html#gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275">neforce::epoll_event::out</a></div><div class="ttdeci">@ out</div><div class="ttdoc">监控可写事件</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00046">reactor.hpp:46</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga0ecbdbbd5ddbe9eda2820b9cea4826fc"><div class="ttname"><a href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">neforce::memory_order_release</a></div><div class="ttdeci">constexpr auto memory_order_release</div><div class="ttdoc">释放内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00178">memory_order.hpp:178</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga5a6b1c9c84d82e43a71b7c218f656883"><div class="ttname"><a href="group___memory_order.html#ga5a6b1c9c84d82e43a71b7c218f656883">neforce::memory_order_acq_rel</a></div><div class="ttdeci">constexpr auto memory_order_acq_rel</div><div class="ttdoc">获取-释放内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00180">memory_order.hpp:180</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga6367df7d3e137e9b30e17740435d1816"><div class="ttname"><a href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">neforce::memory_order_acquire</a></div><div class="ttdeci">constexpr auto memory_order_acquire</div><div class="ttdoc">获取内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00176">memory_order.hpp:176</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_gaf2fa121cd3849278f261b2c04fdf90a8"><div class="ttname"><a href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">neforce::memory_order_relaxed</a></div><div class="ttdeci">constexpr auto memory_order_relaxed</div><div class="ttdoc">宽松内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00172">memory_order.hpp:172</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_a42ff4a30975e48ba29fbef4889101ce0"><div class="ttname"><a href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">neforce::atomic::load</a></div><div class="ttdeci">T load(const memory_order mo=memory_order_seq_cst) const noexcept</div><div class="ttdoc">原子加载操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00124">atomic.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_aebadcc5a77c578cc5428a713118d52ec"><div class="ttname"><a href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">neforce::atomic::store</a></div><div class="ttdeci">void store(T value, const memory_order mo=memory_order_seq_cst) noexcept</div><div class="ttdoc">原子存储操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00108">atomic.hpp:108</a></div></div>
+<div class="ttc" id="atask_8hpp_html"><div class="ttname"><a href="task_8hpp.html">task.hpp</a></div><div class="ttdoc">唯一异步任务类型</div></div>
+<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="channel_8hpp.html">channel.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>coroutine</b></li><li class="navelem"><a href="channel_8hpp.html">channel.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

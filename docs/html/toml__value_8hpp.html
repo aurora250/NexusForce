@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: toml_value.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('toml__value_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('toml__value_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,44 +114,87 @@ $(function(){initNavTree('toml__value_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>TOML配置格式变量  
+<p>TOML 值、视图与文档  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="unordered__map_8hpp_source.html">NeForce/core/container/unordered_map.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="vector_8hpp_source.html">NeForce/core/container/vector.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="unique__ptr_8hpp_source.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="bump__arena_8hpp_source.html">NeForce/core/memory/bump_arena.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="datetime_8hpp_source.html">NeForce/core/time/datetime.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 toml_value.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="toml__value_8hpp__incl.svg" width="2991" height="2123"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="toml__value_8hpp__incl.svg" width="2928" height="2454"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="toml__value_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Atoml_5Fexception" id="r_neforce_3A_3Atoml_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1toml__exception.html">neforce::toml_exception</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML格式操作失败  <a href="structneforce_1_1toml__exception.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fcontainer" id="r_neforce_3A_3Atoml_5Fcontainer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1toml__container.html">neforce::toml_container</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">表格与数组共享的载荷  <a href="structneforce_1_1toml__container.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fcontainer_3A_3Apayload" id="r_neforce_3A_3Atoml_5Fcontainer_3A_3Apayload"><td class="memItemLeft">union &#160;</td><td class="memItemRight"><a class="el" href="unionneforce_1_1toml__container_1_1payload.html">neforce::toml_container::payload</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载荷  <a href="unionneforce_1_1toml__container_1_1payload.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Fvalue" id="r_neforce_3A_3Atoml_5Fvalue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__value.html">neforce::toml_value</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML值抽象基类  <a href="classneforce_1_1toml__value.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML DOM 值，16 字节、平凡可析构、无虚函数  <a href="classneforce_1_1toml__value.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform" id="r_neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1toml__value_1_1storage__form_1_1extended__form.html">neforce::toml_value::storage_form::extended_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">统一形态  <a href="structneforce_1_1toml__value_1_1storage__form_1_1extended__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform_3A_3Apayload" id="r_neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform_3A_3Apayload"><td class="memItemLeft">union &#160;</td><td class="memItemRight"><a class="el" href="unionneforce_1_1toml__value_1_1storage__form_1_1extended__form_1_1payload.html">neforce::toml_value::storage_form::extended_form::payload</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载荷  <a href="unionneforce_1_1toml__value_1_1storage__form_1_1extended__form_1_1payload.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Ainline_5Fform" id="r_neforce_3A_3Atoml_5Fvalue_3A_3Astorage_5Fform_3A_3Ainline_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1toml__value_1_1storage__form_1_1inline__form.html">neforce::toml_value::storage_form::inline_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内联字符串形态  <a href="structneforce_1_1toml__value_1_1storage__form_1_1inline__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fmember" id="r_neforce_3A_3Atoml_5Fmember"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1toml__member.html">neforce::toml_member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML 表格的一个成员  <a href="structneforce_1_1toml__member.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Fboolean" id="r_neforce_3A_3Atoml_5Fboolean"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__boolean.html">neforce::toml_boolean</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML布尔值类  <a href="classneforce_1_1toml__boolean.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔视图  <a href="classneforce_1_1toml__boolean.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Finteger" id="r_neforce_3A_3Atoml_5Finteger"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__integer.html">neforce::toml_integer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML整数值类  <a href="classneforce_1_1toml__integer.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数值视图  <a href="classneforce_1_1toml__integer.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Ffloat" id="r_neforce_3A_3Atoml_5Ffloat"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__float.html">neforce::toml_float</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML浮点数值类  <a href="classneforce_1_1toml__float.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">浮点数值视图  <a href="classneforce_1_1toml__float.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Fstring" id="r_neforce_3A_3Atoml_5Fstring"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__string.html">neforce::toml_string</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML字符串值类  <a href="classneforce_1_1toml__string.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串视图  <a href="classneforce_1_1toml__string.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Fdatetime" id="r_neforce_3A_3Atoml_5Fdatetime"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__datetime.html">neforce::toml_datetime</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML日期时间值类  <a href="classneforce_1_1toml__datetime.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日期时间视图  <a href="classneforce_1_1toml__datetime.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Farray" id="r_neforce_3A_3Atoml_5Farray"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__array.html">neforce::toml_array</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML数组类  <a href="classneforce_1_1toml__array.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">数组只读视图  <a href="classneforce_1_1toml__array.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Atoml_5Ftable" id="r_neforce_3A_3Atoml_5Ftable"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__table.html">neforce::toml_table</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML表格类  <a href="classneforce_1_1toml__table.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">表格只读视图  <a href="classneforce_1_1toml__table.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Fdocument" id="r_neforce_3A_3Atoml_5Fdocument"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__document.html">neforce::toml_document</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">拥有 DOM 内存的 TOML 文档，可移动不可拷贝  <a href="classneforce_1_1toml__document.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Ftable_5Fmut" id="r_neforce_3A_3Atoml_5Ftable_5Fmut"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__table__mut.html">neforce::toml_table_mut</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">表格可变视图，用于构建 DOM  <a href="classneforce_1_1toml__table__mut.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atoml_5Farray_5Fmut" id="r_neforce_3A_3Atoml_5Farray_5Fmut"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1toml__array__mut.html">neforce::toml_array_mut</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">数组可变视图，用于构建 DOM  <a href="classneforce_1_1toml__array__mut.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga71f7690414b1f399ee9d52f2d9c21a4c" id="r_ga71f7690414b1f399ee9d52f2d9c21a4c"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___toml_config.html#ga71f7690414b1f399ee9d52f2d9c21a4c">neforce::toml_kind</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4ca22d1cc376c54be531c0a569aa1492ca8">toml_kind::null_</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4ca84e2c64f38f78ba3ea5c905ab5a2da27">toml_kind::boolean</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4ca157db7df530023575515d366c9b672e8">toml_kind::integer</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4ca374515b23d6f106696387776a6077d17">toml_kind::floating</a>
+, <br />
+&#160;&#160;<a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4cab45cffe084dd3d20d928bee85e7b0f21">toml_kind::string</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4cadfeaaeb4316477bd556ea5e8c3295887">toml_kind::datetime</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4caf1f713c9e000f5d3f280adbd124df4f5">toml_kind::array</a>
+, <a class="el" href="group___toml_config.html#gga71f7690414b1f399ee9d52f2d9c21a4caaab9e1de16f38176f86d7a92ba337a8d">toml_kind::table</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga71f7690414b1f399ee9d52f2d9c21a4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML 值类型  <a href="group___toml_config.html#ga71f7690414b1f399ee9d52f2d9c21a4c">更多...</a><br /></td></tr>
+<tr class="memitem:ga5668770820a7701042a9615002bdca58" id="r_ga5668770820a7701042a9615002bdca58"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group___toml_config.html#ga5668770820a7701042a9615002bdca58">neforce::toml_string_type</a> : uint8_t { <a class="el" href="group___toml_config.html#gga5668770820a7701042a9615002bdca58adcd83dde91e5988e9a2a3152b78816f5">neforce::toml_basic_string</a>
+, <a class="el" href="group___toml_config.html#gga5668770820a7701042a9615002bdca58abdd15472157c2154fa245cf1a6a2051a">neforce::toml_literal_string</a>
+, <a class="el" href="group___toml_config.html#gga5668770820a7701042a9615002bdca58a8d67a7a25a9af2713117ced50ec79ccc">neforce::toml_multi_basic_string</a>
+, <a class="el" href="group___toml_config.html#gga5668770820a7701042a9615002bdca58afd284022e798cab1c1cb715ff50c61f9">neforce::toml_multi_literal_string</a>
+ }</td></tr>
+<tr class="memdesc:ga5668770820a7701042a9615002bdca58"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML 字符串引号类型  <a href="group___toml_config.html#ga5668770820a7701042a9615002bdca58">更多...</a><br /></td></tr>
+<tr class="memitem:ga5b6719894ad0c45a54beebefd99ef967" id="r_ga5b6719894ad0c45a54beebefd99ef967"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="group___toml_config.html#ga5b6719894ad0c45a54beebefd99ef967">neforce::toml_datetime_type</a> : uint8_t { <a class="el" href="group___toml_config.html#gga5b6719894ad0c45a54beebefd99ef967a04c4296819224cc73e766273b6c89048">neforce::toml_offset_datetime</a>
+, <a class="el" href="group___toml_config.html#gga5b6719894ad0c45a54beebefd99ef967a884f1b69e80b4ee5440f69c6d3c57cd9">neforce::toml_local_datetime</a>
+, <a class="el" href="group___toml_config.html#gga5b6719894ad0c45a54beebefd99ef967a505c293ccf71cefcf9c727adc761dec6">neforce::toml_local_date</a>
+, <a class="el" href="group___toml_config.html#gga5b6719894ad0c45a54beebefd99ef967ac95ca75083b97327d8e94b0fb408d492">neforce::toml_local_time</a>
+ }</td></tr>
+<tr class="memdesc:ga5b6719894ad0c45a54beebefd99ef967"><td class="mdescLeft">&#160;</td><td class="mdescRight">TOML 日期时间类型  <a href="group___toml_config.html#ga5b6719894ad0c45a54beebefd99ef967">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>TOML配置格式变量 </p>
-<p>此文件提供了TOML（Tom's Obvious, Minimal Language）配置格式的抽象基类和具体实现类。 </p>
+<div class="textblock"><p>TOML 值、视图与文档 </p>
+<p>单个值固定 16 字节，标签联合存放布尔、整数、浮点、字符串、日期时间。 </p>
 
 <p class="definition">在文件 <a class="el" href="toml__value_8hpp_source.html">toml_value.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -147,7 +211,7 @@ toml_value.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><b>toml</b></li><li class="navelem"><a href="toml__value_8hpp.html">toml_value.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

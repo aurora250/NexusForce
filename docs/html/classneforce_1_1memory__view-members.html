@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1memory__view.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1memory__view.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,9 +125,9 @@ $(function(){initNavTree('classneforce_1_1memory__view.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a6de5a9a784089b73f83104127acd29b0">empty</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af5ba64898962ae290ade76039f1302f6">end</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af2c1f93eb5a232c820ded179af35aa24">explicit</a>(Extent !=dynamic_extent) memory_view(Iterator first</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af2c1f93eb5a232c820ded179af35aa24">explicit</a>(Extent !=dynamic_extent) memory_view(Iterator first</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a91f62e341c3fe709a3ce2213242a5fa8">explicit</a>(Extent !=dynamic_extent &amp;&amp;OE==dynamic_extent) memory_view(const memory_view&lt; U</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a05c25c6b43f671ef68ee1e0af59da2f9">explicit</a>(Extent !=dynamic_extent) memory_view(Iterator first</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a05c25c6b43f671ef68ee1e0af59da2f9">explicit</a>(Extent !=dynamic_extent) memory_view(Iterator first</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af4c3fa4f1967d2c685441495a554c710">explicit</a>(Extent !=dynamic_extent &amp;&amp;OE==dynamic_extent) memory_view(const memory_view&lt; U</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a8ba753a8218c59f95662421454506c7a">first</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a52f487704ce9b656967a9832cf311a17">first</a>(size_type count) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a3a61dcd9eca12356b1f5802581aeec99">front</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -114,9 +135,9 @@ $(function(){initNavTree('classneforce_1_1memory__view.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af554ee2859761fa15c9fa1298c8440c1">last</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#ada49e869732d22b2f88b71c4ead46b3e">last</a>(size_type count) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a0a704eea2ac69da1ab94c0a14e6a1bfa">memory_view</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#ad207e68ec1bb22b46cb62ac47e30d317">memory_view</a>(type_identity_t&lt; element_type &gt;(&amp;arr)[AE]) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#af6729e85c565fb5c89ee2ff2ef8dc11a">memory_view</a>(array&lt; U, AE &gt; &amp;arr) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#ac931e721948ccb71c47ce80e3fc621d8">memory_view</a>(const array&lt; U, AE &gt; &amp;arr) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#aceb1f1b25b7c00d74d792cdc8b51254f">memory_view</a>(type_identity_t&lt; element_type &gt;(&amp;arr)[AE]) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#aa89259d94a366db07ac3e59ee70df533">memory_view</a>(array&lt; U, AE &gt; &amp;arr) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a7f4d1a7fb580f4d4591ae49360c5fd1c">memory_view</a>(const array&lt; U, AE &gt; &amp;arr) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a61443f4e9ae317d77bd801d9791a63ae">memory_view</a>(const memory_view &amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#afede1fee74ebb3ac033579a2d3db70a6">operator=</a>(const memory_view &amp;other) noexcept=default</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1memory__view.html#a76ef54aedc1086cbf0fc0f4540afa021">operator[]</a>(size_type index) const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1memory__view.html">neforce::memory_view&lt; Element, Extent &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
@@ -138,7 +159,7 @@ $(function(){initNavTree('classneforce_1_1memory__view.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

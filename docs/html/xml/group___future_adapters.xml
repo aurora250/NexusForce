@@ -1,0 +1,431 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___future_adapters" kind="group">
+    <compoundname>FutureAdapters</compoundname>
+    <title>兼容层适配</title>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>enable_if_t&lt;!is_void_v&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt;</type>
+            <defval>0</defval>
+          </param>
+        </templateparamlist>
+        <type>future&lt; T &gt;</type>
+        <definition>future&lt; T &gt; neforce::as_future</definition>
+        <argsstring>(task&lt; T &gt; child)</argsstring>
+        <name>as_future</name>
+        <qualifiedname>neforce::as_future</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+<para>启动任务并把结果映射为 future </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>future 对象 </para>
+</simplesect>
+<simplesect kind="note"><para>任务使用自身绑定的执行器，未绑定时使用 inline 执行器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="162" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="162" bodyend="167"/>
+        <references refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+        <referencedby refid="group___future_adapters_1gae5b05d71a28117a0d93ff159c1e1f09f" compoundref="adapters_8hpp" startline="189" endline="195">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</referencedby>
+        <referencedby refid="group___future_adapters_1gabceee72d48d82495c4972e86f608f1bd" compoundref="adapters_8hpp" startline="174" endline="180">neforce::as_future</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1gabceee72d48d82495c4972e86f608f1bd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>future&lt; void &gt;</type>
+        <definition>future&lt; void &gt; neforce::as_future</definition>
+        <argsstring>(task&lt; void &gt; child)</argsstring>
+        <name>as_future</name>
+        <qualifiedname>neforce::as_future</qualifiedname>
+        <param>
+          <type>task&lt; void &gt;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+<para>启动 void 任务并映射为 future </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>future 对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="174" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="174" bodyend="180"/>
+        <references refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1gae5b05d71a28117a0d93ff159c1e1f09f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>future&lt; T &gt;</type>
+        <definition>future&lt; T &gt; neforce::as_future</definition>
+        <argsstring>(task&lt; result&lt; T &gt; &gt; child)</argsstring>
+        <name>as_future</name>
+        <qualifiedname>neforce::as_future</qualifiedname>
+        <param>
+          <type>task&lt; result&lt; T &gt; &gt;</type>
+          <declname>child</declname>
+        </param>
+        <briefdescription>
+<para>启动 result 任务并把错误映射为异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>future 对象 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="189" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="189" bodyend="195"/>
+        <references refid="group___future_adapters_1ga831ece803e3f62bacd40aeb86d619b61" compoundref="adapters_8hpp" startline="162" endline="167">neforce::as_future</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1gaaf247c295f73a659933afed1dd8a63aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>task&lt; T &gt;</type>
+        <definition>task&lt; T &gt; neforce::from_future</definition>
+        <argsstring>(future&lt; T &gt; source)</argsstring>
+        <name>from_future</name>
+        <qualifiedname>neforce::from_future</qualifiedname>
+        <param>
+          <type>future&lt; T &gt;</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+<para>从 future 创建任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>future 对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>任务 </para>
+</simplesect>
+<simplesect kind="note"><para>deferred future 会在等待线程上阻塞执行 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="205" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="205" bodyend="212"/>
+        <references refid="group___future_adapters_1gaaf247c295f73a659933afed1dd8a63aa" compoundref="adapters_8hpp" startline="205" endline="212">neforce::from_future</references>
+        <references refid="group___base_type_properties_1gab2bec1334cb4a7c0ffcbf73e88b170e1" compoundref="type__traits_8hpp" startline="728">neforce::is_void_v</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <referencedby refid="group___future_adapters_1gaaf247c295f73a659933afed1dd8a63aa" compoundref="adapters_8hpp" startline="205" endline="212">neforce::from_future</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::as_callback</definition>
+        <argsstring>(task&lt; void &gt; child, function&lt; void(error_code)&gt; callback)</argsstring>
+        <name>as_callback</name>
+        <qualifiedname>neforce::as_callback</qualifiedname>
+        <param>
+          <type>task&lt; void &gt;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type>function&lt; void(error_code)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>启动 void 任务并在完成时调用回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="219" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="219" bodyend="223"/>
+        <references refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___coroutine_1gad79b78c8d19f13d9c5198428d9b9705b" compoundref="task_8hpp" startline="1107" endline="1116">neforce::make_task</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+        <referencedby refid="group___future_adapters_1ga92ca12faed3c7ddb52eeedc9315c65b3" compoundref="adapters_8hpp" startline="245" endline="249">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1gaa36d76b18f9a600e71ef2fed0c5a8a9d" compoundref="adapters_8hpp" startline="256" endline="259">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga78c4ad4b9ca3216224d480d0460effbc" compoundref="adapters_8hpp" startline="232" endline="236">neforce::as_callback</referencedby>
+        <referencedby refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1ga78c4ad4b9ca3216224d480d0460effbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>enable_if_t&lt;!is_void_v&lt; T &gt; &amp;&amp;!inner::is_result_v&lt; T &gt;, int &gt;</type>
+            <defval>0</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::as_callback</definition>
+        <argsstring>(task&lt; T &gt; child, function&lt; void(error_code, T)&gt; callback)</argsstring>
+        <name>as_callback</name>
+        <qualifiedname>neforce::as_callback</qualifiedname>
+        <param>
+          <type>task&lt; T &gt;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type>function&lt; void(error_code, T)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>启动任务并在完成时调用回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="232" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="232" bodyend="236"/>
+        <references refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1ga92ca12faed3c7ddb52eeedc9315c65b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>enable_if_t&lt;!is_void_v&lt; T &gt;, int &gt;</type>
+            <defval>0</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::as_callback</definition>
+        <argsstring>(task&lt; result&lt; T &gt; &gt; child, function&lt; void(error_code, T)&gt; callback)</argsstring>
+        <name>as_callback</name>
+        <qualifiedname>neforce::as_callback</qualifiedname>
+        <param>
+          <type>task&lt; result&lt; T &gt; &gt;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type>function&lt; void(error_code, T)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>启动 result 任务并在完成时调用回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="245" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="245" bodyend="249"/>
+        <references refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+      </memberdef>
+      <memberdef kind="function" id="group___future_adapters_1gaa36d76b18f9a600e71ef2fed0c5a8a9d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::as_callback</definition>
+        <argsstring>(task&lt; result&lt; void &gt; &gt; child, function&lt; void(error_code)&gt; callback)</argsstring>
+        <name>as_callback</name>
+        <qualifiedname>neforce::as_callback</qualifiedname>
+        <param>
+          <type>task&lt; result&lt; void &gt; &gt;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type>function&lt; void(error_code)&gt;</type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>启动 <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result&lt;void&gt;</ref> 任务并在完成时调用回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>child</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完成回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" line="256" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/future/adapters.hpp" bodystart="256" bodyend="259"/>
+        <references refid="group___future_adapters_1ga6171e3301ce4ef0657083a5060f93fbf" compoundref="adapters_8hpp" startline="219" endline="223">neforce::as_callback</references>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___coroutine_1gabb184980d6d8c22ec269d4176698d908" compoundref="fiber_2task_8hpp" startline="414" endline="424">neforce::spawn</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>task 与 future / 回调之间的桥接 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

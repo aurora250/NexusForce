@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::lock_free_queue_traits结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1lock__free__queue__traits.html','','structneforce_1_1lock__free__queue__traits-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::lock_free_queue_traits结构体 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___lock_free_queue.html">无锁队列</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>无锁队列特征配置  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:ae7b48cbf8c59f7acede133ce1a70765b" id="r_ae7b48cbf8c59f7acede133ce1a70765b"><td class="memItemLeft"><a id="ae7b48cbf8c59f7acede133ce1a70765b" name="ae7b48cbf8c59f7acede133ce1a70765b"></a>
+using&#160;</td><td class="memItemRight"><b>size_t</b></td></tr>
+<tr class="memdesc:ae7b48cbf8c59f7acede133ce1a70765b"><td class="mdescLeft">&#160;</td><td class="mdescRight">通用尺寸类型 <br /></td></tr>
+<tr class="memitem:a9b3d66b2a5d79ccd0a4c68f399b95d0d" id="r_a9b3d66b2a5d79ccd0a4c68f399b95d0d"><td class="memItemLeft"><a id="a9b3d66b2a5d79ccd0a4c68f399b95d0d" name="a9b3d66b2a5d79ccd0a4c68f399b95d0d"></a>
+using&#160;</td><td class="memItemRight"><b>index_t</b></td></tr>
+<tr class="memdesc:a9b3d66b2a5d79ccd0a4c68f399b95d0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">入队/出队索引类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a8db231e48dc9ccef7118a81b3ce2c680" id="r_a8db231e48dc9ccef7118a81b3ce2c680"><td class="memItemLeft">static void *&#160;</td><td class="memItemRight"><a class="el" href="#a8db231e48dc9ccef7118a81b3ce2c680">malloc</a> (_NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a> size)</td></tr>
+<tr class="memdesc:a8db231e48dc9ccef7118a81b3ce2c680"><td class="mdescLeft">&#160;</td><td class="mdescRight">自定义内存分配函数  <br /></td></tr>
+<tr class="memitem:a33cd4b5804a700082c0107d49fa5ae56" id="r_a33cd4b5804a700082c0107d49fa5ae56"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a33cd4b5804a700082c0107d49fa5ae56">free</a> (void *ptr)</td></tr>
+<tr class="memdesc:a33cd4b5804a700082c0107d49fa5ae56"><td class="mdescLeft">&#160;</td><td class="mdescRight">自定义内存释放函数  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:a9a5d95e73f2f24217ccbb666fbf2cbbe" id="r_a9a5d95e73f2f24217ccbb666fbf2cbbe"><td class="memItemLeft"><a id="a9a5d95e73f2f24217ccbb666fbf2cbbe" name="a9a5d95e73f2f24217ccbb666fbf2cbbe"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>BLOCK_SIZE</b></td></tr>
+<tr class="memdesc:a9a5d95e73f2f24217ccbb666fbf2cbbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">每个 block 存储的元素数量，必须为 2 的幂 <br /></td></tr>
+<tr class="memitem:a4ad83a06f24f500a169ded2e77dfb48e" id="r_a4ad83a06f24f500a169ded2e77dfb48e"><td class="memItemLeft"><a id="a4ad83a06f24f500a169ded2e77dfb48e" name="a4ad83a06f24f500a169ded2e77dfb48e"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</b></td></tr>
+<tr class="memdesc:a4ad83a06f24f500a169ded2e77dfb48e"><td class="mdescLeft">&#160;</td><td class="mdescRight">显式生产者 block 空状态由逐元素标志切换为计数器的阈值 <br /></td></tr>
+<tr class="memitem:af7f2033e1893666ae272c2bc32c84109" id="r_af7f2033e1893666ae272c2bc32c84109"><td class="memItemLeft"><a id="af7f2033e1893666ae272c2bc32c84109" name="af7f2033e1893666ae272c2bc32c84109"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>EXPLICIT_INITIAL_INDEX_SIZE</b></td></tr>
+<tr class="memdesc:af7f2033e1893666ae272c2bc32c84109"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个显式生产者预期持有的满 block 数量，必须为 2 的幂 <br /></td></tr>
+<tr class="memitem:ad34548908c39c71831bcd8d25c90e7b5" id="r_ad34548908c39c71831bcd8d25c90e7b5"><td class="memItemLeft"><a id="ad34548908c39c71831bcd8d25c90e7b5" name="ad34548908c39c71831bcd8d25c90e7b5"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>IMPLICIT_INITIAL_INDEX_SIZE</b></td></tr>
+<tr class="memdesc:ad34548908c39c71831bcd8d25c90e7b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个隐式生产者预期持有的满 block 数量，必须为 2 的幂 <br /></td></tr>
+<tr class="memitem:a80928e764e5fce068d762f38e2b70b41" id="r_a80928e764e5fce068d762f38e2b70b41"><td class="memItemLeft"><a id="a80928e764e5fce068d762f38e2b70b41" name="a80928e764e5fce068d762f38e2b70b41"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</b></td></tr>
+<tr class="memdesc:a80928e764e5fce068d762f38e2b70b41"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程 ID 到隐式生产者的哈希表初始大小，必须为 2 的幂 <br /></td></tr>
+<tr class="memitem:afd751a4e98fe4019fef2d44b2f37e280" id="r_afd751a4e98fe4019fef2d44b2f37e280"><td class="memItemLeft"><a id="afd751a4e98fe4019fef2d44b2f37e280" name="afd751a4e98fe4019fef2d44b2f37e280"></a>
+static constexpr _NEFORCE <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</b></td></tr>
+<tr class="memdesc:afd751a4e98fe4019fef2d44b2f37e280"><td class="mdescLeft">&#160;</td><td class="mdescRight">显式消费者在触发全体消费者轮转前最多消费的元素数量 <br /></td></tr>
+<tr class="memitem:ae1819d837e8670c54e97e861f0000868" id="r_ae1819d837e8670c54e97e861f0000868"><td class="memItemLeft"><a id="ae1819d837e8670c54e97e861f0000868" name="ae1819d837e8670c54e97e861f0000868"></a>
+static constexpr _NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a>&#160;</td><td class="memItemRight"><b>MAX_SUBQUEUE_SIZE</b></td></tr>
+<tr class="memdesc:ae1819d837e8670c54e97e861f0000868"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个子队列的最大元素数（含），超出则入队失败，按块大小向上取整 <br /></td></tr>
+<tr class="memitem:a1a4007eee2a5fd09d087da8ef92c04de" id="r_a1a4007eee2a5fd09d087da8ef92c04de"><td class="memItemLeft"><a id="a1a4007eee2a5fd09d087da8ef92c04de" name="a1a4007eee2a5fd09d087da8ef92c04de"></a>
+static constexpr int&#160;</td><td class="memItemRight"><b>MAX_SEMA_SPINS</b></td></tr>
+<tr class="memdesc:a1a4007eee2a5fd09d087da8ef92c04de"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待信号量时自旋的次数（保留字段，供阻塞变体使用） <br /></td></tr>
+<tr class="memitem:ad2a361232454963ada6bc807dfd39931" id="r_ad2a361232454963ada6bc807dfd39931"><td class="memItemLeft"><a id="ad2a361232454963ada6bc807dfd39931" name="ad2a361232454963ada6bc807dfd39931"></a>
+static constexpr bool&#160;</td><td class="memItemRight"><b>RECYCLE_ALLOCATED_BLOCKS</b></td></tr>
+<tr class="memdesc:ad2a361232454963ada6bc807dfd39931"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否将动态分配的 block 回收进内部 free list <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>无锁队列特征配置 </p>
+<p>通过继承本结构体并覆写所需字段，可定制队列的块大小、 索引容量、子队列大小上限与内存分配函数等。 </p>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00178">178</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a33cd4b5804a700082c0107d49fa5ae56" name="a33cd4b5804a700082c0107d49fa5ae56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33cd4b5804a700082c0107d49fa5ae56">&#9670;&#160;</a></span>free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::lock_free_queue_traits::free </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>自定义内存释放函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ptr</td><td>要释放的内存指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00226">226</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="lock__free__queue_8hpp_source.html#l00226">free()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="lock__free__queue_8hpp_source.html#l00226">free()</a>.</p>
+
+</div>
+</div>
+<a id="a8db231e48dc9ccef7118a81b3ce2c680" name="a8db231e48dc9ccef7118a81b3ce2c680"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8db231e48dc9ccef7118a81b3ce2c680">&#9670;&#160;</a></span>malloc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * neforce::lock_free_queue_traits::malloc </td>
+          <td>(</td>
+          <td class="paramtype">_NEFORCE <a class="el" href="#ae7b48cbf8c59f7acede133ce1a70765b">size_t</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>自定义内存分配函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>请求的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>分配的内存指针，失败返回 nullptr </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a> 第 <a class="el" href="lock__free__queue_8hpp_source.html#l00217">217</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li><a class="el" href="lock__free__queue_8hpp_source.html">lock_free_queue.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1lock__free__queue__traits.html">lock_free_queue_traits</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

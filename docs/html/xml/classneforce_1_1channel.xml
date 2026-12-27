@@ -1,16 +1,36 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1channel" kind="class" language="C++" prot="public">
     <compoundname>neforce::channel</compoundname>
     <includes refid="channel_8hpp" local="no">channel.hpp</includes>
+    <innerclass refid="classneforce_1_1channel_1_1read__awaiter" prot="public">neforce::channel::read_awaiter</innerclass>
+    <innerclass refid="classneforce_1_1channel_1_1write__awaiter" prot="public">neforce::channel::write_awaiter</innerclass>
     <templateparamlist>
       <param>
         <type>typename T</type>
       </param>
     </templateparamlist>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::channel&lt; T &gt;::capacity_max</definition>
+        <argsstring></argsstring>
+        <name>capacity_max</name>
+        <qualifiedname>neforce::channel::capacity_max</qualifiedname>
+        <briefdescription>
+<para>最大容量常量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="98" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="98" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1channel_1a598d731e1bd7c13fac998f9f3d1c53fa" compoundref="channel_8hpp" startline="482" endline="483">neforce::channel&lt; T &gt;::channel</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1channel_1aff0c870a508279f7b7694d8e22eb835b" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::channel&lt; T &gt;::capacity_</definition>
         <argsstring></argsstring>
         <name>capacity_</name>
@@ -21,83 +41,237 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="36" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="36" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="101" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="101" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1channel_1a0ddba5da0cf99217834ed5b1744c12c4" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::channel&lt; T &gt;::closed_</definition>
+      <memberdef kind="variable" id="classneforce_1_1channel_1a85515af6ee3fb94fa0fd4f48576ebcd2" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1deque" kindref="compound">deque</ref>&lt; T &gt;</type>
+        <definition>deque&lt;T&gt; neforce::channel&lt; T &gt;::queue_</definition>
+        <argsstring></argsstring>
+        <name>queue_</name>
+        <qualifiedname>neforce::channel::queue_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="102" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1channel_1a1a4f44b62c1627bf02e096b9573f9eae" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::channel&lt; T &gt;::size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>neforce::channel::size_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="103" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1channel_1aa97872fe30d1bb2ad97b8f18f1cc23c1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::channel&lt; T &gt;::closed_</definition>
         <argsstring></argsstring>
         <name>closed_</name>
         <qualifiedname>neforce::channel::closed_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="37" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="37" bodyend="37"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="104" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="104" bodyend="104"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1channel_1a1d26c4acbd6cb7953c0ec646fc10cb45" prot="private" static="no" mutable="yes">
+      <memberdef kind="variable" id="classneforce_1_1channel_1a18d37240d7b09f72725de691c7bdf091" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; T &gt;</type>
+        <definition>optional&lt;T&gt; neforce::channel&lt; T &gt;::handoff_</definition>
+        <argsstring></argsstring>
+        <name>handoff_</name>
+        <qualifiedname>neforce::channel::handoff_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="105" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1channel_1ac5453399245c4d14a163ea7089d1c75f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1deque" kindref="compound">deque</ref>&lt; inner::channel_read_node&lt; T &gt; * &gt;</type>
+        <definition>deque&lt;inner::channel_read_node&lt;T&gt;*&gt; neforce::channel&lt; T &gt;::readers_</definition>
+        <argsstring></argsstring>
+        <name>readers_</name>
+        <qualifiedname>neforce::channel::readers_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="106" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1channel_1a6dab090f1d201176218607368b00e1dd" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1deque" kindref="compound">deque</ref>&lt; inner::channel_write_node&lt; T &gt; * &gt;</type>
+        <definition>deque&lt;inner::channel_write_node&lt;T&gt;*&gt; neforce::channel&lt; T &gt;::writers_</definition>
+        <argsstring></argsstring>
+        <name>writers_</name>
+        <qualifiedname>neforce::channel::writers_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="107" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1channel_1a9e7d4654f228af5eb3faf203d93ca578" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
-        <definition>mutex neforce::channel&lt; T &gt;::mutex_</definition>
+        <definition>mutex neforce::channel&lt; T &gt;::control_mutex_</definition>
         <argsstring></argsstring>
-        <name>mutex_</name>
-        <qualifiedname>neforce::channel::mutex_</qualifiedname>
+        <name>control_mutex_</name>
+        <qualifiedname>neforce::channel::control_mutex_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="38" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="38" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="108" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="108" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1channel_1a047a06be9a70a75721cd36b3afd8c412" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classneforce_1_1channel_1adc2c5e6006d813974ac7562e04a57804" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
-        <definition>condition_variable neforce::channel&lt; T &gt;::cv_</definition>
+        <definition>condition_variable neforce::channel&lt; T &gt;::not_empty_</definition>
         <argsstring></argsstring>
-        <name>cv_</name>
-        <qualifiedname>neforce::channel::cv_</qualifiedname>
+        <name>not_empty_</name>
+        <qualifiedname>neforce::channel::not_empty_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="39" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="39" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="109" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="109" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1channel_1a1a0c21857847c4af29d302f207a6280d" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1deque" kindref="compound">deque</ref>&lt; T &gt;</type>
-        <definition>deque&lt;T&gt; neforce::channel&lt; T &gt;::buffer_</definition>
+      <memberdef kind="variable" id="classneforce_1_1channel_1a42e14285df0513571c7f287477caf41c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
+        <definition>condition_variable neforce::channel&lt; T &gt;::not_full_</definition>
         <argsstring></argsstring>
-        <name>buffer_</name>
-        <qualifiedname>neforce::channel::buffer_</qualifiedname>
+        <name>not_full_</name>
+        <qualifiedname>neforce::channel::not_full_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="40" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="40" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="110" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="110" bodyend="-1"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::channel&lt; T &gt;::capacity_max</definition>
-        <argsstring></argsstring>
-        <name>capacity_max</name>
-        <qualifiedname>neforce::channel::capacity_max</qualifiedname>
-        <initializer>= <ref refid="classneforce_1_1numeric__traits" kindref="compound">numeric_traits</ref>&lt;<ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>&gt;<ref refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" kindref="member">::max</ref>()</initializer>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1channel_1a959adefb0ab6d863f3d60740f2fd6eaa" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::channel&lt; T &gt;::take_ready_locked</definition>
+        <argsstring>(optional&lt; T &gt; &amp;value, error_code &amp;error, inner::channel_write_node&lt; T &gt; *&amp;wake_writer)</argsstring>
+        <name>take_ready_locked</name>
+        <qualifiedname>neforce::channel::take_ready_locked</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; T &gt; &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <param>
+          <type>inner::channel_write_node&lt; T &gt; *&amp;</type>
+          <declname>wake_writer</declname>
+        </param>
         <briefdescription>
-<para>最大容量常量 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="57" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="57" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1channel_1a598d731e1bd7c13fac998f9f3d1c53fa" compoundref="channel_8hpp" startline="48" endline="49">neforce::channel&lt; T &gt;::channel</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="112" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="112" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1ab6600a6f3c71057d4818e0bfe160cf51" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::channel&lt; T &gt;::refill_buffer_locked</definition>
+        <argsstring>(inner::channel_write_node&lt; T &gt; *&amp;wake_writer)</argsstring>
+        <name>refill_buffer_locked</name>
+        <qualifiedname>neforce::channel::refill_buffer_locked</qualifiedname>
+        <param>
+          <type>inner::channel_write_node&lt; T &gt; *&amp;</type>
+          <declname>wake_writer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="159" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="159" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a4cf8420026cd4880f6ba049d29018ce4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::channel&lt; T &gt;::deliver_locked</definition>
+        <argsstring>(T &amp;&amp;value, inner::channel_read_node&lt; T &gt; *&amp;wake_reader)</argsstring>
+        <name>deliver_locked</name>
+        <qualifiedname>neforce::channel::deliver_locked</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>inner::channel_read_node&lt; T &gt; *&amp;</type>
+          <declname>wake_reader</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="181" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="181" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1aa253686153223fe6445e6f23df1977ed" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::channel&lt; T &gt;::try_start_write_locked</definition>
+        <argsstring>(inner::channel_write_node&lt; T &gt; &amp;node)</argsstring>
+        <name>try_start_write_locked</name>
+        <qualifiedname>neforce::channel::try_start_write_locked</qualifiedname>
+        <param>
+          <type>inner::channel_write_node&lt; T &gt; &amp;</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="196" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="196" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a1013a866a3e7908634057999e8e3dfef" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::channel&lt; T &gt;::take_back_locked</definition>
+        <argsstring>(T &amp;&amp;value)</argsstring>
+        <name>take_back_locked</name>
+        <qualifiedname>neforce::channel::take_back_locked</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="240" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="240" bodyend="252"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -108,7 +282,7 @@
         <name>channel</name>
         <qualifiedname>neforce::channel::channel</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>capacity</declname>
           <defval><ref refid="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" kindref="member">capacity_max</ref></defval>
         </param>
@@ -125,21 +299,12 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para><ref refid="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" kindref="member">capacity_max</ref> 容量不合法时抛出 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="48" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="48" bodyend="49"/>
-        <references refid="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" compoundref="channel_8hpp" startline="57">neforce::channel&lt; T &gt;::capacity_max</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="482" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="482" bodyend="483"/>
+        <references refid="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" compoundref="channel_8hpp" startline="98">neforce::channel&lt; T &gt;::capacity_max</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a14d4b4ba044c449cb89022b11c48514d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -156,7 +321,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="51" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="485" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a39086826cd0f0ad4b7528652583cd0ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1channel_1a598d731e1bd7c13fac998f9f3d1c53fa" kindref="member">channel</ref> &amp;</type>
@@ -173,7 +338,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="52" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="486" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a7b8ecd5e83a5799f654e6a9719ba7832" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -198,14 +363,16 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>发送成功返回 true，通道已满或已关闭返回 false </para>
+<simplesect kind="return"><para>成功返回 true，通道已满、已关闭或无缓冲时返回 false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="64" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="64" bodyend="75"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="493" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="493" bodyend="514"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1ac20990ae649359037c3d42c58a2b5ca9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -230,14 +397,18 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>发送成功返回 true，通道关闭返回 false </para>
+<simplesect kind="return"><para>成功返回 true，通道关闭或消息入队失败返回 false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="82" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="82" bodyend="93"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="521" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="521" bodyend="559"/>
+        <references refid="group___file_1gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000" compoundref="file__constants_8hpp" startline="190">current</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a7adaaf6ab1ccbe48b3d7dc1172dfaf0f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -262,14 +433,16 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>读取成功返回 true，通道空或关闭且无数据返回 false </para>
+<simplesect kind="return"><para>成功返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="100" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="100" bodyend="109"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="566" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="566" bodyend="584"/>
+        <references refid="classneforce_1_1optional_1a96e209c242abe7ed27535b794261fd25" compoundref="optional_8hpp" startline="483" endline="483">neforce::optional&lt; T &gt;::has_value</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a096c8dde9767ab01c4bdc83213bd9130" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -294,30 +467,36 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>读取成功返回 true，通道关闭且无数据返回 false </para>
+<simplesect kind="return"><para>成功返回 true，关闭且无数据返回 false </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="116" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="116" bodyend="126"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="591" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="591" bodyend="614"/>
+        <references refid="classneforce_1_1optional_1a96e209c242abe7ed27535b794261fd25" compoundref="optional_8hpp" startline="483" endline="483">neforce::optional&lt; T &gt;::has_value</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" compoundref="reactor_8hpp" startline="46">out</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1channel_1ad339ddd5118594bf8710e7a0049aea4c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1channel_1a2ab046b8bec66a5cc2840f28a53cd955" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::channel&lt; T &gt;::close</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>close</name>
         <qualifiedname>neforce::channel::close</qualifiedname>
         <briefdescription>
 <para>关闭通道 </para>
         </briefdescription>
         <detaileddescription>
-<para>关闭后不再接受新消息，唤醒所有等待的读写线程。 已缓冲的数据仍可读取。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="134" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="134" bodyend="138"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="619" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="619" bodyend="651"/>
+        <references refid="classneforce_1_1vector_1a1addaafdf4da6b366935a461eb6bf4be" compoundref="vector_8hpp" startline="1216" endline="1242">neforce::vector&lt; T, Alloc &gt;::assign</references>
+        <references refid="group___error_code_1ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586" compoundref="errc_8hpp" startline="109">operation_canceled</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1a38b396a73521135ecc7b636f2d2ee7e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -329,16 +508,14 @@
 <para>检查通道是否已关闭 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>已关闭返回 true </para>
-</simplesect>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="144" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="144" bodyend="147"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="656" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="656" bodyend="656"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1af140a5871fc486ef653dd96b5680ab6a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::channel&lt; T &gt;::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -347,13 +524,12 @@
 <para>当前缓冲消息数量 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>消息数量 </para>
-</simplesect>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="153" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="153" bodyend="156"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="661" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="661" bodyend="661"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <referencedby refid="classneforce_1_1channel_1aac2bc4d6d65fe46a6b1092e0edb69d61" compoundref="channel_8hpp" startline="666" endline="666">neforce::channel&lt; T &gt;::empty</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1channel_1aac2bc4d6d65fe46a6b1092e0edb69d61" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -365,13 +541,187 @@
 <para>检查缓冲区是否为空 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>为空返回 true </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="666" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="666" bodyend="666"/>
+        <references refid="classneforce_1_1channel_1af140a5871fc486ef653dd96b5680ab6a" compoundref="channel_8hpp" startline="661" endline="661">neforce::channel&lt; T &gt;::size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a5c14b14b25f7ccb86f4a0809e5b76c2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1channel_1_1read__awaiter" kindref="compound">read_awaiter</ref></type>
+        <definition>read_awaiter neforce::channel&lt; T &gt;::async_read</definition>
+        <argsstring>()</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::channel::async_read</qualifiedname>
+        <briefdescription>
+<para>协程读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>读等待器，结果类型为 <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result&lt;T&gt;</ref> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="162" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="162" bodyend="165"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="673" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="673" bodyend="673"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a2e36eb8ba340be39025c2a35345a39b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1channel_1_1write__awaiter" kindref="compound">write_awaiter</ref></type>
+        <definition>write_awaiter neforce::channel&lt; T &gt;::async_write</definition>
+        <argsstring>(T value)</argsstring>
+        <name>async_write</name>
+        <qualifiedname>neforce::channel::async_write</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>协程写入 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待写入的值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写等待器，结果类型为 <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result&lt;void&gt;</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="680" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="680" bodyend="680"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a36806eeb9f40c1de7acab6588056ccc8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::channel&lt; T &gt;::register_reader</definition>
+        <argsstring>(inner::channel_read_node&lt; T &gt; *node)</argsstring>
+        <name>register_reader</name>
+        <qualifiedname>neforce::channel::register_reader</qualifiedname>
+        <param>
+          <type>inner::channel_read_node&lt; T &gt; *</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+<para>注册读节点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>读节点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已同步投递返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="687" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="687" bodyend="717"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a3a480a58755e52e7b8bf36d943508378" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::channel&lt; T &gt;::register_writer</definition>
+        <argsstring>(inner::channel_write_node&lt; T &gt; *node)</argsstring>
+        <name>register_writer</name>
+        <qualifiedname>neforce::channel::register_writer</qualifiedname>
+        <param>
+          <type>inner::channel_write_node&lt; T &gt; *</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+<para>注册写节点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>写节点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已同步写入返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="724" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="724" bodyend="767"/>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1" compoundref="errc_8hpp" startline="45">broken_pipe</references>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1aacd0445749b5dee87a099eeed693275c" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::channel&lt; T &gt;::remove_reader</definition>
+        <argsstring>(inner::channel_read_node&lt; T &gt; *node) noexcept</argsstring>
+        <name>remove_reader</name>
+        <qualifiedname>neforce::channel::remove_reader</qualifiedname>
+        <param>
+          <type>inner::channel_read_node&lt; T &gt; *</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+<para>从读队列移除节点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>读节点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="773" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="773" bodyend="781"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1channel_1a9e2858ee1f1f54c6f3c3c6a7c85771c9" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::channel&lt; T &gt;::remove_writer</definition>
+        <argsstring>(inner::channel_write_node&lt; T &gt; *node) noexcept</argsstring>
+        <name>remove_writer</name>
+        <qualifiedname>neforce::channel::remove_writer</qualifiedname>
+        <param>
+          <type>inner::channel_write_node&lt; T &gt; *</type>
+          <declname>node</declname>
+        </param>
+        <briefdescription>
+<para>从写队列移除节点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>写节点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="787" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="787" bodyend="795"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -387,30 +737,43 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-支持多生产者/多消费者的线程安全消息通道。 容量为 0 表示无缓冲（同步握手），capacity_max 表示无上限。</para>
-<para><simplesect kind="note"><para>容量耗尽时写入阻塞，无数据时读取阻塞。 </para>
-</simplesect>
-</para>
+容量为 0 表示无缓冲（同步握手），capacity_max 表示无上限。 关闭后新操作返回 broken_pipe，已挂起的等待者以 operation_canceled 唤醒。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/channel.hpp" bodystart="34" bodyend="166"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" line="85" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/channel.hpp" bodystart="93" bodyend="797"/>
     <listofallmembers>
-      <member refid="classneforce_1_1channel_1a1a0c21857847c4af29d302f207a6280d" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>buffer_</name></member>
+      <member refid="classneforce_1_1channel_1a5c14b14b25f7ccb86f4a0809e5b76c2a" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>async_read</name></member>
+      <member refid="classneforce_1_1channel_1a2e36eb8ba340be39025c2a35345a39b8" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>async_write</name></member>
       <member refid="classneforce_1_1channel_1aff0c870a508279f7b7694d8e22eb835b" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>capacity_</name></member>
       <member refid="classneforce_1_1channel_1ae6322a7c1e24181c2d4e14cd95955c1a" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>capacity_max</name></member>
       <member refid="classneforce_1_1channel_1a598d731e1bd7c13fac998f9f3d1c53fa" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>channel</name></member>
       <member refid="classneforce_1_1channel_1a14d4b4ba044c449cb89022b11c48514d" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>channel</name></member>
-      <member refid="classneforce_1_1channel_1ad339ddd5118594bf8710e7a0049aea4c" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>close</name></member>
-      <member refid="classneforce_1_1channel_1a0ddba5da0cf99217834ed5b1744c12c4" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>closed_</name></member>
-      <member refid="classneforce_1_1channel_1a047a06be9a70a75721cd36b3afd8c412" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>cv_</name></member>
+      <member refid="classneforce_1_1channel_1a2ab046b8bec66a5cc2840f28a53cd955" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>close</name></member>
+      <member refid="classneforce_1_1channel_1aa97872fe30d1bb2ad97b8f18f1cc23c1" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>closed_</name></member>
+      <member refid="classneforce_1_1channel_1a9e7d4654f228af5eb3faf203d93ca578" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>control_mutex_</name></member>
+      <member refid="classneforce_1_1channel_1a4cf8420026cd4880f6ba049d29018ce4" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>deliver_locked</name></member>
       <member refid="classneforce_1_1channel_1aac2bc4d6d65fe46a6b1092e0edb69d61" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>empty</name></member>
+      <member refid="classneforce_1_1channel_1a18d37240d7b09f72725de691c7bdf091" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>handoff_</name></member>
       <member refid="classneforce_1_1channel_1a38b396a73521135ecc7b636f2d2ee7e3" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>is_closed</name></member>
-      <member refid="classneforce_1_1channel_1a1d26c4acbd6cb7953c0ec646fc10cb45" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1channel_1adc2c5e6006d813974ac7562e04a57804" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>not_empty_</name></member>
+      <member refid="classneforce_1_1channel_1a42e14285df0513571c7f287477caf41c" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>not_full_</name></member>
       <member refid="classneforce_1_1channel_1a39086826cd0f0ad4b7528652583cd0ac" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1channel_1a85515af6ee3fb94fa0fd4f48576ebcd2" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>queue_</name></member>
       <member refid="classneforce_1_1channel_1a096c8dde9767ab01c4bdc83213bd9130" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>read</name></member>
+      <member refid="classneforce_1_1channel_1ac5453399245c4d14a163ea7089d1c75f" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>readers_</name></member>
+      <member refid="classneforce_1_1channel_1ab6600a6f3c71057d4818e0bfe160cf51" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>refill_buffer_locked</name></member>
+      <member refid="classneforce_1_1channel_1a36806eeb9f40c1de7acab6588056ccc8" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>register_reader</name></member>
+      <member refid="classneforce_1_1channel_1a3a480a58755e52e7b8bf36d943508378" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>register_writer</name></member>
+      <member refid="classneforce_1_1channel_1aacd0445749b5dee87a099eeed693275c" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>remove_reader</name></member>
+      <member refid="classneforce_1_1channel_1a9e2858ee1f1f54c6f3c3c6a7c85771c9" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>remove_writer</name></member>
       <member refid="classneforce_1_1channel_1af140a5871fc486ef653dd96b5680ab6a" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>size</name></member>
+      <member refid="classneforce_1_1channel_1a1a4f44b62c1627bf02e096b9573f9eae" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>size_</name></member>
+      <member refid="classneforce_1_1channel_1a1013a866a3e7908634057999e8e3dfef" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>take_back_locked</name></member>
+      <member refid="classneforce_1_1channel_1a959adefb0ab6d863f3d60740f2fd6eaa" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>take_ready_locked</name></member>
       <member refid="classneforce_1_1channel_1a7adaaf6ab1ccbe48b3d7dc1172dfaf0f" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>try_read</name></member>
+      <member refid="classneforce_1_1channel_1aa253686153223fe6445e6f23df1977ed" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>try_start_write_locked</name></member>
       <member refid="classneforce_1_1channel_1a7b8ecd5e83a5799f654e6a9719ba7832" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>try_write</name></member>
       <member refid="classneforce_1_1channel_1ac20990ae649359037c3d42c58a2b5ca9" prot="public" virt="non-virtual"><scope>neforce::channel</scope><name>write</name></member>
+      <member refid="classneforce_1_1channel_1a6dab090f1d201176218607368b00e1dd" prot="private" virt="non-virtual"><scope>neforce::channel</scope><name>writers_</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

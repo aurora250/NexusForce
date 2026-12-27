@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="unionneforce_1_1ini__value_1_1storage__form" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::ini_value::storage_form</compoundname>
+    <innerclass refid="structneforce_1_1ini__value_1_1storage__form_1_1extended__form" prot="public">neforce::ini_value::storage_form::extended_form</innerclass>
+    <innerclass refid="structneforce_1_1ini__value_1_1storage__form_1_1inline__form" prot="public">neforce::ini_value::storage_form::inline_form</innerclass>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="unionneforce_1_1ini__value_1_1storage__form_1a205f499a2a638b9e671b5bc21a0e6fa0" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structneforce_1_1ini__value_1_1storage__form_1_1extended__form" kindref="compound">neforce::ini_value::storage_form::extended_form</ref></type>
+        <definition>struct neforce::ini_value::storage_form::extended_form neforce::ini_value::storage_form::ext_</definition>
+        <argsstring></argsstring>
+        <name>ext_</name>
+        <qualifiedname>neforce::ini_value::storage_form::ext_</qualifiedname>
+        <briefdescription>
+<para>统一形态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="205" column="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="unionneforce_1_1ini__value_1_1storage__form_1a839a65ba11595ba9fa7b793acee322dc" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structneforce_1_1ini__value_1_1storage__form_1_1inline__form" kindref="compound">neforce::ini_value::storage_form::inline_form</ref></type>
+        <definition>struct neforce::ini_value::storage_form::inline_form neforce::ini_value::storage_form::inl_</definition>
+        <argsstring></argsstring>
+        <name>inl_</name>
+        <qualifiedname>neforce::ini_value::storage_form::inl_</qualifiedname>
+        <briefdescription>
+<para>内联形态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="215" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>值的 16 字节存储 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="5">
+        <label>neforce::basic_string_view&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string__view"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="8">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="9">
+        <label>neforce::ini_member</label>
+        <link refid="structneforce_1_1ini__member"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::ini_section_data</label>
+        <link refid="structneforce_1_1ini__section__data"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>name</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>members</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::ini_value</label>
+        <link refid="classneforce_1_1ini__value"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::ini_value::storage_form</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ext_</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>inl_</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::ini_value::storage_form::extended_form</label>
+        <link refid="structneforce_1_1ini__value_1_1storage__form_1_1extended__form"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>payload_</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::ini_value::storage_form::extended_form::payload</label>
+        <link refid="unionneforce_1_1ini__value_1_1storage__form_1_1extended__form_1_1payload"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>section_</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>neforce::ini_value::storage_form::inline_form</label>
+        <link refid="structneforce_1_1ini__value_1_1storage__form_1_1inline__form"/>
+      </node>
+      <node id="11">
+        <label>neforce::istringify&lt; ini_value &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" line="186" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/ini/ini_value.hpp" bodystart="186" bodyend="217"/>
+    <listofallmembers>
+      <member refid="unionneforce_1_1ini__value_1_1storage__form_1a205f499a2a638b9e671b5bc21a0e6fa0" prot="public" virt="non-virtual"><scope>neforce::ini_value::storage_form</scope><name>ext_</name></member>
+      <member refid="unionneforce_1_1ini__value_1_1storage__form_1a839a65ba11595ba9fa7b793acee322dc" prot="public" virt="non-virtual"><scope>neforce::ini_value::storage_form</scope><name>inl_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

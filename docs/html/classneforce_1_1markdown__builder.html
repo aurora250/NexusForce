@@ -1,0 +1,707 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::markdown_builder类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1markdown__builder.html','','classneforce_1_1markdown__builder-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::markdown_builder类 参考<div class="ingroups"><a class="el" href="group___markdown.html">Markdown</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Markdown 构建器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="markdown__builder_8hpp_source.html">markdown_builder.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:option" id="r_option"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建选项  <a href="structneforce_1_1markdown__builder_1_1option.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:acd6fd3481c928eb8013f35f1979f7bc8" id="r_acd6fd3481c928eb8013f35f1979f7bc8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acd6fd3481c928eb8013f35f1979f7bc8">markdown_builder</a> (<a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> opt)</td></tr>
+<tr class="memdesc:acd6fd3481c928eb8013f35f1979f7bc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a86bba576d0be8ee64d159a31a7f858da" id="r_a86bba576d0be8ee64d159a31a7f858da"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a86bba576d0be8ee64d159a31a7f858da">append</a> (const <a class="el" href="structneforce_1_1md__block.html">md_block</a> &amp;block)</td></tr>
+<tr class="memdesc:a86bba576d0be8ee64d159a31a7f858da"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加一个块级节点  <br /></td></tr>
+<tr class="memitem:a44b90a804891f7bcd8c80af32e427902" id="r_a44b90a804891f7bcd8c80af32e427902"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a44b90a804891f7bcd8c80af32e427902">append</a> (const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp;document)</td></tr>
+<tr class="memdesc:a44b90a804891f7bcd8c80af32e427902"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加整个文档（含其引用定义）  <br /></td></tr>
+<tr class="memitem:a8a61c312df992a19267b4b5f6ae50486" id="r_a8a61c312df992a19267b4b5f6ae50486"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8a61c312df992a19267b4b5f6ae50486">append_inline</a> (const <a class="el" href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">md_inlines</a> &amp;inlines)</td></tr>
+<tr class="memdesc:a8a61c312df992a19267b4b5f6ae50486"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加一段行内内容（作为一个段落）  <br /></td></tr>
+<tr class="memitem:a224da71571143f97492b0014d4943d79" id="r_a224da71571143f97492b0014d4943d79"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a224da71571143f97492b0014d4943d79">reference</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> label, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> destination, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> title=<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>())</td></tr>
+<tr class="memdesc:a224da71571143f97492b0014d4943d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加一条链接引用定义  <br /></td></tr>
+<tr class="memitem:a685bf1c12e929566388f59d77579e8e8" id="r_a685bf1c12e929566388f59d77579e8e8"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a685bf1c12e929566388f59d77579e8e8">clear</a> () noexcept</td></tr>
+<tr class="memdesc:a685bf1c12e929566388f59d77579e8e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空已累积的内容  <br /></td></tr>
+<tr class="memitem:aafed028456752372bb79d8764666a7a9" id="r_aafed028456752372bb79d8764666a7a9"><td class="memItemLeft">markdown_builder &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aafed028456752372bb79d8764666a7a9">set_options</a> (<a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> opt)</td></tr>
+<tr class="memdesc:aafed028456752372bb79d8764666a7a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置构建选项  <br /></td></tr>
+<tr class="memitem:acc029ab35ab89b976a06d6ea5dfcb8e1" id="r_acc029ab35ab89b976a06d6ea5dfcb8e1"><td class="memItemLeft">const <a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acc029ab35ab89b976a06d6ea5dfcb8e1">options</a> () const noexcept</td></tr>
+<tr class="memdesc:acc029ab35ab89b976a06d6ea5dfcb8e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取构建选项  <br /></td></tr>
+<tr class="memitem:aed217fabb4bff0b4c928960066a0a2fc" id="r_aed217fabb4bff0b4c928960066a0a2fc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aed217fabb4bff0b4c928960066a0a2fc">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:aed217fabb4bff0b4c928960066a0a2fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否没有累积任何内容  <br /></td></tr>
+<tr class="memitem:a374b928dbb25eb17c77a63e9b2072e61" id="r_a374b928dbb25eb17c77a63e9b2072e61"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a374b928dbb25eb17c77a63e9b2072e61">block_count</a> () const noexcept</td></tr>
+<tr class="memdesc:a374b928dbb25eb17c77a63e9b2072e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">已累积的块数量  <br /></td></tr>
+<tr class="memitem:aa2665726fc650d5570f9a5de6d35dd3f" id="r_aa2665726fc650d5570f9a5de6d35dd3f"><td class="memItemLeft">const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa2665726fc650d5570f9a5de6d35dd3f">document</a> () const noexcept</td></tr>
+<tr class="memdesc:aa2665726fc650d5570f9a5de6d35dd3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">取出已累积的文档  <br /></td></tr>
+<tr class="memitem:ac5954dd615e48c502abc769c665f1e55" id="r_ac5954dd615e48c502abc769c665f1e55"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac5954dd615e48c502abc769c665f1e55">build</a> () const</td></tr>
+<tr class="memdesc:ac5954dd615e48c502abc769c665f1e55"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成 Markdown 文本  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a97f8e31daa7396e2870916e1a9f2d710" id="r_a97f8e31daa7396e2870916e1a9f2d710"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710">dump</a> (const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp;document, <a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> opt=<a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a>())</td></tr>
+<tr class="memdesc:a97f8e31daa7396e2870916e1a9f2d710"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化文档为 Markdown 文本  <br /></td></tr>
+<tr class="memitem:a039dd0b5ae83b3dbf784b4e593991030" id="r_a039dd0b5ae83b3dbf784b4e593991030"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a039dd0b5ae83b3dbf784b4e593991030">dump</a> (const <a class="el" href="structneforce_1_1md__block.html">md_block</a> &amp;block, <a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> opt=<a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a>())</td></tr>
+<tr class="memdesc:a039dd0b5ae83b3dbf784b4e593991030"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化单个块级节点为 Markdown 文本  <br /></td></tr>
+<tr class="memitem:aafd9ff8828c30c46e5e252c73bef7901" id="r_aafd9ff8828c30c46e5e252c73bef7901"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aafd9ff8828c30c46e5e252c73bef7901">dump_inline</a> (const <a class="el" href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">md_inlines</a> &amp;inlines)</td></tr>
+<tr class="memdesc:aafd9ff8828c30c46e5e252c73bef7901"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列化行内节点为 Markdown 文本  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>Markdown 构建器 </p>
+<p>支持两种用法：</p><ul>
+<li>**流式累积**：反复 <span class="tt"><a class="el" href="#a86bba576d0be8ee64d159a31a7f858da" title="追加一个块级节点">append()</a></span> 追加块或引用定义，最后 <span class="tt"><a class="el" href="#ac5954dd615e48c502abc769c665f1e55" title="生成 Markdown 文本">build()</a></span> 得到文本；</li>
+<li>**一次序列化**：<span class="tt"><a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710" title="序列化文档为 Markdown 文本">dump()</a></span> / <span class="tt"><a class="el" href="#aafd9ff8828c30c46e5e252c73bef7901" title="序列化行内节点为 Markdown 文本">dump_inline()</a></span> 直接把已有模型写成文本， 文档本身也提供 <span class="tt"><a class="el" href="group___crash_dump.html#gaaf06f3cc9af1aa90754b497d9bc2bfd2" title="转储格式的文本表示">to_string()</a></span>。</li>
+</ul>
+<p>输出是**可往返**的：文本中的标记字符会按需转义，代码围栏按内容自适应， 因此 <span class="tt">parse → <a class="el" href="#ac5954dd615e48c502abc769c665f1e55" title="生成 Markdown 文本">build</a> → parse</span> 的文档结构等价。</p>
+<div class="fragment"><div class="line">markdown_builder builder;</div>
+<div class="line">builder.<a class="code hl_function" href="#a224da71571143f97492b0014d4943d79">reference</a>(<span class="stringliteral">&quot;ref&quot;</span>, <span class="stringliteral">&quot;https://example.com&quot;</span>, <span class="stringliteral">&quot;Example&quot;</span>);</div>
+<div class="line">builder.<a class="code hl_function" href="#a8a61c312df992a19267b4b5f6ae50486">append_inline</a>(parser.parse_inline());</div>
+<div class="line"><span class="keywordtype">string</span> <a class="code hl_enumvalue" href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1">text</a> = builder.<a class="code hl_function" href="#ac5954dd615e48c502abc769c665f1e55">build</a>();</div>
+<div class="ttc" id="aclassneforce_1_1markdown__builder_html_a224da71571143f97492b0014d4943d79"><div class="ttname"><a href="#a224da71571143f97492b0014d4943d79">neforce::markdown_builder::reference</a></div><div class="ttdeci">markdown_builder &amp; reference(string label, string destination, string title=string())</div><div class="ttdoc">追加一条链接引用定义</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__builder_html_a8a61c312df992a19267b4b5f6ae50486"><div class="ttname"><a href="#a8a61c312df992a19267b4b5f6ae50486">neforce::markdown_builder::append_inline</a></div><div class="ttdeci">markdown_builder &amp; append_inline(const md_inlines &amp;inlines)</div><div class="ttdoc">追加一段行内内容（作为一个段落）</div></div>
+<div class="ttc" id="aclassneforce_1_1markdown__builder_html_ac5954dd615e48c502abc769c665f1e55"><div class="ttname"><a href="#ac5954dd615e48c502abc769c665f1e55">neforce::markdown_builder::build</a></div><div class="ttdeci">string build() const</div><div class="ttdoc">生成 Markdown 文本</div></div>
+<div class="ttc" id="agroup___mermaid_html_gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1"><div class="ttname"><a href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1">neforce::mermaid_role::text</a></div><div class="ttdeci">@ text</div><div class="ttdoc">节点文字</div><div class="ttdef"><b>定义</b> <a href="mermaid_8hpp_source.html#l00029">mermaid.hpp:29</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="markdown__builder_8hpp_source.html">markdown_builder.hpp</a> 第 <a class="el" href="markdown__builder_8hpp_source.html#l00038">38</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="acd6fd3481c928eb8013f35f1979f7bc8" name="acd6fd3481c928eb8013f35f1979f7bc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd6fd3481c928eb8013f35f1979f7bc8">&#9670;&#160;</a></span>markdown_builder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::markdown_builder::markdown_builder </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">opt</td><td>构建选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a44b90a804891f7bcd8c80af32e427902" name="a44b90a804891f7bcd8c80af32e427902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b90a804891f7bcd8c80af32e427902">&#9670;&#160;</a></span>append() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::append </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>document</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加整个文档（含其引用定义） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">document</td><td>文档模型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a86bba576d0be8ee64d159a31a7f858da">append()</a> , 以及 <a class="el" href="#aa2665726fc650d5570f9a5de6d35dd3f">document()</a>.</p>
+
+</div>
+</div>
+<a id="a86bba576d0be8ee64d159a31a7f858da" name="a86bba576d0be8ee64d159a31a7f858da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86bba576d0be8ee64d159a31a7f858da">&#9670;&#160;</a></span>append() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::append </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1md__block.html">md_block</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>block</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加一个块级节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">block</td><td>块级节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a86bba576d0be8ee64d159a31a7f858da">append()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a44b90a804891f7bcd8c80af32e427902">append()</a> , 以及 <a class="el" href="#a86bba576d0be8ee64d159a31a7f858da">append()</a>.</p>
+
+</div>
+</div>
+<a id="a8a61c312df992a19267b4b5f6ae50486" name="a8a61c312df992a19267b4b5f6ae50486"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a61c312df992a19267b4b5f6ae50486">&#9670;&#160;</a></span>append_inline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::append_inline </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">md_inlines</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inlines</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加一段行内内容（作为一个段落） </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inlines</td><td>行内节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8a61c312df992a19267b4b5f6ae50486">append_inline()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8a61c312df992a19267b4b5f6ae50486">append_inline()</a>.</p>
+
+</div>
+</div>
+<a id="a374b928dbb25eb17c77a63e9b2072e61" name="a374b928dbb25eb17c77a63e9b2072e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a374b928dbb25eb17c77a63e9b2072e61">&#9670;&#160;</a></span>block_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::markdown_builder::block_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已累积的块数量 </p>
+<dl class="section return"><dt>返回</dt><dd>块数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a374b928dbb25eb17c77a63e9b2072e61">block_count()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a374b928dbb25eb17c77a63e9b2072e61">block_count()</a>.</p>
+
+</div>
+</div>
+<a id="ac5954dd615e48c502abc769c665f1e55" name="ac5954dd615e48c502abc769c665f1e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5954dd615e48c502abc769c665f1e55">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::markdown_builder::build </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成 Markdown 文本 </p>
+<dl class="section return"><dt>返回</dt><dd>Markdown 文本，末尾带一个换行 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ac5954dd615e48c502abc769c665f1e55">build()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac5954dd615e48c502abc769c665f1e55">build()</a>.</p>
+
+</div>
+</div>
+<a id="a685bf1c12e929566388f59d77579e8e8" name="a685bf1c12e929566388f59d77579e8e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a685bf1c12e929566388f59d77579e8e8">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>清空已累积的内容 </p>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a685bf1c12e929566388f59d77579e8e8">clear()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a685bf1c12e929566388f59d77579e8e8">clear()</a>.</p>
+
+</div>
+</div>
+<a id="aa2665726fc650d5570f9a5de6d35dd3f" name="aa2665726fc650d5570f9a5de6d35dd3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2665726fc650d5570f9a5de6d35dd3f">&#9670;&#160;</a></span>document()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp; neforce::markdown_builder::document </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取出已累积的文档 </p>
+<dl class="section return"><dt>返回</dt><dd>文档引用，生命周期与 builder 相同 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa2665726fc650d5570f9a5de6d35dd3f">document()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a44b90a804891f7bcd8c80af32e427902">append()</a>, <a class="el" href="#aa2665726fc650d5570f9a5de6d35dd3f">document()</a> , 以及 <a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710">dump()</a>.</p>
+
+</div>
+</div>
+<a id="a97f8e31daa7396e2870916e1a9f2d710" name="a97f8e31daa7396e2870916e1a9f2d710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97f8e31daa7396e2870916e1a9f2d710">&#9670;&#160;</a></span>dump() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::markdown_builder::dump </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1markdown__document.html">markdown_document</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>document</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>序列化文档为 Markdown 文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">document</td><td>文档模型 </td></tr>
+    <tr><td class="paramname">opt</td><td>构建选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Markdown 文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa2665726fc650d5570f9a5de6d35dd3f">document()</a> , 以及 <a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710">dump()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710">dump()</a> , 以及 <a class="el" href="#a039dd0b5ae83b3dbf784b4e593991030">dump()</a>.</p>
+
+</div>
+</div>
+<a id="a039dd0b5ae83b3dbf784b4e593991030" name="a039dd0b5ae83b3dbf784b4e593991030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a039dd0b5ae83b3dbf784b4e593991030">&#9670;&#160;</a></span>dump() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::markdown_builder::dump </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1md__block.html">md_block</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>block</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>序列化单个块级节点为 Markdown 文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">block</td><td>块级节点 </td></tr>
+    <tr><td class="paramname">opt</td><td>构建选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Markdown 文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a97f8e31daa7396e2870916e1a9f2d710">dump()</a>.</p>
+
+</div>
+</div>
+<a id="aafd9ff8828c30c46e5e252c73bef7901" name="aafd9ff8828c30c46e5e252c73bef7901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd9ff8828c30c46e5e252c73bef7901">&#9670;&#160;</a></span>dump_inline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::markdown_builder::dump_inline </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___markdown.html#gabe7ca69fee286db6474acf4d742f96ec">md_inlines</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>inlines</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>序列化行内节点为 Markdown 文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inlines</td><td>行内节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Markdown 文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aafd9ff8828c30c46e5e252c73bef7901">dump_inline()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aafd9ff8828c30c46e5e252c73bef7901">dump_inline()</a>.</p>
+
+</div>
+</div>
+<a id="aed217fabb4bff0b4c928960066a0a2fc" name="aed217fabb4bff0b4c928960066a0a2fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed217fabb4bff0b4c928960066a0a2fc">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::markdown_builder::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否没有累积任何内容 </p>
+<dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
+
+</div>
+</div>
+<a id="acc029ab35ab89b976a06d6ea5dfcb8e1" name="acc029ab35ab89b976a06d6ea5dfcb8e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc029ab35ab89b976a06d6ea5dfcb8e1">&#9670;&#160;</a></span>options()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a> &amp; neforce::markdown_builder::options </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取构建选项 </p>
+<dl class="section return"><dt>返回</dt><dd>构建选项常量引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="markdown__builder_8hpp_source.html">markdown_builder.hpp</a> 第 <a class="el" href="markdown__builder_8hpp_source.html#l00118">118</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="markdown__builder_8hpp_source.html#l00118">options()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="markdown__builder_8hpp_source.html#l00118">options()</a>.</p>
+
+</div>
+</div>
+<a id="a224da71571143f97492b0014d4943d79" name="a224da71571143f97492b0014d4943d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a224da71571143f97492b0014d4943d79">&#9670;&#160;</a></span>reference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::reference </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>label</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>destination</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>title</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加一条链接引用定义 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>标签 </td></tr>
+    <tr><td class="paramname">destination</td><td>目标地址 </td></tr>
+    <tr><td class="paramname">title</td><td>标题 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a224da71571143f97492b0014d4943d79">reference()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a224da71571143f97492b0014d4943d79">reference()</a>.</p>
+
+</div>
+</div>
+<a id="aafed028456752372bb79d8764666a7a9" name="aafed028456752372bb79d8764666a7a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafed028456752372bb79d8764666a7a9">&#9670;&#160;</a></span>set_options()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">markdown_builder &amp; neforce::markdown_builder::set_options </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1markdown__builder_1_1option.html">option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置构建选项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">opt</td><td>构建选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aafed028456752372bb79d8764666a7a9">set_options()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aafed028456752372bb79d8764666a7a9">set_options()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="markdown__builder_8hpp_source.html">markdown_builder.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1markdown__builder.html">markdown_builder</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

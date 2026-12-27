@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: memory_order.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('memory__order_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('memory__order_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -118,35 +139,35 @@ memory_order.hpp 的引用(Include)关系图:</div>
  }</td></tr>
 <tr class="memdesc:ga6c8ae7c1b2f51ad0fc22ca0044bab9f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存顺序  <a href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">更多...</a><br /></td></tr>
 <tr class="memitem:gab929dd7161018c9091d124d0ac6c6ffc" id="r_gab929dd7161018c9091d124d0ac6c6ffc"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">neforce::memory_order_modifier</a> : int64_t { <br />
-&#160;&#160;<a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca509d28f8e83d10baaf4bcd31a54783c6">memory_order_modifier::memory_order_none</a> = 0
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8">memory_order_modifier::memory_order_mask</a> = 0x0000ffff
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca834c94b6d984318439c48a75a9d20fb2">memory_order_modifier::memory_order_modifier_mask</a> = 0xffff0000
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffcadee853427a8a845e55317c88dd81f69c">memory_order_modifier::memory_order_hle_acquire</a> = 0x10000
+&#160;&#160;<a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca509d28f8e83d10baaf4bcd31a54783c6">memory_order_modifier::memory_order_none</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca20cf99181cfd78cead0f8ae1994c17c8">memory_order_modifier::memory_order_mask</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca834c94b6d984318439c48a75a9d20fb2">memory_order_modifier::memory_order_modifier_mask</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffcadee853427a8a845e55317c88dd81f69c">memory_order_modifier::memory_order_hle_acquire</a>
 , <br />
-&#160;&#160;<a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffcae41498315a4b0285e15db4840674f783">memory_order_modifier::memory_order_hle_release</a> = 0x20000
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca1448c9da7f402a82605f5f800a237f72">memory_order_modifier::memory_order_rtm_begin</a> = 0x40000
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca3e3f544148eec2a66642e83388992154">memory_order_modifier::memory_order_rtm_end</a> = 0x80000
-, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca70c8c53d496319cb8f372dd140582345">memory_order_modifier::memory_order_rtm_abort</a> = 0x100000
+&#160;&#160;<a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffcae41498315a4b0285e15db4840674f783">memory_order_modifier::memory_order_hle_release</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca1448c9da7f402a82605f5f800a237f72">memory_order_modifier::memory_order_rtm_begin</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca3e3f544148eec2a66642e83388992154">memory_order_modifier::memory_order_rtm_end</a>
+, <a class="el" href="group___memory_order.html#ggab929dd7161018c9091d124d0ac6c6ffca70c8c53d496319cb8f372dd140582345">memory_order_modifier::memory_order_rtm_abort</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gab929dd7161018c9091d124d0ac6c6ffc"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存顺序修饰符枚举  <a href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">更多...</a><br /></td></tr>
 <tr class="memitem:ga70f7c11acf5775a627a045a3ef2e9bb3" id="r_ga70f7c11acf5775a627a045a3ef2e9bb3"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#ga70f7c11acf5775a627a045a3ef2e9bb3">neforce::rtm_status_flag</a> : uint32_t { <br />
-&#160;&#160;<a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a72008fe62c2b45840fcefcdc46155de7">rtm_status_flag::xabort_explicit</a> = 1 &lt;&lt; 0
-, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3aa1f2c9edd829f3e66c5ffec8c58d0c0f">rtm_status_flag::retry_possible</a> = 1 &lt;&lt; 1
-, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a867fd9305815918f2a46c7a18f25ee76">rtm_status_flag::memory_conflict</a> = 1 &lt;&lt; 2
-, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a0d998bc644f3d7bb85b68137d2bd62c2">rtm_status_flag::buffer_overflow</a> = 1 &lt;&lt; 3
+&#160;&#160;<a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a72008fe62c2b45840fcefcdc46155de7">rtm_status_flag::xabort_explicit</a>
+, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3aa1f2c9edd829f3e66c5ffec8c58d0c0f">rtm_status_flag::retry_possible</a>
+, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a867fd9305815918f2a46c7a18f25ee76">rtm_status_flag::memory_conflict</a>
+, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a0d998bc644f3d7bb85b68137d2bd62c2">rtm_status_flag::buffer_overflow</a>
 , <br />
-&#160;&#160;<a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a7883f5453d7c449a0fff7711f781efc8">rtm_status_flag::debug_hit</a> = 1 &lt;&lt; 4
-, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3afa83625b7855b43a3ae771fd01db298f">rtm_status_flag::nested_abort</a> = 1 &lt;&lt; 5
+&#160;&#160;<a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3a7883f5453d7c449a0fff7711f781efc8">rtm_status_flag::debug_hit</a>
+, <a class="el" href="group___memory_order.html#gga70f7c11acf5775a627a045a3ef2e9bb3afa83625b7855b43a3ae771fd01db298f">rtm_status_flag::nested_abort</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga70f7c11acf5775a627a045a3ef2e9bb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTM事务状态标志位定义  <a href="group___memory_order.html#ga70f7c11acf5775a627a045a3ef2e9bb3">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:gaac2fd6266ced57c7adadbf5a9909af1a" id="r_gaac2fd6266ced57c7adadbf5a9909af1a"><td class="memItemLeft">constexpr <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a>&#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#gaac2fd6266ced57c7adadbf5a9909af1a">neforce::operator|</a> (<a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo, <a class="el" href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">memory_order_modifier</a> <a class="el" href="group___math_functions.html#gab94dbdf460bf3c861b16565e98837f1d">mod</a>) noexcept</td></tr>
+<tr class="memitem:gaac2fd6266ced57c7adadbf5a9909af1a" id="r_gaac2fd6266ced57c7adadbf5a9909af1a"><td class="memItemLeft">constexpr <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a>&#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#gaac2fd6266ced57c7adadbf5a9909af1a">neforce::operator|</a> (<a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo, <a class="el" href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">memory_order_modifier</a> mod) noexcept</td></tr>
 <tr class="memdesc:gaac2fd6266ced57c7adadbf5a9909af1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存顺序与修饰符的或操作符  <br /></td></tr>
-<tr class="memitem:ga3d0b2b44fde876fc12a03a142142dafa" id="r_ga3d0b2b44fde876fc12a03a142142dafa"><td class="memItemLeft">constexpr <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a>&#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#ga3d0b2b44fde876fc12a03a142142dafa">neforce::operator&amp;</a> (<a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo, <a class="el" href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">memory_order_modifier</a> <a class="el" href="group___math_functions.html#gab94dbdf460bf3c861b16565e98837f1d">mod</a>) noexcept</td></tr>
+<tr class="memitem:ga3d0b2b44fde876fc12a03a142142dafa" id="r_ga3d0b2b44fde876fc12a03a142142dafa"><td class="memItemLeft">constexpr <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a>&#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#ga3d0b2b44fde876fc12a03a142142dafa">neforce::operator&amp;</a> (<a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo, <a class="el" href="group___memory_order.html#gab929dd7161018c9091d124d0ac6c6ffc">memory_order_modifier</a> mod) noexcept</td></tr>
 <tr class="memdesc:ga3d0b2b44fde876fc12a03a142142dafa"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存顺序与修饰符的与操作符  <br /></td></tr>
 <tr class="memitem:ga32429d28b076dd15b690263f2d6c29cc" id="r_ga32429d28b076dd15b690263f2d6c29cc"><td class="memItemLeft">constexpr <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a>&#160;</td><td class="memItemRight"><a class="el" href="group___memory_order.html#ga32429d28b076dd15b690263f2d6c29cc">neforce::cmpexch_failure_order</a> (const <a class="el" href="group___memory_order.html#ga6c8ae7c1b2f51ad0fc22ca0044bab9f7">memory_order</a> mo) noexcept</td></tr>
 <tr class="memdesc:ga32429d28b076dd15b690263f2d6c29cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原子比较交换操作失败时的内存顺序  <br /></td></tr>
@@ -156,22 +177,22 @@ memory_order.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 变量</h2></td></tr>
 <tr class="memitem:gaf2fa121cd3849278f261b2c04fdf90a8" id="r_gaf2fa121cd3849278f261b2c04fdf90a8"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_relaxed</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7a81f32be24a2a62fc472cc43edc97e65b">memory_order::relaxed</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_relaxed</b></td></tr>
 <tr class="memdesc:gaf2fa121cd3849278f261b2c04fdf90a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">宽松内存顺序常量 <br /></td></tr>
 <tr class="memitem:ga704329d5e6c677b3bfc060b5c00d94b9" id="r_ga704329d5e6c677b3bfc060b5c00d94b9"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_consume</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7af0ef8c72418989a4bb20243ccb61eeb0">memory_order::consume</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_consume</b></td></tr>
 <tr class="memdesc:ga704329d5e6c677b3bfc060b5c00d94b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据依赖内存顺序常量 <br /></td></tr>
 <tr class="memitem:ga6367df7d3e137e9b30e17740435d1816" id="r_ga6367df7d3e137e9b30e17740435d1816"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_acquire</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7a86a4fa105ff51b8c3be84734797d8144">memory_order::acquire</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_acquire</b></td></tr>
 <tr class="memdesc:ga6367df7d3e137e9b30e17740435d1816"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取内存顺序常量 <br /></td></tr>
 <tr class="memitem:ga0ecbdbbd5ddbe9eda2820b9cea4826fc" id="r_ga0ecbdbbd5ddbe9eda2820b9cea4826fc"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_release</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7a123fead50246387983ee340507115ef4">memory_order::release</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_release</b></td></tr>
 <tr class="memdesc:ga0ecbdbbd5ddbe9eda2820b9cea4826fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放内存顺序常量 <br /></td></tr>
 <tr class="memitem:ga5a6b1c9c84d82e43a71b7c218f656883" id="r_ga5a6b1c9c84d82e43a71b7c218f656883"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_acq_rel</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7af3e0f4fa6020c4a1b19d21f32f42020c">memory_order::acq_rel</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_acq_rel</b></td></tr>
 <tr class="memdesc:ga5a6b1c9c84d82e43a71b7c218f656883"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取-释放内存顺序常量 <br /></td></tr>
 <tr class="memitem:ga0f58a89872a7e9d14332b2722c26f037" id="r_ga0f58a89872a7e9d14332b2722c26f037"><td class="memItemLeft">
-constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_seq_cst</b> = <a class="el" href="group___memory_order.html#gga6c8ae7c1b2f51ad0fc22ca0044bab9f7a14cede869a7aee57588ab47066432604">memory_order::seq_cst</a></td></tr>
+constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_seq_cst</b></td></tr>
 <tr class="memdesc:ga0f58a89872a7e9d14332b2722c26f037"><td class="mdescLeft">&#160;</td><td class="mdescRight">顺序一致性内存顺序常量 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -192,8 +213,8 @@ constexpr auto&#160;</td><td class="memItemRight"><b>neforce::memory_order_seq_c
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="memory__order_8hpp.html">memory_order.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>atomic</b></li><li class="navelem"><a href="memory__order_8hpp.html">memory_order.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

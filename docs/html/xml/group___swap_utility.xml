@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___swap_utility" kind="group">
     <compoundname>SwapUtility</compoundname>
     <title>交换性工具</title>
@@ -23,7 +23,6 @@
         <argsstring></argsstring>
         <name>is_swappable_v</name>
         <qualifiedname>neforce::is_swappable_v</qualifiedname>
-        <initializer>= is_swappable&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_swappable的便捷变量模板 </para>
         </briefdescription>
@@ -44,7 +43,6 @@
         <argsstring></argsstring>
         <name>is_nothrow_swappable_v</name>
         <qualifiedname>neforce::is_nothrow_swappable_v</qualifiedname>
-        <initializer>= is_nothrow_swappable&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_nothrow_swappable的便捷变量模板 </para>
         </briefdescription>
@@ -53,36 +51,37 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="3967" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="3967" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1list_1a1689a7e8ebd085100876080997ce1736" compoundref="list_8hpp" startline="357" endline="360">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::list</referencedby>
-        <referencedby refid="classneforce_1_1list_1a9dd56edd6208b374e59b99a2f19551db" compoundref="list_8hpp" startline="367" endline="375">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::operator=</referencedby>
-        <referencedby refid="classneforce_1_1set_1aef95b7884425c9d775d4fb943cbc553f" compoundref="container_2set_8hpp" startline="110" endline="114">neforce::set&lt; Key, Compare, Alloc &gt;::operator=</referencedby>
-        <referencedby refid="classneforce_1_1sparse__set_1a88e6787954da0cb73fa1798dc8ca49d1" compoundref="sparse__set_8hpp" startline="113" endline="117">neforce::sparse_set&lt; Key, Compare, Alloc &gt;::operator=</referencedby>
-        <referencedby refid="classneforce_1_1vector_1a7d6c41fc98179ef1c1eb5be036429c61" compoundref="vector_8hpp" startline="506" endline="515">neforce::vector&lt; Value, Alloc &gt;::operator=</referencedby>
-        <referencedby refid="classneforce_1_1array_1a2887bdae8bc7a5dd2de245a2738075a7" compoundref="array_8hpp" startline="390" endline="390">neforce::array&lt; byte_t, MAC_LEN &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1deque_1a279bec3a63647a862f03546d6aacca17" compoundref="deque_8hpp" startline="1112" endline="1123">neforce::deque&lt; T, Alloc, BufSize &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1flat__hashtable_1a00a3db58f371df27d2b91c99cccef3f7" compoundref="flat__hashtable_8hpp" startline="1164" endline="1174">neforce::flat_hashtable&lt; pair&lt; Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; Key, T &gt; &gt;, EqualKey, Alloc &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a79afef59c8b0728800d07cdb937001c4" compoundref="hashtable_8hpp" startline="1079" endline="1090">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1list_1aa24fc48ab5c7269567f0f59af658c5b6" compoundref="list_8hpp" startline="463" endline="471">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1rb__tree_1af0600a71ccf71287a088e408c4e15c5f" compoundref="rb__tree_8hpp" startline="1153" endline="1163">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1sparse__set_1a88e6787954da0cb73fa1798dc8ca49d1" compoundref="sparse__set_8hpp" startline="113" endline="119">neforce::sparse_set&lt; Key, Compare, Alloc &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1vector_1a7864b8874964d8346a8470c673b91e9f" compoundref="vector_8hpp" startline="657" endline="668">neforce::vector&lt; link_type, bucket_allocator &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1array_1a2887bdae8bc7a5dd2de245a2738075a7" compoundref="array_8hpp" startline="392" endline="392">neforce::array&lt; byte_t, 32 &gt;::swap</referencedby>
         <referencedby refid="structneforce_1_1compressed__pair_1a7b23cbddee5c09cbe8e9b343e8313886" compoundref="compressed__pair_8hpp" startline="136" endline="136">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1deque_1a077989e7eb2888c738b2d4169af55094" compoundref="deque_8hpp" startline="1411" endline="1420">neforce::deque&lt; T, Alloc, BufSize &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1flat__unordered__map_1aaef7a038284b7e5f922eb44d5dd6f38e" compoundref="flat__unordered__map_8hpp" startline="511" endline="511">neforce::flat_unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1flat__unordered__multimap_1ade94fb517eea978d8afcdc86be72ef10" compoundref="flat__unordered__multimap_8hpp" startline="470" endline="470">neforce::flat_unordered_multimap&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1flat__unordered__multiset_1aa1939af9634c93a2ce1c3340580a0113" compoundref="flat__unordered__multiset_8hpp" startline="465" endline="465">neforce::flat_unordered_multiset&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1flat__unordered__set_1a50fffb987d7cbd066a864d03527c1d8a" compoundref="flat__unordered__set_8hpp" startline="463" endline="463">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1hashtable_1a6ad7b84bc8808117c1d3ca458c88a835" compoundref="hashtable_8hpp" startline="1551" endline="1562">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1list_1afc01e1bd6f9388aa8e505b2131b9566a" compoundref="list_8hpp" startline="792" endline="795">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1multimap_1a713cdb8d784d525326b222ad2751d329" compoundref="multimap_8hpp" startline="463" endline="463">neforce::multimap&lt; Key, T, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1multiset_1abedff08e694afe8c3407a9a46c79340d" compoundref="multiset_8hpp" startline="433" endline="433">neforce::multiset&lt; Key, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1optional_1ae41c15b0fd33450d99fbb9a3a1194953" compoundref="optional_8hpp" startline="793" endline="807">neforce::optional&lt; T &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1priority__queue_1a1c9cdc2231829ad13cb08086141ec4d6" compoundref="priority__queue_8hpp" startline="240" endline="242">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1queue_1a7fe4948e89791f0fb8d9c019c7de54d1" compoundref="queue_8hpp" startline="189" endline="189">neforce::queue&lt; T, Sequence &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1rb__tree_1a63c93c9783f9d88aafd77dd7ca90f378" compoundref="rb__tree_8hpp" startline="1560" endline="1566">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1sparse__multimap_1ab1a04f8f055abd5a5b54309fb6e32c19" compoundref="sparse__multimap_8hpp" startline="483" endline="483">neforce::sparse_multimap&lt; Key, T, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1sparse__multiset_1a450e55e6da64ac99c4df20f9a9a4de00" compoundref="sparse__multiset_8hpp" startline="453" endline="453">neforce::sparse_multiset&lt; Key, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1sparse__vector_1afba65bf6a2ddac79c9d6ad1194defc50" compoundref="sparse__vector_8hpp" startline="801" endline="806">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="stack_8hpp" startline="134" endline="134">neforce::stack&lt; T, Sequence &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1unordered__map_1a4955e038ff9270daf22c76c511a810c9" compoundref="unordered__map_8hpp" startline="504" endline="504">neforce::unordered_map&lt; string, any &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1unordered__multimap_1a94b634db96200e088d494dffcc623ef4" compoundref="unordered__multimap_8hpp" startline="462" endline="462">neforce::unordered_multimap&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1unordered__multiset_1a9a56bd3c75790ccb387cb2e56a4aab97" compoundref="unordered__multiset_8hpp" startline="413" endline="413">neforce::unordered_multiset&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1unordered__set_1a7ef2a01a1335dc4347a24e4de58a5b2b" compoundref="unordered__set_8hpp" startline="443" endline="443">neforce::unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1vector_1a34029f65d5a10d1af2d644850cc911a1" compoundref="vector_8hpp" startline="1193" endline="1201">neforce::vector&lt; Value, Alloc &gt;::swap</referencedby>
-        <referencedby refid="classneforce_1_1vector_1a74cd96d939fb82c7e3a7ec994df9e757" compoundref="vector_8hpp" startline="496" endline="498">neforce::vector&lt; Value, Alloc &gt;::vector</referencedby>
+        <referencedby refid="classneforce_1_1deque_1aa20bc7ca7d8b066a7c7f0b1116b26771" compoundref="deque_8hpp" startline="1735" endline="1741">neforce::deque&lt; T, Alloc, BufSize &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1flat__unordered__map_1aaef7a038284b7e5f922eb44d5dd6f38e" compoundref="flat__unordered__map_8hpp" startline="667" endline="667">neforce::flat_unordered_map&lt; void *, stacktrace &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1flat__unordered__multimap_1ade94fb517eea978d8afcdc86be72ef10" compoundref="flat__unordered__multimap_8hpp" startline="626" endline="626">neforce::flat_unordered_multimap&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1flat__unordered__multiset_1aa1939af9634c93a2ce1c3340580a0113" compoundref="flat__unordered__multiset_8hpp" startline="621" endline="621">neforce::flat_unordered_multiset&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1flat__unordered__set_1a50fffb987d7cbd066a864d03527c1d8a" compoundref="flat__unordered__set_8hpp" startline="619" endline="619">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a10c908fbb8151b735b1055b6eaaba09a" compoundref="hashtable_8hpp" startline="1730" endline="1737">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1list_1a0080da61f40fbe9354770201a904a155" compoundref="list_8hpp" startline="1011" endline="1016">neforce::list&lt; pair&lt; Key, Value &gt; &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1multimap_1a713cdb8d784d525326b222ad2751d329" compoundref="multimap_8hpp" startline="544" endline="544">neforce::multimap&lt; Key, T, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1multiset_1abedff08e694afe8c3407a9a46c79340d" compoundref="multiset_8hpp" startline="514" endline="514">neforce::multiset&lt; Key, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1optional_1ae41c15b0fd33450d99fbb9a3a1194953" compoundref="optional_8hpp" startline="792" endline="806">neforce::optional&lt; T &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1priority__queue_1af5358938f33b4babd492d78649cf2abf" compoundref="priority__queue_8hpp" startline="266" endline="271">neforce::priority_queue&lt; T, Sequence, Compare &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1queue_1a7fe4948e89791f0fb8d9c019c7de54d1" compoundref="queue_8hpp" startline="209" endline="209">neforce::queue&lt; T, Sequence &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1rb__tree_1a644e4d90c4416f53eae60f5b9669b0ff" compoundref="rb__tree_8hpp" startline="1810" endline="1816">neforce::rb_tree&lt; Key, pair&lt; const Key, T &gt;, select1st&lt; pair&lt; const Key, T &gt; &gt;, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1sparse__multimap_1ab1a04f8f055abd5a5b54309fb6e32c19" compoundref="sparse__multimap_8hpp" startline="564" endline="564">neforce::sparse_multimap&lt; Key, T, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1sparse__multiset_1a450e55e6da64ac99c4df20f9a9a4de00" compoundref="sparse__multiset_8hpp" startline="534" endline="534">neforce::sparse_multiset&lt; Key, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1afba65bf6a2ddac79c9d6ad1194defc50" compoundref="sparse__vector_8hpp" startline="871" endline="877">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1stack_1a6bc7a7bac8729840549d206c6cc1892a" compoundref="container_2stack_8hpp" startline="156" endline="161">neforce::stack&lt; T, Sequence &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1unordered__map_1a4955e038ff9270daf22c76c511a810c9" compoundref="unordered__map_8hpp" startline="658" endline="658">neforce::unordered_map&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1unordered__multimap_1a94b634db96200e088d494dffcc623ef4" compoundref="unordered__multimap_8hpp" startline="617" endline="617">neforce::unordered_multimap&lt; Key, T, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1unordered__multiset_1a9a56bd3c75790ccb387cb2e56a4aab97" compoundref="unordered__multiset_8hpp" startline="591" endline="591">neforce::unordered_multiset&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1unordered__set_1a7ef2a01a1335dc4347a24e4de58a5b2b" compoundref="unordered__set_8hpp" startline="620" endline="620">neforce::unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;::swap</referencedby>
+        <referencedby refid="classneforce_1_1vector_1ae5bddd4d1bdbbbfd3f0e2627128b87b1" compoundref="vector_8hpp" startline="1559" endline="1565">neforce::vector&lt; link_type, bucket_allocator &gt;::swap</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___swap_utility_1gab32e484a2d5fe6f972af5e524832bd83" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -95,7 +94,6 @@
         <argsstring></argsstring>
         <name>is_trivially_swappable_v</name>
         <qualifiedname>neforce::is_trivially_swappable_v</qualifiedname>
-        <initializer>= is_trivially_swappable&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_trivially_swappable的便捷变量模板 </para>
         </briefdescription>
@@ -163,7 +161,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="3851" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" declline="3851" declcolumn="1"/>
         <references refid="group___type_special_member_function_checks_1ga4e478e886bb3f1dba6b5b2033f6b4702" compoundref="type__traits_8hpp" startline="2923">neforce::is_nothrow_move_assignable_v</references>
         <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
-        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="582" endline="584">neforce::swap</references>
+        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="585" endline="587">neforce::swap</references>
       </memberdef>
       <memberdef kind="function" id="group___swap_utility_1gadc7861e1c6a1837f0ada0e85966d9b20" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_swappable&lt; T &gt;::value" virt="non-virtual">
         <templateparamlist>
@@ -234,7 +232,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="3861" column="24" declfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" declline="3861" declcolumn="24"/>
-        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="582" endline="584">neforce::swap</references>
+        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="585" endline="587">neforce::swap</references>
         <references refid="structneforce_1_1integral__constant_1a5fb6f7e2680d2dcc85a47a2cf067dbad" compoundref="type__traits_8hpp" startline="37">neforce::integral_constant&lt; bool, Value &gt;::value</references>
       </memberdef>
       <memberdef kind="function" id="group___swap_utility_1ga71b9da583fb3cb5d5f79ff8cfc663540" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -251,13 +249,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="3867" column="6" declfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" declline="3867" declcolumn="6"/>
-        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="582" endline="584">neforce::swap</references>
-        <referencedby refid="classneforce_1_1date_1a990cb2591f0c9a520ad06ea1cbc739da" compoundref="datetime_8hpp" startline="440" endline="444">neforce::date::swap</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a787493e6fc0ff3e71a9fe92f520db5fb" compoundref="datetime_8hpp" startline="1447" endline="1452">neforce::datetime::swap</referencedby>
-        <referencedby refid="classneforce_1_1time_1a6d10427de8d1d62c2a839eb39dadea73" compoundref="datetime_8hpp" startline="715" endline="719">neforce::time::swap</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a1d416c8ca2e8661eda83972d66e25411" compoundref="datetime_8hpp" startline="1402" endline="1410">neforce::datetime::try_parse_ISO8601</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1a4aa5808c1717a46e58c821a9901219ad" compoundref="datetime_8hpp" startline="1360" endline="1368">neforce::datetime::try_parse_RFC1123</referencedby>
-        <referencedby refid="classneforce_1_1datetime_1aa7a5b0028943b8b82d1ead1beb7b6f3c" compoundref="datetime_8hpp" startline="1281" endline="1289">neforce::datetime::try_parse_RFC3339</referencedby>
+        <references refid="group___unique_pointer_1ga12d4a1c5b3027501a31634bd874b515c" compoundref="unique__ptr_8hpp" startline="585" endline="587">neforce::swap</references>
       </memberdef>
       <memberdef kind="function" id="group___swap_utility_1ga547bf8c038c69a1c8d0d83a5c7c3410c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" noexceptexpression="is_nothrow_move_constructible_v&lt; T &gt; &amp;&amp;is_nothrow_assignable_v&lt; T &amp;, U &gt;" virt="non-virtual">
         <templateparamlist>
@@ -331,11 +323,6 @@
         <references refid="group___type_special_member_function_checks_1ga67e9f187eb2f58f528b18833dc75a7f8" compoundref="type__traits_8hpp" startline="2886">neforce::is_nothrow_assignable_v</references>
         <references refid="group___type_special_member_function_checks_1gae20ac6ad74f8179d6959c23cbda15965" compoundref="type__traits_8hpp" startline="2862">neforce::is_nothrow_move_constructible_v</references>
         <referencedby refid="group___swap_utility_1ga547bf8c038c69a1c8d0d83a5c7c3410c">neforce::exchange</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1aaca57193c45ba69bdda1453ff6c6e1c2" compoundref="virtual__thread_8hpp" startline="708" endline="725">neforce::virtual_thread_task&lt; T &gt;::operator=</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a17524588bdde154bebfe9016e53dadb2" compoundref="virtual__thread_8hpp" startline="422" endline="439">neforce::virtual_thread_task&lt; void &gt;::operator=</referencedby>
-        <referencedby refid="classneforce_1_1socket__base_1a32f1e147a349925c32839fa1ce3b8fdc" compoundref="socket__base_8hpp" startline="417" endline="417">neforce::socket_base::release</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_1aab811398b9e4f1e1e4012aefc52f2a48" compoundref="virtual__thread_8hpp" startline="701" endline="703">neforce::virtual_thread_task&lt; T &gt;::virtual_thread_task</referencedby>
-        <referencedby refid="structneforce_1_1virtual__thread__task_3_01void_01_4_1a2b7d6ba0722d45f15d04b36d1fd88103" compoundref="virtual__thread_8hpp" startline="415" endline="417">neforce::virtual_thread_task&lt; void &gt;::virtual_thread_task</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

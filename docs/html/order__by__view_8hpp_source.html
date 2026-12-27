@@ -1,0 +1,364 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: order_by_view.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('order__by__view_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">order_by_view.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="order__by__view_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ITERATOR_RANGES_ORDER_BY_VIEW_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ITERATOR_RANGES_ORDER_BY_VIEW_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="sort_8hpp.html">NeForce/core/algorithm/sort.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="functor_8hpp.html">NeForce/core/functional/functor.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="core_8hpp.html">NeForce/core/iterator/ranges/core.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_RANGES__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Cmp&gt;</div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1descending__order.html">   28</a></span><span class="keyword">struct </span><a class="code hl_function" href="structneforce_1_1ranges_1_1descending__order.html#a56e246b9d61999db7355eb5cf6d3a634">descending_order</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1descending__order.html#a9e828bb7bef9d956ddd796b269a1bde4">   29</a></span>    Cmp <a class="code hl_variable" href="structneforce_1_1ranges_1_1descending__order.html#a9e828bb7bef9d956ddd796b269a1bde4">cmp</a>; </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1descending__order.html#a56e246b9d61999db7355eb5cf6d3a634">   35</a></span>    <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="structneforce_1_1ranges_1_1descending__order.html#a56e246b9d61999db7355eb5cf6d3a634">descending_order</a>(Cmp comparator) :</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_variable" href="structneforce_1_1ranges_1_1descending__order.html#a9e828bb7bef9d956ddd796b269a1bde4">cmp</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(comparator)) {}</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1descending__order.html#a32adcaabe01cfe7e0a82887d59154833">   47</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ranges_1_1descending__order.html#a32adcaabe01cfe7e0a82887d59154833">operator()</a>(<span class="keyword">const</span> T&amp; lhs, <span class="keyword">const</span> U&amp; rhs)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ranges_1_1descending__order.html#a9e828bb7bef9d956ddd796b269a1bde4">cmp</a>(rhs, lhs);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keyword">template</span> &lt;View V, <span class="keyword">typename</span> Key, <span class="keyword">typename</span> Cmp&gt;</div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html">   61</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#adb7c4781e200ec07caf59bbe66e64274">order_by_view</a> : <span class="keyword">public</span> <a class="code hl_struct" href="structneforce_1_1ranges_1_1view__base.html">view_base</a>&lt;order_by_view&lt;V, Key, Cmp&gt;&gt; {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a5b6f7f728e54ca0e81d7a9c199148f8d">   63</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a5b6f7f728e54ca0e81d7a9c199148f8d">base_iterator</a> = <span class="keyword">decltype</span>(_NEFORCE <a class="code hl_function" href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">declval&lt;remove_const_t&lt;V&gt;</a>&amp;&gt;().begin()); </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#afecdaa1e7d02605858059ee6fd5e99ef">   64</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#afecdaa1e7d02605858059ee6fd5e99ef">value_type</a> = <a class="code hl_typedef" href="group___iterator_traits.html#gadebbdd6357946ad5a66768c738e48cd2">iter_value_t&lt;base_iterator&gt;</a>;                                 </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#aecb22e03c8bfb67242489694604d0ca9">   65</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#aecb22e03c8bfb67242489694604d0ca9">key_function_type</a> = Key;                          </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a1ce43ae7242eeec05362e60c6c2a1315">   66</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a1ce43ae7242eeec05362e60c6c2a1315">compare_type</a> = Cmp;                               </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">   67</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">iterator</a> = <span class="keyword">typename</span> <a class="code hl_typedef" href="classneforce_1_1vector.html#a42d229bcbbffe458ca6a0711ea7c5550">vector&lt;value_type&gt;::iterator</a>; </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#ab0d59d308060e93b259728794551eb5e">   68</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#ab0d59d308060e93b259728794551eb5e">const_iterator</a> = <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">iterator</a>;                        </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a71bf4d8286483ca5ccc96fd13dfc5ae9">   69</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a71bf4d8286483ca5ccc96fd13dfc5ae9">sentinel</a> = <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">iterator</a>;                              </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a981a6b246913a90b80a68e5c3fce0ed2">   70</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a981a6b246913a90b80a68e5c3fce0ed2">const_sentinel</a> = <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">iterator</a>;                        </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    V base_;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    Key key_;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    Cmp cmp_;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;value_type&gt;</a> buffer_;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">mutable</span> <span class="keywordtype">bool</span> built_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> ensure()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">if</span> (built_) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        buffer_.<a class="code hl_function" href="classneforce_1_1vector.html#ac7d0ceb24491b666e63dc8ef970eed26">clear</a>();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">auto</span>&amp; self = <span class="keyword">const_cast&lt;</span><a class="code hl_typedef" href="group___remove_qualifiers.html#gadd1089c72d20cd28c493bf637f0bfc68">remove_const_t&lt;V&gt;</a>&amp;<span class="keyword">&gt;</span>(base_);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp;&amp; element: self) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            buffer_.push_back(element);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        _NEFORCE <a class="code hl_function" href="group___sort_algorithms.html#gaac38a2038e8508eba8e2949ccbb77227">merge_sort</a>(buffer_.begin(), buffer_.end(), [<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#afecdaa1e7d02605858059ee6fd5e99ef">value_type</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#afecdaa1e7d02605858059ee6fd5e99ef">value_type</a>&amp; rhs) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            return cmp_(key_(lhs), key_(rhs));</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        });</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        built_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#adb7c4781e200ec07caf59bbe66e64274">   98</a></span>    <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#adb7c4781e200ec07caf59bbe66e64274">order_by_view</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a3c586491b958faed813a4a31fc618ccd">  106</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#a3c586491b958faed813a4a31fc618ccd">order_by_view</a>(V <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#af4c62e98a30ca359f3e3b712dcb5a4ec">base</a>, Key key, Cmp cmp) :</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    base_(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(<a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#af4c62e98a30ca359f3e3b712dcb5a4ec">base</a>)),</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    key_(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(key)),</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    cmp_(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(cmp)) {}</div>
+</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#af40b68294fcdda37014f80f89f7e7d7a">  115</a></span>    <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">iterator</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#af40b68294fcdda37014f80f89f7e7d7a">begin</a>() {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        ensure();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> buffer_.begin();</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="foldopen" id="foldopen00124" data-start="{" data-end="}">
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#abe74e638290a371807145c22e8fa6a92">  124</a></span>    <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a71bf4d8286483ca5ccc96fd13dfc5ae9">sentinel</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#abe74e638290a371807145c22e8fa6a92">end</a>() {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        ensure();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span> buffer_.end();</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="foldopen" id="foldopen00133" data-start="{" data-end="}">
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a22686d5badf2405bf5ac13d03f5e48b6">  133</a></span>    <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#ab0d59d308060e93b259728794551eb5e">const_iterator</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#a22686d5badf2405bf5ac13d03f5e48b6">begin</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        ensure();</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">return</span> buffer_.begin();</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
+</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#affa48bfb4e75f8ac1cd8ad84aa5cc933">  142</a></span>    <a class="code hl_typedef" href="classneforce_1_1ranges_1_1order__by__view.html#a981a6b246913a90b80a68e5c3fce0ed2">const_sentinel</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#affa48bfb4e75f8ac1cd8ad84aa5cc933">end</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        ensure();</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordflow">return</span> buffer_.end();</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
+</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="foldopen" id="foldopen00151" data-start="{" data-end="}">
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a4af3245158b641572caebdef179cf588">  151</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#a4af3245158b641572caebdef179cf588">size</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        ensure();</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">return</span> buffer_.size();</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    }</div>
+</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#aa523a494c3a590f5ee05cf8ea70f9bdc">  160</a></span>    NEFORCE_NODISCARD <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#aa523a494c3a590f5ee05cf8ea70f9bdc">size_hint</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#a4af3245158b641572caebdef179cf588">size</a>(); }</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#a8de29107d89da9c122c331d32d6fe551">  166</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">const</span> Key&amp; <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#a8de29107d89da9c122c331d32d6fe551">key_function</a>() const noexcept { <span class="keywordflow">return</span> key_; }</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#ab7957411d77a588cafc6b4f130c4b719">  172</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">const</span> Cmp&amp; <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#ab7957411d77a588cafc6b4f130c4b719">comparator</a>() const noexcept { <span class="keywordflow">return</span> cmp_; }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#af4c62e98a30ca359f3e3b712dcb5a4ec">  178</a></span>    <span class="keyword">constexpr</span> V <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#af4c62e98a30ca359f3e3b712dcb5a4ec">base</a>() const&amp;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        requires <a class="code hl_concept" href="conceptneforce_1_1copy__constructible.html">copy_constructible</a>&lt;V&gt;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">return</span> base_;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
+</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1order__by__view.html#aa271dd0aa866159579c65d6e904083bc">  188</a></span>    <span class="keyword">constexpr</span> V <a class="code hl_function" href="classneforce_1_1ranges_1_1order__by__view.html#aa271dd0aa866159579c65d6e904083bc">base</a>() &amp;&amp; { <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(base_); }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>};</div>
+</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> First, <span class="keyword">typename</span> Second&gt;</div>
+<div class="foldopen" id="foldopen00200" data-start="{" data-end="};">
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1composite__key.html">  200</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1ranges_1_1composite__key.html">composite_key</a> {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1composite__key.html#a099bbe1f771593c459660e14c42ff0f8">  201</a></span>    First <a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a099bbe1f771593c459660e14c42ff0f8">first</a>;   </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1composite__key.html#a7f69de4d16d9ecebcc4564e92efdf684">  202</a></span>    Second <a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a7f69de4d16d9ecebcc4564e92efdf684">second</a>; </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00211" data-start="{" data-end="}">
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1composite__key.html#a0645b21c3244fa998fcedd28008854db">  211</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="structneforce_1_1ranges_1_1composite__key.html#a0645b21c3244fa998fcedd28008854db">operator()</a>(<span class="keyword">const</span> T&amp; value)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="structneforce_1_1pair.html">pair</a>&lt;<a class="code hl_typedef" href="group___remove_qualifiers.html#ga878454a8799ed6276098016ab4bd5975">remove_cvref_t</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a099bbe1f771593c459660e14c42ff0f8">first</a>(value))&gt;, <a class="code hl_typedef" href="group___remove_qualifiers.html#ga878454a8799ed6276098016ab4bd5975">remove_cvref_t</a>&lt;<span class="keyword">decltype</span>(<a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a7f69de4d16d9ecebcc4564e92efdf684">second</a>(value))&gt;&gt;{<a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a099bbe1f771593c459660e14c42ff0f8">first</a>(value),</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>                                                                                                     <a class="code hl_variable" href="structneforce_1_1ranges_1_1composite__key.html#a7f69de4d16d9ecebcc4564e92efdf684">second</a>(value)};</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    }</div>
+</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>};</div>
+</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> FirstCmp, <span class="keyword">typename</span> SecondCmp&gt;</div>
+<div class="foldopen" id="foldopen00227" data-start="{" data-end="};">
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1pair__compare.html">  227</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1ranges_1_1pair__compare.html">pair_compare</a> {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1pair__compare.html#a8594807a9b5c9ed7ee4b09bb806723f9">  228</a></span>    FirstCmp <a class="code hl_variable" href="structneforce_1_1ranges_1_1pair__compare.html#a8594807a9b5c9ed7ee4b09bb806723f9">first</a>;   </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1pair__compare.html#a27c93211c085d78cca65ed3a02287206">  229</a></span>    SecondCmp <a class="code hl_variable" href="structneforce_1_1ranges_1_1pair__compare.html#a27c93211c085d78cca65ed3a02287206">second</a>; </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;</div>
+<div class="foldopen" id="foldopen00240" data-start="{" data-end="}">
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1pair__compare.html#a6973baa317f7e66fb9ceffbcf8004fbc">  240</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1ranges_1_1pair__compare.html#a6973baa317f7e66fb9ceffbcf8004fbc">operator()</a>(<span class="keyword">const</span> T&amp; lhs, <span class="keyword">const</span> U&amp; rhs)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="structneforce_1_1ranges_1_1pair__compare.html#a8594807a9b5c9ed7ee4b09bb806723f9">first</a>(lhs.first, rhs.first)) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        }</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="structneforce_1_1ranges_1_1pair__compare.html#a8594807a9b5c9ed7ee4b09bb806723f9">first</a>(rhs.first, lhs.first)) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ranges_1_1pair__compare.html#a27c93211c085d78cca65ed3a02287206">second</a>(lhs.second, rhs.second);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
+</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>};</div>
+</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1is__order__by__view.html">  258</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1ranges_1_1is__order__by__view.html">is_order_by_view</a> : <a class="code hl_typedef" href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">false_type</a> {};</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span><span class="keyword">template</span> &lt;View V, <span class="keyword">typename</span> Key, <span class="keyword">typename</span> Cmp&gt;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno"><a class="line" href="structneforce_1_1ranges_1_1is__order__by__view_3_01order__by__view_3_01_v_00_01_key_00_01_cmp_01_4_01_4.html">  267</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1ranges_1_1is__order__by__view.html">is_order_by_view</a>&lt;<a class="code hl_class" href="classneforce_1_1ranges_1_1order__by__view.html">order_by_view</a>&lt;V, Key, Cmp&gt;&gt; : <a class="code hl_typedef" href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">true_type</a> {};</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="group___range_views.html#gaf3a4c7fa4552dee5f888d00d67b43fd8">  274</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="group___range_views.html#gaf3a4c7fa4552dee5f888d00d67b43fd8">is_order_by_view_v</a> = <a class="code hl_struct" href="structneforce_1_1ranges_1_1is__order__by__view.html">is_order_by_view&lt;remove_cvref_t&lt;T&gt;</a>&gt;::value;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> <span class="comment">// RangeViews</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>NEFORCE_END_RANGES__</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ITERATOR_RANGES_ORDER_BY_VIEW_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html">neforce::ranges::order_by_view</a></div><div class="ttdoc">按键排序的视图</div><div class="ttdef"><b>定义</b> <a href="#l00061">order_by_view.hpp:61</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a1ce43ae7242eeec05362e60c6c2a1315"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a1ce43ae7242eeec05362e60c6c2a1315">neforce::ranges::order_by_view::compare_type</a></div><div class="ttdeci">Cmp compare_type</div><div class="ttdoc">键比较器类型，供 then_by 组合多级排序使用</div><div class="ttdef"><b>定义</b> <a href="#l00066">order_by_view.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a22686d5badf2405bf5ac13d03f5e48b6"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a22686d5badf2405bf5ac13d03f5e48b6">neforce::ranges::order_by_view::begin</a></div><div class="ttdeci">const_iterator begin() const</div><div class="ttdoc">获取起始常量迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00133">order_by_view.hpp:133</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a253548cc1756e1c1198e45381298fe73"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a253548cc1756e1c1198e45381298fe73">neforce::ranges::order_by_view::iterator</a></div><div class="ttdeci">typename vector&lt; value_type &gt;::iterator iterator</div><div class="ttdoc">迭代器类型</div><div class="ttdef"><b>定义</b> <a href="#l00067">order_by_view.hpp:67</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a3c586491b958faed813a4a31fc618ccd"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a3c586491b958faed813a4a31fc618ccd">neforce::ranges::order_by_view::order_by_view</a></div><div class="ttdeci">constexpr order_by_view(V base, Key key, Cmp cmp)</div><div class="ttdoc">构造排序视图</div><div class="ttdef"><b>定义</b> <a href="#l00106">order_by_view.hpp:106</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a4af3245158b641572caebdef179cf588"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a4af3245158b641572caebdef179cf588">neforce::ranges::order_by_view::size</a></div><div class="ttdeci">size_t size() const</div><div class="ttdoc">获取元素个数</div><div class="ttdef"><b>定义</b> <a href="#l00151">order_by_view.hpp:151</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a5b6f7f728e54ca0e81d7a9c199148f8d"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a5b6f7f728e54ca0e81d7a9c199148f8d">neforce::ranges::order_by_view::base_iterator</a></div><div class="ttdeci">decltype(_NEFORCE declval&lt; remove_const_t&lt; V &gt; &amp; &gt;().begin()) base_iterator</div><div class="ttdoc">底层迭代器类型</div><div class="ttdef"><b>定义</b> <a href="#l00063">order_by_view.hpp:63</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a71bf4d8286483ca5ccc96fd13dfc5ae9"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a71bf4d8286483ca5ccc96fd13dfc5ae9">neforce::ranges::order_by_view::sentinel</a></div><div class="ttdeci">iterator sentinel</div><div class="ttdoc">哨兵类型</div><div class="ttdef"><b>定义</b> <a href="#l00069">order_by_view.hpp:69</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a8de29107d89da9c122c331d32d6fe551"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a8de29107d89da9c122c331d32d6fe551">neforce::ranges::order_by_view::key_function</a></div><div class="ttdeci">constexpr const Key &amp; key_function() const noexcept</div><div class="ttdoc">获取键函数</div><div class="ttdef"><b>定义</b> <a href="#l00166">order_by_view.hpp:166</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_a981a6b246913a90b80a68e5c3fce0ed2"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#a981a6b246913a90b80a68e5c3fce0ed2">neforce::ranges::order_by_view::const_sentinel</a></div><div class="ttdeci">iterator const_sentinel</div><div class="ttdoc">常量哨兵类型</div><div class="ttdef"><b>定义</b> <a href="#l00070">order_by_view.hpp:70</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_aa271dd0aa866159579c65d6e904083bc"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#aa271dd0aa866159579c65d6e904083bc">neforce::ranges::order_by_view::base</a></div><div class="ttdeci">constexpr V base() &amp;&amp;</div><div class="ttdoc">获取底层视图</div><div class="ttdef"><b>定义</b> <a href="#l00188">order_by_view.hpp:188</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_aa523a494c3a590f5ee05cf8ea70f9bdc"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#aa523a494c3a590f5ee05cf8ea70f9bdc">neforce::ranges::order_by_view::size_hint</a></div><div class="ttdeci">size_t size_hint() const</div><div class="ttdoc">获取元素个数</div><div class="ttdef"><b>定义</b> <a href="#l00160">order_by_view.hpp:160</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_ab0d59d308060e93b259728794551eb5e"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#ab0d59d308060e93b259728794551eb5e">neforce::ranges::order_by_view::const_iterator</a></div><div class="ttdeci">iterator const_iterator</div><div class="ttdoc">常量迭代器类型，与 iterator 相同</div><div class="ttdef"><b>定义</b> <a href="#l00068">order_by_view.hpp:68</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_ab7957411d77a588cafc6b4f130c4b719"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#ab7957411d77a588cafc6b4f130c4b719">neforce::ranges::order_by_view::comparator</a></div><div class="ttdeci">constexpr const Cmp &amp; comparator() const noexcept</div><div class="ttdoc">获取键比较器</div><div class="ttdef"><b>定义</b> <a href="#l00172">order_by_view.hpp:172</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_abe74e638290a371807145c22e8fa6a92"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#abe74e638290a371807145c22e8fa6a92">neforce::ranges::order_by_view::end</a></div><div class="ttdeci">sentinel end()</div><div class="ttdoc">获取结束哨兵</div><div class="ttdef"><b>定义</b> <a href="#l00124">order_by_view.hpp:124</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_adb7c4781e200ec07caf59bbe66e64274"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#adb7c4781e200ec07caf59bbe66e64274">neforce::ranges::order_by_view::order_by_view</a></div><div class="ttdeci">order_by_view()=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_aecb22e03c8bfb67242489694604d0ca9"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#aecb22e03c8bfb67242489694604d0ca9">neforce::ranges::order_by_view::key_function_type</a></div><div class="ttdeci">Key key_function_type</div><div class="ttdoc">键函数类型，供 then_by 组合多级排序使用</div><div class="ttdef"><b>定义</b> <a href="#l00065">order_by_view.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_af40b68294fcdda37014f80f89f7e7d7a"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#af40b68294fcdda37014f80f89f7e7d7a">neforce::ranges::order_by_view::begin</a></div><div class="ttdeci">iterator begin()</div><div class="ttdoc">获取起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00115">order_by_view.hpp:115</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_af4c62e98a30ca359f3e3b712dcb5a4ec"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#af4c62e98a30ca359f3e3b712dcb5a4ec">neforce::ranges::order_by_view::base</a></div><div class="ttdeci">constexpr V base() const &amp;</div><div class="ttdoc">获取底层视图</div><div class="ttdef"><b>定义</b> <a href="#l00178">order_by_view.hpp:178</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_afecdaa1e7d02605858059ee6fd5e99ef"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#afecdaa1e7d02605858059ee6fd5e99ef">neforce::ranges::order_by_view::value_type</a></div><div class="ttdeci">iter_value_t&lt; base_iterator &gt; value_type</div><div class="ttdoc">元素类型</div><div class="ttdef"><b>定义</b> <a href="#l00064">order_by_view.hpp:64</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1order__by__view_html_affa48bfb4e75f8ac1cd8ad84aa5cc933"><div class="ttname"><a href="classneforce_1_1ranges_1_1order__by__view.html#affa48bfb4e75f8ac1cd8ad84aa5cc933">neforce::ranges::order_by_view::end</a></div><div class="ttdeci">const_sentinel end() const</div><div class="ttdoc">获取结束常量哨兵</div><div class="ttdef"><b>定义</b> <a href="#l00142">order_by_view.hpp:142</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_a42d229bcbbffe458ca6a0711ea7c5550"><div class="ttname"><a href="classneforce_1_1vector.html#a42d229bcbbffe458ca6a0711ea7c5550">neforce::vector::iterator</a></div><div class="ttdeci">vector_iterator&lt; false, vector&lt; T, Alloc &gt; &gt; iterator</div><div class="ttdoc">迭代器类型</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00183">vector.hpp:183</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_ac7d0ceb24491b666e63dc8ef970eed26"><div class="ttname"><a href="classneforce_1_1vector.html#ac7d0ceb24491b666e63dc8ef970eed26">neforce::vector::clear</a></div><div class="ttdeci">constexpr void clear() noexcept(is_nothrow_destructible_v&lt; value_type &gt;)</div><div class="ttdoc">清空向量</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01507">vector.hpp:1507</a></div></div>
+<div class="ttc" id="aconceptneforce_1_1copy__constructible_html"><div class="ttname"><a href="conceptneforce_1_1copy__constructible.html">neforce::copy_constructible</a></div><div class="ttdoc">检查类型是否可复制构造</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00117">concepts.hpp:117</a></div></div>
+<div class="ttc" id="acore_8hpp_html"><div class="ttname"><a href="core_8hpp.html">core.hpp</a></div><div class="ttdoc">范围与视图的核心概念、管道操作符与适配器闭包</div></div>
+<div class="ttc" id="afunctor_8hpp_html"><div class="ttname"><a href="functor_8hpp.html">functor.hpp</a></div><div class="ttdoc">仿函数</div></div>
+<div class="ttc" id="agroup___declval_tools_html_ga7071848a30be73f786711db2ae038447"><div class="ttname"><a href="group___declval_tools.html#ga7071848a30be73f786711db2ae038447">neforce::declval</a></div><div class="ttdeci">add_rvalue_reference_t&lt; T &gt; declval() noexcept</div><div class="ttdoc">获取类型的右值引用，仅用于非求值上下文</div></div>
+<div class="ttc" id="agroup___iterator_traits_html_gadebbdd6357946ad5a66768c738e48cd2"><div class="ttname"><a href="group___iterator_traits.html#gadebbdd6357946ad5a66768c738e48cd2">neforce::iter_value_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::value_type iter_value_t</div><div class="ttdoc">获取迭代器的值类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00092">iterator_traits.hpp:92</a></div></div>
+<div class="ttc" id="agroup___range_views_html_gaf3a4c7fa4552dee5f888d00d67b43fd8"><div class="ttname"><a href="group___range_views.html#gaf3a4c7fa4552dee5f888d00d67b43fd8">neforce::ranges::is_order_by_view_v</a></div><div class="ttdeci">constexpr bool is_order_by_view_v</div><div class="ttdoc">is_order_by_view 的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="#l00274">order_by_view.hpp:274</a></div></div>
+<div class="ttc" id="agroup___remove_qualifiers_html_ga878454a8799ed6276098016ab4bd5975"><div class="ttname"><a href="group___remove_qualifiers.html#ga878454a8799ed6276098016ab4bd5975">neforce::remove_cvref_t</a></div><div class="ttdeci">typename remove_cvref&lt; T &gt;::type remove_cvref_t</div><div class="ttdoc">remove_cvref的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00522">type_traits.hpp:522</a></div></div>
+<div class="ttc" id="agroup___remove_qualifiers_html_gadd1089c72d20cd28c493bf637f0bfc68"><div class="ttname"><a href="group___remove_qualifiers.html#gadd1089c72d20cd28c493bf637f0bfc68">neforce::remove_const_t</a></div><div class="ttdeci">typename remove_const&lt; T &gt;::type remove_const_t</div><div class="ttdoc">remove_const的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00354">type_traits.hpp:354</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___sort_algorithms_html_gaac38a2038e8508eba8e2949ccbb77227"><div class="ttname"><a href="group___sort_algorithms.html#gaac38a2038e8508eba8e2949ccbb77227">neforce::merge_sort</a></div><div class="ttdeci">void merge_sort(Iterator first, Iterator last, Compare comp)</div><div class="ttdoc">归并排序</div><div class="ttdef"><b>定义</b> <a href="sort_8hpp_source.html#l00433">sort.hpp:433</a></div></div>
+<div class="ttc" id="agroup___type_traits_utilities_html_gabe23a8513afb2a33b34d814dea498c1f"><div class="ttname"><a href="group___type_traits_utilities.html#gabe23a8513afb2a33b34d814dea498c1f">neforce::false_type</a></div><div class="ttdeci">bool_constant&lt; false &gt; false_type</div><div class="ttdoc">表示false的类型</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00065">type_traits.hpp:65</a></div></div>
+<div class="ttc" id="agroup___type_traits_utilities_html_gae47fc6ae1d8cb18a3fcaadec249cb299"><div class="ttname"><a href="group___type_traits_utilities.html#gae47fc6ae1d8cb18a3fcaadec249cb299">neforce::true_type</a></div><div class="ttdeci">bool_constant&lt; true &gt; true_type</div><div class="ttdoc">表示true的类型</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00064">type_traits.hpp:64</a></div></div>
+<div class="ttc" id="asort_8hpp_html"><div class="ttname"><a href="sort_8hpp.html">sort.hpp</a></div><div class="ttdoc">排序算法</div></div>
+<div class="ttc" id="astructneforce_1_1pair_html"><div class="ttname"><a href="structneforce_1_1pair.html">neforce::pair</a></div><div class="ttdoc">存储两个值的元组对</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00096">pair.hpp:96</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1composite__key_html"><div class="ttname"><a href="structneforce_1_1ranges_1_1composite__key.html">neforce::ranges::composite_key</a></div><div class="ttdoc">复合键函数</div><div class="ttdef"><b>定义</b> <a href="#l00200">order_by_view.hpp:200</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1composite__key_html_a0645b21c3244fa998fcedd28008854db"><div class="ttname"><a href="structneforce_1_1ranges_1_1composite__key.html#a0645b21c3244fa998fcedd28008854db">neforce::ranges::composite_key::operator()</a></div><div class="ttdeci">constexpr auto operator()(const T &amp;value) const</div><div class="ttdoc">计算复合键</div><div class="ttdef"><b>定义</b> <a href="#l00211">order_by_view.hpp:211</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1composite__key_html_a099bbe1f771593c459660e14c42ff0f8"><div class="ttname"><a href="structneforce_1_1ranges_1_1composite__key.html#a099bbe1f771593c459660e14c42ff0f8">neforce::ranges::composite_key::first</a></div><div class="ttdeci">First first</div><div class="ttdoc">主键函数</div><div class="ttdef"><b>定义</b> <a href="#l00201">order_by_view.hpp:201</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1composite__key_html_a7f69de4d16d9ecebcc4564e92efdf684"><div class="ttname"><a href="structneforce_1_1ranges_1_1composite__key.html#a7f69de4d16d9ecebcc4564e92efdf684">neforce::ranges::composite_key::second</a></div><div class="ttdeci">Second second</div><div class="ttdoc">次键函数</div><div class="ttdef"><b>定义</b> <a href="#l00202">order_by_view.hpp:202</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1descending__order_html_a32adcaabe01cfe7e0a82887d59154833"><div class="ttname"><a href="structneforce_1_1ranges_1_1descending__order.html#a32adcaabe01cfe7e0a82887d59154833">neforce::ranges::descending_order::operator()</a></div><div class="ttdeci">constexpr bool operator()(const T &amp;lhs, const U &amp;rhs) const</div><div class="ttdoc">反序比较</div><div class="ttdef"><b>定义</b> <a href="#l00047">order_by_view.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1descending__order_html_a56e246b9d61999db7355eb5cf6d3a634"><div class="ttname"><a href="structneforce_1_1ranges_1_1descending__order.html#a56e246b9d61999db7355eb5cf6d3a634">neforce::ranges::descending_order::descending_order</a></div><div class="ttdeci">constexpr descending_order(Cmp comparator)</div><div class="ttdoc">构造反序比较器</div><div class="ttdef"><b>定义</b> <a href="#l00035">order_by_view.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1descending__order_html_a9e828bb7bef9d956ddd796b269a1bde4"><div class="ttname"><a href="structneforce_1_1ranges_1_1descending__order.html#a9e828bb7bef9d956ddd796b269a1bde4">neforce::ranges::descending_order::cmp</a></div><div class="ttdeci">Cmp cmp</div><div class="ttdoc">被包装的比较器</div><div class="ttdef"><b>定义</b> <a href="#l00029">order_by_view.hpp:29</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1is__order__by__view_html"><div class="ttname"><a href="structneforce_1_1ranges_1_1is__order__by__view.html">neforce::ranges::is_order_by_view</a></div><div class="ttdoc">判断类型是否为排序视图</div><div class="ttdef"><b>定义</b> <a href="#l00258">order_by_view.hpp:258</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1pair__compare_html"><div class="ttname"><a href="structneforce_1_1ranges_1_1pair__compare.html">neforce::ranges::pair_compare</a></div><div class="ttdoc">按 pair 逐级比较的比较器</div><div class="ttdef"><b>定义</b> <a href="#l00227">order_by_view.hpp:227</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1pair__compare_html_a27c93211c085d78cca65ed3a02287206"><div class="ttname"><a href="structneforce_1_1ranges_1_1pair__compare.html#a27c93211c085d78cca65ed3a02287206">neforce::ranges::pair_compare::second</a></div><div class="ttdeci">SecondCmp second</div><div class="ttdoc">第二个分量的比较器</div><div class="ttdef"><b>定义</b> <a href="#l00229">order_by_view.hpp:229</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1pair__compare_html_a6973baa317f7e66fb9ceffbcf8004fbc"><div class="ttname"><a href="structneforce_1_1ranges_1_1pair__compare.html#a6973baa317f7e66fb9ceffbcf8004fbc">neforce::ranges::pair_compare::operator()</a></div><div class="ttdeci">constexpr bool operator()(const T &amp;lhs, const U &amp;rhs) const</div><div class="ttdoc">逐级比较两个 pair</div><div class="ttdef"><b>定义</b> <a href="#l00240">order_by_view.hpp:240</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1pair__compare_html_a8594807a9b5c9ed7ee4b09bb806723f9"><div class="ttname"><a href="structneforce_1_1ranges_1_1pair__compare.html#a8594807a9b5c9ed7ee4b09bb806723f9">neforce::ranges::pair_compare::first</a></div><div class="ttdeci">FirstCmp first</div><div class="ttdoc">第一个分量的比较器</div><div class="ttdef"><b>定义</b> <a href="#l00228">order_by_view.hpp:228</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1view__base_html"><div class="ttname"><a href="structneforce_1_1ranges_1_1view__base.html">neforce::ranges::view_base</a></div><div class="ttdoc">范围视图的基类模板</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00438">concepts.hpp:438</a></div></div>
+<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>iterator</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="order__by__view_8hpp.html">order_by_view.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

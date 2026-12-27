@@ -57,7 +57,7 @@ bool process_watcher::start(const string& executable, const vector<string>& args
     exit_code_ = -1;
     term_sent_ = false;
     settle_polls_ = 0;
-    poll_interval_ms_ = max(1, opt.poll_interval_ms);
+    poll_interval_ = max(milliseconds{1}, opt.poll_interval);
 
     const bool want_pty = opt.use_pty && pseudo_terminal::is_available();
     if (want_pty) {
@@ -85,7 +85,7 @@ bool process_watcher::start(const string& executable, const vector<string>& args
         for (const auto& item: opt.env) {
             const auto separator = item.find('=');
             if (separator != string::npos && separator > 0) {
-                proc_->set_env(string(item.view().substr(0, separator)), string(item.view().substr(separator + 1)));
+                proc_->set_env(item.substr(0, separator), item.substr(separator + 1));
             }
         }
         try {
@@ -111,7 +111,7 @@ void process_watcher::schedule_poll(const shared_ptr<bool>& guard) {
     // Every round installs a fresh closure instead of having a closure capture the shared_ptr that owns it:
     // that self reference is a reference cycle,
     // so the callback block (and the function object holding it) leaked once per start().
-    ctx_.schedule_timer(poll_interval_ms_, [this, guard] {
+    ctx_.schedule_timer(poll_interval_, [this, guard] {
         if (!*guard || !running_) {
             return;
         }

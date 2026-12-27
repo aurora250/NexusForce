@@ -640,3 +640,117 @@ TEST(KeyTest, CoversKeyObjectMethodBranches) {
     EXPECT_FALSE(ed_public->verify(signature_algorithm::rsa_pkcs1_sha256, message, const_byte_view(dummy, 1)));
     EXPECT_FALSE(ed_public->verify(signature_algorithm::ed25519, message, const_byte_view(dummy, 1)));
 }
+
+TEST(KeyTest, RejectsNonSequenceSpkiTopLevel) {
+    const byte_vector octet_string = tlv(0x04, byte_vector{0x01});
+    EXPECT_FALSE(public_key::parse(octet_string.view()).has_value());
+    const byte_vector set_value = tlv(0x31, {});
+    EXPECT_FALSE(public_key::parse(set_value.view()).has_value());
+}
+
+TEST(KeyTest, RejectsPrimitiveSequenceTags) {
+    const byte_vector primitive_sequence = tlv(0x10, {});
+    EXPECT_FALSE(public_key::parse(primitive_sequence.view()).has_value());
+    EXPECT_FALSE(public_key::parse(tlv(0x30, primitive_sequence).view()).has_value());
+    EXPECT_FALSE(private_key::parse(primitive_sequence.view()).has_value());
+    EXPECT_FALSE(private_key::parse(tlv(0x30, concat({integer_der({0}), primitive_sequence})).view()).has_value());
+
+    const optional<private_key> ec_key = private_key::parse(sec1_scalar_one().view());
+    ASSERT_TRUE(ec_key.has_value());
+    const public_key ec_public = ec_key->corresponding_public_key();
+    ASSERT_TRUE(ec_public.is_valid());
+    const byte_t message[] = {1};
+    EXPECT_FALSE(ec_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, const_byte_view(message, 1),
+                                  primitive_sequence.view()));
+}
+
+TEST(KeyTest, CoversPkcs8OptionalParametersAndMissingInnerFields) {
+    const byte_vector version0 = integer_der({0x00});
+    const byte_vector rsa_pkcs1 = read_file("tests/resource/crypto/rsa_pkcs1_private.der");
+    ASSERT_FALSE(rsa_pkcs1.empty());
+    const byte_vector rsa_alg_no_param = seq_of({tlv(0x06, rsa_oid_value())});
+    const byte_vector rsa_inner = tlv(0x04, rsa_pkcs1);
+    EXPECT_TRUE(private_key::parse(seq_of({version0, rsa_alg_no_param, rsa_inner}).view()).has_value());
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg_no_param}).view()).has_value());
+    const byte_vector rsa_alg = seq_of({tlv(0x06, rsa_oid_value()), null_der()});
+    EXPECT_FALSE(private_key::parse(seq_of({version0, rsa_alg}).view()).has_value());
+
+    const byte_vector ec_alg = seq_of({tlv(0x06, oid_ec_public_key()), tlv(0x06, oid_p256())});
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ec_alg}).view()).has_value());
+
+    const byte_vector ed_alg = seq_of({tlv(0x06, oid_ed25519())});
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ed_alg}).view()).has_value());
+    const byte_vector malformed_ed_iv = concat({byte_vector{0x05, 0x20}, byte_vector(32, 0x01)});
+    EXPECT_FALSE(private_key::parse(seq_of({version0, ed_alg, tlv(0x04, malformed_ed_iv)}).view()).has_value());
+}
+
+TEST(KeyTest, MovedFromPrivateKeysRetainTypeAndFailOperations) {
+    const byte_t message_bytes[] = {1, 2, 3};
+    const const_byte_view message(message_bytes, 3);
+
+    const byte_vector rsa_der = read_file("tests/resource/crypto/rsa_pkcs1_private.der");
+    ASSERT_FALSE(rsa_der.empty());
+    optional<private_key> rsa_parsed = private_key::parse(rsa_der.view());
+    ASSERT_TRUE(rsa_parsed.has_value());
+    private_key rsa_source = move(*rsa_parsed);
+    ASSERT_TRUE(rsa_source.is_valid());
+    private_key rsa_moved(move(rsa_source));
+    EXPECT_EQ(rsa_source.type(), public_key::algorithm::rsa);
+    EXPECT_FALSE(rsa_source.is_valid());
+    EXPECT_FALSE(rsa_source.corresponding_public_key().is_valid());
+    EXPECT_THROW(ignore = rsa_source.sign(signature_algorithm::rsa_pkcs1_sha256, message), value_exception);
+    EXPECT_TRUE(rsa_moved.is_valid());
+
+    const byte_vector sec1 = sec1_scalar_one();
+    optional<private_key> ec_parsed = private_key::parse(sec1.view());
+    ASSERT_TRUE(ec_parsed.has_value());
+    private_key ec_source = move(*ec_parsed);
+    ASSERT_TRUE(ec_source.is_valid());
+    private_key ec_moved(move(ec_source));
+    EXPECT_EQ(ec_source.type(), public_key::algorithm::ec);
+    EXPECT_FALSE(ec_source.is_valid());
+    EXPECT_FALSE(ec_source.corresponding_public_key().is_valid());
+    EXPECT_THROW(ignore = ec_source.sign(signature_algorithm::ecdsa_secp256r1_sha256, message), value_exception);
+    EXPECT_TRUE(ec_moved.is_valid());
+
+    ed25519_private_key seed{};
+    for (size_t i = 0; i < 32; ++i) {
+        seed[i] = byte_t(i + 1);
+    }
+    const byte_vector seed_bytes(seed.data(), seed.size());
+    const byte_vector ed_alg = seq_of({tlv(0x06, oid_ed25519())});
+    const byte_vector ed_der = seq_of({integer_der({0x00}), ed_alg, tlv(0x04, seed_bytes)});
+    optional<private_key> ed_parsed = private_key::parse(ed_der.view());
+    ASSERT_TRUE(ed_parsed.has_value());
+    private_key ed_source = move(*ed_parsed);
+    ASSERT_TRUE(ed_source.is_valid());
+    private_key ed_moved(move(ed_source));
+    EXPECT_EQ(ed_source.type(), public_key::algorithm::ed25519);
+    EXPECT_FALSE(ed_source.is_valid());
+    EXPECT_FALSE(ed_source.corresponding_public_key().is_valid());
+    EXPECT_THROW(ignore = ed_source.sign(signature_algorithm::ed25519, message), value_exception);
+    EXPECT_TRUE(ed_moved.is_valid());
+
+    const byte_vector rsa_spki = read_file("tests/resource/crypto/rsa_spki.der");
+    ASSERT_FALSE(rsa_spki.empty());
+    optional<public_key> public_parsed = public_key::parse(rsa_spki.view());
+    ASSERT_TRUE(public_parsed.has_value());
+    public_key public_source = move(*public_parsed);
+    ASSERT_TRUE(public_source.is_valid());
+    public_key public_moved(move(public_source));
+    EXPECT_EQ(public_source.type(), public_key::algorithm::rsa);
+    EXPECT_FALSE(public_source.is_valid());
+    EXPECT_FALSE(public_source.verify(signature_algorithm::rsa_pkcs1_sha256, message, const_byte_view()));
+    EXPECT_TRUE(public_moved.is_valid());
+}
+
+TEST(KeyTest, RejectsEmptyEcdsaSignatureDer) {
+    const byte_vector sec1 = sec1_scalar_one();
+    const optional<private_key> ec_key = private_key::parse(sec1.view());
+    ASSERT_TRUE(ec_key.has_value());
+    const public_key ec_public = ec_key->corresponding_public_key();
+    ASSERT_TRUE(ec_public.is_valid());
+    const byte_t message[] = {1};
+    EXPECT_FALSE(ec_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, const_byte_view(message, 1),
+                                  const_byte_view()));
+}

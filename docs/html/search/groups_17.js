@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['串行化执行器_0',['串行化执行器',['../group___strand.html',1,'']]]
+  ['websocket_0',['WebSocket',['../group___web_socket.html',1,'']]]
 ];

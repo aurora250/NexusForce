@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1flat__unordered__set.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1flat__unordered__set.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -136,44 +157,59 @@ $(function(){initNavTree('classneforce_1_1flat__unordered__set.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a1b525c79cbca33985f2eee9dd3320fa7">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a30747dfea1b32832cf67e26bd7817183">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ac8f2cf8b83f1d279b6031cc2c214868a">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const key_equal &amp;eql)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a1cc148b64eac1c38cc37aadbc4d24ef3">hash_function</a>() const noexcept(noexcept(ht_.hash_function()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ac5d428be0abc6a7173bf402c8f135f23">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ae346824f6c96a35eaaf86bb113e5fd27">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ad1e691c1eb9a7f70973b18e98e3fa5a2">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a75e84da311fb247d5c67b97d3a634d59">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a78d7c5456125f1e0675c458df374a547">insert</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ad66258e67f36b6238bd9b8ad6504452f">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#acd6c7a1bf9f241732b398dd1a8089502">key_eql</a>() const noexcept(noexcept(ht_.key_eql()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a4dd0c27ab3f1238d56cc91f5f4a393d3">key_equal</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a0d3a552c28a58ce4630c6f0878a51df7">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a1ee1fd4ddcd4602db7b4a194e698c4de">less_than</a>(const flat_unordered_set &amp;rhs) const noexcept(noexcept(ht_&lt; rhs.ht_))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ab21ac71e5ec4fb92c0696fcb28d278de">load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a8db5d3380c73438c89dcde12a457019c">max_load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aea79e33fe18364b594ef5a6c8fe7b6b6">max_load_factor</a>(const float lf) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a8a82e5db64d5d1fa27320656a622034f">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().equal_to(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a>(const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#af51ac31c791a709b213ef20e9273c9c1">operator=</a>(const flat_unordered_set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a4f7cfaeb5b05fe1cf544231e00e0c793">operator=</a>(flat_unordered_set &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a>(const T &amp;rhs) const noexcept(noexcept(derived().equal_to(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a>(const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aa2da632bfa81a0e36c3b8300329711f6">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a5f8333c82e9e9ad18e57d05b521245e3">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a376f6871216e4281503744617f5660c1">rehash</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ae185157231001a13f62b5418c959def9">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a3477faa3a2125551948bd3b0fbed58ce">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#afb8d7800b595115b4210d0795704d97f">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a50fffb987d7cbd066a864d03527c1d8a">swap</a>(flat_unordered_set &amp;other) noexcept(is_nothrow_swappable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a3371b3bc7e1a2f3763874886b3f1746a">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a779f24ab7b4afb1de8248d5f289d5bb8">flat_unordered_set</a>(const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aa16a77bb0d84b893c3ac1d9ea9c1954d">flat_unordered_set</a>(const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a9dcd7b4560e5bebf519e03e0c240b5d3">flat_unordered_set</a>(const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#afdb48453ee0c73f9e4eb69e360185015">flat_unordered_set</a>(const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ad33c50d6b7d47ac3f20beaa4ac66d23d">flat_unordered_set</a>(const flat_unordered_set &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a816efb52786bcc024a2fcdc9386bf666">flat_unordered_set</a>(flat_unordered_set &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a692f9d3728cc23733e201477e8bbb5d6">flat_unordered_set</a>(Iterator first, Iterator last, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#af79cb13b75dff3a54d7b90520f3c6753">flat_unordered_set</a>(Iterator first, Iterator last, const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a190386adb100dddb18a8f28efb117afd">flat_unordered_set</a>(Iterator first, Iterator last, const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a00fc3acfb781125480189a30b1f927a1">flat_unordered_set</a>(Iterator first, Iterator last, const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a7a2f0391ea4d17d5af416b84f3d42008">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a62f9bd3b21720bf2982c0f2c32121327">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a6fa5233eb7febd34ff5177dfa551920e">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aede0a906654035186050a74cd894a3f1">flat_unordered_set</a>(std::initializer_list&lt; value_type &gt; ilist, const size_type n, const hasher &amp;hf, const key_equal &amp;eql, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aa471f7bb281fd26627dea672b62ccba7">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a1cc148b64eac1c38cc37aadbc4d24ef3">hash_function</a>() const noexcept(noexcept(ht_.hash_function()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ac5d428be0abc6a7173bf402c8f135f23">hasher</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ae346824f6c96a35eaaf86bb113e5fd27">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ad1e691c1eb9a7f70973b18e98e3fa5a2">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a75e84da311fb247d5c67b97d3a634d59">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a78d7c5456125f1e0675c458df374a547">insert</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ad66258e67f36b6238bd9b8ad6504452f">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#acd6c7a1bf9f241732b398dd1a8089502">key_eql</a>() const noexcept(noexcept(ht_.key_eql()))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a4dd0c27ab3f1238d56cc91f5f4a393d3">key_equal</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a0d3a552c28a58ce4630c6f0878a51df7">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a1ee1fd4ddcd4602db7b4a194e698c4de">less_than</a>(const flat_unordered_set &amp;rhs) const noexcept(noexcept(ht_&lt; rhs.ht_))</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ab21ac71e5ec4fb92c0696fcb28d278de">load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a8db5d3380c73438c89dcde12a457019c">max_load_factor</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aea79e33fe18364b594ef5a6c8fe7b6b6">max_load_factor</a>(const float lf) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a8a82e5db64d5d1fa27320656a622034f">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().equal_to(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a>(const T &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#af51ac31c791a709b213ef20e9273c9c1">operator=</a>(const flat_unordered_set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a4f7cfaeb5b05fe1cf544231e00e0c793">operator=</a>(flat_unordered_set &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a>(const T &amp;rhs) const noexcept(noexcept(derived().equal_to(rhs)))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a>(const T &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a>(const T &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td><td class="entry"><a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; T &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#aa2da632bfa81a0e36c3b8300329711f6">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a5f8333c82e9e9ad18e57d05b521245e3">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a376f6871216e4281503744617f5660c1">rehash</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#ae185157231001a13f62b5418c959def9">reserve</a>(const size_type n)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a3477faa3a2125551948bd3b0fbed58ce">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#afb8d7800b595115b4210d0795704d97f">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a50fffb987d7cbd066a864d03527c1d8a">swap</a>(flat_unordered_set &amp;other) noexcept(is_nothrow_swappable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html#a3371b3bc7e1a2f3763874886b3f1746a">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1flat__unordered__set.html">neforce::flat_unordered_set&lt; Value, HashFcn, EqualKey, Alloc &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -258,6 +258,17 @@ bool http_session::expired(seconds max_inactive) const noexcept {
     return expired_locked(max_inactive);
 }
 
+http_session_cleanup_state http_session::cleanup_state() const noexcept {
+    lock<mutex> lk(*mtx_);
+    if (expired_locked(0)) {
+        return http_session_cleanup_state::expired;
+    }
+    if (!is_valid_locked()) {
+        return http_session_cleanup_state::invalidated;
+    }
+    return http_session_cleanup_state::active;
+}
+
 seconds http_session::age() const noexcept {
     lock<mutex> lk(*mtx_);
     return seconds{datetime::now() - create_time};

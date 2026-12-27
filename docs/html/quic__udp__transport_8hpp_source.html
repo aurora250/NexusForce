@@ -1,0 +1,278 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: quic_udp_transport.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('quic__udp__transport_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">quic_udp_transport.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="quic__udp__transport_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_HTTP3_QUIC_UDP_TRANSPORT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_HTTP3_QUIC_UDP_TRANSPORT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="x509__store_8hpp.html">NeForce/core/crypto/x509_store.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="duration_8hpp.html">NeForce/core/time/duration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="http3__transport_8hpp.html">NeForce/network/http/http3/http3_transport.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html">   26</a></span><span class="keyword">class </span>NEFORCE_API quic_udp_transport final : <span class="keyword">public</span> <a class="code hl_class" href="classneforce_1_1http_1_1http3__transport.html">http3_transport</a> {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">using </span>receive_handler = http3_transport::receive_handler;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    quic_udp_transport();</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    ~quic_udp_transport() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    quic_udp_transport(<span class="keyword">const</span> quic_udp_transport&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    quic_udp_transport&amp; operator=(<span class="keyword">const</span> quic_udp_transport&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a4b650cd28581404b8849d1e845093132">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a4b650cd28581404b8849d1e845093132">set_receive_handler</a>(receive_handler handler) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a548154c7921359747f78eb07c78d4b54">   41</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a548154c7921359747f78eb07c78d4b54">set_manual_receive_credit</a>(<span class="keywordtype">bool</span> enabled) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a34f3820329e0b88401d2106ea1d6f6c3">   46</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a34f3820329e0b88401d2106ea1d6f6c3">consume_stream_data</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, <span class="keywordtype">size_t</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">size</a>) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#aa074353f2af29b36957b0c73525cea2a">   51</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#aa074353f2af29b36957b0c73525cea2a">cancel_stream</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, <a class="code hl_enumeration" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">http3_error</a> error) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#ae7f7a409aae693071089e93df699cd9d">   56</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#ae7f7a409aae693071089e93df699cd9d">close_connection</a>(<a class="code hl_enumeration" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">http3_error</a> error) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a16e765886f8dd0dafdd71a64421de32c">   64</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a16e765886f8dd0dafdd71a64421de32c">drain</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a4e1907629ed458e88e6c8dd9a557a5a8">   70</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a4e1907629ed458e88e6c8dd9a557a5a8">request_key_update</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a09064277478249cb1e48f6318047dff4">   75</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a09064277478249cb1e48f6318047dff4">set_stream_error_handler</a>(<a class="code hl_typedef" href="classneforce_1_1http_1_1http3__transport.html#a1858204f6e60e04fc0ffaf1303086795">stream_error_handler</a> handler) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a67f8affef4eb90e32bb9890caf35e5ce">   77</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a67f8affef4eb90e32bb9890caf35e5ce">open_bidirectional</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#afce79e71229be54b068a9dfee727607d">   79</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#afce79e71229be54b068a9dfee727607d">open_unidirectional</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a8609f19a9dce67220ae2d1d59021da2d">   81</a></span>    <a class="code hl_enumeration" href="group___h_t_t_p3.html#ga6e1c4e443d1e14de20c111ec1cc3030e">http3_send_result</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a8609f19a9dce67220ae2d1d59021da2d">send_stream</a>(<a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> stream_id, <span class="keywordtype">bool</span> unidirectional, <span class="keyword">const</span> <a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>* <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">size_t</span> len,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                                  <span class="keywordtype">bool</span> fin) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a043138eb1a115d5e20ab14d1a816077d">   89</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a043138eb1a115d5e20ab14d1a816077d">migrate</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> new_port);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a3e93f4ef6f6b838b76346fda6a60dcb1">   91</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a3e93f4ef6f6b838b76346fda6a60dcb1">connected</a>() const noexcept override;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#aa6b59a786b2343a818c89ef82a5a58b7">   97</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#aa6b59a786b2343a818c89ef82a5a58b7">smoothed_rtt</a>() const noexcept;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#af98804574aa0cf491bd680f4b574a9ae">  103</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#af98804574aa0cf491bd680f4b574a9ae">cwnd</a>() const noexcept;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a79bb27a279f7251b469713e50cb9ca13">  109</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a79bb27a279f7251b469713e50cb9ca13">bytes_in_flight</a>() const noexcept;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#ad8e8c73b194c964b28b14668b723804d">  115</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#ad8e8c73b194c964b28b14668b723804d">lost_packets</a>() const noexcept;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#adac4554c8db4f58d191eb78bace09f93">  121</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#adac4554c8db4f58d191eb78bace09f93">acked_packets</a>() const noexcept;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__transport.html#a3b5a726db6d8647eeba0c2dfde578a29">  127</a></span>    NEFORCE_NODISCARD <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__transport.html#a3b5a726db6d8647eeba0c2dfde578a29">retransmitted_packets</a>() const noexcept;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>private:</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    friend class quic_udp_client;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    friend class quic_udp_server;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    struct impl;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt;impl&gt; impl_;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>};</div>
+</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="foldopen" id="foldopen00141" data-start="{" data-end="};">
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__client.html">  141</a></span>class NEFORCE_API <a class="code hl_class" href="classneforce_1_1http_1_1quic__udp__client.html">quic_udp_client</a> {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__client.html#acc28a6df2dbff2f2633be4193ca07a8f">  156</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;quic_udp_transport&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__client.html#acc28a6df2dbff2f2633be4193ca07a8f">connect</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port, <span class="keywordtype">bool</span> verify_peer = <span class="keyword">true</span>,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                                                  <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a> = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000),</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>                                                  <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; certificate_pem = {},</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                                                  <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; private_key_pem = {},</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>                                                  <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;const x509_store&gt;</a> trust_store = {});</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>};</div>
+</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="foldopen" id="foldopen00167" data-start="{" data-end="};">
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__server.html">  167</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__server.html#ab9733d678f8089e2faa039f7f0042cae">quic_udp_server</a> {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__server.html#ab9733d678f8089e2faa039f7f0042cae">  178</a></span>    <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__server.html#ab9733d678f8089e2faa039f7f0042cae">quic_udp_server</a>(<a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port, <span class="keywordtype">string</span> certificate_pem, <span class="keywordtype">string</span> private_key_pem, <span class="keywordtype">bool</span> require_client_certificate = <span class="keyword">false</span>,</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;const x509_store&gt;</a> client_trust_store = {});</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <a class="code hl_class" href="classneforce_1_1http_1_1quic__udp__server.html">~quic_udp_server</a>();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__server.html#ab9733d678f8089e2faa039f7f0042cae">quic_udp_server</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1http_1_1quic__udp__server.html">quic_udp_server</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <a class="code hl_class" href="classneforce_1_1http_1_1quic__udp__server.html">quic_udp_server</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1http_1_1quic__udp__server.html">quic_udp_server</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1quic__udp__server.html#a6dcee2ef25aafeb4633bae24c33a9b33">  191</a></span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;quic_udp_transport&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1quic__udp__server.html#a6dcee2ef25aafeb4633bae24c33a9b33">accept</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a> = <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000));</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port() const noexcept;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>private:</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    struct impl;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt;impl&gt; impl_;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>};</div>
+</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> <span class="comment">// HTTP3</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http3__transport_html"><div class="ttname"><a href="classneforce_1_1http_1_1http3__transport.html">neforce::http::http3_transport</a></div><div class="ttdoc">HTTP/3 的 QUIC 流传输抽象</div><div class="ttdef"><b>定义</b> <a href="http3__transport_8hpp_source.html#l00035">http3_transport.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http3__transport_html_a1858204f6e60e04fc0ffaf1303086795"><div class="ttname"><a href="classneforce_1_1http_1_1http3__transport.html#a1858204f6e60e04fc0ffaf1303086795">neforce::http::http3_transport::stream_error_handler</a></div><div class="ttdeci">function&lt; void(uint64_t, uint64_t)&gt; stream_error_handler</div><div class="ttdoc">收到对端流重置或停止发送的通知</div><div class="ttdef"><b>定义</b> <a href="http3__transport_8hpp_source.html#l00040">http3_transport.hpp:40</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__client_html"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__client.html">neforce::http::quic_udp_client</a></div><div class="ttdoc">QUIC 客户端握手入口</div><div class="ttdef"><b>定义</b> <a href="#l00141">quic_udp_transport.hpp:141</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__client_html_acc28a6df2dbff2f2633be4193ca07a8f"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__client.html#acc28a6df2dbff2f2633be4193ca07a8f">neforce::http::quic_udp_client::connect</a></div><div class="ttdeci">static shared_ptr&lt; quic_udp_transport &gt; connect(const string &amp;host, ports port, bool verify_peer=true, milliseconds timeout=milliseconds(5000), const string &amp;certificate_pem={}, const string &amp;private_key_pem={}, shared_ptr&lt; const x509_store &gt; trust_store={})</div><div class="ttdoc">建立 QUIC + TLS 1.3 连接</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__server_html"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__server.html">neforce::http::quic_udp_server</a></div><div class="ttdoc">QUIC 服务端握手入口</div><div class="ttdef"><b>定义</b> <a href="#l00167">quic_udp_transport.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__server_html_a6dcee2ef25aafeb4633bae24c33a9b33"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__server.html#a6dcee2ef25aafeb4633bae24c33a9b33">neforce::http::quic_udp_server::accept</a></div><div class="ttdeci">shared_ptr&lt; quic_udp_transport &gt; accept(milliseconds timeout=milliseconds(5000))</div><div class="ttdoc">接受一个 QUIC 连接并完成握手</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__server_html_ab9733d678f8089e2faa039f7f0042cae"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__server.html#ab9733d678f8089e2faa039f7f0042cae">neforce::http::quic_udp_server::quic_udp_server</a></div><div class="ttdeci">quic_udp_server(ports port, string certificate_pem, string private_key_pem, bool require_client_certificate=false, shared_ptr&lt; const x509_store &gt; client_trust_store={})</div><div class="ttdoc">绑定 UDP 监听端口并配置 TLS 身份</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a043138eb1a115d5e20ab14d1a816077d"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a043138eb1a115d5e20ab14d1a816077d">neforce::http::quic_udp_transport::migrate</a></div><div class="ttdeci">bool migrate(ports new_port)</div><div class="ttdoc">预留的本地端口迁移入口</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a09064277478249cb1e48f6318047dff4"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a09064277478249cb1e48f6318047dff4">neforce::http::quic_udp_transport::set_stream_error_handler</a></div><div class="ttdeci">void set_stream_error_handler(stream_error_handler handler) override</div><div class="ttdoc">设置对端流错误回调</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a16e765886f8dd0dafdd71a64421de32c"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a16e765886f8dd0dafdd71a64421de32c">neforce::http::quic_udp_transport::drain</a></div><div class="ttdeci">bool drain(milliseconds timeout)</div><div class="ttdoc">等待待发 1-RTT 数据发出并获对端确认</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a34f3820329e0b88401d2106ea1d6f6c3"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a34f3820329e0b88401d2106ea1d6f6c3">neforce::http::quic_udp_transport::consume_stream_data</a></div><div class="ttdeci">void consume_stream_data(uint64_t stream_id, size_t size) override</div><div class="ttdoc">归还指定流中已经交付并消费的字节</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a3b5a726db6d8647eeba0c2dfde578a29"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a3b5a726db6d8647eeba0c2dfde578a29">neforce::http::quic_udp_transport::retransmitted_packets</a></div><div class="ttdeci">uint64_t retransmitted_packets() const noexcept</div><div class="ttdoc">获取累计重传包数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a3e93f4ef6f6b838b76346fda6a60dcb1"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a3e93f4ef6f6b838b76346fda6a60dcb1">neforce::http::quic_udp_transport::connected</a></div><div class="ttdeci">bool connected() const noexcept override</div><div class="ttdoc">查询传输是否仍可处理流数据</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a4b650cd28581404b8849d1e845093132"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a4b650cd28581404b8849d1e845093132">neforce::http::quic_udp_transport::set_receive_handler</a></div><div class="ttdeci">void set_receive_handler(receive_handler handler) override</div><div class="ttdoc">设置接收回调</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a4e1907629ed458e88e6c8dd9a557a5a8"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a4e1907629ed458e88e6c8dd9a557a5a8">neforce::http::quic_udp_transport::request_key_update</a></div><div class="ttdeci">bool request_key_update()</div><div class="ttdoc">请求轮换 1-RTT 发送密钥并发送探测包</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a548154c7921359747f78eb07c78d4b54"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a548154c7921359747f78eb07c78d4b54">neforce::http::quic_udp_transport::set_manual_receive_credit</a></div><div class="ttdeci">void set_manual_receive_credit(bool enabled) override</div><div class="ttdoc">安装接收回调前选择是否由调用方归还接收额度</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a67f8affef4eb90e32bb9890caf35e5ce"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a67f8affef4eb90e32bb9890caf35e5ce">neforce::http::quic_udp_transport::open_bidirectional</a></div><div class="ttdeci">uint64_t open_bidirectional() override</div><div class="ttdoc">打开双向流</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a79bb27a279f7251b469713e50cb9ca13"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a79bb27a279f7251b469713e50cb9ca13">neforce::http::quic_udp_transport::bytes_in_flight</a></div><div class="ttdeci">uint64_t bytes_in_flight() const noexcept</div><div class="ttdoc">获取当前在途字节数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_a8609f19a9dce67220ae2d1d59021da2d"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#a8609f19a9dce67220ae2d1d59021da2d">neforce::http::quic_udp_transport::send_stream</a></div><div class="ttdeci">http3_send_result send_stream(uint64_t stream_id, bool unidirectional, const byte_t *data, size_t len, bool fin) override</div><div class="ttdoc">发送流数据</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_aa074353f2af29b36957b0c73525cea2a"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#aa074353f2af29b36957b0c73525cea2a">neforce::http::quic_udp_transport::cancel_stream</a></div><div class="ttdeci">void cancel_stream(uint64_t stream_id, http3_error error) override</div><div class="ttdoc">停止此流的发送和接收</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_aa6b59a786b2343a818c89ef82a5a58b7"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#aa6b59a786b2343a818c89ef82a5a58b7">neforce::http::quic_udp_transport::smoothed_rtt</a></div><div class="ttdeci">milliseconds smoothed_rtt() const noexcept</div><div class="ttdoc">获取平滑 RTT</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_ad8e8c73b194c964b28b14668b723804d"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#ad8e8c73b194c964b28b14668b723804d">neforce::http::quic_udp_transport::lost_packets</a></div><div class="ttdeci">uint64_t lost_packets() const noexcept</div><div class="ttdoc">获取累计判定丢失的包数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_adac4554c8db4f58d191eb78bace09f93"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#adac4554c8db4f58d191eb78bace09f93">neforce::http::quic_udp_transport::acked_packets</a></div><div class="ttdeci">uint64_t acked_packets() const noexcept</div><div class="ttdoc">获取累计被 ACK 确认的包数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_ae7f7a409aae693071089e93df699cd9d"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#ae7f7a409aae693071089e93df699cd9d">neforce::http::quic_udp_transport::close_connection</a></div><div class="ttdeci">void close_connection(http3_error error) override</div><div class="ttdoc">发送 HTTP/3 应用错误并关闭连接</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_af98804574aa0cf491bd680f4b574a9ae"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#af98804574aa0cf491bd680f4b574a9ae">neforce::http::quic_udp_transport::cwnd</a></div><div class="ttdeci">uint64_t cwnd() const noexcept</div><div class="ttdoc">获取当前拥塞窗口</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1quic__udp__transport_html_afce79e71229be54b068a9dfee727607d"><div class="ttname"><a href="classneforce_1_1http_1_1quic__udp__transport.html#afce79e71229be54b068a9dfee727607d">neforce::http::quic_udp_transport::open_unidirectional</a></div><div class="ttdeci">uint64_t open_unidirectional() override</div><div class="ttdoc">打开单向流</div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aduration_8hpp_html"><div class="ttname"><a href="duration_8hpp.html">duration.hpp</a></div><div class="ttdoc">持续时间类型</div></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p3_html_ga60970e0db5a69fc0d5bb0bcb7d48054e"><div class="ttname"><a href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">neforce::http::http3_error</a></div><div class="ttdeci">http3_error</div><div class="ttdoc">HTTP/3 错误码</div><div class="ttdef"><b>定义</b> <a href="http3__protocol_8hpp_source.html#l00040">http3_protocol.hpp:40</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p3_html_ga6e1c4e443d1e14de20c111ec1cc3030e"><div class="ttname"><a href="group___h_t_t_p3.html#ga6e1c4e443d1e14de20c111ec1cc3030e">neforce::http::http3_send_result</a></div><div class="ttdeci">http3_send_result</div><div class="ttdoc">HTTP/3 传输写入结果</div><div class="ttdef"><b>定义</b> <a href="http3__transport_8hpp_source.html#l00022">http3_transport.hpp:22</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga69955a26617401117eaf53fa82162e2b"><div class="ttname"><a href="group___type_erasure_functions.html#ga69955a26617401117eaf53fa82162e2b">neforce::size</a></div><div class="ttdeci">constexpr decltype(auto) size(const Container &amp;cont) noexcept(noexcept(cont.size()))</div><div class="ttdoc">获取容器的大小</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00292">type_erase.hpp:292</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="ahttp3__transport_8hpp_html"><div class="ttname"><a href="http3__transport_8hpp.html">http3_transport.hpp</a></div><div class="ttdoc">HTTP/3 传输抽象与内存回环传输</div></div>
+<div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="ax509__store_8hpp_html"><div class="ttname"><a href="x509__store_8hpp.html">x509_store.hpp</a></div><div class="ttdoc">信任库与证书链校验</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>http3</b></li><li class="navelem"><a href="quic__udp__transport_8hpp.html">quic_udp_transport.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

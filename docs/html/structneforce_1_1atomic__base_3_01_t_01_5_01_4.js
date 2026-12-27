@@ -20,8 +20,6 @@ var structneforce_1_1atomic__base_3_01_t_01_5_01_4 =
     [ "fetch_sub", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#a85e1d0b672a46f784440ec60849029f1", null ],
     [ "fetch_sub", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#a0900b3a9ac3d6bf13bb45cfa1a77cd26", null ],
     [ "fetch_xor", "structneforce_1_1atomic__base.html#a05de12a7e9c259cccbfec589a65a3bbd", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#a4dad8117510b08eed74734edf639aea2", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#ac7f44d1fa3a613dd4069f25a3b9df00d", null ],
     [ "load", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#a91a1bbb2883b0356b75f161ea4aeb34b", null ],
     [ "load", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#a4b0a664bc53cdd050b903b49a3b3dadf", null ],
     [ "notify_all", "structneforce_1_1atomic__base_3_01_t_01_5_01_4.html#ae3b859ca2079b8d08612fbbcaf3acdc9", null ],

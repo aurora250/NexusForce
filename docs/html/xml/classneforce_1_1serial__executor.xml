@@ -1,0 +1,453 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1serial__executor" kind="class" language="C++" prot="public">
+    <compoundname>neforce::serial_executor</compoundname>
+    <includes refid="serial__executor_8hpp" local="no">serial_executor.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1serial__executor_1a25039592487039ac659fe5b1ae130a5d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; serial_state &gt;</type>
+        <definition>shared_ptr&lt;serial_state&gt; neforce::serial_executor::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::serial_executor::state_</qualifiedname>
+        <briefdescription>
+<para>串行域状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="127" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" bodystart="127" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::serial_executor::serial_executor</definition>
+        <argsstring>(any_executor base)</argsstring>
+        <name>serial_executor</name>
+        <qualifiedname>neforce::serial_executor::serial_executor</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+          <declname>base</declname>
+        </param>
+        <briefdescription>
+<para>从执行器构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="45" column="14"/>
+        <references refid="classneforce_1_1serial__executor_1aa39b2fd204c3e66b651dd74f9fa03748">base</references>
+        <referencedby refid="classneforce_1_1serial__executor_1a1100b65625c2c7b6ee6b88985e7462ce" compoundref="serial__executor_8hpp" startline="123" endline="123">operator!=</referencedby>
+        <referencedby refid="classneforce_1_1serial__executor_1ad0810a13afae6f2b3d9899406243c91d">operator==</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1ac91c21d0105c35745ac5a56a35c5934d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::serial_executor::serial_executor</definition>
+        <argsstring>(reactor &amp;ctx)</argsstring>
+        <name>serial_executor</name>
+        <qualifiedname>neforce::serial_executor::serial_executor</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>从事件循环构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件循环 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="51" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a4b4617d8be43678ea5333de002018e9e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::execute</definition>
+        <argsstring>(function&lt; void()&gt; handler) const</argsstring>
+        <name>execute</name>
+        <qualifiedname>neforce::serial_executor::execute</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>投递到队列末尾 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a528953894f81ad422641fe38d2010c8e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::post</definition>
+        <argsstring>(function&lt; void()&gt; handler) const</argsstring>
+        <name>post</name>
+        <qualifiedname>neforce::serial_executor::post</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>投递到队列末尾 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="67" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1ae1f9d1278091cda1fcb3a832e6869dc5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::dispatch</definition>
+        <argsstring>(function&lt; void()&gt; handler) const</argsstring>
+        <name>dispatch</name>
+        <qualifiedname>neforce::serial_executor::dispatch</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>尝试同步执行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="75" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a1d68e67493cfd6327514427f4c44e5c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::schedule_at</definition>
+        <argsstring>(time_point&lt; steady_clock &gt; when, function&lt; void()&gt; handler) const</argsstring>
+        <name>schedule_at</name>
+        <qualifiedname>neforce::serial_executor::schedule_at</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+          <declname>when</declname>
+        </param>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>在指定时间点投递 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>when</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绝对时间点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="84" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a0a1fd6ed9b809f134f1dd27d4ba76cc2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::running_in_this_thread</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>running_in_this_thread</name>
+        <qualifiedname>neforce::serial_executor::running_in_this_thread</qualifiedname>
+        <briefdescription>
+<para>检查当前线程是否在底层执行器上下文中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="90" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1aa39b2fd204c3e66b651dd74f9fa03748" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+        <definition>any_executor neforce::serial_executor::base</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>base</name>
+        <qualifiedname>neforce::serial_executor::base</qualifiedname>
+        <briefdescription>
+<para>获取底层执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>底层执行器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="96" column="19"/>
+        <references refid="classneforce_1_1serial__executor_1aa39b2fd204c3e66b651dd74f9fa03748">base</references>
+        <referencedby refid="classneforce_1_1serial__executor_1aa39b2fd204c3e66b651dd74f9fa03748">base</referencedby>
+        <referencedby refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9">serial_executor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1ab2b0418c378110dd9685aa91160d044e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+        <definition>any_executor neforce::serial_executor::get_executor</definition>
+        <argsstring>() const</argsstring>
+        <name>get_executor</name>
+        <qualifiedname>neforce::serial_executor::get_executor</qualifiedname>
+        <briefdescription>
+<para>获取自身执行器句柄 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>串行执行器句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="102" column="19"/>
+        <references refid="classneforce_1_1serial__executor_1ab2b0418c378110dd9685aa91160d044e">get_executor</references>
+        <referencedby refid="classneforce_1_1serial__executor_1ab2b0418c378110dd9685aa91160d044e">get_executor</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a210c654f85c631ddc70f40cefd0065b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+        <definition>reactor &amp; neforce::serial_executor::context</definition>
+        <argsstring>() const</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::serial_executor::context</qualifiedname>
+        <briefdescription>
+<para>获取关联的事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>事件循环引用 </para>
+</simplesect>
+<simplesect kind="warning"><para>底层执行器不是事件循环执行器时行为未定义 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="109" column="14"/>
+        <references refid="classneforce_1_1serial__executor_1a210c654f85c631ddc70f40cefd0065b3">context</references>
+        <referencedby refid="classneforce_1_1serial__executor_1a210c654f85c631ddc70f40cefd0065b3">context</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1ad0810a13afae6f2b3d9899406243c91d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::operator==</definition>
+        <argsstring>(const serial_executor &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::serial_executor::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9" kindref="member">serial_executor</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>相等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>同一串行域返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="116" column="11"/>
+        <references refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9">serial_executor</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a1100b65625c2c7b6ee6b88985e7462ce" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::serial_executor::operator!=</definition>
+        <argsstring>(const serial_executor &amp;other) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::serial_executor::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9" kindref="member">serial_executor</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>不等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不相等返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="123" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" bodystart="123" bodyend="123"/>
+        <references refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9">serial_executor</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a793b0119544499befea9647c758944ad" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::serial_executor::serial_pump</definition>
+        <argsstring>(const shared_ptr&lt; serial_state &gt; &amp;state)</argsstring>
+        <name>serial_pump</name>
+        <qualifiedname>neforce::serial_executor::serial_pump</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; serial_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="129" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1a55204a2d7e1ea5ffcfad3e87dc30ba76" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::serial_executor::serial_schedule</definition>
+        <argsstring>(const shared_ptr&lt; serial_state &gt; &amp;state)</argsstring>
+        <name>serial_schedule</name>
+        <qualifiedname>neforce::serial_executor::serial_schedule</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; serial_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="130" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1serial__executor_1ac0ab989cfcde6d088a4cc098e788e2c3" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::serial_executor::serial_enqueue</definition>
+        <argsstring>(const shared_ptr&lt; serial_state &gt; &amp;state, function&lt; void()&gt; handler)</argsstring>
+        <name>serial_enqueue</name>
+        <qualifiedname>neforce::serial_executor::serial_enqueue</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; serial_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="131" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>串行执行器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>串行化 handler。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" line="39" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/serial_executor.hpp" bodystart="39" bodyend="132"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1serial__executor_1aa39b2fd204c3e66b651dd74f9fa03748" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>base</name></member>
+      <member refid="classneforce_1_1serial__executor_1a210c654f85c631ddc70f40cefd0065b3" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>context</name></member>
+      <member refid="classneforce_1_1serial__executor_1ae1f9d1278091cda1fcb3a832e6869dc5" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>dispatch</name></member>
+      <member refid="classneforce_1_1serial__executor_1a4b4617d8be43678ea5333de002018e9e" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>execute</name></member>
+      <member refid="classneforce_1_1serial__executor_1ab2b0418c378110dd9685aa91160d044e" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>get_executor</name></member>
+      <member refid="classneforce_1_1serial__executor_1a1100b65625c2c7b6ee6b88985e7462ce" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1serial__executor_1ad0810a13afae6f2b3d9899406243c91d" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1serial__executor_1a528953894f81ad422641fe38d2010c8e" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>post</name></member>
+      <member refid="classneforce_1_1serial__executor_1a0a1fd6ed9b809f134f1dd27d4ba76cc2" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>running_in_this_thread</name></member>
+      <member refid="classneforce_1_1serial__executor_1a1d68e67493cfd6327514427f4c44e5c5" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>schedule_at</name></member>
+      <member refid="classneforce_1_1serial__executor_1ac0ab989cfcde6d088a4cc098e788e2c3" prot="private" virt="non-virtual"><scope>neforce::serial_executor</scope><name>serial_enqueue</name></member>
+      <member refid="classneforce_1_1serial__executor_1a336015c82239febb23fcb79a201a0eb9" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>serial_executor</name></member>
+      <member refid="classneforce_1_1serial__executor_1ac91c21d0105c35745ac5a56a35c5934d" prot="public" virt="non-virtual"><scope>neforce::serial_executor</scope><name>serial_executor</name></member>
+      <member refid="classneforce_1_1serial__executor_1a793b0119544499befea9647c758944ad" prot="private" virt="non-virtual"><scope>neforce::serial_executor</scope><name>serial_pump</name></member>
+      <member refid="classneforce_1_1serial__executor_1a55204a2d7e1ea5ffcfad3e87dc30ba76" prot="private" virt="non-virtual"><scope>neforce::serial_executor</scope><name>serial_schedule</name></member>
+      <member refid="classneforce_1_1serial__executor_1a25039592487039ac659fe5b1ae130a5d" prot="private" virt="non-virtual"><scope>neforce::serial_executor</scope><name>state_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

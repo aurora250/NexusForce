@@ -915,7 +915,7 @@ NEFORCE_API const error_category& http_category() noexcept;
  * @extends network_exception
  * @brief HTTP操作异常
  */
-struct http_exception final : network_exception {
+struct NEFORCE_API http_exception final : network_exception {
     explicit http_exception(const char* info = "HTTP Operation Failed.") noexcept :
     network_exception(info, error_code(static_cast<int>(http::http_status::none), http_category())) {}
 

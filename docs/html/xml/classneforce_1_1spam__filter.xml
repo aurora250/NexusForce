@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1spam__filter" kind="class" language="C++" prot="public">
+    <compoundname>neforce::spam_filter</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <innerclass refid="structneforce_1_1spam__filter_1_1config" prot="public">neforce::spam_filter::config</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1spam__filter_1af7844d3a34cce313e0629cda5023af0d" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1spam__filter_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::spam_filter::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::spam_filter::config_</qualifiedname>
+        <briefdescription>
+<para>当前配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="590" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="590" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1aa212948fd598b6aeedc5beb3ddea71f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::spam_filter::spam_filter</definition>
+        <argsstring>()</argsstring>
+        <name>spam_filter</name>
+        <qualifiedname>neforce::spam_filter::spam_filter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="593" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1a84398299eb8116905a33f6ab37553d27" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::spam_filter::spam_filter</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>spam_filter</name>
+        <qualifiedname>neforce::spam_filter::spam_filter</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1spam__filter_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>使用指定配置构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>过滤配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="599" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1a12280479fe0705c980ac177d38882863" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::spam_filter::score</definition>
+        <argsstring>(const smtp_transaction &amp;transaction) const</argsstring>
+        <name>score</name>
+        <qualifiedname>neforce::spam_filter::score</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__transaction" kindref="compound">smtp_transaction</ref> &amp;</type>
+          <declname>transaction</declname>
+        </param>
+        <briefdescription>
+<para>计算邮件事务的垃圾评分 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transaction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SMTP 事务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>垃圾评分 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="606" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1aa439fd1702c15ce0d50bcd4daf181e0b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::spam_filter::is_spam</definition>
+        <argsstring>(const smtp_transaction &amp;transaction) const</argsstring>
+        <name>is_spam</name>
+        <qualifiedname>neforce::spam_filter::is_spam</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__transaction" kindref="compound">smtp_transaction</ref> &amp;</type>
+          <declname>transaction</declname>
+        </param>
+        <briefdescription>
+<para>判断邮件事务是否为垃圾邮件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transaction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SMTP 事务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中黑名单或评分达到阈值返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="613" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1a94fd917dac4720c788f2ae8563d66f63" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1spam__filter_1_1config" kindref="compound">config</ref> &amp;</type>
+        <definition>const config &amp; neforce::spam_filter::configuration</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>configuration</name>
+        <qualifiedname>neforce::spam_filter::configuration</qualifiedname>
+        <briefdescription>
+<para>获取当前配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>配置常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="619" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1spam__filter_1af27d5e4478e291dfae5a3657d8ee956a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::spam_filter::set_config</definition>
+        <argsstring>(config cfg) noexcept</argsstring>
+        <name>set_config</name>
+        <qualifiedname>neforce::spam_filter::set_config</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1spam__filter_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>替换配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="625" column="10"/>
+        <references refid="classneforce_1_1spam__filter_1af27d5e4478e291dfae5a3657d8ee956a">set_config</references>
+        <referencedby refid="classneforce_1_1spam__filter_1af27d5e4478e291dfae5a3657d8ee956a">set_config</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>基于规则的可配置反垃圾过滤器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>评分项：<itemizedlist>
+<listitem><para>超出收件人上限</para>
+</listitem><listitem><para>缺失 Date/Message-ID</para>
+</listitem><listitem><para>全大写主题</para>
+</listitem><listitem><para>危险附件扩展名</para>
+</listitem><listitem><para>主题/正文关键词</para>
+</listitem><listitem><para>发件人或收件人黑名单 </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="564" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="564" bodyend="626"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1spam__filter_1af7844d3a34cce313e0629cda5023af0d" prot="private" virt="non-virtual"><scope>neforce::spam_filter</scope><name>config_</name></member>
+      <member refid="classneforce_1_1spam__filter_1a94fd917dac4720c788f2ae8563d66f63" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>configuration</name></member>
+      <member refid="classneforce_1_1spam__filter_1aa439fd1702c15ce0d50bcd4daf181e0b" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>is_spam</name></member>
+      <member refid="classneforce_1_1spam__filter_1a12280479fe0705c980ac177d38882863" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>score</name></member>
+      <member refid="classneforce_1_1spam__filter_1af27d5e4478e291dfae5a3657d8ee956a" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>set_config</name></member>
+      <member refid="classneforce_1_1spam__filter_1aa212948fd598b6aeedc5beb3ddea71f5" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>spam_filter</name></member>
+      <member refid="classneforce_1_1spam__filter_1a84398299eb8116905a33f6ab37553d27" prot="public" virt="non-virtual"><scope>neforce::spam_filter</scope><name>spam_filter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

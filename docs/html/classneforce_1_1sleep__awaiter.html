@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::sleep_awaiter类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1sleep__awaiter.html','','classneforce_1_1sleep__awaiter-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::sleep_awaiter类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___coroutine.html">协程</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>定时等待器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="timer_8hpp_source.html">timer.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a8ee8997ee0f94d337b6dcea1dea50c03" id="r_a8ee8997ee0f94d337b6dcea1dea50c03"><td class="memItemLeft"><a id="a8ee8997ee0f94d337b6dcea1dea50c03" name="a8ee8997ee0f94d337b6dcea1dea50c03"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:a8ee8997ee0f94d337b6dcea1dea50c03"><td class="mdescLeft">&#160;</td><td class="mdescRight">select 结果占位类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac3f7e8b9c4c9f706f3d07d0494b063b4" id="r_ac3f7e8b9c4c9f706f3d07d0494b063b4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac3f7e8b9c4c9f706f3d07d0494b063b4">sleep_awaiter</a> (const <a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt; when)</td></tr>
+<tr class="memdesc:ac3f7e8b9c4c9f706f3d07d0494b063b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造等待器  <br /></td></tr>
+<tr class="memitem:a29cd2da1e4416b339d250cd7ffc6df66" id="r_a29cd2da1e4416b339d250cd7ffc6df66"><td class="memItemLeft"><a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a29cd2da1e4416b339d250cd7ffc6df66">when</a> () const noexcept</td></tr>
+<tr class="memdesc:a29cd2da1e4416b339d250cd7ffc6df66"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取到期时间点  <br /></td></tr>
+<tr class="memitem:aa1a2aefe6d90099e887dd040f7a45db2" id="r_aa1a2aefe6d90099e887dd040f7a45db2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa1a2aefe6d90099e887dd040f7a45db2">await_ready</a> () const noexcept</td></tr>
+<tr class="memdesc:aa1a2aefe6d90099e887dd040f7a45db2"><td class="mdescLeft">&#160;</td><td class="mdescRight">已到期无需挂起  <br /></td></tr>
+<tr class="memitem:a8fae4c6f141a8c97b533b6729c2c21f3" id="r_a8fae4c6f141a8c97b533b6729c2c21f3"><td class="memTemplParams" colspan="2">template&lt;typename Promise&gt; </td></tr>
+<tr class="memitem:a8fae4c6f141a8c97b533b6729c2c21f3 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8fae4c6f141a8c97b533b6729c2c21f3">await_suspend</a> (<a class="el" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle</a>&lt; Promise &gt; handle)</td></tr>
+<tr class="memdesc:a8fae4c6f141a8c97b533b6729c2c21f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">在执行器上登记定时  <br /></td></tr>
+<tr class="memitem:a618ffe3749ecffde2177fdde5faecbcb" id="r_a618ffe3749ecffde2177fdde5faecbcb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a618ffe3749ecffde2177fdde5faecbcb">await_resume</a> () const</td></tr>
+<tr class="memdesc:a618ffe3749ecffde2177fdde5faecbcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">恢复执行  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:a6896cbd16b68c315768e2c58dde23082" id="r_a6896cbd16b68c315768e2c58dde23082"><td class="memItemLeft"><a id="a6896cbd16b68c315768e2c58dde23082" name="a6896cbd16b68c315768e2c58dde23082"></a>
+static constexpr bool&#160;</td><td class="memItemRight"><b>is_read</b></td></tr>
+<tr class="memdesc:a6896cbd16b68c315768e2c58dde23082"><td class="mdescLeft">&#160;</td><td class="mdescRight">非 channel 读操作 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>定时等待器 </p>
+<p>到期或任务被取消时恢复协程；被取消时 <span class="tt"><a class="el" href="#a618ffe3749ecffde2177fdde5faecbcb" title="恢复执行">await_resume</a></span> 静默返回，由调用方检查任务状态。 </p>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00033">33</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="ac3f7e8b9c4c9f706f3d07d0494b063b4" name="ac3f7e8b9c4c9f706f3d07d0494b063b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3f7e8b9c4c9f706f3d07d0494b063b4">&#9670;&#160;</a></span>sleep_awaiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::sleep_awaiter::sleep_awaiter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>when</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造等待器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">when</td><td>到期时间点 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00085">85</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="timer_8hpp_source.html#l00099">when()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa1a2aefe6d90099e887dd040f7a45db2" name="aa1a2aefe6d90099e887dd040f7a45db2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1a2aefe6d90099e887dd040f7a45db2">&#9670;&#160;</a></span>await_ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::sleep_awaiter::await_ready </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已到期无需挂起 </p>
+<dl class="section return"><dt>返回</dt><dd>已到期返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00105">105</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now()</a>.</p>
+
+</div>
+</div>
+<a id="a618ffe3749ecffde2177fdde5faecbcb" name="a618ffe3749ecffde2177fdde5faecbcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a618ffe3749ecffde2177fdde5faecbcb">&#9670;&#160;</a></span>await_resume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::sleep_awaiter::await_resume </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>恢复执行 </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1system__exception.html" title="系统访问异常">system_exception</a></td><td>没有可用执行器时抛出 <a class="el" href="group___coroutine.html#ggaa70b1eb58d3c405df6889060d2a8b941a86ba251ac97abb3bd0d33097019cf77e" title="没有可用的执行器">async_error::no_running_executor</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00141">141</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="task_8hpp_source.html#l00080">neforce::make_error_code()</a> , 以及 <a class="el" href="task_8hpp_source.html#l00053">no_running_executor</a>.</p>
+
+</div>
+</div>
+<a id="a8fae4c6f141a8c97b533b6729c2c21f3" name="a8fae4c6f141a8c97b533b6729c2c21f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fae4c6f141a8c97b533b6729c2c21f3">&#9670;&#160;</a></span>await_suspend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Promise&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::sleep_awaiter::await_suspend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___coroutine.html#gaeab1ef2c1054244fa37d634f805cf95d">coroutine_handle</a>&lt; Promise &gt;</td>          <td class="paramname"><span class="paramname"><em>handle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>在执行器上登记定时 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Promise</td><td>等待方 promise 类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>等待方协程句柄 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>需要挂起返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>没有绑定执行器或执行器不支持定时时返回 false </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00115">115</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="memory__order_8hpp_source.html#l00180">neforce::memory_order_acq_rel</a>.</p>
+
+</div>
+</div>
+<a id="a29cd2da1e4416b339d250cd7ffc6df66" name="a29cd2da1e4416b339d250cd7ffc6df66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29cd2da1e4416b339d250cd7ffc6df66">&#9670;&#160;</a></span>when()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt; neforce::sleep_awaiter::when </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取到期时间点 </p>
+<dl class="section return"><dt>返回</dt><dd>到期时间点 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="timer_8hpp_source.html">timer.hpp</a> 第 <a class="el" href="timer_8hpp_source.html#l00099">99</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="timer_8hpp_source.html#l00085">sleep_awaiter()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="timer_8hpp_source.html">timer.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1sleep__awaiter.html">sleep_awaiter</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

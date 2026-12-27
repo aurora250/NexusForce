@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1sparse__vector__iterator" kind="struct" language="C++" prot="public">
     <compoundname>neforce::sparse_vector_iterator</compoundname>
     <basecompoundref refid="structneforce_1_1iiterator" prot="public" virt="non-virtual">neforce::iiterator&lt; sparse_vector_iterator&lt; IsConst, SparseVector &gt; &gt;</basecompoundref>
@@ -130,7 +130,6 @@
         <argsstring></argsstring>
         <name>container_</name>
         <qualifiedname>neforce::sparse_vector_iterator::container_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>关联容器指针 </para>
         </briefdescription>
@@ -146,7 +145,6 @@
         <argsstring></argsstring>
         <name>index_</name>
         <qualifiedname>neforce::sparse_vector_iterator::index_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>当前元素索引 </para>
         </briefdescription>
@@ -419,7 +417,7 @@
           <declname>rhs</declname>
         </param>
         <briefdescription>
-<para>计算到另一迭代器的距离 </para>
+<para>计算当前迭代器相对于另一迭代器的偏移 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -518,8 +516,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/sparse_vector.hpp" line="166" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/sparse_vector.hpp" bodystart="166" bodyend="166"/>
-        <referencedby refid="classneforce_1_1sparse__vector_1aba75ed6a9696ac5610d0f726c807ba35" compoundref="sparse__vector_8hpp" startline="679" endline="688">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
-        <referencedby refid="classneforce_1_1sparse__vector_1a479cb43386d859fe5e634388899cbe8c" compoundref="sparse__vector_8hpp" startline="668" endline="672">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1aba75ed6a9696ac5610d0f726c807ba35" compoundref="sparse__vector_8hpp" startline="745" endline="754">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1a479cb43386d859fe5e634388899cbe8c" compoundref="sparse__vector_8hpp" startline="734" endline="738">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1sparse__vector__iterator_1a1dbff1d8e3e2566bbc2d8cabaeec3f73" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1sparse__vector__iterator_1abe1b3adb8955999bf67407ad5a8dbd51" kindref="member">size_type</ref></type>
@@ -538,10 +536,10 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/sparse_vector.hpp" line="172" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/sparse_vector.hpp" bodystart="172" bodyend="172"/>
-        <referencedby refid="classneforce_1_1sparse__vector_1a4d16db30de12a8f7d5dbe894bc43f504" compoundref="sparse__vector_8hpp" startline="592" endline="615">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::emplace_equal_hint</referencedby>
-        <referencedby refid="classneforce_1_1sparse__vector_1ab4b0672cdb81e656094d20ff8b609489" compoundref="sparse__vector_8hpp" startline="495" endline="524">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::emplace_unique_hint</referencedby>
-        <referencedby refid="classneforce_1_1sparse__vector_1aba75ed6a9696ac5610d0f726c807ba35" compoundref="sparse__vector_8hpp" startline="679" endline="688">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
-        <referencedby refid="classneforce_1_1sparse__vector_1a479cb43386d859fe5e634388899cbe8c" compoundref="sparse__vector_8hpp" startline="668" endline="672">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1a4d16db30de12a8f7d5dbe894bc43f504" compoundref="sparse__vector_8hpp" startline="658" endline="681">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::emplace_equal_hint</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1ab4b0672cdb81e656094d20ff8b609489" compoundref="sparse__vector_8hpp" startline="561" endline="590">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::emplace_unique_hint</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1aba75ed6a9696ac5610d0f726c807ba35" compoundref="sparse__vector_8hpp" startline="745" endline="754">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1sparse__vector_1a479cb43386d859fe5e634388899cbe8c" compoundref="sparse__vector_8hpp" startline="734" endline="738">neforce::sparse_vector&lt; Key, pair&lt; Key, T &gt;, select1st&lt; pair&lt; Key, T &gt; &gt;, Compare, Alloc &gt;::erase</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -558,7 +556,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername>SparseVector</parametername>
+<parametername><ref refid="group___sparse_vector" kindref="compound">稀疏向量</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>稀疏向量类型</para>

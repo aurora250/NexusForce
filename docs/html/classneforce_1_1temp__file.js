@@ -1,12 +1,12 @@
 var classneforce_1_1temp__file =
 [
     [ "delete_policy", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715", [
-      [ "AUTO_DELETE", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a0b50bc869285e32ee020adfb4bbf6be3", null ],
-      [ "MANUAL_DELETE", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a826068b2bd64b20514626d0163dd5d9e", null ],
-      [ "KEEP_ON_EXIT", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a7c9e034a3c48134bebebc66e362a6221", null ]
+      [ "auto_delete", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a6daf4d08952ee247a223c46ad555c76e", null ],
+      [ "manual_delete", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a65db3e64037395f4800238540f737fcf", null ],
+      [ "keep_on_exit", "classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715a81bd350c7618af740fbc984a55aa5ba5", null ]
     ] ],
-    [ "temp_file", "classneforce_1_1temp__file.html#a51df0c71b757b35b027b4cf09cb9a08c", null ],
-    [ "temp_file", "classneforce_1_1temp__file.html#a1814656a3c82cbd44f682a41dff3b6aa", null ],
+    [ "temp_file", "classneforce_1_1temp__file.html#a9b206bdb783ed0eb0c95673ef1af5fbd", null ],
+    [ "temp_file", "classneforce_1_1temp__file.html#a0f11969606fd31b3cf2722dba6441414", null ],
     [ "~temp_file", "classneforce_1_1temp__file.html#a13fca269357947a44a589fdc6ea6bb47", null ],
     [ "temp_file", "classneforce_1_1temp__file.html#a7859d662530e4fcd789237f753677ae1", null ],
     [ "cleanup", "classneforce_1_1temp__file.html#a91a8d93e747d0b403f888e4f36ec3cba", null ],

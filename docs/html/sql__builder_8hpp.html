@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: sql_builder.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('sql__builder_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sql__builder_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,7 +122,7 @@ $(function(){initNavTree('sql__builder_8hpp.html','',''); });
 </div><div class="textblock"><div class="dynheader">
 sql_builder.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="sql__builder_8hpp__incl.svg" width="2124" height="1398"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="sql__builder_8hpp__incl.svg" width="2300" height="1744"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="sql__builder_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -134,52 +155,52 @@ sql_builder.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:ga9d5bf7a57d6624484d10d6145e3e9bc1" id="r_ga9d5bf7a57d6624484d10d6145e3e9bc1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#ga9d5bf7a57d6624484d10d6145e3e9bc1">neforce::sql_operate</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a63225f19fccb18e7c709f1fa11bc738e">sql_operate::SELECT</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a61ee777e7f71dc466c3b2c685d8d313b">sql_operate::INSERT</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a15a8022d0ed9cd9c2a2e756822703eb4">sql_operate::UPDATE</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a32f68a60cef40faedbc6af20298c1a1e">sql_operate::DELETE</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a99938282f04071859941e18f16efcf42">sql_operate::select</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ae0df5f3dfd2650ae5be9993434e2b2c0">sql_operate::insert</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a3ac340832f29c11538fbe2d6f75e8bcc">sql_operate::update</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a02aaa1f70ced421d7834d2b4581bb296">sql_operate::delete_</a>
 , <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a9be122a94f599cc4262ad4a613abbb74">sql_operate::DROP_TABLE</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1aa262b4a928241dd92c1757d259f4a15d">sql_operate::CREATE_TABLE</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a558384c2c0b6c0b6ae0cc816be03685d">sql_operate::CREATE_VIEW</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1aac403d102594d904560d836cb6568613">sql_operate::DROP_VIEW</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ab386e5db8c2208a1084a9404149d19e2">sql_operate::drop_table</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a23702fbfd6d36f16a4b2cfeee506afc3">sql_operate::create_table</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ab9bded2b4ee20c91e55d60cb81eb8b4c">sql_operate::create_view</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a1c932885f2309ac4b1e68eaeebd43fed">sql_operate::drop_view</a>
 , <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1adbb8fe69ef4e064475d836f5ceaf23ba">sql_operate::ALTER_TABLE</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1af832bfae3e1bbb1e150ab1c33a9206ea">sql_operate::CREATE_INDEX</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a6a8a4ad5c06b4e464d6b2aef4af7afce">sql_operate::DROP_INDEX</a>
-, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a0a83d15fde12983f199bdeb76667660f">sql_operate::TRUNCATE</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1ae05febac970104b40af7effda25bc81b">sql_operate::alter_table</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a944a6b8f733c536067d486b03c781d66">sql_operate::create_index</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a9b32459f749ac97881a842549542fcac">sql_operate::drop_index</a>
+, <a class="el" href="group___s_q_l.html#gga9d5bf7a57d6624484d10d6145e3e9bc1a244f58cf07c35fd48d7524b289551e5c">sql_operate::truncate</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga9d5bf7a57d6624484d10d6145e3e9bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQL操作类型枚举  <a href="group___s_q_l.html#ga9d5bf7a57d6624484d10d6145e3e9bc1">更多...</a><br /></td></tr>
-<tr class="memitem:gaea180310aa085a4e7c383e9e1f7afdc6" id="r_gaea180310aa085a4e7c383e9e1f7afdc6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#gaea180310aa085a4e7c383e9e1f7afdc6">neforce::sql_join</a> : uint8_t { <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6ac4540d3222d43c398e55b47cb3846a40">sql_join::INNER</a>
-, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a684d325a7303f52e64011467ff5c5758">sql_join::LEFT</a>
-, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a21507b40c80068eda19865706fdc2403">sql_join::RIGHT</a>
-, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6aba7de5bc6888294e5884b024a4c894f1">sql_join::FULL</a>
+<tr class="memitem:gaea180310aa085a4e7c383e9e1f7afdc6" id="r_gaea180310aa085a4e7c383e9e1f7afdc6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#gaea180310aa085a4e7c383e9e1f7afdc6">neforce::sql_join</a> : uint8_t { <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6aea97586b4aa0c141e4456912f3325f7f">sql_join::inner</a>
+, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a811882fecd5c7618d7099ebbd39ea254">sql_join::left</a>
+, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6a7c4f29407893c334a6cb7a87bf045c0d">sql_join::right</a>
+, <a class="el" href="group___s_q_l.html#ggaea180310aa085a4e7c383e9e1f7afdc6ae9dc924f238fa6cc29465942875fe8f0">sql_join::full</a>
  }</td></tr>
 <tr class="memdesc:gaea180310aa085a4e7c383e9e1f7afdc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">JOIN类型枚举  <a href="group___s_q_l.html#gaea180310aa085a4e7c383e9e1f7afdc6">更多...</a><br /></td></tr>
-<tr class="memitem:gaf4bbfe9260c8dcb76b126ef779f8bd6f" id="r_gaf4bbfe9260c8dcb76b126ef779f8bd6f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#gaf4bbfe9260c8dcb76b126ef779f8bd6f">neforce::sql_order</a> : uint8_t { <a class="el" href="group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fac6e421eaad140c1bc1a39980502df80c">sql_order::ASC</a>
-, <a class="el" href="group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa65a6d757dbb571ccc3af9706e9a5f607">sql_order::DESC</a>
+<tr class="memitem:gaf4bbfe9260c8dcb76b126ef779f8bd6f" id="r_gaf4bbfe9260c8dcb76b126ef779f8bd6f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#gaf4bbfe9260c8dcb76b126ef779f8bd6f">neforce::sql_order</a> : uint8_t { <a class="el" href="group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa375a52cb87b22005816fe7a418ec6660">sql_order::asc</a>
+, <a class="el" href="group___s_q_l.html#ggaf4bbfe9260c8dcb76b126ef779f8bd6fa1dee80c7d5ab2c1c90aa8d2f7dd47256">sql_order::desc</a>
  }</td></tr>
 <tr class="memdesc:gaf4bbfe9260c8dcb76b126ef779f8bd6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">排序方向枚举  <a href="group___s_q_l.html#gaf4bbfe9260c8dcb76b126ef779f8bd6f">更多...</a><br /></td></tr>
 <tr class="memitem:gabf0d47e12afb120420fa3924bbbe2ff8" id="r_gabf0d47e12afb120420fa3924bbbe2ff8"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#gabf0d47e12afb120420fa3924bbbe2ff8">neforce::sql_dialect</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b">sql_dialect::GENERIC</a>
-, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a14498b83dd1667a0c78f4fdaf5afbf4b">sql_dialect::MYSQL</a>
-, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a3efccad6e4b6b2044be88d6b86505a5b">sql_dialect::POSTGRESQL</a>
-, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a624f0d1fb84ced47f6b4d05e8ab82c7b">sql_dialect::SQLITE</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9">sql_dialect::generic</a>
+, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a81c3b080dad537de7e10e0987a4bf52e">sql_dialect::mysql</a>
+, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ae4728f444b24839e3f80adf3829bcba9">sql_dialect::postgresql</a>
+, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a786d348e95448121dc5b7387e22e4fff">sql_dialect::sqlite</a>
 , <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a1d37e2cfa8532be01d3f89c76ccfe4a9">sql_dialect::MSSQL</a>
-, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ac3e3f219b6b8cad735598568fe19ca71">sql_dialect::ORACLE</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8aa0589ddd20d56ac0fd4c8f1c83177672">sql_dialect::mssql</a>
+, <a class="el" href="group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8aa189c633d9995e11bf8607170ec9a4b8">sql_dialect::oracle</a>
 <br />
  }</td></tr>
 <tr class="memdesc:gabf0d47e12afb120420fa3924bbbe2ff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据库方言  <a href="group___s_q_l.html#gabf0d47e12afb120420fa3924bbbe2ff8">更多...</a><br /></td></tr>
 <tr class="memitem:ga323f146238596dbe7575eba83329f2d2" id="r_ga323f146238596dbe7575eba83329f2d2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_q_l.html#ga323f146238596dbe7575eba83329f2d2">neforce::sql_set_op</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aea931da33de8ba05c3635a51c2b25d75">sql_set_op::UNION</a>
-, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ad26655ba2f0d4c9948014d37b9e3a0e7">sql_set_op::UNION_ALL</a>
-, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a24bdbe2bcaf533b7b3f0bd58bfa7f291">sql_set_op::INTERSECT</a>
-, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a10a18cf6670e41b64f27694357caa528">sql_set_op::INTERSECT_ALL</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2afb9e7cefddbae033cd2eba90c8cba087">sql_set_op::union_</a>
+, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aaf76d4566e338282596697b7f21ac0db">sql_set_op::union_all</a>
+, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aea228c391b72961cc1370e2d66442d86">sql_set_op::intersect</a>
+, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2a04a3c4107ff0c32553d1b3457aa92de9">sql_set_op::intersect_all</a>
 , <br />
-&#160;&#160;<a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ab551ec5ea8c2d00004c85f7da65582a5">sql_set_op::EXCEPT_</a>
-, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ac74342226063113d37ee5f751877ab3c">sql_set_op::EXCEPT_ALL</a>
+&#160;&#160;<a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2ad1cc652b86b9858fe78058511716e92f">sql_set_op::except</a>
+, <a class="el" href="group___s_q_l.html#gga323f146238596dbe7575eba83329f2d2aba35fa5a55fddcbd8bf8eec49d646871">sql_set_op::except_all</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga323f146238596dbe7575eba83329f2d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">集合操作类型枚举  <a href="group___s_q_l.html#ga323f146238596dbe7575eba83329f2d2">更多...</a><br /></td></tr>
@@ -203,7 +224,7 @@ sql_builder.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>db</b></li><li class="navelem"><a href="sql__builder_8hpp.html">sql_builder.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,201 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: io_error.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('io__error_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">io_error.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="io__error_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_IO_IO_ERROR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_IO_IO_ERROR_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="error__code_8hpp.html">NeForce/core/exception/error_code.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;NeForce/core/utility/expected.hpp&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___i_o_error.html#gaa007ccfc2def90e79206e606e3f7fbe6">   26</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___i_o_error.html#gaa007ccfc2def90e79206e606e3f7fbe6">io_errc</a> : <a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a> {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a09f3645c755dc42466f97cbbc7896000">   27</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a09f3645c755dc42466f97cbbc7896000">end_of_stream</a> = 1, </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ab8328ce74de4af0fd6e177d2f9a840ec">   28</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ab8328ce74de4af0fd6e177d2f9a840ec">would_block</a>,       </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6afadb76763385627e57ec386c9b6038f0">   29</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afadb76763385627e57ec386c9b6038f0">interrupted</a>,       </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a56c27b1ab1a5a5a0eae853cabb4dc0c1">   30</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">timed_out</a>,         </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ad5c39a1d9aced393f835f334a1fb9206">   31</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ad5c39a1d9aced393f835f334a1fb9206">canceled</a>,          </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a2f0338eed54503152be1d31c93c9c2f1">   32</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">broken_pipe</a>,       </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a6b1a77eefb001009d87f53a6ab0f94cf">   33</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a6b1a77eefb001009d87f53a6ab0f94cf">not_open</a>,          </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ae55d43eabeefe5a8271b4a3c898bd18f">   34</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">invalid_argument</a>,  </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a7e2296566d75dcf2e0f47e8ae4db28da">   35</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a7e2296566d75dcf2e0f47e8ae4db28da">message_too_large</a>, </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a43c09831647cc3d85b480f8815f0eef7">   36</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a43c09831647cc3d85b480f8815f0eef7">no_progress</a>,       </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a9665c745d0a9132d8da6ed55e89a0564">   37</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">protocol_error</a>,    </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a1a5b101afc11147048312dd33b62e008">   38</a></span>    <a class="code hl_enumvalue" href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a1a5b101afc11147048312dd33b62e008">unexpected_eof</a>     </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="group___i_o_error.html#gac5e179bbe293b737628d61ac9fa7d242">   45</a></span>NEFORCE_API <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__category.html">error_category</a>&amp; <a class="code hl_function" href="group___i_o_error.html#gac5e179bbe293b737628d61ac9fa7d242">io_category</a>() noexcept;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ga34134837b6f2e37152f2725f125cf808">   52</a></span>inline <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a> <a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(const <a class="code hl_enumeration" href="group___i_o_error.html#gaa007ccfc2def90e79206e606e3f7fbe6">io_errc</a> e) noexcept {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a><span class="keyword">&gt;</span>(e), <a class="code hl_function" href="group___i_o_error.html#gac5e179bbe293b737628d61ac9fa7d242">io_category</a>());</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="group___i_o_error.html#gae223f0ccfce79e9877893e847b85430a">   62</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___i_o_error.html#gae223f0ccfce79e9877893e847b85430a">io_result</a> = expected&lt;T, error_code&gt;;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group___i_o_error.html#ga938dc9f611b18bafdd3581af9103542f">   68</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___i_o_error.html#ga938dc9f611b18bafdd3581af9103542f">io_deadline</a> = <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="group___i_o_error.html#gaf69809760608f504ae6ef960828de4ea">   75</a></span>NEFORCE_NODISCARD <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___i_o_error.html#gaf69809760608f504ae6ef960828de4ea">deadline_expired</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___i_o_error.html#ga938dc9f611b18bafdd3581af9103542f">io_deadline</a> deadline = {}) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">return</span> deadline != io_deadline{} &amp;&amp; steady_clock::now() &gt;= deadline;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> <span class="comment">// IOError</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_IO_IO_ERROR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1error__category_html"><div class="ttname"><a href="classneforce_1_1error__category.html">neforce::error_category</a></div><div class="ttdoc">错误类别抽象基类</div><div class="ttdef"><b>定义</b> <a href="error__category_8hpp_source.html#l00037">error_category.hpp:37</a></div></div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
+<div class="ttc" id="aerror__code_8hpp_html"><div class="ttname"><a href="error__code_8hpp.html">error_code.hpp</a></div><div class="ttdoc">错误码</div></div>
+<div class="ttc" id="agroup___core_types_html_gaa0af497ed9ed410d4c911b409653515a"><div class="ttname"><a href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">neforce::int32_t</a></div><div class="ttdeci">int int32_t</div><div class="ttdoc">32位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga256f3211b785b1c332316414931818dd"><div class="ttname"><a href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a></div><div class="ttdeci">error_code make_error_code(const async_error e) noexcept</div><div class="ttdoc">构造异步错误码</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00080">task.hpp:80</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">neforce::errc::broken_pipe</a></div><div class="ttdeci">@ broken_pipe</div><div class="ttdoc">管道破裂</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00045">errc.hpp:45</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">neforce::errc::timed_out</a></div><div class="ttdeci">@ timed_out</div><div class="ttdoc">超时</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00064">errc.hpp:64</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">neforce::errc::protocol_error</a></div><div class="ttdeci">@ protocol_error</div><div class="ttdoc">协议错误</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00061">errc.hpp:61</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">neforce::errc::invalid_argument</a></div><div class="ttdeci">@ invalid_argument</div><div class="ttdoc">无效参数</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00041">errc.hpp:41</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681afadb76763385627e57ec386c9b6038f0"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681afadb76763385627e57ec386c9b6038f0">neforce::errc::interrupted</a></div><div class="ttdeci">@ interrupted</div><div class="ttdoc">被中断</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00097">errc.hpp:97</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ga938dc9f611b18bafdd3581af9103542f"><div class="ttname"><a href="group___i_o_error.html#ga938dc9f611b18bafdd3581af9103542f">neforce::io_deadline</a></div><div class="ttdeci">steady_clock::time_point io_deadline</div><div class="ttdoc">I/O 截止时间</div><div class="ttdef"><b>定义</b> <a href="#l00068">io_error.hpp:68</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_gaa007ccfc2def90e79206e606e3f7fbe6"><div class="ttname"><a href="group___i_o_error.html#gaa007ccfc2def90e79206e606e3f7fbe6">neforce::io_errc</a></div><div class="ttdeci">io_errc</div><div class="ttdoc">I/O 操作错误码</div><div class="ttdef"><b>定义</b> <a href="#l00026">io_error.hpp:26</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_gac5e179bbe293b737628d61ac9fa7d242"><div class="ttname"><a href="group___i_o_error.html#gac5e179bbe293b737628d61ac9fa7d242">neforce::io_category</a></div><div class="ttdeci">const error_category &amp; io_category() noexcept</div><div class="ttdoc">获取 I/O 错误类别</div></div>
+<div class="ttc" id="agroup___i_o_error_html_gae223f0ccfce79e9877893e847b85430a"><div class="ttname"><a href="group___i_o_error.html#gae223f0ccfce79e9877893e847b85430a">neforce::io_result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; io_result</div><div class="ttdoc">统一 I/O 结果类型</div><div class="ttdef"><b>定义</b> <a href="#l00062">io_error.hpp:62</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_gaf69809760608f504ae6ef960828de4ea"><div class="ttname"><a href="group___i_o_error.html#gaf69809760608f504ae6ef960828de4ea">neforce::deadline_expired</a></div><div class="ttdeci">bool deadline_expired(const io_deadline deadline={}) noexcept</div><div class="ttdoc">检查截止时间是否已到</div><div class="ttdef"><b>定义</b> <a href="#l00075">io_error.hpp:75</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6a09f3645c755dc42466f97cbbc7896000"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a09f3645c755dc42466f97cbbc7896000">neforce::io_errc::end_of_stream</a></div><div class="ttdeci">@ end_of_stream</div><div class="ttdoc">对端正常关闭</div><div class="ttdef"><b>定义</b> <a href="#l00027">io_error.hpp:27</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6a1a5b101afc11147048312dd33b62e008"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a1a5b101afc11147048312dd33b62e008">neforce::io_errc::unexpected_eof</a></div><div class="ttdeci">@ unexpected_eof</div><div class="ttdoc">整读过程中对端提前关闭</div><div class="ttdef"><b>定义</b> <a href="#l00038">io_error.hpp:38</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6a43c09831647cc3d85b480f8815f0eef7"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a43c09831647cc3d85b480f8815f0eef7">neforce::io_errc::no_progress</a></div><div class="ttdeci">@ no_progress</div><div class="ttdoc">写入无法推进</div><div class="ttdef"><b>定义</b> <a href="#l00036">io_error.hpp:36</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6a6b1a77eefb001009d87f53a6ab0f94cf"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a6b1a77eefb001009d87f53a6ab0f94cf">neforce::io_errc::not_open</a></div><div class="ttdeci">@ not_open</div><div class="ttdoc">对象未打开</div><div class="ttdef"><b>定义</b> <a href="#l00033">io_error.hpp:33</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6a7e2296566d75dcf2e0f47e8ae4db28da"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6a7e2296566d75dcf2e0f47e8ae4db28da">neforce::io_errc::message_too_large</a></div><div class="ttdeci">@ message_too_large</div><div class="ttdoc">超过消息/缓冲上限</div><div class="ttdef"><b>定义</b> <a href="#l00035">io_error.hpp:35</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6ab8328ce74de4af0fd6e177d2f9a840ec"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ab8328ce74de4af0fd6e177d2f9a840ec">neforce::io_errc::would_block</a></div><div class="ttdeci">@ would_block</div><div class="ttdoc">非阻塞模式下当前无法推进</div><div class="ttdef"><b>定义</b> <a href="#l00028">io_error.hpp:28</a></div></div>
+<div class="ttc" id="agroup___i_o_error_html_ggaa007ccfc2def90e79206e606e3f7fbe6ad5c39a1d9aced393f835f334a1fb9206"><div class="ttname"><a href="group___i_o_error.html#ggaa007ccfc2def90e79206e606e3f7fbe6ad5c39a1d9aced393f835f334a1fb9206">neforce::io_errc::canceled</a></div><div class="ttdeci">@ canceled</div><div class="ttdoc">被取消</div><div class="ttdef"><b>定义</b> <a href="#l00031">io_error.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html_a571235516977f769fec5e0eaaf49e077"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">neforce::steady_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; steady_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00102">clocks.hpp:102</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>io</b></li><li class="navelem"><a href="io__error_8hpp.html">io_error.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

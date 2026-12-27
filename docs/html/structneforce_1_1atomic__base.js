@@ -23,8 +23,6 @@ var structneforce_1_1atomic__base =
     [ "fetch_sub", "structneforce_1_1atomic__base.html#a11641878061ade078109e3ad401bbb50", null ],
     [ "fetch_xor", "structneforce_1_1atomic__base.html#a05de12a7e9c259cccbfec589a65a3bbd", null ],
     [ "fetch_xor", "structneforce_1_1atomic__base.html#a838939dd09f82d2cbceae64d0f80f234", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__base.html#af09348a34d8783549670efdad7a0f606", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__base.html#a983ec5e1fcb11c9988108227166ca478", null ],
     [ "load", "structneforce_1_1atomic__base.html#a502e1ae4dbead44d2a89f074a483373c", null ],
     [ "load", "structneforce_1_1atomic__base.html#a3d5f0457cf33ecacb59eb410bbda8316", null ],
     [ "notify_all", "structneforce_1_1atomic__base.html#a4680e94704584072bda4094b92c3f10c", null ],

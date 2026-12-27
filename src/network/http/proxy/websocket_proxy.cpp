@@ -427,10 +427,10 @@ namespace {
             bool client_read = true;
             bool backend_read = true;
             while (!aborted.load(memory_order_relaxed) && (client_read || backend_read)) {
-                int timeout_ms = -1;
+                milliseconds timeout = -1;
                 if (idle_timeout.count() > 0) {
-                    const auto count = idle_timeout.count();
-                    timeout_ms = count > 2147483647 ? 2147483647 : static_cast<int>(count);
+                    const auto count = idle_timeout;
+                    timeout = count.count() > 2147483647 ? 2147483647 : count;
                 }
                 ::pollfd fds[2];
                 int nfds = 0;
@@ -452,7 +452,7 @@ namespace {
                     break;
                 }
 #ifdef NEFORCE_PLATFORM_WINDOWS
-                const int ret = ::WSAPoll(fds, nfds, timeout_ms);
+                const int ret = ::WSAPoll(fds, nfds, static_cast<int>(timeout.count()));
                 if (ret < 0) {
                     if (::WSAGetLastError() == WSAEINTR) {
                         continue;
@@ -460,7 +460,7 @@ namespace {
                     break;
                 }
 #else
-                const int ret = ::poll(fds, nfds, timeout_ms);
+                const int ret = ::poll(fds, nfds, static_cast<int>(timeout.count()));
                 if (ret < 0) {
                     if (errno == EINTR) {
                         continue;

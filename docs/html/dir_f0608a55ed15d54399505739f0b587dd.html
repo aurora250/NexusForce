@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: dom 目录参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('dir_f0608a55ed15d54399505739f0b587dd.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dir_f0608a55ed15d54399505739f0b587dd.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,18 +121,30 @@ dom 的目录依赖关系图</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 文件</h2></td></tr>
+<tr class="memitem:canvas_2Ehpp" id="r_canvas_2Ehpp"><td class="memItemLeft"><a href="canvas_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="canvas_8hpp.html">canvas.hpp</a></td></tr>
+<tr class="memdesc:canvas_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">自定义画布绘制上下文 <br /></td></tr>
+<tr class="memitem:code_5Fblock_2Ehpp" id="r_code_5Fblock_2Ehpp"><td class="memItemLeft"><a href="code__block_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="code__block_8hpp.html">code_block.hpp</a></td></tr>
+<tr class="memdesc:code__block_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">代码块元素 <br /></td></tr>
+<tr class="memitem:diff_2Ehpp" id="r_diff_2Ehpp"><td class="memItemLeft"><a href="diff_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="diff_8hpp.html">diff.hpp</a></td></tr>
+<tr class="memdesc:diff_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">差异视图元素 <br /></td></tr>
 <tr class="memitem:element_2Ehpp" id="r_element_2Ehpp"><td class="memItemLeft"><a href="element_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="element_8hpp.html">element.hpp</a></td></tr>
 <tr class="memdesc:element_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚拟UI元素 <br /></td></tr>
 <tr class="memitem:gauge_2Ehpp" id="r_gauge_2Ehpp"><td class="memItemLeft"><a href="gauge_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="gauge_8hpp.html">gauge.hpp</a></td></tr>
 <tr class="memdesc:gauge_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">进度条元素 <br /></td></tr>
 <tr class="memitem:graph_2Ehpp" id="r_graph_2Ehpp"><td class="memItemLeft"><a href="graph_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="graph_8hpp.html">graph.hpp</a></td></tr>
 <tr class="memdesc:graph_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">折线图元素 <br /></td></tr>
+<tr class="memitem:highlight_2Ehpp" id="r_highlight_2Ehpp"><td class="memItemLeft"><a href="highlight_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="highlight_8hpp.html">highlight.hpp</a></td></tr>
+<tr class="memdesc:highlight_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">表驱动语法高亮 <br /></td></tr>
+<tr class="memitem:latex_2Ehpp" id="r_latex_2Ehpp"><td class="memItemLeft"><a href="latex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="latex_8hpp.html">latex.hpp</a></td></tr>
+<tr class="memdesc:latex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">LaTeX 公式排版 <br /></td></tr>
 <tr class="memitem:layout_2Ehpp" id="r_layout_2Ehpp"><td class="memItemLeft"><a href="layout_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="layout_8hpp.html">layout.hpp</a></td></tr>
 <tr class="memdesc:layout_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flexbox布局引擎 <br /></td></tr>
 <tr class="memitem:layout_5Ftypes_2Ehpp" id="r_layout_5Ftypes_2Ehpp"><td class="memItemLeft"><a href="layout__types_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="layout__types_8hpp.html">layout_types.hpp</a></td></tr>
 <tr class="memdesc:layout__types_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">布局基础类型 <br /></td></tr>
 <tr class="memitem:linear_5Fgradient_2Ehpp" id="r_linear_5Fgradient_2Ehpp"><td class="memItemLeft"><a href="linear__gradient_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="linear__gradient_8hpp.html">linear_gradient.hpp</a></td></tr>
 <tr class="memdesc:linear__gradient_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">线性渐变 <br /></td></tr>
+<tr class="memitem:markdown_2Ehpp" id="r_markdown_2Ehpp"><td class="memItemLeft"><a href="markdown_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="markdown_8hpp.html">markdown.hpp</a></td></tr>
+<tr class="memdesc:markdown_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Markdown 渲染元素 <br /></td></tr>
 <tr class="memitem:paragraph_2Ehpp" id="r_paragraph_2Ehpp"><td class="memItemLeft"><a href="paragraph_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="paragraph_8hpp.html">paragraph.hpp</a></td></tr>
 <tr class="memdesc:paragraph_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">文本段落元素 <br /></td></tr>
 <tr class="memitem:ref_2Ehpp" id="r_ref_2Ehpp"><td class="memItemLeft"><a href="ref_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="ref_8hpp.html">ref.hpp</a></td></tr>
@@ -126,6 +159,12 @@ dom 的目录依赖关系图</div>
 <tr class="memdesc:style_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">TUI样式与主题系统 <br /></td></tr>
 <tr class="memitem:table_2Ehpp" id="r_table_2Ehpp"><td class="memItemLeft"><a href="table_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="table_8hpp.html">table.hpp</a></td></tr>
 <tr class="memdesc:table_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明式表格构建器 <br /></td></tr>
+<tr class="memitem:text_5Flayout_2Ehpp" id="r_text_5Flayout_2Ehpp"><td class="memItemLeft"><a href="text__layout_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="text__layout_8hpp.html">text_layout.hpp</a></td></tr>
+<tr class="memdesc:text__layout_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">文本排版计算 <br /></td></tr>
+<tr class="memitem:theme_2Ehpp" id="r_theme_2Ehpp"><td class="memItemLeft"><a href="theme_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="theme_8hpp.html">theme.hpp</a></td></tr>
+<tr class="memdesc:theme_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">主题目录、调色板与颜色工具 <br /></td></tr>
+<tr class="memitem:theme_5Frole_2Ehpp" id="r_theme_5Frole_2Ehpp"><td class="memItemLeft"><a href="theme__role_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="theme__role_8hpp.html">theme_role.hpp</a></td></tr>
+<tr class="memdesc:theme__role_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">主题颜色角色与内置调色板标识 <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -141,7 +180,7 @@ dom 的目录依赖关系图</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: time_point.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('time__point_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('time__point_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -108,8 +129,8 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">struct </span>__timepoint_common_type {};</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> CommonT, <span class="keyword">typename</span> Clock&gt;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">struct </span>__timepoint_common_type&lt;CommonT, Clock, <a class="code hl_typedef" href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">void_t</a>&lt;typename CommonT::type&gt;&gt; {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">using </span>type = time_point&lt;Clock, typename CommonT::type&gt;;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">struct </span>__timepoint_common_type&lt;CommonT, Clock, <a class="code hl_typedef" href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">void_t</a>&lt;typename CommonT::<a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a>&gt;&gt; {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = time_point&lt;Clock, typename CommonT::type&gt;;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>NEFORCE_END_INNER__</div>
@@ -120,12 +141,12 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur&gt;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">struct </span>common_type&lt;time_point&lt;Clock, Dur&gt;, time_point&lt;Clock, Dur&gt;&gt; {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">using </span>type = time_point&lt;Clock, Dur&gt;;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = time_point&lt;Clock, Dur&gt;;</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur&gt;</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">struct </span>common_type&lt;time_point&lt;Clock, Dur&gt;&gt; {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">using </span>type = time_point&lt;Clock, Dur&gt;;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = time_point&lt;Clock, Dur&gt;;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>};</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
@@ -206,22 +227,22 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="structneforce_1_1time__point.html#aa3135a0a4d248baf73a2d2cfcc80363b">  186</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <a class="code hl_function" href="structneforce_1_1time__point.html#ae48def2466018b6c8d716a547d01cb87">time_point</a> <a class="code hl_function" href="structneforce_1_1time__point.html#aa3135a0a4d248baf73a2d2cfcc80363b">max</a>() noexcept { <span class="keywordflow">return</span> <a class="code hl_function" href="structneforce_1_1time__point.html#ae48def2466018b6c8d716a547d01cb87">time_point</a>(duration_type::max()); }</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    NEFORCE_ALWAYS_INLINE <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, nanoseconds&gt;</a> to_nano()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, nanoseconds&gt;</a> to_nano()<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___duration.html#ga89d9c0e7540c0ac580481c7de279ad3b">time_cast&lt;nanoseconds&gt;</a>(*<span class="keyword">this</span>);</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    }</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, microseconds&gt; to_micro()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, microseconds&gt; to_micro()<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">return</span> _NEFORCE time_cast&lt;microseconds&gt;(*<span class="keyword">this</span>);</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, milliseconds&gt; to_milli()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, milliseconds&gt; to_milli()<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="keywordflow">return</span> _NEFORCE time_cast&lt;milliseconds&gt;(*<span class="keyword">this</span>);</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, seconds&gt; to_sec()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;seconds&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, minutes&gt; to_minu()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;minutes&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, hours&gt; to_hour()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;hours&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, days&gt; to_day()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;days&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, weeks&gt; to_week()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;weeks&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, years&gt; to_year()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;years&gt;(*<span class="keyword">this</span>); }</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    NEFORCE_ALWAYS_INLINE time_point&lt;Clock, months&gt; to_month()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;months&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, seconds&gt; to_sec()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;seconds&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, minutes&gt; to_minu()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;minutes&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, hours&gt; to_hour()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;hours&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, days&gt; to_day()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;days&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, weeks&gt; to_week()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;weeks&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, years&gt; to_year()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;years&gt;(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_define" href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a> time_point&lt;Clock, months&gt; to_month()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _NEFORCE time_cast&lt;months&gt;(*<span class="keyword">this</span>); }</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
 </div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
@@ -235,7 +256,7 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur1, <span class="keyword">typename</span> Rep2, <span class="keyword">typename</span> Period2&gt;</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="keyword">constexpr</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, common_type_t&lt;Dur1, duration&lt;Rep2, Period2&gt;</a>&gt;&gt;</div>
 <div class="foldopen" id="foldopen00223" data-start="{" data-end="}">
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="group___time_point.html#gad589f0feecd6d0b3058fa4f5cc21a87e">  223</a></span><a class="code hl_function" href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">operator+</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="group___time_point.html#gad589f0feecd6d0b3058fa4f5cc21a87e">  223</a></span>operator+(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">using </span>duration2 = <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>;</div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keyword">using </span>common_duration = <a class="code hl_typedef" href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">common_type_t&lt;Dur1, duration2&gt;</a>;</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keyword">using </span>result_time_point = <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, common_duration&gt;</a>;</div>
@@ -246,7 +267,7 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Rep1, <span class="keyword">typename</span> Period1, <span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur2&gt;</div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="keyword">constexpr</span> time_point&lt;Clock, common_type_t&lt;duration&lt;Rep1, Period1&gt;, Dur2&gt;&gt;</div>
 <div class="foldopen" id="foldopen00242" data-start="{" data-end="}">
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="group___time_point.html#ga0d9208f4bb5f9a1014e090c4696bcbae">  242</a></span><a class="code hl_function" href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">operator+</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep1, Period1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="group___time_point.html#ga0d9208f4bb5f9a1014e090c4696bcbae">  242</a></span>operator+(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep1, Period1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="keyword">using </span>duration1 = <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep1, Period1&gt;</a>;</div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keyword">using </span>common_duration = <a class="code hl_typedef" href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">common_type_t&lt;duration1, Dur2&gt;</a>;</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keyword">using </span>result_time_point = <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, common_duration&gt;</a>;</div>
@@ -257,7 +278,7 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur1, <span class="keyword">typename</span> Rep2, <span class="keyword">typename</span> Period2&gt;</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="keyword">constexpr</span> time_point&lt;Clock, common_type_t&lt;Dur1, duration&lt;Rep2, Period2&gt;&gt;&gt;</div>
 <div class="foldopen" id="foldopen00261" data-start="{" data-end="}">
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="group___time_point.html#gadd33b05f7960943f2a165a0636ffb56b">  261</a></span><a class="code hl_function" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">operator-</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="group___time_point.html#gadd33b05f7960943f2a165a0636ffb56b">  261</a></span>operator-(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keyword">using </span>duration2 = <a class="code hl_class" href="structneforce_1_1duration.html">duration&lt;Rep2, Period2&gt;</a>;</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keyword">using </span>common_duration = <a class="code hl_typedef" href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">common_type_t&lt;Dur1, duration2&gt;</a>;</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keyword">using </span>result_time_point = <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, common_duration&gt;</a>;</div>
@@ -267,21 +288,21 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span></div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur1, <span class="keyword">typename</span> Dur2&gt;</div>
 <div class="foldopen" id="foldopen00278" data-start="{" data-end="}">
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="group___time_point.html#ga08ce7e3eb478bee758f4e1ce5a1b682e">  278</a></span><span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">common_type_t&lt;Dur1, Dur2&gt;</a> <a class="code hl_function" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">operator-</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="group___time_point.html#ga08ce7e3eb478bee758f4e1ce5a1b682e">  278</a></span><span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">common_type_t&lt;Dur1, Dur2&gt;</a> operator-(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">return</span> lhs.<a class="code hl_function" href="structneforce_1_1time__point.html#abf935471104df1dd06fa58e6a127ad1a">since_epoch</a>() - rhs.<a class="code hl_function" href="structneforce_1_1time__point.html#abf935471104df1dd06fa58e6a127ad1a">since_epoch</a>();</div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>}</div>
 </div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span></div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur1, <span class="keyword">typename</span> Dur2&gt;</div>
 <div class="foldopen" id="foldopen00292" data-start="{" data-end="}">
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno"><a class="line" href="group___time_point.html#ga927f729b7d103359b597a6c0a0397bf1">  292</a></span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga6a8b8801c0a30a7e84b4b051aa943b64">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno"><a class="line" href="group___time_point.html#ga927f729b7d103359b597a6c0a0397bf1">  292</a></span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordflow">return</span> lhs.<a class="code hl_function" href="structneforce_1_1time__point.html#abf935471104df1dd06fa58e6a127ad1a">since_epoch</a>() == rhs.<a class="code hl_function" href="structneforce_1_1time__point.html#abf935471104df1dd06fa58e6a127ad1a">since_epoch</a>();</div>
 <div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>}</div>
 </div>
 <div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span></div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Clock, <span class="keyword">typename</span> Dur1, <span class="keyword">typename</span> Dur2&gt;</div>
 <div class="foldopen" id="foldopen00306" data-start="{" data-end="}">
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno"><a class="line" href="group___time_point.html#ga5431af541dab5f89a4e244877235cf60">  306</a></span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga245168fc07a7b8f6d303ddab962e1bea">operator!=</a>(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno"><a class="line" href="group___time_point.html#ga5431af541dab5f89a4e244877235cf60">  306</a></span><span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur1&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="structneforce_1_1time__point.html">time_point&lt;Clock, Dur2&gt;</a>&amp; rhs) {</div>
 <div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordflow">return</span> !(lhs == rhs);</div>
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
 </div>
@@ -320,10 +341,8 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div class="ttc" id="aduration_8hpp_html"><div class="ttname"><a href="duration_8hpp.html">duration.hpp</a></div><div class="ttdoc">持续时间类型</div></div>
 <div class="ttc" id="agroup___duration_html_ga89d9c0e7540c0ac580481c7de279ad3b"><div class="ttname"><a href="group___duration.html#ga89d9c0e7540c0ac580481c7de279ad3b">neforce::time_cast</a></div><div class="ttdeci">constexpr ToDur time_cast(const duration&lt; Rep, Period &gt; &amp;value)</div><div class="ttdoc">持续时间类型转换</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00144">duration.hpp:144</a></div></div>
 <div class="ttc" id="agroup___duration_html_gaa617e1783a20152a1bd44dee1be8a9fb"><div class="ttname"><a href="group___duration.html#gaa617e1783a20152a1bd44dee1be8a9fb">neforce::is_duration_v</a></div><div class="ttdeci">constexpr bool is_duration_v</div><div class="ttdoc">is_duration的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00130">duration.hpp:130</a></div></div>
-<div class="ttc" id="agroup___function_wrapper_html_ga245168fc07a7b8f6d303ddab962e1bea"><div class="ttname"><a href="group___function_wrapper.html#ga245168fc07a7b8f6d303ddab962e1bea">neforce::operator!=</a></div><div class="ttdeci">bool operator!=(const function&lt; Res(Args...)&gt; &amp;f, nullptr_t np) noexcept</div><div class="ttdoc">不等于空指针比较</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00556">functional/function.hpp:556</a></div></div>
-<div class="ttc" id="agroup___function_wrapper_html_ga6a8b8801c0a30a7e84b4b051aa943b64"><div class="ttname"><a href="group___function_wrapper.html#ga6a8b8801c0a30a7e84b4b051aa943b64">neforce::operator==</a></div><div class="ttdeci">bool operator==(const function&lt; Res(Args...)&gt; &amp;f, nullptr_t np) noexcept</div><div class="ttdoc">等于空指针比较</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00530">functional/function.hpp:530</a></div></div>
-<div class="ttc" id="agroup___normal_iterators_html_gab2a31b6b3c5af6fd89f265a2fb9bd113"><div class="ttname"><a href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">neforce::operator-</a></div><div class="ttdeci">constexpr auto operator-(const normal_iterator&lt; LeftIter &gt; &amp;lhs, const normal_iterator&lt; RightIter &gt; &amp;rhs) noexcept -&gt; decltype(lhs.base() - rhs.base())</div><div class="ttdoc">减法运算符</div><div class="ttdef"><b>定义</b> <a href="normal__iterator_8hpp_source.html#l00289">normal_iterator.hpp:289</a></div></div>
-<div class="ttc" id="agroup___normal_iterators_html_gad76d2365c04436d22dcec3d28287f159"><div class="ttname"><a href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">neforce::operator+</a></div><div class="ttdeci">constexpr normal_iterator&lt; Iterator &gt; operator+(iter_difference_t&lt; normal_iterator&lt; Iterator &gt; &gt; n, const normal_iterator&lt; Iterator &gt; &amp;iter) noexcept</div><div class="ttdoc">加法运算符</div><div class="ttdef"><b>定义</b> <a href="normal__iterator_8hpp_source.html#l00314">normal_iterator.hpp:314</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_gaadb356601f82fbef50459825de7f5ebf"><div class="ttname"><a href="group___performance_hints.html#gaadb356601f82fbef50459825de7f5ebf">NEFORCE_ALWAYS_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE</div><div class="ttdoc">强制编译器内联函数</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00797">c++config.hpp:797</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="highlight_8hpp_source.html#l00032">highlight.hpp:32</a></div></div>
 <div class="ttc" id="agroup___type_attribute_operations_html_gadd302feb38cdc0a2f632b46b2b10e981"><div class="ttname"><a href="group___type_attribute_operations.html#gadd302feb38cdc0a2f632b46b2b10e981">neforce::common_type_t</a></div><div class="ttdeci">typename common_type&lt; Types... &gt;::type common_type_t</div><div class="ttdoc">common_type的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03649">type_traits.hpp:3649</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga4eaf51a67b0ec2007e0d15956d0cff65"><div class="ttname"><a href="group___type_traits_utilities.html#ga4eaf51a67b0ec2007e0d15956d0cff65">neforce::void_t</a></div><div class="ttdeci">void void_t</div><div class="ttdoc">将任意类型映射为void</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00092">type_traits.hpp:92</a></div></div>
 <div class="ttc" id="astructneforce_1_1duration_html"><div class="ttname"><a href="structneforce_1_1duration.html">neforce::duration</a></div><div class="ttdoc">持续时间类模板</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00176">duration.hpp:176</a></div></div>
@@ -352,7 +371,7 @@ $(function(){initNavTree('time__point_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>time</b></li><li class="navelem"><a href="time__point_8hpp.html">time_point.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

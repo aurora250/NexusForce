@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 128位整数</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___int128.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___int128.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -111,7 +132,7 @@ $(function(){initNavTree('group___int128.html','',''); });
 <tr class="memdesc:ga58788d8a58d28199586c49f9f72698b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">除法赋值  <br /></td></tr>
 <tr class="memitem:ga3dcfe307d975715db5ed7365bab359a7" id="r_ga3dcfe307d975715db5ed7365bab359a7"><td class="memItemLeft">constexpr uint128_t &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga3dcfe307d975715db5ed7365bab359a7">neforce::uint128_t::operator%=</a> (const uint128_t &amp;other)</td></tr>
 <tr class="memdesc:ga3dcfe307d975715db5ed7365bab359a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">取模赋值  <br /></td></tr>
-<tr class="memitem:gae7585188f450a3a2653753e5d1516512" id="r_gae7585188f450a3a2653753e5d1516512"><td class="memItemLeft">static constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#gae7585188f450a3a2653753e5d1516512">neforce::uint128_t::divmod128</a> (const uint128_t &amp;dividend, const uint128_t &amp;divisor, uint128_t &amp;quotient, uint128_t &amp;<a class="el" href="group___math_functions.html#ga8f4d76dded4266153cdf84129372cc93">remainder</a>)</td></tr>
+<tr class="memitem:gae7585188f450a3a2653753e5d1516512" id="r_gae7585188f450a3a2653753e5d1516512"><td class="memItemLeft">static constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#gae7585188f450a3a2653753e5d1516512">neforce::uint128_t::divmod128</a> (const uint128_t &amp;dividend, const uint128_t &amp;divisor, uint128_t &amp;quotient, uint128_t &amp;remainder)</td></tr>
 <tr class="memdesc:gae7585188f450a3a2653753e5d1516512"><td class="mdescLeft">&#160;</td><td class="mdescRight">128位除法辅助函数  <br /></td></tr>
 <tr class="memitem:ga57bd2e5b96e5b0339ad02a810299eb51" id="r_ga57bd2e5b96e5b0339ad02a810299eb51"><td class="memItemLeft">constexpr int128_t &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga57bd2e5b96e5b0339ad02a810299eb51">neforce::int128_t::operator/=</a> (const int128_t &amp;other)</td></tr>
 <tr class="memdesc:ga57bd2e5b96e5b0339ad02a810299eb51"><td class="mdescLeft">&#160;</td><td class="mdescRight">除法赋值  <br /></td></tr>
@@ -179,7 +200,7 @@ $(function(){initNavTree('group___int128.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="int128_8hpp_source.html">int128.hpp</a> 第 <a class="el" href="int128_8hpp_source.html#l00704">704</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00040">neforce::clz64()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a>, <a class="el" href="int128_8hpp_source.html#l00032">hi</a>, <a class="el" href="int128_8hpp_source.html#l00031">lo</a> , 以及 <a class="el" href="math_8hpp_source.html#l00821">neforce::remainder()</a>.</p>
+<p class="reference">引用了 <a class="el" href="bit_8hpp_source.html#l00045">neforce::clz64()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a>, <a class="el" href="int128_8hpp_source.html#l00032">hi</a>, <a class="el" href="int128_8hpp_source.html#l00031">lo</a> , 以及 <a class="el" href="math_8hpp_source.html#l01042">neforce::remainder()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a>, <a class="el" href="int128_8hpp_source.html#l00697">operator%=()</a> , 以及 <a class="el" href="int128_8hpp_source.html#l00690">operator/=()</a>.</p>
 
@@ -271,7 +292,7 @@ $(function(){initNavTree('group___int128.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="int128_8hpp_source.html">int128.hpp</a> 第 <a class="el" href="int128_8hpp_source.html#l00697">697</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a> , 以及 <a class="el" href="int128_8hpp_source.html#l00697">operator%=()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a> , 以及 <a class="el" href="int128_8hpp_source.html#l00697">operator%=()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="int128_8hpp_source.html#l00697">operator%=()</a>.</p>
 
@@ -403,7 +424,7 @@ $(function(){initNavTree('group___int128.html','',''); });
 
 <p class="definition">在文件 <a class="el" href="int128_8hpp_source.html">int128.hpp</a> 第 <a class="el" href="int128_8hpp_source.html#l00690">690</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a> , 以及 <a class="el" href="int128_8hpp_source.html#l00690">operator/=()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a>, <a class="el" href="int128_8hpp_source.html#l00704">divmod128()</a> , 以及 <a class="el" href="int128_8hpp_source.html#l00690">operator/=()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="int128_8hpp_source.html#l00690">operator/=()</a>.</p>
 
@@ -456,7 +477,7 @@ $(function(){initNavTree('group___int128.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

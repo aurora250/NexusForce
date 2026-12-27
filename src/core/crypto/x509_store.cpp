@@ -562,6 +562,25 @@ x509_verify_result x509_store::verify_ocsp_response_signature(const ocsp_respons
                        "OCSP response signature could not be verified with the configured trust store");
 }
 
+optional<x509_cert> x509_store::find_issuer(const x509_cert& certificate) const {
+    if (!certificate.is_valid()) {
+        return none;
+    }
+    const x509_name issuer_name = certificate.issuer();
+    for (const x509_cert& candidate: certificates_) {
+        if (!candidate.is_valid() || !candidate.subject().equals(issuer_name)) {
+            continue;
+        }
+        if (candidate.is_ca() && candidate.has_key_usage() && !candidate.key_cert_sign()) {
+            continue;
+        }
+        if (certificate.verify_signature(candidate)) {
+            return candidate;
+        }
+    }
+    return none;
+}
+
 bool x509_store::load_file(path path_value) { return load_file_into(*this, move(path_value), nullptr); }
 
 bool x509_store::load_directory(path path_value) {

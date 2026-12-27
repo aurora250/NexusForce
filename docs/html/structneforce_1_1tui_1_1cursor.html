@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tui::cursor结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1tui_1_1cursor.html','','structneforce_1_1tui_1_1cursor-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1tui_1_1cursor.html','','structneforce_1_1tui_1_1cursor-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,14 +122,14 @@ $(function(){initNavTree('structneforce_1_1tui_1_1cursor.html','','structneforce
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:ae2ef976b7ab2d11d8ffc621e4c8458a0" id="r_ae2ef976b7ab2d11d8ffc621e4c8458a0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0">shape</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a7acdf85c69cc3c5305456a293524386e">Hidden</a>
-, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0af80748c6ee888c3185368508fb07b3ca">BlockBlinking</a>
-, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0ae1e4c8c9ccd9fc39c391da4bcd093fb2">Block</a>
-, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a3691c3b4b256e332c8807926edbf5e0f">UnderlineBlinking</a>
+&#160;&#160;<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a662f707d5491e9bce8238a6c0be92190">hidden</a>
+, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0ab6b46a05690e8073954b5e8426bd1dce">block_blinking</a>
+, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a14511f2f5564650d129ca7cabc333278">block</a>
+, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a579eea39690e11f93f60e094fdad35dc">underline_blinking</a>
 , <br />
-&#160;&#160;<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a852721aa5fc738dfedff2945d71da439">Underline</a>
-, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a5c488983b4087e2a72a06117643dcb48">BarBlinking</a>
-, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0addc35f88fa71b6ef142ae61f35364653">Bar</a>
+&#160;&#160;<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a6dc7b4483f8c2c701a48e42db552806d">underline</a>
+, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a5380646a43cd1061ec0ef0fd621c3530">bar_blinking</a>
+, <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a37b51d194a7513e45b56f6524f2d51f2">bar</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ae2ef976b7ab2d11d8ffc621e4c8458a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">光标形状枚举  <a href="#ae2ef976b7ab2d11d8ffc621e4c8458a0">更多...</a><br /></td></tr>
@@ -116,19 +137,19 @@ Public 类型</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a6ae860169c061afe08ffc71e5c022cef" id="r_a6ae860169c061afe08ffc71e5c022cef"><td class="memItemLeft"><a id="a6ae860169c061afe08ffc71e5c022cef" name="a6ae860169c061afe08ffc71e5c022cef"></a>
-int&#160;</td><td class="memItemRight"><b>x</b> = 0</td></tr>
+int&#160;</td><td class="memItemRight"><b>x</b></td></tr>
 <tr class="memdesc:a6ae860169c061afe08ffc71e5c022cef"><td class="mdescLeft">&#160;</td><td class="mdescRight">列坐标 <br /></td></tr>
 <tr class="memitem:a619ed3ac0fdc9787aa3fd56bde066cf9" id="r_a619ed3ac0fdc9787aa3fd56bde066cf9"><td class="memItemLeft"><a id="a619ed3ac0fdc9787aa3fd56bde066cf9" name="a619ed3ac0fdc9787aa3fd56bde066cf9"></a>
-int&#160;</td><td class="memItemRight"><b>y</b> = 0</td></tr>
+int&#160;</td><td class="memItemRight"><b>y</b></td></tr>
 <tr class="memdesc:a619ed3ac0fdc9787aa3fd56bde066cf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">行坐标 <br /></td></tr>
 <tr class="memitem:a89e9e080981b8f3f4a773eec908b3e8a" id="r_a89e9e080981b8f3f4a773eec908b3e8a"><td class="memItemLeft"><a id="a89e9e080981b8f3f4a773eec908b3e8a" name="a89e9e080981b8f3f4a773eec908b3e8a"></a>
-<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0">shape</a>&#160;</td><td class="memItemRight"><b>shape</b> = <a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0a7acdf85c69cc3c5305456a293524386e">shape::Hidden</a></td></tr>
+<a class="el" href="#ae2ef976b7ab2d11d8ffc621e4c8458a0">shape</a>&#160;</td><td class="memItemRight"><b>shape</b></td></tr>
 <tr class="memdesc:a89e9e080981b8f3f4a773eec908b3e8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">光标形状 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>光标状态 </p>
 
-<p class="definition">在文件 <a class="el" href="screen_8hpp_source.html">screen.hpp</a> 第 <a class="el" href="screen_8hpp_source.html#l00087">87</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="screen_8hpp_source.html">screen.hpp</a> 第 <a class="el" href="screen_8hpp_source.html#l00258">258</a> 行定义.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
 <a id="ae2ef976b7ab2d11d8ffc621e4c8458a0" name="ae2ef976b7ab2d11d8ffc621e4c8458a0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2ef976b7ab2d11d8ffc621e4c8458a0">&#9670;&#160;</a></span>shape</h2>
@@ -152,23 +173,23 @@ int&#160;</td><td class="memItemRight"><b>y</b> = 0</td></tr>
 
 <p>光标形状枚举 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a7acdf85c69cc3c5305456a293524386e" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a7acdf85c69cc3c5305456a293524386e"></a>Hidden&#160;</td><td class="fielddoc"><p>隐藏光标 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a662f707d5491e9bce8238a6c0be92190" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a662f707d5491e9bce8238a6c0be92190"></a>hidden&#160;</td><td class="fielddoc"><p>隐藏光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0af80748c6ee888c3185368508fb07b3ca" name="ae2ef976b7ab2d11d8ffc621e4c8458a0af80748c6ee888c3185368508fb07b3ca"></a>BlockBlinking&#160;</td><td class="fielddoc"><p>闪烁块光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0ab6b46a05690e8073954b5e8426bd1dce" name="ae2ef976b7ab2d11d8ffc621e4c8458a0ab6b46a05690e8073954b5e8426bd1dce"></a>block_blinking&#160;</td><td class="fielddoc"><p>闪烁块光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0ae1e4c8c9ccd9fc39c391da4bcd093fb2" name="ae2ef976b7ab2d11d8ffc621e4c8458a0ae1e4c8c9ccd9fc39c391da4bcd093fb2"></a>Block&#160;</td><td class="fielddoc"><p>块光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a14511f2f5564650d129ca7cabc333278" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a14511f2f5564650d129ca7cabc333278"></a>block&#160;</td><td class="fielddoc"><p>块光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a3691c3b4b256e332c8807926edbf5e0f" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a3691c3b4b256e332c8807926edbf5e0f"></a>UnderlineBlinking&#160;</td><td class="fielddoc"><p>闪烁下划线光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a579eea39690e11f93f60e094fdad35dc" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a579eea39690e11f93f60e094fdad35dc"></a>underline_blinking&#160;</td><td class="fielddoc"><p>闪烁下划线光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a852721aa5fc738dfedff2945d71da439" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a852721aa5fc738dfedff2945d71da439"></a>Underline&#160;</td><td class="fielddoc"><p>下划线光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a6dc7b4483f8c2c701a48e42db552806d" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a6dc7b4483f8c2c701a48e42db552806d"></a>underline&#160;</td><td class="fielddoc"><p>下划线光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a5c488983b4087e2a72a06117643dcb48" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a5c488983b4087e2a72a06117643dcb48"></a>BarBlinking&#160;</td><td class="fielddoc"><p>闪烁竖线光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a5380646a43cd1061ec0ef0fd621c3530" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a5380646a43cd1061ec0ef0fd621c3530"></a>bar_blinking&#160;</td><td class="fielddoc"><p>闪烁竖线光标 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0addc35f88fa71b6ef142ae61f35364653" name="ae2ef976b7ab2d11d8ffc621e4c8458a0addc35f88fa71b6ef142ae61f35364653"></a>Bar&#160;</td><td class="fielddoc"><p>竖线光标 </p>
+<tr><td class="fieldname"><a id="ae2ef976b7ab2d11d8ffc621e4c8458a0a37b51d194a7513e45b56f6524f2d51f2" name="ae2ef976b7ab2d11d8ffc621e4c8458a0a37b51d194a7513e45b56f6524f2d51f2"></a>bar&#160;</td><td class="fielddoc"><p>竖线光标 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="screen_8hpp_source.html">screen.hpp</a> 第 <a class="el" href="screen_8hpp_source.html#l00091">91</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="screen_8hpp_source.html">screen.hpp</a> 第 <a class="el" href="screen_8hpp_source.html#l00262">262</a> 行定义.</p>
 
 </div>
 </div>
@@ -189,7 +210,7 @@ int&#160;</td><td class="memItemRight"><b>y</b> = 0</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="structneforce_1_1tui_1_1cursor.html">cursor</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

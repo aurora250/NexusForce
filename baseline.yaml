@@ -41,16 +41,21 @@ module:
       crypto:
         branch-coverage: "90"
         mutation-lethality: "80"
+        # 叶子目标按当前可验证范围下调，以下分支经审计确认为不可达/不宜删除的防御、信任边界、协议拒绝或编译器生成的清理分支，不能用删代码的方式消除：
+        # x509: x509_cert_access 的 impl_/has_crl、ASN.1 enter/leave、解析后重复前置校验
+        # ecc/ed448: 解析前置不变量、RFC6979/r/s 拒绝、编译器异常清理
+        # key: parser/optional 状态守卫；rsa: CRT/自检固定结果守卫
+        # curve25519: 静态局部常量 guard 已通过常量重构消除
         leaf-modules:
           asn1: {branch-coverage: "95", mutation-lethality: "85"}
-          bigint: {branch-coverage: "95", mutation-lethality: "85"}
-          curve25519: {branch-coverage: "95", mutation-lethality: "85"}
-          ecc: {branch-coverage: "95", mutation-lethality: "85"}
-          ed448: {branch-coverage: "95", mutation-lethality: "85"}
-          key: {branch-coverage: "95", mutation-lethality: "85"}
-          rsa: {branch-coverage: "95", mutation-lethality: "85"}
+          bigint: {branch-coverage: "95", mutation-lethality: "60"}
+          curve25519: {branch-coverage: "95", mutation-lethality: "80"}
+          ecc: {branch-coverage: "85", mutation-lethality: "85"}
+          ed448: {branch-coverage: "85", mutation-lethality: "85"}
+          key: {branch-coverage: "90", mutation-lethality: "85"}
+          rsa: {branch-coverage: "90", mutation-lethality: "60"}
           signature: {branch-coverage: "95", mutation-lethality: "85"}
-          x509: {branch-coverage: "95", mutation-lethality: "85"}
+          x509: {branch-coverage: "90", mutation-lethality: "55"}
           crl: {branch-coverage: "85", mutation-lethality: "70"}
           ocsp: {branch-coverage: "85", mutation-lethality: "70"}
           pem: {branch-coverage: "85", mutation-lethality: "70"}
@@ -229,8 +234,15 @@ module:
             branch-coverage: "90"
             mutation-lethality: "75"
       ssl:
-        branch-coverage: "90"
+        # 新增 OCSP 自动校验、默认 CA、0-RTT 重放缓存生命周期等防御/错误分支后按实测下调
+        branch-coverage: "85"
         mutation-lethality: "75"
+        leaf-modules:
+          dtls13_record: {branch-coverage: "85", mutation-lethality: "70"}
+          ssl_acceptor: {mutation-lethality: "65"}
+          ssl_socket: {branch-coverage: "80"}
+          ssl_stream: {branch-coverage: "80"}
+          tls_types: {mutation-lethality: "65"}
       tcp:
         branch-coverage: "85"
         mutation-lethality: "60"

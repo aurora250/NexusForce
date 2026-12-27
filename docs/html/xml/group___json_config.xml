@@ -1,22 +1,244 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___json_config" kind="group">
     <compoundname>JsonConfig</compoundname>
     <title>JSON配置</title>
     <innerclass refid="classneforce_1_1json__builder" prot="public">neforce::json_builder</innerclass>
     <innerclass refid="classneforce_1_1json__parser" prot="public">neforce::json_parser</innerclass>
     <innerclass refid="classneforce_1_1json__value" prot="public">neforce::json_value</innerclass>
-    <innerclass refid="classneforce_1_1json__null" prot="public">neforce::json_null</innerclass>
+    <innerclass refid="structneforce_1_1json__member" prot="public">neforce::json_member</innerclass>
     <innerclass refid="classneforce_1_1json__bool" prot="public">neforce::json_bool</innerclass>
     <innerclass refid="classneforce_1_1json__number" prot="public">neforce::json_number</innerclass>
     <innerclass refid="classneforce_1_1json__string" prot="public">neforce::json_string</innerclass>
-    <innerclass refid="classneforce_1_1json__object" prot="public">neforce::json_object</innerclass>
     <innerclass refid="classneforce_1_1json__array" prot="public">neforce::json_array</innerclass>
+    <innerclass refid="classneforce_1_1json__object" prot="public">neforce::json_object</innerclass>
+    <innerclass refid="classneforce_1_1json__document" prot="public">neforce::json_document</innerclass>
+    <innerclass refid="classneforce_1_1json__object__mut" prot="public">neforce::json_object_mut</innerclass>
+    <innerclass refid="classneforce_1_1json__array__mut" prot="public">neforce::json_array_mut</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___json_config_1ga99c788c7b78d1b86d9155e2cfef7a4c0" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>json_kind</name>
+        <qualifiedname>neforce::json_kind</qualifiedname>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a22d1cc376c54be531c0a569aa1492ca8" prot="public">
+          <name>null_</name>
+          <briefdescription>
+<para>空值 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a84e2c64f38f78ba3ea5c905ab5a2da27" prot="public">
+          <name>boolean</name>
+          <briefdescription>
+<para>布尔 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a157db7df530023575515d366c9b672e8" prot="public">
+          <name>integer</name>
+          <briefdescription>
+<para>有符号整数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a7ae91ffc6993509a08960de7d8307a71" prot="public">
+          <name>uinteger</name>
+          <briefdescription>
+<para>无符号整数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a4bca24304861acde5770fdbe3cc2503b" prot="public">
+          <name>real</name>
+          <briefdescription>
+<para>浮点数 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0ab45cffe084dd3d20d928bee85e7b0f21" prot="public">
+          <name>string</name>
+          <briefdescription>
+<para>字符串 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0af1f713c9e000f5d3f280adbd124df4f5" prot="public">
+          <name>array</name>
+          <briefdescription>
+<para>数组 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0aa8cfde6331bd59eb2ac96f8911c4b666" prot="public">
+          <name>object</name>
+          <briefdescription>
+<para>对象 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>JSON 值类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="128" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="128" bodyend="137"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___json_config_1ga9590b91a881bbc803c22f18d51cdf0e5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>json_bool</type>
+        <definition>json_bool neforce::json_value::as_bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_bool</name>
+        <qualifiedname>neforce::json_value::as_bool</qualifiedname>
+        <briefdescription>
+<para>以布尔视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>布尔视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="255" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="881" bodyend="881"/>
+        <references refid="group___json_config_1ga9590b91a881bbc803c22f18d51cdf0e5" compoundref="json__value_8hpp" startline="881" endline="881">neforce::json_value::as_bool</references>
+        <referencedby refid="group___json_config_1ga9590b91a881bbc803c22f18d51cdf0e5" compoundref="json__value_8hpp" startline="881" endline="881">neforce::json_value::as_bool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___json_config_1ga327c3809c45c1dfe4a3b1067ed1ff634" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>json_number</type>
+        <definition>json_number neforce::json_value::as_number</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_number</name>
+        <qualifiedname>neforce::json_value::as_number</qualifiedname>
+        <briefdescription>
+<para>以数值视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数值视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="261" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="883" bodyend="900"/>
+        <references refid="group___json_config_1ga327c3809c45c1dfe4a3b1067ed1ff634" compoundref="json__value_8hpp" startline="883" endline="900">neforce::json_value::as_number</references>
+        <references refid="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a157db7df530023575515d366c9b672e8" compoundref="json__value_8hpp" startline="131">integer</references>
+        <references refid="group___json_config_1gga99c788c7b78d1b86d9155e2cfef7a4c0a7ae91ffc6993509a08960de7d8307a71" compoundref="json__value_8hpp" startline="132">uinteger</references>
+        <referencedby refid="group___json_config_1ga327c3809c45c1dfe4a3b1067ed1ff634" compoundref="json__value_8hpp" startline="883" endline="900">neforce::json_value::as_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___json_config_1ga9c6736862b74ecd58dc8a2bbd4a81d82" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>json_string</type>
+        <definition>json_string neforce::json_value::as_string</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_string</name>
+        <qualifiedname>neforce::json_value::as_string</qualifiedname>
+        <briefdescription>
+<para>以字符串视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>字符串视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="267" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="902" bodyend="907"/>
+        <references refid="group___json_config_1ga9c6736862b74ecd58dc8a2bbd4a81d82" compoundref="json__value_8hpp" startline="902" endline="907">neforce::json_value::as_string</references>
+        <referencedby refid="group___json_config_1ga9c6736862b74ecd58dc8a2bbd4a81d82" compoundref="json__value_8hpp" startline="902" endline="907">neforce::json_value::as_string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___json_config_1gac32bcbb48fbb4fb4a0fc60e9f93f8949" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>json_array</type>
+        <definition>json_array neforce::json_value::as_array</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_array</name>
+        <qualifiedname>neforce::json_value::as_array</qualifiedname>
+        <briefdescription>
+<para>以数组视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数组视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="273" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="909" bodyend="911"/>
+        <references refid="group___json_config_1gac32bcbb48fbb4fb4a0fc60e9f93f8949" compoundref="json__value_8hpp" startline="909" endline="911">neforce::json_value::as_array</references>
+        <referencedby refid="group___json_config_1gac32bcbb48fbb4fb4a0fc60e9f93f8949" compoundref="json__value_8hpp" startline="909" endline="911">neforce::json_value::as_array</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___json_config_1ga0506fe0e7b741baae43e4278e291ca8c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>json_object</type>
+        <definition>json_object neforce::json_value::as_object</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_object</name>
+        <qualifiedname>neforce::json_value::as_object</qualifiedname>
+        <briefdescription>
+<para>以对象视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>对象视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="279" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="913" bodyend="915"/>
+        <references refid="group___json_config_1ga0506fe0e7b741baae43e4278e291ca8c" compoundref="json__value_8hpp" startline="913" endline="915">neforce::json_value::as_object</references>
+        <referencedby refid="group___json_config_1ga0506fe0e7b741baae43e4278e291ca8c" compoundref="json__value_8hpp" startline="913" endline="915">neforce::json_value::as_object</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___json_config_1ga251bbb9ee193456c7813088ba58dd5b3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const json_value *</type>
+        <definition>const json_value * neforce::json_object::get_member</definition>
+        <argsstring>(string_view key) const noexcept</argsstring>
+        <name>get_member</name>
+        <qualifiedname>neforce::json_object::get_member</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>按 key 查找成员 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成员值指针，未找到返回 nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" line="663" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/json/json_value.hpp" bodystart="917" bodyend="928"/>
+        <references refid="group___json_config_1ga251bbb9ee193456c7813088ba58dd5b3" compoundref="json__value_8hpp" startline="917" endline="928">neforce::json_object::get_member</references>
+        <references refid="structneforce_1_1json__member_1a281f800156d5853e20c6f4b1bc523996" compoundref="json__value_8hpp" startline="408" endline="415">neforce::json_member::prefix_of</references>
+        <referencedby refid="classneforce_1_1json__object_1a1f7d86d4a44c3d2e107c49592672c927" compoundref="json__value_8hpp" startline="679" endline="681">neforce::json_object::get_member</referencedby>
+        <referencedby refid="classneforce_1_1json__object_1a622d6b7e3d1a16f5b41dd3309590fdc3" compoundref="json__value_8hpp" startline="670" endline="672">neforce::json_object::get_member</referencedby>
+        <referencedby refid="group___json_config_1ga251bbb9ee193456c7813088ba58dd5b3" compoundref="json__value_8hpp" startline="917" endline="928">neforce::json_object::get_member</referencedby>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
 <para>JSON配置格式管理 </para>
     </briefdescription>
     <detaileddescription>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下 JSON 相关标准规范：</para>
 <para><bold>JSON 数据格式标准：</bold><itemizedlist>
 <listitem><para>**IETF STD 90 / RFC 8259**：JavaScript Object Notation (JSON) 数据交换格式 <ulink url="https://www.rfc-editor.org/rfc/rfc8259.html">https://www.rfc-editor.org/rfc/rfc8259.html</ulink></para>
@@ -46,7 +268,7 @@
 <row>
 <entry thead="no"><para>null  </para>
 </entry><entry thead="no"><para>§3  </para>
-</entry><entry thead="no"><para><ref refid="classneforce_1_1json__null" kindref="compound">json_null</ref>  </para>
+</entry><entry thead="no"><para>json_null  </para>
 </entry><entry thead="no"><para>空值  </para>
 </entry></row>
 <row>
@@ -82,7 +304,7 @@
 </table>
 </para>
 </sect1>
-<sect1 id="group___h_t_t_p_1implementation_details">
+<sect1 id="group___a_e_s128_1implementation_details">
 <title>实现细节</title><para><table rows="8" cols="2"><row>
 <entry thead="yes"><para>特性  </para>
 </entry><entry thead="yes"><para>规范参数  </para>

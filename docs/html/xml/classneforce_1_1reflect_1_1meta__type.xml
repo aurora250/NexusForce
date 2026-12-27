@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1reflect_1_1meta__type" kind="class" language="C++" prot="public">
     <compoundname>neforce::reflect::meta_type</compoundname>
     <includes refid="type_8hpp" local="no">type.hpp</includes>
@@ -35,7 +35,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="56" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1reflect_1_1meta__type_1ad81a2afbc1d62249fd0b06453d5b6cb0" prot="public" static="no">
-        <type>_NEFORCE <ref refid="classneforce_1_1reflect_1_1meta__type_1ac202c1b81d75b07e803590c756a5c60c" kindref="member">function</ref>&lt; <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>(const void *)&gt;</type>
+        <type>_NEFORCE <ref refid="classneforce_1_1reflect_1_1meta__type_1ac202c1b81d75b07e803590c756a5c60c" kindref="member">function</ref>&lt; size_t(const void *)&gt;</type>
         <definition>using neforce::reflect::meta_type::container_size_func = _NEFORCE function&lt;size_t(const void*)&gt;</definition>
         <argsstring></argsstring>
         <name>container_size_func</name>
@@ -50,7 +50,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="57" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1reflect_1_1meta__type_1af909b4008c0b9b511226821d9df4619e" prot="public" static="no">
-        <type>_NEFORCE <ref refid="classneforce_1_1reflect_1_1meta__type_1ac202c1b81d75b07e803590c756a5c60c" kindref="member">function</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__any" kindref="compound">meta_any</ref>(const void *, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>)&gt;</type>
+        <type>_NEFORCE <ref refid="classneforce_1_1reflect_1_1meta__type_1ac202c1b81d75b07e803590c756a5c60c" kindref="member">function</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__any" kindref="compound">meta_any</ref>(const void *, size_t)&gt;</type>
         <definition>using neforce::reflect::meta_type::container_get_func = _NEFORCE function&lt;meta_any(const void*, size_t)&gt;</definition>
         <argsstring></argsstring>
         <name>container_get_func</name>
@@ -127,7 +127,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="64" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1ad836ca496e3ad1a039097abba736be42" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::reflect::meta_type::size_</definition>
         <argsstring></argsstring>
         <name>size_</name>
@@ -216,9 +216,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="70" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="70" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1abdcd735a80ea48b29d78b5f29016af90" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__property" kindref="compound">meta_property</ref> &gt; &gt;</type>
-        <definition>unordered_map&lt;string, unique_ptr&lt;meta_property&gt; &gt; neforce::reflect::meta_type::properties_</definition>
+      <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1a310e1681498dbbbda12ed3fff8b8570c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__property" kindref="compound">meta_property</ref> &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, unique_ptr&lt;meta_property&gt; &gt; neforce::reflect::meta_type::properties_</definition>
         <argsstring></argsstring>
         <name>properties_</name>
         <qualifiedname>neforce::reflect::meta_type::properties_</qualifiedname>
@@ -229,11 +229,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="71" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="71" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="71" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="71" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1aa9c18b4956c8a891fcc85da8d4cef871" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__function" kindref="compound">meta_function</ref> &gt; &gt;</type>
-        <definition>unordered_map&lt;string, unique_ptr&lt;meta_function&gt; &gt; neforce::reflect::meta_type::functions_</definition>
+      <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1a11f22127778a5cd7b934196c87e3422d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reflect_1_1meta__function" kindref="compound">meta_function</ref> &gt; &gt;</type>
+        <definition>flat_unordered_map&lt;string, unique_ptr&lt;meta_function&gt; &gt; neforce::reflect::meta_type::functions_</definition>
         <argsstring></argsstring>
         <name>functions_</name>
         <qualifiedname>neforce::reflect::meta_type::functions_</qualifiedname>
@@ -244,7 +244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="72" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="72" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="72" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1reflect_1_1meta__type_1afa663fdeebf0f9dc025b69d4fb76edfe" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
@@ -282,7 +282,6 @@
         <argsstring></argsstring>
         <name>container_kind_</name>
         <qualifiedname>neforce::reflect::meta_type::container_kind_</qualifiedname>
-        <initializer>= <ref refid="group___reflection_1ggad2ced76d82a2fa7a98217725436064aca334c4a4c42fdb79d7ebc3e73b517e6f8" kindref="member">container_kind::none</ref></initializer>
         <briefdescription>
 <para>容器类型 </para>
         </briefdescription>
@@ -298,7 +297,6 @@
         <argsstring></argsstring>
         <name>element_type_id_</name>
         <qualifiedname>neforce::reflect::meta_type::element_type_id_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>元素类型 ID </para>
         </briefdescription>
@@ -314,7 +312,6 @@
         <argsstring></argsstring>
         <name>key_type_id_</name>
         <qualifiedname>neforce::reflect::meta_type::key_type_id_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>键类型 ID </para>
         </briefdescription>
@@ -330,7 +327,6 @@
         <argsstring></argsstring>
         <name>mapped_type_id_</name>
         <qualifiedname>neforce::reflect::meta_type::mapped_type_id_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>值类型 ID </para>
         </briefdescription>
@@ -465,7 +461,7 @@
           <declname>id</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -575,7 +571,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="160" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="160" bodyend="160"/>
-        <references refid="classneforce_1_1basic__string__view_1ad205f7743694338ba96590ee420cf19a" compoundref="basic__string__view_8hpp" startline="444" endline="446">neforce::basic_string_view&lt; CharT, Traits &gt;::view</references>
+        <references refid="classneforce_1_1basic__string__view_1a408e3901f938826935ae66d0617e1f6a" compoundref="basic__string__view_8hpp" startline="447" endline="450">neforce::basic_string_view&lt; CharT, Traits &gt;::view</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a83522039d766b6a9d364ed1d2b05a88f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" kindref="member">meta_type</ref> &amp;</type>
@@ -608,9 +604,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="167" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="167" bodyend="170"/>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
+        <references refid="group___markdown_1ggaa6807bd0e37f4371bc040220949f59fbaaab9e1de16f38176f86d7a92ba337a8d" compoundref="markdown__value_8hpp" startline="303">table</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1adff7aefdc07927664a641adc555d0aa5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::reflect::meta_type::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -845,9 +842,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="244" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="244" bodyend="249"/>
-        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="973" endline="975">neforce::make_unique</references>
+        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="976" endline="978">neforce::make_unique</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1a20a9d55ce5a5199cf92436858e7f75ca" compoundref="type_8hpp" startline="154" endline="154">name</references>
         <references refid="group___reflection_1ggacfd281350aa0483eb8a728fc611b37f1ae9705a0fd32ac4d25704064710d5af6d" compoundref="property_8hpp" startline="32">neforce::reflect::PROP_NONE</references>
       </memberdef>
@@ -893,8 +890,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="257" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="257" bodyend="260"/>
-        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="973" endline="975">neforce::make_unique</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" compoundref="unique__ptr_8hpp" startline="976" endline="978">neforce::make_unique</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1a20a9d55ce5a5199cf92436858e7f75ca" compoundref="type_8hpp" startline="154" endline="154">name</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a5fd7c638f1e984eee94ea123f869790c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -928,7 +925,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="267" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="267" bodyend="270"/>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a881376a34d40cefb2a68081a26247aa7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" kindref="member">meta_type</ref> &amp;</type>
@@ -962,7 +959,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="277" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="277" bodyend="280"/>
         <references refid="classneforce_1_1reflect_1_1meta__type_1a881376a34d40cefb2a68081a26247aa7" compoundref="type_8hpp" startline="277" endline="280">cloner</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <referencedby refid="classneforce_1_1reflect_1_1meta__type_1a881376a34d40cefb2a68081a26247aa7" compoundref="type_8hpp" startline="277" endline="280">cloner</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a262240c175f638344bda9a763f7889f4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
@@ -1060,7 +1057,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="305" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="305" bodyend="308"/>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a16b6454671017e6e530e696c28660e3d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___reflection_1gad2ced76d82a2fa7a98217725436064ac" kindref="member">container_kind</ref></type>
@@ -1232,11 +1229,12 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="367" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="367" bodyend="370"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a0b6be751ca25a42dd4ceca332a0f9600" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::reflect::meta_type::container_element_count</definition>
         <argsstring>(const void *container_ptr) const</argsstring>
         <name>container_element_count</name>
@@ -1284,8 +1282,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="384" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="384" bodyend="387"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1ab7f68da371d90d6e90cf502687703f49" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1reflect_1_1meta__any" kindref="compound">meta_any</ref></type>
@@ -1298,7 +1297,7 @@
           <declname>container_ptr</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>index</declname>
         </param>
         <briefdescription>
@@ -1348,8 +1347,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="402" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="402" bodyend="405"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1aaade6e7cbd00d59aabaca7662a87bb78" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1392,8 +1392,9 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="419" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="419" bodyend="422"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1af48929e850ea05144836e3b431356a3d" compoundref="type_8hpp" startline="141" endline="144">meta_type</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a35b363940bc175948eee2595465cb917" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1500,6 +1501,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="464" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="464" bodyend="478"/>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1a20a9d55ce5a5199cf92436858e7f75ca" compoundref="type_8hpp" startline="154" endline="154">name</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1ab64bad2e00e0e5c2c8b906cf7116262c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1590,7 +1592,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="500" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="500" bodyend="500"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="classneforce_1_1reflect_1_1meta__type_1a20a9d55ce5a5199cf92436858e7f75ca" compoundref="type_8hpp" startline="154" endline="154">name</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1adaf775601b2de7a74958115c15b143bf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
@@ -1714,15 +1716,15 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="543" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" bodystart="543" bodyend="547"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1afbe0ec185f665fabe9be5921d93157b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a0d7095dee9a8c1147962b2d82c409c62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::reflect::meta_type::resolve_bases</definition>
-        <argsstring>(registry *registry)</argsstring>
+        <argsstring>(registry *reg)</argsstring>
         <name>resolve_bases</name>
         <qualifiedname>neforce::reflect::meta_type::resolve_bases</qualifiedname>
         <param>
           <type><ref refid="classneforce_1_1reflect_1_1registry" kindref="compound">registry</ref> *</type>
-          <declname>registry</declname>
+          <declname>reg</declname>
         </param>
         <briefdescription>
 <para>解析待解析的基类名称 </para>
@@ -1730,7 +1732,7 @@
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>registry</parametername>
+<parametername>reg</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>注册表指针 </para>
@@ -1741,25 +1743,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="553" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="553" column="11"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1af49d1f730db85515dd12e3ad9679d219" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1a7cc2b8a3beee5ba751b88da3a7f4a71e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::reflect::meta_type::resolve_bases_unlocked</definition>
-        <argsstring>(registry *registry)</argsstring>
+        <argsstring>(registry *reg)</argsstring>
         <name>resolve_bases_unlocked</name>
         <qualifiedname>neforce::reflect::meta_type::resolve_bases_unlocked</qualifiedname>
         <param>
           <type><ref refid="classneforce_1_1reflect_1_1registry" kindref="compound">registry</ref> *</type>
-          <declname>registry</declname>
+          <declname>reg</declname>
         </param>
         <briefdescription>
-<para>解析待解析的基类名称（无需加锁版本） </para>
+<para>无锁解析待解析的基类名称 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
-<parametername>registry</parametername>
+<parametername>reg</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>注册表指针 </para>
@@ -1770,7 +1772,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="559" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/reflect/type.hpp" line="559" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1reflect_1_1meta__type_1ab5d3c8a9181a75928bb6cec26e5c87ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1851,7 +1853,7 @@
       <member refid="classneforce_1_1reflect_1_1meta__type_1a5671aa483d28d00508116a74e432d304" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>enum_info_</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1ac202c1b81d75b07e803590c756a5c60c" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>function</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1ad9f992046c28e6ad0984df4449000830" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>functions</name></member>
-      <member refid="classneforce_1_1reflect_1_1meta__type_1aa9c18b4956c8a891fcc85da8d4cef871" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>functions_</name></member>
+      <member refid="classneforce_1_1reflect_1_1meta__type_1a11f22127778a5cd7b934196c87e3422d" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>functions_</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1a6845f7136a5b6a43c1e9a8b86be87eda" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>get_function</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1a3de9a5a071ce598e24def37efdfc735c" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>get_property</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1ab5d3c8a9181a75928bb6cec26e5c87ca" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>has_pending_bases</name></member>
@@ -1870,11 +1872,11 @@
       <member refid="classneforce_1_1reflect_1_1meta__type_1ab979816beb28fe86452438fe25a477a0" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>name_</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1a9c53d91a784ea05f7056f7b44e05e2fb" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>pending_base_names_</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1ac151f0c3221e3bf171f36867d2aa0e67" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>properties</name></member>
-      <member refid="classneforce_1_1reflect_1_1meta__type_1abdcd735a80ea48b29d78b5f29016af90" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>properties_</name></member>
+      <member refid="classneforce_1_1reflect_1_1meta__type_1a310e1681498dbbbda12ed3fff8b8570c" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>properties_</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1a7691d721351724cf3b27692dce36a350" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>property</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1ab64bad2e00e0e5c2c8b906cf7116262c" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>register_signal</name></member>
-      <member refid="classneforce_1_1reflect_1_1meta__type_1afbe0ec185f665fabe9be5921d93157b1" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>resolve_bases</name></member>
-      <member refid="classneforce_1_1reflect_1_1meta__type_1af49d1f730db85515dd12e3ad9679d219" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>resolve_bases_unlocked</name></member>
+      <member refid="classneforce_1_1reflect_1_1meta__type_1a0d7095dee9a8c1147962b2d82c409c62" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>resolve_bases</name></member>
+      <member refid="classneforce_1_1reflect_1_1meta__type_1a7cc2b8a3beee5ba751b88da3a7f4a71e" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>resolve_bases_unlocked</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1a83522039d766b6a9d364ed1d2b05a88f" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>set_table_name</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1af6e3daa67aa0845f44686afc2ef87076" prot="public" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>signal_names</name></member>
       <member refid="classneforce_1_1reflect_1_1meta__type_1afa663fdeebf0f9dc025b69d4fb76edfe" prot="private" virt="non-virtual"><scope>neforce::reflect::meta_type</scope><name>signal_names_</name></member>

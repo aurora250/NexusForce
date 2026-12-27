@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['📝_20日志系统_20logging_0',['📝 日志系统 (Logging)',['../index.html#autotoc_md24',1,'']]],
-  ['📝_20更新日志_1',['📝 更新日志',['../index.html#autotoc_md43',1,'']]]
+  ['📊_20数学库_20math_0',['📊 数学库 (Math)',['../index.html#autotoc_md43',1,'']]]
 ];

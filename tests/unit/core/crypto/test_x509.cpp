@@ -865,6 +865,14 @@ TEST(X509Test, FormatsIpv6Boundaries) {
     EXPECT_EQ(none->ip_addresses()[0], string_view("1:2:3:4:5:6:7:8"));
 }
 
+TEST(X509Test, FormatsIpv6WithEqualMiddleAndTrailingZeroRuns) {
+    const byte_vector equal_runs = {0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
+    const optional<x509_cert> certificate = parse_with_san(sequence({tlv(0x87, equal_runs)}));
+    ASSERT_TRUE(certificate.has_value());
+    ASSERT_EQ(certificate->ip_addresses().size(), 1u);
+    EXPECT_EQ(certificate->ip_addresses()[0], string_view("1::1:1:1:0:0"));
+}
+
 TEST(X509Test, ValidatesSubjectAltNameEntryEdges) {
     const optional<x509_cert> ignored_universal = parse_with_san(sequence({tlv(0x05, {})}));
     ASSERT_TRUE(ignored_universal.has_value());
@@ -1022,6 +1030,7 @@ TEST(X509Test, ParsesNameConstraintsStructureAndRejectsMalformed) {
     EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0xA2, ascii("example.com"))}, {})}).has_value());
     EXPECT_FALSE(parse_nc(sequence({tlv(0xA0, nc_subtree(0x82, ascii("exa mple.com")))}), true).has_value());
     EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0x81, ascii("@example.com"))}, {})}).has_value());
+    EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0x81, byte_vector{0x80})}, {})}).has_value());
     EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0x82, ascii("bad..domain"))}, {})}).has_value());
     EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0x86, ascii("http://bad host"))}, {})}).has_value());
     EXPECT_FALSE(parse_test_extensions({nc_extension({nc_subtree(0xA7, byte_vector(8, 0))}, {})}).has_value());
@@ -1065,6 +1074,37 @@ TEST(X509Test, ParsesNameConstraintsBaseDistance) {
     EXPECT_FALSE(parse_subtree(make_dns_subtree(concat_der({tlv(0x80, {0x00}), tlv(0x05, {})}))).has_value());
     const optional<x509_cert> multiple = parse_subtree(concat_der({make_dns_subtree({}), make_dns_subtree({})}));
     EXPECT_TRUE(multiple.has_value());
+}
+
+TEST(X509Test, AcceptsFourByteNameConstraintBaseDistance) {
+    const byte_vector dns_base = tlv(0x82, ascii("example.com"));
+    auto make_dns_subtree = [&dns_base](const byte_vector& extra) { return sequence({concat_der({dns_base, extra})}); };
+    auto parse_subtree = [](const byte_vector& subtree) {
+        return parse_test_extensions({nc_extension({subtree}, {})});
+    };
+    const optional<x509_cert> minimum = parse_subtree(make_dns_subtree(tlv(0x80, {0x00, 0x00, 0x00, 0x00})));
+    ASSERT_TRUE(minimum.has_value());
+    const optional<x509_cert> maximum = parse_subtree(make_dns_subtree(tlv(0x81, {0x00, 0x00, 0x00, 0x00})));
+    ASSERT_TRUE(maximum.has_value());
+    const optional<x509_cert> leaf = parse_with_san(sequence({tlv(0x82, ascii("example.com"))}));
+    ASSERT_TRUE(leaf.has_value());
+    EXPECT_TRUE(minimum->permits_certificate(*leaf));
+    EXPECT_FALSE(maximum->permits_certificate(*leaf));
+}
+
+TEST(X509Test, DistinguishesNonAsciiEaiDomainFromAsciiConstraint) {
+    const byte_vector mailbox = concat_der({ascii("user@"), byte_vector{0x80}, ascii(".test")});
+    const optional<x509_cert> leaf = parse_leaf_with_eai_mailbox(mailbox);
+    ASSERT_TRUE(leaf.has_value());
+    const optional<x509_cert> excluded = parse_test_extensions({nc_extension({}, {nc_subtree(0x81, ascii(".other"))})});
+    ASSERT_TRUE(excluded.has_value());
+    EXPECT_FALSE(excluded->permits_certificate(*leaf));
+}
+
+TEST(X509Test, AcceptsSpaceInSmtpUtf8MailboxLocalPart) {
+    const optional<x509_cert> certificate =
+            parse_with_san(sequence({smtp_utf8_mailbox_entry(ascii("user name@example.com"))}));
+    ASSERT_TRUE(certificate.has_value());
 }
 
 TEST(X509Test, RejectsMalformedExtensionsAndCertificateEnvelopes) {
@@ -1553,4 +1593,55 @@ TEST(X509Test, RejectsNameConstraintSubtreeTrailingData) {
 
     const byte_vector subtree_with_trailing = sequence({concat_der({tlv(0x82, leaf), tlv(0x05, {})})});
     EXPECT_FALSE(parse_test_extensions({nc_extension({subtree_with_trailing}, {})}).has_value());
+}
+
+TEST(X509Test, CoversCrossFamilyIpConstraintsAndMalformedEnvelopeBranches) {
+    const optional<x509_cert> v4_leaf = parse_leaf_with_san_entries({tlv(0x87, {192, 168, 0, 1})});
+    ASSERT_TRUE(v4_leaf.has_value());
+    const byte_vector v6_constraint = concat_der({byte_vector(16, 0), byte_vector(16, 0xFF)});
+    const optional<x509_cert> permit_v6 = parse_test_extensions({nc_extension({nc_subtree(0x87, v6_constraint)}, {})});
+    ASSERT_TRUE(permit_v6.has_value());
+    EXPECT_FALSE(permit_v6->permits_certificate(*v4_leaf));
+
+    const byte_vector v6_address = {0x20, 0x01, 0x0d, 0xb8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    const optional<x509_cert> v6_leaf = parse_leaf_with_san_entries({tlv(0x87, v6_address)});
+    ASSERT_TRUE(v6_leaf.has_value());
+    const byte_vector v4_constraint = concat_der({byte_vector{10, 0, 0, 0}, byte_vector{255, 255, 255, 0}});
+    const optional<x509_cert> permit_v4 = parse_test_extensions({nc_extension({nc_subtree(0x87, v4_constraint)}, {})});
+    ASSERT_TRUE(permit_v4.has_value());
+    EXPECT_FALSE(permit_v4->permits_certificate(*v6_leaf));
+
+    const byte_vector algorithm = sha256_rsa_algorithm();
+    vector<byte_vector> short_parts;
+    short_parts.push_back(test_tbs_parts()[0]);
+    short_parts.push_back(test_tbs_parts()[1]);
+    EXPECT_FALSE(parse_test_cert(test_certificate(short_parts, algorithm)).has_value());
+
+    auto empty_extensions = test_tbs_parts();
+    empty_extensions.push_back(tlv(0xA3, {}));
+    EXPECT_FALSE(parse_test_cert(test_certificate(empty_extensions, algorithm)).has_value());
+
+    auto primitive_validity = test_tbs_parts();
+    primitive_validity[4] = tlv(0x10, {});
+    EXPECT_FALSE(parse_test_cert(test_certificate(primitive_validity, algorithm)).has_value());
+
+    EXPECT_FALSE(parse_test_extensions({extension(oid_bytes("551d1f"), tlv(0x04, {}), false)}).has_value());
+    EXPECT_FALSE(parse_test_extensions({extension(oid_bytes("551d25"), byte_vector{}, false)}).has_value());
+    const byte_vector crl_dp =
+            sequence({sequence({tlv(0xA0, tlv(0xA0, tlv(0x86, ascii("http://crl.example.com/a.crl"))))})});
+    const optional<x509_cert> duplicate_crl_dp = parse_test_extensions(
+            {extension(oid_bytes("551d1f"), crl_dp, false), extension(oid_bytes("551d1f"), crl_dp, false)});
+    ASSERT_TRUE(duplicate_crl_dp.has_value());
+    EXPECT_FALSE(duplicate_crl_dp->has_unknown_critical_extension());
+
+    const optional<x509_cert> plain = parse_test_cert(test_certificate(test_tbs_parts(), algorithm));
+    ASSERT_TRUE(plain.has_value());
+    const x509_cert invalid;
+    EXPECT_FALSE(invalid.verify_signature(*plain));
+    EXPECT_FALSE(plain->verify_signature(invalid));
+}
+
+TEST(X509Test, RejectsEmptyTbsCertificateSequence) {
+    const vector<byte_vector> empty_tbs;
+    EXPECT_FALSE(parse_test_cert(test_certificate(empty_tbs, sha256_rsa_algorithm())).has_value());
 }

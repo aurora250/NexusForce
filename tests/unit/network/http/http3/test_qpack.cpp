@@ -1584,3 +1584,36 @@ TEST(qpack_standard, decoder_bounds_partial_encoder_stream_buffer) {
     EXPECT_FALSE(decoder.feed_encoder_stream(partial.data(), partial.size(), error));
     EXPECT_EQ(error, qpack_error::encoder_stream_overflow);
 }
+
+TEST(qpack_standard, empty_stream_feeds_and_prefix_two_boundaries) {
+    qpack_error error = qpack_error::none;
+    qpack_encoder encoder;
+    qpack_decoder decoder;
+
+    EXPECT_TRUE(encoder.feed_decoder_stream(nullptr, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+    EXPECT_TRUE(decoder.feed_encoder_stream(nullptr, 0, error));
+    EXPECT_EQ(error, qpack_error::none);
+
+    for (const uint64_t value: {0ULL, 1ULL, 2ULL, 3ULL, 7ULL, 255ULL, 65535ULL}) {
+        byte_vector output;
+        qpack_encode_integer(value, 2, 0x00, output);
+        ASSERT_FALSE(output.empty());
+        byte_reader cursor(output.data(), output.size());
+        uint64_t decoded = 0;
+        error = qpack_error::none;
+        ASSERT_TRUE(qpack_decode_integer(cursor, 2, decoded, error));
+        EXPECT_EQ(error, qpack_error::none);
+        EXPECT_EQ(decoded, value);
+    }
+    {
+        byte_vector output;
+        qpack_encode_integer(1, 1, 0x00, output);
+        ASSERT_FALSE(output.empty());
+        byte_reader cursor(output.data(), output.size());
+        uint64_t decoded = 0;
+        error = qpack_error::none;
+        ASSERT_TRUE(qpack_decode_integer(cursor, 1, decoded, error));
+        EXPECT_EQ(decoded, 1ULL);
+    }
+}

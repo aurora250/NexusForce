@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: error_condition.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('error__condition_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('error__condition_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -115,7 +136,7 @@ $(function(){initNavTree('error__condition_8hpp_source.html','',''); });
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    category_(&amp;cat) {}</div>
 </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1error__condition.html#a424f69ce854f0dfb45452af829a74270">   56</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1error__condition.html#a424f69ce854f0dfb45452af829a74270">error_condition</a>(<a class="code hl_enumeration" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">errc</a> e) <span class="keyword">noexcept</span> { *<span class="keyword">this</span> = <a class="code hl_function" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">make_error_condition</a>(e); }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1error__condition.html#a424f69ce854f0dfb45452af829a74270">   56</a></span>    <a class="code hl_function" href="classneforce_1_1error__condition.html#a424f69ce854f0dfb45452af829a74270">error_condition</a>(<a class="code hl_enumeration" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">errc</a> e) <span class="keyword">noexcept</span> { *<span class="keyword">this</span> = <a class="code hl_function" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">make_error_condition</a>(e); }</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
 <div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1error__condition.html#a084c7744921736cf9efc670839f434e4">   63</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1error__condition.html#a084c7744921736cf9efc670839f434e4">assign</a>(<span class="keywordtype">int</span> val, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1error__category.html">error_category</a>&amp; cat) <span class="keyword">noexcept</span> {</div>
@@ -153,12 +174,21 @@ $(function(){initNavTree('error__condition_8hpp_source.html','',''); });
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    }</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>};</div>
 </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">  121</a></span><span class="keyword">inline</span> <a class="code hl_class" href="classneforce_1_1error__condition.html">error_condition</a> <a class="code hl_function" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">make_error_condition</a>(<a class="code hl_enumeration" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">errc</a> e) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> {<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(e), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>()}; }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> <span class="comment">// ErrorCode</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_EXCEPTION_ERROR_CONDITION_HPP__</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> error_condition&amp; lhs, <span class="keyword">const</span> errc rhs) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> lhs == <a class="code hl_function" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">make_error_condition</a>(rhs); }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> error_condition&amp; lhs, <span class="keyword">const</span> errc rhs) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> !(lhs == rhs); }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> errc lhs, <span class="keyword">const</span> error_condition&amp; rhs) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> rhs == lhs; }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> errc lhs, <span class="keyword">const</span> error_condition&amp; rhs) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> !(rhs == lhs); }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">  130</a></span><span class="keyword">inline</span> <a class="code hl_class" href="classneforce_1_1error__condition.html">error_condition</a> <a class="code hl_function" href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">make_error_condition</a>(<a class="code hl_enumeration" href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">errc</a> e) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> {<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(e), <a class="code hl_function" href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">generic_category</a>()}; }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> <span class="comment">// ErrorCode</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_EXCEPTION_ERROR_CONDITION_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1error__category_html"><div class="ttname"><a href="classneforce_1_1error__category.html">neforce::error_category</a></div><div class="ttdoc">错误类别抽象基类</div><div class="ttdef"><b>定义</b> <a href="error__category_8hpp_source.html#l00037">error_category.hpp:37</a></div></div>
 <div class="ttc" id="aclassneforce_1_1error__condition_html"><div class="ttname"><a href="classneforce_1_1error__condition.html">neforce::error_condition</a></div><div class="ttdoc">错误条件</div><div class="ttdef"><b>定义</b> <a href="#l00028">error_condition.hpp:28</a></div></div>
 <div class="ttc" id="aclassneforce_1_1error__condition_html_a084c7744921736cf9efc670839f434e4"><div class="ttname"><a href="classneforce_1_1error__condition.html#a084c7744921736cf9efc670839f434e4">neforce::error_condition::assign</a></div><div class="ttdeci">void assign(int val, const error_category &amp;cat) noexcept</div><div class="ttdoc">赋值错误条件值和类别</div><div class="ttdef"><b>定义</b> <a href="#l00063">error_condition.hpp:63</a></div></div>
@@ -171,7 +201,7 @@ $(function(){initNavTree('error__condition_8hpp_source.html','',''); });
 <div class="ttc" id="aerror__category_8hpp_html"><div class="ttname"><a href="error__category_8hpp.html">error_category.hpp</a></div><div class="ttdoc">错误类别体系</div></div>
 <div class="ttc" id="agroup___error_code_html_ga309a6ebbc58242dc5e090f91d55387d4"><div class="ttname"><a href="group___error_code.html#ga309a6ebbc58242dc5e090f91d55387d4">neforce::generic_category</a></div><div class="ttdeci">const error_category &amp; generic_category() noexcept</div><div class="ttdoc">获取通用错误类别单例</div></div>
 <div class="ttc" id="agroup___error_code_html_ga38f004367057c8366c3e941dd4070681"><div class="ttname"><a href="group___error_code.html#ga38f004367057c8366c3e941dd4070681">neforce::errc</a></div><div class="ttdeci">errc</div><div class="ttdoc">系统错误码枚举</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00029">errc.hpp:29</a></div></div>
-<div class="ttc" id="agroup___error_code_html_ga70fff5872dd8e94ebd771535e0a95c3e"><div class="ttname"><a href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">neforce::make_error_condition</a></div><div class="ttdeci">error_condition make_error_condition(errc e) noexcept</div><div class="ttdoc">从 errc 枚举创建错误条件</div><div class="ttdef"><b>定义</b> <a href="#l00121">error_condition.hpp:121</a></div></div>
+<div class="ttc" id="agroup___error_code_html_ga70fff5872dd8e94ebd771535e0a95c3e"><div class="ttname"><a href="group___error_code.html#ga70fff5872dd8e94ebd771535e0a95c3e">neforce::make_error_condition</a></div><div class="ttdeci">error_condition make_error_condition(errc e) noexcept</div><div class="ttdoc">从 errc 枚举创建错误条件</div><div class="ttdef"><b>定义</b> <a href="#l00130">error_condition.hpp:130</a></div></div>
 <div class="ttc" id="astructneforce_1_1equal__to_html"><div class="ttname"><a href="structneforce_1_1equal__to.html">neforce::equal_to</a></div><div class="ttdoc">相等比较仿函数</div><div class="ttdef"><b>定义</b> <a href="functor_8hpp_source.html#l00261">functor.hpp:261</a></div></div>
 <div class="ttc" id="astructneforce_1_1icomparable_html"><div class="ttname"><a href="structneforce_1_1icomparable.html">neforce::icomparable</a></div><div class="ttdoc">可比较对象接口模板</div><div class="ttdef"><b>定义</b> <a href="icommon_8hpp_source.html#l00080">icommon.hpp:80</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -181,7 +211,7 @@ $(function(){initNavTree('error__condition_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="error__condition_8hpp.html">error_condition.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

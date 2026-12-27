@@ -83,6 +83,22 @@ TEST(BigintTest, ByteRoundTrip) {
     EXPECT_EQ(bigint(0).to_bytes().size(), 1u);
 }
 
+TEST(BigintTest, FixedWidthBytesExport) {
+    const bigint value = big("123456789abcdef0");
+    EXPECT_EQ(to_hex(value.to_fixed_bytes(12)), "00000000123456789abcdef0");
+    EXPECT_EQ(to_hex(value.to_fixed_bytes(12, false)), "f0debc9a7856341200000000");
+    EXPECT_EQ(to_hex(bigint(0).to_fixed_bytes(4)), "00000000");
+    EXPECT_EQ(bigint::from_bytes(value.to_fixed_bytes(12).view()).compare(value), 0);
+    const bigint full_width = bigint(1).shl(160).sub(bigint(1));
+    const byte_vector full_bytes = full_width.to_fixed_bytes(20);
+    ASSERT_EQ(full_bytes.size(), 20u);
+    EXPECT_EQ(full_bytes[0], 0xFF);
+    EXPECT_EQ(full_bytes[19], 0xFF);
+    EXPECT_THROW(ignore = value.to_fixed_bytes(0), value_exception);
+    EXPECT_THROW(ignore = value.to_fixed_bytes(2049), value_exception);
+    EXPECT_THROW(ignore = value.to_bytes(1), value_exception);
+}
+
 TEST(BigintTest, EdgeAndErrors) {
     EXPECT_THROW(ignore = bigint::from_bytes(byte_vector(2049, 0).view()), value_exception);
     EXPECT_THROW(ignore = bigint(1).mod(bigint(0)), value_exception);
@@ -578,5 +594,81 @@ TEST(BigintTest, MontgomeryCacheRotationAcrossWidths) {
         const bigint rhs(5);
         EXPECT_EQ(lhs.mod_mul(rhs, modulus).compare(bigint(15).mod(modulus)), 0);
         EXPECT_EQ(lhs.mod_exp_public(bigint(5), modulus).compare(bigint(243).mod(modulus)), 0);
+    }
+}
+
+TEST(BigintTest, MaxWidthAddPreservesOverflowBoundary) {
+    const byte_vector full_bytes(2048, 0xFF);
+    const bigint full = bigint::from_bytes(full_bytes.view());
+    const bigint widened = full.add(bigint(0));
+    EXPECT_EQ(widened.compare(full), 0);
+    EXPECT_EQ(full.compare(full), 0);
+    EXPECT_THROW(ignore = widened.add(full), value_exception);
+    EXPECT_THROW(ignore = widened.add(widened), value_exception);
+    EXPECT_THROW(ignore = full.add(full), value_exception);
+    EXPECT_TRUE(full.sub(full).is_zero());
+    EXPECT_EQ(widened.shr(1).compare(full.shr(1)), 0);
+    EXPECT_EQ(widened.mul(bigint(1)).compare(full), 0);
+    EXPECT_EQ(widened.mod_sub(bigint(1), widened).compare(full.sub(bigint(1))), 0);
+    bigint target = full;
+    target.conditional_assign(full, true);
+    EXPECT_EQ(target.compare(full), 0);
+}
+
+TEST(BigintTest, MaxWidthShiftAndDivisionBoundaries) {
+    const byte_vector full_bytes(2048, 0xFF);
+    const bigint full = bigint::from_bytes(full_bytes.view());
+    EXPECT_THROW(ignore = bigint(1).shl(16384), value_exception);
+    const bigint half = full.shr(1);
+    EXPECT_EQ(half.bit_length(), 16383u);
+    EXPECT_TRUE(half.bit(16382));
+    EXPECT_FALSE(half.bit(16383));
+    EXPECT_EQ(half.shl(1).compare(full.sub(bigint(1))), 0);
+    bigint quotient;
+    bigint remainder;
+    bigint::div_mod(full, bigint(7), quotient, remainder);
+    EXPECT_EQ(quotient.mul(bigint(7)).add(remainder).compare(full), 0);
+    EXPECT_LT(remainder.compare(bigint(7)), 0);
+}
+
+TEST(BigintTest, MaxWidthModularBoundaries) {
+    const byte_vector full_bytes(2048, 0xFF);
+    const bigint full = bigint::from_bytes(full_bytes.view());
+    EXPECT_TRUE(full.mod(full).is_zero());
+    EXPECT_EQ(bigint(2).mod_mul(bigint(3), full).compare(bigint(6)), 0);
+    EXPECT_EQ(bigint(2).mod_add(bigint(3), full).compare(bigint(5)), 0);
+    EXPECT_EQ(bigint(2).mod_sub(bigint(3), full).compare(full.sub(bigint(1))), 0);
+    EXPECT_EQ(bigint(2).mod_exp_public(bigint(5), full).compare(bigint(32)), 0);
+    EXPECT_EQ(bigint(2).mod_mul(bigint(3), full.sub(bigint(1))).compare(bigint(6)), 0);
+    const bigint exponent(0xFFFFFFFFULL);
+    EXPECT_EQ(bigint(2)
+                      .mod_exp(exponent, bigint(1000000007))
+                      .compare(bigint(2).mod_exp_public(exponent, bigint(1000000007))),
+              0);
+    EXPECT_THROW(ignore = full.mul(full), value_exception);
+    EXPECT_EQ(full.mul(bigint(1)).compare(full), 0);
+}
+
+TEST(BigintTest, MovedFromMaxWidthOperandBoundaries) {
+    const byte_vector full_bytes(2048, 0xFF);
+    const bigint full = bigint::from_bytes(full_bytes.view());
+    bigint source = full;
+    bigint moved(move(source));
+    EXPECT_EQ(moved.compare(full), 0);
+    EXPECT_TRUE(source.is_zero());
+    EXPECT_EQ(source.add(full).compare(full), 0);
+    EXPECT_EQ(source.sub(bigint(0)).compare(bigint(0)), 0);
+    EXPECT_EQ(source.mul(full).compare(bigint(0)), 0);
+    source.conditional_assign(full, true);
+    EXPECT_EQ(source.compare(full), 0);
+}
+
+TEST(BigintTest, EvenModulusLargeTrailingZeroInverse) {
+    const bigint moduli[] = {bigint(1).shl(521), bigint(3).shl(521), bigint(1).shl(512)};
+    const bigint values[] = {bigint(3), bigint(5), bigint(3)};
+    for (size_t index = 0; index < 3; ++index) {
+        const optional<bigint> inverse = values[index].mod_inverse(moduli[index]);
+        ASSERT_TRUE(inverse.has_value());
+        EXPECT_EQ(values[index].mod_mul(*inverse, moduli[index]).compare(bigint(1)), 0);
     }
 }

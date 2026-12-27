@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1grpc__stream__writer" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::grpc_stream_writer</compoundname>
+    <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a6fa037cbcf0868b0627fe2608c97b340" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+        <definition>http2_connection&amp; neforce::http::grpc_stream_writer::connection_</definition>
+        <argsstring></argsstring>
+        <name>connection_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::connection_</qualifiedname>
+        <briefdescription>
+<para>所属 HTTP/2 连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="442" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="442" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a1b9b3867c8c586845dbf32a68128e95d" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::http::grpc_stream_writer::stream_id_</definition>
+        <argsstring></argsstring>
+        <name>stream_id_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::stream_id_</qualifiedname>
+        <briefdescription>
+<para>目标流 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="443" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="443" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a2bdd05268308639f42e25953bdf82fcc" prot="private" static="no" mutable="no">
+        <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+        <definition>grpc_compression neforce::http::grpc_stream_writer::compression_</definition>
+        <argsstring></argsstring>
+        <name>compression_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::compression_</qualifiedname>
+        <briefdescription>
+<para>响应压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="444" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="444" bodyend="444"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a7caf719c39f5f8e786b2124f6c68b5da" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_stream_writer::started_</definition>
+        <argsstring></argsstring>
+        <name>started_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::started_</qualifiedname>
+        <briefdescription>
+<para>是否已发送响应头 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="445" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="445" bodyend="445"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a8e3eca13459e74b4ecd92e6af24c36ce" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_stream_writer::finished_</definition>
+        <argsstring></argsstring>
+        <name>finished_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::finished_</qualifiedname>
+        <briefdescription>
+<para>是否已发送尾部 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="446" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="446" bodyend="446"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__stream__writer_1a05914b317589c1a8ac5d2fa6a844369e" prot="private" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::http::grpc_stream_writer::pending_</definition>
+        <argsstring></argsstring>
+        <name>pending_</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::pending_</qualifiedname>
+        <briefdescription>
+<para>待发送的连续 gRPC 帧 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="447" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="447" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1ad65b276dc5c8d6edff04de931e41053b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::grpc_stream_writer::grpc_stream_writer</definition>
+        <argsstring>(http2_connection &amp;connection, uint32_t stream_id, grpc_compression compression=grpc_compression::identity)</argsstring>
+        <name>grpc_stream_writer</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::grpc_stream_writer</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+          <declname>connection</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+          <declname>compression</declname>
+          <defval><ref refid="group__g_r_p_c_1ggaf47818c717c6781014bf8e31002f86c1aff483d1ff591898a9942916050d2ca3f" kindref="member">grpc_compression::identity</ref></defval>
+        </param>
+        <briefdescription>
+<para>构造写入器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>connection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP/2 连接 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>compression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应压缩算法，默认 identity </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="456" column="5"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1af0461db3179571b107b09196ad495f87">compression</references>
+        <references refid="group__g_r_p_c_1ggaf47818c717c6781014bf8e31002f86c1aff483d1ff591898a9942916050d2ca3f" compoundref="grpc_8hpp" startline="88">identity</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1acb5cc1e32f11272803742e55c5f30115" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::grpc_stream_writer::set_compression</definition>
+        <argsstring>(grpc_compression compression) noexcept</argsstring>
+        <name>set_compression</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::set_compression</qualifiedname>
+        <param>
+          <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+          <declname>compression</declname>
+        </param>
+        <briefdescription>
+<para>设置响应压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>压缩算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>必须在发送响应头之前调用；发送响应头之后调用不会生效 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="464" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1af0461db3179571b107b09196ad495f87">compression</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1af0461db3179571b107b09196ad495f87" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+        <definition>grpc_compression neforce::http::grpc_stream_writer::compression</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>compression</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::compression</qualifiedname>
+        <briefdescription>
+<para>获取响应压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前压缩算法 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="470" column="23"/>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1ad65b276dc5c8d6edff04de931e41053b">grpc_stream_writer</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1acb5cc1e32f11272803742e55c5f30115">set_compression</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1a3ab887da427ee60c9b61ef9b81b602f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::grpc_stream_writer::start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::start</qualifiedname>
+        <briefdescription>
+<para>发送 gRPC 响应头 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="475" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1a3ab887da427ee60c9b61ef9b81b602f2">start</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1a3ab887da427ee60c9b61ef9b81b602f2">start</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1ad08668742b3090eb8743079ee6512833" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_stream_writer::write</definition>
+        <argsstring>(const grpc_message &amp;message)</argsstring>
+        <name>write</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::write</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>发送一条 gRPC 消息 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="482" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1ad08668742b3090eb8743079ee6512833">write</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1ad08668742b3090eb8743079ee6512833">write</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1ae3316d5235b5495109a1f24514a363a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::grpc_stream_writer::flush</definition>
+        <argsstring>()</argsstring>
+        <name>flush</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::flush</qualifiedname>
+        <briefdescription>
+<para>立即发送缓存帧 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="487" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1ae3316d5235b5495109a1f24514a363a1">flush</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1ae3316d5235b5495109a1f24514a363a1">flush</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1a11229101dee8e33a48e6a5fa7ee66fb2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::grpc_stream_writer::finish</definition>
+        <argsstring>(grpc_status status=grpc_status::ok, const string &amp;message={})</argsstring>
+        <name>finish</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::finish</qualifiedname>
+        <param>
+          <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">grpc_status</ref></type>
+          <declname>status</declname>
+          <defval><ref refid="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a444bcb3a3fcf8389296c49467f27e1d6" kindref="member">grpc_status::ok</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>message</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>发送尾部并结束流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>gRPC 状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>状态说明 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="494" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__stream__writer_1a11229101dee8e33a48e6a5fa7ee66fb2">finish</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__stream__writer_1a11229101dee8e33a48e6a5fa7ee66fb2">finish</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1a7a5b79989d5ba341d762f6e3a65b92a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_stream_writer::started</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>started</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::started</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="496" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__stream__writer_1a32d6c2ed6317215d5de3b4026b19048a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_stream_writer::finished</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>finished</name>
+        <qualifiedname>neforce::http::grpc_stream_writer::finished</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="498" column="11"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>gRPC over HTTP/2 服务端流写入器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="440" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="440" bodyend="499"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1af0461db3179571b107b09196ad495f87" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>compression</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a2bdd05268308639f42e25953bdf82fcc" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>compression_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a6fa037cbcf0868b0627fe2608c97b340" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>connection_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a11229101dee8e33a48e6a5fa7ee66fb2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>finish</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a32d6c2ed6317215d5de3b4026b19048a" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>finished</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a8e3eca13459e74b4ecd92e6af24c36ce" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>finished_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1ae3316d5235b5495109a1f24514a363a1" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>flush</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1ad65b276dc5c8d6edff04de931e41053b" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>grpc_stream_writer</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a05914b317589c1a8ac5d2fa6a844369e" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>pending_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1acb5cc1e32f11272803742e55c5f30115" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>set_compression</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a3ab887da427ee60c9b61ef9b81b602f2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>start</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a7a5b79989d5ba341d762f6e3a65b92a4" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>started</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a7caf719c39f5f8e786b2124f6c68b5da" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>started_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1a1b9b3867c8c586845dbf32a68128e95d" prot="private" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>stream_id_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__stream__writer_1ad08668742b3090eb8743079ee6512833" prot="public" virt="non-virtual"><scope>neforce::http::grpc_stream_writer</scope><name>write</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

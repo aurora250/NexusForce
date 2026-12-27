@@ -1,9 +1,576 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___async_stream" kind="group">
     <compoundname>AsyncStream</compoundname>
     <title>异步流</title>
-    <innerclass refid="classneforce_1_1async__stream" prot="public">neforce::async_stream</innerclass>
+    <innerclass refid="classneforce_1_1stream" prot="public">neforce::stream</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___async_stream_1ga2f4c95ac77d32c43b4d14bc4844ecc9f" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>io_model</name>
+        <qualifiedname>neforce::io_model</qualifiedname>
+        <enumvalue id="group___async_stream_1gga2f4c95ac77d32c43b4d14bc4844ecc9facee059a84dc4bd66b41dbec1a7047a2f" prot="public">
+          <name>readiness</name>
+          <briefdescription>
+<para>就绪模型 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___async_stream_1gga2f4c95ac77d32c43b4d14bc4844ecc9fa5bfc897d17a3b6c9efc35f3f85c8342d" prot="public">
+          <name>completion</name>
+          <briefdescription>
+<para>完成模型 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>I/O 完成模型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="31" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, memory_view&lt; char &gt; buffer, cancellation_slot slot)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>memory_view&lt; char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>读取直到填满缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数或错误；对端提前关闭时返回短读 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="105" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="105" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+        <referencedby refid="group___async_stream_1gaada3d1ed3104bd75b47ecc62ea718e9b">neforce::async_read</referencedby>
+        <referencedby refid="group___async_stream_1ga6ed3c31957efeba99bc684d1b8e87afa">neforce::async_read</referencedby>
+        <referencedby refid="group___async_stream_1ga281b85bd4f8b2a9e6d689b7aaabf5e86">neforce::async_read</referencedby>
+        <referencedby refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</referencedby>
+        <referencedby refid="group___async_stream_1ga784b18b9875d112ca8387e4189561cc7">neforce::async_read</referencedby>
+        <referencedby refid="group___async_stream_1gad76e8d85653015abf88bed049553271b">neforce::async_read</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1ga281b85bd4f8b2a9e6d689b7aaabf5e86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, memory_view&lt; char &gt; buffer)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>memory_view&lt; char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+<para>读取直到填满缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="113" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="113" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1gad76e8d85653015abf88bed049553271b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, mutable_buffers &amp;bufs, cancellation_slot slot)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>mutable_buffers &amp;</type>
+          <declname>bufs</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>依次读取直到填满全部缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bufs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>多个接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数或错误；对端提前关闭时返回短读 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="122" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="122" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1ga784b18b9875d112ca8387e4189561cc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, mutable_buffers &amp;bufs)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>mutable_buffers &amp;</type>
+          <declname>bufs</declname>
+        </param>
+        <briefdescription>
+<para>依次读取直到填满全部缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bufs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>多个接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="130" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="130" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1ga6ed3c31957efeba99bc684d1b8e87afa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, dynamic_buffer &amp;buf, size_t n, cancellation_slot slot)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>dynamic_buffer &amp;</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>读取到动态缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>动态缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最少读取字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="140" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="140" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1gaada3d1ed3104bd75b47ecc62ea718e9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_read</definition>
+        <argsstring>(stream &amp;s, dynamic_buffer &amp;buf, size_t n)</argsstring>
+        <name>async_read</name>
+        <qualifiedname>neforce::async_read</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>dynamic_buffer &amp;</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>读取到动态缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>动态缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最少读取字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="149" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="149" declcolumn="7"/>
+        <references refid="group___async_stream_1ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_write</definition>
+        <argsstring>(stream &amp;s, memory_view&lt; const char &gt; buffer, cancellation_slot slot)</argsstring>
+        <name>async_write</name>
+        <qualifiedname>neforce::async_write</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>memory_view&lt; const char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>写入直到全部发送 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="158" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="158" declcolumn="7"/>
+        <references refid="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</references>
+        <referencedby refid="group___async_stream_1ga08a02ac0907cab38d6a1f7ba27ebca78">neforce::async_write</referencedby>
+        <referencedby refid="group___async_stream_1gaf0c6581e0ec9eee4f036ef03e498e81f">neforce::async_write</referencedby>
+        <referencedby refid="group___async_stream_1gad66b216844a3e2b842a1ae5ce1b4f66d">neforce::async_write</referencedby>
+        <referencedby refid="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1gad66b216844a3e2b842a1ae5ce1b4f66d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_write</definition>
+        <argsstring>(stream &amp;s, memory_view&lt; const char &gt; buffer)</argsstring>
+        <name>async_write</name>
+        <qualifiedname>neforce::async_write</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>memory_view&lt; const char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+<para>写入直到全部发送 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="166" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="166" declcolumn="7"/>
+        <references refid="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1gaf0c6581e0ec9eee4f036ef03e498e81f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_write</definition>
+        <argsstring>(stream &amp;s, const_buffers &amp;bufs, cancellation_slot slot)</argsstring>
+        <name>async_write</name>
+        <qualifiedname>neforce::async_write</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>const_buffers &amp;</type>
+          <declname>bufs</declname>
+        </param>
+        <param>
+          <type>cancellation_slot</type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>依次写入全部缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bufs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>多个发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="175" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="175" declcolumn="7"/>
+        <references refid="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</references>
+      </memberdef>
+      <memberdef kind="function" id="group___async_stream_1ga08a02ac0907cab38d6a1f7ba27ebca78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>task&lt; result&lt; size_t &gt; &gt;</type>
+        <definition>task&lt; result&lt; size_t &gt; &gt; neforce::async_write</definition>
+        <argsstring>(stream &amp;s, const_buffers &amp;bufs)</argsstring>
+        <name>async_write</name>
+        <qualifiedname>neforce::async_write</qualifiedname>
+        <param>
+          <type>stream &amp;</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>const_buffers &amp;</type>
+          <declname>bufs</declname>
+        </param>
+        <briefdescription>
+<para>依次写入全部缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步流 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bufs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>多个发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>总写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="183" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" declline="183" declcolumn="7"/>
+        <references refid="group___async_stream_1gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</references>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
 <para>异步 I/O 流抽象 </para>
     </briefdescription>

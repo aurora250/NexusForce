@@ -541,8 +541,11 @@ cleanup_running_(true) {
 }
 
 http_server::session_manager::~session_manager() {
-    cleanup_running_ = false;
-    cv_.notify_one();
+    {
+        lock<mutex> lk(cleanup_mutex_);
+        cleanup_running_.store(false);
+    }
+    cv_.notify_all();
     if (cleanup_thread_.joinable()) {
         cleanup_thread_.join();
     }
@@ -685,18 +688,14 @@ void http_server::session_manager::cleanup_expired_sessions_now() {
     {
         unique_lock<shared_mutex> lock(mutex_);
         for (auto it = sessions_.begin(); it != sessions_.end();) {
-            session_event_type type = session_event_type::expired;
-            string reason = "expired";
-            if (it->second->expired()) {
-                type = session_event_type::expired;
-                reason = "expired";
-            } else if (!it->second->is_valid()) {
-                type = session_event_type::invalidated;
-                reason = "invalidated";
-            } else {
+            const auto state = it->second->cleanup_state();
+            if (state == http_session_cleanup_state::active) {
                 ++it;
                 continue;
             }
+            const bool expired = state == http_session_cleanup_state::expired;
+            const session_event_type type = expired ? session_event_type::expired : session_event_type::invalidated;
+            const string reason = expired ? string("expired") : string("invalidated");
             types.push_back(type);
             ids.push_back(it->first);
             reasons.push_back(reason);
@@ -1295,9 +1294,11 @@ public:
         if (closing_.load() || socket_ == nullptr || !reading_request_) {
             return;
         }
+
         const auto now = steady_clock::now();
         bool have_deadline = false;
         milliseconds best{0};
+
         if (server_.request_read_timeout.count() > 0) {
             const auto elapsed = time_cast<milliseconds>(now - request_started_);
             if (elapsed >= server_.request_read_timeout) {
@@ -1323,16 +1324,17 @@ public:
                 have_deadline = true;
             }
         }
+
         if (!have_deadline) {
             return;
         }
-        if (best.count() < 1) {
-            best = milliseconds{1};
-        }
+
+        best = max(best, milliseconds{1});
+
         try {
             auto self = shared_from_this();
-            read_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(best.count()),
-                                               [self]() { self->post_event([self] { self->check_read_timeout(); }); });
+            read_timer_ =
+                    ctx_->schedule_timer(best, [self]() { self->post_event([self] { self->check_read_timeout(); }); });
         } catch (...) {
             read_timer_.reset();
         }
@@ -1834,12 +1836,19 @@ struct http_server::connection_accounting {
     shared_ptr<atomic<bool>> life;
     string client_ip;
     bool count_ip{false};
+    atomic<bool> released_{false};
 
-    ~connection_accounting() {
+    void release() noexcept {
+        bool expected = false;
+        if (!released_.compare_exchange_strong(expected, true)) {
+            return;
+        }
         if (server != nullptr && life && life->load()) {
             server->release_connection_accounting(client_ip, count_ip, life);
         }
     }
+
+    ~connection_accounting() { release(); }
 };
 
 void http_server::release_connection_accounting(const string& client_ip, const bool count_ip,
@@ -2043,7 +2052,8 @@ void http_server::handle_client(unique_ptr<tcp_socket> client_socket) {
             if (!stopping_.load()) {
                 const auto code =
                         e.code().value() == 0 ? http_status::bad_request : static_cast<http_status>(e.code().value());
-                if (static_cast<uint16_t>(code) >= 500) {
+                if (static_cast<uint16_t>(code) >= 500 && code != http_status::not_implemented &&
+                    code != http_status::http_version_not_supported) {
                     NEFORCE_REPORT_EXCEPTION(e);
                 }
                 report_parse_error(code, string_view(e.what()), nullptr);
@@ -2127,6 +2137,12 @@ bool http_server::try_upgrade(unique_ptr<tcp_socket>& client_socket, http_reques
     }
 
     if (!client_socket->is_ssl() && upgrade.lowercase() == "h2c") {
+        {
+            lock<mutex> lk(h2c_mutex_);
+            if (h2_stopping_ || (max_h2_connections > 0 && h2_connections_.size() >= max_h2_connections)) {
+                return false;
+            }
+        }
         return try_h2c_upgrade(client_socket, request, accounting);
     }
 
@@ -2593,15 +2609,19 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
     if (h2_max_request_body_size.bytes() > 0) {
         conn->set_max_request_body_size(h2_max_request_body_size);
     }
-    const weak_ptr<http2_connection> weak_conn = conn;
-    const auto forget = [this, weak_conn, accounting](uint32_t) {
-        if (const auto closing = weak_conn.lock()) {
+    const weak_ptr<http2_connection> weak_conn1 = conn;
+    const auto forget = [this, weak_conn1, accounting](uint32_t) {
+        if (const auto closing = weak_conn1.lock()) {
             lock<mutex> lk(h2c_mutex_);
             h2_connections_.erase(_NEFORCE remove(h2_connections_.begin(), h2_connections_.end(), closing),
                                   h2_connections_.end());
             h2_drained_.notify_all();
         }
-        static_cast<void>(accounting);
+        if (accounting) {
+            // Release as soon as the close notification fires instead of waiting for the last shared_ptr to the
+            // connection (reactor/event references may outlive the close callback under load).
+            accounting->release();
+        }
     };
     lock<recursive_mutex> connection_guard(conn->stream_mutex_);
     {
@@ -2612,19 +2632,28 @@ void http_server::start_http2_connection(const shared_ptr<http2_connection>& con
         conn->set_close_handler(forget);
         h2_connections_.push_back(conn);
     }
-    try {
-        conn->start();
-        if (upgrade_request != nullptr) {
-            upgrade_request->version = "HTTP/2";
-            const bool head = upgrade_request->method.is_head();
-            http_response response = handle_request_with_forward(*upgrade_request);
+    if (upgrade_request != nullptr) {
+        auto request = make_shared<http_request>(*upgrade_request);
+        const weak_ptr<http2_connection> weak_conn2 = conn;
+        conn->set_client_preface_handler([this, request = move(request), weak_conn2]() {
+            const auto connection = weak_conn2.lock();
+            if (!connection) {
+                return;
+            }
+            request->version = "HTTP/2";
+            const bool head = request->method.is_head();
+            http_response response = handle_request_with_forward(*request);
             if (head) {
                 response.body.clear();
                 response.body_ref = {};
                 response.stream_body = {};
             }
-            conn->send_http_response(1, response, true);
-        }
+            connection->stop_writer();
+            connection->send_http_response(1, response, true);
+        });
+    }
+    try {
+        conn->start();
     } catch (...) {
         forget(0);
         throw;

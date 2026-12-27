@@ -1,17 +1,18 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1tcp__server__base" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::tcp_server_base</compoundname>
+    <derivedcompoundref refid="classneforce_1_1smtp__server" prot="public" virt="non-virtual">neforce::smtp_server</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1ssl__server" prot="public" virt="non-virtual">neforce::ssl_server</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1tcp__server" prot="public" virt="non-virtual">neforce::tcp_server</derivedcompoundref>
     <includes refid="tcp__server_8hpp" local="no">tcp_server.hpp</includes>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1tcp__server__base_1a10bc603a641b4a938eaca92c935e9738" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &gt;)&gt;</type>
-        <definition>using neforce::tcp_server_base::client_handler_t = function&lt;void(unique_ptr&lt;tcp_socket&gt;)&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1tcp__server__base_1af1c2d3e6ac272eb2c0782fcccaf94cc6" prot="public" static="no">
+        <type>function&lt; void(<ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &gt;)&gt;</type>
+        <definition>using neforce::tcp_server_base::client_handler = function&lt;void(unique_ptr&lt;tcp_socket&gt;)&gt;</definition>
         <argsstring></argsstring>
-        <name>client_handler_t</name>
-        <qualifiedname>neforce::tcp_server_base::client_handler_t</qualifiedname>
+        <name>client_handler</name>
+        <qualifiedname>neforce::tcp_server_base::client_handler</qualifiedname>
         <briefdescription>
 <para>客户端处理器类型 </para>
         </briefdescription>
@@ -19,14 +20,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="32" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="32" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="30" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1tcp__server__base_1a078aa172df59799167a6ef20994e8e65" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(const <ref refid="structneforce_1_1exception" kindref="compound">exception</ref> &amp;)&gt;</type>
-        <definition>using neforce::tcp_server_base::exception_handler_t = function&lt;void(const exception&amp;)&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1tcp__server__base_1a6708fe803e058b3e2b4b63ac4a37ce4f" prot="public" static="no">
+        <type>function&lt; void(const <ref refid="structneforce_1_1exception" kindref="compound">exception</ref> &amp;)&gt;</type>
+        <definition>using neforce::tcp_server_base::exception_handler = function&lt;void(const exception&amp;)&gt;</definition>
         <argsstring></argsstring>
-        <name>exception_handler_t</name>
-        <qualifiedname>neforce::tcp_server_base::exception_handler_t</qualifiedname>
+        <name>exception_handler</name>
+        <qualifiedname>neforce::tcp_server_base::exception_handler</qualifiedname>
         <briefdescription>
 <para>异常处理器类型 </para>
         </briefdescription>
@@ -34,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="33" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="31" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -45,17 +46,17 @@
         <name>acceptor_</name>
         <qualifiedname>neforce::tcp_server_base::acceptor_</qualifiedname>
         <briefdescription>
-<para>TCP接受器 </para>
+<para>TCP 接受器 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="36" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="36" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="34" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a3cf6cdce8da726945b22c97962a78d88" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
-        <definition>io_context&amp; neforce::tcp_server_base::ctx_</definition>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a11d7e45eca9c688e33c92ef82e2dbf18" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+        <definition>reactor&amp; neforce::tcp_server_base::ctx_</definition>
         <argsstring></argsstring>
         <name>ctx_</name>
         <qualifiedname>neforce::tcp_server_base::ctx_</qualifiedname>
@@ -66,22 +67,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="37" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="37" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="35" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a746efd7fb63a04e63c7a74867ae6f657" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1io__context_1_1work" kindref="compound">io_context::work</ref> &gt;</type>
-        <definition>unique_ptr&lt;io_context::work&gt; neforce::tcp_server_base::ctx_work_</definition>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a3acefc2f8180a646e280f0a8372be739" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1reactor_1_1work" kindref="compound">reactor::work</ref> &gt;</type>
+        <definition>unique_ptr&lt;reactor::work&gt; neforce::tcp_server_base::ctx_work_</definition>
         <argsstring></argsstring>
         <name>ctx_work_</name>
         <qualifiedname>neforce::tcp_server_base::ctx_work_</qualifiedname>
         <briefdescription>
-<para><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> 工作守卫 </para>
+<para>reactor 工作守卫 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="38" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="38" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="36" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a47267e12bff4bafd32124499e1f94d71" prot="protected" static="no" mutable="no">
         <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
@@ -96,8 +97,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="39" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="39" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" compoundref="tcp__server_8hpp" startline="156" endline="156">port</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="37" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a15b95a7e58d0477e6cea925173f18e5e" prot="protected" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -105,7 +105,6 @@
         <argsstring></argsstring>
         <name>running_</name>
         <qualifiedname>neforce::tcp_server_base::running_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>运行标志 </para>
         </briefdescription>
@@ -113,8 +112,52 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="38" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a749458c80b499bf795ea0abb687326a9" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::tcp_server_base::accepting_</definition>
+        <argsstring></argsstring>
+        <name>accepting_</name>
+        <qualifiedname>neforce::tcp_server_base::accepting_</qualifiedname>
+        <briefdescription>
+<para>是否仍接受新连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="39" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a9c688c9ea7f471a9207792ba64566024" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::tcp_server_base::active_connections_</definition>
+        <argsstring></argsstring>
+        <name>active_connections_</name>
+        <qualifiedname>neforce::tcp_server_base::active_connections_</qualifiedname>
+        <briefdescription>
+<para>已接纳且尚未结束处理的连接数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="40" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="40" bodyend="40"/>
-        <referencedby refid="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50" compoundref="tcp__server_8hpp" startline="150" endline="150">is_running</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a716138a02ca20942675b1ebcfbd6b492" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; size_t &gt;</type>
+        <definition>atomic&lt;size_t&gt; neforce::tcp_server_base::max_connections_</definition>
+        <argsstring></argsstring>
+        <name>max_connections_</name>
+        <qualifiedname>neforce::tcp_server_base::max_connections_</qualifiedname>
+        <briefdescription>
+<para>最大并发连接数，0 表示不限制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="41" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="41" bodyend="41"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1ab096165cb0d343f1bcddab07e94a393e" prot="protected" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1thread" kindref="compound">thread</ref> &gt;</type>
@@ -123,16 +166,16 @@
         <name>worker_threads_</name>
         <qualifiedname>neforce::tcp_server_base::worker_threads_</qualifiedname>
         <briefdescription>
-<para>工作线程列表（含 accept 线程） </para>
+<para>工作线程列表 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="41" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="41" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="42" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a7d71f14af552da9a95b620669861a662" prot="protected" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::tcp_server_base::worker_count_</definition>
         <argsstring></argsstring>
         <name>worker_count_</name>
@@ -144,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="42" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="42" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a56937d48c48fc3e10a78f06dad0944dc" prot="protected" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1shared__mutex" kindref="compound">shared_mutex</ref></type>
@@ -158,11 +201,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="44" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="44" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="45" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a0a1b5a8e8e6c38e15b69048561bd0bee" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1tcp__server__base_1a10bc603a641b4a938eaca92c935e9738" kindref="member">client_handler_t</ref></type>
-        <definition>client_handler_t neforce::tcp_server_base::client_handler_</definition>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a78af17af8295ef82b92405923b9c95e8" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tcp__server__base_1af1c2d3e6ac272eb2c0782fcccaf94cc6" kindref="member">client_handler</ref></type>
+        <definition>client_handler neforce::tcp_server_base::client_handler_</definition>
         <argsstring></argsstring>
         <name>client_handler_</name>
         <qualifiedname>neforce::tcp_server_base::client_handler_</qualifiedname>
@@ -173,12 +216,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="46" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="46" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1tcp__server__base_1af2e4ed0e72115606ebea395f5808b36e" compoundref="tcp__server_8hpp" startline="66" endline="70">handle_client</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="47" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a537f7efc2740b8160f887a8ce5453a7c" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1tcp__server__base_1a078aa172df59799167a6ef20994e8e65" kindref="member">exception_handler_t</ref></type>
-        <definition>exception_handler_t neforce::tcp_server_base::exception_handler_</definition>
+      <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1a5f5c73a461a0d48214207d23241ef3d5" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tcp__server__base_1a6708fe803e058b3e2b4b63ac4a37ce4f" kindref="member">exception_handler</ref></type>
+        <definition>exception_handler neforce::tcp_server_base::exception_handler_</definition>
         <argsstring></argsstring>
         <name>exception_handler_</name>
         <qualifiedname>neforce::tcp_server_base::exception_handler_</qualifiedname>
@@ -189,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="47" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="47" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="48" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1tcp__server__base_1ae4fd26d9aad681afaa6f840b454783e3" prot="protected" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -198,13 +240,13 @@
         <name>acceptor_mutex_</name>
         <qualifiedname>neforce::tcp_server_base::acceptor_mutex_</qualifiedname>
         <briefdescription>
-<para>TCP接受器互斥锁 </para>
+<para>TCP 接受器互斥锁 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="48" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="48" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="49" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -218,18 +260,18 @@
 <para>接受连接的主循环 </para>
         </briefdescription>
         <detaileddescription>
-<para>使用 <ref refid="classneforce_1_1io__context_1ab6de26ff977971973635b8ff701d066d" kindref="member">io_context::add_fd</ref> + run_one() 驱动事件等待， 替代 raw poll/WSAEventSelect。专用线程确保 SSL 握手等阻塞操作 不影响 <ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> 池线程。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="57" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="54" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1af2e4ed0e72115606ebea395f5808b36e" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1af2e4ed0e72115606ebea395f5808b36e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>virtual void neforce::tcp_server_base::handle_client</definition>
         <argsstring>(unique_ptr&lt; tcp_socket &gt; client)</argsstring>
         <name>handle_client</name>
         <qualifiedname>neforce::tcp_server_base::handle_client</qualifiedname>
+        <reimplementedby refid="classneforce_1_1smtp__server_1ad0d56516fa72e5b57449b382d6b801d8">handle_client</reimplementedby>
         <param>
           <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &gt;</type>
           <declname>client</declname>
@@ -243,17 +285,15 @@
 <parametername>client</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>已建立连接的 socket</para>
+<para>已建立连接的 socket </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-调用客户端处理器处理连接。 派生类可重写此方法以自定义处理逻辑。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="66" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="66" bodyend="70"/>
-        <references refid="classneforce_1_1tcp__server__base_1a0a1b5a8e8e6c38e15b69048561bd0bee" compoundref="tcp__server_8hpp" startline="46">client_handler_</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="60" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a6c04ae1683cd55f6193a3cfcacbcd148" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &gt; &gt;</type>
@@ -261,19 +301,68 @@
         <argsstring>()=0</argsstring>
         <name>accept_one</name>
         <qualifiedname>neforce::tcp_server_base::accept_one</qualifiedname>
+        <reimplementedby refid="classneforce_1_1smtp__server_1ae47d25e4d80dfa0eedf5db1e73849589">accept_one</reimplementedby>
         <reimplementedby refid="classneforce_1_1ssl__server_1ae6241e678c24fdc018928b8a19237e4c">accept_one</reimplementedby>
         <reimplementedby refid="classneforce_1_1tcp__server_1a364c35c58fc3358d3c0d418db600cf91">accept_one</reimplementedby>
         <briefdescription>
 <para>创建一个客户端连接 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>客户端socket，无连接返回none</para>
+<para><simplesect kind="return"><para>客户端 socket，无连接返回 none </para>
 </simplesect>
-派生类实现具体的连接接受逻辑。 支持阻塞和非阻塞模式。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="79" column="22"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="66" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a158d7d0015700e0f7904267cf62884bd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::tcp_server_base::prepare_client</definition>
+        <argsstring>(tcp_socket &amp;client)</argsstring>
+        <name>prepare_client</name>
+        <qualifiedname>neforce::tcp_server_base::prepare_client</qualifiedname>
+        <reimplementedby refid="classneforce_1_1smtp__server_1a908e88ee45c4e1e4bbe6d5cd441e674a">prepare_client</reimplementedby>
+        <reimplementedby refid="classneforce_1_1ssl__server_1ab20ed450584ab37424909d8a7c268552">prepare_client</reimplementedby>
+        <param>
+          <type><ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &amp;</type>
+          <declname>client</declname>
+        </param>
+        <briefdescription>
+<para>在工作线程中完成客户端协议准备 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>client</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已接受的 TCP 客户端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="73" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a34521f2abdadb6643c2027159ccea58b" prot="protected" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>size_t</type>
+        <definition>virtual size_t neforce::tcp_server_base::pending_handshake_limit</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>pending_handshake_limit</name>
+        <qualifiedname>neforce::tcp_server_base::pending_handshake_limit</qualifiedname>
+        <reimplementedby refid="classneforce_1_1ssl__server_1a91a297a68ac7ef7a3c93bcf717400baa">pending_handshake_limit</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="74" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="74" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a4ad09b500300f6bad8e859fb1f8dce0e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -281,6 +370,7 @@
         <argsstring>(const ip_address &amp;endpoint, int backlog)=0</argsstring>
         <name>create_acceptor</name>
         <qualifiedname>neforce::tcp_server_base::create_acceptor</qualifiedname>
+        <reimplementedby refid="classneforce_1_1smtp__server_1a971b909425ac8d109c1ef8a99a9a325d">create_acceptor</reimplementedby>
         <reimplementedby refid="classneforce_1_1ssl__server_1ac1bde60d52095fcc1562033301ec5262">create_acceptor</reimplementedby>
         <reimplementedby refid="classneforce_1_1tcp__server_1a25a88400359569b74e58748138014f69">create_acceptor</reimplementedby>
         <param>
@@ -292,7 +382,7 @@
           <declname>backlog</declname>
         </param>
         <briefdescription>
-<para>创建并配置acceptor </para>
+<para>创建并配置 acceptor </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -308,22 +398,22 @@
 <parametername>backlog</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>连接队列大小</para>
+<para>连接队列大小 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-派生类实现具体的acceptor创建和配置。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="88" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="81" column="18"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::tcp_server_base::tcp_server_base</definition>
-        <argsstring>(ports port, io_context &amp;ctx, size_t worker_count=0)</argsstring>
+        <argsstring>(ports port, reactor &amp;ctx, size_t worker_count=0)</argsstring>
         <name>tcp_server_base</name>
         <qualifiedname>neforce::tcp_server_base::tcp_server_base</qualifiedname>
         <param>
@@ -331,11 +421,11 @@
           <declname>port</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>worker_count</declname>
           <defval>0</defval>
         </param>
@@ -364,16 +454,7 @@
 <parametername>worker_count</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>工作线程数（默认最大） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="exception"><parameteritem>
-<parameternamelist>
-<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
-</parameternamelist>
-<parameterdescription>
-<para>worker_count为0时抛出 </para>
+<para>工作线程数 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -381,10 +462,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="98" column="14"/>
-        <references refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" compoundref="tcp__server_8hpp" startline="156" endline="156">port</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="90" column="14"/>
+        <references refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66">port</references>
+        <referencedby refid="classneforce_1_1tcp__server__base_1aabd99c9fa61ecdb62c23e38e7745bffd">~tcp_server_base</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1aabd99c9fa61ecdb62c23e38e7745bffd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1aabd99c9fa61ecdb62c23e38e7745bffd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
         <definition>virtual neforce::tcp_server_base::~tcp_server_base</definition>
         <argsstring>()</argsstring>
@@ -398,8 +480,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="105" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="105" bodyend="105"/>
-        <references refid="classneforce_1_1tcp__server__base_1aa40255225817e61f03cfc45236dab2cd">stop</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="97" column="13"/>
+        <references refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe">tcp_server_base</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a6e675c22180a46ef545668e1970969e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -416,16 +498,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="107" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="99" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1acc2b83b052dcb07f93b8fe5261c5e8de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" kindref="member">tcp_server_base</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" kindref="member">tcp_server_base</ref> &amp;</type>
         <definition>tcp_server_base &amp; neforce::tcp_server_base::operator=</definition>
         <argsstring>(const tcp_server_base &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::tcp_server_base::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" kindref="member">tcp_server_base</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" kindref="member">tcp_server_base</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -433,7 +515,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="108" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="100" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1ac5157d23244eea24d0adf45f322784cd" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -451,16 +533,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="110" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="102" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1ad687457addad0afa2d520b914d5ff94f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" kindref="member">tcp_server_base</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" kindref="member">tcp_server_base</ref> &amp;</type>
         <definition>tcp_server_base &amp; neforce::tcp_server_base::operator=</definition>
         <argsstring>(tcp_server_base &amp;&amp;other) noexcept=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::tcp_server_base::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" kindref="member">tcp_server_base</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" kindref="member">tcp_server_base</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -469,16 +551,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="111" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="103" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a9022e7a54a73d2c325fb35fda5c0406e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1aa2158d14d29919ff5cc2e440cd23e311" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::tcp_server_base::set_client_handler</definition>
-        <argsstring>(client_handler_t handler)</argsstring>
+        <argsstring>(client_handler handler)</argsstring>
         <name>set_client_handler</name>
         <qualifiedname>neforce::tcp_server_base::set_client_handler</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1tcp__server__base_1a10bc603a641b4a938eaca92c935e9738" kindref="member">client_handler_t</ref></type>
+          <type><ref refid="classneforce_1_1tcp__server__base_1af1c2d3e6ac272eb2c0782fcccaf94cc6" kindref="member">client_handler</ref></type>
           <declname>handler</declname>
         </param>
         <briefdescription>
@@ -494,22 +576,22 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>设置成功返回true</para>
+<simplesect kind="return"><para>设置成功返回 true </para>
 </simplesect>
-必须在服务器启动前设置。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="120" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="110" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a28c05522921c5e044c33cb08840d89aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a1e016fe932c2cbecb32f6400d13460b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::tcp_server_base::set_exception_handler</definition>
-        <argsstring>(exception_handler_t handler)</argsstring>
+        <argsstring>(exception_handler handler)</argsstring>
         <name>set_exception_handler</name>
         <qualifiedname>neforce::tcp_server_base::set_exception_handler</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1tcp__server__base_1a078aa172df59799167a6ef20994e8e65" kindref="member">exception_handler_t</ref></type>
+          <type><ref refid="classneforce_1_1tcp__server__base_1a6708fe803e058b3e2b4b63ac4a37ce4f" kindref="member">exception_handler</ref></type>
           <declname>handler</declname>
         </param>
         <briefdescription>
@@ -525,25 +607,26 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>设置成功返回true </para>
+<simplesect kind="return"><para>设置成功返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="127" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="117" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a11f1f18ed71e77da01bd2f42adba94e4" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a85418f5e52ee8c8783378835266b1307" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
         <definition>virtual bool neforce::tcp_server_base::start</definition>
-        <argsstring>(int backlog=SOMAXCONN) noexcept</argsstring>
+        <argsstring>(int backlog=socket_base::max_backlog) noexcept</argsstring>
         <name>start</name>
         <qualifiedname>neforce::tcp_server_base::start</qualifiedname>
-        <reimplementedby refid="classneforce_1_1ssl__server_1a01cff9e879e1ffdf723ba13abed29456">start</reimplementedby>
+        <reimplementedby refid="classneforce_1_1smtp__server_1a7fe0f195843f6a7d58bdb65d5dcb4fac">start</reimplementedby>
+        <reimplementedby refid="classneforce_1_1ssl__server_1a7f279c042b2a6c21e6a92f80606676ac">start</reimplementedby>
         <param>
           <type>int</type>
           <declname>backlog</declname>
-          <defval>SOMAXCONN</defval>
+          <defval><ref refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" kindref="member">socket_base::max_backlog</ref></defval>
         </param>
         <briefdescription>
 <para>启动服务器 </para>
@@ -554,17 +637,18 @@
 <parametername>backlog</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>连接队列大小（默认SOMAXCONN） </para>
+<para>连接队列大小 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>启动成功返回true</para>
+<simplesect kind="return"><para>启动成功返回 true </para>
 </simplesect>
-创建acceptor，开始接受连接。 需要先设置客户端处理器。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="137" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="124" column="18"/>
+        <references refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" compoundref="socket__base_8hpp" startline="108">neforce::socket_base::max_backlog</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1tcp__server__base_1aa40255225817e61f03cfc45236dab2cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -576,14 +660,77 @@
 <para>停止服务器 </para>
         </briefdescription>
         <detaileddescription>
-<para>停止接受新连接，等待现有连接处理完成。 </para>
+<para>等待现有连接处理完成。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="144" column="10"/>
-        <referencedby refid="classneforce_1_1tcp__server__base_1aabd99c9fa61ecdb62c23e38e7745bffd" compoundref="tcp__server_8hpp" startline="105" endline="105">~tcp_server_base</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="131" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a995be1bd04b5ee837563bf8294318de0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tcp_server_base::set_max_connections</definition>
+        <argsstring>(size_t limit) noexcept</argsstring>
+        <name>set_max_connections</name>
+        <qualifiedname>neforce::tcp_server_base::set_max_connections</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>limit</declname>
+        </param>
+        <briefdescription>
+<para>设置最大并发连接数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>limit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上限，0 表示不限制 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="137" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1af06f67944751fb9abdc6c36a932c95d4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::tcp_server_base::active_connection_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>active_connection_count</name>
+        <qualifiedname>neforce::tcp_server_base::active_connection_count</qualifiedname>
+        <briefdescription>
+<para>获取已接纳且尚未结束处理的连接数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>连接数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="143" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a154abd3be19fff1cef454eb6b6828f37" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tcp_server_base::begin_shutdown</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin_shutdown</name>
+        <qualifiedname>neforce::tcp_server_base::begin_shutdown</qualifiedname>
+        <briefdescription>
+<para>停止接受新连接但保持已有连接处理 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="148" column="10"/>
+        <references refid="classneforce_1_1tcp__server__base_1a154abd3be19fff1cef454eb6b6828f37">begin_shutdown</references>
+        <referencedby refid="classneforce_1_1tcp__server__base_1a154abd3be19fff1cef454eb6b6828f37">begin_shutdown</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::tcp_server_base::is_running</definition>
         <argsstring>() const noexcept</argsstring>
@@ -593,16 +740,17 @@
 <para>检查服务器是否运行中 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>运行中返回true </para>
+<para><simplesect kind="return"><para>运行中返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="150" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="150" bodyend="150"/>
-        <references refid="classneforce_1_1tcp__server__base_1a15b95a7e58d0477e6cea925173f18e5e" compoundref="tcp__server_8hpp" startline="40" endline="40">running_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="154" column="11"/>
+        <references refid="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</references>
+        <referencedby refid="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50">is_running</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
         <definition>ports neforce::tcp_server_base::port</definition>
         <argsstring>() const noexcept</argsstring>
@@ -618,26 +766,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="156" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="156" bodyend="156"/>
-        <references refid="classneforce_1_1tcp__server__base_1a47267e12bff4bafd32124499e1f94d71" compoundref="tcp__server_8hpp" startline="39">port_</references>
-        <referencedby refid="classneforce_1_1ssl__server_1aa54cd3c629fcb5b136218dafcd6288bd">neforce::ssl_server::ssl_server</referencedby>
-        <referencedby refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568">tcp_server_base</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="160" column="12"/>
+        <references refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66">port</references>
+        <referencedby refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66">port</referencedby>
+        <referencedby refid="classneforce_1_1smtp__server_1adaa9bf3643adc504478fb2b1b460c4f0">neforce::smtp_server::smtp_server</referencedby>
+        <referencedby refid="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e">neforce::ssl_server::ssl_server</referencedby>
+        <referencedby refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe">tcp_server_base</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>TCP服务器基类 </para>
+<para>TCP 服务器基类 </para>
     </briefdescription>
     <detaileddescription>
-<para>提供TCP服务器的核心功能，包括连接接受、线程池管理、 客户端处理和异常处理。派生类实现具体的接受器创建。 </para>
+<para>提供 TCP 服务器的核心功能，包括连接接受、线程池管理、客户端处理和异常处理。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
+        <label>neforce::smtp_server</label>
+        <link refid="classneforce_1_1smtp__server"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
         <label>neforce::ssl_server</label>
         <link refid="classneforce_1_1ssl__server"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>neforce::tcp_server</label>
         <link refid="classneforce_1_1tcp__server"/>
         <childnode refid="1" relation="public-inheritance">
@@ -653,27 +809,19 @@
         <label>neforce::atomic&lt; bool &gt;</label>
         <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
       </node>
-      <node id="14">
-        <label>neforce::function&lt; void(const exception &amp;)&gt;</label>
-        <link refid="classneforce_1_1function"/>
-      </node>
-      <node id="13">
-        <label>neforce::function&lt; void(unique_ptr&lt; tcp_socket &gt;)&gt;</label>
-        <link refid="classneforce_1_1function"/>
-      </node>
-      <node id="10">
-        <label>neforce::icollector&lt; T &gt;</label>
-        <link refid="structneforce_1_1icollector"/>
-        <childnode refid="11" relation="public-inheritance">
-        </childnode>
+      <node id="9">
+        <label>neforce::atomic&lt; size_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
       </node>
       <node id="11">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
         <label>neforce::icomparable&lt; T &gt;</label>
         <link refid="structneforce_1_1icomparable"/>
-      </node>
-      <node id="3">
-        <label>neforce::io_context</label>
-        <link refid="classneforce_1_1io__context"/>
       </node>
       <node id="6">
         <label>neforce::iobject&lt; ports &gt;</label>
@@ -685,7 +833,7 @@
         <label>neforce::istringify&lt; ports &gt;</label>
         <link refid="structneforce_1_1istringify"/>
       </node>
-      <node id="15">
+      <node id="14">
         <label>neforce::mutex</label>
         <link refid="classneforce_1_1mutex"/>
       </node>
@@ -695,7 +843,11 @@
         <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="12">
+      <node id="3">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
+      </node>
+      <node id="13">
         <label>neforce::shared_mutex</label>
         <link refid="classneforce_1_1shared__mutex"/>
       </node>
@@ -715,65 +867,72 @@
           <edgelabel>port_</edgelabel>
         </childnode>
         <childnode refid="8" relation="usage">
+          <edgelabel>accepting_</edgelabel>
           <edgelabel>running_</edgelabel>
         </childnode>
         <childnode refid="9" relation="usage">
+          <edgelabel>active_connections_</edgelabel>
+          <edgelabel>max_connections_</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
           <edgelabel>worker_threads_</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>handler_mutex_</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
-          <edgelabel>client_handler_</edgelabel>
-        </childnode>
         <childnode refid="14" relation="usage">
-          <edgelabel>exception_handler_</edgelabel>
-        </childnode>
-        <childnode refid="15" relation="usage">
           <edgelabel>acceptor_mutex_</edgelabel>
         </childnode>
       </node>
       <node id="4">
-        <label>neforce::unique_ptr&lt; neforce::io_context::work &gt;</label>
+        <label>neforce::unique_ptr&lt; neforce::reactor::work &gt;</label>
         <link refid="classneforce_1_1unique__ptr"/>
       </node>
       <node id="2">
         <label>neforce::unique_ptr&lt; neforce::tcp_acceptor &gt;</label>
         <link refid="classneforce_1_1unique__ptr"/>
       </node>
-      <node id="9">
+      <node id="10">
         <label>neforce::vector&lt; neforce::thread &gt;</label>
         <link refid="classneforce_1_1vector"/>
-        <childnode refid="10" relation="public-inheritance">
+        <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="30" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="30" bodyend="157"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="28" bodyend="161"/>
     <listofallmembers>
       <member refid="classneforce_1_1tcp__server__base_1a211fdf9694b267014a39c510b544f237" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>accept_loop</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a6c04ae1683cd55f6193a3cfcacbcd148" prot="protected" virt="pure-virtual"><scope>neforce::tcp_server_base</scope><name>accept_one</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a749458c80b499bf795ea0abb687326a9" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>accepting_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ac0f3ea69f0f8e798f03c58f3df5a29cd" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>acceptor_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ae4fd26d9aad681afaa6f840b454783e3" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>acceptor_mutex_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a0a1b5a8e8e6c38e15b69048561bd0bee" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>client_handler_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a10bc603a641b4a938eaca92c935e9738" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>client_handler_t</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1af06f67944751fb9abdc6c36a932c95d4" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>active_connection_count</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a9c688c9ea7f471a9207792ba64566024" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>active_connections_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a154abd3be19fff1cef454eb6b6828f37" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>begin_shutdown</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1af1c2d3e6ac272eb2c0782fcccaf94cc6" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>client_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a78af17af8295ef82b92405923b9c95e8" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>client_handler_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a4ad09b500300f6bad8e859fb1f8dce0e" prot="protected" virt="pure-virtual"><scope>neforce::tcp_server_base</scope><name>create_acceptor</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a3cf6cdce8da726945b22c97962a78d88" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>ctx_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a746efd7fb63a04e63c7a74867ae6f657" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>ctx_work_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a537f7efc2740b8160f887a8ce5453a7c" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>exception_handler_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a078aa172df59799167a6ef20994e8e65" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>exception_handler_t</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a11d7e45eca9c688e33c92ef82e2dbf18" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a3acefc2f8180a646e280f0a8372be739" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>ctx_work_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a6708fe803e058b3e2b4b63ac4a37ce4f" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>exception_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a5f5c73a461a0d48214207d23241ef3d5" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>exception_handler_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1af2e4ed0e72115606ebea395f5808b36e" prot="protected" virt="virtual"><scope>neforce::tcp_server_base</scope><name>handle_client</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a56937d48c48fc3e10a78f06dad0944dc" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>handler_mutex_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>is_running</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a716138a02ca20942675b1ebcfbd6b492" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>max_connections_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1acc2b83b052dcb07f93b8fe5261c5e8de" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>operator=</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ad687457addad0afa2d520b914d5ff94f" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a34521f2abdadb6643c2027159ccea58b" prot="protected" virt="virtual"><scope>neforce::tcp_server_base</scope><name>pending_handshake_limit</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>port</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a47267e12bff4bafd32124499e1f94d71" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>port_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a158d7d0015700e0f7904267cf62884bd" prot="protected" virt="virtual"><scope>neforce::tcp_server_base</scope><name>prepare_client</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a15b95a7e58d0477e6cea925173f18e5e" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>running_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a9022e7a54a73d2c325fb35fda5c0406e" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>set_client_handler</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a28c05522921c5e044c33cb08840d89aa" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>set_exception_handler</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a11f1f18ed71e77da01bd2f42adba94e4" prot="public" virt="virtual"><scope>neforce::tcp_server_base</scope><name>start</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1aa2158d14d29919ff5cc2e440cd23e311" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>set_client_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a1e016fe932c2cbecb32f6400d13460b0" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>set_exception_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a995be1bd04b5ee837563bf8294318de0" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>set_max_connections</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a85418f5e52ee8c8783378835266b1307" prot="public" virt="virtual"><scope>neforce::tcp_server_base</scope><name>start</name></member>
       <member refid="classneforce_1_1tcp__server__base_1aa40255225817e61f03cfc45236dab2cd" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>stop</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>tcp_server_base</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a6e675c22180a46ef545668e1970969e3" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ac5157d23244eea24d0adf45f322784cd" prot="public" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a7d71f14af552da9a95b620669861a662" prot="protected" virt="non-virtual"><scope>neforce::tcp_server_base</scope><name>worker_count_</name></member>

@@ -1,0 +1,333 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: websocket_client.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('websocket__client_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">websocket_client.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="websocket__client_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_WEBSOCKET_CLIENT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_WEBSOCKET_CLIENT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="websocket_8hpp.html">NeForce/network/http/websocket/websocket.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="tcp__client_8hpp.html">NeForce/network/tcp/tcp_client.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="url_8hpp.html">NeForce/network/util/url.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___web_socket.html#ga659f99d5bb67a7b8a83efdb623251adc">   32</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___web_socket.html#ga659f99d5bb67a7b8a83efdb623251adc">websocket_receive_status</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3">   33</a></span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a> = 0,         </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca349e686330723975502e9ef4f939a5ac">   34</a></span>    closed = 1,          </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca90272dda245ae1fb3cf197e91a8689dc">   35</a></span>    <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a> = 2,         </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca9665c745d0a9132d8da6ed55e89a0564">   36</a></span>    <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">protocol_error</a> = 3,  </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcae29a2a2925dfe92dacb79ff2755760e3">   37</a></span>    <a class="code hl_enumvalue" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcae29a2a2925dfe92dacb79ff2755760e3">message_too_big</a> = 4, </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcab21de7b2b989cd74afd4fb49105320fb">   38</a></span>    <a class="code hl_enumvalue" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcab21de7b2b989cd74afd4fb49105320fb">invalid_utf8</a> = 5,    </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca6a073a7bff2d0471178738aa4ab72b80">   39</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a6a073a7bff2d0471178738aa4ab72b80">transport_error</a> = 6  </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="};">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html">   49</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#a6bf906ecd2e0d12685b1e6909ec885e8">   50</a></span>    <a class="code hl_enumeration" href="group___web_socket.html#ga659f99d5bb67a7b8a83efdb623251adc">websocket_receive_status</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#a6bf906ecd2e0d12685b1e6909ec885e8">status</a> = <a class="code hl_enumvalue" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3">websocket_receive_status::message</a>; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#ad00b03d89abaa98ee67e3179699a9ac3">   51</a></span>    websocket_opcode <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#ad00b03d89abaa98ee67e3179699a9ac3">opcode</a> = websocket_opcode::text;                    </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#ab04890318447d2eaee00204c23c64c73">   52</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#ab04890318447d2eaee00204c23c64c73">data</a>;                                                         </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#a0b198a3c8dd5dd417cba7b0b2738fa88">   53</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#a0b198a3c8dd5dd417cba7b0b2738fa88">has_close_status</a> = <span class="keyword">false</span>;                                       </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#a36967bfaa1f0a17ac7ce552c98245a92">   54</a></span>    websocket_status <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#a36967bfaa1f0a17ac7ce552c98245a92">close_status</a> = websocket_status::no_status_rcvd;    </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#a505f9e45eb41d61980f7465ec5c1473a">   55</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#a505f9e45eb41d61980f7465ec5c1473a">close_reason</a>;                                                 </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client__message.html#a760835ab355564a272fc08750bf8dde9">   56</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client__message.html#a760835ab355564a272fc08750bf8dde9">error</a>;                                                        </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>};</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="group___web_socket.html#ga921a1a4ebe5a504fb6dcbcec90ef179c">   64</a></span>NEFORCE_API <span class="keywordtype">string</span> <a class="code hl_function" href="group___web_socket.html#ga921a1a4ebe5a504fb6dcbcec90ef179c">compute_websocket_accept</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> sec_websocket_key);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="};">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html">   86</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a> {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00092" data-start="{" data-end="};">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html">   92</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1http_1_1websocket__client_1_1options.html">options</a> {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8db8fc2e627f1d4da2ebb5fdfdb7cab9">   93</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8db8fc2e627f1d4da2ebb5fdfdb7cab9">connect_timeout</a>{5000};                   </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7931e8b617f4c878973c7954cf3b064a">   94</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7931e8b617f4c878973c7954cf3b064a">send_timeout</a>{5000};                      </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8141e4eb151ca96f8774e0d315e560bc">   95</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8141e4eb151ca96f8774e0d315e560bc">receive_timeout</a>{5000};                   </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a6eca7fce34d1ba12d5adba623bbd7895">   96</a></span>        <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a6eca7fce34d1ba12d5adba623bbd7895">close_timeout</a>{2000};                     </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#acb3c87dc9a060e6256c3d52fb2ccba13">   97</a></span>        <a class="code hl_class" href="classneforce_1_1byte__size.html">byte_size</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#acb3c87dc9a060e6256c3d52fb2ccba13">max_message_size</a>{16_MB};                    </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a2abd7b5b0478abc991dbb34f72ade534">   98</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a2abd7b5b0478abc991dbb34f72ade534">verify_ssl</a>{<span class="keyword">true</span>};                                </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a1eeef608744a49d59c59971a08ccfd22">   99</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a1eeef608744a49d59c59971a08ccfd22">enable_permessage_deflate</a>{<span class="keyword">true</span>};                 </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7b2a4c3f3baa45a07f87de1fdd89adff">  100</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7b2a4c3f3baa45a07f87de1fdd89adff">origin</a>;                                        </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#aab2229a2c3ba17ffea312e67ab124b62">  101</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#aab2229a2c3ba17ffea312e67ab124b62">user_agent</a>{<span class="stringliteral">&quot;NexusForce WebSocket Client/1.0&quot;</span>}; </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a4f53d495060001397512818ad711629b">  102</a></span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#a4f53d495060001397512818ad711629b">subprotocols</a>;                          </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1websocket__client_1_1options.html#af27ccd700df55799c52dae3dca8f8a45">  103</a></span>        <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1websocket__client_1_1options.html#af27ccd700df55799c52dae3dca8f8a45">headers</a>;           </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    };</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">enum class</span> read_result : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>,</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        closed,</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <a class="code hl_enumvalue" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">error</a></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    };</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_class" href="classneforce_1_1ssl__client.html">ssl_client</a> client_;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    options options_;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;inner::message_assembler&gt;</a> assembler_;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> read_buffer_;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_class" href="structneforce_1_1http_1_1websocket__deflate_1_1config.html">websocket_deflate::config</a> deflate_config_;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;websocket_deflate&gt;</a> compressor_;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;websocket_deflate&gt;</a> decompressor_;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">string</span> sec_websocket_key_;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">string</span> subprotocol_;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">string</span> extensions_;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordtype">string</span> error_;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">bool</span> connected_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">bool</span> closing_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordtype">bool</span> closed_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordtype">bool</span> outgoing_fragmented_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">bool</span> outgoing_compressed_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> transport_open() const noexcept;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">string</span> build_handshake_request(const url&amp; target, string_view key) const;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">void</span> apply_handshake_response(string_view head, const <span class="keywordtype">string</span>&amp; expected_accept);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordtype">void</span> configure_tls(const url&amp; target);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordtype">bool</span> write_frame(websocket_opcode opcode, string_view payload, <span class="keywordtype">bool</span> fin, <span class="keywordtype">bool</span> rsv1);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    read_result read_more(milliseconds timeout);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">bool</span> process_read_buffer(websocket_client_message&amp; message);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordtype">void</span> handle_close_frame(string_view payload, websocket_client_message&amp; message);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">void</span> protocol_failure(websocket_client_message&amp; message, inner::ws_frame_error error);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordtype">void</span> shutdown_transport() noexcept;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>public:</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">  147</a></span>    explicit <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>(<a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a>&amp; ctx);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    ~<a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>();</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>(const <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp;) = delete;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp; operator=(const <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp;) = delete;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>(<a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp;&amp;) noexcept = delete;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a>&amp;&amp;) noexcept = delete;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a0969fc9495d83911fb31cf5aea2fb68d">  161</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context</a>(<a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#af4811c4232a67025dadff38e2979de99">  170</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#af4811c4232a67025dadff38e2979de99">connect</a>(const <span class="keywordtype">string</span>&amp; ws_url);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a5075bdb8cc417ee01f12cc1150c9c9ff">  180</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#af4811c4232a67025dadff38e2979de99">connect</a>(const <span class="keywordtype">string</span>&amp; ws_url, const <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__client_1_1options.html">options</a>&amp; opts);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#aa8c1dec77216a452d85252a1ff0d9927">  186</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#aa8c1dec77216a452d85252a1ff0d9927">is_open</a>() const noexcept;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#ae44c4aff854be7fbee63d7efa32b244d">  192</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae44c4aff854be7fbee63d7efa32b244d">is_closing</a>() const noexcept;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a9168c1aa6c509ea6af2da7364557880d">  201</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a9168c1aa6c509ea6af2da7364557880d">send_text</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text, <span class="keywordtype">bool</span> fin = true);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#aa8236eef3b2df8b108a754d3b9de93fe">  210</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#aa8236eef3b2df8b108a754d3b9de93fe">send_binary</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">bool</span> fin = true);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#ac7b36137743c0b934ee8a60e40f3bdbe">  219</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, <span class="keywordtype">bool</span> fin = true);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a8d320de0009e76f48ea1e851cd3f38c1">  227</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a8d320de0009e76f48ea1e851cd3f38c1">ping</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload = {});</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a99f820fc59754b97dbf6c9e38c5dadd6">  235</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a99f820fc59754b97dbf6c9e38c5dadd6">send_pong</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload = {});</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#ae46d4e5b39db552e93186f94df0b9b9f">  243</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#ae46d4e5b39db552e93186f94df0b9b9f">close</a>(websocket_status status = websocket_status::normal_closure, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> reason = {});</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a3ce2aa4f160fb04b4af65e86f4a5be0f">  250</a></span>    <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a3ce2aa4f160fb04b4af65e86f4a5be0f">receive</a>();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a3285d7a430978a9896297c82315863d3">  258</a></span>    <a class="code hl_struct" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a3285d7a430978a9896297c82315863d3">receive</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>);</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a20db8eb73711d48dfd82fe3ee381e181">  264</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a20db8eb73711d48dfd82fe3ee381e181">subprotocol</a>() const noexcept;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a70c350f5d4db566ced0663be718eaf8d">  270</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a70c350f5d4db566ced0663be718eaf8d">deflate_active</a>() const noexcept;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#a4bb5e580f955283dcb7088ceb3d72820">  276</a></span>    NEFORCE_NODISCARD const <a class="code hl_class" href="classneforce_1_1http_1_1websocket__deflate.html">websocket_deflate</a>::config&amp; <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#a4bb5e580f955283dcb7088ceb3d72820">deflate_config</a>() const noexcept;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1websocket__client.html#aa5abe38cec5af9cb5312d897309edaf3">  282</a></span>    NEFORCE_NODISCARD const <span class="keywordtype">string</span>&amp; <a class="code hl_function" href="classneforce_1_1http_1_1websocket__client.html#aa5abe38cec5af9cb5312d897309edaf3">extensions</a>() const noexcept;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>};</div>
+</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> <span class="comment">// WebSocket</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_WEBSOCKET_CLIENT_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1byte__size_html"><div class="ttname"><a href="classneforce_1_1byte__size.html">neforce::byte_size</a></div><div class="ttdoc">字节大小类</div><div class="ttdef"><b>定义</b> <a href="byte__size_8hpp_source.html#l00146">byte_size.hpp:146</a></div></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a0969fc9495d83911fb31cf5aea2fb68d"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a0969fc9495d83911fb31cf5aea2fb68d">neforce::http::websocket_client::set_ssl_context</a></div><div class="ttdeci">void set_ssl_context(ssl_context ctx)</div><div class="ttdoc">设置 wss 使用的 SSL 上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a20db8eb73711d48dfd82fe3ee381e181"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a20db8eb73711d48dfd82fe3ee381e181">neforce::http::websocket_client::subprotocol</a></div><div class="ttdeci">const string &amp; subprotocol() const noexcept</div><div class="ttdoc">获取协商后的子协议</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a3285d7a430978a9896297c82315863d3"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a3285d7a430978a9896297c82315863d3">neforce::http::websocket_client::receive</a></div><div class="ttdeci">websocket_client_message receive(milliseconds timeout)</div><div class="ttdoc">接收下一条完整消息</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a3ce2aa4f160fb04b4af65e86f4a5be0f"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a3ce2aa4f160fb04b4af65e86f4a5be0f">neforce::http::websocket_client::receive</a></div><div class="ttdeci">websocket_client_message receive()</div><div class="ttdoc">使用默认接收超时接收下一条完整消息</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a4bb5e580f955283dcb7088ceb3d72820"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a4bb5e580f955283dcb7088ceb3d72820">neforce::http::websocket_client::deflate_config</a></div><div class="ttdeci">const websocket_deflate::config &amp; deflate_config() const noexcept</div><div class="ttdoc">获取协商后的 permessage-deflate 配置</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a70c350f5d4db566ced0663be718eaf8d"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a70c350f5d4db566ced0663be718eaf8d">neforce::http::websocket_client::deflate_active</a></div><div class="ttdeci">bool deflate_active() const noexcept</div><div class="ttdoc">检查是否已启用 permessage-deflate</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a8d320de0009e76f48ea1e851cd3f38c1"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a8d320de0009e76f48ea1e851cd3f38c1">neforce::http::websocket_client::ping</a></div><div class="ttdeci">bool ping(string_view payload={})</div><div class="ttdoc">发送 Ping 帧</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a9168c1aa6c509ea6af2da7364557880d"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a9168c1aa6c509ea6af2da7364557880d">neforce::http::websocket_client::send_text</a></div><div class="ttdeci">bool send_text(string_view text, bool fin=true)</div><div class="ttdoc">发送文本消息</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_a99f820fc59754b97dbf6c9e38c5dadd6"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#a99f820fc59754b97dbf6c9e38c5dadd6">neforce::http::websocket_client::send_pong</a></div><div class="ttdeci">bool send_pong(string_view payload={})</div><div class="ttdoc">发送 Pong 帧</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_aa5abe38cec5af9cb5312d897309edaf3"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#aa5abe38cec5af9cb5312d897309edaf3">neforce::http::websocket_client::extensions</a></div><div class="ttdeci">const string &amp; extensions() const noexcept</div><div class="ttdoc">获取协商后的 Sec-WebSocket-Extensions 响应值</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_aa8236eef3b2df8b108a754d3b9de93fe"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#aa8236eef3b2df8b108a754d3b9de93fe">neforce::http::websocket_client::send_binary</a></div><div class="ttdeci">bool send_binary(string_view data, bool fin=true)</div><div class="ttdoc">发送二进制消息</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_aa8c1dec77216a452d85252a1ff0d9927"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#aa8c1dec77216a452d85252a1ff0d9927">neforce::http::websocket_client::is_open</a></div><div class="ttdeci">bool is_open() const noexcept</div><div class="ttdoc">检查连接是否可以继续发送数据</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_ac7b36137743c0b934ee8a60e40f3bdbe"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#ac7b36137743c0b934ee8a60e40f3bdbe">neforce::http::websocket_client::send_continuation</a></div><div class="ttdeci">bool send_continuation(string_view data, bool fin=true)</div><div class="ttdoc">发送分片消息的后续片段</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_ae0cd40b8a5b6629f1d9134191b07efb2"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#ae0cd40b8a5b6629f1d9134191b07efb2">neforce::http::websocket_client::websocket_client</a></div><div class="ttdeci">websocket_client(reactor &amp;ctx)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_ae44c4aff854be7fbee63d7efa32b244d"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#ae44c4aff854be7fbee63d7efa32b244d">neforce::http::websocket_client::is_closing</a></div><div class="ttdeci">bool is_closing() const noexcept</div><div class="ttdoc">检查是否已发送关闭帧并等待对端关闭</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_ae46d4e5b39db552e93186f94df0b9b9f"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#ae46d4e5b39db552e93186f94df0b9b9f">neforce::http::websocket_client::close</a></div><div class="ttdeci">void close(websocket_status status=websocket_status::normal_closure, string_view reason={})</div><div class="ttdoc">执行关闭握手</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_af4811c4232a67025dadff38e2979de99"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__client.html#af4811c4232a67025dadff38e2979de99">neforce::http::websocket_client::connect</a></div><div class="ttdeci">void connect(const string &amp;ws_url)</div><div class="ttdoc">连接到 WebSocket 服务端</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__deflate_html"><div class="ttname"><a href="classneforce_1_1http_1_1websocket__deflate.html">neforce::http::websocket_deflate</a></div><div class="ttdoc">per-message deflate 压缩/解压器</div><div class="ttdef"><b>定义</b> <a href="websocket__deflate_8hpp_source.html#l00032">websocket_deflate.hpp:32</a></div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html"><div class="ttname"><a href="classneforce_1_1reactor.html">neforce::reactor</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00108">reactor.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__client_html"><div class="ttname"><a href="classneforce_1_1ssl__client.html">neforce::ssl_client</a></div><div class="ttdoc">SSL/TLS 客户端类</div><div class="ttdef"><b>定义</b> <a href="tcp__client_8hpp_source.html#l00484">tcp_client.hpp:484</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS 上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00103">ssl_context.hpp:103</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="compose_8hpp_source.html#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">neforce::errc::protocol_error</a></div><div class="ttdeci">@ protocol_error</div><div class="ttdoc">协议错误</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00061">errc.hpp:61</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_session_html_gga31fe9509dd15a46a416dc7e41a4b5df2a6a073a7bff2d0471178738aa4ab72b80"><div class="ttname"><a href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a6a073a7bff2d0471178738aa4ab72b80">neforce::http::redis_reply_type::transport_error</a></div><div class="ttdeci">@ transport_error</div><div class="ttdoc">连接/传输失败</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00060">session_store_redis.hpp:60</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_session_html_gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">neforce::http::redis_reply_type::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">错误字符串（-ERR/MOVED/ASK）</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00056">session_store_redis.hpp:56</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">neforce::log_placeholder_kind::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">日志消息</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00036">log_formatter.hpp:36</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="agroup___web_socket_html_ga659f99d5bb67a7b8a83efdb623251adc"><div class="ttname"><a href="group___web_socket.html#ga659f99d5bb67a7b8a83efdb623251adc">neforce::http::websocket_receive_status</a></div><div class="ttdeci">websocket_receive_status</div><div class="ttdoc">WebSocket 客户端接收结果状态</div><div class="ttdef"><b>定义</b> <a href="#l00032">websocket_client.hpp:32</a></div></div>
+<div class="ttc" id="agroup___web_socket_html_ga921a1a4ebe5a504fb6dcbcec90ef179c"><div class="ttname"><a href="group___web_socket.html#ga921a1a4ebe5a504fb6dcbcec90ef179c">neforce::http::compute_websocket_accept</a></div><div class="ttdeci">string compute_websocket_accept(string_view sec_websocket_key)</div><div class="ttdoc">计算 Sec-WebSocket-Accept 值</div></div>
+<div class="ttc" id="agroup___web_socket_html_gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3">neforce::http::websocket_receive_status::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">收到完整的文本或二进制消息</div><div class="ttdef"><b>定义</b> <a href="#l00033">websocket_client.hpp:33</a></div></div>
+<div class="ttc" id="agroup___web_socket_html_gga659f99d5bb67a7b8a83efdb623251adcab21de7b2b989cd74afd4fb49105320fb"><div class="ttname"><a href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcab21de7b2b989cd74afd4fb49105320fb">neforce::http::websocket_receive_status::invalid_utf8</a></div><div class="ttdeci">@ invalid_utf8</div><div class="ttdoc">文本消息不是合法 UTF-8，连接已被中止</div><div class="ttdef"><b>定义</b> <a href="#l00038">websocket_client.hpp:38</a></div></div>
+<div class="ttc" id="agroup___web_socket_html_gga659f99d5bb67a7b8a83efdb623251adcae29a2a2925dfe92dacb79ff2755760e3"><div class="ttname"><a href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adcae29a2a2925dfe92dacb79ff2755760e3">neforce::http::websocket_receive_status::message_too_big</a></div><div class="ttdeci">@ message_too_big</div><div class="ttdoc">消息超过大小上限，连接已被中止</div><div class="ttdef"><b>定义</b> <a href="#l00037">websocket_client.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html">neforce::http::websocket_client::options</a></div><div class="ttdoc">WebSocket 客户端连接选项</div><div class="ttdef"><b>定义</b> <a href="#l00092">websocket_client.hpp:92</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a1eeef608744a49d59c59971a08ccfd22"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a1eeef608744a49d59c59971a08ccfd22">neforce::http::websocket_client::options::enable_permessage_deflate</a></div><div class="ttdeci">bool enable_permessage_deflate</div><div class="ttdoc">是否协商 permessage-deflate</div><div class="ttdef"><b>定义</b> <a href="#l00099">websocket_client.hpp:99</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a2abd7b5b0478abc991dbb34f72ade534"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a2abd7b5b0478abc991dbb34f72ade534">neforce::http::websocket_client::options::verify_ssl</a></div><div class="ttdeci">bool verify_ssl</div><div class="ttdoc">wss 是否校验服务端证书</div><div class="ttdef"><b>定义</b> <a href="#l00098">websocket_client.hpp:98</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a4f53d495060001397512818ad711629b"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a4f53d495060001397512818ad711629b">neforce::http::websocket_client::options::subprotocols</a></div><div class="ttdeci">vector&lt; string &gt; subprotocols</div><div class="ttdoc">按优先级排列的子协议列表</div><div class="ttdef"><b>定义</b> <a href="#l00102">websocket_client.hpp:102</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a6eca7fce34d1ba12d5adba623bbd7895"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a6eca7fce34d1ba12d5adba623bbd7895">neforce::http::websocket_client::options::close_timeout</a></div><div class="ttdeci">milliseconds close_timeout</div><div class="ttdoc">关闭握手等待超时</div><div class="ttdef"><b>定义</b> <a href="#l00096">websocket_client.hpp:96</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a7931e8b617f4c878973c7954cf3b064a"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7931e8b617f4c878973c7954cf3b064a">neforce::http::websocket_client::options::send_timeout</a></div><div class="ttdeci">milliseconds send_timeout</div><div class="ttdoc">单次发送超时</div><div class="ttdef"><b>定义</b> <a href="#l00094">websocket_client.hpp:94</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a7b2a4c3f3baa45a07f87de1fdd89adff"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a7b2a4c3f3baa45a07f87de1fdd89adff">neforce::http::websocket_client::options::origin</a></div><div class="ttdeci">string origin</div><div class="ttdoc">可选的 Origin 头</div><div class="ttdef"><b>定义</b> <a href="#l00100">websocket_client.hpp:100</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a8141e4eb151ca96f8774e0d315e560bc"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8141e4eb151ca96f8774e0d315e560bc">neforce::http::websocket_client::options::receive_timeout</a></div><div class="ttdeci">milliseconds receive_timeout</div><div class="ttdoc">默认接收超时</div><div class="ttdef"><b>定义</b> <a href="#l00095">websocket_client.hpp:95</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_a8db8fc2e627f1d4da2ebb5fdfdb7cab9"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#a8db8fc2e627f1d4da2ebb5fdfdb7cab9">neforce::http::websocket_client::options::connect_timeout</a></div><div class="ttdeci">milliseconds connect_timeout</div><div class="ttdoc">连接建立与握手超时</div><div class="ttdef"><b>定义</b> <a href="#l00093">websocket_client.hpp:93</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_aab2229a2c3ba17ffea312e67ab124b62"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#aab2229a2c3ba17ffea312e67ab124b62">neforce::http::websocket_client::options::user_agent</a></div><div class="ttdeci">string user_agent</div><div class="ttdoc">可选的 User-Agent 头</div><div class="ttdef"><b>定义</b> <a href="#l00101">websocket_client.hpp:101</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_acb3c87dc9a060e6256c3d52fb2ccba13"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#acb3c87dc9a060e6256c3d52fb2ccba13">neforce::http::websocket_client::options::max_message_size</a></div><div class="ttdeci">byte_size max_message_size</div><div class="ttdoc">单条消息大小上限</div><div class="ttdef"><b>定义</b> <a href="#l00097">websocket_client.hpp:97</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client_1_1options_html_af27ccd700df55799c52dae3dca8f8a45"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client_1_1options.html#af27ccd700df55799c52dae3dca8f8a45">neforce::http::websocket_client::options::headers</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; headers</div><div class="ttdoc">附加请求头，保留头会被忽略</div><div class="ttdef"><b>定义</b> <a href="#l00103">websocket_client.hpp:103</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html">neforce::http::websocket_client_message</a></div><div class="ttdoc">WebSocket 客户端接收结果</div><div class="ttdef"><b>定义</b> <a href="#l00049">websocket_client.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_a0b198a3c8dd5dd417cba7b0b2738fa88"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#a0b198a3c8dd5dd417cba7b0b2738fa88">neforce::http::websocket_client_message::has_close_status</a></div><div class="ttdeci">bool has_close_status</div><div class="ttdoc">关闭帧是否携带状态码</div><div class="ttdef"><b>定义</b> <a href="#l00053">websocket_client.hpp:53</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_a36967bfaa1f0a17ac7ce552c98245a92"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#a36967bfaa1f0a17ac7ce552c98245a92">neforce::http::websocket_client_message::close_status</a></div><div class="ttdeci">websocket_status close_status</div><div class="ttdoc">关闭状态码</div><div class="ttdef"><b>定义</b> <a href="#l00054">websocket_client.hpp:54</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_a505f9e45eb41d61980f7465ec5c1473a"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#a505f9e45eb41d61980f7465ec5c1473a">neforce::http::websocket_client_message::close_reason</a></div><div class="ttdeci">string close_reason</div><div class="ttdoc">关闭原因</div><div class="ttdef"><b>定义</b> <a href="#l00055">websocket_client.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_a6bf906ecd2e0d12685b1e6909ec885e8"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#a6bf906ecd2e0d12685b1e6909ec885e8">neforce::http::websocket_client_message::status</a></div><div class="ttdeci">websocket_receive_status status</div><div class="ttdoc">接收结果状态</div><div class="ttdef"><b>定义</b> <a href="#l00050">websocket_client.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_a760835ab355564a272fc08750bf8dde9"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#a760835ab355564a272fc08750bf8dde9">neforce::http::websocket_client_message::error</a></div><div class="ttdeci">string error</div><div class="ttdoc">错误描述</div><div class="ttdef"><b>定义</b> <a href="#l00056">websocket_client.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_ab04890318447d2eaee00204c23c64c73"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#ab04890318447d2eaee00204c23c64c73">neforce::http::websocket_client_message::data</a></div><div class="ttdeci">string data</div><div class="ttdoc">完整消息数据</div><div class="ttdef"><b>定义</b> <a href="#l00052">websocket_client.hpp:52</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__client__message_html_ad00b03d89abaa98ee67e3179699a9ac3"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__client__message.html#ad00b03d89abaa98ee67e3179699a9ac3">neforce::http::websocket_client_message::opcode</a></div><div class="ttdeci">websocket_opcode opcode</div><div class="ttdoc">消息操作码</div><div class="ttdef"><b>定义</b> <a href="#l00051">websocket_client.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1websocket__deflate_1_1config_html"><div class="ttname"><a href="structneforce_1_1http_1_1websocket__deflate_1_1config.html">neforce::http::websocket_deflate::config</a></div><div class="ttdoc">permessage-deflate 扩展配置</div><div class="ttdef"><b>定义</b> <a href="websocket__deflate_8hpp_source.html#l00048">websocket_deflate.hpp:48</a></div></div>
+<div class="ttc" id="atcp__client_8hpp_html"><div class="ttname"><a href="tcp__client_8hpp.html">tcp_client.hpp</a></div><div class="ttdoc">TCP客户端实现</div></div>
+<div class="ttc" id="aurl_8hpp_html"><div class="ttname"><a href="url_8hpp.html">url.hpp</a></div><div class="ttdoc">URL统一资源定位符解析与构建</div></div>
+<div class="ttc" id="awebsocket_8hpp_html"><div class="ttname"><a href="websocket_8hpp.html">websocket.hpp</a></div><div class="ttdoc">WebSocket协议实现</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>websocket</b></li><li class="navelem"><a href="websocket__client_8hpp.html">websocket_client.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4" kind="struct" language="C++" prot="public">
     <compoundname>neforce::atomic_ref_base&lt; T, false, false &gt;</compoundname>
     <includes refid="atomic__base_8hpp" local="no">atomic_base.hpp</includes>
@@ -22,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2671" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2671" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2672" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2672" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -32,14 +32,13 @@
         <argsstring></argsstring>
         <name>align_inner</name>
         <qualifiedname>neforce::atomic_ref_base&lt; T, false, false &gt;::align_inner</qualifiedname>
-        <initializer>= (sizeof(T) &amp; (sizeof(T) - 1)) != 0U || sizeof(T) &gt; 16 ? 0 : sizeof(T)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2666" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2666" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2667" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2667" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -56,17 +55,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2668" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2668" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2669" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2669" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a1c5877eef08ab2d32b81be4e4d1d0c90" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::atomic_ref_base&lt; T, false, false &gt;::required_alignment</definition>
         <argsstring></argsstring>
         <name>required_alignment</name>
         <qualifiedname>neforce::atomic_ref_base&lt; T, false, false &gt;::required_alignment</qualifiedname>
-        <initializer>= align_inner &gt; alignof(T) ? align_inner : alignof(T)</initializer>
         <briefdescription>
 <para>对齐需求 </para>
         </briefdescription>
@@ -74,13 +72,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2674" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2674" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a26ba4ab5dfe585e4ecd153cc9146fafe" compoundref="atomic__base_8hpp" startline="2680" endline="2683">atomic_ref_base</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2675" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2675" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" compoundref="atomic__base_8hpp" startline="2681" endline="2684">atomic_ref_base</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a26ba4ab5dfe585e4ecd153cc9146fafe" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
-        <type></type>
+      <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
         <definition>neforce::atomic_ref_base&lt; T, false, false &gt;::atomic_ref_base</definition>
         <argsstring>(T &amp;value)</argsstring>
         <name>atomic_ref_base</name>
@@ -106,10 +104,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2680" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2680" bodyend="2683"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2681" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2681" bodyend="2684"/>
         <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
-        <references refid="group___debug_and_assertions_1gaeb5cd7dd15c349020f35d669e0e7dd73" compoundref="debug_8hpp" startline="47" endline="52">NEFORCE_CONSTEXPR_ASSERT</references>
-        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a1c5877eef08ab2d32b81be4e4d1d0c90" compoundref="atomic__base_8hpp" startline="2674">required_alignment</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gaeb5cd7dd15c349020f35d669e0e7dd73" compoundref="debug_8hpp" startline="49" endline="54">NEFORCE_CONSTEXPR_ASSERT</references>
+        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a1c5877eef08ab2d32b81be4e4d1d0c90" compoundref="atomic__base_8hpp" startline="2675">required_alignment</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ab4cf6016454d5cea744a7b53d7d97439" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -126,16 +124,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2685" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2686" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a91c3720e5b1fc9f1a97a0df0def9ca8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a26ba4ab5dfe585e4ecd153cc9146fafe" kindref="member">atomic_ref_base</ref> &amp;</type>
+        <type><ref refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" kindref="member">atomic_ref_base</ref> &amp;</type>
         <definition>atomic_ref_base &amp; neforce::atomic_ref_base&lt; T, false, false &gt;::operator=</definition>
         <argsstring>(const atomic_ref_base &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::atomic_ref_base&lt; T, false, false &gt;::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a26ba4ab5dfe585e4ecd153cc9146fafe" kindref="member">atomic_ref_base</ref> &amp;</type>
+          <type>const <ref refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" kindref="member">atomic_ref_base</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -143,7 +141,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2686" column="21"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2687" column="21"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a6a3bf9febbfa703c46646f613a226f04" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>T</type>
@@ -174,8 +172,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2693" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2693" bodyend="2696"/>
-        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ae85a508f8c95de6726958e1c965e1d47" compoundref="atomic__base_8hpp" startline="2717" endline="2719">store</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2694" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2694" bodyend="2697"/>
+        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ae85a508f8c95de6726958e1c965e1d47" compoundref="atomic__base_8hpp" startline="2718" endline="2720">store</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a33f41c630f4d67f1a470b39f1c7342d9" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -193,27 +191,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2702" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2702" bodyend="2702"/>
-        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2726" endline="2726">load</references>
-      </memberdef>
-      <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a89c3d23f0a54958d6281d95ff40c98c8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>is_lock_free</name>
-        <qualifiedname>neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free</qualifiedname>
-        <briefdescription>
-<para>检查是否支持无锁操作 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>是否支持无锁 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2708" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2708" bodyend="2710"/>
-        <references refid="group___atomic_operations_1gaa99ffbf4b9d6de26e0e6de3003f2bb28" compoundref="atomic__base_8hpp" startline="1254" endline="1260">neforce::is_always_lock_free</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2703" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2703" bodyend="2703"/>
+        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2727" endline="2727">load</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ae85a508f8c95de6726958e1c965e1d47" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -255,10 +234,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2717" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2717" bodyend="2719"/>
-        <references refid="group___atomic_operations_1gadc536e7355d5d3a50d9fbb8c5101d9db" compoundref="atomic__base_8hpp" startline="1110" endline="1119">neforce::atomic_store_any</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a6a3bf9febbfa703c46646f613a226f04" compoundref="atomic__base_8hpp" startline="2693" endline="2696">operator=</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2718" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2718" bodyend="2720"/>
+        <references refid="group___atomic_operations_1gadc536e7355d5d3a50d9fbb8c5101d9db" compoundref="atomic__base_8hpp" startline="1132" endline="1141">neforce::atomic_store_any</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a6a3bf9febbfa703c46646f613a226f04" compoundref="atomic__base_8hpp" startline="2694" endline="2697">operator=</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>T</type>
@@ -290,11 +269,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2726" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2726" bodyend="2726"/>
-        <references refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1130" endline="1146">neforce::atomic_load_any</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a33f41c630f4d67f1a470b39f1c7342d9" compoundref="atomic__base_8hpp" startline="2702" endline="2702">operator T</referencedby>
-        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a8b08895f6dcd902c36428475d1878273" compoundref="atomic__base_8hpp" startline="2790" endline="2792">wait</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2727" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2727" bodyend="2727"/>
+        <references refid="group___atomic_operations_1ga200568b48ab0edf93f5e944c02b9ab90" compoundref="atomic__base_8hpp" startline="1152" endline="1168">neforce::atomic_load_any</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a33f41c630f4d67f1a470b39f1c7342d9" compoundref="atomic__base_8hpp" startline="2703" endline="2703">operator T</referencedby>
+        <referencedby refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a8b08895f6dcd902c36428475d1878273" compoundref="atomic__base_8hpp" startline="2791" endline="2793">wait</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2892a78079c8582973cf5cb6c28a0038" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>T</type>
@@ -338,9 +317,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2734" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2734" bodyend="2736"/>
-        <references refid="group___atomic_operations_1gadcbfa52c73f3136a571ed7d092d03ba7" compoundref="atomic__base_8hpp" startline="1158" endline="1172">neforce::atomic_exchange_any</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2735" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2735" bodyend="2737"/>
+        <references refid="group___atomic_operations_1gadcbfa52c73f3136a571ed7d092d03ba7" compoundref="atomic__base_8hpp" startline="1180" endline="1194">neforce::atomic_exchange_any</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1aeb7c827cf7197582ea917615b7b6f6ca" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -407,9 +386,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2746" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2746" bodyend="2748"/>
-        <references refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="952" endline="1059">neforce::atomic_cmpexch_weak_any</references>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa260ca9dd8a4577fc00b7bd5810298076" compoundref="condition__variable_8hpp" startline="34">success</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2747" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2747" bodyend="2749"/>
+        <references refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="974" endline="1081">neforce::atomic_cmpexch_weak_any</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076" compoundref="errc_8hpp" startline="30">success</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4d39573be16fc55df42141b122b735a7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -476,9 +455,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2758" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2758" bodyend="2761"/>
-        <references refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1073" endline="1099">neforce::atomic_cmpexch_strong_any</references>
-        <references refid="group___condition_variables_1gga7042881af869b8f1ddb32322ab46a9ffa260ca9dd8a4577fc00b7bd5810298076" compoundref="condition__variable_8hpp" startline="34">success</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2759" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2759" bodyend="2762"/>
+        <references refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</references>
+        <references refid="group___error_code_1gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076" compoundref="errc_8hpp" startline="30">success</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -534,10 +513,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2770" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2770" bodyend="2772"/>
-        <references refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="952" endline="1059">neforce::atomic_cmpexch_weak_any</references>
-        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2771" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2771" bodyend="2773"/>
+        <references refid="group___atomic_operations_1ga6cad024ecadd245ada1fd627a79cd991" compoundref="atomic__base_8hpp" startline="974" endline="1081">neforce::atomic_cmpexch_weak_any</references>
+        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -593,10 +572,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2781" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2781" bodyend="2783"/>
-        <references refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1073" endline="1099">neforce::atomic_cmpexch_strong_any</references>
-        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="273" endline="289">neforce::cmpexch_failure_order</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2782" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2782" bodyend="2784"/>
+        <references refid="group___atomic_operations_1gabb221e34eb57f5c5301f200bfe969b3d" compoundref="atomic__base_8hpp" startline="1095" endline="1121">neforce::atomic_cmpexch_strong_any</references>
+        <references refid="group___memory_order_1ga32429d28b076dd15b690263f2d6c29cc" compoundref="memory__order_8hpp" startline="268" endline="284">neforce::cmpexch_failure_order</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a8b08895f6dcd902c36428475d1878273" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -638,10 +617,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2790" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2790" bodyend="2792"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2791" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2791" bodyend="2793"/>
         <references refid="group___atomic_operations_1ga8c89443dcfc10dc33425c5e39196cf09" compoundref="atomic__wait_8hpp" startline="418" endline="421">neforce::atomic_wait_address_v</references>
-        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2726" endline="2726">load</references>
-        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="183">neforce::memory_order_seq_cst</references>
+        <references refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" compoundref="atomic__base_8hpp" startline="2727" endline="2727">load</references>
+        <references refid="group___memory_order_1ga0f58a89872a7e9d14332b2722c26f037" compoundref="memory__order_8hpp" startline="182">neforce::memory_order_seq_cst</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a47ab5d379fbfddf7609505a0939146a8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -656,8 +636,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2797" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2797" bodyend="2797"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2798" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2798" bodyend="2798"/>
         <references refid="group___atomic_operations_1gafe5ce51b3344134870849f820098063f" compoundref="atomic__wait_8hpp" startline="448" endline="451">neforce::atomic_notify_address</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a6ef37f417d90a95333e84a18feae5932" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -672,8 +653,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2802" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2802" bodyend="2802"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2803" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2803" bodyend="2803"/>
         <references refid="group___atomic_operations_1gafe5ce51b3344134870849f820098063f" compoundref="atomic__wait_8hpp" startline="448" endline="451">neforce::atomic_notify_address</references>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a659a11a50b4853df08d30ac8dd749d46" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static constexpr bool neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>is_lock_free</name>
+        <qualifiedname>neforce::atomic_ref_base&lt; T, false, false &gt;::is_lock_free</qualifiedname>
+        <briefdescription>
+<para>检查是否支持无锁操作 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否支持无锁 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2709" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2709" bodyend="2711"/>
+        <references refid="group___atomic_operations_1gaa99ffbf4b9d6de26e0e6de3003f2bb28" compoundref="atomic__base_8hpp" startline="1276" endline="1282">neforce::is_always_lock_free</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -691,17 +694,17 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" line="2662" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/atomic_base.hpp" bodystart="2662" bodyend="2803"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" line="2663" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/atomic/atomic_base.hpp" bodystart="2663" bodyend="2804"/>
     <listofallmembers>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a0be1ff132aa9c4e097963bbed595610a" prot="private" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>align_inner</name></member>
-      <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a26ba4ab5dfe585e4ecd153cc9146fafe" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>atomic_ref_base</name></member>
+      <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2e154f9e53780f96fc911f38a79e4f36" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>atomic_ref_base</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ab4cf6016454d5cea744a7b53d7d97439" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>atomic_ref_base</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4d39573be16fc55df42141b122b735a7" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>compare_exchange_strong</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1ac7ff0b0997cb5aa51054d11761337c06" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>compare_exchange_strong</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1aeb7c827cf7197582ea917615b7b6f6ca" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>compare_exchange_weak</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a4e9c09826b7184c15b5bf173801f47de" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>compare_exchange_weak</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a2892a78079c8582973cf5cb6c28a0038" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>exchange</name></member>
-      <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a89c3d23f0a54958d6281d95ff40c98c8" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>is_lock_free</name></member>
+      <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a659a11a50b4853df08d30ac8dd749d46" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>is_lock_free</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a57aea768c6127fd9c7428535310c0d7a" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>load</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a6ef37f417d90a95333e84a18feae5932" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>notify_all</name></member>
       <member refid="structneforce_1_1atomic__ref__base_3_01_t_00_01false_00_01false_01_4_1a47ab5d379fbfddf7609505a0939146a8" prot="public" virt="non-virtual"><scope>neforce::atomic_ref_base&lt; T, false, false &gt;</scope><name>notify_one</name></member>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1filesystem" kind="class" language="C++" prot="public">
     <compoundname>neforce::filesystem</compoundname>
     <includes refid="filesystem_8hpp" local="no">filesystem.hpp</includes>
@@ -31,7 +31,7 @@
           <declname>p</declname>
         </param>
         <briefdescription>
-<para>创建目录（含所有父级目录） </para>
+<para>创建目录 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -43,18 +43,20 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>创建成功返回true，如果目录已存在也返回true</para>
+<simplesect kind="return"><para>创建成功返回true，如果目录已存在也返回true </para>
 </simplesect>
-自动创建路径中所有不存在的父级目录。 </para>
+<simplesect kind="note"><para>将自动创建路径中的父级目录 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="41" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="40" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1filesystem_1a05585291cea438b74ccd11aa87f2b0c5" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a07b450200100a0ea840b5b44027fb07a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>static bool neforce::filesystem::remove</definition>
-        <argsstring>(const path &amp;p) noexcept</argsstring>
+        <argsstring>(const path &amp;p)</argsstring>
         <name>remove</name>
         <qualifiedname>neforce::filesystem::remove</qualifiedname>
         <param>
@@ -74,18 +76,22 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>删除成功返回true，文件不存在或为目录返回false</para>
+<simplesect kind="return"><para>删除成功返回true，文件不存在或为目录返回false </para>
 </simplesect>
-只删除文件，不能用于删除目录。 如果文件具有只读属性，在Windows上会删除失败。 </para>
+<simplesect kind="note"><para>只删除文件，不能用于删除目录。 </para>
+</simplesect>
+<simplesect kind="warning"><para>如果文件具有只读属性，在Windows上会删除失败。 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="51" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="49" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1filesystem_1a5d4bbf30a2efd0f8577118528d178b6a" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a1b19a0a52453678aaedd241b72d3bdfe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>static bool neforce::filesystem::remove_directory</definition>
-        <argsstring>(const path &amp;p) noexcept</argsstring>
+        <argsstring>(const path &amp;p)</argsstring>
         <name>remove_directory</name>
         <qualifiedname>neforce::filesystem::remove_directory</qualifiedname>
         <param>
@@ -105,13 +111,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>删除成功返回true，目录不存在或非空返回false</para>
+<simplesect kind="return"><para>删除成功返回true，目录不存在或非空返回false </para>
 </simplesect>
-只能删除空目录。如需删除非空目录，请使用remove_all()。 </para>
+<simplesect kind="note"><para>只能删除空目录。如需删除非空目录，请使用remove_all()。 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="60" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="57" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a20455575718cf9204427b2f0fb4bd753" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -155,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="71" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="68" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a4408cadca85d3d22c8c8b7d2aadd2f3f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -186,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="81" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="78" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a8b2d8a26d7fbf7cfd7710ff2204bb5c3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -236,13 +244,19 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>复制成功返回true</para>
+<simplesect kind="return"><para>复制成功返回true </para>
 </simplesect>
-复制文件内容，保留文件权限和时间戳。 如果to是目录，文件将被复制到该目录下。 目标目录不存在时会自动创建。 </para>
+<simplesect kind="note"><para>目标目录不存在时会自动创建。 </para>
+</simplesect>
+<simplesect kind="note"><para>保留文件权限和时间戳。 </para>
+</simplesect>
+<simplesect kind="note"><para>如果to是目录，文件将被复制到该目录下。 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="94" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="90" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a2e831d92e2a710ed0ebb116ec0471c5e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -292,13 +306,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>复制成功返回true</para>
+<simplesect kind="return"><para>复制成功返回true </para>
 </simplesect>
-递归复制整个目录树，包括所有子目录和文件。 目标目录不存在时会自动创建。 </para>
+<simplesect kind="note"><para>目标目录不存在时会自动创建 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="106" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="100" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a16a4f0f3c9b4d839ac8c0d8b50b1e0fb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -348,13 +364,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>移动成功返回true</para>
+<simplesect kind="return"><para>移动成功返回true </para>
 </simplesect>
-跨文件系统时，会执行复制后删除原文件。 支持文件和目录的移动。 </para>
+<simplesect kind="note"><para>跨文件系统时，会执行复制后删除原文件 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="118" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="110" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1a96b47b99d0047eb373fd63fb29b16dde" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -391,13 +409,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>重命名成功返回true</para>
+<simplesect kind="return"><para>重命名成功返回true </para>
 </simplesect>
-要求新路径在同一文件系统内。 </para>
+<simplesect kind="note"><para>新路径应在同一文件系统内 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="128" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="119" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1filesystem_1afcdfe4f242433c0880d5c72f48d01f89" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -447,18 +467,18 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>写入成功返回true</para>
+<simplesect kind="return"><para>写入成功返回true </para>
 </simplesect>
-自动创建文件所在的目录（如果不存在）。 如果append为true，在文件末尾追加内容。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="140" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="128" column="17"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1filesystem_1a54aadee3d35101a8bc2f3334cf1a2b3d" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a03102d4a1cb08d8c805b45e02178b92a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
         <definition>static byte_size neforce::filesystem::size</definition>
-        <argsstring>(const path &amp;p) noexcept</argsstring>
+        <argsstring>(const path &amp;p)</argsstring>
         <name>size</name>
         <qualifiedname>neforce::filesystem::size</qualifiedname>
         <param>
@@ -484,7 +504,126 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="150" column="22"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="138" column="22"/>
+        <referencedby refid="classneforce_1_1filesystem_1a5c14712c538e0d5b9b83a220d1edb54b">resize</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a5c14712c538e0d5b9b83a220d1edb54b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::filesystem::resize</definition>
+        <argsstring>(const path &amp;p, size_t size)</argsstring>
+        <name>resize</name>
+        <qualifiedname>neforce::filesystem::resize</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>调整文件大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文件路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新大小（字节） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>新大小大于原大小时，新增内容未定义。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="147" column="17"/>
+        <references refid="classneforce_1_1filesystem_1a03102d4a1cb08d8c805b45e02178b92a">size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1filesystem_1ab3ac63995781fb688474d6ec3fe7c161" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>static path neforce::filesystem::temp_directory</definition>
+        <argsstring>()</argsstring>
+        <name>temp_directory</name>
+        <qualifiedname>neforce::filesystem::temp_directory</qualifiedname>
+        <briefdescription>
+<para>获取临时目录路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>临时目录路径 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="153" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1filesystem_1ad281fe33caa57dfdd0764dfd73e0aa71" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>static path neforce::filesystem::home_directory</definition>
+        <argsstring>()</argsstring>
+        <name>home_directory</name>
+        <qualifiedname>neforce::filesystem::home_directory</qualifiedname>
+        <briefdescription>
+<para>获取用户主目录路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>主目录路径 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="159" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a73213b22bef7d31ad82a1cca7358d9f5" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>static path neforce::filesystem::app_data_directory</definition>
+        <argsstring>()</argsstring>
+        <name>app_data_directory</name>
+        <qualifiedname>neforce::filesystem::app_data_directory</qualifiedname>
+        <briefdescription>
+<para>获取应用程序数据目录路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>应用数据目录路径 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="165" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1filesystem_1a22e33bd10d944a31e9815fc4b34be74f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>static path neforce::filesystem::config_directory</definition>
+        <argsstring>()</argsstring>
+        <name>config_directory</name>
+        <qualifiedname>neforce::filesystem::config_directory</qualifiedname>
+        <briefdescription>
+<para>获取应用程序配置目录路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>应用配置目录路径 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="171" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -496,20 +635,25 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="30" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" bodystart="30" bodyend="151"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" line="30" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/filesystem.hpp" bodystart="30" bodyend="172"/>
     <listofallmembers>
+      <member refid="classneforce_1_1filesystem_1a73213b22bef7d31ad82a1cca7358d9f5" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>app_data_directory</name></member>
+      <member refid="classneforce_1_1filesystem_1a22e33bd10d944a31e9815fc4b34be74f" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>config_directory</name></member>
       <member refid="classneforce_1_1filesystem_1a8b2d8a26d7fbf7cfd7710ff2204bb5c3" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>copy</name></member>
       <member refid="classneforce_1_1filesystem_1a2e831d92e2a710ed0ebb116ec0471c5e" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>copy_directory</name></member>
       <member refid="classneforce_1_1filesystem_1afcdfe4f242433c0880d5c72f48d01f89" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>create_and_write</name></member>
       <member refid="classneforce_1_1filesystem_1aa7fe0e56a2716474982c9af9902d4d87" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>create_directories</name></member>
       <member refid="classneforce_1_1filesystem_1a2c3ec41407538106ed5dee9885e2b57a" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>filesystem</name></member>
+      <member refid="classneforce_1_1filesystem_1ad281fe33caa57dfdd0764dfd73e0aa71" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>home_directory</name></member>
       <member refid="classneforce_1_1filesystem_1a16a4f0f3c9b4d839ac8c0d8b50b1e0fb" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>move</name></member>
-      <member refid="classneforce_1_1filesystem_1a05585291cea438b74ccd11aa87f2b0c5" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove</name></member>
+      <member refid="classneforce_1_1filesystem_1a07b450200100a0ea840b5b44027fb07a" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove</name></member>
       <member refid="classneforce_1_1filesystem_1a4408cadca85d3d22c8c8b7d2aadd2f3f" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove_all</name></member>
       <member refid="classneforce_1_1filesystem_1a20455575718cf9204427b2f0fb4bd753" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove_all_in_directory</name></member>
-      <member refid="classneforce_1_1filesystem_1a5d4bbf30a2efd0f8577118528d178b6a" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove_directory</name></member>
+      <member refid="classneforce_1_1filesystem_1a1b19a0a52453678aaedd241b72d3bdfe" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>remove_directory</name></member>
       <member refid="classneforce_1_1filesystem_1a96b47b99d0047eb373fd63fb29b16dde" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>rename</name></member>
-      <member refid="classneforce_1_1filesystem_1a54aadee3d35101a8bc2f3334cf1a2b3d" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>size</name></member>
+      <member refid="classneforce_1_1filesystem_1a5c14712c538e0d5b9b83a220d1edb54b" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>resize</name></member>
+      <member refid="classneforce_1_1filesystem_1a03102d4a1cb08d8c805b45e02178b92a" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>size</name></member>
+      <member refid="classneforce_1_1filesystem_1ab3ac63995781fb688474d6ec3fe7c161" prot="public" virt="non-virtual"><scope>neforce::filesystem</scope><name>temp_directory</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

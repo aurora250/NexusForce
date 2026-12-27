@@ -1,7 +1,8 @@
 var searchData=
 [
   ['launch_0',['launch',['../group___async.html#ga5cb3a59f429bfc428307430ce64f8e5f',1,'neforce']]],
-  ['lb_5fstrategy_1',['lb_strategy',['../group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab',1,'neforce::http']]],
-  ['load_5fmode_2',['load_mode',['../classneforce_1_1dynamic__library.html#a4dca10d9b5f63dacfd0193a7d2bdf3d4',1,'neforce::dynamic_library']]],
-  ['log_5flevel_3',['log_level',['../group___logging.html#ga557cc9a846608949719d490774ea6dac',1,'neforce']]]
+  ['level_1',['level',['../classneforce_1_1socket__base.html#aec889920df86e2f5d303ba0dadc0f6f9',1,'neforce::socket_base']]],
+  ['log_5flevel_2',['log_level',['../group___logging.html#ga557cc9a846608949719d490774ea6dac',1,'neforce']]],
+  ['log_5fplaceholder_5fkind_3',['log_placeholder_kind',['../group___logging.html#gaa3ca4d0ed3cceac4749571e13edcd5d1',1,'neforce']]],
+  ['log_5frole_4',['log_role',['../group___components.html#ga8e432dd978fe6054b4e4d79ad52d4258',1,'neforce::tui::components']]]
 ];

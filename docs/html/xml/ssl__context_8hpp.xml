@@ -1,103 +1,454 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="ssl__context_8hpp" kind="file" language="C++">
     <compoundname>ssl_context.hpp</compoundname>
-    <includes refid="string_8hpp" local="yes">NeForce/core/string/string.hpp</includes>
+    <includes refid="path_8hpp" local="yes">NeForce/core/file/path.hpp</includes>
     <includes refid="shared__ptr_8hpp" local="yes">NeForce/core/memory/shared_ptr.hpp</includes>
+    <includes refid="duration_8hpp" local="yes">NeForce/core/time/duration.hpp</includes>
+    <includes refid="byte__size_8hpp" local="yes">NeForce/core/utility/byte_size.hpp</includes>
+    <includes refid="none_8hpp" local="yes">NeForce/core/utility/none.hpp</includes>
     <includes refid="ssl__exception_8hpp" local="yes">NeForce/network/ssl/ssl_exception.hpp</includes>
-    <includes local="no">openssl/ssl.h</includes>
+    <includes refid="tls__types_8hpp" local="yes">NeForce/network/ssl/tls/tls_types.hpp</includes>
     <includedby refid="sni__manager_8hpp" local="yes">sni_manager.hpp</includedby>
     <includedby refid="ssl__stream_8hpp" local="yes">ssl_stream.hpp</includedby>
     <incdepgraph>
-      <node id="27">
+      <node id="17">
         <label>NeForce/core/algorithm/compare.hpp</label>
         <link refid="algorithm_2compare_8hpp"/>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="13">
-        <label>NeForce/core/algorithm/iterator.hpp</label>
-        <link refid="iterator_8hpp"/>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>NeForce/core/algorithm/search.hpp</label>
-        <link refid="search_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>NeForce/core/algorithm/shift.hpp</label>
-        <link refid="shift_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-      </node>
-      <node id="51">
-        <label>NeForce/core/async/atomic.hpp</label>
-        <link refid="atomic_8hpp"/>
-        <childnode refid="52" relation="include">
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
         </childnode>
       </node>
-      <node id="52">
-        <label>NeForce/core/async/atomic_base.hpp</label>
-        <link refid="atomic__base_8hpp"/>
-        <childnode refid="53" relation="include">
+      <node id="22">
+        <label>NeForce/core/algorithm/iterator.hpp</label>
+        <link refid="iterator_8hpp"/>
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="53">
-        <label>NeForce/core/async/atomic_wait.hpp</label>
-        <link refid="atomic__wait_8hpp"/>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
+      <node id="19">
+        <label>NeForce/core/algorithm/search.hpp</label>
+        <link refid="search_8hpp"/>
+        <childnode refid="20" relation="include">
         </childnode>
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="54">
-        <label>NeForce/core/async/futex.hpp</label>
-        <link refid="futex_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="61">
-        <label>NeForce/core/async/memory_order.hpp</label>
-        <link refid="memory__order_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
       <node id="55">
-        <label>NeForce/core/async/this_thread.hpp</label>
-        <link refid="this__thread_8hpp"/>
-        <childnode refid="7" relation="include">
+        <label>NeForce/core/algorithm/shift.hpp</label>
+        <link refid="shift_8hpp"/>
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="56" relation="include">
         </childnode>
         <childnode refid="57" relation="include">
         </childnode>
+      </node>
+      <node id="102">
+        <label>NeForce/core/algorithm/type_erase.hpp</label>
+        <link refid="type__erase_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>NeForce/core/atomic/atomic.hpp</label>
+        <link refid="atomic_8hpp"/>
+        <childnode refid="80" relation="include">
+        </childnode>
+      </node>
+      <node id="80">
+        <label>NeForce/core/atomic/atomic_base.hpp</label>
+        <link refid="atomic__base_8hpp"/>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>NeForce/core/atomic/atomic_wait.hpp</label>
+        <link refid="atomic__wait_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>NeForce/core/atomic/memory_order.hpp</label>
+        <link refid="memory__order_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="98">
+        <label>NeForce/core/config/msvc_intrinsic.hpp</label>
+        <link refid="msvc__intrinsic_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="84">
+        <label>NeForce/core/config/windef.hpp</label>
+        <link refid="windef_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NeForce/core/container/array.hpp</label>
+        <link refid="array_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/container/vector.hpp</label>
+        <link refid="vector_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="112">
+        <label>NeForce/core/exception/errc.hpp</label>
+        <link refid="errc_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+      </node>
+      <node id="111">
+        <label>NeForce/core/exception/error_category.hpp</label>
+        <link refid="error__category_8hpp"/>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="109">
+        <label>NeForce/core/exception/error_code.hpp</label>
+        <link refid="error__code_8hpp"/>
+        <childnode refid="110" relation="include">
+        </childnode>
+      </node>
+      <node id="110">
+        <label>NeForce/core/exception/error_condition.hpp</label>
+        <link refid="error__condition_8hpp"/>
+        <childnode refid="111" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>NeForce/core/exception/exception.hpp</label>
+        <link refid="exception_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="108">
+        <label>NeForce/core/exception/system_exception.hpp</label>
+        <link refid="system__exception_8hpp_source"/>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/file/path.hpp</label>
+        <link refid="path_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>NeForce/core/functional/functor.hpp</label>
+        <link refid="functor_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>NeForce/core/functional/invoke.hpp</label>
+        <link refid="invoke_8hpp"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+      </node>
+      <node id="115">
+        <label>NeForce/core/hash/fnv.hpp</label>
+        <link refid="fnv_8hpp"/>
+        <childnode refid="59" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>NeForce/core/hash/hash.hpp</label>
+        <link refid="hash_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="76">
+        <label>NeForce/core/hash/xxhash.hpp</label>
+        <link refid="xxhash_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+      </node>
+      <node id="104">
+        <label>NeForce/core/interface/icharacter.hpp</label>
+        <link refid="icharacter_8hpp"/>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>NeForce/core/interface/icollector.hpp</label>
+        <link refid="icollector_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="50">
+        <label>NeForce/core/interface/icommon.hpp</label>
+        <link refid="icommon_8hpp"/>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="62">
+        <label>NeForce/core/interface/iiterator.hpp</label>
+        <link refid="iiterator_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="99">
+        <label>NeForce/core/interface/inumeric.hpp</label>
+        <link refid="inumeric_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="96">
+        <label>NeForce/core/interface/iobject.hpp</label>
+        <link refid="iobject_8hpp"/>
+        <childnode refid="68" relation="include">
+        </childnode>
+      </node>
+      <node id="105">
+        <label>NeForce/core/interface/ipackage.hpp</label>
+        <link refid="ipackage_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>NeForce/core/interface/istringify.hpp</label>
+        <link refid="istringify_8hpp"/>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeForce/core/iterator/iterator_traits.hpp</label>
+        <link refid="iterator__traits_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>NeForce/core/iterator/normal_iterator.hpp</label>
+        <link refid="normal__iterator_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>NeForce/core/iterator/reverse_iterator.hpp</label>
+        <link refid="reverse__iterator_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>NeForce/core/locale/locale.hpp</label>
+        <link refid="locale_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/memory/allocator_traits.hpp</label>
+        <link refid="allocator__traits_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/memory/bit.hpp</label>
+        <link refid="bit_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/memory/construct.hpp</label>
+        <link refid="construct_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="77">
+        <label>NeForce/core/memory/endian.hpp</label>
+        <link refid="endian_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/memory/memory.hpp</label>
+        <link refid="memory_2memory_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>NeForce/core/memory/memory_view.hpp</label>
+        <link refid="memory__view_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>NeForce/core/memory/new.hpp</label>
+        <link refid="new_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>NeForce/core/memory/shared_ptr.hpp</label>
+        <link refid="shared__ptr_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>NeForce/core/memory/standard_allocator.hpp</label>
+        <link refid="standard__allocator_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>NeForce/core/memory/uninitialized.hpp</label>
+        <link refid="uninitialized_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="89">
+        <label>NeForce/core/memory/unique_ptr.hpp</label>
+        <link refid="unique__ptr_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+      </node>
+      <node id="59">
+        <label>NeForce/core/numeric/constants.hpp</label>
+        <link refid="constants_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="97">
+        <label>NeForce/core/numeric/int128.hpp</label>
+        <link refid="int128_8hpp"/>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="57">
+        <label>NeForce/core/numeric/math.hpp</label>
+        <link refid="math_8hpp"/>
         <childnode refid="58" relation="include">
         </childnode>
         <childnode refid="59" relation="include">
@@ -105,376 +456,444 @@
         <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="9">
-        <label>NeForce/core/config/c++config.hpp</label>
-        <link refid="c_09_09config_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-      </node>
-      <node id="11">
-        <label>NeForce/core/config/version.hpp</label>
-        <link refid="version_8hpp_source"/>
-      </node>
-      <node id="56">
-        <label>NeForce/core/config/windef.hpp</label>
-        <link refid="windef_8hpp"/>
+      <node id="14">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="26">
-        <label>NeForce/core/container/array.hpp</label>
-        <link refid="array_8hpp"/>
+      <node id="60">
+        <label>NeForce/core/numeric/numeric_types.hpp</label>
+        <link refid="numeric__types_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>NeForce/core/numeric/ratio.hpp</label>
+        <link refid="ratio_8hpp"/>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="93">
+        <label>NeForce/core/numeric/static_numeric.hpp</label>
+        <link refid="static__numeric_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
         <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+      </node>
+      <node id="38">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="44">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="48">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="29" relation="include">
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="24">
-        <label>NeForce/core/container/vector.hpp</label>
-        <link refid="vector_8hpp"/>
-        <childnode refid="25" relation="include">
-        </childnode>
+      <node id="39">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
         <childnode refid="40" relation="include">
         </childnode>
         <childnode refid="42" relation="include">
         </childnode>
-      </node>
-      <node id="14">
-        <label>NeForce/core/exception/debug.hpp</label>
-        <link refid="debug_8hpp"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>NeForce/core/exception/errc.hpp</label>
-        <link refid="errc_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-      </node>
-      <node id="69">
-        <label>NeForce/core/exception/error_category.hpp</label>
-        <link refid="error__category_8hpp"/>
-        <childnode refid="70" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>NeForce/core/exception/error_code.hpp</label>
-        <link refid="error__code_8hpp"/>
-        <childnode refid="68" relation="include">
-        </childnode>
-      </node>
-      <node id="68">
-        <label>NeForce/core/exception/error_condition.hpp</label>
-        <link refid="error__condition_8hpp"/>
-        <childnode refid="69" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>NeForce/core/exception/exception.hpp</label>
-        <link refid="exception_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>NeForce/core/functional/functor.hpp</label>
-        <link refid="functor_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="31">
-        <label>NeForce/core/functional/hash.hpp</label>
-        <link refid="hash_8hpp"/>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-      </node>
-      <node id="17">
-        <label>NeForce/core/functional/invoke.hpp</label>
-        <link refid="invoke_8hpp"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="36">
-        <label>NeForce/core/interface/icollector.hpp</label>
-        <link refid="icollector_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>NeForce/core/interface/icommon.hpp</label>
-        <link refid="icommon_8hpp"/>
-        <childnode refid="31" relation="include">
-        </childnode>
-      </node>
-      <node id="37">
-        <label>NeForce/core/interface/iiterator.hpp</label>
-        <link refid="iiterator_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>NeForce/core/iterator/iterator_traits.hpp</label>
-        <link refid="iterator__traits_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>NeForce/core/iterator/normal_iterator.hpp</label>
-        <link refid="normal__iterator_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>NeForce/core/iterator/reverse_iterator.hpp</label>
-        <link refid="reverse__iterator_8hpp"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>NeForce/core/memory/allocator_traits.hpp</label>
-        <link refid="allocator__traits_8hpp"/>
         <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>NeForce/core/memory/bit.hpp</label>
-        <link refid="bit_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="43">
-        <label>NeForce/core/memory/construct.hpp</label>
-        <link refid="construct_8hpp"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="33">
-        <label>NeForce/core/memory/endian.hpp</label>
-        <link refid="endian_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>NeForce/core/memory/memory.hpp</label>
-        <link refid="memory_2memory_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
       <node id="25">
-        <label>NeForce/core/memory/memory_view.hpp</label>
-        <link refid="memory__view_8hpp"/>
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
         <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-      </node>
-      <node id="50">
-        <label>NeForce/core/memory/shared_ptr.hpp</label>
-        <link refid="shared__ptr_8hpp"/>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-      </node>
-      <node id="40">
-        <label>NeForce/core/memory/standard_allocator.hpp</label>
-        <link refid="standard__allocator_8hpp"/>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
-        <label>NeForce/core/memory/uninitialized.hpp</label>
-        <link refid="uninitialized_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>NeForce/core/memory/unique_ptr.hpp</label>
-        <link refid="unique__ptr_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-      </node>
-      <node id="19">
-        <label>NeForce/core/numeric/math.hpp</label>
-        <link refid="math_8hpp"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
-      <node id="23">
-        <label>NeForce/core/numeric/numeric_traits.hpp</label>
-        <link refid="numeric__traits_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="22">
-        <label>NeForce/core/numeric/numeric_types.hpp</label>
-        <link refid="numeric__types_8hpp"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>NeForce/core/string/basic_string.hpp</label>
-        <link refid="basic__string_8hpp"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
-        <label>NeForce/core/string/basic_string_view.hpp</label>
-        <link refid="basic__string__view_8hpp"/>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="49">
-        <label>NeForce/core/string/char_traits.hpp</label>
-        <link refid="char__traits_8hpp"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>NeForce/core/string/char_types.hpp</label>
-        <link refid="char__types_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="45">
-        <label>NeForce/core/string/charset.hpp</label>
-        <link refid="charset_8hpp"/>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>NeForce/core/string/string.hpp</label>
-        <link refid="string_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="47">
-        <label>NeForce/core/string/string_view.hpp</label>
-        <link refid="string__view_8hpp"/>
         <childnode refid="48" relation="include">
         </childnode>
       </node>
-      <node id="15">
-        <label>NeForce/core/typeinfo/concepts.hpp</label>
-        <link refid="concepts_8hpp"/>
-        <childnode refid="16" relation="include">
+      <node id="31">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="7">
-        <label>NeForce/core/typeinfo/type_traits.hpp</label>
-        <link refid="type__traits_8hpp"/>
-        <childnode refid="8" relation="include">
+      <node id="41">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="8">
-        <label>NeForce/core/typeinfo/types.hpp</label>
-        <link refid="typeinfo_2types_8hpp"/>
+      <node id="32">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-      </node>
-      <node id="39">
-        <label>NeForce/core/utility/compressed_pair.hpp</label>
-        <link refid="compressed__pair_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
-      </node>
-      <node id="65">
-        <label>NeForce/core/utility/deleter.hpp</label>
-        <link refid="deleter_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>NeForce/core/utility/integer_sequence.hpp</label>
-        <link refid="integer__sequence_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>NeForce/core/utility/pair.hpp</label>
-        <link refid="pair_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
         <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="18">
+      <node id="70">
+        <label>NeForce/core/string/basic_string.hpp</label>
+        <link refid="basic__string_8hpp"/>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
+        <label>NeForce/core/string/basic_string_view.hpp</label>
+        <link refid="basic__string__view_8hpp"/>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>NeForce/core/string/char_traits.hpp</label>
+        <link refid="char__traits_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="72">
+        <label>NeForce/core/string/char_types.hpp</label>
+        <link refid="char__types_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="71">
+        <label>NeForce/core/string/charset.hpp</label>
+        <link refid="charset_8hpp"/>
+        <childnode refid="72" relation="include">
+        </childnode>
+      </node>
+      <node id="106">
+        <label>NeForce/core/string/codepoint.hpp</label>
+        <link refid="codepoint_8hpp"/>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+      </node>
+      <node id="100">
+        <label>NeForce/core/string/format.hpp</label>
+        <link refid="format_8hpp"/>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>NeForce/core/string/string.hpp</label>
+        <link refid="string_8hpp"/>
+        <childnode refid="70" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>NeForce/core/string/string_view.hpp</label>
+        <link refid="string__view_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="116">
+        <label>NeForce/core/string/to_numerics.hpp</label>
+        <link refid="to__numerics_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+      </node>
+      <node id="101">
+        <label>NeForce/core/string/to_string.hpp</label>
+        <link refid="to__string_8hpp"/>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>NeForce/core/string/utf.hpp</label>
+        <link refid="utf_8hpp"/>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>NeForce/core/sync/futex.hpp</label>
+        <link refid="futex_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>NeForce/core/thread/this_thread.hpp</label>
+        <link refid="this__thread_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+      </node>
+      <node id="91">
+        <label>NeForce/core/time/duration.hpp</label>
+        <link refid="duration_8hpp"/>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="92" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>NeForce/core/typeinfo/concepts.hpp</label>
+        <link refid="concepts_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/typeinfo/type_traits.hpp</label>
+        <link refid="type__traits_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>NeForce/core/utility/byte_size.hpp</label>
+        <link refid="byte__size_8hpp"/>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>NeForce/core/utility/compressed_pair.hpp</label>
+        <link refid="compressed__pair_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="90">
+        <label>NeForce/core/utility/deleter.hpp</label>
+        <link refid="deleter_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>NeForce/core/utility/integer_sequence.hpp</label>
+        <link refid="integer__sequence_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="117">
+        <label>NeForce/core/utility/none.hpp</label>
+        <link refid="none_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+      </node>
+      <node id="121">
+        <label>NeForce/core/utility/optional.hpp</label>
+        <link refid="optional_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+      </node>
+      <node id="95">
+        <label>NeForce/core/utility/packages.hpp</label>
+        <link refid="packages_8hpp"/>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>NeForce/core/utility/pair.hpp</label>
+        <link refid="pair_8hpp"/>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
         <label>NeForce/core/utility/reference_wrapper.hpp</label>
         <link refid="reference__wrapper_8hpp"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="114">
+        <label>NeForce/core/utility/tuple.hpp</label>
+        <link refid="tuple_8hpp"/>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -482,107 +901,219 @@
         <link refid="ssl__context_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="72" relation="include">
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
         </childnode>
       </node>
-      <node id="66">
+      <node id="118">
         <label>NeForce/network/ssl/ssl_exception.hpp</label>
         <link refid="ssl__exception_8hpp"/>
-        <childnode refid="67" relation="include">
+        <childnode refid="119" relation="include">
         </childnode>
       </node>
-      <node id="10">
+      <node id="120">
+        <label>NeForce/network/ssl/tls/tls_types.hpp</label>
+        <link refid="tls__types_8hpp"/>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+      </node>
+      <node id="119">
+        <label>NeForce/network/util/network_exception.hpp</label>
+        <link refid="network__exception_8hpp_source"/>
+        <childnode refid="108" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
         <label>cassert</label>
       </node>
-      <node id="71">
+      <node id="113">
         <label>cerrno</label>
       </node>
-      <node id="60">
-        <label>ctime</label>
+      <node id="34">
+        <label>immintrin.h</label>
       </node>
-      <node id="28">
+      <node id="18">
         <label>initializer_list</label>
       </node>
-      <node id="62">
+      <node id="35">
         <label>intrin.h</label>
       </node>
-      <node id="63">
+      <node id="88">
         <label>intrin0.inl.h</label>
       </node>
-      <node id="41">
+      <node id="13">
         <label>new</label>
       </node>
-      <node id="72">
-        <label>openssl/ssl.h</label>
-      </node>
-      <node id="57">
+      <node id="85">
         <label>processthreadsapi.h</label>
       </node>
-      <node id="59">
-        <label>sched.h</label>
-      </node>
-      <node id="58">
+      <node id="86">
         <label>synchapi.h</label>
       </node>
-      <node id="35">
+      <node id="54">
         <label>utility</label>
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="6">
+      <node id="21">
+        <label>dns_resolver.hpp</label>
+        <link refid="dns__resolver_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
         <label>ftp_client.hpp</label>
-        <link refid="ftp__client_8hpp_source"/>
+        <link refid="ftp__client_8hpp"/>
       </node>
-      <node id="5">
-        <label>ftp_protocol.hpp</label>
-        <link refid="ftp__protocol_8hpp_source"/>
-        <childnode refid="6" relation="include">
+      <node id="9">
+        <label>ftp_data_channel.hpp</label>
+        <link refid="ftp__data__channel_8hpp"/>
+        <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="12">
         <label>ftp_server.hpp</label>
-        <link refid="ftp__server_8hpp_source"/>
+        <link refid="ftp__server_8hpp"/>
+      </node>
+      <node id="11">
+        <label>ftp_session.hpp</label>
+        <link refid="ftp__session_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
       </node>
       <node id="13">
+        <label>ftp_socket.hpp</label>
+        <link refid="ftp__socket_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>grpc.hpp</label>
+        <link refid="grpc_8hpp"/>
+      </node>
+      <node id="24">
+        <label>http2_client.hpp</label>
+        <link refid="http2__client_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
         <label>http_client.hpp</label>
         <link refid="http__client_8hpp"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>http_client_pool.hpp</label>
+        <link refid="http__client__pool_8hpp"/>
       </node>
       <node id="3">
         <label>http_server.hpp</label>
         <link refid="http__server_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
       </node>
-      <node id="14">
+      <node id="28">
         <label>reverse_proxy.hpp</label>
         <link refid="reverse__proxy_8hpp"/>
       </node>
-      <node id="15">
+      <node id="4">
+        <label>websocket_proxy.hpp</label>
+        <link refid="websocket__proxy_8hpp"/>
+      </node>
+      <node id="30">
         <label>websocket.hpp</label>
         <link refid="websocket_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
-      <node id="8">
+      <node id="29">
+        <label>websocket_client.hpp</label>
+        <link refid="websocket__client_8hpp"/>
+      </node>
+      <node id="15">
+        <label>smtp_client.hpp</label>
+        <link refid="smtp__client_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>smtp_queue.hpp</label>
+        <link refid="smtp__queue_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>smtp_relay.hpp</label>
+        <link refid="smtp__relay_8hpp"/>
+      </node>
+      <node id="19">
+        <label>smtp_security.hpp</label>
+        <link refid="smtp__security_8hpp"/>
+      </node>
+      <node id="7">
+        <label>smtp_server.hpp</label>
+        <link refid="smtp__server_8hpp"/>
+      </node>
+      <node id="18">
+        <label>smtp_session.hpp</label>
+        <link refid="smtp__session_8hpp"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
         <label>smtp_socket.hpp</label>
         <link refid="smtp__socket_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>smtp_transport_policy.hpp</label>
+        <link refid="smtp__transport__policy_8hpp"/>
       </node>
       <node id="2">
         <label>sni_manager.hpp</label>
         <link refid="sni__manager_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
-      <node id="10">
+      <node id="5">
         <label>ssl_acceptor.hpp</label>
         <link refid="ssl__acceptor_8hpp"/>
-        <childnode refid="11" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -590,138 +1121,229 @@
         <link refid="ssl__context_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>ssl_socket.hpp</label>
-        <link refid="ssl__socket_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>ssl_stream.hpp</label>
-        <link refid="ssl__stream_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+      </node>
+      <node id="20">
+        <label>ssl_socket.hpp</label>
+        <link refid="ssl__socket_8hpp"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>ssl_stream.hpp</label>
+        <link refid="ssl__stream_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
-      </node>
-      <node id="12">
-        <label>tcp_client.hpp</label>
-        <link refid="tcp__client_8hpp"/>
         <childnode refid="13" relation="include">
         </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
-      <node id="11">
+      <node id="23">
+        <label>tcp_client.hpp</label>
+        <link refid="tcp__client_8hpp"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
         <label>tcp_server.hpp</label>
         <link refid="tcp__server_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innerclass refid="classneforce_1_1ssl__context" prot="public">neforce::ssl_context</innerclass>
-    <innerclass refid="structneforce_1_1ssl__context_1_1ctx__deleter" prot="private">neforce::ssl_context::ctx_deleter</innerclass>
     <innernamespace refid="namespaceneforce">neforce</innernamespace>
     <briefdescription>
-<para>SSL/TLS上下文管理 </para>
+<para>SSL/TLS 上下文管理 </para>
     </briefdescription>
     <detaileddescription>
-<para>此文件提供了SSL/TLS上下文的封装类，用于管理SSL连接的配置和状态。 基于OpenSSL库实现，支持TLS服务器和客户端模式。 </para>
+<para>此文件提供了 SSL/TLS 上下文的封装类，用于管理 SSL 连接的配置和状态。 </para>
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_NETWORK_SSL_SSL_CONTEXT_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_NETWORK_SSL_SSL_CONTEXT_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="string_8hpp" kindref="compound">NeForce/core/string/string.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="shared__ptr_8hpp" kindref="compound">NeForce/core/memory/shared_ptr.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ssl__exception_8hpp" kindref="compound">NeForce/network/ssl/ssl_exception.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;openssl/ssl.h&gt;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="16"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"></highlight></codeline>
-<codeline lineno="30" refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>{</highlight></codeline>
-<codeline lineno="31" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" kindref="member">TLS_SERVER</ref>,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="32" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae30c722b632bcb61025edd98637bb510" kindref="member">TLS_CLIENT</ref>,<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="33" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae63bbbfff9c05482d04d15b9734b6426" kindref="member">TLS_SERVER_DTLS</ref>,<sp/></highlight></codeline>
-<codeline lineno="34" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa20661d21cf4a40f3d04fac7ca9b4ca3b" kindref="member">TLS_CLIENT_DTLS</ref><sp/><sp/></highlight></codeline>
-<codeline lineno="35"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54" refid="classneforce_1_1ssl__context" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/>ssl_context<sp/>{</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">ctx_deleter<sp/>{</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>operator()(::SSL_CTX*<sp/>ctx)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>::SSL_CTX_free(ctx);</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr&lt;::SSL_CTX, ctx_deleter&gt;</ref><sp/>ctx_;<sp/></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>cert_loaded_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="67"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(<ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method,<sp/>ssl_context*<sp/></highlight><highlight class="comment">/*tag*/</highlight><highlight class="normal">)<sp/>:</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>method_(method)<sp/>{}</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="82" refid="classneforce_1_1ssl__context_1affb549bb819fdc796395a5809c80cfc1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1affb549bb819fdc796395a5809c80cfc1" kindref="member">ssl_context</ref>(<ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method<sp/>=<sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa14d312999c21d820b35f5990c4304387" kindref="member">ssl_method::TLS_SERVER</ref>);</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>~ssl_context()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="path_8hpp" kindref="compound">NeForce/core/file/path.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="shared__ptr_8hpp" kindref="compound">NeForce/core/memory/shared_ptr.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="duration_8hpp" kindref="compound">NeForce/core/time/duration.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="byte__size_8hpp" kindref="compound">NeForce/core/utility/byte_size.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="none_8hpp" kindref="compound">NeForce/core/utility/none.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ssl__exception_8hpp" kindref="compound">NeForce/network/ssl/ssl_exception.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="tls__types_8hpp" kindref="compound">NeForce/network/ssl/tls/tls_types.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref><sp/>:<sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="31" refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52a334c4a4c42fdb79d7ebc3e73b517e6f8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" kindref="member">none</ref><sp/>=<sp/>0x00,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="32" refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52af8fe68b4c4cba197efa9c8bbd45f144e" kindref="member">peer</ref><sp/>=<sp/>0x01,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="33" refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52a8ca53f9e68a523250269bce6770d09e4" kindref="member">fail_if_no_peer_cert</ref><sp/>=<sp/>0x02,<sp/></highlight></codeline>
+<codeline lineno="34" refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52a4db21c84ad90c8ddf052f587c47a5fe7" kindref="member">client_once</ref><sp/>=<sp/>0x04,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="35" refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga56b911252c88bddc985b9f41d3e78c52ad4a4d2a22ea7c5e81d7772f3f44700e0" kindref="member">post_handshake</ref><sp/>=<sp/>0x08,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="36"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>ssl_verify<sp/>operator|(ssl_verify<sp/>lhs,<sp/>ssl_verify<sp/>rhs)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ssl_verify</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">byte_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lhs)<sp/>|<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">byte_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(rhs));</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref><sp/>operator&amp;(ssl_verify<sp/>lhs,<sp/>ssl_verify<sp/>rhs)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lhs)<sp/>&amp;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(rhs));</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref><sp/>operator~(ssl_verify<sp/>value)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(~static_cast&lt;uint64_t&gt;(value));</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref><sp/>:<sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" kindref="member">none</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="55" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a2c7d1992c1b1fe093b0b263b408e90fb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a2c7d1992c1b1fe093b0b263b408e90fb" kindref="member">NO_SSLv2</ref><sp/>=<sp/>0x0,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="56" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878aa82422b876e38676e41f8ece6264485d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878aa82422b876e38676e41f8ece6264485d" kindref="member">NO_SSLv3</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(25),<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="57" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a58dd9b6c14a51b12b4bb112d492a763f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a58dd9b6c14a51b12b4bb112d492a763f" kindref="member">NO_TLSv1</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(26),<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="58" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a3803e38f7e40972ca11e5c2a85e44f6f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878a3803e38f7e40972ca11e5c2a85e44f6f" kindref="member">NO_TLSv1_1</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(28),<sp/></highlight></codeline>
+<codeline lineno="59" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878ab2e9ef9f897f365586a91566ba2e7fa8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878ab2e9ef9f897f365586a91566ba2e7fa8" kindref="member">NO_TLSv1_2</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(27),<sp/></highlight></codeline>
+<codeline lineno="60" refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878aa0b8b67400e385ed93247f0b42085cdb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga09f8842df04b46fe26e269daaecd8878aa0b8b67400e385ed93247f0b42085cdb" kindref="member">NO_TLSv1_3</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(29)<sp/><sp/></highlight></codeline>
+<codeline lineno="61"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>ssl_option<sp/>operator|(ssl_option<sp/>lhs,<sp/>ssl_option<sp/>rhs)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ssl_option</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lhs)<sp/>|<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint64_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(rhs));</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref><sp/>operator&amp;(ssl_option<sp/>lhs,<sp/>ssl_option<sp/>rhs)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lhs)<sp/>&amp;<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(rhs));</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref><sp/>operator~(ssl_option<sp/>value)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(~static_cast&lt;uint64_t&gt;(value));</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>{</highlight></codeline>
+<codeline lineno="80" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" kindref="member">tls_server</ref>,<sp/><sp/></highlight></codeline>
+<codeline lineno="81" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa745d7d2908cf1250df44ff3c641fba41" kindref="member">tls_client</ref>,<sp/><sp/></highlight></codeline>
+<codeline lineno="82" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa4ae7de752974fe06743860ebee9330cb" kindref="member">dtls_server</ref>,<sp/></highlight></codeline>
+<codeline lineno="83" refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aae2b6ac79db386b989cf998ec02bda9f0" kindref="member">dtls_client</ref><sp/><sp/></highlight></codeline>
+<codeline lineno="84"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="85"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ssl_context&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ssl_context&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(ssl_context&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context&amp;<sp/>operator=(ssl_context&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="89" refid="group___s_s_l_1ga059d198a7f0881a858d333a01f614832" refkind="member"><highlight class="normal">NEFORCE_INLINE17<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref><sp/><ref refid="group___s_s_l_1ga059d198a7f0881a858d333a01f614832" kindref="member">tls12_short_connection_session_lifetime_cap</ref>{300};</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
 <codeline lineno="91"><highlight class="normal"></highlight></codeline>
-<codeline lineno="98" refid="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>ssl_context<sp/><ref refid="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" kindref="member">clone</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"></highlight></codeline>
-<codeline lineno="105" refid="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr&lt;ssl_context&gt;</ref><sp/><ref refid="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" kindref="member">clone_shared</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"></highlight></codeline>
-<codeline lineno="116" refid="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" kindref="member">load_certificate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_file);</highlight></codeline>
-<codeline lineno="117"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127" refid="classneforce_1_1ssl__context_1a019d932f25f5c3b0f073c60fa99628db" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a019d932f25f5c3b0f073c60fa99628db" kindref="member">load_certificate_from_memory</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_pem,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_pem);</highlight></codeline>
-<codeline lineno="128"><highlight class="normal"></highlight></codeline>
-<codeline lineno="138" refid="classneforce_1_1ssl__context_1a761879db481e6372ab37d23b5fa3a19e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a761879db481e6372ab37d23b5fa3a19e" kindref="member">load_verify_locations</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ca_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ca_path<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"></highlight></codeline>
-<codeline lineno="147" refid="classneforce_1_1ssl__context_1a78f61dbe947cfbd66913a95221220c52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a78f61dbe947cfbd66913a95221220c52" kindref="member">set_options</ref>(</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>options);</highlight></codeline>
-<codeline lineno="148"><highlight class="normal"></highlight></codeline>
-<codeline lineno="160" refid="classneforce_1_1ssl__context_1aa583c6dc7e1a3ecfe8167dc52750673a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1aa583c6dc7e1a3ecfe8167dc52750673a" kindref="member">set_verify_mode</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mode);</highlight></codeline>
+<codeline lineno="103" refid="classneforce_1_1ssl__context" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/>ssl_context<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">tls_context_config;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">tls_connection;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">dtls_connection;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">dtls_interface;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">dtls13_connection;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr&lt;tls_context_config&gt;</ref><sp/>config_;<sp/></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method_;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>cert_loaded_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ssl_stream;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(<ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method,<sp/><ref refid="structneforce_1_1none__t" kindref="compound">none_t</ref><sp/></highlight><highlight class="comment">/*none*/</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="132" refid="classneforce_1_1ssl__context_1a77305e021e1aed1a051de27694869292" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a77305e021e1aed1a051de27694869292" kindref="member">ssl_context</ref>(<ref refid="group___s_s_l_1ga8cd1056eb4f34705dee4f99bbaf1374a" kindref="member">ssl_method</ref><sp/>method<sp/>=<sp/><ref refid="group___s_s_l_1gga8cd1056eb4f34705dee4f99bbaf1374aa47327ed7f3a4f5ec15592630195f9493" kindref="member">ssl_method::tls_server</ref>);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>~ssl_context();</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ssl_context&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ssl_context&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context(ssl_context&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>ssl_context&amp;<sp/>operator=(ssl_context&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="145" refid="classneforce_1_1ssl__context_1a90fe49c8229f607e762968fa684325ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>ssl_context<sp/><ref refid="classneforce_1_1ssl__context_1a90fe49c8229f607e762968fa684325ae" kindref="member">share</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153" refid="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>ssl_context<sp/><ref refid="classneforce_1_1ssl__context_1ae2bdd0401cad26cc227a1d7b12b73ed0" kindref="member">clone</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160" refid="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr&lt;ssl_context&gt;</ref><sp/><ref refid="classneforce_1_1ssl__context_1a15e342448ead8644c33a1b81cc1c2d3d" kindref="member">clone_shared</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="161"><highlight class="normal"></highlight></codeline>
-<codeline lineno="168" refid="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" kindref="member">require_client_certificate</ref>();</highlight></codeline>
+<codeline lineno="168" refid="classneforce_1_1ssl__context_1ac9707d3644008965979d84e817679269" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ac9707d3644008965979d84e817679269" kindref="member">load_certificate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>cert_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>key_file);</highlight></codeline>
 <codeline lineno="169"><highlight class="normal"></highlight></codeline>
-<codeline lineno="178" refid="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" kindref="member">set_cipher_list</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ciphers);</highlight></codeline>
-<codeline lineno="179"><highlight class="normal"></highlight></codeline>
-<codeline lineno="188" refid="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" kindref="member">set_ciphersuites</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ciphersuites);</highlight></codeline>
-<codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="201" refid="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" kindref="member">set_default_options</ref>();</highlight></codeline>
-<codeline lineno="202"><highlight class="normal"></highlight></codeline>
-<codeline lineno="211" refid="classneforce_1_1ssl__context_1ab86aeef869fc4b459beb9f675c3388cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ab86aeef869fc4b459beb9f675c3388cd" kindref="member">set_session_cache_size</ref>(</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" kindref="member">size</ref>);</highlight></codeline>
-<codeline lineno="212"><highlight class="normal"></highlight></codeline>
-<codeline lineno="220" refid="classneforce_1_1ssl__context_1a2adf0a7bda6af5c495fad79381548403" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a2adf0a7bda6af5c495fad79381548403" kindref="member">set_timeout</ref>(</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref>);</highlight></codeline>
-<codeline lineno="221"><highlight class="normal"></highlight></codeline>
-<codeline lineno="231" refid="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" kindref="member">set_alpn_protos</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref>&amp;<sp/>protocols);</highlight></codeline>
-<codeline lineno="232"><highlight class="normal"></highlight></codeline>
-<codeline lineno="237" refid="classneforce_1_1ssl__context_1a7405a530a7289964156e18cba34cf1f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>::SSL_CTX*<sp/><ref refid="classneforce_1_1ssl__context_1a7405a530a7289964156e18cba34cf1f4" kindref="member">native_handle</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ctx_.get();<sp/>}</highlight></codeline>
-<codeline lineno="238"><highlight class="normal"></highlight></codeline>
-<codeline lineno="243" refid="classneforce_1_1ssl__context_1a8c24403d9b0d9eb0fa65b0cb09612de1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/>bool()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ctx_<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
-<codeline lineno="244"><highlight class="normal"></highlight></codeline>
-<codeline lineno="249" refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" kindref="member">is_valid</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ctx_<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
-<codeline lineno="250"><highlight class="normal"></highlight></codeline>
-<codeline lineno="255" refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" kindref="member">has_certificate</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>cert_loaded_;<sp/>}</highlight></codeline>
-<codeline lineno="256"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="257"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>SSL/TLS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="259"><highlight class="normal"></highlight></codeline>
-<codeline lineno="260"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="261"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_NETWORK_SSL_SSL_CONTEXT_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176" refid="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ac17f30ebbc84ab8ef64af8c325dde3ff" kindref="member">load_certificate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_file);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185" refid="classneforce_1_1ssl__context_1a36a3e4dc3e91e252778123604bc77141" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a36a3e4dc3e91e252778123604bc77141" kindref="member">load_certificate_memory</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_pem,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_pem);</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196" refid="classneforce_1_1ssl__context_1a37ba8a1406bbaab80df72e64b4aef21c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a37ba8a1406bbaab80df72e64b4aef21c" kindref="member">add_certificate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>cert_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>key_file);</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207" refid="classneforce_1_1ssl__context_1aff91f14ac64bcaf553162ce51487bcf9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1aff91f14ac64bcaf553162ce51487bcf9" kindref="member">add_certificate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_file);</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217" refid="classneforce_1_1ssl__context_1a188b7d6b51978f75846404250e2e56bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a188b7d6b51978f75846404250e2e56bd" kindref="member">add_certificate_memory</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>cert_pem,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>key_pem);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="225" refid="classneforce_1_1ssl__context_1a82e7156fd104f243f2ef2a3da0536a73" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a82e7156fd104f243f2ef2a3da0536a73" kindref="member">load_verify_locations</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>ca_file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>&amp;<sp/>ca_path<sp/>=<sp/><ref refid="classneforce_1_1path" kindref="compound">path</ref>());</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233" refid="classneforce_1_1ssl__context_1a8b499551ff756c732239a760e663c8a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a8b499551ff756c732239a760e663c8a0" kindref="member">set_options</ref>(<ref refid="group___s_s_l_1ga09f8842df04b46fe26e269daaecd8878" kindref="member">ssl_option</ref><sp/>options);</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241" refid="classneforce_1_1ssl__context_1a7fb847e9b3f9cddd3888bd2a0dc50994" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a7fb847e9b3f9cddd3888bd2a0dc50994" kindref="member">set_verify_mode</ref>(<ref refid="group___s_s_l_1ga56b911252c88bddc985b9f41d3e78c52" kindref="member">ssl_verify</ref><sp/>mode);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247" refid="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a029048012287cf2e69dd851246f36568" kindref="member">require_client_certificate</ref>();</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="256" refid="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a3b3659a54c623040b12fd1f7afdf7c9c" kindref="member">set_cipher_list</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ciphers);</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265" refid="classneforce_1_1ssl__context_1a413411ff218ea215adc25f144bb06335" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a413411ff218ea215adc25f144bb06335" kindref="member">set_groups</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref>&amp;<sp/>groups);</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="274" refid="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1aacf38b85d7e9062b2d0d03610d122516" kindref="member">set_ciphersuites</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">&amp;<sp/>ciphersuites);</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283" refid="classneforce_1_1ssl__context_1a4572e8629840538ac4832e2db73c2ad1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a4572e8629840538ac4832e2db73c2ad1" kindref="member">set_ocsp_stapling_responses</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;byte_vector&gt;</ref>&amp;<sp/>responses);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"></highlight></codeline>
+<codeline lineno="291" refid="classneforce_1_1ssl__context_1a29bb5801bd1b5d1cdddea82444ac1f56" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a29bb5801bd1b5d1cdddea82444ac1f56" kindref="member">set_ocsp_response</ref>(<ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref><sp/>der);</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="299" refid="classneforce_1_1ssl__context_1a9485eab4cdc1c5b910815338524eb84b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a9485eab4cdc1c5b910815338524eb84b" kindref="member">enable_ocsp_stapling</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312" refid="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1af65bbc6d8c3e1200877092d4f86c2727" kindref="member">set_default_options</ref>();</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight></codeline>
+<codeline lineno="319" refid="classneforce_1_1ssl__context_1a83805370c4151a929e24c2ded1c3c728" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a83805370c4151a929e24c2ded1c3c728" kindref="member">set_session_cache_size</ref>(<ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref><sp/><ref refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="326" refid="classneforce_1_1ssl__context_1a3644017c5d9f50b9e65c4960048414c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a3644017c5d9f50b9e65c4960048414c1" kindref="member">enable_session_reuse</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable);</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"></highlight></codeline>
+<codeline lineno="335" refid="classneforce_1_1ssl__context_1a9aedd2f865b7248eec597d026cc7d8a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a9aedd2f865b7248eec597d026cc7d8a3" kindref="member">enable_tls12_short_connection_acceleration</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"></highlight></codeline>
+<codeline lineno="342" refid="classneforce_1_1ssl__context_1abf45ebcfbfd258811c8cafa9be40fe5e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1abf45ebcfbfd258811c8cafa9be40fe5e" kindref="member">set_timeout</ref>(<ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref><sp/><ref refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" kindref="member">timeout</ref>);</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"></highlight></codeline>
+<codeline lineno="350" refid="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1afd24cbe784d87559d9ff8b1bef0cb6c3" kindref="member">set_alpn_protos</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1vector" kindref="compound">vector&lt;string&gt;</ref>&amp;<sp/>protocols);</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"></highlight></codeline>
+<codeline lineno="358" refid="classneforce_1_1ssl__context_1abd08480f5ed0919407a9234f8ebd80e8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1abd08480f5ed0919407a9234f8ebd80e8" kindref="member">set_min_version</ref>(<ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref><sp/>version);</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"></highlight></codeline>
+<codeline lineno="366" refid="classneforce_1_1ssl__context_1a9895ddf8ceb788f523f6fb89da150e62" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a9895ddf8ceb788f523f6fb89da150e62" kindref="member">set_max_version</ref>(<ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref><sp/>version);</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"></highlight></codeline>
+<codeline lineno="373" refid="classneforce_1_1ssl__context_1a04b2f876a140dee1332c3dcf6992b7b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a04b2f876a140dee1332c3dcf6992b7b8" kindref="member">set_verify_depth</ref>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>depth);</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"></highlight></codeline>
+<codeline lineno="378" refid="classneforce_1_1ssl__context_1a514bd7387e8eb5f6b42ed8a31f63ce31" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref><sp/><ref refid="classneforce_1_1ssl__context_1a514bd7387e8eb5f6b42ed8a31f63ce31" kindref="member">min_version</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"></highlight></codeline>
+<codeline lineno="383" refid="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref><sp/><ref refid="classneforce_1_1ssl__context_1ab9a46f491105a69e62b70c1acc83b8ac" kindref="member">max_version</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"></highlight></codeline>
+<codeline lineno="389" refid="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="classneforce_1_1ssl__context_1af38387a09ddc66fa71f0dd70369ee5b9" kindref="member">native_handle</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="390"><highlight class="normal"></highlight></codeline>
+<codeline lineno="395" refid="classneforce_1_1ssl__context_1a8c24403d9b0d9eb0fa65b0cb09612de1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>explicit<sp/>operator<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal">()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"></highlight></codeline>
+<codeline lineno="401" refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1ac41fea6798ceb157ee7d7a752f71c6c5" kindref="member">is_valid</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight></codeline>
+<codeline lineno="407" refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a3d0fa72dbac17cd4a00eec0d3804b279" kindref="member">has_certificate</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="408"><highlight class="normal"></highlight></codeline>
+<codeline lineno="414" refid="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1affc8c67502936dc80bcf28bcfbeea0d3" kindref="member">trust_store_size</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="415"><highlight class="normal"></highlight></codeline>
+<codeline lineno="420" refid="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1ssl__context_1a6a6ee45941fcee452fb8b52abd14705d" kindref="member">reset</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ctx<sp/>=<sp/></highlight><highlight class="keywordtype">nullptr</highlight><highlight class="normal">)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="421"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>SSL/TLS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="424"><highlight class="normal"></highlight></codeline>
+<codeline lineno="425"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="426"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_NETWORK_SSL_SSL_CONTEXT_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/ssl_context.hpp"/>
   </compounddef>

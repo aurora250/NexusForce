@@ -11,6 +11,7 @@
 
 #include "NeForce/core/atomic/atomic.hpp"
 #include "NeForce/core/string/string.hpp"
+#include "NeForce/core/time/duration.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -463,7 +464,7 @@ private:
     /**
      * @brief 析构函数
      */
-    ~sysinfo() = default;
+    ~sysinfo();
 
     /**
      * @brief 采集机器档案

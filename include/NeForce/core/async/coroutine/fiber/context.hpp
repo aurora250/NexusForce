@@ -40,7 +40,7 @@ struct context_record {
  * @struct forced_unwind
  * @brief 强制展开标记
  */
-struct forced_unwind {
+struct NEFORCE_API forced_unwind {
     ~forced_unwind() = default;
 };
 

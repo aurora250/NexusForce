@@ -122,6 +122,17 @@ struct http_session_slot;
 
 
 /**
+ * @enum http_session_cleanup_state
+ * @brief 会话清理状态
+ */
+enum class http_session_cleanup_state : uint8_t {
+    active,     ///< 会话有效
+    expired,    ///< 会话已达最大空闲时间或最大生命周期
+    invalidated ///< 会话已无效化或标识非法
+};
+
+
+/**
  * @struct http_session
  * @brief HTTP会话结构
  *
@@ -245,6 +256,12 @@ struct NEFORCE_API http_session : istringify<http_session> {
      * @return 已过期返回true
      */
     NEFORCE_NODISCARD bool expired(seconds max_inactive = 0_s) const noexcept;
+
+    /**
+     * @brief 获取会话的清理状态
+     * @return 会话当前清理状态
+     */
+    NEFORCE_NODISCARD http_session_cleanup_state cleanup_state() const noexcept;
 
     /**
      * @brief 获取会话年龄

@@ -1,59 +1,138 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___i_o_context" kind="group">
     <compoundname>IOContext</compoundname>
     <title>IO上下文</title>
-    <innerclass refid="classneforce_1_1io__context" prot="public">neforce::io_context</innerclass>
-    <innerclass refid="classneforce_1_1io__context_1_1executor" prot="public">neforce::io_context::executor</innerclass>
-    <innerclass refid="classneforce_1_1io__context_1_1work" prot="public">neforce::io_context::work</innerclass>
-    <sectiondef kind="var">
-      <memberdef kind="variable" id="group___i_o_context_1gabf9d3ba48f9eb984f8497d28d91b5e5b" prot="public" static="no" constexpr="yes" mutable="no">
+    <innerclass refid="structneforce_1_1io__request" prot="public">neforce::io_request</innerclass>
+    <innerclass refid="classneforce_1_1reactor" prot="public">neforce::reactor</innerclass>
+    <innerclass refid="classneforce_1_1reactor_1_1executor" prot="public">neforce::reactor::executor</innerclass>
+    <innerclass refid="classneforce_1_1reactor_1_1work" prot="public">neforce::reactor::work</innerclass>
+    <innerclass refid="structneforce_1_1current__reactor" prot="public">neforce::current_reactor</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___i_o_context_1ga776d7096eec3221c481727238cfecb5b" prot="public" static="no" strong="yes">
         <type>uint32_t</type>
-        <definition>uint32_t neforce::epoll_in</definition>
-        <argsstring></argsstring>
-        <name>epoll_in</name>
-        <qualifiedname>neforce::epoll_in</qualifiedname>
-        <initializer>= 0x001</initializer>
-        <briefdescription>
+        <name>epoll_event</name>
+        <qualifiedname>neforce::epoll_event</qualifiedname>
+        <enumvalue id="group___i_o_context_1gga776d7096eec3221c481727238cfecb5ba334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_o_context_1gga776d7096eec3221c481727238cfecb5ba13b5bfe96f3e2fe411c9f66f4a582adf" prot="public">
+          <name>in</name>
+          <initializer>= 0x001</initializer>
+          <briefdescription>
 <para>监控可读事件 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" line="40" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" bodystart="40" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="group___i_o_context_1ga029f0e6192efd86189a3018383881615" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>uint32_t</type>
-        <definition>uint32_t neforce::epoll_out</definition>
-        <argsstring></argsstring>
-        <name>epoll_out</name>
-        <qualifiedname>neforce::epoll_out</qualifiedname>
-        <initializer>= 0x004</initializer>
-        <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_o_context_1gga776d7096eec3221c481727238cfecb5bac68271a63ddbc431c307beb7d2918275" prot="public">
+          <name>out</name>
+          <initializer>= 0x004</initializer>
+          <briefdescription>
 <para>监控可写事件 </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" line="42" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" bodystart="42" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="group___i_o_context_1ga855c6e27e51758dd78ba0b7d0770298d" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>uint32_t</type>
-        <definition>uint32_t neforce::epoll_et</definition>
-        <argsstring></argsstring>
-        <name>epoll_et</name>
-        <qualifiedname>neforce::epoll_et</qualifiedname>
-        <initializer>= 0x80000000</initializer>
-        <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_o_context_1gga776d7096eec3221c481727238cfecb5ba4de1b7a4dc53e4a84c25ffb7cdb580ee" prot="public">
+          <name>et</name>
+          <initializer>= 0x80000000</initializer>
+          <briefdescription>
 <para>边沿触发模式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>epoll 事件标志 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" line="44" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io_context.hpp" bodystart="44" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="43" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="43" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___i_o_context_1gaa167c80bd407f14f2304f6098df2f5f2" prot="public" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>io_event</name>
+        <qualifiedname>neforce::io_event</qualifiedname>
+        <enumvalue id="group___i_o_context_1ggaa167c80bd407f14f2304f6098df2f5f2a500f1c435067a26384c6b38f464da461" prot="public">
+          <name>readable</name>
+          <initializer>= 1 &lt;&lt; 0</initializer>
+          <briefdescription>
+<para>可读 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_o_context_1ggaa167c80bd407f14f2304f6098df2f5f2ac83e24cd47eacaffa6876631d3aabd4a" prot="public">
+          <name>writable</name>
+          <initializer>= 1 &lt;&lt; 2</initializer>
+          <briefdescription>
+<para>可写 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>协程 I/O 等待事件 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="62" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="62" bodyend="65"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___i_o_context_1ga4b11080a53cc5a3fb3b11c9113673d5c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>epoll_event</type>
+        <definition>epoll_event neforce::operator|</definition>
+        <argsstring>(epoll_event a, epoll_event b) noexcept</argsstring>
+        <name>operator|</name>
+        <qualifiedname>neforce::operator|</qualifiedname>
+        <param>
+          <type>epoll_event</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>epoll_event</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="50" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="50" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="group___i_o_context_1gadf7bfad60a69042afac94bc33ee28c7f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>epoll_event</type>
+        <definition>epoll_event neforce::operator&amp;</definition>
+        <argsstring>(epoll_event a, epoll_event b) noexcept</argsstring>
+        <name>operator&amp;</name>
+        <qualifiedname>neforce::operator&amp;</qualifiedname>
+        <param>
+          <type>epoll_event</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>epoll_event</type>
+          <declname>b</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" line="54" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/reactor.hpp" bodystart="54" bodyend="56"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: table.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('table_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('table_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -124,44 +145,52 @@ $(function(){initNavTree('table_8hpp_source.html','',''); });
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1table.html#a8348225e903ea90648e9d9213c08e8aa">  103</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">table</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a8348225e903ea90648e9d9213c08e8aa">decorate_alternate_row</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a>&amp; even, <span class="keyword">const</span> <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a>&amp; odd);</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1table.html#a526404db40ecc722fcd56c8acc85199b">  109</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a526404db40ecc722fcd56c8acc85199b">render</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;vector&lt;element&gt;</a>&gt; cells_;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">int</span> rows_ = 0;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordtype">int</span> cols_ = 0;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;vector&lt;bool&gt;</a>&gt; selected_;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">style::border</a> selection_border_ = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8">style::border::none</a>;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordtype">bool</span> separator_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> decorator_;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> even_decorator_;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> odd_decorator_;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">bool</span> alt_row_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>};</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1table.html#ab6e5ec3a2f898f5779bb6dfef526835f">  111</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">table</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#ab6e5ec3a2f898f5779bb6dfef526835f">column_widths</a>(<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;int&gt;</a> widths);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1table.html#a4ef81160eaf0f5dc118d3bd91acd748b">  119</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">table</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a4ef81160eaf0f5dc118d3bd91acd748b">column_aligns</a>(<a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;enum style::align&gt;</a> aligns);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1table.html#a526404db40ecc722fcd56c8acc85199b">  125</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1table.html#a526404db40ecc722fcd56c8acc85199b">render</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;vector&lt;element&gt;</a>&gt; cells_;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">int</span> rows_ = 0;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">int</span> cols_ = 0;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;vector&lt;bool&gt;</a>&gt; selected_;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keyword">enum</span> <a class="code hl_enumeration" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">style::border</a> selection_border_ = <a class="code hl_enumvalue" href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8">style::border::none</a>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">bool</span> separator_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> decorator_;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> even_decorator_;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_typedef" href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">decorator</a> odd_decorator_;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">bool</span> alt_row_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;int&gt;</a> column_widths_;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;enum style::align&gt;</a> column_aligns_;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>};</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> <span class="comment">// TUI</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>NEFORCE_END_TUI__</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_TABLE_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00037">element.hpp:37</a></div></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_TABLE_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a36ae0c05bf697d66f23336cd4acb0f15"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a36ae0c05bf697d66f23336cd4acb0f15">neforce::tui::table::border</a></div><div class="ttdeci">table &amp; border(enum style::border border)</div><div class="ttdoc">对当前选择应用边框</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a4af3a101fea2cc5fa088fc05c9e4872f"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a4af3a101fea2cc5fa088fc05c9e4872f">neforce::tui::table::separator</a></div><div class="ttdeci">table &amp; separator()</div><div class="ttdoc">对当前选择添加分隔线（行之间）</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a4d76cf6fafa1ed1b89bc6c14bb413521"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a4d76cf6fafa1ed1b89bc6c14bb413521">neforce::tui::table::select_all</a></div><div class="ttdeci">table &amp; select_all()</div><div class="ttdoc">全选所有单元格</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a4ef81160eaf0f5dc118d3bd91acd748b"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a4ef81160eaf0f5dc118d3bd91acd748b">neforce::tui::table::column_aligns</a></div><div class="ttdeci">table &amp; column_aligns(vector&lt; enum style::align &gt; aligns)</div><div class="ttdoc">设置列对齐</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a510f4a7d661994d19ef0dee5262d9806"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a510f4a7d661994d19ef0dee5262d9806">neforce::tui::table::select_row</a></div><div class="ttdeci">table &amp; select_row(int row)</div><div class="ttdoc">选择指定行</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a526404db40ecc722fcd56c8acc85199b"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a526404db40ecc722fcd56c8acc85199b">neforce::tui::table::render</a></div><div class="ttdeci">element render() const</div><div class="ttdoc">构建表格元素</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a6331ef4f905014d8e8bfd2dfbea7abf1"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a6331ef4f905014d8e8bfd2dfbea7abf1">neforce::tui::table::table</a></div><div class="ttdeci">table(vector&lt; vector&lt; string &gt; &gt; data)</div><div class="ttdoc">从二维字符串构造</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a8348225e903ea90648e9d9213c08e8aa"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a8348225e903ea90648e9d9213c08e8aa">neforce::tui::table::decorate_alternate_row</a></div><div class="ttdeci">table &amp; decorate_alternate_row(const decorator &amp;even, const decorator &amp;odd)</div><div class="ttdoc">隔行应用装饰器</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_a90a7bbe70bf27fa36046ca97c0de6e74"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#a90a7bbe70bf27fa36046ca97c0de6e74">neforce::tui::table::decorate</a></div><div class="ttdeci">table &amp; decorate(const decorator &amp;decorator)</div><div class="ttdoc">对当前选择应用装饰器</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1table_html_ab6e5ec3a2f898f5779bb6dfef526835f"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#ab6e5ec3a2f898f5779bb6dfef526835f">neforce::tui::table::column_widths</a></div><div class="ttdeci">table &amp; column_widths(vector&lt; int &gt; widths)</div><div class="ttdoc">设置固定列宽</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_ac5de295838963b63c5d6fbdc113ee6ea"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#ac5de295838963b63c5d6fbdc113ee6ea">neforce::tui::table::select_column</a></div><div class="ttdeci">table &amp; select_column(int column)</div><div class="ttdoc">选择指定列</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_acd86ba118675315fa38598f69e483cd9"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#acd86ba118675315fa38598f69e483cd9">neforce::tui::table::select_rectangle</a></div><div class="ttdeci">table &amp; select_rectangle(int col_min, int col_max, int row_min, int row_max)</div><div class="ttdoc">选择矩形区域</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1table_html_ae1db35ef5a5712fc33005baa104ebac1"><div class="ttname"><a href="classneforce_1_1tui_1_1table.html#ae1db35ef5a5712fc33005baa104ebac1">neforce::tui::table::table</a></div><div class="ttdeci">table(vector&lt; vector&lt; element &gt; &gt; data)</div><div class="ttdoc">从二维 element 构造</div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
 <div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
-<div class="ttc" id="agroup___t_u_i_html_ga541ebadbac45b59b4e9fa15ee9ada6f6"><div class="ttname"><a href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">neforce::tui::decorator</a></div><div class="ttdeci">function&lt; element(element)&gt; decorator</div><div class="ttdoc">元素装饰器</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00202">element.hpp:202</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga541ebadbac45b59b4e9fa15ee9ada6f6"><div class="ttname"><a href="group___t_u_i.html#ga541ebadbac45b59b4e9fa15ee9ada6f6">neforce::tui::decorator</a></div><div class="ttdeci">function&lt; element(element)&gt; decorator</div><div class="ttdoc">元素装饰器</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00531">element.hpp:531</a></div></div>
 <div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1style_html_ae5c8f68a549e01b1532413beb6969b41"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">neforce::tui::style::border</a></div><div class="ttdeci">border</div><div class="ttdoc">边框样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00049">style.hpp:49</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1style_html_ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::tui::style::border::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">无边框</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00050">style.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_ae5c8f68a549e01b1532413beb6969b41"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41">neforce::tui::style::border</a></div><div class="ttdeci">border</div><div class="ttdoc">边框样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00050">style.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html_ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html#ae5c8f68a549e01b1532413beb6969b41a334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::tui::style::border::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">无边框</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00051">style.hpp:51</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -169,7 +198,7 @@ $(function(){initNavTree('table_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="table_8hpp.html">table.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

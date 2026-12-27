@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1seekable" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::seekable</compoundname>
+    <includes refid="byte__stream_8hpp" local="no">byte_stream.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1gaf78d727d795c78f04880103b6258af39" kindref="member">int8_t</ref></type>
+        <name>origin</name>
+        <qualifiedname>neforce::seekable::origin</qualifiedname>
+        <enumvalue id="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332a8d589afa4dfaeeed85fff5aa78e5ff6a" prot="public">
+          <name>begin</name>
+          <briefdescription>
+<para>从文件头 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332a43b5c9175984c071f30b873fdce0a000" prot="public">
+          <name>current</name>
+          <briefdescription>
+<para>从当前位置 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332a7f021a1415b86f2d013b2618fb31ae53" prot="public">
+          <name>end</name>
+          <briefdescription>
+<para>从文件尾 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>定位起点 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="70" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="70" bodyend="74"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1seekable_1ad124b2487c2558069b9853bb3a90751e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::seekable::~seekable</definition>
+        <argsstring>()=default</argsstring>
+        <name>~seekable</name>
+        <qualifiedname>neforce::seekable::~seekable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="67" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1seekable_1a69aa764f4eed342fec81fdcce258e5a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>virtual io_result&lt; uint64_t &gt; neforce::seekable::seek</definition>
+        <argsstring>(int64_t offset, origin from)=0</argsstring>
+        <name>seek</name>
+        <qualifiedname>neforce::seekable::seek</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332" kindref="member">origin</ref></type>
+          <declname>from</declname>
+        </param>
+        <briefdescription>
+<para>定位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>相对偏移 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新位置或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="82" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1seekable_1abca8b9a203400c8174bdb007a0ce70a7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>virtual io_result&lt; uint64_t &gt; neforce::seekable::tell</definition>
+        <argsstring>() const =0</argsstring>
+        <name>tell</name>
+        <qualifiedname>neforce::seekable::tell</qualifiedname>
+        <briefdescription>
+<para>当前逻辑位置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>位置或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="88" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1seekable_1afe85af0c5a63b916863f35617b4ef229" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>virtual io_result&lt; uint64_t &gt; neforce::seekable::size</definition>
+        <argsstring>() const =0</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::seekable::size</qualifiedname>
+        <briefdescription>
+<para>总大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>大小或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="94" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>可定位字节流 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="65" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="65" bodyend="95"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1seekable_1a106cf6488dd183915a4bfb95c1daf332" prot="public" virt="non-virtual"><scope>neforce::seekable</scope><name>origin</name></member>
+      <member refid="classneforce_1_1seekable_1a69aa764f4eed342fec81fdcce258e5a5" prot="public" virt="pure-virtual"><scope>neforce::seekable</scope><name>seek</name></member>
+      <member refid="classneforce_1_1seekable_1afe85af0c5a63b916863f35617b4ef229" prot="public" virt="pure-virtual"><scope>neforce::seekable</scope><name>size</name></member>
+      <member refid="classneforce_1_1seekable_1abca8b9a203400c8174bdb007a0ce70a7" prot="public" virt="pure-virtual"><scope>neforce::seekable</scope><name>tell</name></member>
+      <member refid="classneforce_1_1seekable_1ad124b2487c2558069b9853bb3a90751e" prot="public" virt="virtual"><scope>neforce::seekable</scope><name>~seekable</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

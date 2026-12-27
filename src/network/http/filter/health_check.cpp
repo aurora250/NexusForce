@@ -8,12 +8,7 @@
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
-namespace {
-    int64_t current_time_ms() { return steady_clock::now().since_epoch().count() / 1'000'000; }
-} // namespace
-
-
-health_check_filter::health_check_filter() { start_time_ms_ = current_time_ms(); }
+health_check_filter::health_check_filter() { start_time_ = steady_clock::now_milliseconds(); }
 
 void health_check_filter::add_check(const string& name, check_callback check, const milliseconds timeout) {
     lock<mutex> lk(mutex_);
@@ -42,6 +37,7 @@ bool health_check_filter::run_check(const check_callback& check, const milliseco
     auto promise_ptr = make_shared<promise<bool>>();
     auto future_result = promise_ptr->get_future();
     const check_callback& callback = check;
+    const auto started = steady_clock::now();
     try {
         thread([promise_ptr, callback]() {
             try {
@@ -64,7 +60,16 @@ bool health_check_filter::run_check(const check_callback& check, const milliseco
         }
     }
 
-    if (future_result.wait_for(milliseconds(timeout.count())) != future_status::ready) {
+    const auto elapsed_before_wait = time_cast<milliseconds>(steady_clock::now() - started);
+    if (elapsed_before_wait >= timeout) {
+        return false;
+    }
+    const milliseconds remaining{timeout.count() - elapsed_before_wait.count()};
+    if (future_result.wait_for(remaining) != future_status::ready) {
+        return false;
+    }
+    if (time_cast<milliseconds>(steady_clock::now() - started) > timeout) {
+        // The worker finished, but only after the deadline: fail closed.
         return false;
     }
     try {
@@ -102,13 +107,13 @@ pair<string, bool> health_check_filter::build_health_json(const vector<pair<stri
         }
     }
 
-    const int64_t now_ms = current_time_ms();
-    const int64_t uptime_s = (now_ms - start_time_ms_.load()) / 1000;
+    const milliseconds now = steady_clock::now_milliseconds();
+    const auto uptime = time_cast<seconds>(now - start_time_.load());
 
     json_builder builder;
     builder.begin_object();
     builder.key("status").value(all_ok ? "ok" : "unhealthy");
-    builder.key("uptime").value(static_cast<int64_t>(uptime_s));
+    builder.key("uptime").value(uptime.count());
     if (!results.empty()) {
         builder.key("checks").begin_object();
         for (const auto& result: results) {

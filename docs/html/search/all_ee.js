@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🧬_20类型与特性_20typeinfo_0',['🧬 类型与特性 (TypeInfo)',['../index.html#autotoc_md31',1,'']]]
+  ['🔄_20并发与异步_20async_0',['🔄 并发与异步 (Async)',['../index.html#autotoc_md20',1,'']]]
 ];

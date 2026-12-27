@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1stacktrace_1_1frame" kind="class" language="C++" prot="public">
     <compoundname>neforce::stacktrace::frame</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; frame &gt;</basecompoundref>
@@ -11,7 +11,6 @@
         <argsstring></argsstring>
         <name>address_</name>
         <qualifiedname>neforce::stacktrace::frame::address_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>返回地址 </para>
         </briefdescription>
@@ -99,13 +98,13 @@
 <para>获取函数符号名称 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>解析后的函数名称</para>
+<para><simplesect kind="return"><para>解析后的函数名称，无法解析时返回 &quot;&lt;unknown&gt;&quot; </para>
 </simplesect>
-解析还原符号名称。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="66" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="64" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stacktrace_1_1frame_1a5dcba2fff158eb09cfe798d3e311d0ef" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -119,14 +118,16 @@
         <detaileddescription>
 <para><simplesect kind="return"><para>源文件路径，不可用时返回空字符串 </para>
 </simplesect>
+<simplesect kind="note"><para>需要编译时保留调试信息（-g / dSYM / PDB） </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="72" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/stacktrace.hpp" line="71" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1stacktrace_1_1frame_1a24c4aa721db81f0732ff0675260c3959" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::stacktrace::frame::source_line</definition>
         <argsstring>() const</argsstring>
         <name>source_line</name>
@@ -136,6 +137,8 @@
         </briefdescription>
         <detaileddescription>
 <para><simplesect kind="return"><para>行号，不可用时返回 0 </para>
+</simplesect>
+<simplesect kind="note"><para>需要编译时保留调试信息（-g / dSYM / PDB） </para>
 </simplesect>
 </para>
         </detaileddescription>

@@ -1,0 +1,405 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::grpc_interceptor_chain类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1grpc__interceptor__chain.html','','classneforce_1_1http_1_1grpc__interceptor__chain-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::grpc_interceptor_chain类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a> &raquo; <a class="el" href="group__g_r_p_c.html">gRPC</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>gRPC 拦截器链  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="grpc_8hpp_source.html">grpc.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a6c5985142919b83f4501f7abe3352bbb" id="r_a6c5985142919b83f4501f7abe3352bbb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c5985142919b83f4501f7abe3352bbb">add</a> (interceptor value)</td></tr>
+<tr class="memdesc:a6c5985142919b83f4501f7abe3352bbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加一元调用拦截器  <br /></td></tr>
+<tr class="memitem:a9a048ebddc089bb3c0c8f8dcbdb5520b" id="r_a9a048ebddc089bb3c0c8f8dcbdb5520b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9a048ebddc089bb3c0c8f8dcbdb5520b">add_stream</a> (stream_interceptor value)</td></tr>
+<tr class="memdesc:a9a048ebddc089bb3c0c8f8dcbdb5520b"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加服务端流式调用拦截器  <br /></td></tr>
+<tr class="memitem:a1cb28608ba7d8dc7431948e1986bfb4d" id="r_a1cb28608ba7d8dc7431948e1986bfb4d"><td class="memItemLeft"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1cb28608ba7d8dc7431948e1986bfb4d">run</a> (const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;request, <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;response, function&lt; <a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>(const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;, <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;)&gt; terminal, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> *error_message=nullptr) const</td></tr>
+<tr class="memdesc:a1cb28608ba7d8dc7431948e1986bfb4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行一元拦截器链并调用最终 handler  <br /></td></tr>
+<tr class="memitem:a2a165908a5aa6df7ad21e30bbdd35764" id="r_a2a165908a5aa6df7ad21e30bbdd35764"><td class="memItemLeft"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2a165908a5aa6df7ad21e30bbdd35764">run_stream</a> (const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;request, function&lt; <a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>(const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;)&gt; terminal, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> *error_message=nullptr) const</td></tr>
+<tr class="memdesc:a2a165908a5aa6df7ad21e30bbdd35764"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行服务端流式拦截器链并调用最终流处理  <br /></td></tr>
+<tr class="memitem:ab4ed1d2681413c49fdadd9d5665bbcd4" id="r_ab4ed1d2681413c49fdadd9d5665bbcd4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab4ed1d2681413c49fdadd9d5665bbcd4">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:ab4ed1d2681413c49fdadd9d5665bbcd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否拥有拦截器  <br /></td></tr>
+<tr class="memitem:a3f86adfe2602b95f77acd12311bbb44d" id="r_a3f86adfe2602b95f77acd12311bbb44d"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3f86adfe2602b95f77acd12311bbb44d">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a3f86adfe2602b95f77acd12311bbb44d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取一元拦截器数量  <br /></td></tr>
+<tr class="memitem:afa8772d543db8b2c78a8f174e62ebef0" id="r_afa8772d543db8b2c78a8f174e62ebef0"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#afa8772d543db8b2c78a8f174e62ebef0">stream_size</a> () const noexcept</td></tr>
+<tr class="memdesc:afa8772d543db8b2c78a8f174e62ebef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流式拦截器数量  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>gRPC 拦截器链 </p>
+<p>支持一元调用与服务端流式调用两条独立链路。</p>
+<dl class="section note"><dt>注解</dt><dd>拦截器实例会被复制进链中，应可拷贝且线程安全 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="grpc_8hpp_source.html">grpc.hpp</a> 第 <a class="el" href="grpc_8hpp_source.html#l00196">196</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a6c5985142919b83f4501f7abe3352bbb" name="a6c5985142919b83f4501f7abe3352bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c5985142919b83f4501f7abe3352bbb">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_interceptor_chain::add </td>
+          <td>(</td>
+          <td class="paramtype">interceptor</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加一元调用拦截器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>拦截器 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9a048ebddc089bb3c0c8f8dcbdb5520b" name="a9a048ebddc089bb3c0c8f8dcbdb5520b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a048ebddc089bb3c0c8f8dcbdb5520b">&#9670;&#160;</a></span>add_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::grpc_interceptor_chain::add_stream </td>
+          <td>(</td>
+          <td class="paramtype">stream_interceptor</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加服务端流式调用拦截器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>拦截器，接收首条请求消息并返回最终状态 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab4ed1d2681413c49fdadd9d5665bbcd4" name="ab4ed1d2681413c49fdadd9d5665bbcd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ed1d2681413c49fdadd9d5665bbcd4">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::grpc_interceptor_chain::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否拥有拦截器 </p>
+<dl class="section return"><dt>返回</dt><dd>无拦截器则返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a1cb28608ba7d8dc7431948e1986bfb4d" name="a1cb28608ba7d8dc7431948e1986bfb4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cb28608ba7d8dc7431948e1986bfb4d">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a> neforce::http::grpc_interceptor_chain::run </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; <a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>(const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;, <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;)&gt;</td>          <td class="paramname"><span class="paramname"><em>terminal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> *</td>          <td class="paramname"><span class="paramname"><em>error_message</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>执行一元拦截器链并调用最终 handler </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>明文请求消息 </td></tr>
+    <tr><td class="paramname">response</td><td>响应消息 </td></tr>
+    <tr><td class="paramname">terminal</td><td>业务 handler </td></tr>
+    <tr><td class="paramname">error_message</td><td>可选错误说明输出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>gRPC 状态 </dd></dl>
+
+</div>
+</div>
+<a id="a2a165908a5aa6df7ad21e30bbdd35764" name="a2a165908a5aa6df7ad21e30bbdd35764"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a165908a5aa6df7ad21e30bbdd35764">&#9670;&#160;</a></span>run_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a> neforce::http::grpc_interceptor_chain::run_stream </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; <a class="el" href="group__g_r_p_c.html#ga378303fcd24ae4ab20722b9fc6ba3e94">grpc_status</a>(const <a class="el" href="structneforce_1_1http_1_1grpc__message.html">grpc_message</a> &amp;)&gt;</td>          <td class="paramname"><span class="paramname"><em>terminal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> *</td>          <td class="paramname"><span class="paramname"><em>error_message</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>执行服务端流式拦截器链并调用最终流处理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>首条明文请求消息 </td></tr>
+    <tr><td class="paramname">terminal</td><td>流处理，负责启动业务处理器 </td></tr>
+    <tr><td class="paramname">error_message</td><td>可选错误说明输出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>gRPC 状态 </dd></dl>
+
+</div>
+</div>
+<a id="a3f86adfe2602b95f77acd12311bbb44d" name="a3f86adfe2602b95f77acd12311bbb44d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f86adfe2602b95f77acd12311bbb44d">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::http::grpc_interceptor_chain::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取一元拦截器数量 </p>
+<dl class="section return"><dt>返回</dt><dd>拦截器数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a3f86adfe2602b95f77acd12311bbb44d">size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3f86adfe2602b95f77acd12311bbb44d">size()</a>.</p>
+
+</div>
+</div>
+<a id="afa8772d543db8b2c78a8f174e62ebef0" name="afa8772d543db8b2c78a8f174e62ebef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa8772d543db8b2c78a8f174e62ebef0">&#9670;&#160;</a></span>stream_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::http::grpc_interceptor_chain::stream_size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流式拦截器数量 </p>
+<dl class="section return"><dt>返回</dt><dd>拦截器数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#afa8772d543db8b2c78a8f174e62ebef0">stream_size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afa8772d543db8b2c78a8f174e62ebef0">stream_size()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="grpc_8hpp_source.html">grpc.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1grpc__interceptor__chain.html">grpc_interceptor_chain</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

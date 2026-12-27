@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: load_balancer.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('load__balancer_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('load__balancer_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,170 +117,169 @@ $(function(){initNavTree('load__balancer_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_LOAD_BALANCER_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/async/atomic.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/async/mutex.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="packages_8hpp.html">NeForce/core/utility/packages.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>NEFORCE_BEGIN_HTTP__</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
-<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab">   28</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab">lb_strategy</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71">   29</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71">ROUND_ROBIN</a>,       </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">   30</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">LEAST_CONNECTIONS</a>, </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c">   31</a></span>    <a class="code hl_enumvalue" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c">WEIGHTED</a>,          </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba170e02e86972c2be8559884cc3c12254">   32</a></span>    <a class="code hl_enumvalue" href="group___file.html#gga99194a9bdc017af4c8530be2975b4693a170e02e86972c2be8559884cc3c12254">RANDOM</a>             </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/sync/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="duration_8hpp.html">NeForce/core/time/duration.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="http__constants_8hpp.html">NeForce/network/http/http_constants.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html">   46</a></span><span class="keyword">class </span>NEFORCE_API load_balancer {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">   52</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428">   53</a></span>        round_robin,       </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6">   54</a></span>        least_connections, </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a4faf3f7dac80284242e824e45f36be51">   55</a></span>        weighted,          </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a7ddf32e17a6ac5ce04a8ecbf782ca509">   56</a></span>        random             </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    };</div>
 </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1lb__backend.html">   39</a></span><span class="keyword">struct </span>lb_backend {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">string</span> host;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">string</span> scheme{<span class="stringliteral">&quot;http&quot;</span>};</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordtype">size_t</span> weight{1};</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> active_connections{0};</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> healthy{<span class="keyword">true</span>};</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_typedef" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> last_health_check_ms{0};</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">size_t</span> consecutive_failures{0};</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    lb_backend() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    lb_backend(<span class="keywordtype">string</span> h, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> p, <span class="keywordtype">string</span> s = <span class="stringliteral">&quot;http&quot;</span>, <span class="keywordtype">size_t</span> w = 1) :</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    host(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(h)),</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    port(p),</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    scheme(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(s)),</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    weight(w) {}</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="};">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">   63</a></span>    <span class="keyword">struct </span>NEFORCE_API backend {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a67ac938d7fa8e3e52e8184ee4848c98a">   64</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a67ac938d7fa8e3e52e8184ee4848c98a">host</a>;                               </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a2c21f396bb707bd6f5dba014e6ed804f">   65</a></span>        <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a2c21f396bb707bd6f5dba014e6ed804f">port</a>;                                </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#afac37dc0ab765d8f6607b5d440dfb921">   66</a></span>        <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#afac37dc0ab765d8f6607b5d440dfb921">scheme</a>{<span class="stringliteral">&quot;http&quot;</span>};                     </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#aad4e37211a96aa41c6c4cbb7eec20313">   67</a></span>        <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#aad4e37211a96aa41c6c4cbb7eec20313">weight</a>{1};                          </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a93656d0cd3ae6c829d8d1104bab6f980">   68</a></span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a93656d0cd3ae6c829d8d1104bab6f980">active_connections</a>{0};      </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a504c5872e75b576b7e1e20fa1d7d22bc">   69</a></span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a504c5872e75b576b7e1e20fa1d7d22bc">healthy</a>{<span class="keyword">true</span>};                </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a3fd8e90d8c92804e84ec7b067b350e70">   70</a></span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;milliseconds&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a3fd8e90d8c92804e84ec7b067b350e70">last_health_check</a>{0}; </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a05aec8fdd9b3d2a482f8f6f703dda168">   71</a></span>        <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a05aec8fdd9b3d2a482f8f6f703dda168">consecutive_failures</a>{0};    </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>(<span class="keywordtype">string</span> h, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> p, <span class="keywordtype">string</span> s = <span class="stringliteral">&quot;http&quot;</span>, <span class="keywordtype">size_t</span> w = 1);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp; operator=(<a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    };</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
-<div class="foldopen" id="foldopen00078" data-start="{" data-end="};">
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html">   78</a></span><span class="keyword">class </span>NEFORCE_API load_balancer {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">using </span>health_check_cb = <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;bool(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>&amp;)&gt;;</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;lb_backend&gt;</a> backends_;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_enumeration" href="group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab">lb_strategy</a> strategy_{<a class="code hl_enumvalue" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71">lb_strategy::ROUND_ROBIN</a>};</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> rr_counter_{0};</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">size_t</span> max_failures_{3};                    </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> health_check_interval_{10000}; </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> health_check_timeout_{3000};   </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>public:</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    using health_check_handler = function&lt;<span class="keywordtype">bool</span>(const <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&amp;)&gt;;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    using failover_attempt_handler = function&lt;<span class="keywordtype">bool</span>(const <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt;<a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&gt;&amp; <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>, <span class="keywordtype">bool</span>&amp; connection_failed)&gt;;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>private:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector</a>&lt;<a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt;<a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>&gt;&gt; backends_; </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_enumeration" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> strategy_{<a class="code hl_enumvalue" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428">strategy::round_robin</a>};</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> rr_counter_{0};</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    health_check_cb health_checker_; </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    load_balancer() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;size_t&gt;</a> max_failures_{3};            </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    milliseconds health_check_interval_{10000}; </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> health_check_timeout_{3000};   </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    health_check_handler health_checker_;       </div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> add_backend(<a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> backend) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> lk(mutex_);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        backends_.push_back(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(backend));</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordtype">void</span> remove_backend(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> lk(mutex_);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = backends_.begin(); it != backends_.end(); ++it) {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordflow">if</span> (it-&gt;host == host &amp;&amp; it-&gt;port == port) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                backends_.erase(it);</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">struct </span>health_pool;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    shared_ptr&lt;health_pool&gt; health_pool_; </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    NEFORCE_NODISCARD shared_ptr&lt;backend&gt; select_round_robin();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    NEFORCE_NODISCARD shared_ptr&lt;backend&gt; select_least_connections();</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    NEFORCE_NODISCARD shared_ptr&lt;backend&gt; select_weighted();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    NEFORCE_NODISCARD shared_ptr&lt;backend&gt; select_random();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> run_health_check(<span class="keyword">const</span> health_check_handler&amp; checker,</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                                            <span class="keyword">const</span> shared_ptr&lt;load_balancer::backend&gt;&amp; backend,</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>                                            milliseconds timeout) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    load_balancer();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    ~load_balancer();</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">void</span> set_strategy(<a class="code hl_enumeration" href="group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab">lb_strategy</a> s) {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> lk(mutex_);</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        strategy_ = s;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordtype">void</span> set_health_check(health_check_cb cb) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> lk(mutex_);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        health_checker_ = <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(cb);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">  123</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">set_max_failures</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>) { max_failures_ = <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>; }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">  125</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">set_health_check_interval</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms) { health_check_interval_ = ms; }</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">  127</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">set_health_check_timeout</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms) { health_check_timeout_ = ms; }</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a982be71c581a329630e03a89990ee940">  133</a></span>    <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a982be71c581a329630e03a89990ee940">select_backend</a>();</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a128dbf648a9179c1ba098d60e92f777f">  139</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a128dbf648a9179c1ba098d60e92f777f">release_backend</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* backend);</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a1766afd72980ba656956d86b41120c6f">  144</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a1766afd72980ba656956d86b41120c6f">mark_failure</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* backend);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    load_balancer(<span class="keyword">const</span> load_balancer&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    load_balancer&amp; operator=(<span class="keyword">const</span> load_balancer&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a86acb4a2be2957fd43a0d2f2bd20ff0e">  119</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a86acb4a2be2957fd43a0d2f2bd20ff0e">add_backend</a>(<a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a> <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#af2020c273d71278baee061d43c7631cb">  126</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#af2020c273d71278baee061d43c7631cb">remove_backend</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a247e7373ef94ba7f00d9e613767d0e66">  132</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a247e7373ef94ba7f00d9e613767d0e66">set_strategy</a>(<a class="code hl_enumeration" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> s);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a65c7352787a1b66bf3834f7ada06ec46">  138</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a65c7352787a1b66bf3834f7ada06ec46">set_health_check</a>(health_check_handler handler);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">  144</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">set_max_failures</a>(<span class="keywordtype">size_t</span> <a class="code hl_function" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>);</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">  149</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">run_health_checks</a>();</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
-<div class="foldopen" id="foldopen00154" data-start="{" data-end="}">
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">  154</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">backend_hosts</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_class" href="classneforce_1_1lock.html">lock&lt;mutex&gt;</a> lk(mutex_);</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> hosts;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; b: backends_) {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            hosts.<a class="code hl_function" href="classneforce_1_1vector.html#aaaf6ef9757003f129c44904ff01cf261">push_back</a>(b.host + <span class="stringliteral">&quot;:&quot;</span> + <a class="code hl_function" href="group___u_t_f_converts.html#gab37042647bf269d5f84844a00bc70fc4">to_string</a>(b.port.value()));</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        }</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <span class="keywordflow">return</span> hosts;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">  150</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">set_health_check_interval</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">  156</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">set_health_check_timeout</a>(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a83177beb0291d3f6c37f83fc5cda849d">  162</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;backend&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a83177beb0291d3f6c37f83fc5cda849d">acquire_backend</a>();</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a5c3282cc87e125ad0cac5cd66ce5df86">  168</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a5c3282cc87e125ad0cac5cd66ce5df86">release_backend</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;backend&gt;</a>&amp; <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#ae469c69e5ebaff3820cf003c4acd5142">  174</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#ae469c69e5ebaff3820cf003c4acd5142">mark_failure</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;backend&gt;</a>&amp; <a class="code hl_struct" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a>);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">  181</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">run_health_checks</a>();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a5c7e0198c148f1f9c70e5584ad0d9d20">  191</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a5c7e0198c148f1f9c70e5584ad0d9d20">execute_with_failover</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__method.html">http_method</a>&amp; method, <span class="keywordtype">size_t</span> max_attempts, <span class="keyword">const</span> failover_attempt_handler&amp; attempt,</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                               <span class="keywordtype">bool</span> retry_non_idempotent = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">  197</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">backend_hosts</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#aa6fb58b8858b3e472c5762cbcdd24107">  202</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#aa6fb58b8858b3e472c5762cbcdd24107">backend_count</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a82f6192320635204b6c5706df806dbbd">  207</a></span>    <a class="code hl_enumeration" href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a82f6192320635204b6c5706df806dbbd">lb_strategy</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a49ba581471c121430c2f4f36e97d55e6">  212</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a49ba581471c121430c2f4f36e97d55e6">healthy_count</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#ab2fdea40eb06585b8d3e44bdcb2da1af">  220</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#ab2fdea40eb06585b8d3e44bdcb2da1af">is_healthy</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; host, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>};</div>
 </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordtype">size_t</span> backend_count() const noexcept { <span class="keywordflow">return</span> backends_.<a class="code hl_function" href="classneforce_1_1vector.html#a3b6ecc9f87fa5acf62afbfa70b2d0365">size</a>(); }</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    lb_strategy strategy() const noexcept { <span class="keywordflow">return</span> strategy_; }</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1load__balancer.html#a49ba581471c121430c2f4f36e97d55e6">  169</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classneforce_1_1http_1_1load__balancer.html#a49ba581471c121430c2f4f36e97d55e6">healthy_count</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* select_round_robin();</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* select_least_connections();</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* select_weighted();</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <a class="code hl_struct" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a>* select_random();</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>};</div>
-</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">// TODO: Circuit breaker pattern — track failure rate per backend, auto-open circuit on threshold breach, half-open probing</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">// TODO: Service discovery integration — Consul / Eureka / Nacos / DNS-based backend registration and health sync</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">// TODO: Sticky sessions — session affinity based on cookie or client IP for stateful backends</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> <span class="comment">// HTTP</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>NEFORCE_END_HTTP__</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_LOAD_BALANCER_HPP__</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_HTTP_LOAD_BALANCER_HPP__</span></div>
 <div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a087f8555b19d08fb53a45247e3027633"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">neforce::http::load_balancer::set_max_failures</a></div><div class="ttdeci">void set_max_failures(size_t max)</div><div class="ttdoc">设置容忍的最大连续失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00123">load_balancer.hpp:123</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a128dbf648a9179c1ba098d60e92f777f"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a128dbf648a9179c1ba098d60e92f777f">neforce::http::load_balancer::release_backend</a></div><div class="ttdeci">static void release_backend(lb_backend *backend)</div><div class="ttdoc">释放后端节点（请求完成）</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a1766afd72980ba656956d86b41120c6f"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a1766afd72980ba656956d86b41120c6f">neforce::http::load_balancer::mark_failure</a></div><div class="ttdeci">void mark_failure(lb_backend *backend)</div><div class="ttdoc">标记后端请求失败</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a1947c0f76e6a767c2ecac70d4c0648b9"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">neforce::http::load_balancer::set_health_check_timeout</a></div><div class="ttdeci">void set_health_check_timeout(milliseconds ms)</div><div class="ttdoc">设置健康检查超时</div><div class="ttdef"><b>定义</b> <a href="#l00127">load_balancer.hpp:127</a></div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a42092ffeb25235b191de3aa846006765"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">neforce::http::load_balancer::backend_hosts</a></div><div class="ttdeci">vector&lt; string &gt; backend_hosts() const</div><div class="ttdoc">获取后端主机列表快照</div><div class="ttdef"><b>定义</b> <a href="#l00154">load_balancer.hpp:154</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a087f8555b19d08fb53a45247e3027633"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a087f8555b19d08fb53a45247e3027633">neforce::http::load_balancer::set_max_failures</a></div><div class="ttdeci">void set_max_failures(size_t max)</div><div class="ttdoc">设置容忍的最大连续失败次数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a159a56292fbc24e62fe2cffcb55f1b41"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41">neforce::http::load_balancer::strategy</a></div><div class="ttdeci">strategy</div><div class="ttdoc">负载均衡策略</div><div class="ttdef"><b>定义</b> <a href="#l00052">load_balancer.hpp:52</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428">neforce::http::load_balancer::strategy::round_robin</a></div><div class="ttdeci">@ round_robin</div><div class="ttdoc">轮询</div><div class="ttdef"><b>定义</b> <a href="#l00053">load_balancer.hpp:53</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a1947c0f76e6a767c2ecac70d4c0648b9"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a1947c0f76e6a767c2ecac70d4c0648b9">neforce::http::load_balancer::set_health_check_timeout</a></div><div class="ttdeci">void set_health_check_timeout(milliseconds ms)</div><div class="ttdoc">设置健康检查超时</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a247e7373ef94ba7f00d9e613767d0e66"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a247e7373ef94ba7f00d9e613767d0e66">neforce::http::load_balancer::set_strategy</a></div><div class="ttdeci">void set_strategy(strategy s)</div><div class="ttdoc">设置负载均衡策略</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a42092ffeb25235b191de3aa846006765"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a42092ffeb25235b191de3aa846006765">neforce::http::load_balancer::backend_hosts</a></div><div class="ttdeci">vector&lt; string &gt; backend_hosts() const</div><div class="ttdoc">获取后端主机列表快照</div></div>
 <div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a49ba581471c121430c2f4f36e97d55e6"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a49ba581471c121430c2f4f36e97d55e6">neforce::http::load_balancer::healthy_count</a></div><div class="ttdeci">size_t healthy_count() const</div><div class="ttdoc">获取健康节点数</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a982be71c581a329630e03a89990ee940"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a982be71c581a329630e03a89990ee940">neforce::http::load_balancer::select_backend</a></div><div class="ttdeci">lb_backend * select_backend()</div><div class="ttdoc">选择后端节点</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_aaa19c987dbef23ade884fc77a87474d6"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">neforce::http::load_balancer::run_health_checks</a></div><div class="ttdeci">void run_health_checks()</div><div class="ttdoc">运行健康检查（将所有标记为不健康但已恢复的节点恢复）</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_ac5f614d6766998d237351059cd1825ce"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">neforce::http::load_balancer::set_health_check_interval</a></div><div class="ttdeci">void set_health_check_interval(milliseconds ms)</div><div class="ttdoc">设置健康检查间隔</div><div class="ttdef"><b>定义</b> <a href="#l00125">load_balancer.hpp:125</a></div></div>
-<div class="ttc" id="aclassneforce_1_1lock_html"><div class="ttname"><a href="classneforce_1_1lock.html">neforce::lock</a></div><div class="ttdoc">锁管理器模板</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00191">mutex.hpp:191</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a5c3282cc87e125ad0cac5cd66ce5df86"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a5c3282cc87e125ad0cac5cd66ce5df86">neforce::http::load_balancer::release_backend</a></div><div class="ttdeci">static void release_backend(const shared_ptr&lt; backend &gt; &amp;backend) noexcept</div><div class="ttdoc">释放后端节点</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a5c7e0198c148f1f9c70e5584ad0d9d20"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a5c7e0198c148f1f9c70e5584ad0d9d20">neforce::http::load_balancer::execute_with_failover</a></div><div class="ttdeci">bool execute_with_failover(const http_method &amp;method, size_t max_attempts, const failover_attempt_handler &amp;attempt, bool retry_non_idempotent=false)</div><div class="ttdoc">带故障转移的请求执行辅助</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a65c7352787a1b66bf3834f7ada06ec46"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a65c7352787a1b66bf3834f7ada06ec46">neforce::http::load_balancer::set_health_check</a></div><div class="ttdeci">void set_health_check(health_check_handler handler)</div><div class="ttdoc">设置健康检查回调</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a82f6192320635204b6c5706df806dbbd"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a82f6192320635204b6c5706df806dbbd">neforce::http::load_balancer::lb_strategy</a></div><div class="ttdeci">strategy lb_strategy() const</div><div class="ttdoc">获取当前策略</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a83177beb0291d3f6c37f83fc5cda849d"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a83177beb0291d3f6c37f83fc5cda849d">neforce::http::load_balancer::acquire_backend</a></div><div class="ttdeci">shared_ptr&lt; backend &gt; acquire_backend()</div><div class="ttdoc">获取后端节点</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a86acb4a2be2957fd43a0d2f2bd20ff0e"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#a86acb4a2be2957fd43a0d2f2bd20ff0e">neforce::http::load_balancer::add_backend</a></div><div class="ttdeci">void add_backend(backend backend)</div><div class="ttdoc">添加后端节点</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_aa6fb58b8858b3e472c5762cbcdd24107"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#aa6fb58b8858b3e472c5762cbcdd24107">neforce::http::load_balancer::backend_count</a></div><div class="ttdeci">size_t backend_count() const</div><div class="ttdoc">获取后端数量</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_aaa19c987dbef23ade884fc77a87474d6"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#aaa19c987dbef23ade884fc77a87474d6">neforce::http::load_balancer::run_health_checks</a></div><div class="ttdeci">void run_health_checks()</div><div class="ttdoc">运行健康检查</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_ab2fdea40eb06585b8d3e44bdcb2da1af"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#ab2fdea40eb06585b8d3e44bdcb2da1af">neforce::http::load_balancer::is_healthy</a></div><div class="ttdeci">bool is_healthy(const string &amp;host, ports port) const</div><div class="ttdoc">查询指定后端是否健康</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_ac5f614d6766998d237351059cd1825ce"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#ac5f614d6766998d237351059cd1825ce">neforce::http::load_balancer::set_health_check_interval</a></div><div class="ttdeci">void set_health_check_interval(milliseconds ms)</div><div class="ttdoc">设置健康检查间隔</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_ae469c69e5ebaff3820cf003c4acd5142"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#ae469c69e5ebaff3820cf003c4acd5142">neforce::http::load_balancer::mark_failure</a></div><div class="ttdeci">void mark_failure(const shared_ptr&lt; backend &gt; &amp;backend)</div><div class="ttdoc">标记后端请求失败</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_af2020c273d71278baee061d43c7631cb"><div class="ttname"><a href="classneforce_1_1http_1_1load__balancer.html#af2020c273d71278baee061d43c7631cb">neforce::http::load_balancer::remove_backend</a></div><div class="ttdeci">void remove_backend(const string &amp;host, ports port)</div><div class="ttdoc">移除后端节点</div></div>
 <div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html_a3b6ecc9f87fa5acf62afbfa70b2d0365"><div class="ttname"><a href="classneforce_1_1vector.html#a3b6ecc9f87fa5acf62afbfa70b2d0365">neforce::vector::size</a></div><div class="ttdeci">constexpr size_type size() const noexcept</div><div class="ttdoc">获取当前元素数量</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00666">vector.hpp:666</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html_aaaf6ef9757003f129c44904ff01cf261"><div class="ttname"><a href="classneforce_1_1vector.html#aaaf6ef9757003f129c44904ff01cf261">neforce::vector::push_back</a></div><div class="ttdeci">constexpr void push_back(const T &amp;value)</div><div class="ttdoc">在末尾拷贝插入元素</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00887">vector.hpp:887</a></div></div>
-<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aduration_8hpp_html"><div class="ttname"><a href="duration_8hpp.html">duration.hpp</a></div><div class="ttdoc">持续时间类型</div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
 <div class="ttc" id="agroup___compare_algorithms_html_gacc7ec6cd2134fb437b992f481b7e5057"><div class="ttname"><a href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">neforce::max</a></div><div class="ttdeci">constexpr const T &amp; max(const T &amp;a, const T &amp;b, Compare comp) noexcept(noexcept(comp(a, b)))</div><div class="ttdoc">返回两个值中的较大者</div><div class="ttdef"><b>定义</b> <a href="algorithm_2compare_8hpp_source.html#l00133">algorithm/compare.hpp:133</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga5405672bf9962081e6fcd1448d4bce4a"><div class="ttname"><a href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">neforce::uint64_t</a></div><div class="ttdeci">unsigned long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00117">typeinfo/types.hpp:117</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00097">typeinfo/types.hpp:97</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
 <div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
-<div class="ttc" id="agroup___file_html_gga99194a9bdc017af4c8530be2975b4693a170e02e86972c2be8559884cc3c12254"><div class="ttname"><a href="group___file.html#gga99194a9bdc017af4c8530be2975b4693a170e02e86972c2be8559884cc3c12254">neforce::file_map_hint::RANDOM</a></div><div class="ttdeci">@ RANDOM</div><div class="ttdoc">随机访问模式</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00264">file_constants.hpp:264</a></div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_gaf6b6bb3dae52d6afe10be25d22c4c5ab"><div class="ttname"><a href="group___h_t_t_p.html#gaf6b6bb3dae52d6afe10be25d22c4c5ab">neforce::http::lb_strategy</a></div><div class="ttdeci">lb_strategy</div><div class="ttdoc">负载均衡策略</div><div class="ttdef"><b>定义</b> <a href="#l00028">load_balancer.hpp:28</a></div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71"><div class="ttname"><a href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71">neforce::http::lb_strategy::ROUND_ROBIN</a></div><div class="ttdeci">@ ROUND_ROBIN</div><div class="ttdoc">轮询</div><div class="ttdef"><b>定义</b> <a href="#l00029">load_balancer.hpp:29</a></div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600"><div class="ttname"><a href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">neforce::http::lb_strategy::LEAST_CONNECTIONS</a></div><div class="ttdeci">@ LEAST_CONNECTIONS</div><div class="ttdoc">最少连接</div><div class="ttdef"><b>定义</b> <a href="#l00030">load_balancer.hpp:30</a></div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c"><div class="ttname"><a href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c">neforce::http::lb_strategy::WEIGHTED</a></div><div class="ttdeci">@ WEIGHTED</div><div class="ttdoc">加权轮询</div><div class="ttdef"><b>定义</b> <a href="#l00031">load_balancer.hpp:31</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___u_t_f_converts_html_gab37042647bf269d5f84844a00bc70fc4"><div class="ttname"><a href="group___u_t_f_converts.html#gab37042647bf269d5f84844a00bc70fc4">neforce::to_string</a></div><div class="ttdeci">constexpr string to_string(const CharT &amp;c)</div><div class="ttdoc">将字符转换为普通字符串</div><div class="ttdef"><b>定义</b> <a href="icharacter_8hpp_source.html#l00115">icharacter.hpp:115</a></div></div>
+<div class="ttc" id="ahttp__constants_8hpp_html"><div class="ttname"><a href="http__constants_8hpp.html">http_constants.hpp</a></div><div class="ttdoc">HTTP协议常量定义</div></div>
 <div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
-<div class="ttc" id="apackages_8hpp_html"><div class="ttname"><a href="packages_8hpp.html">packages.hpp</a></div><div class="ttdoc">数值类型包装类</div></div>
 <div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
 <div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
-<div class="ttc" id="astructneforce_1_1http_1_1lb__backend_html"><div class="ttname"><a href="structneforce_1_1http_1_1lb__backend.html">neforce::http::lb_backend</a></div><div class="ttdoc">负载均衡后端节点</div><div class="ttdef"><b>定义</b> <a href="#l00039">load_balancer.hpp:39</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00124">ports.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__method_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__method.html">neforce::http::http_method</a></div><div class="ttdoc">HTTP方法定义</div><div class="ttdef"><b>定义</b> <a href="http__constants_8hpp_source.html#l00714">http_constants.hpp:714</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html">neforce::http::load_balancer::backend</a></div><div class="ttdoc">负载均衡后端节点</div><div class="ttdef"><b>定义</b> <a href="#l00063">load_balancer.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a05aec8fdd9b3d2a482f8f6f703dda168"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a05aec8fdd9b3d2a482f8f6f703dda168">neforce::http::load_balancer::backend::consecutive_failures</a></div><div class="ttdeci">atomic&lt; size_t &gt; consecutive_failures</div><div class="ttdoc">连续失败次数</div><div class="ttdef"><b>定义</b> <a href="#l00071">load_balancer.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a2c21f396bb707bd6f5dba014e6ed804f"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a2c21f396bb707bd6f5dba014e6ed804f">neforce::http::load_balancer::backend::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">后端端口</div><div class="ttdef"><b>定义</b> <a href="#l00065">load_balancer.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a3fd8e90d8c92804e84ec7b067b350e70"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a3fd8e90d8c92804e84ec7b067b350e70">neforce::http::load_balancer::backend::last_health_check</a></div><div class="ttdeci">atomic&lt; milliseconds &gt; last_health_check</div><div class="ttdoc">上次健康检查时间</div><div class="ttdef"><b>定义</b> <a href="#l00070">load_balancer.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a504c5872e75b576b7e1e20fa1d7d22bc"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a504c5872e75b576b7e1e20fa1d7d22bc">neforce::http::load_balancer::backend::healthy</a></div><div class="ttdeci">atomic&lt; bool &gt; healthy</div><div class="ttdoc">是否健康</div><div class="ttdef"><b>定义</b> <a href="#l00069">load_balancer.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a67ac938d7fa8e3e52e8184ee4848c98a"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a67ac938d7fa8e3e52e8184ee4848c98a">neforce::http::load_balancer::backend::host</a></div><div class="ttdeci">string host</div><div class="ttdoc">后端主机</div><div class="ttdef"><b>定义</b> <a href="#l00064">load_balancer.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_a93656d0cd3ae6c829d8d1104bab6f980"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#a93656d0cd3ae6c829d8d1104bab6f980">neforce::http::load_balancer::backend::active_connections</a></div><div class="ttdeci">atomic&lt; size_t &gt; active_connections</div><div class="ttdoc">当前活跃连接数</div><div class="ttdef"><b>定义</b> <a href="#l00068">load_balancer.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_aad4e37211a96aa41c6c4cbb7eec20313"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#aad4e37211a96aa41c6c4cbb7eec20313">neforce::http::load_balancer::backend::weight</a></div><div class="ttdeci">size_t weight</div><div class="ttdoc">加权轮询权重</div><div class="ttdef"><b>定义</b> <a href="#l00067">load_balancer.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1load__balancer_1_1backend_html_afac37dc0ab765d8f6607b5d440dfb921"><div class="ttname"><a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#afac37dc0ab765d8f6607b5d440dfb921">neforce::http::load_balancer::backend::scheme</a></div><div class="ttdeci">string scheme</div><div class="ttdoc">协议方案</div><div class="ttdef"><b>定义</b> <a href="#l00066">load_balancer.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -267,8 +287,8 @@ $(function(){initNavTree('load__balancer_8hpp_source.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="load__balancer_8hpp.html">load_balancer.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>proxy</b></li><li class="navelem"><a href="load__balancer_8hpp.html">load_balancer.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

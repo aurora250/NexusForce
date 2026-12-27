@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tui::component_base类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tui_1_1component__base.html','','classneforce_1_1tui_1_1component__base-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1component__base.html','','classneforce_1_1tui_1_1component__base-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,69 +121,93 @@ $(function(){initNavTree('classneforce_1_1tui_1_1component__base.html','','class
 <div class="dynheader">
 类 neforce::tui::component_base 继承关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1tui_1_1component__base__inherit__graph.svg" width="204" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1tui_1_1component__base__inherit__graph.svg" width="444" height="838"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
+<tr class="memitem:a9e470e8dfb4b42d81d6d6b33d4535c63" id="r_a9e470e8dfb4b42d81d6d6b33d4535c63"><td class="memItemLeft"><a id="a9e470e8dfb4b42d81d6d6b33d4535c63" name="a9e470e8dfb4b42d81d6d6b33d4535c63"></a>
+&#160;</td><td class="memItemRight"><b>component_base</b> ()</td></tr>
+<tr class="memdesc:a9e470e8dfb4b42d81d6d6b33d4535c63"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造组件基类 <br /></td></tr>
+<tr class="memitem:a851f4ee044d518e42f197f3696a533c2" id="r_a851f4ee044d518e42f197f3696a533c2"><td class="memItemLeft"><a id="a851f4ee044d518e42f197f3696a533c2" name="a851f4ee044d518e42f197f3696a533c2"></a>
+virtual&#160;</td><td class="memItemRight"><b>~component_base</b> ()</td></tr>
+<tr class="memdesc:a851f4ee044d518e42f197f3696a533c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构组件基类 <br /></td></tr>
+<tr class="memitem:a65b6e1b994be759757bdfebdd23d7203" id="r_a65b6e1b994be759757bdfebdd23d7203"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a65b6e1b994be759757bdfebdd23d7203">preview_key</a> (const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a65b6e1b994be759757bdfebdd23d7203"><td class="mdescLeft">&#160;</td><td class="mdescRight">全局按键预览  <br /></td></tr>
 <tr class="memitem:a2041f66a3c35966be31037e991abd5fb" id="r_a2041f66a3c35966be31037e991abd5fb"><td class="memItemLeft">virtual <a class="el" href="classneforce_1_1tui_1_1element.html">element</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2041f66a3c35966be31037e991abd5fb">render</a> ()=0</td></tr>
 <tr class="memdesc:a2041f66a3c35966be31037e991abd5fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明式渲染  <br /></td></tr>
 <tr class="memitem:a0b25da364ce75e255497611c8cf02f92" id="r_a0b25da364ce75e255497611c8cf02f92"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a0b25da364ce75e255497611c8cf02f92">on_key</a> (const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;e)</td></tr>
 <tr class="memdesc:a0b25da364ce75e255497611c8cf02f92"><td class="mdescLeft">&#160;</td><td class="mdescRight">键盘事件处理  <br /></td></tr>
 <tr class="memitem:af4bfaddd53a497fb4e64367c01eecb63" id="r_af4bfaddd53a497fb4e64367c01eecb63"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#af4bfaddd53a497fb4e64367c01eecb63">on_mouse</a> (const <a class="el" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a> &amp;e)</td></tr>
 <tr class="memdesc:af4bfaddd53a497fb4e64367c01eecb63"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标事件处理  <br /></td></tr>
-<tr class="memitem:a82ce416c23877065fa4c353f76c8b935" id="r_a82ce416c23877065fa4c353f76c8b935"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a82ce416c23877065fa4c353f76c8b935">on_mouse_leave</a> ()</td></tr>
-<tr class="memdesc:a82ce416c23877065fa4c353f76c8b935"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标离开回调  <br /></td></tr>
+<tr class="memitem:aa62ac613bfa44b34760d7fef8542aef6" id="r_aa62ac613bfa44b34760d7fef8542aef6"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aa62ac613bfa44b34760d7fef8542aef6">on_focus</a> (bool focused)</td></tr>
+<tr class="memdesc:aa62ac613bfa44b34760d7fef8542aef6"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端焦点变化回调  <br /></td></tr>
+<tr class="memitem:a82ce416c23877065fa4c353f76c8b935" id="r_a82ce416c23877065fa4c353f76c8b935"><td class="memItemLeft"><a id="a82ce416c23877065fa4c353f76c8b935" name="a82ce416c23877065fa4c353f76c8b935"></a>
+virtual void&#160;</td><td class="memItemRight"><b>on_mouse_leave</b> ()</td></tr>
+<tr class="memdesc:a82ce416c23877065fa4c353f76c8b935"><td class="mdescLeft">&#160;</td><td class="mdescRight">鼠标离开回调 <br /></td></tr>
+<tr class="memitem:a610871551300448ac072a410c6e4948e" id="r_a610871551300448ac072a410c6e4948e"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a610871551300448ac072a410c6e4948e">on_paste</a> (const <a class="el" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a> &amp;e)</td></tr>
+<tr class="memdesc:a610871551300448ac072a410c6e4948e"><td class="mdescLeft">&#160;</td><td class="mdescRight">粘贴事件处理  <br /></td></tr>
 <tr class="memitem:a44b29970061a6bb03ce1b0146fb16826" id="r_a44b29970061a6bb03ce1b0146fb16826"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a44b29970061a6bb03ce1b0146fb16826">set_pass_through</a> (bool v) noexcept</td></tr>
 <tr class="memdesc:a44b29970061a6bb03ce1b0146fb16826"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置事件穿透  <br /></td></tr>
 <tr class="memitem:a296c0a23e06b886a60e78af7ea3aaf35" id="r_a296c0a23e06b886a60e78af7ea3aaf35"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a296c0a23e06b886a60e78af7ea3aaf35">pass_through</a> () const noexcept</td></tr>
 <tr class="memdesc:a296c0a23e06b886a60e78af7ea3aaf35"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用事件穿透  <br /></td></tr>
 <tr class="memitem:a5a41bc0181e5ad936a1390c1ff2ffd03" id="r_a5a41bc0181e5ad936a1390c1ff2ffd03"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5a41bc0181e5ad936a1390c1ff2ffd03">has_focus</a> () const noexcept</td></tr>
-<tr class="memdesc:a5a41bc0181e5ad936a1390c1ff2ffd03"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否持有 Reconciler 键盘焦点  <br /></td></tr>
+<tr class="memdesc:a5a41bc0181e5ad936a1390c1ff2ffd03"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否持有键盘焦点  <br /></td></tr>
 <tr class="memitem:ad7e2f2c27c22aea35c6c57d8e5456588" id="r_ad7e2f2c27c22aea35c6c57d8e5456588"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad7e2f2c27c22aea35c6c57d8e5456588">set_has_focus</a> (bool v) noexcept</td></tr>
-<tr class="memdesc:ad7e2f2c27c22aea35c6c57d8e5456588"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 Reconciler 焦点状态（由 Reconciler 调用）  <br /></td></tr>
-<tr class="memitem:a81fa01cfe5b19e0b72b99393e4bd147c" id="r_a81fa01cfe5b19e0b72b99393e4bd147c"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a81fa01cfe5b19e0b72b99393e4bd147c">on_animation</a> (<a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> delta)</td></tr>
-<tr class="memdesc:a81fa01cfe5b19e0b72b99393e4bd147c"><td class="mdescLeft">&#160;</td><td class="mdescRight">动画帧回调  <br /></td></tr>
+<tr class="memdesc:ad7e2f2c27c22aea35c6c57d8e5456588"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置焦点状态  <br /></td></tr>
+<tr class="memitem:ac36b54c79f4daebed59b48cdf12cbe78" id="r_ac36b54c79f4daebed59b48cdf12cbe78"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ac36b54c79f4daebed59b48cdf12cbe78">on_animation</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> delta)</td></tr>
+<tr class="memdesc:ac36b54c79f4daebed59b48cdf12cbe78"><td class="mdescLeft">&#160;</td><td class="mdescRight">动画帧回调  <br /></td></tr>
+<tr class="memitem:a2b26bc07bb0370bb9228d6f7c9becd17" id="r_a2b26bc07bb0370bb9228d6f7c9becd17"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a2b26bc07bb0370bb9228d6f7c9becd17">on_terminal_resize</a> (int width, int height)</td></tr>
+<tr class="memdesc:a2b26bc07bb0370bb9228d6f7c9becd17"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端尺寸变化回调  <br /></td></tr>
 <tr class="memitem:a736db56c7d8740e70b2be1d8bfef8636" id="r_a736db56c7d8740e70b2be1d8bfef8636"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a736db56c7d8740e70b2be1d8bfef8636">setup</a> ()</td></tr>
 <tr class="memdesc:a736db56c7d8740e70b2be1d8bfef8636"><td class="mdescLeft">&#160;</td><td class="mdescRight">挂载回调  <br /></td></tr>
 <tr class="memitem:ae75c976b0eec61ec50ae985cc8656aff" id="r_ae75c976b0eec61ec50ae985cc8656aff"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ae75c976b0eec61ec50ae985cc8656aff">cleanup</a> () noexcept</td></tr>
 <tr class="memdesc:ae75c976b0eec61ec50ae985cc8656aff"><td class="mdescLeft">&#160;</td><td class="mdescRight">卸载回调  <br /></td></tr>
 <tr class="memitem:af5053f5d794fbe69c00b543050ab1130" id="r_af5053f5d794fbe69c00b543050ab1130"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#af5053f5d794fbe69c00b543050ab1130">should_update</a> ()</td></tr>
 <tr class="memdesc:af5053f5d794fbe69c00b543050ab1130"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否需要更新  <br /></td></tr>
-<tr class="memitem:ac948e4367be25aa197105e4972760922" id="r_ac948e4367be25aa197105e4972760922"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac948e4367be25aa197105e4972760922">parent</a> () const noexcept</td></tr>
+<tr class="memitem:ac948e4367be25aa197105e4972760922" id="r_ac948e4367be25aa197105e4972760922"><td class="memItemLeft"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac948e4367be25aa197105e4972760922">parent</a> () const noexcept</td></tr>
 <tr class="memdesc:ac948e4367be25aa197105e4972760922"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取父组件  <br /></td></tr>
-<tr class="memitem:ac00c6d3259dceb08c4dc4e6aaa0a1ef0" id="r_ac00c6d3259dceb08c4dc4e6aaa0a1ef0"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac00c6d3259dceb08c4dc4e6aaa0a1ef0">child_count</a> () const noexcept</td></tr>
+<tr class="memitem:ac00c6d3259dceb08c4dc4e6aaa0a1ef0" id="r_ac00c6d3259dceb08c4dc4e6aaa0a1ef0"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac00c6d3259dceb08c4dc4e6aaa0a1ef0">child_count</a> () const noexcept</td></tr>
 <tr class="memdesc:ac00c6d3259dceb08c4dc4e6aaa0a1ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取子组件数量  <br /></td></tr>
-<tr class="memitem:ac2d0059d4d48b0522fd7c1ffde7b9b66" id="r_ac2d0059d4d48b0522fd7c1ffde7b9b66"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac2d0059d4d48b0522fd7c1ffde7b9b66">child_at</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> i) const noexcept</td></tr>
+<tr class="memitem:ac2d0059d4d48b0522fd7c1ffde7b9b66" id="r_ac2d0059d4d48b0522fd7c1ffde7b9b66"><td class="memItemLeft"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ac2d0059d4d48b0522fd7c1ffde7b9b66">child_at</a> (size_t i) const noexcept</td></tr>
 <tr class="memdesc:ac2d0059d4d48b0522fd7c1ffde7b9b66"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取指定索引的子组件  <br /></td></tr>
 <tr class="memitem:a5342dbc7ef88ce2d6de50086b0e5db6f" id="r_a5342dbc7ef88ce2d6de50086b0e5db6f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5342dbc7ef88ce2d6de50086b0e5db6f">index</a> () const noexcept</td></tr>
 <tr class="memdesc:a5342dbc7ef88ce2d6de50086b0e5db6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取自身在父组件中的索引  <br /></td></tr>
-<tr class="memitem:a0226d7a0b3784f2cbff7e6ec8f87e4fe" id="r_a0226d7a0b3784f2cbff7e6ec8f87e4fe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0226d7a0b3784f2cbff7e6ec8f87e4fe">add_child</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt; child)</td></tr>
+<tr class="memitem:a0226d7a0b3784f2cbff7e6ec8f87e4fe" id="r_a0226d7a0b3784f2cbff7e6ec8f87e4fe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0226d7a0b3784f2cbff7e6ec8f87e4fe">add_child</a> (<a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; child)</td></tr>
 <tr class="memdesc:a0226d7a0b3784f2cbff7e6ec8f87e4fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册子组件  <br /></td></tr>
-<tr class="memitem:aa99564aa3133a592d13e3e7751b229c7" id="r_aa99564aa3133a592d13e3e7751b229c7"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa99564aa3133a592d13e3e7751b229c7">remove_child</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *child)</td></tr>
+<tr class="memitem:aa99564aa3133a592d13e3e7751b229c7" id="r_aa99564aa3133a592d13e3e7751b229c7"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa99564aa3133a592d13e3e7751b229c7">remove_child</a> (<a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *child)</td></tr>
 <tr class="memdesc:aa99564aa3133a592d13e3e7751b229c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除子组件  <br /></td></tr>
-<tr class="memitem:acca399f5c1e6fe6c3135db87b8ae71c2" id="r_acca399f5c1e6fe6c3135db87b8ae71c2"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acca399f5c1e6fe6c3135db87b8ae71c2">detach</a> ()</td></tr>
+<tr class="memitem:acca399f5c1e6fe6c3135db87b8ae71c2" id="r_acca399f5c1e6fe6c3135db87b8ae71c2"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acca399f5c1e6fe6c3135db87b8ae71c2">detach</a> ()</td></tr>
 <tr class="memdesc:acca399f5c1e6fe6c3135db87b8ae71c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">从父组件中脱离自身  <br /></td></tr>
+<tr class="memitem:ac6e84e0b79b30f50932633755a11d421" id="r_ac6e84e0b79b30f50932633755a11d421"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac6e84e0b79b30f50932633755a11d421">release_tree</a> () noexcept</td></tr>
+<tr class="memdesc:ac6e84e0b79b30f50932633755a11d421"><td class="mdescLeft">&#160;</td><td class="mdescRight">递归释放整棵子树的资源  <br /></td></tr>
 <tr class="memitem:acc6779e6eb699d9287b3ab1d2275e289" id="r_acc6779e6eb699d9287b3ab1d2275e289"><td class="memItemLeft"><a id="acc6779e6eb699d9287b3ab1d2275e289" name="acc6779e6eb699d9287b3ab1d2275e289"></a>
 void&#160;</td><td class="memItemRight"><b>detach_all_children</b> ()</td></tr>
 <tr class="memdesc:acc6779e6eb699d9287b3ab1d2275e289"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除所有子组件 <br /></td></tr>
 <tr class="memitem:a80de146cd35df1c867722d78eb0fae4d" id="r_a80de146cd35df1c867722d78eb0fae4d"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a80de146cd35df1c867722d78eb0fae4d">focusable</a> () const</td></tr>
 <tr class="memdesc:a80de146cd35df1c867722d78eb0fae4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否可获取焦点  <br /></td></tr>
-<tr class="memitem:a1417df6a96170278ccae50d47c86db57" id="r_a1417df6a96170278ccae50d47c86db57"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a1417df6a96170278ccae50d47c86db57">active_child</a> () noexcept</td></tr>
+<tr class="memitem:a1417df6a96170278ccae50d47c86db57" id="r_a1417df6a96170278ccae50d47c86db57"><td class="memItemLeft"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a1417df6a96170278ccae50d47c86db57">active_child</a> () noexcept</td></tr>
 <tr class="memdesc:a1417df6a96170278ccae50d47c86db57"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前激活的子组件  <br /></td></tr>
-<tr class="memitem:a40dd5704371529d5a3080807b2ff927d" id="r_a40dd5704371529d5a3080807b2ff927d"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a40dd5704371529d5a3080807b2ff927d">active_child</a> () const noexcept</td></tr>
+<tr class="memitem:a40dd5704371529d5a3080807b2ff927d" id="r_a40dd5704371529d5a3080807b2ff927d"><td class="memItemLeft">const <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a40dd5704371529d5a3080807b2ff927d">active_child</a> () const noexcept</td></tr>
 <tr class="memdesc:a40dd5704371529d5a3080807b2ff927d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前激活的子组件  <br /></td></tr>
-<tr class="memitem:a1fc6ce924b5303ac76813806c1da6760" id="r_a1fc6ce924b5303ac76813806c1da6760"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1fc6ce924b5303ac76813806c1da6760">set_active_child</a> (<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *child) noexcept</td></tr>
+<tr class="memitem:a1fc6ce924b5303ac76813806c1da6760" id="r_a1fc6ce924b5303ac76813806c1da6760"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1fc6ce924b5303ac76813806c1da6760">set_active_child</a> (<a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *child) noexcept</td></tr>
 <tr class="memdesc:a1fc6ce924b5303ac76813806c1da6760"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置激活的子组件  <br /></td></tr>
-<tr class="memitem:a31855b9fb899bf783ed3d12f17a53940" id="r_a31855b9fb899bf783ed3d12f17a53940"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a31855b9fb899bf783ed3d12f17a53940">active</a> () const noexcept</td></tr>
-<tr class="memdesc:a31855b9fb899bf783ed3d12f17a53940"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否处于激活状态  <br /></td></tr>
+<tr class="memitem:ab646ef05fdc1339b1321401522792921" id="r_ab646ef05fdc1339b1321401522792921"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#ab646ef05fdc1339b1321401522792921">active</a> () const noexcept</td></tr>
+<tr class="memdesc:ab646ef05fdc1339b1321401522792921"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否处于激活状态  <br /></td></tr>
 <tr class="memitem:a963e0c1e213b62414651c6b3c3b3fc88" id="r_a963e0c1e213b62414651c6b3c3b3fc88"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a963e0c1e213b62414651c6b3c3b3fc88">focused</a> () const noexcept</td></tr>
 <tr class="memdesc:a963e0c1e213b62414651c6b3c3b3fc88"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否拥有焦点  <br /></td></tr>
+<tr class="memitem:aa853e8e724e187f9efb8de0dfaad0017" id="r_aa853e8e724e187f9efb8de0dfaad0017"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa853e8e724e187f9efb8de0dfaad0017">structure_dirty</a> () const noexcept</td></tr>
+<tr class="memdesc:aa853e8e724e187f9efb8de0dfaad0017"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件树结构是否发生变化  <br /></td></tr>
+<tr class="memitem:ac7365dcb649e13b9c73fb383038ec946" id="r_ac7365dcb649e13b9c73fb383038ec946"><td class="memItemLeft"><a id="ac7365dcb649e13b9c73fb383038ec946" name="ac7365dcb649e13b9c73fb383038ec946"></a>
+void&#160;</td><td class="memItemRight"><b>clear_structure_dirty</b> () noexcept</td></tr>
+<tr class="memdesc:ac7365dcb649e13b9c73fb383038ec946"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除结构变化标记 <br /></td></tr>
 <tr class="memitem:a22adbe654da678fcea385b372d3bcd97" id="r_a22adbe654da678fcea385b372d3bcd97"><td class="memItemLeft"><a id="a22adbe654da678fcea385b372d3bcd97" name="a22adbe654da678fcea385b372d3bcd97"></a>
 virtual void&#160;</td><td class="memItemRight"><b>take_focus</b> ()</td></tr>
 <tr class="memdesc:a22adbe654da678fcea385b372d3bcd97"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求焦点 <br /></td></tr>
 <tr class="memitem:a8768fd357a3ebc8e3a113fa6168be502" id="r_a8768fd357a3ebc8e3a113fa6168be502"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8768fd357a3ebc8e3a113fa6168be502">schedule_render</a> ()</td></tr>
 <tr class="memdesc:a8768fd357a3ebc8e3a113fa6168be502"><td class="mdescLeft">&#160;</td><td class="mdescRight">调度重渲染  <br /></td></tr>
+<tr class="memitem:a8bc04bcf2ab0b29df8325ab013a4d0f9" id="r_a8bc04bcf2ab0b29df8325ab013a4d0f9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8bc04bcf2ab0b29df8325ab013a4d0f9">request_focus</a> ()</td></tr>
+<tr class="memdesc:a8bc04bcf2ab0b29df8325ab013a4d0f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求框架焦点  <br /></td></tr>
 <tr class="memitem:a5e0cd2ed9e7c1ccb0a7360476f66f39a" id="r_a5e0cd2ed9e7c1ccb0a7360476f66f39a"><td class="memTemplParams" colspan="2">template&lt;typename Ctx&gt; </td></tr>
 <tr class="memitem:a5e0cd2ed9e7c1ccb0a7360476f66f39a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5e0cd2ed9e7c1ccb0a7360476f66f39a">provide_context</a> (Ctx value)</td></tr>
 <tr class="memdesc:a5e0cd2ed9e7c1ccb0a7360476f66f39a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置上下文值  <br /></td></tr>
@@ -170,37 +215,49 @@ virtual void&#160;</td><td class="memItemRight"><b>take_focus</b> ()</td></tr>
 <tr class="memitem:abb6caddef954ff9b2998cd9562a85490 template"><td class="memItemLeft">const Ctx &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abb6caddef954ff9b2998cd9562a85490">context</a> () const</td></tr>
 <tr class="memdesc:abb6caddef954ff9b2998cd9562a85490"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取上下文值  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected 成员函数</h2></td></tr>
+<tr class="memitem:a5130decca8dcde9e602f036f7aad9705" id="r_a5130decca8dcde9e602f036f7aad9705"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a5130decca8dcde9e602f036f7aad9705 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1state.html">state</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5130decca8dcde9e602f036f7aad9705">create_state</a> (T initial)</td></tr>
+<tr class="memdesc:a5130decca8dcde9e602f036f7aad9705"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建响应式状态变量  <br /></td></tr>
+<tr class="memitem:aa5c199482ce7ceb82a636bfe3eb4b4da" id="r_aa5c199482ce7ceb82a636bfe3eb4b4da"><td class="memItemLeft"><a id="aa5c199482ce7ceb82a636bfe3eb4b4da" name="aa5c199482ce7ceb82a636bfe3eb4b4da"></a>
+void&#160;</td><td class="memItemRight"><b>mark_structure_dirty</b> () noexcept</td></tr>
+<tr class="memdesc:aa5c199482ce7ceb82a636bfe3eb4b4da"><td class="mdescLeft">&#160;</td><td class="mdescRight">向上传播结构变化标记 <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
 <tr class="memitem:a2ad426ec8797c7ab855840eda6991ae3" id="r_a2ad426ec8797c7ab855840eda6991ae3"><td class="memItemLeft"><a id="a2ad426ec8797c7ab855840eda6991ae3" name="a2ad426ec8797c7ab855840eda6991ae3"></a>
-<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><b>parent_</b> = nullptr</td></tr>
+<a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><b>parent_</b></td></tr>
 <tr class="memdesc:a2ad426ec8797c7ab855840eda6991ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">父组件指针 <br /></td></tr>
 <tr class="memitem:a80aebfa7eef650cacfe5d0e61af1a9f1" id="r_a80aebfa7eef650cacfe5d0e61af1a9f1"><td class="memItemLeft"><a id="a80aebfa7eef650cacfe5d0e61af1a9f1" name="a80aebfa7eef650cacfe5d0e61af1a9f1"></a>
-<a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *&#160;</td><td class="memItemRight"><b>active_child_</b> = nullptr</td></tr>
+<a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *&#160;</td><td class="memItemRight"><b>active_child_</b></td></tr>
 <tr class="memdesc:a80aebfa7eef650cacfe5d0e61af1a9f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前激活的子组件 <br /></td></tr>
 <tr class="memitem:a876201a2059b279844047e8944bb5a61" id="r_a876201a2059b279844047e8944bb5a61"><td class="memItemLeft"><a id="a876201a2059b279844047e8944bb5a61" name="a876201a2059b279844047e8944bb5a61"></a>
-bool&#160;</td><td class="memItemRight"><b>has_focus_</b> = false</td></tr>
+bool&#160;</td><td class="memItemRight"><b>has_focus_</b></td></tr>
 <tr class="memdesc:a876201a2059b279844047e8944bb5a61"><td class="mdescLeft">&#160;</td><td class="mdescRight">reconciler 焦点状态 <br /></td></tr>
 <tr class="memitem:a676128402c69a9488e3f52193d70534d" id="r_a676128402c69a9488e3f52193d70534d"><td class="memItemLeft"><a id="a676128402c69a9488e3f52193d70534d" name="a676128402c69a9488e3f52193d70534d"></a>
-bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
+bool&#160;</td><td class="memItemRight"><b>pass_through_</b></td></tr>
 <tr class="memdesc:a676128402c69a9488e3f52193d70534d"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件穿透标志 <br /></td></tr>
-<tr class="memitem:a08878b052b4c79a6ac0e12b2dfb23230" id="r_a08878b052b4c79a6ac0e12b2dfb23230"><td class="memItemLeft"><a id="a08878b052b4c79a6ac0e12b2dfb23230" name="a08878b052b4c79a6ac0e12b2dfb23230"></a>
-<a class="el" href="classneforce_1_1strand.html">strand</a> *&#160;</td><td class="memItemRight"><b>strand_</b> = nullptr</td></tr>
-<tr class="memdesc:a08878b052b4c79a6ac0e12b2dfb23230"><td class="mdescLeft">&#160;</td><td class="mdescRight">串行执行器 <br /></td></tr>
-<tr class="memitem:aa810dd5d278dc8c9a1e2cb152dd87372" id="r_aa810dd5d278dc8c9a1e2cb152dd87372"><td class="memItemLeft"><a id="aa810dd5d278dc8c9a1e2cb152dd87372" name="aa810dd5d278dc8c9a1e2cb152dd87372"></a>
-<a class="el" href="classneforce_1_1io__context.html">io_context</a> *&#160;</td><td class="memItemRight"><b>ctx_</b> = nullptr</td></tr>
-<tr class="memdesc:aa810dd5d278dc8c9a1e2cb152dd87372"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件循环上下文 <br /></td></tr>
+<tr class="memitem:acbf4317178149d1214fbd19469b39b00" id="r_acbf4317178149d1214fbd19469b39b00"><td class="memItemLeft"><a id="acbf4317178149d1214fbd19469b39b00" name="acbf4317178149d1214fbd19469b39b00"></a>
+bool&#160;</td><td class="memItemRight"><b>structure_dirty_</b></td></tr>
+<tr class="memdesc:acbf4317178149d1214fbd19469b39b00"><td class="mdescLeft">&#160;</td><td class="mdescRight">组件树结构变化标记 <br /></td></tr>
+<tr class="memitem:a9f4c7ef9a571aac6b839e10b6e06e4b6" id="r_a9f4c7ef9a571aac6b839e10b6e06e4b6"><td class="memItemLeft"><a id="a9f4c7ef9a571aac6b839e10b6e06e4b6" name="a9f4c7ef9a571aac6b839e10b6e06e4b6"></a>
+<a class="el" href="classneforce_1_1serial__executor.html">serial_executor</a> *&#160;</td><td class="memItemRight"><b>strand_</b></td></tr>
+<tr class="memdesc:a9f4c7ef9a571aac6b839e10b6e06e4b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">串行执行器 <br /></td></tr>
+<tr class="memitem:a96d95b962c53d9bb856012ac6eae133c" id="r_a96d95b962c53d9bb856012ac6eae133c"><td class="memItemLeft"><a id="a96d95b962c53d9bb856012ac6eae133c" name="a96d95b962c53d9bb856012ac6eae133c"></a>
+<a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><b>ctx_</b></td></tr>
+<tr class="memdesc:a96d95b962c53d9bb856012ac6eae133c"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件循环上下文 <br /></td></tr>
 <tr class="memitem:aefbcc973f77793bd823ec79c300dc5df" id="r_aefbcc973f77793bd823ec79c300dc5df"><td class="memItemLeft"><a id="aefbcc973f77793bd823ec79c300dc5df" name="aefbcc973f77793bd823ec79c300dc5df"></a>
-<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>children_</b></td></tr>
+<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>children_</b></td></tr>
 <tr class="memdesc:aefbcc973f77793bd823ec79c300dc5df"><td class="mdescLeft">&#160;</td><td class="mdescRight">子组件列表 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>组件基类 </p>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00036">36</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00038">38</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a31855b9fb899bf783ed3d12f17a53940" name="a31855b9fb899bf783ed3d12f17a53940"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31855b9fb899bf783ed3d12f17a53940">&#9670;&#160;</a></span>active()</h2>
+<a id="ab646ef05fdc1339b1321401522792921" name="ab646ef05fdc1339b1321401522792921"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab646ef05fdc1339b1321401522792921">&#9670;&#160;</a></span>active()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -209,7 +266,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool neforce::tui::component_base::active </td>
+          <td class="memname">virtual bool neforce::tui::component_base::active </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -217,7 +274,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -225,11 +282,13 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>是否处于激活状态 </p>
 <dl class="section return"><dt>返回</dt><dd>是否活跃 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00251">251</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a572ebe91a9cffae905936ac6944ab173">neforce::tui::components::status_indicator_view</a> 重载.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00324">324</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00257">focused()</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00445">parent_</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00332">focused()</a>.</p>
 
 </div>
 </div>
@@ -243,7 +302,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> * neforce::tui::component_base::active_child </td>
+          <td class="memname">const <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> * neforce::tui::component_base::active_child </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -259,9 +318,9 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>获取当前激活的子组件 </p>
 <dl class="section return"><dt>返回</dt><dd>激活的子组件指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00239">239</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00312">312</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00321">active_child_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00446">active_child_</a> , 以及 <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a>.</p>
 
 </div>
 </div>
@@ -275,7 +334,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> * neforce::tui::component_base::active_child </td>
+          <td class="memname"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> * neforce::tui::component_base::active_child </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -291,9 +350,9 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>获取当前激活的子组件 </p>
 <dl class="section return"><dt>返回</dt><dd>激活的子组件指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00233">233</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00306">306</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00321">active_child_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00446">active_child_</a> , 以及 <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a>.</p>
 
 </div>
 </div>
@@ -309,7 +368,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
         <tr>
           <td class="memname">void neforce::tui::component_base::add_child </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -323,15 +382,15 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>注册子组件 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">child</td><td>子组件指针</td></tr>
+    <tr><td class="paramname">child</td><td>子组件指针 </td></tr>
   </table>
   </dd>
 </dl>
-<p>父组件接管子组件生命周期。注册后子组件将参与焦点链遍历和生命周期管理。 </p>
+<dl class="section note"><dt>注解</dt><dd>注册会使焦点链失效，下一帧渲染时自动重建 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00175">175</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00222">222</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00326">children_</a>, <a class="el" href="component_8hpp_source.html#l00325">ctx_</a>, <a class="el" href="unique__ptr_8hpp_source.html#l00320">neforce::unique_ptr&lt; T, Deleter &gt;::get()</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00324">strand_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00446">active_child_</a>, <a class="el" href="component_8hpp_source.html#l00452">children_</a>, <a class="el" href="component_8hpp_source.html#l00451">ctx_</a>, <a class="el" href="unique__ptr_8hpp_source.html#l00322">neforce::unique_ptr&lt; T, Deleter &gt;::get()</a>, <a class="el" href="component_8hpp_source.html#l00439">mark_structure_dirty()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00450">strand_</a>.</p>
 
 </div>
 </div>
@@ -345,9 +404,9 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> * neforce::tui::component_base::child_at </td>
+          <td class="memname"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> * neforce::tui::component_base::child_at </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -367,9 +426,9 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>子组件指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00151">151</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00199">199</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00326">children_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00452">children_</a> , 以及 <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a>.</p>
 
 </div>
 </div>
@@ -383,7 +442,7 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::tui::component_base::child_count </td>
+          <td class="memname">size_t neforce::tui::component_base::child_count </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -399,9 +458,9 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>获取子组件数量 </p>
 <dl class="section return"><dt>返回</dt><dd>子组件数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00144">144</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00192">192</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00326">children_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00452">children_</a>.</p>
 
 </div>
 </div>
@@ -431,9 +490,11 @@ bool&#160;</td><td class="memItemRight"><b>pass_through_</b> = false</td></tr>
 <p>卸载回调 </p>
 <p>在组件被移除前调用。在此断开连接、释放资源。 </p>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00123">123</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#aa449299100fba3fc617d1a9f1aeb5bbe">neforce::tui::components::tool_runner</a> 重载.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00190">remove_child()</a>.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00174">174</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00278">release_tree()</a>.</p>
 
 </div>
 </div>
@@ -471,7 +532,55 @@ template&lt;typename Ctx&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>上下文常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00305">305</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00404">404</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5130decca8dcde9e602f036f7aad9705" name="a5130decca8dcde9e602f036f7aad9705"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5130decca8dcde9e602f036f7aad9705">&#9670;&#160;</a></span>create_state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1state.html">state</a>&lt; T &gt; &amp; neforce::tui::component_base::create_state </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>initial</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>创建响应式状态变量 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>值类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initial</td><td>初始值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>状态变量引用</dd></dl>
+<p>状态变量生命周期绑定到组件。</p>
+<dl class="section note"><dt>注解</dt><dd>必须在构造函数或 <a class="el" href="#a736db56c7d8740e70b2be1d8bfef8636" title="挂载回调">setup()</a> 中调用，禁止在 <a class="el" href="#a2041f66a3c35966be31037e991abd5fb" title="声明式渲染">render()</a> 中动态创建。 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00430">430</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -485,7 +594,7 @@ template&lt;typename Ctx&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt; neforce::tui::component_base::detach </td>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; neforce::tui::component_base::detach </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -501,9 +610,9 @@ template&lt;typename Ctx&gt; </div>
 <p>从父组件中脱离自身 </p>
 <dl class="section return"><dt>返回</dt><dd>自身指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00207">207</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00267">267</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00445">parent_</a>.</p>
 
 </div>
 </div>
@@ -533,7 +642,9 @@ template&lt;typename Ctx&gt; </div>
 <p>是否可获取焦点 </p>
 <dl class="section return"><dt>返回</dt><dd>true 表示该组件可接收键盘事件 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00227">227</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#aa67eb4950ff66f7364954229af6e95c9">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae21ca22e3c5ff36d2c4d5f2dc89884db">neforce::tui::components::approve_prompt_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1composer.html#a83cecab0c5df28fbda0b305a762d5038">neforce::tui::components::composer</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#aae8ad57df6b1a1000d766965ebd4c7ed">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1output__block.html#ab5c8fdc86107de7a3fc3840c6b78c1d6">neforce::tui::components::output_block</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1select__list__view.html#a10a93d48619b65c093224d63d2163841">neforce::tui::components::select_list_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#a2cad81ad1c18d9e1f7d6a6fc0310575f">neforce::tui::components::text_area_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__card.html#adda6b9c856d5f0d72a99cc74a4e14fb5">neforce::tui::components::tool_card</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#a55bd0d65c3ce6a8fb1d7c54481ade244">neforce::tui::components::tool_runner</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#aab7ea806ca7058ac42c0cd8d7063673f">neforce::tui::components::virtual_list_view</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00300">300</a> 行定义.</p>
 
 </div>
 </div>
@@ -563,9 +674,11 @@ template&lt;typename Ctx&gt; </div>
 <p>是否拥有焦点 </p>
 <dl class="section return"><dt>返回</dt><dd>是否已聚焦 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00257">257</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00332">332</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00251">active()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00324">active()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00445">parent_</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00100">on_focus()</a>.</p>
 
 </div>
 </div>
@@ -592,12 +705,12 @@ template&lt;typename Ctx&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>是否持有 Reconciler 键盘焦点 </p>
+<p>是否持有键盘焦点 </p>
 <dl class="section return"><dt>返回</dt><dd>是否聚焦 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00097">97</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00137">137</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00322">has_focus_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00447">has_focus_</a>.</p>
 
 </div>
 </div>
@@ -627,14 +740,16 @@ template&lt;typename Ctx&gt; </div>
 <p>获取自身在父组件中的索引 </p>
 <dl class="section return"><dt>返回</dt><dd>索引，无父组件返回 -1 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00157">157</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00205">205</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00445">parent_</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#afe80988283e553367ec53a32a67bff05">neforce::tui::components::virtual_list_view::measured_height()</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a5c5d663bdb5c322884813bd3e8d32c71">neforce::tui::components::virtual_list_view::scroll_to_item()</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#abae7e317d936ab06aa67ef418221ff92">neforce::tui::chart_component::select()</a>.</p>
 
 </div>
 </div>
-<a id="a81fa01cfe5b19e0b72b99393e4bd147c" name="a81fa01cfe5b19e0b72b99393e4bd147c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81fa01cfe5b19e0b72b99393e4bd147c">&#9670;&#160;</a></span>on_animation()</h2>
+<a id="ac36b54c79f4daebed59b48cdf12cbe78" name="ac36b54c79f4daebed59b48cdf12cbe78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac36b54c79f4daebed59b48cdf12cbe78">&#9670;&#160;</a></span>on_animation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -645,7 +760,7 @@ template&lt;typename Ctx&gt; </div>
         <tr>
           <td class="memname">virtual void neforce::tui::component_base::on_animation </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>delta</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>delta</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -664,7 +779,46 @@ template&lt;typename Ctx&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00109">109</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#aab7e351e4f7ad66a7b82d29070da684c">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#a9ff269422eaeb3f372a589a9d95c9b04">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a94e3bbbd5b095cce04bcd7781243eed3">neforce::tui::components::status_indicator_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a34cd16ae228e4556208580188bb5cb9f">neforce::tui::components::streaming_text_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__card.html#ad6dd81d146a565121c820b5abb2df351">neforce::tui::components::tool_card</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#a1636557c920c060ef06c4917caaa805a">neforce::tui::components::tool_runner</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00149">149</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa62ac613bfa44b34760d7fef8542aef6" name="aa62ac613bfa44b34760d7fef8542aef6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62ac613bfa44b34760d7fef8542aef6">&#9670;&#160;</a></span>on_focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void neforce::tui::component_base::on_focus </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>focused</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>终端焦点变化回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">focused</td><td>获得焦点为 true </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00100">100</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00332">focused()</a>.</p>
 
 </div>
 </div>
@@ -700,7 +854,9 @@ template&lt;typename Ctx&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>true 表示事件已消费，false 继续向父组件传递 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00056">56</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#ac56855254a86e5d29fa31ec3518bb98a">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#af925b9b0a6b75eb83877bdc16146936c">neforce::tui::components::approve_prompt_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1composer.html#a24415fd92f72b98967860ce8669e5d4b">neforce::tui::components::composer</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#a350cf09a72c671b9ebdbf20b827ea2cf">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1output__block.html#aaa2510a6cdd7c3f348581e8ed424d618">neforce::tui::components::output_block</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1select__list__view.html#a67f447668546ba488380d8ec96a35ef0">neforce::tui::components::select_list_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#a11fc6771473487693e28907b47e01a3a">neforce::tui::components::text_area_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__card.html#a4e5de959293f016b4fac0a2b9f0caddd">neforce::tui::components::tool_card</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#a1c3529dbb091c62aacf6e177be9d7c5b">neforce::tui::components::tool_runner</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a4758bab072247560318e07248625e1f7">neforce::tui::components::virtual_list_view</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00081">81</a> 行定义.</p>
 
 </div>
 </div>
@@ -736,12 +892,14 @@ template&lt;typename Ctx&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>true 表示事件已消费 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00066">66</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#a501a84fbc3b533818fb3ed782945f326">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#aaa917febb4d6c7b637bec62b84a58e64">neforce::tui::components::approve_prompt_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#ab93d9641a652b635bed15d5a55806a95">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1output__block.html#ade1175f1aa414207cc9bbd16fadaa065">neforce::tui::components::output_block</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#ae0bc9286fc857257e4fe8fc0b3e6a033">neforce::tui::components::text_area_view</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#a659b304668a4f30736e4ff622fd08bbd">neforce::tui::components::tool_runner</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00091">91</a> 行定义.</p>
 
 </div>
 </div>
-<a id="a82ce416c23877065fa4c353f76c8b935" name="a82ce416c23877065fa4c353f76c8b935"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82ce416c23877065fa4c353f76c8b935">&#9670;&#160;</a></span>on_mouse_leave()</h2>
+<a id="a610871551300448ac072a410c6e4948e" name="a610871551300448ac072a410c6e4948e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a610871551300448ac072a410c6e4948e">&#9670;&#160;</a></span>on_paste()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -750,9 +908,9 @@ template&lt;typename Ctx&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void neforce::tui::component_base::on_mouse_leave </td>
+          <td class="memname">virtual bool neforce::tui::component_base::on_paste </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -763,10 +921,60 @@ template&lt;typename Ctx&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>鼠标离开回调 </p>
-<p>当鼠标从前一帧的当前组件移动到其他组件时，Reconciler 调用此方法。 </p>
+<p>粘贴事件处理 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>粘贴事件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>true 表示事件已消费 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>未消费时事件按 <a class="el" href="#a296c0a23e06b886a60e78af7ea3aaf35" title="是否启用事件穿透">pass_through()</a> 规则继续向上冒泡。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00076">76</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1components_1_1composer.html#a71cafd2d55f7ab547808d87448f361e7">neforce::tui::components::composer</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#a1cf70dd1f5007d188dcf4dde8ae8e605">neforce::tui::components::text_area_view</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00113">113</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2b26bc07bb0370bb9228d6f7c9becd17" name="a2b26bc07bb0370bb9228d6f7c9becd17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b26bc07bb0370bb9228d6f7c9becd17">&#9670;&#160;</a></span>on_terminal_resize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void neforce::tui::component_base::on_terminal_resize </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>终端尺寸变化回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>列数 </td></tr>
+    <tr><td class="paramname">height</td><td>行数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>在每次 <span class="tt"><a class="el" href="#a2041f66a3c35966be31037e991abd5fb" title="声明式渲染">render()</a></span> 之前调用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00157">157</a> 行定义.</p>
 
 </div>
 </div>
@@ -780,7 +988,7 @@ template&lt;typename Ctx&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> * neforce::tui::component_base::parent </td>
+          <td class="memname"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> * neforce::tui::component_base::parent </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -796,9 +1004,9 @@ template&lt;typename Ctx&gt; </div>
 <p>获取父组件 </p>
 <dl class="section return"><dt>返回</dt><dd>父组件指针，根组件返回 nullptr </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00138">138</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00186">186</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00445">parent_</a>.</p>
 
 </div>
 </div>
@@ -828,9 +1036,45 @@ template&lt;typename Ctx&gt; </div>
 <p>是否启用事件穿透 </p>
 <dl class="section return"><dt>返回</dt><dd>是否穿透 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00091">91</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00131">131</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00323">pass_through_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00448">pass_through_</a>.</p>
+
+</div>
+</div>
+<a id="a65b6e1b994be759757bdfebdd23d7203" name="a65b6e1b994be759757bdfebdd23d7203"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65b6e1b994be759757bdfebdd23d7203">&#9670;&#160;</a></span>preview_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool neforce::tui::component_base::preview_key </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1tui_1_1key__event.html">key_event</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>全局按键预览 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>键盘事件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>true 表示事件已被消费 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00060">60</a> 行定义.</p>
 
 </div>
 </div>
@@ -873,9 +1117,43 @@ template&lt;typename Ctx&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00295">295</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00394">394</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shared__ptr_8hpp_source.html#l00849">neforce::make_shared()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="ac6e84e0b79b30f50932633755a11d421" name="ac6e84e0b79b30f50932633755a11d421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e84e0b79b30f50932633755a11d421">&#9670;&#160;</a></span>release_tree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::component_base::release_tree </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>递归释放整棵子树的资源 </p>
+<dl class="section note"><dt>注解</dt><dd>释放后组件树仍保有结构，但不应再发起新的异步操作 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00278">278</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00452">children_</a> , 以及 <a class="el" href="component_8hpp_source.html#l00174">cleanup()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00246">remove_child()</a>.</p>
 
 </div>
 </div>
@@ -889,9 +1167,9 @@ template&lt;typename Ctx&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> &gt; neforce::tui::component_base::remove_child </td>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> &gt; neforce::tui::component_base::remove_child </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -910,12 +1188,13 @@ template&lt;typename Ctx&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>子组件指针，调用者接管其生命周期 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>移除会使焦点链失效，下一帧渲染时自动重建 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00190">190</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00246">246</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00326">children_</a>, <a class="el" href="component_8hpp_source.html#l00123">cleanup()</a>, <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="component_8hpp_source.html#l00320">parent_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00446">active_child_</a>, <a class="el" href="component_8hpp_source.html#l00452">children_</a>, <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a>, <a class="el" href="component_8hpp_source.html#l00439">mark_structure_dirty()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>, <a class="el" href="component_8hpp_source.html#l00445">parent_</a> , 以及 <a class="el" href="component_8hpp_source.html#l00278">release_tree()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00217">detach_all_children()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="component_8hpp_source.html#l00290">detach_all_children()</a>.</p>
 
 </div>
 </div>
@@ -947,6 +1226,40 @@ template&lt;typename Ctx&gt; </div>
 <p>Reconciler 每次 flush 时调用此方法获取最新 UI 描述。 实现必须是纯函数——仅构建 element 树，禁止终端 I/O。</p>
 <dl class="section note"><dt>注解</dt><dd>禁止在 <a class="el" href="#a2041f66a3c35966be31037e991abd5fb" title="声明式渲染">render()</a> 中修改 State。 </dd></dl>
 
+<p>在 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#a852b79c77c93f4e5fab427fb3b7e24e7">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a8ff3e028b6be739172cafa35d9709654">neforce::tui::components::approve_prompt_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1composer.html#ae52a820870376cbe98f70aea4daac1a3">neforce::tui::components::composer</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#a61688a564319866c63ffff3b379d00cd">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1output__block.html#a19d5758b022bf5c5621961ac59962718">neforce::tui::components::output_block</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1select__list__view.html#a32730ebbb51bf028afd5cebc7c7ae8ed">neforce::tui::components::select_list_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1status__indicator__view.html#a1b498638b5339863ab7a85621d068bbd">neforce::tui::components::status_indicator_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a6ef3c164d4b3b4d3e2f199636a4b6b1b">neforce::tui::components::streaming_text_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#a1171b3d85895e5175904594d57c81c97">neforce::tui::components::text_area_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__card.html#a23b1bbe9d1b945afa8b8ebc0d1bdfd52">neforce::tui::components::tool_card</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#acd09365154a72a6fba8fc45c5f77a7de">neforce::tui::components::tool_runner</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#a1903a5eb5b59268cbaebbbb3b4d9dba7">neforce::tui::components::virtual_list_view</a> 内被实现.</p>
+
+</div>
+</div>
+<a id="a8bc04bcf2ab0b29df8325ab013a4d0f9" name="a8bc04bcf2ab0b29df8325ab013a4d0f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bc04bcf2ab0b29df8325ab013a4d0f9">&#9670;&#160;</a></span>request_focus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::component_base::request_focus </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>请求框架焦点 </p>
+<p>组件主动把焦点转给自己；未挂载时回退到 <a class="el" href="#a22adbe654da678fcea385b372d3bcd97" title="请求焦点">take_focus()</a>。 </p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00380">380</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00356">take_focus()</a>.</p>
+
 </div>
 </div>
 <a id="a8768fd357a3ebc8e3a113fa6168be502" name="a8768fd357a3ebc8e3a113fa6168be502"></a>
@@ -975,7 +1288,7 @@ template&lt;typename Ctx&gt; </div>
 <p>调度重渲染 </p>
 <p>由 <a class="el" href="classneforce_1_1tui_1_1state.html" title="响应式状态变量">state&lt;T&gt;</a> 在写入时调用，通知 reconciler。 </p>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00283">283</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00369">369</a> 行定义.</p>
 
 </div>
 </div>
@@ -991,7 +1304,7 @@ template&lt;typename Ctx&gt; </div>
         <tr>
           <td class="memname">void neforce::tui::component_base::set_active_child </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1tui_1_1component__base.html">component_base</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> *</td>          <td class="paramname"><span class="paramname"><em>child</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1010,9 +1323,9 @@ template&lt;typename Ctx&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00245">245</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00318">318</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00321">active_child_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00446">active_child_</a> , 以及 <a class="el" href="#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base()</a>.</p>
 
 </div>
 </div>
@@ -1039,7 +1352,7 @@ template&lt;typename Ctx&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>设置 Reconciler 焦点状态（由 Reconciler 调用） </p>
+<p>设置焦点状态 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>是否聚焦 </td></tr>
@@ -1047,9 +1360,9 @@ template&lt;typename Ctx&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00103">103</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00143">143</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00322">has_focus_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00447">has_focus_</a>.</p>
 
 </div>
 </div>
@@ -1085,9 +1398,9 @@ template&lt;typename Ctx&gt; </div>
 </dl>
 <p>当设为 true 时，聚焦组件未消费的键盘事件会继续向父组件传递； 默认为 false，未消费的事件将被丢弃。 </p>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00085">85</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00125">125</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00323">pass_through_</a>.</p>
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00448">pass_through_</a>.</p>
 
 </div>
 </div>
@@ -1117,7 +1430,9 @@ template&lt;typename Ctx&gt; </div>
 <p>挂载回调 </p>
 <p>在首次 <a class="el" href="#a2041f66a3c35966be31037e991abd5fb" title="声明式渲染">render()</a> 之前调用。在此连接 signal、订阅事件、启动异步操作。 </p>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00116">116</a> 行定义.</p>
+<p>被 <a class="el" href="classneforce_1_1tui_1_1chart__component.html#a5ff8190656885863c287b47e88ac8f2c">neforce::tui::chart_component</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1composer.html#a9738f70db8b201e9a61406fc91766e78">neforce::tui::components::composer</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1log__view.html#a18c501d995bf8fd87cdec736eac13585">neforce::tui::components::log_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1output__block.html#aac22123c2d365d8772fa98b1ffd6013c">neforce::tui::components::output_block</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1select__list__view.html#a86ac4b46fa97e28d105096fee8be1aca">neforce::tui::components::select_list_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1streaming__text__view.html#a37f96f5b921e3d2af61eb6c5a6f02741">neforce::tui::components::streaming_text_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1text__area__view.html#a0ad424422bc4f8bf610a6adf43c85192">neforce::tui::components::text_area_view</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__card.html#aa2d7fa6c20031ad4b37efa0ec02f739d">neforce::tui::components::tool_card</a>, <a class="el" href="classneforce_1_1tui_1_1components_1_1tool__runner.html#a97d4c86113b339206c088debb9d3d7da">neforce::tui::components::tool_runner</a> , 以及 <a class="el" href="classneforce_1_1tui_1_1components_1_1virtual__list__view.html#ade1b68fffb8cb7cdebc02fd94179cdde">neforce::tui::components::virtual_list_view</a> 重载.</p>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00167">167</a> 行定义.</p>
 
 </div>
 </div>
@@ -1145,10 +1460,41 @@ template&lt;typename Ctx&gt; </div>
 </div><div class="memdoc">
 
 <p>是否需要更新 </p>
-<dl class="section return"><dt>返回</dt><dd>true 表示需要重新 render，false 跳过本次渲染</dd></dl>
-<p>性能优化钩子。reconciler 在每次 flush 前检查此方法， 返回 false 则复用上次的 element 树。 </p>
+<dl class="section return"><dt>返回</dt><dd>true 表示需要重新 render </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00132">132</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00180">180</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa853e8e724e187f9efb8de0dfaad0017" name="aa853e8e724e187f9efb8de0dfaad0017"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa853e8e724e187f9efb8de0dfaad0017">&#9670;&#160;</a></span>structure_dirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::component_base::structure_dirty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>组件树结构是否发生变化 </p>
+<dl class="section return"><dt>返回</dt><dd>true 表示子树增删过组件，焦点链需要重建 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="component_8hpp_source.html">component.hpp</a> 第 <a class="el" href="component_8hpp_source.html#l00346">346</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="component_8hpp_source.html#l00449">structure_dirty_</a>.</p>
 
 </div>
 </div>
@@ -1169,7 +1515,7 @@ template&lt;typename Ctx&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1component__base.html">component_base</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

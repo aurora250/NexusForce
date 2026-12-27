@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: x509_store.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('x509__store_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">x509_store.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>信任库与证书链校验  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="crl_8hpp_source.html">NeForce/core/crypto/crl.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ocsp_8hpp_source.html">NeForce/core/crypto/ocsp.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="x509_8hpp_source.html">NeForce/core/crypto/x509.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="path_8hpp_source.html">NeForce/core/file/path.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+x509_store.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="x509__store_8hpp__incl.svg" width="3243" height="1579"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="x509__store_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Ax509_5Fverify_5Fresult" id="r_neforce_3A_3Ax509_5Fverify_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1x509__verify__result.html">neforce::x509_verify_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">校验结果  <a href="structneforce_1_1x509__verify__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ax509_5Fload_5Fstatistics" id="r_neforce_3A_3Ax509_5Fload_5Fstatistics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1x509__load__statistics.html">neforce::x509_load_statistics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">信任库加载统计与容错信息  <a href="structneforce_1_1x509__load__statistics.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ax509_5Fstore" id="r_neforce_3A_3Ax509_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1x509__store.html">neforce::x509_store</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">可信 CA 集合、distrust 列表与链校验器  <a href="classneforce_1_1x509__store.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gaf9f2371782c1ff81a7c32214a78be6af" id="r_gaf9f2371782c1ff81a7c32214a78be6af"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">neforce::x509_verify_error</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa444bcb3a3fcf8389296c49467f27e1d6">x509_verify_error::ok</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac4bfb2a0bab0e91bc7dcfbe3bbec246e">x509_verify_error::expired</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad9cdd348e137bf6c5e54ddc0a5b0e905">x509_verify_error::not_yet_valid</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa5d30690aa3a3a96052013566cf93cbd8">x509_verify_error::untrusted_root</a>
+, <br />
+&#160;&#160;<a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afadbfa03ea5df0b8979551ed84f97018e9">x509_verify_error::bad_signature</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa946d24a7fc79831e09e279d8af2f25de">x509_verify_error::invalid_chain</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afab5cd6b545a328c9d5acbdb8188da8e63">x509_verify_error::hostname_mismatch</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa14336aa41d0b74c0621ef06741aba8ad">x509_verify_error::missing_basic_constraints</a>
+, <br />
+&#160;&#160;<a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afa80b785d265b6419ab99251d8f4340a1d">x509_verify_error::revoked</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afac90744a2574574a0e042cad9369cbc07">x509_verify_error::unsupported_algorithm</a>
+, <a class="el" href="group___crypto.html#ggaf9f2371782c1ff81a7c32214a78be6afad093d07d64c4b9f2e10adaf0bff4a3d0">x509_verify_error::distrusted</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:gaf9f2371782c1ff81a7c32214a78be6af"><td class="mdescLeft">&#160;</td><td class="mdescRight">证书链校验结果  <a href="group___crypto.html#gaf9f2371782c1ff81a7c32214a78be6af">更多...</a><br /></td></tr>
+<tr class="memitem:gae374ae8fe4ed217e18885cad4d22daf4" id="r_gae374ae8fe4ed217e18885cad4d22daf4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">neforce::x509_revocation_mode</a> : uint8_t { <a class="el" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a3dee47055a8ae1742bdd650ddb7437f0">x509_revocation_mode::best_effort</a>
+, <a class="el" href="group___crypto.html#ggae374ae8fe4ed217e18885cad4d22daf4a2133fd717402a7966ee88d06f9e0b792">x509_revocation_mode::strict</a>
+ }</td></tr>
+<tr class="memdesc:gae374ae8fe4ed217e18885cad4d22daf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">吊销信息不可用时的处理策略  <a href="group___crypto.html#gae374ae8fe4ed217e18885cad4d22daf4">更多...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>信任库与证书链校验 </p>
+
+<p class="definition">在文件 <a class="el" href="x509__store_8hpp_source.html">x509_store.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>crypto</b></li><li class="navelem"><a href="x509__store_8hpp.html">x509_store.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

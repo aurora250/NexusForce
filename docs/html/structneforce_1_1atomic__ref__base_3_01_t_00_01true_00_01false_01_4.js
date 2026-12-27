@@ -2,7 +2,7 @@ var structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4 =
 [
     [ "difference_type", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a5b82bc8311825a1d3b6183ea9bb0696a", null ],
     [ "value_type", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a1d68bbc1593d62103b05af26849ee498", null ],
-    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#adef70d3a3926998f8ed81a2dd9c61a9e", null ],
+    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#aacebe8ca2744cea50a58a0b1f939bf1f", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#aace6173c44f8b252f760e9fc2378d65e", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a2a3ad69057fccf7ce7cd68bf3399d286", null ],
     [ "compare_exchange_weak", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#ad634965a3de2c8112999281e08e9be20", null ],
@@ -13,7 +13,6 @@ var structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4 =
     [ "fetch_or", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#af34d55e4a51cf83132d1fc3e7da62780", null ],
     [ "fetch_sub", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#ae85721af43f734aa7b4e91eecc0ec804", null ],
     [ "fetch_xor", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a421b15bfeca98f53986a003d96ccd624", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a19514ae7e890a009d5866a0c6bcaefe6", null ],
     [ "load", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#ae3dafaf0a9bdd4417ae3c767625d7716", null ],
     [ "notify_all", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#af94c4e7df09c44a1a62e51c15a22de3e", null ],
     [ "notify_one", "structneforce_1_1atomic__ref__base_3_01_t_00_01true_00_01false_01_4.html#a9fd0d7b1f571dd24702c501dcc108d4b", null ],

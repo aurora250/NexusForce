@@ -1,11 +1,19 @@
 var searchData=
 [
-  ['gb_0',['GB',['../classneforce_1_1byte__size.html#a25d02db1654463f2fc271250112ef0bca79cba1185463850dedba31f172f1dc5b',1,'neforce::byte_size']]],
-  ['general_1',['GENERAL',['../group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087ab61773b9b3968a9988d765d728985862',1,'neforce']]],
-  ['generic_2',['GENERIC',['../group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8ac942dc2a9f958acddc67e11472d3ca0b',1,'neforce']]],
-  ['global_3',['global',['../classneforce_1_1dynamic__library.html#a4dca10d9b5f63dacfd0193a7d2bdf3d4a9c70933aff6b2a6d08c687a6cbb6b765',1,'neforce::dynamic_library']]],
-  ['goaway_4',['GOAWAY',['../group___h_t_t_p.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a21c426cbdb92c2439053c570eb511c30',1,'neforce::http']]],
-  ['going_5faway_5',['GOING_AWAY',['../group___web_socket.html#ggabf74590dcea32a891e0afcc69f6edccfaa6e1cb42459297295699e44752d45c14',1,'neforce::http']]],
-  ['gridbox_6',['gridbox',['../classneforce_1_1tui_1_1element.html#a8b48d9af775337c0a2b1ff24f82b9242a695c8ad88359bae9ccfa9053c2f122cb',1,'neforce::tui::element']]],
-  ['gzip_7',['gzip',['../group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a749cadba7b2ed8d4a2aaa91a9cb1896c',1,'neforce']]]
+  ['gateway_5ftimeout_0',['gateway_timeout',['../http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56eaa96a18d998411ddbef3e3734de136504',1,'neforce::http']]],
+  ['gb_1',['GB',['../classneforce_1_1byte__size.html#a25d02db1654463f2fc271250112ef0bca79cba1185463850dedba31f172f1dc5b',1,'neforce::byte_size']]],
+  ['general_2',['general',['../group___format.html#gga507a04b1fc3e8d6738bfa4a3b8e11087a958153f1b8b96ec4c4eb2147429105d9',1,'neforce']]],
+  ['general_5fprotocol_5ferror_3',['general_protocol_error',['../group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea14b3f1aa3ae3d5a467072da8d5c2736d',1,'neforce::http']]],
+  ['general_5fstring_4',['general_string',['../group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa1c8f36433e84611fadeedf8247439c1e',1,'neforce']]],
+  ['generalized_5ftime_5',['generalized_time',['../group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa9bb29d757d22d808d0da3b5af33d8bb3',1,'neforce']]],
+  ['generic_6',['generic',['../group___s_q_l.html#ggabf0d47e12afb120420fa3924bbbe2ff8a3d517f8924ac7fd03699a29d97dc52d9',1,'neforce']]],
+  ['global_7',['global',['../group___t_u_i.html#gga3acecba6c72d28887a90c7946dde3c57a9c70933aff6b2a6d08c687a6cbb6b765',1,'neforce::tui']]],
+  ['goaway_8',['goaway',['../group___h_t_t_p2.html#ggac11d9ecd1a39eb6d5a1988be691ec0d6a5e6fcb9c648d799cd888502c85db4b84',1,'goawayneforce::http'],['../group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea5e6fcb9c648d799cd888502c85db4b84',1,'goawayneforce::http']]],
+  ['goaway_5ffatal_9',['goaway_fatal',['../group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a80c4f7dafc94d1caeb1e3278800c19f1',1,'neforce::http']]],
+  ['goaway_5fretryable_10',['goaway_retryable',['../group___h_t_t_p2.html#ggaa6557819c6ad5297be7948739943c163a8d2c1a7355410b50d6c539db18a7ef6c',1,'neforce::http']]],
+  ['gone_11',['gone',['../http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56ea50c1f58be7f5e47e0f53d64c094783c2',1,'neforce::http']]],
+  ['good_12',['good',['../group___crypto.html#ggacc010fbd1a51fc14b46d1202a70a4828a755f85c2723bb39381c7379a604160d8',1,'neforce']]],
+  ['graphic_5fstring_13',['graphic_string',['../group___crypto.html#gga9a526b611e00b4fed372cf23285e7e2aa7dfaeb5aca70af82de2007fe1cf8f083',1,'neforce']]],
+  ['gridbox_14',['gridbox',['../classneforce_1_1tui_1_1element.html#a8b48d9af775337c0a2b1ff24f82b9242a695c8ad88359bae9ccfa9053c2f122cb',1,'neforce::tui::element']]],
+  ['gzip_15',['gzip',['../group___compression.html#gga1de2655b7d87272a330ca4f143da4f32a749cadba7b2ed8d4a2aaa91a9cb1896c',1,'gzipneforce'],['../group__g_r_p_c.html#ggaf47818c717c6781014bf8e31002f86c1a749cadba7b2ed8d4a2aaa91a9cb1896c',1,'gzipneforce::http']]]
 ];

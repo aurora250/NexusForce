@@ -504,6 +504,17 @@ template <typename, typename = void>
 NEFORCE_INLINE17 constexpr bool __is_iterator_with_cate_v = false;
 template <typename Iterator>
 NEFORCE_INLINE17 constexpr bool __is_iterator_with_cate_v<Iterator, void_t<iter_category_t<Iterator>>> = true;
+template <typename Iterator, typename = void>
+NEFORCE_INLINE17 constexpr bool __is_cot_iter_v = false;
+template <typename Iterator>
+NEFORCE_INLINE17 constexpr bool
+        __is_cot_iter_v<Iterator, void_t<decltype(*_NEFORCE declval<Iterator&>()), iter_value_t<Iterator>>> =
+#ifdef NEFORCE_STANDARD_20
+                random_access_iterator<Iterator> &&
+#endif // NEFORCE_STANDARD_20
+                is_lvalue_reference_v<decltype(*_NEFORCE declval<Iterator&>())> &&
+                is_same_v<remove_cv_t<Iterator>, Iterator> && is_pod_v<iter_value_t<Iterator>> &&
+                is_convertible_v<iter_category_t<Iterator>, contiguous_iterator_tag>;
 NEFORCE_END_INNER__
 /// @endcond
 
@@ -627,12 +638,7 @@ NEFORCE_INLINE17 constexpr bool is_ranges_cot_iter_v =
  * @brief 检查是否为连续迭代器
  */
 template <typename Iterator>
-NEFORCE_INLINE17 constexpr bool is_cot_iter_v =
-#ifdef NEFORCE_STANDARD_20
-        random_access_iterator<Iterator> &&
-#endif // NEFORCE_STANDARD_20
-        is_lvalue_reference_v<decltype(*_NEFORCE declval<Iterator&>())> && is_same_v<remove_cv_t<Iterator>, Iterator> &&
-        is_pod_v<iter_value_t<Iterator>> && is_ranges_cot_iter_v<Iterator>;
+NEFORCE_INLINE17 constexpr bool is_cot_iter_v = inner::__is_cot_iter_v<Iterator>;
 
 /** @} */ // IteratorChecks
 

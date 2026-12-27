@@ -51,7 +51,6 @@ namespace {
     using inner::make_extension;
     using inner::preferred_signature_code;
     using inner::random_fill;
-    using inner::steady_milliseconds;
 
     bool supported_dtls13_suite(const tls_cipher_suite suite) noexcept {
         return suite == tls_cipher_suite::tls_aes_128_gcm_sha256 || suite == tls_cipher_suite::tls_aes_256_gcm_sha384;
@@ -207,8 +206,45 @@ namespace {
         return key;
     }
 
+    constexpr size_t early_replay_limit = 4096;
+
+    // Expiry mirrors tls_session::expires() on the system clock so an entry is never dropped
+    // while the cached ticket is still resumable;
+    // insertion order uses the steady clock only to choose eviction victims without depending on wall-clock adjustments.
+    struct early_replay_entry {
+        steady_clock::time_point recorded;
+        system_clock::time_point expires;
+    };
+
     mutex early_replay_mutex;
-    flat_unordered_map<string, int64_t> early_replay_used;
+    flat_unordered_map<string, early_replay_entry> early_replay_used;
+
+    // The replay table is process-wide and guarded by early_replay_mutex.
+    // Entries expire at the same instant the cached session stops being resumable,
+    // and the table is capped so an attacker cannot grow it without bound.
+    void purge_expired_early_replay_locked(const system_clock::time_point now) {
+        auto iter = early_replay_used.begin();
+        while (iter != early_replay_used.end()) {
+            if (iter->second.expires <= now) {
+                iter = early_replay_used.erase(iter);
+            } else {
+                ++iter;
+            }
+        }
+    }
+
+    void evict_oldest_early_replay_locked() {
+        if (early_replay_used.empty()) {
+            return;
+        }
+        auto oldest = early_replay_used.begin();
+        for (auto iter = early_replay_used.begin(); iter != early_replay_used.end(); ++iter) {
+            if (iter->second.recorded < oldest->second.recorded) {
+                oldest = iter;
+            }
+        }
+        early_replay_used.erase(oldest);
+    }
 
     byte_vector message_hash_transcript(const tls_hash hash, const byte_vector& transcript) {
         const byte_vector digest = tls_hash_digest(hash, transcript.view());
@@ -224,11 +260,11 @@ namespace {
 } // namespace
 
 
-ssl_context::dtls13_connection::dtls13_connection(shared_ptr<tls_context_config> config, const int fd) :
+ssl_context::dtls13_connection::dtls13_connection(shared_ptr<tls_context_config> config, const native_fd_type fd) :
 config_(move(config)),
 fd_(fd) {}
 
-void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config, const int fd) {
+void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config, const native_fd_type fd) {
     config_ = move(config);
     fd_ = fd;
     is_server_ = false;
@@ -285,8 +321,8 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     flight_timed_ = false;
     awaiting_response_ = false;
     retransmit_count_ = 0;
-    flight_deadline_ms_ = 0;
-    last_resend_ms_ = 0;
+    flight_deadline_ = 0;
+    last_resend_ = 0;
     close_notify_received_ = false;
     close_notify_sent_ = false;
     hrr_sent_ = false;
@@ -307,8 +343,8 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
 
 void ssl_context::dtls13_connection::set_sni_hostname(const string& hostname) { sni_hostname_ = hostname; }
 
-void ssl_context::dtls13_connection::set_retransmit_timeout(const unsigned int milliseconds) {
-    retransmit_initial_ms_ = milliseconds == 0 ? 1 : milliseconds;
+void ssl_context::dtls13_connection::set_retransmit_timeout(const milliseconds ms) {
+    retransmit_initial_ = ms.count() == 0 ? 1 : ms;
 }
 
 void ssl_context::dtls13_connection::set_max_retransmissions(const size_t count) { max_retransmissions_ = count; }
@@ -317,17 +353,15 @@ void ssl_context::dtls13_connection::set_fragment_size(const size_t size) {
     fragment_size_ = size == 0 ? 1024 : (size > 16000 ? 16000 : size);
 }
 
-void ssl_context::dtls13_connection::set_handshake_timeout(const unsigned int milliseconds) {
-    handshake_timeout_ms_ = milliseconds == 0 ? 1 : milliseconds;
+void ssl_context::dtls13_connection::set_handshake_timeout(const milliseconds ms) {
+    handshake_timeout_ = ms.count() == 0 ? 1 : ms;
 }
 
-void ssl_context::dtls13_connection::set_early_data_age_tolerance(const int64_t milliseconds) {
-    early_data_age_tolerance_ms_ = milliseconds;
+void ssl_context::dtls13_connection::set_early_data_age_tolerance(const milliseconds ms) {
+    early_data_age_tolerance_ = ms;
 }
 
-void ssl_context::dtls13_connection::set_early_data_age_offset(const int64_t milliseconds) {
-    early_data_age_offset_ms_ = milliseconds;
-}
+void ssl_context::dtls13_connection::set_early_data_age_offset(const milliseconds ms) { early_data_age_offset_ = ms; }
 
 bool ssl_context::dtls13_connection::fail(const char* message) {
     if (last_error_.empty()) {
@@ -438,19 +472,19 @@ bool ssl_context::dtls13_connection::send_datagram(const byte_vector& datagram, 
     return true;
 }
 
-int ssl_context::dtls13_connection::wait_datagram(byte_vector& datagram, const unsigned int timeout_ms) {
-    const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
+int ssl_context::dtls13_connection::wait_datagram(byte_vector& datagram, const milliseconds timeout) {
+    const milliseconds deadline = steady_clock::now_milliseconds() + timeout;
     while (true) {
-        const int64_t remaining = deadline - steady_milliseconds();
-        if (remaining <= 0) {
+        const milliseconds remaining = deadline - steady_clock::now_milliseconds();
+        if (remaining.count() <= 0) {
             return 0;
         }
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(fd_, &read_set);
         ::timeval timeout{};
-        timeout.tv_sec = static_cast<long>(remaining / 1000);
-        timeout.tv_usec = static_cast<long>((remaining % 1000) * 1000);
+        timeout.tv_sec = static_cast<long>(remaining.count() / 1000);
+        timeout.tv_usec = static_cast<long>((remaining.count() % 1000) * 1000);
         const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
         if (ready == 0) {
             return 0;
@@ -605,9 +639,9 @@ bool ssl_context::dtls13_connection::send_flight(const bool timed) {
     flight_active_ = true;
     flight_timed_ = timed;
     awaiting_response_ = true;
-    last_resend_ms_ = steady_milliseconds();
+    last_resend_ = steady_clock::now_milliseconds();
     retransmit_count_ = 0;
-    flight_deadline_ms_ = last_resend_ms_ + static_cast<int64_t>(retransmit_initial_ms_);
+    flight_deadline_ = last_resend_ + retransmit_initial_;
     return true;
 }
 
@@ -645,14 +679,14 @@ bool ssl_context::dtls13_connection::retransmit_flight() {
     if (!resend_flight()) {
         return false;
     }
-    unsigned int timeout = retransmit_initial_ms_;
-    for (size_t index = 0; index < retransmit_count_ && timeout < retransmit_max_ms_; ++index) {
-        timeout = timeout > retransmit_max_ms_ / 2 ? retransmit_max_ms_ : timeout * 2;
+    milliseconds timeout = retransmit_initial_;
+    for (size_t index = 0; index < retransmit_count_ && timeout < retransmit_max_; ++index) {
+        timeout = timeout > retransmit_max_ / 2 ? retransmit_max_ : timeout * 2;
     }
     flight_active_ = true;
     awaiting_response_ = true;
-    last_resend_ms_ = steady_milliseconds();
-    flight_deadline_ms_ = last_resend_ms_ + static_cast<int64_t>(timeout);
+    last_resend_ = steady_clock::now_milliseconds();
+    flight_deadline_ = last_resend_ + timeout;
     return true;
 }
 
@@ -660,14 +694,14 @@ bool ssl_context::dtls13_connection::respond_to_duplicate() {
     if (!awaiting_response_ || flight_.empty()) {
         return true;
     }
-    const int64_t now = steady_milliseconds();
-    if (now - last_resend_ms_ < static_cast<int64_t>(retransmit_initial_ms_)) {
+    const milliseconds now = steady_clock::now_milliseconds();
+    if (now - last_resend_ < retransmit_initial_) {
         return true;
     }
     if (!resend_flight()) {
         return false;
     }
-    last_resend_ms_ = now;
+    last_resend_ = now;
     return true;
 }
 
@@ -930,18 +964,17 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
 bool ssl_context::dtls13_connection::wait_for_handshake_data(bool& duplicate) {
     duplicate = false;
     while (true) {
-        unsigned int timeout = handshake_timeout_ms_;
+        milliseconds timeout = handshake_timeout_;
         if (flight_active_ && flight_timed_) {
-            const int64_t now = steady_milliseconds();
-            if (now >= flight_deadline_ms_) {
+            const milliseconds now = steady_clock::now_milliseconds();
+            if (now >= flight_deadline_) {
                 if (!retransmit_flight()) {
                     return false;
                 }
                 continue;
             }
-            const int64_t remaining = flight_deadline_ms_ - now;
-            timeout = remaining > static_cast<int64_t>(handshake_timeout_ms_) ? handshake_timeout_ms_
-                                                                              : static_cast<unsigned int>(remaining);
+            const milliseconds remaining = flight_deadline_ - now;
+            timeout = remaining > handshake_timeout_ ? handshake_timeout_ : remaining;
         }
         byte_vector datagram;
         const int status = wait_datagram(datagram, timeout);
@@ -989,7 +1022,7 @@ ssize_t ssl_context::dtls13_connection::read(void* buffer, const size_t size) {
     }
     while (read_buffer_.empty()) {
         byte_vector datagram;
-        const int status = wait_datagram(datagram, read_timeout_ms_);
+        const int status = wait_datagram(datagram, read_timeout_);
         if (status < 0) {
             return -1;
         }
@@ -1026,7 +1059,8 @@ ssize_t ssl_context::dtls13_connection::write(const void* buffer, const size_t s
     size_t offset = 0;
     while (offset < size) {
         const size_t remaining = size - offset;
-        const size_t chunk = remaining > dtls13_max_plaintext ? dtls13_max_plaintext : remaining;
+        constexpr size_t limit = inner::dtls_max_application_record_size.bytes();
+        const size_t chunk = remaining > limit ? limit : remaining;
         const byte_vector record =
                 application_write_.seal(tls_content_type::application_data,
                                         const_byte_view(static_cast<const byte_t*>(buffer) + offset, chunk));
@@ -1201,13 +1235,12 @@ byte_vector ssl_context::dtls13_connection::make_client_hello() {
         byte_writer identities_writer(identities);
         identities_writer.write_be16(static_cast<uint16_t>(psk_ticket_.size()));
         identities_writer.write_bytes(psk_ticket_);
-        uint32_t obfuscated_age = 0;
+        milliseconds obfuscated_age = 0;
         if (session_ && session_->is_valid()) {
-            const auto elapsed = system_clock::now() - session_->created();
-            obfuscated_age = static_cast<uint32_t>(elapsed.count() / 1000000) + session_->age_add() +
-                             static_cast<uint32_t>(early_data_age_offset_ms_);
+            const nanoseconds elapsed = system_clock::now() - session_->created();
+            obfuscated_age = time_cast<milliseconds>(elapsed) + session_->age_add() + early_data_age_offset_;
         }
-        identities_writer.write_be32(obfuscated_age);
+        identities_writer.write_be32(obfuscated_age.count());
         byte_vector binders;
         byte_writer binders_writer(binders);
         binders_writer.write_u8(static_cast<uint8_t>(psk_hash_length));
@@ -1962,21 +1995,27 @@ bool ssl_context::dtls13_connection::handshake_server() {
     handshake_keys_ready_ = true;
     if (early_candidate_ && psk_mode_ && early_ticket_session_ != nullptr) {
         bool accepted = true;
-        const auto elapsed = system_clock::now() - early_ticket_session_->created();
-        const uint64_t expected_age =
-                static_cast<uint64_t>(elapsed.count() / 1000000) + early_ticket_session_->age_add();
-        const int64_t difference = static_cast<int64_t>(early_offer_age_) - static_cast<int64_t>(expected_age);
-        if (difference > early_data_age_tolerance_ms_ || difference < -early_data_age_tolerance_ms_) {
+        const nanoseconds elapsed = system_clock::now() - early_ticket_session_->created();
+        const milliseconds expected_age = time_cast<milliseconds>(elapsed) + early_ticket_session_->age_add();
+        const milliseconds difference = early_offer_age_ - expected_age;
+        if (difference > early_data_age_tolerance_ || difference < -early_data_age_tolerance_) {
             accepted = false;
         }
         const string replay_key = session_key(early_offer_ticket_.view(), sni_hostname_, alpn_);
+        const system_clock::time_point now_system = system_clock::now();
+        const system_clock::time_point replay_expires = early_ticket_session_->expires();
+        const steady_clock::time_point now_steady = steady_clock::now();
         {
             lock<mutex> guard(early_replay_mutex);
-            if (early_replay_used.find(replay_key) != early_replay_used.end()) {
+            purge_expired_early_replay_locked(now_system);
+            if (early_replay_used.contains(replay_key)) {
                 accepted = false;
             }
             if (accepted) {
-                early_replay_used[replay_key] = steady_milliseconds();
+                early_replay_used[replay_key] = early_replay_entry{now_steady, replay_expires};
+                while (early_replay_used.size() > early_replay_limit) {
+                    evict_oldest_early_replay_locked();
+                }
             }
         }
         if (accepted) {
@@ -2197,8 +2236,7 @@ void ssl_context::dtls13_connection::store_ticket(const const_byte_view ticket, 
     const string key = session_key(ticket, sni_hostname_, alpn_);
     lock<mutex> guard(config_->session_mutex);
     config_->session_ids[key] = make_shared<tls_session>(*session);
-    const size_t limit = config_->session_cache_size > 0 ? static_cast<size_t>(config_->session_cache_size)
-                                                         : static_cast<size_t>(4096);
+    const auto limit = config_->session_cache_size > 0 ? config_->session_cache_size : 4_KB;
     while (config_->session_ids.size() > limit && !config_->session_ids.empty()) {
         config_->session_ids.erase(config_->session_ids.begin());
     }
@@ -2365,18 +2403,18 @@ bool ssl_context::dtls13_connection::update_application_keys(const bool write_si
     return true;
 }
 
-void ssl_context::dtls13_connection::collect_session_ticket(const unsigned int timeout_ms) {
-    const int64_t deadline = steady_milliseconds() + static_cast<int64_t>(timeout_ms);
-    while (session_ == nullptr && steady_milliseconds() < deadline) {
-        const int64_t remaining = deadline - steady_milliseconds();
-        if (remaining <= 0) {
+void ssl_context::dtls13_connection::collect_session_ticket(const milliseconds timeout) {
+    const milliseconds deadline = steady_clock::now_milliseconds() + timeout;
+    while (session_ == nullptr && steady_clock::now_milliseconds() < deadline) {
+        const milliseconds remaining = deadline - steady_clock::now_milliseconds();
+        if (remaining.count() <= 0) {
             break;
         }
-        if (flight_active_ && flight_timed_ && steady_milliseconds() >= flight_deadline_ms_) {
+        if (flight_active_ && flight_timed_ && steady_clock::now_milliseconds() >= flight_deadline_) {
             (void) retransmit_flight();
         }
         byte_vector datagram;
-        const int status = wait_datagram(datagram, static_cast<unsigned int>(remaining));
+        const int status = wait_datagram(datagram, remaining);
         if (status <= 0) {
             break;
         }

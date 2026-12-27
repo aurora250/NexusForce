@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['核心类型_0',['核心类型',['../group___core_types.html',1,'']]]
+  ['架构检测_0',['架构检测',['../group___architecture_detection.html',1,'']]]
 ];

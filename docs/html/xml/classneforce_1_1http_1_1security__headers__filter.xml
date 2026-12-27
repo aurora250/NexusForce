@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1security__headers__filter" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::http::security_headers_filter</compoundname>
     <basecompoundref refid="classneforce_1_1http_1_1http__filter" prot="public" virt="non-virtual">neforce::http::http_filter</basecompoundref>
@@ -11,15 +11,14 @@
         <argsstring></argsstring>
         <name>enable_hsts</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_hsts</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>HSTS: 强制浏览器使用HTTPS </para>
+<para>强制浏览器使用HTTPS </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="33" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="33" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="37" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1aae18890b72612a65d74c2fbe650046c4" prot="public" static="no" mutable="no">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
@@ -27,7 +26,6 @@
         <argsstring></argsstring>
         <name>hsts_max_age</name>
         <qualifiedname>neforce::http::security_headers_filter::hsts_max_age</qualifiedname>
-        <initializer>{31536000}</initializer>
         <briefdescription>
 <para>默认1年 </para>
         </briefdescription>
@@ -35,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="34" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="34" bodyend="34"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="38" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="38" bodyend="38"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1ae5e5ca2295f3934367ccbf03ccdd3bcf" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -43,7 +41,6 @@
         <argsstring></argsstring>
         <name>hsts_include_subdomains</name>
         <qualifiedname>neforce::http::security_headers_filter::hsts_include_subdomains</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
 <para>是否包含子域名 </para>
         </briefdescription>
@@ -51,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="35" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="35" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="39" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a5bc3848a0c7fec4ca79a99e50457b0ab" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -59,7 +56,6 @@
         <argsstring></argsstring>
         <name>hsts_preload</name>
         <qualifiedname>neforce::http::security_headers_filter::hsts_preload</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否加入HSTS preload列表 </para>
         </briefdescription>
@@ -67,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="36" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="36" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="40" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a189dd47e10305cc5392d637a52b41e53" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -75,15 +71,14 @@
         <argsstring></argsstring>
         <name>enable_frame_options</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_frame_options</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>X-Frame-Options: 防止Clickjacking </para>
+<para>X-Frame-Options 防止 Clickjacking </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="39" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="39" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="42" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a55ae045b788001caf41e1566f654065a" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -91,7 +86,6 @@
         <argsstring></argsstring>
         <name>frame_option_value</name>
         <qualifiedname>neforce::http::security_headers_filter::frame_option_value</qualifiedname>
-        <initializer>{&quot;DENY&quot;}</initializer>
         <briefdescription>
 <para>DENY | SAMEORIGIN | ALLOW-FROM uri </para>
         </briefdescription>
@@ -99,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="40" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="40" bodyend="40"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="43" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="43" bodyend="43"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a51c001bba98363350f8bafe6f0285078" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -107,15 +101,14 @@
         <argsstring></argsstring>
         <name>enable_content_type_options</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_content_type_options</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>X-Content-Type-Options: 防止MIME类型嗅探 </para>
+<para>X-Content-Type-Options 防止MIME类型嗅探 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="43" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="43" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="45" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a6dbcbad410918db5247a6d2eb243a181" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -123,15 +116,14 @@
         <argsstring></argsstring>
         <name>enable_csp</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_csp</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>Content-Security-Policy: 内容安全策略 </para>
+<para>Content-Security-Policy 字段开关 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="46" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="46" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="47" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1acdf97d181f49f5c0e7685701807fc608" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -139,15 +131,14 @@
         <argsstring></argsstring>
         <name>csp_value</name>
         <qualifiedname>neforce::http::security_headers_filter::csp_value</qualifiedname>
-        <initializer>{&quot;default-src &apos;self&apos;&quot;}</initializer>
         <briefdescription>
-<para>可配置的CSP策略字符串 </para>
+<para>Content-Security-Policy 字段 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="47" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="47" bodyend="47"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="48" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="48" bodyend="48"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a032d50a956db0adeeaf5ee0592beb8ee" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -155,15 +146,14 @@
         <argsstring></argsstring>
         <name>enable_xss_protection</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_xss_protection</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
-<para>X-XSS-Protection: 浏览器XSS过滤器 </para>
+<para>X-XSS-Protection 字段开关 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="50" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="50" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="50" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1afafc34502a7a51e33e766a0c6a27f874" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -171,14 +161,14 @@
         <argsstring></argsstring>
         <name>xss_protection_value</name>
         <qualifiedname>neforce::http::security_headers_filter::xss_protection_value</qualifiedname>
-        <initializer>{&quot;1; mode=block&quot;}</initializer>
         <briefdescription>
+<para>X-XSS-Protection 字段 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="51" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="51" bodyend="51"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="51" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="51" bodyend="51"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a303097d86f869c3bcf5ebc0b0c8efbf5" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -186,15 +176,14 @@
         <argsstring></argsstring>
         <name>enable_referrer_policy</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_referrer_policy</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>Referrer-Policy: 控制Referer头的发送 </para>
+<para>Referrer-Policy 字段开关 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="54" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="54" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="53" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1aab232b302abd4179089087a118653456" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -202,14 +191,14 @@
         <argsstring></argsstring>
         <name>referrer_policy_value</name>
         <qualifiedname>neforce::http::security_headers_filter::referrer_policy_value</qualifiedname>
-        <initializer>{&quot;strict-origin-when-cross-origin&quot;}</initializer>
         <briefdescription>
+<para>Referrer-Policy 字段 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="55" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="55" bodyend="55"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="54" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="54" bodyend="54"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a9271a8c940fbe2b0de8c01645cfa033d" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -217,15 +206,14 @@
         <argsstring></argsstring>
         <name>enable_permissions_policy</name>
         <qualifiedname>neforce::http::security_headers_filter::enable_permissions_policy</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
-<para>Permissions-Policy: 控制浏览器特性权限 </para>
+<para>Permissions-Policy 字段开关 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="58" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="58" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="56" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1http_1_1security__headers__filter_1a3990a43fa26915f97d4af46f68c947e6" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -233,14 +221,14 @@
         <argsstring></argsstring>
         <name>permissions_policy_value</name>
         <qualifiedname>neforce::http::security_headers_filter::permissions_policy_value</qualifiedname>
-        <initializer>{&quot;geolocation=(), microphone=(), camera=()&quot;}</initializer>
         <briefdescription>
+<para>Permissions-Policy 字段 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="59" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="59" bodyend="59"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="57" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="57" bodyend="57"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -280,13 +268,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>返回false表示中断后续处理</para>
+<simplesect kind="return"><para>返回false表示中断后续处理 </para>
 </simplesect>
-在请求处理前调用，可以检查请求、修改请求或提前返回响应。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="61" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="61" bodyend="61"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="59" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="59" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1security__headers__filter_1a97ec096cd0884930c04fba42fb7b1db6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -320,15 +308,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-在响应发送前调用，可以修改响应头或正文。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="62" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="60" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1security__headers__filter_1a0438ef0b46932c0818fdd1619e2c9914" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -362,15 +350,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-执行实际的过滤逻辑。通常由具体处理器实现， 中间件过滤器可能不实现此方法。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="63" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="63" bodyend="63"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="61" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="61" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1security__headers__filter_1a1b8406e3d1c557036efb884cfc399c16" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -389,7 +377,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="64" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="64" bodyend="64"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="62" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="62" bodyend="62"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -458,7 +446,7 @@
         <link refid="structneforce_1_1ihashable"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" line="30" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_security.hpp" bodystart="30" bodyend="65"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_security.hpp" bodystart="35" bodyend="63"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1security__headers__filter_1acdf97d181f49f5c0e7685701807fc608" prot="public" virt="non-virtual"><scope>neforce::http::security_headers_filter</scope><name>csp_value</name></member>
       <member refid="classneforce_1_1http_1_1security__headers__filter_1a0438ef0b46932c0818fdd1619e2c9914" prot="public" virt="virtual"><scope>neforce::http::security_headers_filter</scope><name>do_filter</name></member>

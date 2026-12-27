@@ -1,4 +1,4 @@
 var classneforce_1_1yaml__null =
 [
-    [ "type", "classneforce_1_1yaml__null.html#a5082720091effc2f83992033bb5469f0", null ]
+    [ "operator->", "classneforce_1_1yaml__null.html#ac4a0338654ecd6014d75bc69cc280172", null ]
 ];

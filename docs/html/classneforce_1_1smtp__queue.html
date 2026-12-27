@@ -1,0 +1,818 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::smtp_queue类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1smtp__queue.html','','classneforce_1_1smtp__queue-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::smtp_queue类 参考<div class="ingroups"><a class="el" href="group___s_m_t_p.html">SMTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>SMTP 投递队列  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="smtp__queue_8hpp_source.html">smtp_queue.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SMTP 队列配置  <a href="structneforce_1_1smtp__queue_1_1config.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:entry" id="r_entry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">队列条目  <a href="structneforce_1_1smtp__queue_1_1entry.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:damage" id="r_damage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__queue_1_1damage.html">damage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">损坏 spool 文件报告  <a href="structneforce_1_1smtp__queue_1_1damage.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:statistics" id="r_statistics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1smtp__queue_1_1statistics.html">statistics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">队列统计快照  <a href="structneforce_1_1smtp__queue_1_1statistics.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a6a361ce67a6e877dbc4f36fadedf139e" id="r_a6a361ce67a6e877dbc4f36fadedf139e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6a361ce67a6e877dbc4f36fadedf139e">smtp_queue</a> (<a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a6a361ce67a6e877dbc4f36fadedf139e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a331a2fcd2732095b2a4ae58219b37f15" id="r_a331a2fcd2732095b2a4ae58219b37f15"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a331a2fcd2732095b2a4ae58219b37f15">set_config</a> (<a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a331a2fcd2732095b2a4ae58219b37f15"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置队列配置  <br /></td></tr>
+<tr class="memitem:ad225f0d55cf1b5e827ffede7ecf9fef5" id="r_ad225f0d55cf1b5e827ffede7ecf9fef5"><td class="memItemLeft">const <a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad225f0d55cf1b5e827ffede7ecf9fef5">get_config</a> () const noexcept</td></tr>
+<tr class="memdesc:ad225f0d55cf1b5e827ffede7ecf9fef5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前配置  <br /></td></tr>
+<tr class="memitem:a31e7b67bf5ee600736003b7b99d0007b" id="r_a31e7b67bf5ee600736003b7b99d0007b"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a31e7b67bf5ee600736003b7b99d0007b">enqueue</a> (const <a class="el" href="structneforce_1_1smtp__message.html">smtp_message</a> &amp;message, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;next_hop=&quot;&quot;, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id=&quot;&quot;)</td></tr>
+<tr class="memdesc:a31e7b67bf5ee600736003b7b99d0007b"><td class="mdescLeft">&#160;</td><td class="mdescRight">将邮件写入队列  <br /></td></tr>
+<tr class="memitem:a8bdcd483877d2bba3ee897c83de0d50d" id="r_a8bdcd483877d2bba3ee897c83de0d50d"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8bdcd483877d2bba3ee897c83de0d50d">enqueue_bounce</a> (const <a class="el" href="structneforce_1_1smtp__message.html">smtp_message</a> &amp;original, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;reason, int status=0)</td></tr>
+<tr class="memdesc:a8bdcd483877d2bba3ee897c83de0d50d"><td class="mdescLeft">&#160;</td><td class="mdescRight">将投递失败邮件转换为退信并写入队列  <br /></td></tr>
+<tr class="memitem:aa9f4506e583c42fde385ccdddad2b183" id="r_aa9f4506e583c42fde385ccdddad2b183"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa9f4506e583c42fde385ccdddad2b183">due</a> (<a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a> now, size_t limit=0)</td></tr>
+<tr class="memdesc:aa9f4506e583c42fde385ccdddad2b183"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询在指定时刻到期的队列条目  <br /></td></tr>
+<tr class="memitem:ab09f2e9ada95f263f7205aaf813d2b26" id="r_ab09f2e9ada95f263f7205aaf813d2b26"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab09f2e9ada95f263f7205aaf813d2b26">list</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1damage.html">damage</a> &gt; *damaged=nullptr)</td></tr>
+<tr class="memdesc:ab09f2e9ada95f263f7205aaf813d2b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">列出所有未删除的队列条目  <br /></td></tr>
+<tr class="memitem:adfea3285ecb623ba313cae09ac9e9d03" id="r_adfea3285ecb623ba313cae09ac9e9d03"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#adfea3285ecb623ba313cae09ac9e9d03">size</a> ()</td></tr>
+<tr class="memdesc:adfea3285ecb623ba313cae09ac9e9d03"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列条目数量  <br /></td></tr>
+<tr class="memitem:a21ca99e2b01e484a74b126cdfa6eea21" id="r_a21ca99e2b01e484a74b126cdfa6eea21"><td class="memItemLeft"><a class="el" href="structneforce_1_1smtp__queue_1_1statistics.html">statistics</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21ca99e2b01e484a74b126cdfa6eea21">stats</a> ()</td></tr>
+<tr class="memdesc:a21ca99e2b01e484a74b126cdfa6eea21"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取队列统计快照  <br /></td></tr>
+<tr class="memitem:a421f407e53c5d929a41e955f0a57f3c6" id="r_a421f407e53c5d929a41e955f0a57f3c6"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a421f407e53c5d929a41e955f0a57f3c6">load</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id)</td></tr>
+<tr class="memdesc:a421f407e53c5d929a41e955f0a57f3c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 id 读取条目  <br /></td></tr>
+<tr class="memitem:ad3c3879e915d9aa00bccc55fef369d9c" id="r_ad3c3879e915d9aa00bccc55fef369d9c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad3c3879e915d9aa00bccc55fef369d9c">remove</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id)</td></tr>
+<tr class="memdesc:ad3c3879e915d9aa00bccc55fef369d9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 id 删除条目  <br /></td></tr>
+<tr class="memitem:adb993c4c57c40e1735a0e2a94a4a09a7" id="r_adb993c4c57c40e1735a0e2a94a4a09a7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adb993c4c57c40e1735a0e2a94a4a09a7">mark_attempt</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;error, <a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a> next_retry)</td></tr>
+<tr class="memdesc:adb993c4c57c40e1735a0e2a94a4a09a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">记录一次投递尝试  <br /></td></tr>
+<tr class="memitem:aedf2850b14be1c5477dad057d4961d5e" id="r_aedf2850b14be1c5477dad057d4961d5e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aedf2850b14be1c5477dad057d4961d5e">claim</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> lease, <a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a> now=<a class="el" href="structneforce_1_1system__clock.html#a6ec41371ab7c4b29358f7fbb43431d09">system_clock::now</a>())</td></tr>
+<tr class="memdesc:aedf2850b14be1c5477dad057d4961d5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取条目的投递租约  <br /></td></tr>
+<tr class="memitem:af94eb2fe3518f63e40b44cf4a395e1b7" id="r_af94eb2fe3518f63e40b44cf4a395e1b7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af94eb2fe3518f63e40b44cf4a395e1b7">release</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;id)</td></tr>
+<tr class="memdesc:af94eb2fe3518f63e40b44cf4a395e1b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放条目的投递租约  <br /></td></tr>
+<tr class="memitem:a268d0a01a3de0bdae18e25fb0a3c6f7e" id="r_a268d0a01a3de0bdae18e25fb0a3c6f7e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a268d0a01a3de0bdae18e25fb0a3c6f7e">update</a> (const <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &amp;value)</td></tr>
+<tr class="memdesc:a268d0a01a3de0bdae18e25fb0a3c6f7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子重写条目  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>SMTP 投递队列 </p>
+<p>消息以 <span class="tt">&amp;lt;id&amp;gt;.msg</span> 文件保存在配置的目录中，文件内容为可逆的头部元数据加原始邮件正文。 队列提供入队、枚举、读取、删除以及记录投递尝试等操作。</p>
+<dl class="section note"><dt>注解</dt><dd>同一进程内请复用同一个实例 </dd></dl>
+<dl class="section warning"><dt>警告</dt><dd>队列不是事务性的 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="smtp__queue_8hpp_source.html">smtp_queue.hpp</a> 第 <a class="el" href="smtp__queue_8hpp_source.html#l00046">46</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a6a361ce67a6e877dbc4f36fadedf139e" name="a6a361ce67a6e877dbc4f36fadedf139e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a361ce67a6e877dbc4f36fadedf139e">&#9670;&#160;</a></span>smtp_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::smtp_queue::smtp_queue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>队列配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aedf2850b14be1c5477dad057d4961d5e" name="aedf2850b14be1c5477dad057d4961d5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedf2850b14be1c5477dad057d4961d5e">&#9670;&#160;</a></span>claim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_queue::claim </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>lease</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1system__clock.html#a6ec41371ab7c4b29358f7fbb43431d09">system_clock::now</a>()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>获取条目的投递租约 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>条目 id </td></tr>
+    <tr><td class="paramname">lease</td><td>租约时长，必须为正 </td></tr>
+    <tr><td class="paramname">now</td><td>参考时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功获取租约返回 true，条目不存在或租约仍被其他调用方持有返回 false </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法、租约时长非正或目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aedf2850b14be1c5477dad057d4961d5e">claim()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aedf2850b14be1c5477dad057d4961d5e">claim()</a>.</p>
+
+</div>
+</div>
+<a id="aa9f4506e583c42fde385ccdddad2b183" name="aa9f4506e583c42fde385ccdddad2b183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9f4506e583c42fde385ccdddad2b183">&#9670;&#160;</a></span>due()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt; neforce::smtp_queue::due </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>limit</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询在指定时刻到期的队列条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>参考时间 </td></tr>
+    <tr><td class="paramname">limit</td><td>最大返回数量，0 表示不限 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>按 <span class="tt">next_retry</span> 升序排列的到期条目 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aa9f4506e583c42fde385ccdddad2b183">due()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa9f4506e583c42fde385ccdddad2b183">due()</a>.</p>
+
+</div>
+</div>
+<a id="a31e7b67bf5ee600736003b7b99d0007b" name="a31e7b67bf5ee600736003b7b99d0007b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31e7b67bf5ee600736003b7b99d0007b">&#9670;&#160;</a></span>enqueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::smtp_queue::enqueue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1smtp__message.html">smtp_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>message</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>next_hop</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>将邮件写入队列 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>待投递邮件 </td></tr>
+    <tr><td class="paramname">next_hop</td><td>计划投递的下一跳主机，空表示由中继重新路由 </td></tr>
+    <tr><td class="paramname">id</td><td>指定条目 id，空表示自动生成 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际使用的条目 id </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法、邮件为空或序列化后超过 <span class="tt">max_message_size</span> 时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>spool 文件写入或重命名失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a31e7b67bf5ee600736003b7b99d0007b">enqueue()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a31e7b67bf5ee600736003b7b99d0007b">enqueue()</a>.</p>
+
+</div>
+</div>
+<a id="a8bdcd483877d2bba3ee897c83de0d50d" name="a8bdcd483877d2bba3ee897c83de0d50d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bdcd483877d2bba3ee897c83de0d50d">&#9670;&#160;</a></span>enqueue_bounce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::smtp_queue::enqueue_bounce </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1smtp__message.html">smtp_message</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>original</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reason</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>status</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>将投递失败邮件转换为退信并写入队列 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">original</td><td>原始邮件 </td></tr>
+    <tr><td class="paramname">reason</td><td>诊断信息 </td></tr>
+    <tr><td class="paramname">status</td><td>SMTP 诊断码，0 表示未知 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>退信条目 id，原始发件人为空时返回空 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>序列化后超过 <span class="tt">max_message_size</span> 时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>spool 文件写入或重命名失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a8bdcd483877d2bba3ee897c83de0d50d">enqueue_bounce()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8bdcd483877d2bba3ee897c83de0d50d">enqueue_bounce()</a>.</p>
+
+</div>
+</div>
+<a id="ad225f0d55cf1b5e827ffede7ecf9fef5" name="ad225f0d55cf1b5e827ffede7ecf9fef5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad225f0d55cf1b5e827ffede7ecf9fef5">&#9670;&#160;</a></span>get_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a> &amp; neforce::smtp_queue::get_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前配置 </p>
+<dl class="section return"><dt>返回</dt><dd>配置常量引用 </dd></dl>
+
+</div>
+</div>
+<a id="ab09f2e9ada95f263f7205aaf813d2b26" name="ab09f2e9ada95f263f7205aaf813d2b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab09f2e9ada95f263f7205aaf813d2b26">&#9670;&#160;</a></span>list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt; neforce::smtp_queue::list </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1damage.html">damage</a> &gt; *</td>          <td class="paramname"><span class="paramname"><em>damaged</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>列出所有未删除的队列条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">damaged</td><td>可选输出；不为空时写入本次扫描跳过的损坏文件 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>按入队时间升序排列的条目 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>已用尽 <span class="tt">max_attempts</span> 的条目仍会被列出 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ab09f2e9ada95f263f7205aaf813d2b26">list()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab09f2e9ada95f263f7205aaf813d2b26">list()</a>.</p>
+
+</div>
+</div>
+<a id="a421f407e53c5d929a41e955f0a57f3c6" name="a421f407e53c5d929a41e955f0a57f3c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421f407e53c5d929a41e955f0a57f3c6">&#9670;&#160;</a></span>load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &gt; neforce::smtp_queue::load </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 id 读取条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>条目 id </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>找到且解析成功时返回条目，否则返回空 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法或目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a421f407e53c5d929a41e955f0a57f3c6">load()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a421f407e53c5d929a41e955f0a57f3c6">load()</a>.</p>
+
+</div>
+</div>
+<a id="adb993c4c57c40e1735a0e2a94a4a09a7" name="adb993c4c57c40e1735a0e2a94a4a09a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb993c4c57c40e1735a0e2a94a4a09a7">&#9670;&#160;</a></span>mark_attempt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_queue::mark_attempt </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>error</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1system__clock.html#aedace2ff398931d352203dda880cf57d">system_clock::time_point</a></td>          <td class="paramname"><span class="paramname"><em>next_retry</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>记录一次投递尝试 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>条目 id </td></tr>
+    <tr><td class="paramname">error</td><td>本次失败原因 </td></tr>
+    <tr><td class="paramname">next_retry</td><td>下次可重试时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>条目存在且更新成功返回 true </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法或目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建或重写失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#adb993c4c57c40e1735a0e2a94a4a09a7">mark_attempt()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#adb993c4c57c40e1735a0e2a94a4a09a7">mark_attempt()</a>.</p>
+
+</div>
+</div>
+<a id="af94eb2fe3518f63e40b44cf4a395e1b7" name="af94eb2fe3518f63e40b44cf4a395e1b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af94eb2fe3518f63e40b44cf4a395e1b7">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_queue::release </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>释放条目的投递租约 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>条目 id </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功释放尚未过期的租约返回 true </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af94eb2fe3518f63e40b44cf4a395e1b7">release()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af94eb2fe3518f63e40b44cf4a395e1b7">release()</a>.</p>
+
+</div>
+</div>
+<a id="ad3c3879e915d9aa00bccc55fef369d9c" name="ad3c3879e915d9aa00bccc55fef369d9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3c3879e915d9aa00bccc55fef369d9c">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_queue::remove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按 id 删除条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>条目 id </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>删除成功返回 true；条目不存在返回 false </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法或目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ad3c3879e915d9aa00bccc55fef369d9c">remove()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ad3c3879e915d9aa00bccc55fef369d9c">remove()</a>.</p>
+
+</div>
+</div>
+<a id="a331a2fcd2732095b2a4ae58219b37f15" name="a331a2fcd2732095b2a4ae58219b37f15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331a2fcd2732095b2a4ae58219b37f15">&#9670;&#160;</a></span>set_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::smtp_queue::set_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1smtp__queue_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置队列配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>新配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adfea3285ecb623ba313cae09ac9e9d03" name="adfea3285ecb623ba313cae09ac9e9d03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfea3285ecb623ba313cae09ac9e9d03">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::smtp_queue::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取队列条目数量 </p>
+<dl class="section return"><dt>返回</dt><dd>有效条目数量 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>损坏文件不计数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#adfea3285ecb623ba313cae09ac9e9d03">size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#adfea3285ecb623ba313cae09ac9e9d03">size()</a>.</p>
+
+</div>
+</div>
+<a id="a21ca99e2b01e484a74b126cdfa6eea21" name="a21ca99e2b01e484a74b126cdfa6eea21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21ca99e2b01e484a74b126cdfa6eea21">&#9670;&#160;</a></span>stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1smtp__queue_1_1statistics.html">statistics</a> neforce::smtp_queue::stats </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取队列统计快照 </p>
+<dl class="section return"><dt>返回</dt><dd>待投递数量、累计尝试、失败条目数与最近错误 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a21ca99e2b01e484a74b126cdfa6eea21">stats()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a21ca99e2b01e484a74b126cdfa6eea21">stats()</a>.</p>
+
+</div>
+</div>
+<a id="a268d0a01a3de0bdae18e25fb0a3c6f7e" name="a268d0a01a3de0bdae18e25fb0a3c6f7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a268d0a01a3de0bdae18e25fb0a3c6f7e">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::smtp_queue::update </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1smtp__queue_1_1entry.html">entry</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>原子重写条目 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>完整条目，<span class="tt">id</span> 必须有效 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>写入成功返回 true </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>id 非法或目录配置无效时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1file__exception.html" title="文件处理异常">file_exception</a></td><td>目录无法创建或重写失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a268d0a01a3de0bdae18e25fb0a3c6f7e">update()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a268d0a01a3de0bdae18e25fb0a3c6f7e">update()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="smtp__queue_8hpp_source.html">smtp_queue.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1smtp__queue.html">smtp_queue</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

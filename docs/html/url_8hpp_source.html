@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: url.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('url_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('url_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,7 +117,7 @@ $(function(){initNavTree('url_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_UTIL_URL_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="unordered__map_8hpp.html">NeForce/core/container/unordered_map.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="flat__unordered__map_8hpp.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="ports_8hpp.html">NeForce/network/util/ports.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
@@ -113,56 +134,69 @@ $(function(){initNavTree('url_8hpp_source.html','',''); });
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">  151</a></span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>(<a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp;&amp; other) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; operator=(<a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp;&amp; other) = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a4ea67c83cb53d2ce2fb74b8f479c2c3e">  160</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1url.html#a4ea67c83cb53d2ce2fb74b8f479c2c3e">is_valid</a>() const noexcept;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a684ddbfabc9e61814d2888ad44d61ad5">  174</a></span>    NEFORCE_NODISCARD static <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a> <a class="code hl_function" href="structneforce_1_1url.html#a684ddbfabc9e61814d2888ad44d61ad5">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a529214ec4a4963ec14b9d02bf909d249">  184</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a529214ec4a4963ec14b9d02bf909d249">to_string</a>() const;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a68715d5a513cea6c9f611a99e5f4621a">  194</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a68715d5a513cea6c9f611a99e5f4621a">encode</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str, <span class="keywordtype">bool</span> encode_slash = true);</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#ac6a281932889866335e5368d88f2aee3">  203</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<span class="keywordtype">string</span>&gt; <a class="code hl_function" href="structneforce_1_1url.html#ac6a281932889866335e5368d88f2aee3">decode</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a1be95276cd2f97ae5a939dd660eebccd">  215</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a1be95276cd2f97ae5a939dd660eebccd">encode_form</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span></div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#aeefc80707b7d8ea4e702fe482fe02283">  225</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#aeefc80707b7d8ea4e702fe482fe02283">decode_tolerant</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a94c6c5276bf39dca98a73957c2a96562">  235</a></span>    static <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1url.html#a94c6c5276bf39dca98a73957c2a96562">parse_query</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="structneforce_1_1url.html#a9f1632df8ea66cbd70fb8f8f75f47d16">query</a>, <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt;<span class="keywordtype">string</span>, <span class="keywordtype">string</span>&gt;&amp; params);</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#ad6b65c00d3d8edb1a05ceeaef156dcea">  245</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#ad6b65c00d3d8edb1a05ceeaef156dcea">build_query</a>(const <a class="code hl_class" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt;<span class="keywordtype">string</span>, <span class="keywordtype">string</span>&gt;&amp; params);</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>};</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; other) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; other) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>(<a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp;&amp; other) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; operator=(<a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp;&amp; other) = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a4ea67c83cb53d2ce2fb74b8f479c2c3e">  163</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1url.html#a4ea67c83cb53d2ce2fb74b8f479c2c3e">is_valid</a>() const noexcept;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a684ddbfabc9e61814d2888ad44d61ad5">  177</a></span>    NEFORCE_NODISCARD static <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a> <a class="code hl_function" href="structneforce_1_1url.html#a684ddbfabc9e61814d2888ad44d61ad5">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a529214ec4a4963ec14b9d02bf909d249">  187</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a529214ec4a4963ec14b9d02bf909d249">to_string</a>() const;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a44bb32801f5c14cd2be65dd8f838758d">  195</a></span>    <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a>&amp; operator/=(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> segment);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a0aed76cbcc43b8cad7883313115589cc">  202</a></span>    NEFORCE_NODISCARD <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a> operator/(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> segment) const;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#aaafb1ed25faa65b583899633e35eeb0b">  217</a></span>    NEFORCE_NODISCARD <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a> <a class="code hl_function" href="structneforce_1_1url.html#aaafb1ed25faa65b583899633e35eeb0b">resolve</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> reference) const;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#af3d177133724ab19920b24f3c4e1e259">  223</a></span>    NEFORCE_NODISCARD <a class="code hl_function" href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">url</a> <a class="code hl_function" href="structneforce_1_1url.html#af3d177133724ab19920b24f3c4e1e259">lexically_normal</a>() const;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a68715d5a513cea6c9f611a99e5f4621a">  233</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a68715d5a513cea6c9f611a99e5f4621a">encode</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str, <span class="keywordtype">bool</span> encode_slash = true);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#ac6a281932889866335e5368d88f2aee3">  242</a></span>    NEFORCE_NODISCARD static <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<span class="keywordtype">string</span>&gt; <a class="code hl_function" href="structneforce_1_1url.html#ac6a281932889866335e5368d88f2aee3">decode</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a1be95276cd2f97ae5a939dd660eebccd">  254</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a1be95276cd2f97ae5a939dd660eebccd">encode_form</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#aeefc80707b7d8ea4e702fe482fe02283">  264</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#aeefc80707b7d8ea4e702fe482fe02283">decode_tolerant</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str);</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a35fe3300a75100488ac7703adbb55af3">  274</a></span>    static <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1url.html#a35fe3300a75100488ac7703adbb55af3">parse_query</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="structneforce_1_1url.html#a9f1632df8ea66cbd70fb8f8f75f47d16">query</a>, <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt;<span class="keywordtype">string</span>, <span class="keywordtype">string</span>&gt;&amp; params);</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno"><a class="line" href="structneforce_1_1url.html#a9c537d16fcc7a737f91c62a481e35e4c">  284</a></span>    NEFORCE_NODISCARD static <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1url.html#a9c537d16fcc7a737f91c62a481e35e4c">build_query</a>(const <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt;<span class="keywordtype">string</span>, <span class="keywordtype">string</span>&gt;&amp; params);</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>};</div>
 </div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> <span class="comment">// NetworkUtil</span></div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_UTIL_URL_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unordered__map_html"><div class="ttname"><a href="classneforce_1_1unordered__map.html">neforce::unordered_map</a></div><div class="ttdoc">无序映射容器</div><div class="ttdef"><b>定义</b> <a href="unordered__map_8hpp_source.html#l00038">unordered_map.hpp:38</a></div></div>
-<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00022">string_view.hpp:22</a></div></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> <span class="comment">// NetworkUtil</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_UTIL_URL_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aflat__unordered__map_8hpp_html"><div class="ttname"><a href="flat__unordered__map_8hpp.html">flat_unordered_map.hpp</a></div><div class="ttdoc">平坦无序映射容器</div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
 <div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
 <div class="ttc" id="aports_8hpp_html"><div class="ttname"><a href="ports_8hpp.html">ports.hpp</a></div><div class="ttdoc">网络端口定义和转换工具</div></div>
 <div class="ttc" id="astructneforce_1_1iobject_html"><div class="ttname"><a href="structneforce_1_1iobject.html">neforce::iobject</a></div><div class="ttdoc">可解析对象接口</div><div class="ttdef"><b>定义</b> <a href="iobject_8hpp_source.html#l00031">iobject.hpp:31</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00124">ports.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a157c21580bc318fdba73a2da16daf7d3"><div class="ttname"><a href="structneforce_1_1url.html#a157c21580bc318fdba73a2da16daf7d3">neforce::url::port</a></div><div class="ttdeci">ports port</div><div class="ttdoc">端口号</div><div class="ttdef"><b>定义</b> <a href="#l00143">url.hpp:143</a></div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a1be95276cd2f97ae5a939dd660eebccd"><div class="ttname"><a href="structneforce_1_1url.html#a1be95276cd2f97ae5a939dd660eebccd">neforce::url::encode_form</a></div><div class="ttdeci">static string encode_form(string_view str)</div><div class="ttdoc">表单编码（application/x-www-form-urlencoded）</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a21b672c5a66f7cca2977f64356a14fef"><div class="ttname"><a href="structneforce_1_1url.html#a21b672c5a66f7cca2977f64356a14fef">neforce::url::host</a></div><div class="ttdeci">string host</div><div class="ttdoc">主机名或IP地址</div><div class="ttdef"><b>定义</b> <a href="#l00142">url.hpp:142</a></div></div>
+<div class="ttc" id="astructneforce_1_1url_html_a35fe3300a75100488ac7703adbb55af3"><div class="ttname"><a href="structneforce_1_1url.html#a35fe3300a75100488ac7703adbb55af3">neforce::url::parse_query</a></div><div class="ttdeci">static void parse_query(string_view query, flat_unordered_map&lt; string, string &gt; &amp;params)</div><div class="ttdoc">解析查询字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a4d51b9410fd12fc492a25bae303bd9bd"><div class="ttname"><a href="structneforce_1_1url.html#a4d51b9410fd12fc492a25bae303bd9bd">neforce::url::fragment</a></div><div class="ttdeci">string fragment</div><div class="ttdoc">片段标识符</div><div class="ttdef"><b>定义</b> <a href="#l00146">url.hpp:146</a></div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a4ea67c83cb53d2ce2fb74b8f479c2c3e"><div class="ttname"><a href="structneforce_1_1url.html#a4ea67c83cb53d2ce2fb74b8f479c2c3e">neforce::url::is_valid</a></div><div class="ttdeci">bool is_valid() const noexcept</div><div class="ttdoc">验证URL是否有效</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a529214ec4a4963ec14b9d02bf909d249"><div class="ttname"><a href="structneforce_1_1url.html#a529214ec4a4963ec14b9d02bf909d249">neforce::url::to_string</a></div><div class="ttdeci">string to_string() const</div><div class="ttdoc">转换为字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a684ddbfabc9e61814d2888ad44d61ad5"><div class="ttname"><a href="structneforce_1_1url.html#a684ddbfabc9e61814d2888ad44d61ad5">neforce::url::parse</a></div><div class="ttdeci">static url parse(string_view str)</div><div class="ttdoc">解析URL字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a68715d5a513cea6c9f611a99e5f4621a"><div class="ttname"><a href="structneforce_1_1url.html#a68715d5a513cea6c9f611a99e5f4621a">neforce::url::encode</a></div><div class="ttdeci">static string encode(string_view str, bool encode_slash=true)</div><div class="ttdoc">URL编码字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a8b14c9ca9f9acd57f201fb3a306e35aa"><div class="ttname"><a href="structneforce_1_1url.html#a8b14c9ca9f9acd57f201fb3a306e35aa">neforce::url::path</a></div><div class="ttdeci">string path</div><div class="ttdoc">资源路径</div><div class="ttdef"><b>定义</b> <a href="#l00144">url.hpp:144</a></div></div>
-<div class="ttc" id="astructneforce_1_1url_html_a94c6c5276bf39dca98a73957c2a96562"><div class="ttname"><a href="structneforce_1_1url.html#a94c6c5276bf39dca98a73957c2a96562">neforce::url::parse_query</a></div><div class="ttdeci">static void parse_query(string_view query, unordered_map&lt; string, string &gt; &amp;params)</div><div class="ttdoc">解析查询字符串</div></div>
+<div class="ttc" id="astructneforce_1_1url_html_a9c537d16fcc7a737f91c62a481e35e4c"><div class="ttname"><a href="structneforce_1_1url.html#a9c537d16fcc7a737f91c62a481e35e4c">neforce::url::build_query</a></div><div class="ttdeci">static string build_query(const flat_unordered_map&lt; string, string &gt; &amp;params)</div><div class="ttdoc">构建查询字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_a9f1632df8ea66cbd70fb8f8f75f47d16"><div class="ttname"><a href="structneforce_1_1url.html#a9f1632df8ea66cbd70fb8f8f75f47d16">neforce::url::query</a></div><div class="ttdeci">string query</div><div class="ttdoc">查询字符串</div><div class="ttdef"><b>定义</b> <a href="#l00145">url.hpp:145</a></div></div>
+<div class="ttc" id="astructneforce_1_1url_html_aaafb1ed25faa65b583899633e35eeb0b"><div class="ttname"><a href="structneforce_1_1url.html#aaafb1ed25faa65b583899633e35eeb0b">neforce::url::resolve</a></div><div class="ttdeci">url resolve(string_view reference) const</div><div class="ttdoc">解析相对引用</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_ab00c1d888883d550ee26fc85ed40c087"><div class="ttname"><a href="structneforce_1_1url.html#ab00c1d888883d550ee26fc85ed40c087">neforce::url::scheme</a></div><div class="ttdeci">string scheme</div><div class="ttdoc">协议类型</div><div class="ttdef"><b>定义</b> <a href="#l00141">url.hpp:141</a></div></div>
 <div class="ttc" id="astructneforce_1_1url_html_ac6a281932889866335e5368d88f2aee3"><div class="ttname"><a href="structneforce_1_1url.html#ac6a281932889866335e5368d88f2aee3">neforce::url::decode</a></div><div class="ttdeci">static optional&lt; string &gt; decode(string_view str)</div><div class="ttdoc">URL解码字符串</div></div>
-<div class="ttc" id="astructneforce_1_1url_html_ad6b65c00d3d8edb1a05ceeaef156dcea"><div class="ttname"><a href="structneforce_1_1url.html#ad6b65c00d3d8edb1a05ceeaef156dcea">neforce::url::build_query</a></div><div class="ttdeci">static string build_query(const unordered_map&lt; string, string &gt; &amp;params)</div><div class="ttdoc">构建查询字符串</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_add34b1d17e28b5279b8f0d689d6a3096"><div class="ttname"><a href="structneforce_1_1url.html#add34b1d17e28b5279b8f0d689d6a3096">neforce::url::url</a></div><div class="ttdeci">url()=default</div><div class="ttdoc">默认构造函数</div></div>
 <div class="ttc" id="astructneforce_1_1url_html_aeefc80707b7d8ea4e702fe482fe02283"><div class="ttname"><a href="structneforce_1_1url.html#aeefc80707b7d8ea4e702fe482fe02283">neforce::url::decode_tolerant</a></div><div class="ttdeci">static string decode_tolerant(string_view str)</div><div class="ttdoc">宽容解码</div></div>
-<div class="ttc" id="aunordered__map_8hpp_html"><div class="ttname"><a href="unordered__map_8hpp.html">unordered_map.hpp</a></div><div class="ttdoc">无序映射容器</div></div>
+<div class="ttc" id="astructneforce_1_1url_html_af3d177133724ab19920b24f3c4e1e259"><div class="ttname"><a href="structneforce_1_1url.html#af3d177133724ab19920b24f3c4e1e259">neforce::url::lexically_normal</a></div><div class="ttdeci">url lexically_normal() const</div><div class="ttdoc">移除路径中的点段</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -170,7 +204,7 @@ $(function(){initNavTree('url_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>util</b></li><li class="navelem"><a href="url_8hpp.html">url.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::memory_view&lt; Element, Extent &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1memory__view.html','','classneforce_1_1memory__view-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1memory__view.html','','classneforce_1_1memory__view-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,60 +122,66 @@ $(function(){initNavTree('classneforce_1_1memory__view.html','','classneforce_1_
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:ab403ea691b6475f360aa5cd743d9b0e3" id="r_ab403ea691b6475f360aa5cd743d9b0e3"><td class="memItemLeft"><a id="ab403ea691b6475f360aa5cd743d9b0e3" name="ab403ea691b6475f360aa5cd743d9b0e3"></a>
-using&#160;</td><td class="memItemRight"><b>element_type</b> = Element</td></tr>
+using&#160;</td><td class="memItemRight"><b>element_type</b></td></tr>
 <tr class="memdesc:ab403ea691b6475f360aa5cd743d9b0e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素类型 <br /></td></tr>
 <tr class="memitem:ac12702db00a1f3f8ca5e30e433ca5352" id="r_ac12702db00a1f3f8ca5e30e433ca5352"><td class="memItemLeft"><a id="ac12702db00a1f3f8ca5e30e433ca5352" name="ac12702db00a1f3f8ca5e30e433ca5352"></a>
-using&#160;</td><td class="memItemRight"><b>value_type</b> = <a class="el" href="group___remove_qualifiers.html#gae1cc8683a631b48e3c17e0740c4463b1">remove_cv_t</a>&lt;Element&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
 <tr class="memdesc:ac12702db00a1f3f8ca5e30e433ca5352"><td class="mdescLeft">&#160;</td><td class="mdescRight">值类型 <br /></td></tr>
 <tr class="memitem:a977157c02ab9fb57883ab99892f0e7f6" id="r_a977157c02ab9fb57883ab99892f0e7f6"><td class="memItemLeft"><a id="a977157c02ab9fb57883ab99892f0e7f6" name="a977157c02ab9fb57883ab99892f0e7f6"></a>
-using&#160;</td><td class="memItemRight"><b>size_type</b> = <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>size_type</b></td></tr>
 <tr class="memdesc:a977157c02ab9fb57883ab99892f0e7f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">大小类型 <br /></td></tr>
 <tr class="memitem:abb4ffedbf768b945061ba64cf9a58706" id="r_abb4ffedbf768b945061ba64cf9a58706"><td class="memItemLeft"><a id="abb4ffedbf768b945061ba64cf9a58706" name="abb4ffedbf768b945061ba64cf9a58706"></a>
-using&#160;</td><td class="memItemRight"><b>difference_type</b> = <a class="el" href="group___platform_dependent_types.html#gab2c4bc5144496796ce8a7feed7b8ad58">ptrdiff_t</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
 <tr class="memdesc:abb4ffedbf768b945061ba64cf9a58706"><td class="mdescLeft">&#160;</td><td class="mdescRight">差值类型 <br /></td></tr>
 <tr class="memitem:ab67aa5e3f5bc029c3345d211023ba0f6" id="r_ab67aa5e3f5bc029c3345d211023ba0f6"><td class="memItemLeft"><a id="ab67aa5e3f5bc029c3345d211023ba0f6" name="ab67aa5e3f5bc029c3345d211023ba0f6"></a>
-using&#160;</td><td class="memItemRight"><b>pointer</b> = Element*</td></tr>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
 <tr class="memdesc:ab67aa5e3f5bc029c3345d211023ba0f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">指针类型 <br /></td></tr>
 <tr class="memitem:ab28d5566182c6b64d8432cff4ef108cf" id="r_ab28d5566182c6b64d8432cff4ef108cf"><td class="memItemLeft"><a id="ab28d5566182c6b64d8432cff4ef108cf" name="ab28d5566182c6b64d8432cff4ef108cf"></a>
-using&#160;</td><td class="memItemRight"><b>const_pointer</b> = const Element*</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_pointer</b></td></tr>
 <tr class="memdesc:ab28d5566182c6b64d8432cff4ef108cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量指针类型 <br /></td></tr>
 <tr class="memitem:a3261c14ded31edab7573cb37a692de92" id="r_a3261c14ded31edab7573cb37a692de92"><td class="memItemLeft"><a id="a3261c14ded31edab7573cb37a692de92" name="a3261c14ded31edab7573cb37a692de92"></a>
-using&#160;</td><td class="memItemRight"><b>reference</b> = <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a>&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
 <tr class="memdesc:a3261c14ded31edab7573cb37a692de92"><td class="mdescLeft">&#160;</td><td class="mdescRight">引用类型 <br /></td></tr>
 <tr class="memitem:a4a4df71cdc439aefa441ae0280aea00c" id="r_a4a4df71cdc439aefa441ae0280aea00c"><td class="memItemLeft"><a id="a4a4df71cdc439aefa441ae0280aea00c" name="a4a4df71cdc439aefa441ae0280aea00c"></a>
-using&#160;</td><td class="memItemRight"><b>const_reference</b> = const <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a>&amp;</td></tr>
+using&#160;</td><td class="memItemRight"><b>const_reference</b></td></tr>
 <tr class="memdesc:a4a4df71cdc439aefa441ae0280aea00c"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量引用类型 <br /></td></tr>
 <tr class="memitem:a71992c10fb9a620b182030a7ea437900" id="r_a71992c10fb9a620b182030a7ea437900"><td class="memItemLeft"><a id="a71992c10fb9a620b182030a7ea437900" name="a71992c10fb9a620b182030a7ea437900"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = <a class="el" href="classneforce_1_1normal__iterator.html">normal_iterator</a>&lt;<a class="el" href="#ab67aa5e3f5bc029c3345d211023ba0f6">pointer</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:a71992c10fb9a620b182030a7ea437900"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
 <tr class="memitem:a41f991d88543180767e14eb7e89796bf" id="r_a41f991d88543180767e14eb7e89796bf"><td class="memItemLeft"><a id="a41f991d88543180767e14eb7e89796bf" name="a41f991d88543180767e14eb7e89796bf"></a>
-using&#160;</td><td class="memItemRight"><b>reverse_iterator</b> = _NEFORCE <a class="el" href="#a41f991d88543180767e14eb7e89796bf">reverse_iterator</a>&lt;<a class="el" href="#a71992c10fb9a620b182030a7ea437900">iterator</a>&gt;</td></tr>
+using&#160;</td><td class="memItemRight"><b>reverse_iterator</b></td></tr>
 <tr class="memdesc:a41f991d88543180767e14eb7e89796bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向迭代器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a0a704eea2ac69da1ab94c0a14e6a1bfa" id="r_a0a704eea2ac69da1ab94c0a14e6a1bfa"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a0a704eea2ac69da1ab94c0a14e6a1bfa">memory_view</a> () noexcept</td></tr>
 <tr class="memdesc:a0a704eea2ac69da1ab94c0a14e6a1bfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
-<tr class="memitem:af2c1f93eb5a232c820ded179af35aa24" id="r_af2c1f93eb5a232c820ded179af35aa24"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:af2c1f93eb5a232c820ded179af35aa24 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af2c1f93eb5a232c820ded179af35aa24">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(Iterator <a class="el" href="#a8ba753a8218c59f95662421454506c7a">first</a></td></tr>
-<tr class="memdesc:af2c1f93eb5a232c820ded179af35aa24"><td class="mdescLeft">&#160;</td><td class="mdescRight">从迭代器和大小构造  <br /></td></tr>
-<tr class="memitem:af2c1f93eb5a232c820ded179af35aa24" id="r_af2c1f93eb5a232c820ded179af35aa24"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </td></tr>
-<tr class="memitem:af2c1f93eb5a232c820ded179af35aa24 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af2c1f93eb5a232c820ded179af35aa24">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(Iterator <a class="el" href="#a8ba753a8218c59f95662421454506c7a">first</a></td></tr>
-<tr class="memdesc:af2c1f93eb5a232c820ded179af35aa24"><td class="mdescLeft">&#160;</td><td class="mdescRight">从迭代器范围构造  <br /></td></tr>
-<tr class="memitem:ad207e68ec1bb22b46cb62ac47e30d317" id="r_ad207e68ec1bb22b46cb62ac47e30d317"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </td></tr>
-<tr class="memitem:ad207e68ec1bb22b46cb62ac47e30d317 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ad207e68ec1bb22b46cb62ac47e30d317">memory_view</a> (<a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> &gt;(&amp;arr)[AE]) noexcept</td></tr>
-<tr class="memdesc:ad207e68ec1bb22b46cb62ac47e30d317"><td class="mdescLeft">&#160;</td><td class="mdescRight">从C风格数组构造  <br /></td></tr>
-<tr class="memitem:af6729e85c565fb5c89ee2ff2ef8dc11a" id="r_af6729e85c565fb5c89ee2ff2ef8dc11a"><td class="memTemplParams" colspan="2">template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </td></tr>
-<tr class="memitem:af6729e85c565fb5c89ee2ff2ef8dc11a template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af6729e85c565fb5c89ee2ff2ef8dc11a">memory_view</a> (<a class="el" href="classneforce_1_1array.html">array</a>&lt; U, AE &gt; &amp;arr) noexcept</td></tr>
-<tr class="memdesc:af6729e85c565fb5c89ee2ff2ef8dc11a"><td class="mdescLeft">&#160;</td><td class="mdescRight">从array容器构造  <br /></td></tr>
-<tr class="memitem:ac931e721948ccb71c47ce80e3fc621d8" id="r_ac931e721948ccb71c47ce80e3fc621d8"><td class="memTemplParams" colspan="2">template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </td></tr>
-<tr class="memitem:ac931e721948ccb71c47ce80e3fc621d8 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ac931e721948ccb71c47ce80e3fc621d8">memory_view</a> (const <a class="el" href="classneforce_1_1array.html">array</a>&lt; U, AE &gt; &amp;arr) noexcept</td></tr>
-<tr class="memdesc:ac931e721948ccb71c47ce80e3fc621d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">从常量array容器构造  <br /></td></tr>
+<tr class="memitem:a05c25c6b43f671ef68ee1e0af59da2f9" id="r_a05c25c6b43f671ef68ee1e0af59da2f9"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; <br />
+requires is_compatible_ref&lt;<a class="el" href="group___iterator_traits.html#ga40e6d1c7cc7b8dad6c787116a34245da">iter_reference_t</a>&lt;Iterator&gt;&gt;::value</td></tr>
+<tr class="memitem:a05c25c6b43f671ef68ee1e0af59da2f9 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a05c25c6b43f671ef68ee1e0af59da2f9">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(Iterator <a class="el" href="#a8ba753a8218c59f95662421454506c7a">first</a></td></tr>
+<tr class="memdesc:a05c25c6b43f671ef68ee1e0af59da2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从迭代器和大小构造  <br /></td></tr>
+<tr class="memitem:a05c25c6b43f671ef68ee1e0af59da2f9" id="r_a05c25c6b43f671ef68ee1e0af59da2f9"><td class="memTemplParams" colspan="2">template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; <br />
+requires is_compatible_ref&lt;<a class="el" href="group___iterator_traits.html#ga40e6d1c7cc7b8dad6c787116a34245da">iter_reference_t</a>&lt;Iterator&gt;&gt;::value</td></tr>
+<tr class="memitem:a05c25c6b43f671ef68ee1e0af59da2f9 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a05c25c6b43f671ef68ee1e0af59da2f9">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(Iterator <a class="el" href="#a8ba753a8218c59f95662421454506c7a">first</a></td></tr>
+<tr class="memdesc:a05c25c6b43f671ef68ee1e0af59da2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从迭代器范围构造  <br /></td></tr>
+<tr class="memitem:aceb1f1b25b7c00d74d792cdc8b51254f" id="r_aceb1f1b25b7c00d74d792cdc8b51254f"><td class="memTemplParams" colspan="2">template&lt;size_t AE&gt; <br />
+requires (Extent == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || AE == Extent)</td></tr>
+<tr class="memitem:aceb1f1b25b7c00d74d792cdc8b51254f template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aceb1f1b25b7c00d74d792cdc8b51254f">memory_view</a> (<a class="el" href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">type_identity_t</a>&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> &gt;(&amp;arr)[AE]) noexcept</td></tr>
+<tr class="memdesc:aceb1f1b25b7c00d74d792cdc8b51254f"><td class="mdescLeft">&#160;</td><td class="mdescRight">从C风格数组构造  <br /></td></tr>
+<tr class="memitem:aa89259d94a366db07ac3e59ee70df533" id="r_aa89259d94a366db07ac3e59ee70df533"><td class="memTemplParams" colspan="2">template&lt;typename U, size_t AE&gt; <br />
+requires is_compatible_array&lt;U, AE&gt;::value</td></tr>
+<tr class="memitem:aa89259d94a366db07ac3e59ee70df533 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aa89259d94a366db07ac3e59ee70df533">memory_view</a> (<a class="el" href="classneforce_1_1array.html">array</a>&lt; U, AE &gt; &amp;arr) noexcept</td></tr>
+<tr class="memdesc:aa89259d94a366db07ac3e59ee70df533"><td class="mdescLeft">&#160;</td><td class="mdescRight">从array容器构造  <br /></td></tr>
+<tr class="memitem:a7f4d1a7fb580f4d4591ae49360c5fd1c" id="r_a7f4d1a7fb580f4d4591ae49360c5fd1c"><td class="memTemplParams" colspan="2">template&lt;typename U, size_t AE&gt; <br />
+requires is_compatible_array&lt;const U, AE&gt;::value</td></tr>
+<tr class="memitem:a7f4d1a7fb580f4d4591ae49360c5fd1c template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a7f4d1a7fb580f4d4591ae49360c5fd1c">memory_view</a> (const <a class="el" href="classneforce_1_1array.html">array</a>&lt; U, AE &gt; &amp;arr) noexcept</td></tr>
+<tr class="memdesc:a7f4d1a7fb580f4d4591ae49360c5fd1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从常量array容器构造  <br /></td></tr>
 <tr class="memitem:a61443f4e9ae317d77bd801d9791a63ae" id="r_a61443f4e9ae317d77bd801d9791a63ae"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a61443f4e9ae317d77bd801d9791a63ae">memory_view</a> (const memory_view &amp;other) noexcept=default</td></tr>
 <tr class="memdesc:a61443f4e9ae317d77bd801d9791a63ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造函数  <br /></td></tr>
-<tr class="memitem:a91f62e341c3fe709a3ce2213242a5fa8" id="r_a91f62e341c3fe709a3ce2213242a5fa8"><td class="memTemplParams" colspan="2">template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> OE&gt; </td></tr>
-<tr class="memitem:a91f62e341c3fe709a3ce2213242a5fa8 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a91f62e341c3fe709a3ce2213242a5fa8">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> &amp;&amp;OE==<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(const memory_view&lt; U</td></tr>
-<tr class="memdesc:a91f62e341c3fe709a3ce2213242a5fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">从其他元素类型的视图转换构造  <br /></td></tr>
+<tr class="memitem:af4c3fa4f1967d2c685441495a554c710" id="r_af4c3fa4f1967d2c685441495a554c710"><td class="memTemplParams" colspan="2">template&lt;typename U, size_t OE&gt; <br />
+requires (Extent == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || OE == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || Extent == OE) &amp;&amp; <a class="el" href="group___convertible_checks.html#ga7c37828bbf1b26c0dfe0346cab304c39">is_array_convertible_v</a>&lt;Element, U&gt;</td></tr>
+<tr class="memitem:af4c3fa4f1967d2c685441495a554c710 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#af4c3fa4f1967d2c685441495a554c710">explicit</a> (Extent !=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> &amp;&amp;OE==<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) memory_view(const memory_view&lt; U</td></tr>
+<tr class="memdesc:af4c3fa4f1967d2c685441495a554c710"><td class="mdescLeft">&#160;</td><td class="mdescRight">从其他元素类型的视图转换构造  <br /></td></tr>
 <tr class="memitem:afede1fee74ebb3ac033579a2d3db70a6" id="r_afede1fee74ebb3ac033579a2d3db70a6"><td class="memItemLeft">constexpr memory_view &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afede1fee74ebb3ac033579a2d3db70a6">operator=</a> (const memory_view &amp;other) noexcept=default</td></tr>
 <tr class="memdesc:afede1fee74ebb3ac033579a2d3db70a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝赋值运算符  <br /></td></tr>
 <tr class="memitem:acd8fe970c18c85e612b3b2190de02ac9" id="r_acd8fe970c18c85e612b3b2190de02ac9"><td class="memItemLeft"><a id="acd8fe970c18c85e612b3b2190de02ac9" name="acd8fe970c18c85e612b3b2190de02ac9"></a>
@@ -182,24 +209,24 @@ constexpr&#160;</td><td class="memItemRight"><b>~memory_view</b> () noexcept=def
 <tr class="memdesc:aef04681857e6b644f84318a0dfa008c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取反向起始迭代器  <br /></td></tr>
 <tr class="memitem:a72c0c46c008ec7e24eff212e9aeab45a" id="r_a72c0c46c008ec7e24eff212e9aeab45a"><td class="memItemLeft">constexpr <a class="el" href="#a41f991d88543180767e14eb7e89796bf">reverse_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a72c0c46c008ec7e24eff212e9aeab45a">rend</a> () const noexcept</td></tr>
 <tr class="memdesc:a72c0c46c008ec7e24eff212e9aeab45a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取反向结束迭代器  <br /></td></tr>
-<tr class="memitem:a8ba753a8218c59f95662421454506c7a" id="r_a8ba753a8218c59f95662421454506c7a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count&gt; </td></tr>
+<tr class="memitem:a8ba753a8218c59f95662421454506c7a" id="r_a8ba753a8218c59f95662421454506c7a"><td class="memTemplParams" colspan="2">template&lt;size_t Count&gt; </td></tr>
 <tr class="memitem:a8ba753a8218c59f95662421454506c7a template"><td class="memItemLeft">constexpr memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a>, Count &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8ba753a8218c59f95662421454506c7a">first</a> () const noexcept</td></tr>
 <tr class="memdesc:a8ba753a8218c59f95662421454506c7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取前Count个元素的视图（编译时大小）  <br /></td></tr>
 <tr class="memitem:a52f487704ce9b656967a9832cf311a17" id="r_a52f487704ce9b656967a9832cf311a17"><td class="memItemLeft">constexpr memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52f487704ce9b656967a9832cf311a17">first</a> (<a class="el" href="#a977157c02ab9fb57883ab99892f0e7f6">size_type</a> count) const noexcept</td></tr>
 <tr class="memdesc:a52f487704ce9b656967a9832cf311a17"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取前count个元素的视图（运行时大小）  <br /></td></tr>
-<tr class="memitem:af554ee2859761fa15c9fa1298c8440c1" id="r_af554ee2859761fa15c9fa1298c8440c1"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count&gt; </td></tr>
+<tr class="memitem:af554ee2859761fa15c9fa1298c8440c1" id="r_af554ee2859761fa15c9fa1298c8440c1"><td class="memTemplParams" colspan="2">template&lt;size_t Count&gt; </td></tr>
 <tr class="memitem:af554ee2859761fa15c9fa1298c8440c1 template"><td class="memItemLeft">constexpr memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a>, Count &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af554ee2859761fa15c9fa1298c8440c1">last</a> () const noexcept</td></tr>
 <tr class="memdesc:af554ee2859761fa15c9fa1298c8440c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取后Count个元素的视图（编译时大小）  <br /></td></tr>
 <tr class="memitem:ada49e869732d22b2f88b71c4ead46b3e" id="r_ada49e869732d22b2f88b71c4ead46b3e"><td class="memItemLeft">constexpr memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ada49e869732d22b2f88b71c4ead46b3e">last</a> (<a class="el" href="#a977157c02ab9fb57883ab99892f0e7f6">size_type</a> count) const noexcept</td></tr>
 <tr class="memdesc:ada49e869732d22b2f88b71c4ead46b3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取后count个元素的视图（运行时大小）  <br /></td></tr>
-<tr class="memitem:a0e96e1b31ade1c86a0414b01908f0b9a" id="r_a0e96e1b31ade1c86a0414b01908f0b9a"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Offset, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count = dynamic_extent&gt; </td></tr>
+<tr class="memitem:a0e96e1b31ade1c86a0414b01908f0b9a" id="r_a0e96e1b31ade1c86a0414b01908f0b9a"><td class="memTemplParams" colspan="2">template&lt;size_t Offset, size_t Count = dynamic_extent&gt; </td></tr>
 <tr class="memitem:a0e96e1b31ade1c86a0414b01908f0b9a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a0e96e1b31ade1c86a0414b01908f0b9a">view</a> () const noexcept -&gt; memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a>, view_extent&lt; Offset, Count &gt;()&gt;</td></tr>
 <tr class="memdesc:a0e96e1b31ade1c86a0414b01908f0b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取子视图（编译时偏移和大小）  <br /></td></tr>
 <tr class="memitem:a03a62d7864952e7ad43d244634166da7" id="r_a03a62d7864952e7ad43d244634166da7"><td class="memItemLeft">constexpr memory_view&lt; <a class="el" href="#ab403ea691b6475f360aa5cd743d9b0e3">element_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a03a62d7864952e7ad43d244634166da7">view</a> (<a class="el" href="#a977157c02ab9fb57883ab99892f0e7f6">size_type</a> offset, <a class="el" href="#a977157c02ab9fb57883ab99892f0e7f6">size_type</a> count=<a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a>) const noexcept</td></tr>
 <tr class="memdesc:a03a62d7864952e7ad43d244634166da7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取子视图（运行时偏移和大小）  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt;<br />
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Element, size_t Extent = dynamic_extent&gt;<br />
 class neforce::memory_view&lt; Element, Extent &gt;</div><p>内存视图模板 </p>
 <dl class="tparams"><dt>模板参数</dt><dd>
   <table class="tparams">
@@ -210,7 +237,7 @@ class neforce::memory_view&lt; Element, Extent &gt;</div><p>内存视图模板 <
 </dl>
 <p>memory_view是一个非拥有的连续内存视图，针对内存操作优化。 可以指向任意连续内存块。支持编译时和运行时大小确定。 提供类似容器的接口，但不进行内存管理。 </p>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00090">90</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00091">91</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a0a704eea2ac69da1ab94c0a14e6a1bfa" name="a0a704eea2ac69da1ab94c0a14e6a1bfa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a704eea2ac69da1ab94c0a14e6a1bfa">&#9670;&#160;</a></span>memory_view() <span class="overload">[1/5]</span></h2>
@@ -218,7 +245,7 @@ class neforce::memory_view&lt; Element, Extent &gt;</div><p>内存视图模板 <
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -240,19 +267,20 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>默认构造函数 </p>
 <p>构造空视图。仅当Extent为0或dynamic_extent时可用。 </p>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00168">168</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00169">169</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ad207e68ec1bb22b46cb62ac47e30d317" name="ad207e68ec1bb22b46cb62ac47e30d317"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad207e68ec1bb22b46cb62ac47e30d317">&#9670;&#160;</a></span>memory_view() <span class="overload">[2/5]</span></h2>
+<a id="aceb1f1b25b7c00d74d792cdc8b51254f" name="aceb1f1b25b7c00d74d792cdc8b51254f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceb1f1b25b7c00d74d792cdc8b51254f">&#9670;&#160;</a></span>memory_view() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </div>
+template&lt;size_t AE&gt; <br />
+requires (Extent == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || AE == Extent)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -285,19 +313,20 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00227">227</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00228">228</a> 行定义.</p>
 
 </div>
 </div>
-<a id="af6729e85c565fb5c89ee2ff2ef8dc11a" name="af6729e85c565fb5c89ee2ff2ef8dc11a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6729e85c565fb5c89ee2ff2ef8dc11a">&#9670;&#160;</a></span>memory_view() <span class="overload">[3/5]</span></h2>
+<a id="aa89259d94a366db07ac3e59ee70df533" name="aa89259d94a366db07ac3e59ee70df533"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa89259d94a366db07ac3e59ee70df533">&#9670;&#160;</a></span>memory_view() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </div>
+template&lt;typename U, size_t AE&gt; <br />
+requires is_compatible_array&lt;U, AE&gt;::value</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -331,19 +360,20 @@ template&lt;typename U, <a class="el" href="group___platform_dependent_types.htm
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00241">241</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00242">242</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ac931e721948ccb71c47ce80e3fc621d8" name="ac931e721948ccb71c47ce80e3fc621d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac931e721948ccb71c47ce80e3fc621d8">&#9670;&#160;</a></span>memory_view() <span class="overload">[4/5]</span></h2>
+<a id="a7f4d1a7fb580f4d4591ae49360c5fd1c" name="a7f4d1a7fb580f4d4591ae49360c5fd1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f4d1a7fb580f4d4591ae49360c5fd1c">&#9670;&#160;</a></span>memory_view() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> AE&gt; </div>
+template&lt;typename U, size_t AE&gt; <br />
+requires is_compatible_array&lt;const U, AE&gt;::value</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -377,7 +407,7 @@ template&lt;typename U, <a class="el" href="group___platform_dependent_types.htm
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00255">255</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00256">256</a> 行定义.</p>
 
 </div>
 </div>
@@ -387,7 +417,7 @@ template&lt;typename U, <a class="el" href="group___platform_dependent_types.htm
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -423,7 +453,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -445,7 +475,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>访问最后一个元素 </p>
 <dl class="section return"><dt>返回</dt><dd>最后一个元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00330">330</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00331">331</a> 行定义.</p>
 
 </div>
 </div>
@@ -455,7 +485,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -477,7 +507,9 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00355">355</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00356">356</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="vector_8hpp_source.html#l01273">neforce::vector&lt; link_type, bucket_allocator &gt;::assign()</a>, <a class="el" href="vector_8hpp_source.html#l01267">neforce::vector&lt; link_type, bucket_allocator &gt;::assign()</a>, <a class="el" href="vector_8hpp_source.html#l01371">neforce::vector&lt; link_type, bucket_allocator &gt;::insert()</a> , 以及 <a class="el" href="vector_8hpp_source.html#l01362">neforce::vector&lt; link_type, bucket_allocator &gt;::insert()</a>.</p>
 
 </div>
 </div>
@@ -487,7 +519,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -509,7 +541,9 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取数据指针 </p>
 <dl class="section return"><dt>返回</dt><dd>指向内存起始位置的指针 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00349">349</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00350">350</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="byte__writer_8hpp_source.html#l00277">neforce::byte_writer::write_bytes()</a>.</p>
 
 </div>
 </div>
@@ -519,7 +553,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -541,7 +575,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>检查是否为空 </p>
 <dl class="section return"><dt>返回</dt><dd>是否为空 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00315">315</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00316">316</a> 行定义.</p>
 
 </div>
 </div>
@@ -551,7 +585,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -573,19 +607,22 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素之后位置的迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00361">361</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00362">362</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="vector_8hpp_source.html#l01273">neforce::vector&lt; link_type, bucket_allocator &gt;::assign()</a>, <a class="el" href="vector_8hpp_source.html#l01267">neforce::vector&lt; link_type, bucket_allocator &gt;::assign()</a>, <a class="el" href="vector_8hpp_source.html#l01371">neforce::vector&lt; link_type, bucket_allocator &gt;::insert()</a> , 以及 <a class="el" href="vector_8hpp_source.html#l01362">neforce::vector&lt; link_type, bucket_allocator &gt;::insert()</a>.</p>
 
 </div>
 </div>
-<a id="a91f62e341c3fe709a3ce2213242a5fa8" name="a91f62e341c3fe709a3ce2213242a5fa8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91f62e341c3fe709a3ce2213242a5fa8">&#9670;&#160;</a></span>explicit() <span class="overload">[1/3]</span></h2>
+<a id="af4c3fa4f1967d2c685441495a554c710" name="af4c3fa4f1967d2c685441495a554c710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c3fa4f1967d2c685441495a554c710">&#9670;&#160;</a></span>explicit() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;typename U, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> OE&gt; </div>
+template&lt;typename U, size_t OE&gt; <br />
+requires (Extent == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || OE == <a class="el" href="group___memory_view.html#gae4ad69318a337b06a9c000cacbdd9905">dynamic_extent</a> || Extent == OE) &amp;&amp; <a class="el" href="group___convertible_checks.html#ga7c37828bbf1b26c0dfe0346cab304c39">is_array_convertible_v</a>&lt;Element, U&gt;</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -622,15 +659,16 @@ template&lt;typename U, <a class="el" href="group___platform_dependent_types.htm
 
 </div>
 </div>
-<a id="af2c1f93eb5a232c820ded179af35aa24" name="af2c1f93eb5a232c820ded179af35aa24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af2c1f93eb5a232c820ded179af35aa24">&#9670;&#160;</a></span>explicit() <span class="overload">[2/3]</span></h2>
+<a id="a05c25c6b43f671ef68ee1e0af59da2f9" name="a05c25c6b43f671ef68ee1e0af59da2f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05c25c6b43f671ef68ee1e0af59da2f9">&#9670;&#160;</a></span>explicit() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; <br />
+requires is_compatible_ref&lt;<a class="el" href="group___iterator_traits.html#ga40e6d1c7cc7b8dad6c787116a34245da">iter_reference_t</a>&lt;Iterator&gt;&gt;::value</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -667,15 +705,16 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
 
 </div>
 </div>
-<a id="af2c1f93eb5a232c820ded179af35aa24" name="af2c1f93eb5a232c820ded179af35aa24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af2c1f93eb5a232c820ded179af35aa24">&#9670;&#160;</a></span>explicit() <span class="overload">[3/3]</span></h2>
+<a id="a05c25c6b43f671ef68ee1e0af59da2f9" name="a05c25c6b43f671ef68ee1e0af59da2f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05c25c6b43f671ef68ee1e0af59da2f9">&#9670;&#160;</a></span>explicit() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; </div>
+template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___iterator_category_checks.html#gaa30ae6d7c1dabf06634700c97559f6ff">is_cot_iter_v</a>&lt; Iterator &gt;, int &gt; = 0&gt; <br />
+requires is_compatible_ref&lt;<a class="el" href="group___iterator_traits.html#ga40e6d1c7cc7b8dad6c787116a34245da">iter_reference_t</a>&lt;Iterator&gt;&gt;::value</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -718,9 +757,9 @@ template&lt;typename Iterator, <a class="el" href="group___type_traits_utilities
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count&gt; </div>
+template&lt;size_t Count&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -748,7 +787,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>新视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00381">381</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00382">382</a> 行定义.</p>
 
 </div>
 </div>
@@ -758,7 +797,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -772,7 +811,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -786,7 +825,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 </dl>
 <dl class="section return"><dt>返回</dt><dd>新视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00392">392</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00393">393</a> 行定义.</p>
 
 </div>
 </div>
@@ -796,7 +835,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -818,7 +857,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>访问第一个元素 </p>
 <dl class="section return"><dt>返回</dt><dd>第一个元素的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00321">321</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00322">322</a> 行定义.</p>
 
 </div>
 </div>
@@ -828,9 +867,9 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count&gt; </div>
+template&lt;size_t Count&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -844,7 +883,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -858,7 +897,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>新视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00403">403</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00404">404</a> 行定义.</p>
 
 </div>
 </div>
@@ -868,7 +907,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -882,7 +921,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -896,7 +935,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 </dl>
 <dl class="section return"><dt>返回</dt><dd>新视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00414">414</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00415">415</a> 行定义.</p>
 
 </div>
 </div>
@@ -906,7 +945,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -942,7 +981,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -970,7 +1009,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 </dl>
 <dl class="section return"><dt>返回</dt><dd>指定位置的元素引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00340">340</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00341">341</a> 行定义.</p>
 
 </div>
 </div>
@@ -980,7 +1019,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1002,7 +1041,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取反向起始迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向最后一个元素的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00367">367</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00368">368</a> 行定义.</p>
 
 </div>
 </div>
@@ -1012,7 +1051,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1034,7 +1073,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取反向结束迭代器 </p>
 <dl class="section return"><dt>返回</dt><dd>指向第一个元素之前位置的反向迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00373">373</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00374">374</a> 行定义.</p>
 
 </div>
 </div>
@@ -1044,7 +1083,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1066,7 +1105,9 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取元素数量 </p>
 <dl class="section return"><dt>返回</dt><dd>元素数量 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00303">303</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00304">304</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="byte__writer_8hpp_source.html#l00277">neforce::byte_writer::write_bytes()</a>.</p>
 
 </div>
 </div>
@@ -1076,7 +1117,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1098,7 +1139,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <p>获取字节数 </p>
 <dl class="section return"><dt>返回</dt><dd>总字节数 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00309">309</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00310">310</a> 行定义.</p>
 
 </div>
 </div>
@@ -1108,9 +1149,9 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <div class="memtemplate">
-template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Offset, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Count = dynamic_extent&gt; </div>
+template&lt;size_t Offset, size_t Count = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1124,7 +1165,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1139,7 +1180,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 </dl>
 <dl class="section return"><dt>返回</dt><dd>子视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00426">426</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00427">427</a> 行定义.</p>
 
 </div>
 </div>
@@ -1149,7 +1190,7 @@ template&lt;<a class="el" href="group___platform_dependent_types.html#ga31f11643
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename Element, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Extent = dynamic_extent&gt; </div>
+template&lt;typename Element, size_t Extent = dynamic_extent&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -1167,7 +1208,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1182,7 +1223,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 </dl>
 <dl class="section return"><dt>返回</dt><dd>子视图 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00437">437</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="memory__view_8hpp_source.html">memory_view.hpp</a> 第 <a class="el" href="memory__view_8hpp_source.html#l00438">438</a> 行定义.</p>
 
 </div>
 </div>
@@ -1203,7 +1244,7 @@ template&lt;typename Element, <a class="el" href="group___platform_dependent_typ
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1memory__view.html">memory_view</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

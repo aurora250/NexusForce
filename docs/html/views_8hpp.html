@@ -1,0 +1,352 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: views.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('views_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">views.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>视图适配器与 views 命名空间  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="container_2set_8hpp_source.html">NeForce/core/container/set.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="functor_8hpp_source.html">NeForce/core/functional/functor.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="chunk__view_8hpp_source.html">NeForce/core/iterator/ranges/chunk_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="core_8hpp_source.html">NeForce/core/iterator/ranges/core.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="distinct__view_8hpp_source.html">NeForce/core/iterator/ranges/distinct_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="enumerate__view_8hpp_source.html">NeForce/core/iterator/ranges/enumerate_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="group__by__view_8hpp_source.html">NeForce/core/iterator/ranges/group_by_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="order__by__view_8hpp_source.html">NeForce/core/iterator/ranges/order_by_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="scan__view_8hpp_source.html">NeForce/core/iterator/ranges/scan_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="sliding__view_8hpp_source.html">NeForce/core/iterator/ranges/sliding_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="zip__view_8hpp_source.html">NeForce/core/iterator/ranges/zip_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ref__view_8hpp_source.html">NeForce/core/iterator/ranges/ref_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="filter__view_8hpp_source.html">NeForce/core/iterator/ranges/filter_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="transform__view_8hpp_source.html">NeForce/core/iterator/ranges/transform_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="take__view_8hpp_source.html">NeForce/core/iterator/ranges/take_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="take__while__view_8hpp_source.html">NeForce/core/iterator/ranges/take_while_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="drop__view_8hpp_source.html">NeForce/core/iterator/ranges/drop_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="drop__while__view_8hpp_source.html">NeForce/core/iterator/ranges/drop_while_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="reverse__view_8hpp_source.html">NeForce/core/iterator/ranges/reverse_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="iota__view_8hpp_source.html">NeForce/core/iterator/ranges/iota_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="repeat__view_8hpp_source.html">NeForce/core/iterator/ranges/repeat_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="join__view_8hpp_source.html">NeForce/core/iterator/ranges/join_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="element__view_8hpp_source.html">NeForce/core/iterator/ranges/element_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="common__view_8hpp_source.html">NeForce/core/iterator/ranges/common_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="counted__view_8hpp_source.html">NeForce/core/iterator/ranges/counted_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="concat__view_8hpp_source.html">NeForce/core/iterator/ranges/concat_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="subrange__view_8hpp_source.html">NeForce/core/iterator/ranges/subrange_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="split__view_8hpp_source.html">NeForce/core/iterator/ranges/split_view.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="slice__view_8hpp_source.html">NeForce/core/iterator/ranges/slice_view.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+views.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="views_8hpp__incl.svg" width="4275" height="1835"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="views_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aall_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aall_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1all__adaptor.html">neforce::ranges::views::all_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">范围到视图的工厂适配器  <a href="structneforce_1_1ranges_1_1views_1_1all__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Afilter_5Fadaptor_5Fclosure_3C_20Pred_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Afilter_5Fadaptor_5Fclosure_3C_20Pred_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure.html">neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">filter 适配器闭包，持有过滤谓词  <a href="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Afilter_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Afilter_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1filter__adaptor.html">neforce::ranges::views::filter_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">filter 适配器，绑定谓词得到闭包或直接过滤范围  <a href="structneforce_1_1ranges_1_1views_1_1filter__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atransform_5Fadaptor_5Fclosure_3C_20Func_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atransform_5Fadaptor_5Fclosure_3C_20Func_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure.html">neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">transform 适配器闭包，持有变换函数  <a href="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atransform_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atransform_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1transform__adaptor.html">neforce::ranges::views::transform_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">transform 适配器，绑定变换函数得到闭包或直接作用于范围  <a href="structneforce_1_1ranges_1_1views_1_1transform__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fadaptor_5Fclosure_3C_20DiffType_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fadaptor_5Fclosure_3C_20DiffType_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1take__adaptor__closure.html">neforce::ranges::views::take_adaptor_closure&lt; DiffType &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">take 适配器闭包，持有要保留的元素个数  <a href="structneforce_1_1ranges_1_1views_1_1take__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1take__adaptor.html">neforce::ranges::views::take_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">take 适配器，绑定计数得到闭包或直接截取范围前段  <a href="structneforce_1_1ranges_1_1views_1_1take__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fwhile_5Fadaptor_5Fclosure_3C_20Pred_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fwhile_5Fadaptor_5Fclosure_3C_20Pred_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1take__while__adaptor__closure.html">neforce::ranges::views::take_while_adaptor_closure&lt; Pred &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">take_while 适配器闭包，持有前缀判定谓词  <a href="structneforce_1_1ranges_1_1views_1_1take__while__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fwhile_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Atake_5Fwhile_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1take__while__adaptor.html">neforce::ranges::views::take_while_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">take_while 适配器，绑定谓词得到闭包或直接截取前缀  <a href="structneforce_1_1ranges_1_1views_1_1take__while__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fadaptor_5Fclosure_3C_20DiffType_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fadaptor_5Fclosure_3C_20DiffType_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure.html">neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop 适配器闭包，持有要丢弃的元素个数  <a href="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__adaptor.html">neforce::ranges::views::drop_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop 适配器，绑定计数得到闭包或直接跳过范围前段  <a href="structneforce_1_1ranges_1_1views_1_1drop__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fwhile_5Fadaptor_5Fclosure_3C_20Pred_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fwhile_5Fadaptor_5Fclosure_3C_20Pred_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__while__adaptor__closure.html">neforce::ranges::views::drop_while_adaptor_closure&lt; Pred &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop_while 适配器闭包，持有前缀判定谓词  <a href="structneforce_1_1ranges_1_1views_1_1drop__while__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fwhile_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adrop_5Fwhile_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__while__adaptor.html">neforce::ranges::views::drop_while_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop_while 适配器，绑定谓词得到闭包或直接跳过前缀  <a href="structneforce_1_1ranges_1_1views_1_1drop__while__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Areverse_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Areverse_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure.html">neforce::ranges::views::reverse_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">reverse 适配器闭包，无参数  <a href="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Areverse_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Areverse_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1reverse__adaptor.html">neforce::ranges::views::reverse_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">reverse 适配器，产生闭包或直接反转范围  <a href="structneforce_1_1ranges_1_1views_1_1reverse__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aiota_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aiota_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1iota__adaptor.html">neforce::ranges::views::iota_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">iota 适配器，产生递增序列视图  <a href="structneforce_1_1ranges_1_1views_1_1iota__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Arepeat_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Arepeat_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1repeat__adaptor.html">neforce::ranges::views::repeat_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">repeat 适配器，产生重复同一值的视图  <a href="structneforce_1_1ranges_1_1views_1_1repeat__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Acommon_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Acommon_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1common__adaptor__closure.html">neforce::ranges::views::common_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">common 适配器闭包，无参数  <a href="structneforce_1_1ranges_1_1views_1_1common__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Acommon_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Acommon_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1common__adaptor.html">neforce::ranges::views::common_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">common 适配器，产生闭包或直接把范围统一为 common 范围  <a href="structneforce_1_1ranges_1_1views_1_1common__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Ajoin_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Ajoin_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure.html">neforce::ranges::views::join_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">join 适配器闭包，无参数  <a href="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Ajoin_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Ajoin_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1join__adaptor.html">neforce::ranges::views::join_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">join 适配器，产生闭包或直接展平嵌套范围  <a href="structneforce_1_1ranges_1_1views_1_1join__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aelements_5Fadaptor_5Fclosure_3C_20N_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aelements_5Fadaptor_5Fclosure_3C_20N_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1elements__adaptor__closure.html">neforce::ranges::views::elements_adaptor_closure&lt; N &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">elements 适配器闭包，取出每个元素的第 N 项  <a href="structneforce_1_1ranges_1_1views_1_1elements__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aelements_5Fadaptor_3C_20N_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aelements_5Fadaptor_3C_20N_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1elements__adaptor.html">neforce::ranges::views::elements_adaptor&lt; N &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">elements 适配器，产生闭包或直接提取第 N 项  <a href="structneforce_1_1ranges_1_1views_1_1elements__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Acounted_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Acounted_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1counted__adaptor.html">neforce::ranges::views::counted_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">counted 适配器，由迭代器与计数构造视图  <a href="structneforce_1_1ranges_1_1views_1_1counted__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aconcat_5Fadaptor_5Fclosure_3C_20V2_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aconcat_5Fadaptor_5Fclosure_3C_20V2_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1concat__adaptor__closure.html">neforce::ranges::views::concat_adaptor_closure&lt; V2 &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">concat 适配器闭包，持有第二个范围  <a href="structneforce_1_1ranges_1_1views_1_1concat__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aconcat_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aconcat_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1concat__adaptor.html">neforce::ranges::views::concat_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">concat 适配器，绑定第二个范围得到闭包或直接拼接两个范围  <a href="structneforce_1_1ranges_1_1views_1_1concat__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Asplit_5Fadaptor_5Fclosure_3C_20T_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Asplit_5Fadaptor_5Fclosure_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1split__adaptor__closure.html">neforce::ranges::views::split_adaptor_closure&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">split 适配器闭包，持有分隔元素  <a href="structneforce_1_1ranges_1_1views_1_1split__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Asplit_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Asplit_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1split__adaptor.html">neforce::ranges::views::split_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">split 适配器，绑定分隔元素得到闭包或直接切分范围  <a href="structneforce_1_1ranges_1_1views_1_1split__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aslice_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aslice_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure.html">neforce::ranges::views::slice_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">slice 适配器闭包，持有下标区间  <a href="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aslice_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aslice_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1slice__adaptor.html">neforce::ranges::views::slice_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">slice 适配器，绑定下标区间得到闭包或直接截取范围  <a href="structneforce_1_1ranges_1_1views_1_1slice__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1distinct__adaptor__closure.html">neforce::ranges::views::distinct_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">去重适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1distinct__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1distinct__adaptor.html">neforce::ranges::views::distinct_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">去重适配器  <a href="structneforce_1_1ranges_1_1views_1_1distinct__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1distinct__by__adaptor__closure.html">neforce::ranges::views::distinct_by_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键去重适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1distinct__by__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fby_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Adistinct_5Fby_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1distinct__by__adaptor.html">neforce::ranges::views::distinct_by_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键去重适配器  <a href="structneforce_1_1ranges_1_1views_1_1distinct__by__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1order__by__adaptor__closure.html">neforce::ranges::views::order_by_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键升序排序适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1order__by__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1order__by__adaptor.html">neforce::ranges::views::order_by_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键升序排序适配器  <a href="structneforce_1_1ranges_1_1views_1_1order__by__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fdescending_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fdescending_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1order__by__descending__adaptor__closure.html">neforce::ranges::views::order_by_descending_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键降序排序适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1order__by__descending__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fdescending_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aorder_5Fby_5Fdescending_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1order__by__descending__adaptor.html">neforce::ranges::views::order_by_descending_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键降序排序适配器  <a href="structneforce_1_1ranges_1_1views_1_1order__by__descending__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure.html">neforce::ranges::views::then_by_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加升序次级键的适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1then__by__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1then__by__adaptor.html">neforce::ranges::views::then_by_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加升序次级键的适配器  <a href="structneforce_1_1ranges_1_1views_1_1then__by__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fdescending_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fdescending_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1then__by__descending__adaptor__closure.html">neforce::ranges::views::then_by_descending_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加降序次级键的适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1then__by__descending__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fdescending_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Athen_5Fby_5Fdescending_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1then__by__descending__adaptor.html">neforce::ranges::views::then_by_descending_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加降序次级键的适配器  <a href="structneforce_1_1ranges_1_1views_1_1then__by__descending__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fadaptor_5Fclosure_3C_20Key_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1group__by__adaptor__closure.html">neforce::ranges::views::group_by_adaptor_closure&lt; Key &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键分组适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1group__by__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fself_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fself_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1group__by__self__adaptor__closure.html">neforce::ranges::views::group_by_self_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按元素自身分组的适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1group__by__self__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Agroup_5Fby_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1group__by__adaptor.html">neforce::ranges::views::group_by_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">按键分组适配器  <a href="structneforce_1_1ranges_1_1views_1_1group__by__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Achunk_5Fadaptor_5Fclosure_3C_20DiffType_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Achunk_5Fadaptor_5Fclosure_3C_20DiffType_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1chunk__adaptor__closure.html">neforce::ranges::views::chunk_adaptor_closure&lt; DiffType &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">分块适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1chunk__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Achunk_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Achunk_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1chunk__adaptor.html">neforce::ranges::views::chunk_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">分块适配器  <a href="structneforce_1_1ranges_1_1views_1_1chunk__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Asliding_5Fadaptor_5Fclosure_3C_20DiffType_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Asliding_5Fadaptor_5Fclosure_3C_20DiffType_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1sliding__adaptor__closure.html">neforce::ranges::views::sliding_adaptor_closure&lt; DiffType &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">滑动窗口适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1sliding__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Asliding_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Asliding_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1sliding__adaptor.html">neforce::ranges::views::sliding_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">滑动窗口适配器  <a href="structneforce_1_1ranges_1_1views_1_1sliding__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Azip_5Fadaptor_5Fclosure_3C_20V2_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Azip_5Fadaptor_5Fclosure_3C_20V2_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1zip__adaptor__closure.html">neforce::ranges::views::zip_adaptor_closure&lt; V2 &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">配对适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1zip__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Azip_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Azip_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1zip__adaptor.html">neforce::ranges::views::zip_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">配对适配器  <a href="structneforce_1_1ranges_1_1views_1_1zip__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aenumerate_5Fadaptor_5Fclosure" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aenumerate_5Fadaptor_5Fclosure"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1enumerate__adaptor__closure.html">neforce::ranges::views::enumerate_adaptor_closure</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">附带下标适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1enumerate__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Aenumerate_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Aenumerate_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1enumerate__adaptor.html">neforce::ranges::views::enumerate_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">附带下标适配器  <a href="structneforce_1_1ranges_1_1views_1_1enumerate__adaptor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Ascan_5Fadaptor_5Fclosure_3C_20T_2C_20Op_20_3E" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Ascan_5Fadaptor_5Fclosure_3C_20T_2C_20Op_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1scan__adaptor__closure.html">neforce::ranges::views::scan_adaptor_closure&lt; T, Op &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">前缀累计适配器闭包  <a href="structneforce_1_1ranges_1_1views_1_1scan__adaptor__closure.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aranges_3A_3Aviews_3A_3Ascan_5Fadaptor" id="r_neforce_3A_3Aranges_3A_3Aviews_3A_3Ascan_5Fadaptor"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1views_1_1scan__adaptor.html">neforce::ranges::views::scan_adaptor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">前缀累计适配器  <a href="structneforce_1_1ranges_1_1views_1_1scan__adaptor.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a60ef1990ccd0ec5a669fd8258fe41e50" id="r_a60ef1990ccd0ec5a669fd8258fe41e50"><td class="memItemLeft"><a id="a60ef1990ccd0ec5a669fd8258fe41e50" name="a60ef1990ccd0ec5a669fd8258fe41e50"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1all__adaptor.html">all_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::all</b></td></tr>
+<tr class="memdesc:a60ef1990ccd0ec5a669fd8258fe41e50"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 all 适配器对象 <br /></td></tr>
+<tr class="memitem:a9ef3b2a8d4f6ac7045b8acd81776bc58" id="r_a9ef3b2a8d4f6ac7045b8acd81776bc58"><td class="memItemLeft"><a id="a9ef3b2a8d4f6ac7045b8acd81776bc58" name="a9ef3b2a8d4f6ac7045b8acd81776bc58"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1filter__adaptor.html">filter_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::filter</b></td></tr>
+<tr class="memdesc:a9ef3b2a8d4f6ac7045b8acd81776bc58"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 filter 适配器对象 <br /></td></tr>
+<tr class="memitem:a822dbf5f4eb50a038e6ebad4edd498d3" id="r_a822dbf5f4eb50a038e6ebad4edd498d3"><td class="memItemLeft"><a id="a822dbf5f4eb50a038e6ebad4edd498d3" name="a822dbf5f4eb50a038e6ebad4edd498d3"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1transform__adaptor.html">transform_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::transform</b></td></tr>
+<tr class="memdesc:a822dbf5f4eb50a038e6ebad4edd498d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 transform 适配器对象 <br /></td></tr>
+<tr class="memitem:a82a1319e089c094daf738d8f0c33e6a6" id="r_a82a1319e089c094daf738d8f0c33e6a6"><td class="memItemLeft"><a id="a82a1319e089c094daf738d8f0c33e6a6" name="a82a1319e089c094daf738d8f0c33e6a6"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1take__adaptor.html">take_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::take</b></td></tr>
+<tr class="memdesc:a82a1319e089c094daf738d8f0c33e6a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 take 适配器对象 <br /></td></tr>
+<tr class="memitem:af840ef9772869b4cf1703e027baa850f" id="r_af840ef9772869b4cf1703e027baa850f"><td class="memItemLeft"><a id="af840ef9772869b4cf1703e027baa850f" name="af840ef9772869b4cf1703e027baa850f"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1take__while__adaptor.html">take_while_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::take_while</b></td></tr>
+<tr class="memdesc:af840ef9772869b4cf1703e027baa850f"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 take_while 适配器对象 <br /></td></tr>
+<tr class="memitem:a89bc3cca615a703bc5da683d9990f34d" id="r_a89bc3cca615a703bc5da683d9990f34d"><td class="memItemLeft"><a id="a89bc3cca615a703bc5da683d9990f34d" name="a89bc3cca615a703bc5da683d9990f34d"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__adaptor.html">drop_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::drop</b></td></tr>
+<tr class="memdesc:a89bc3cca615a703bc5da683d9990f34d"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 drop 适配器对象 <br /></td></tr>
+<tr class="memitem:a6b9ca3066a74cb419c5c511f9639e1e3" id="r_a6b9ca3066a74cb419c5c511f9639e1e3"><td class="memItemLeft"><a id="a6b9ca3066a74cb419c5c511f9639e1e3" name="a6b9ca3066a74cb419c5c511f9639e1e3"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1drop__while__adaptor.html">drop_while_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::drop_while</b></td></tr>
+<tr class="memdesc:a6b9ca3066a74cb419c5c511f9639e1e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 drop_while 适配器对象 <br /></td></tr>
+<tr class="memitem:a1d7e28b1f9a64494360df20591014fd6" id="r_a1d7e28b1f9a64494360df20591014fd6"><td class="memItemLeft"><a id="a1d7e28b1f9a64494360df20591014fd6" name="a1d7e28b1f9a64494360df20591014fd6"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1reverse__adaptor.html">reverse_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::reverse</b></td></tr>
+<tr class="memdesc:a1d7e28b1f9a64494360df20591014fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 reverse 适配器对象 <br /></td></tr>
+<tr class="memitem:aa01424ed7a47a8469fbf7b10c929c915" id="r_aa01424ed7a47a8469fbf7b10c929c915"><td class="memItemLeft"><a id="aa01424ed7a47a8469fbf7b10c929c915" name="aa01424ed7a47a8469fbf7b10c929c915"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1iota__adaptor.html">iota_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::iota</b></td></tr>
+<tr class="memdesc:aa01424ed7a47a8469fbf7b10c929c915"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 iota 适配器对象 <br /></td></tr>
+<tr class="memitem:ab9ee7194310f4a87745dddf667f8ee38" id="r_ab9ee7194310f4a87745dddf667f8ee38"><td class="memItemLeft"><a id="ab9ee7194310f4a87745dddf667f8ee38" name="ab9ee7194310f4a87745dddf667f8ee38"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1repeat__adaptor.html">repeat_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::repeat</b></td></tr>
+<tr class="memdesc:ab9ee7194310f4a87745dddf667f8ee38"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 repeat 适配器对象 <br /></td></tr>
+<tr class="memitem:a40e89b9c26c5f94812f88989bed842d6" id="r_a40e89b9c26c5f94812f88989bed842d6"><td class="memItemLeft"><a id="a40e89b9c26c5f94812f88989bed842d6" name="a40e89b9c26c5f94812f88989bed842d6"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1common__adaptor.html">common_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::common</b></td></tr>
+<tr class="memdesc:a40e89b9c26c5f94812f88989bed842d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 common 适配器对象 <br /></td></tr>
+<tr class="memitem:a60f31988babf1b28a3b8e35e180c9ce2" id="r_a60f31988babf1b28a3b8e35e180c9ce2"><td class="memItemLeft"><a id="a60f31988babf1b28a3b8e35e180c9ce2" name="a60f31988babf1b28a3b8e35e180c9ce2"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1join__adaptor.html">join_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::join</b></td></tr>
+<tr class="memdesc:a60f31988babf1b28a3b8e35e180c9ce2"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 join 适配器对象 <br /></td></tr>
+<tr class="memitem:a0665a0aa3ec222d529faf96a1e41aa15" id="r_a0665a0aa3ec222d529faf96a1e41aa15"><td class="memTemplParams" colspan="2"><a id="a0665a0aa3ec222d529faf96a1e41aa15" name="a0665a0aa3ec222d529faf96a1e41aa15"></a>
+template&lt;size_t N&gt; </td></tr>
+<tr class="memitem:a0665a0aa3ec222d529faf96a1e41aa15 template"><td class="memItemLeft">constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1elements__adaptor.html">elements_adaptor</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>neforce::ranges::views::elements</b></td></tr>
+<tr class="memdesc:a0665a0aa3ec222d529faf96a1e41aa15"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 elements 适配器对象模板 <br /></td></tr>
+<tr class="memitem:a0f28e97dc94f1925e86e6424fa5ba12c" id="r_a0f28e97dc94f1925e86e6424fa5ba12c"><td class="memItemLeft"><a id="a0f28e97dc94f1925e86e6424fa5ba12c" name="a0f28e97dc94f1925e86e6424fa5ba12c"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1elements__adaptor__closure.html">elements_adaptor_closure</a>&lt; 0 &gt;&#160;</td><td class="memItemRight"><b>neforce::ranges::views::keys</b></td></tr>
+<tr class="memdesc:a0f28e97dc94f1925e86e6424fa5ba12c"><td class="mdescLeft">&#160;</td><td class="mdescRight">取键的适配器对象，等价于 elements&lt;0&gt; <br /></td></tr>
+<tr class="memitem:a5508a7fef497cd08dd73f6a83a6c617d" id="r_a5508a7fef497cd08dd73f6a83a6c617d"><td class="memItemLeft"><a id="a5508a7fef497cd08dd73f6a83a6c617d" name="a5508a7fef497cd08dd73f6a83a6c617d"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1elements__adaptor__closure.html">elements_adaptor_closure</a>&lt; 1 &gt;&#160;</td><td class="memItemRight"><b>neforce::ranges::views::values</b></td></tr>
+<tr class="memdesc:a5508a7fef497cd08dd73f6a83a6c617d"><td class="mdescLeft">&#160;</td><td class="mdescRight">取值的适配器对象，等价于 elements&lt;1&gt; <br /></td></tr>
+<tr class="memitem:a418be975bb0625feeabb45c89744662f" id="r_a418be975bb0625feeabb45c89744662f"><td class="memItemLeft"><a id="a418be975bb0625feeabb45c89744662f" name="a418be975bb0625feeabb45c89744662f"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1counted__adaptor.html">counted_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::counted</b></td></tr>
+<tr class="memdesc:a418be975bb0625feeabb45c89744662f"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 counted 适配器对象 <br /></td></tr>
+<tr class="memitem:a4d43814c52bfb88ed70527a6d3e475fa" id="r_a4d43814c52bfb88ed70527a6d3e475fa"><td class="memItemLeft"><a id="a4d43814c52bfb88ed70527a6d3e475fa" name="a4d43814c52bfb88ed70527a6d3e475fa"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1concat__adaptor.html">concat_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::concat</b></td></tr>
+<tr class="memdesc:a4d43814c52bfb88ed70527a6d3e475fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 concat 适配器对象 <br /></td></tr>
+<tr class="memitem:a70f490dcc1e8d28a1b8cd8de594e1af0" id="r_a70f490dcc1e8d28a1b8cd8de594e1af0"><td class="memItemLeft"><a id="a70f490dcc1e8d28a1b8cd8de594e1af0" name="a70f490dcc1e8d28a1b8cd8de594e1af0"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1split__adaptor.html">split_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::split</b></td></tr>
+<tr class="memdesc:a70f490dcc1e8d28a1b8cd8de594e1af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 split 适配器对象 <br /></td></tr>
+<tr class="memitem:aa8874e566a13abc6218d5f86f6ba5e41" id="r_aa8874e566a13abc6218d5f86f6ba5e41"><td class="memItemLeft"><a id="aa8874e566a13abc6218d5f86f6ba5e41" name="aa8874e566a13abc6218d5f86f6ba5e41"></a>
+constexpr <a class="el" href="structneforce_1_1ranges_1_1views_1_1slice__adaptor.html">slice_adaptor</a>&#160;</td><td class="memItemRight"><b>neforce::ranges::views::slice</b></td></tr>
+<tr class="memdesc:aa8874e566a13abc6218d5f86f6ba5e41"><td class="mdescLeft">&#160;</td><td class="mdescRight">可管道使用的 slice 适配器对象 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>视图适配器与 views 命名空间 </p>
+
+<p class="definition">在文件 <a class="el" href="views_8hpp_source.html">views.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>iterator</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="views_8hpp.html">views.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

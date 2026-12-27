@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 交换性工具</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___swap_utility.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___swap_utility.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -125,7 +146,7 @@ $(function(){initNavTree('group___swap_utility.html','',''); });
 <tr class="memitem:gab106ef0baa227d25848843acb2326de7" id="r_gab106ef0baa227d25848843acb2326de7"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gab106ef0baa227d25848843acb2326de7 template"><td class="memItemLeft">constexpr <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="group___type_special_member_function_checks.html#ga0ee4ae6e2e0ff6479559b97ff899cf4c">is_move_constructible_v</a>&lt; T &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#ga14b7528059328f6f8b7b0a90d3f93f4d">is_move_assignable_v</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gab106ef0baa227d25848843acb2326de7">neforce::swap</a> (T &amp;lhs, T &amp;rhs) noexcept(<a class="el" href="group___type_special_member_function_checks.html#gae20ac6ad74f8179d6959c23cbda15965">is_nothrow_move_constructible_v</a>&lt; T &gt; &amp;&amp;<a class="el" href="group___type_special_member_function_checks.html#ga4e478e886bb3f1dba6b5b2033f6b4702">is_nothrow_move_assignable_v</a>&lt; T &gt;)</td></tr>
 <tr class="memdesc:gab106ef0baa227d25848843acb2326de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个相同类型的值  <br /></td></tr>
-<tr class="memitem:gadc7861e1c6a1837f0ada0e85966d9b20" id="r_gadc7861e1c6a1837f0ada0e85966d9b20"><td class="memTemplParams" colspan="2">template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </td></tr>
+<tr class="memitem:gadc7861e1c6a1837f0ada0e85966d9b20" id="r_gadc7861e1c6a1837f0ada0e85966d9b20"><td class="memTemplParams" colspan="2">template&lt;typename T, size_t Size&gt; </td></tr>
 <tr class="memitem:gadc7861e1c6a1837f0ada0e85966d9b20 template"><td class="memItemLeft">constexpr <a class="el" href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">enable_if_t</a>&lt; <a class="el" href="structneforce_1_1is__swappable.html">is_swappable</a>&lt; T &gt;::value &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gadc7861e1c6a1837f0ada0e85966d9b20">neforce::swap</a> (T(&amp;lhs)[Size], T(&amp;rhs)[Size]) noexcept(<a class="el" href="structneforce_1_1is__nothrow__swappable.html">is_nothrow_swappable</a>&lt; T &gt;::value)</td></tr>
 <tr class="memdesc:gadc7861e1c6a1837f0ada0e85966d9b20"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个相同类型的数组  <br /></td></tr>
 <tr class="memitem:ga71b9da583fb3cb5d5f79ff8cfc663540" id="r_ga71b9da583fb3cb5d5f79ff8cfc663540"><td class="memItemLeft"><a id="ga71b9da583fb3cb5d5f79ff8cfc663540" name="ga71b9da583fb3cb5d5f79ff8cfc663540"></a>
@@ -139,15 +160,15 @@ void&#160;</td><td class="memItemRight"><b>neforce::swap</b> ()=delete</td></tr>
 变量</h2></td></tr>
 <tr class="memitem:ga7eca0ea572a4920d34729ba48b45ca82" id="r_ga7eca0ea572a4920d34729ba48b45ca82"><td class="memTemplParams" colspan="2"><a id="ga7eca0ea572a4920d34729ba48b45ca82" name="ga7eca0ea572a4920d34729ba48b45ca82"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:ga7eca0ea572a4920d34729ba48b45ca82 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_swappable_v</b> = <a class="el" href="structneforce_1_1is__swappable.html">is_swappable</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:ga7eca0ea572a4920d34729ba48b45ca82 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_swappable_v</b></td></tr>
 <tr class="memdesc:ga7eca0ea572a4920d34729ba48b45ca82"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_swappable的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gafcc46bf052d9d5c47c99d6a20dadd5bc" id="r_gafcc46bf052d9d5c47c99d6a20dadd5bc"><td class="memTemplParams" colspan="2"><a id="gafcc46bf052d9d5c47c99d6a20dadd5bc" name="gafcc46bf052d9d5c47c99d6a20dadd5bc"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gafcc46bf052d9d5c47c99d6a20dadd5bc template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_swappable_v</b> = <a class="el" href="structneforce_1_1is__nothrow__swappable.html">is_nothrow_swappable</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gafcc46bf052d9d5c47c99d6a20dadd5bc template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_nothrow_swappable_v</b></td></tr>
 <tr class="memdesc:gafcc46bf052d9d5c47c99d6a20dadd5bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_nothrow_swappable的便捷变量模板 <br /></td></tr>
 <tr class="memitem:gab32e484a2d5fe6f972af5e524832bd83" id="r_gab32e484a2d5fe6f972af5e524832bd83"><td class="memTemplParams" colspan="2"><a id="gab32e484a2d5fe6f972af5e524832bd83" name="gab32e484a2d5fe6f972af5e524832bd83"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:gab32e484a2d5fe6f972af5e524832bd83 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_trivially_swappable_v</b> = <a class="el" href="structneforce_1_1is__trivially__swappable.html">is_trivially_swappable</a>&lt;T&gt;::value</td></tr>
+<tr class="memitem:gab32e484a2d5fe6f972af5e524832bd83 template"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><b>neforce::is_trivially_swappable_v</b></td></tr>
 <tr class="memdesc:gab32e484a2d5fe6f972af5e524832bd83"><td class="mdescLeft">&#160;</td><td class="mdescRight">is_trivially_swappable的便捷变量模板 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -201,7 +222,7 @@ template&lt;typename T, typename U = T&gt; </div>
 
 <p class="reference">引用了 <a class="el" href="#ga547bf8c038c69a1c8d0d83a5c7c3410c">exchange()</a>, <a class="el" href="type__traits_8hpp_source.html#l02886">is_nothrow_assignable_v</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l02862">is_nothrow_move_constructible_v</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#ga547bf8c038c69a1c8d0d83a5c7c3410c">exchange()</a>, <a class="el" href="virtual__thread_8hpp_source.html#l00708">neforce::virtual_thread_task&lt; T &gt;::operator=()</a>, <a class="el" href="virtual__thread_8hpp_source.html#l00422">neforce::virtual_thread_task&lt; void &gt;::operator=()</a>, <a class="el" href="socket__base_8hpp_source.html#l00417">neforce::socket_base::release()</a>, <a class="el" href="virtual__thread_8hpp_source.html#l00701">neforce::virtual_thread_task&lt; T &gt;::virtual_thread_task()</a> , 以及 <a class="el" href="virtual__thread_8hpp_source.html#l00415">neforce::virtual_thread_task&lt; void &gt;::virtual_thread_task()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ga547bf8c038c69a1c8d0d83a5c7c3410c">exchange()</a>.</p>
 
 </div>
 </div>
@@ -249,7 +270,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02923">is_nothrow_move_assignable_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02862">is_nothrow_move_constructible_v</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00582">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l02923">is_nothrow_move_assignable_v</a>, <a class="el" href="type__traits_8hpp_source.html#l02862">is_nothrow_move_constructible_v</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00585">swap()</a>.</p>
 
 </div>
 </div>
@@ -259,7 +280,7 @@ template&lt;typename T&gt; </div>
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> Size&gt; </div>
+template&lt;typename T, size_t Size&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -298,7 +319,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00582">swap()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
+<p class="reference">引用了 <a class="el" href="unique__ptr_8hpp_source.html#l00585">swap()</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
 
 </div>
 </div>
@@ -315,7 +336,7 @@ template&lt;typename T, <a class="el" href="group___platform_dependent_types.htm
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

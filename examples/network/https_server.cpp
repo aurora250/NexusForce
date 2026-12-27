@@ -99,7 +99,7 @@ int main() {
         if (req.has_session()) {
             http_session* sess = req.session;
             const auto visits_str = sess->get("visits");
-            visit_count = visits_str.empty() ? 0 : to_int32(visits_str);
+            visit_count = visits_str.empty() ? 0 : to_int32(visits_str.view());
             visit_count++;
             sess->set("visits", to_string(visit_count));
         }
@@ -221,6 +221,7 @@ int main() {
     // 启动
     // =========================================================================
     if (server.start()) {
+        thread io_thread([&ioc] { ioc.run(); });
         printfln("HTTPS Server started on https://localhost:{}", static_cast<uint16_t>(server.port()));
         println("  Supports: HTTP/1.1 and HTTP/2 (h2 via ALPN)");
         println("\n  Test with HTTP/1.1:");

@@ -1,0 +1,1026 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::http2_client类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http2__client.html','','classneforce_1_1http_1_1http2__client-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::http2_client类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>HTTP/2 客户端  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="http2__client_8hpp_source.html">http2_client.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 客户端配置  <a href="structneforce_1_1http_1_1http2__client_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:af608d523662ee182fd80ef74241e02cd" id="r_af608d523662ee182fd80ef74241e02cd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ioc)</td></tr>
+<tr class="memdesc:af608d523662ee182fd80ef74241e02cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 HTTP/2 客户端  <br /></td></tr>
+<tr class="memitem:aae5e8c71d37c08e09cb973cd63ca29c0" id="r_aae5e8c71d37c08e09cb973cd63ca29c0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae5e8c71d37c08e09cb973cd63ca29c0">http2_client</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ioc, <a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:aae5e8c71d37c08e09cb973cd63ca29c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 HTTP/2 客户端  <br /></td></tr>
+<tr class="memitem:ad30b0284c12047365925ceba3960c273" id="r_ad30b0284c12047365925ceba3960c273"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad30b0284c12047365925ceba3960c273">http2_client</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ioc, <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx)</td></tr>
+<tr class="memdesc:ad30b0284c12047365925ceba3960c273"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 HTTP/2 客户端  <br /></td></tr>
+<tr class="memitem:a0e7a221e5aaec3b7e9eafa261197e2b4" id="r_a0e7a221e5aaec3b7e9eafa261197e2b4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0e7a221e5aaec3b7e9eafa261197e2b4">http2_client</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ioc, <a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx, <a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a0e7a221e5aaec3b7e9eafa261197e2b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 HTTP/2 客户端  <br /></td></tr>
+<tr class="memitem:a80f5152081a319a3ce28265a97b5a95a" id="r_a80f5152081a319a3ce28265a97b5a95a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a80f5152081a319a3ce28265a97b5a95a">set_config</a> (<a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a80f5152081a319a3ce28265a97b5a95a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端配置  <br /></td></tr>
+<tr class="memitem:add239796d32b51adb86d1fcf865758a0" id="r_add239796d32b51adb86d1fcf865758a0"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#add239796d32b51adb86d1fcf865758a0">get_config</a> () const noexcept</td></tr>
+<tr class="memdesc:add239796d32b51adb86d1fcf865758a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取客户端配置  <br /></td></tr>
+<tr class="memitem:a195dfeaf5ae36ce07d691f93f1027ac3" id="r_a195dfeaf5ae36ce07d691f93f1027ac3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a195dfeaf5ae36ce07d691f93f1027ac3">set_ssl_context</a> (<a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx)</td></tr>
+<tr class="memdesc:a195dfeaf5ae36ce07d691f93f1027ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 TLS 上下文  <br /></td></tr>
+<tr class="memitem:a4b5344e99240f14d4eb38c1b98818a4d" id="r_a4b5344e99240f14d4eb38c1b98818a4d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4b5344e99240f14d4eb38c1b98818a4d">connect</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;host, <a class="el" href="structneforce_1_1ports.html">ports</a> port, bool use_tls=false)</td></tr>
+<tr class="memdesc:a4b5344e99240f14d4eb38c1b98818a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">建立/复用到目标端的传输连接  <br /></td></tr>
+<tr class="memitem:af34bc92d6b9138924a70e8f0fa6540b0" id="r_af34bc92d6b9138924a70e8f0fa6540b0"><td class="memItemLeft"><a id="af34bc92d6b9138924a70e8f0fa6540b0" name="af34bc92d6b9138924a70e8f0fa6540b0"></a>
+void&#160;</td><td class="memItemRight"><b>close</b> ()</td></tr>
+<tr class="memdesc:af34bc92d6b9138924a70e8f0fa6540b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭连接 <br /></td></tr>
+<tr class="memitem:a44706c2e3ea4d1ccf44053ccab77fcd0" id="r_a44706c2e3ea4d1ccf44053ccab77fcd0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a44706c2e3ea4d1ccf44053ccab77fcd0">is_connected</a> () const noexcept</td></tr>
+<tr class="memdesc:a44706c2e3ea4d1ccf44053ccab77fcd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否就绪  <br /></td></tr>
+<tr class="memitem:adada0b7b990983f351a2340532b5f6a4" id="r_adada0b7b990983f351a2340532b5f6a4"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#adada0b7b990983f351a2340532b5f6a4">negotiated_alpn</a> () const</td></tr>
+<tr class="memdesc:adada0b7b990983f351a2340532b5f6a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前连接协商出的 ALPN 协议  <br /></td></tr>
+<tr class="memitem:a6e244851b27872bf6f9de6983acf6f62" id="r_a6e244851b27872bf6f9de6983acf6f62"><td class="memItemLeft">const <a class="el" href="classneforce_1_1http_1_1http2__settings.html">http2_settings</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a6e244851b27872bf6f9de6983acf6f62">remote_settings</a> () const noexcept</td></tr>
+<tr class="memdesc:a6e244851b27872bf6f9de6983acf6f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取对端 SETTINGS  <br /></td></tr>
+<tr class="memitem:ae87e32aaf01175ad1054c826c2d85261" id="r_ae87e32aaf01175ad1054c826c2d85261"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae87e32aaf01175ad1054c826c2d85261">last_stream_id</a> () const noexcept</td></tr>
+<tr class="memdesc:ae87e32aaf01175ad1054c826c2d85261"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近分配的流 ID  <br /></td></tr>
+<tr class="memitem:ae5fdd95a564a341dc6efc97cf53d1448" id="r_ae5fdd95a564a341dc6efc97cf53d1448"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae5fdd95a564a341dc6efc97cf53d1448">active_stream_count</a> () const noexcept</td></tr>
+<tr class="memdesc:ae5fdd95a564a341dc6efc97cf53d1448"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前尚未完成的流数量  <br /></td></tr>
+<tr class="memitem:afa48b051b718aaba85c2db0678415548" id="r_afa48b051b718aaba85c2db0678415548"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afa48b051b718aaba85c2db0678415548">goaway_received</a> () const noexcept</td></tr>
+<tr class="memdesc:afa48b051b718aaba85c2db0678415548"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否收到对端 GOAWAY  <br /></td></tr>
+<tr class="memitem:abc3fe46767751fa7a12f642843cba7ff" id="r_abc3fe46767751fa7a12f642843cba7ff"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#abc3fe46767751fa7a12f642843cba7ff">goaway_last_stream_id</a> () const noexcept</td></tr>
+<tr class="memdesc:abc3fe46767751fa7a12f642843cba7ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取对端 GOAWAY 中的 last_stream_id  <br /></td></tr>
+<tr class="memitem:af094a118e4e85b12caa9dfe13054e27c" id="r_af094a118e4e85b12caa9dfe13054e27c"><td class="memItemLeft"><a class="el" href="group___h_t_t_p2.html#gaa6557819c6ad5297be7948739943c163">http2_failure_kind</a>&#160;</td><td class="memItemRight"><a class="el" href="#af094a118e4e85b12caa9dfe13054e27c">last_failure_kind</a> () const noexcept</td></tr>
+<tr class="memdesc:af094a118e4e85b12caa9dfe13054e27c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一次失败的分类  <br /></td></tr>
+<tr class="memitem:a406568b136469dfe6beae85516fb0398" id="r_a406568b136469dfe6beae85516fb0398"><td class="memItemLeft"><a class="el" href="group___h_t_t_p2.html#gada225e3a5ddc9a71fc7af99daeaebfcf">http2_error</a>&#160;</td><td class="memItemRight"><a class="el" href="#a406568b136469dfe6beae85516fb0398">last_failure_error</a> () const noexcept</td></tr>
+<tr class="memdesc:a406568b136469dfe6beae85516fb0398"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一次失败的错误码  <br /></td></tr>
+<tr class="memitem:aee924d12210e6f612b14b75e6e06b73e" id="r_aee924d12210e6f612b14b75e6e06b73e"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aee924d12210e6f612b14b75e6e06b73e">last_failure_stream_id</a> () const noexcept</td></tr>
+<tr class="memdesc:aee924d12210e6f612b14b75e6e06b73e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最近一次失败对应的流 ID  <br /></td></tr>
+<tr class="memitem:a940482546dc4ddcc87ba75669db794c5" id="r_a940482546dc4ddcc87ba75669db794c5"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a>&#160;</td><td class="memItemRight"><a class="el" href="#a940482546dc4ddcc87ba75669db794c5">request</a> (const <a class="el" href="structneforce_1_1http_1_1http__client__request.html">http_client_request</a> &amp;req, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:a940482546dc4ddcc87ba75669db794c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送单个 HTTP/2 请求  <br /></td></tr>
+<tr class="memitem:a7a2cb9adfd843bdaf18f3e86f8e6b536" id="r_a7a2cb9adfd843bdaf18f3e86f8e6b536"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7a2cb9adfd843bdaf18f3e86f8e6b536">request_many</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__client__request.html">http_client_request</a> &gt; &amp;requests, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:a7a2cb9adfd843bdaf18f3e86f8e6b536"><td class="mdescLeft">&#160;</td><td class="mdescRight">在单连接上多路复用发送一批请求  <br /></td></tr>
+<tr class="memitem:a13491f6aeca376c16c23054e521b32c6" id="r_a13491f6aeca376c16c23054e521b32c6"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a>&#160;</td><td class="memItemRight"><a class="el" href="#a13491f6aeca376c16c23054e521b32c6">get</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;url, const <a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;headers={})</td></tr>
+<tr class="memdesc:a13491f6aeca376c16c23054e521b32c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 GET 请求  <br /></td></tr>
+<tr class="memitem:a69b4b000da85404a558055d794261852" id="r_a69b4b000da85404a558055d794261852"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a>&#160;</td><td class="memItemRight"><a class="el" href="#a69b4b000da85404a558055d794261852">post</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;url, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;body=&quot;&quot;, const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;content_type=&quot;application/x-www-form-urlencoded&quot;, const <a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;headers={})</td></tr>
+<tr class="memdesc:a69b4b000da85404a558055d794261852"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 POST 请求  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>HTTP/2 客户端 </p>
+<p>在单条连接上多路复用发起 HTTP/2 请求。</p>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a> ioc;</div>
+<div class="line"><a class="code hl_function" href="#af608d523662ee182fd80ef74241e02cd">http2_client</a> client(ioc);</div>
+<div class="line"><a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;http_client_request&gt;</a> requests = {req1, req2, req3};</div>
+<div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> responses = client.request_many(requests, <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000));</div>
+<div class="line"><span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; response: responses) {</div>
+<div class="line">    <span class="keywordflow">if</span> (response.ok) {</div>
+<div class="line">        <a class="code hl_function" href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">println</a>(response.status, response.body);</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http2__client_html_af608d523662ee182fd80ef74241e02cd"><div class="ttname"><a href="#af608d523662ee182fd80ef74241e02cd">neforce::http::http2_client::http2_client</a></div><div class="ttdeci">http2_client(reactor &amp;ioc)</div><div class="ttdoc">构造 HTTP/2 客户端</div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html"><div class="ttname"><a href="classneforce_1_1reactor.html">neforce::reactor</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00108">reactor.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___console_i_o_html_ga9c4e1ac58957b1892c3091006222f66b"><div class="ttname"><a href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">neforce::println</a></div><div class="ttdeci">void println(Args &amp;&amp;... args)</div><div class="ttdoc">打印多个值并换行</div><div class="ttdef"><b>定义</b> <a href="console_8hpp_source.html#l00742">console.hpp:742</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+</div><!-- fragment --><dl class="section warning"><dt>警告</dt><dd>构造时提供的 <a class="el" href="classneforce_1_1ssl__context.html" title="SSL/TLS 上下文管理类">ssl_context</a> 会被设置为仅协商 ALPN "h2"，请勿复用给其他协议 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http2__client_8hpp_source.html">http2_client.hpp</a> 第 <a class="el" href="http2__client_8hpp_source.html#l00165">165</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="af608d523662ee182fd80ef74241e02cd" name="af608d523662ee182fd80ef74241e02cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af608d523662ee182fd80ef74241e02cd">&#9670;&#160;</a></span>http2_client() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http2_client::http2_client </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ioc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造 HTTP/2 客户端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ioc</td><td>异步 I/O 执行上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client()</a>, <a class="el" href="#aae5e8c71d37c08e09cb973cd63ca29c0">http2_client()</a>, <a class="el" href="#ad30b0284c12047365925ceba3960c273">http2_client()</a> , 以及 <a class="el" href="#a0e7a221e5aaec3b7e9eafa261197e2b4">http2_client()</a>.</p>
+
+</div>
+</div>
+<a id="aae5e8c71d37c08e09cb973cd63ca29c0" name="aae5e8c71d37c08e09cb973cd63ca29c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae5e8c71d37c08e09cb973cd63ca29c0">&#9670;&#160;</a></span>http2_client() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http2_client::http2_client </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ioc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造 HTTP/2 客户端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ioc</td><td>异步 I/O 执行上下文 </td></tr>
+    <tr><td class="paramname">cfg</td><td>客户端配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client()</a>.</p>
+
+</div>
+</div>
+<a id="ad30b0284c12047365925ceba3960c273" name="ad30b0284c12047365925ceba3960c273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad30b0284c12047365925ceba3960c273">&#9670;&#160;</a></span>http2_client() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http2_client::http2_client </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ioc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造 HTTP/2 客户端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ioc</td><td>异步 I/O 执行上下文 </td></tr>
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client()</a>.</p>
+
+</div>
+</div>
+<a id="a0e7a221e5aaec3b7e9eafa261197e2b4" name="a0e7a221e5aaec3b7e9eafa261197e2b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e7a221e5aaec3b7e9eafa261197e2b4">&#9670;&#160;</a></span>http2_client() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::http2_client::http2_client </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ioc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>构造 HTTP/2 客户端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ioc</td><td>异步 I/O 执行上下文 </td></tr>
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+    <tr><td class="paramname">cfg</td><td>客户端配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af608d523662ee182fd80ef74241e02cd">http2_client()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ae5fdd95a564a341dc6efc97cf53d1448" name="ae5fdd95a564a341dc6efc97cf53d1448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5fdd95a564a341dc6efc97cf53d1448">&#9670;&#160;</a></span>active_stream_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_client::active_stream_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前尚未完成的流数量 </p>
+<dl class="section return"><dt>返回</dt><dd>活动流数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae5fdd95a564a341dc6efc97cf53d1448">active_stream_count()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae5fdd95a564a341dc6efc97cf53d1448">active_stream_count()</a>.</p>
+
+</div>
+</div>
+<a id="a4b5344e99240f14d4eb38c1b98818a4d" name="a4b5344e99240f14d4eb38c1b98818a4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b5344e99240f14d4eb38c1b98818a4d">&#9670;&#160;</a></span>connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_client::connect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>use_tls</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>建立/复用到目标端的传输连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>主机名或 IP 地址 </td></tr>
+    <tr><td class="paramname">port</td><td>端口 </td></tr>
+    <tr><td class="paramname">use_tls</td><td>是否使用 TLS </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>连接就绪返回 true </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>TLS 未协商出 "h2" 时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1exception.html" title="异常基类">exception</a></td><td>传输层失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a4b5344e99240f14d4eb38c1b98818a4d">connect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4b5344e99240f14d4eb38c1b98818a4d">connect()</a>.</p>
+
+</div>
+</div>
+<a id="a13491f6aeca376c16c23054e521b32c6" name="a13491f6aeca376c16c23054e521b32c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13491f6aeca376c16c23054e521b32c6">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> neforce::http::http2_client::get </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>headers</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>发送 GET 请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">url</td><td>请求 URL </td></tr>
+    <tr><td class="paramname">headers</td><td>自定义请求头 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>协议错误或超时时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a13491f6aeca376c16c23054e521b32c6">get()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a13491f6aeca376c16c23054e521b32c6">get()</a>.</p>
+
+</div>
+</div>
+<a id="add239796d32b51adb86d1fcf865758a0" name="add239796d32b51adb86d1fcf865758a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add239796d32b51adb86d1fcf865758a0">&#9670;&#160;</a></span>get_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a> &amp; neforce::http::http2_client::get_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取客户端配置 </p>
+<dl class="section return"><dt>返回</dt><dd>配置常量引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#add239796d32b51adb86d1fcf865758a0">get_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#add239796d32b51adb86d1fcf865758a0">get_config()</a>.</p>
+
+</div>
+</div>
+<a id="abc3fe46767751fa7a12f642843cba7ff" name="abc3fe46767751fa7a12f642843cba7ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc3fe46767751fa7a12f642843cba7ff">&#9670;&#160;</a></span>goaway_last_stream_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_client::goaway_last_stream_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取对端 GOAWAY 中的 last_stream_id </p>
+<dl class="section return"><dt>返回</dt><dd>对端最后处理的流 ID，未收到 GOAWAY 返回 0 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#abc3fe46767751fa7a12f642843cba7ff">goaway_last_stream_id()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#abc3fe46767751fa7a12f642843cba7ff">goaway_last_stream_id()</a>.</p>
+
+</div>
+</div>
+<a id="afa48b051b718aaba85c2db0678415548" name="afa48b051b718aaba85c2db0678415548"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa48b051b718aaba85c2db0678415548">&#9670;&#160;</a></span>goaway_received()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_client::goaway_received </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查是否收到对端 GOAWAY </p>
+<dl class="section return"><dt>返回</dt><dd>收到返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#afa48b051b718aaba85c2db0678415548">goaway_received()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#afa48b051b718aaba85c2db0678415548">goaway_received()</a>.</p>
+
+</div>
+</div>
+<a id="a44706c2e3ea4d1ccf44053ccab77fcd0" name="a44706c2e3ea4d1ccf44053ccab77fcd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44706c2e3ea4d1ccf44053ccab77fcd0">&#9670;&#160;</a></span>is_connected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_client::is_connected </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查连接是否就绪 </p>
+<dl class="section return"><dt>返回</dt><dd>连接可用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a44706c2e3ea4d1ccf44053ccab77fcd0">is_connected()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a44706c2e3ea4d1ccf44053ccab77fcd0">is_connected()</a>.</p>
+
+</div>
+</div>
+<a id="a406568b136469dfe6beae85516fb0398" name="a406568b136469dfe6beae85516fb0398"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a406568b136469dfe6beae85516fb0398">&#9670;&#160;</a></span>last_failure_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___h_t_t_p2.html#gada225e3a5ddc9a71fc7af99daeaebfcf">http2_error</a> neforce::http::http2_client::last_failure_error </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一次失败的错误码 </p>
+<dl class="section return"><dt>返回</dt><dd>HTTP/2 错误码 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a406568b136469dfe6beae85516fb0398">last_failure_error()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a406568b136469dfe6beae85516fb0398">last_failure_error()</a>.</p>
+
+</div>
+</div>
+<a id="af094a118e4e85b12caa9dfe13054e27c" name="af094a118e4e85b12caa9dfe13054e27c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af094a118e4e85b12caa9dfe13054e27c">&#9670;&#160;</a></span>last_failure_kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___h_t_t_p2.html#gaa6557819c6ad5297be7948739943c163">http2_failure_kind</a> neforce::http::http2_client::last_failure_kind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一次失败的分类 </p>
+<dl class="section return"><dt>返回</dt><dd>失败分类 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#af094a118e4e85b12caa9dfe13054e27c">last_failure_kind()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af094a118e4e85b12caa9dfe13054e27c">last_failure_kind()</a>.</p>
+
+</div>
+</div>
+<a id="aee924d12210e6f612b14b75e6e06b73e" name="aee924d12210e6f612b14b75e6e06b73e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee924d12210e6f612b14b75e6e06b73e">&#9670;&#160;</a></span>last_failure_stream_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_client::last_failure_stream_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近一次失败对应的流 ID </p>
+<dl class="section return"><dt>返回</dt><dd>流 ID，连接级失败返回 0 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aee924d12210e6f612b14b75e6e06b73e">last_failure_stream_id()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aee924d12210e6f612b14b75e6e06b73e">last_failure_stream_id()</a>.</p>
+
+</div>
+</div>
+<a id="ae87e32aaf01175ad1054c826c2d85261" name="ae87e32aaf01175ad1054c826c2d85261"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87e32aaf01175ad1054c826c2d85261">&#9670;&#160;</a></span>last_stream_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_client::last_stream_id </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最近分配的流 ID </p>
+<dl class="section return"><dt>返回</dt><dd>流 ID，尚未发送请求返回 0 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae87e32aaf01175ad1054c826c2d85261">last_stream_id()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae87e32aaf01175ad1054c826c2d85261">last_stream_id()</a>.</p>
+
+</div>
+</div>
+<a id="adada0b7b990983f351a2340532b5f6a4" name="adada0b7b990983f351a2340532b5f6a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adada0b7b990983f351a2340532b5f6a4">&#9670;&#160;</a></span>negotiated_alpn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::http2_client::negotiated_alpn </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前连接协商出的 ALPN 协议 </p>
+<dl class="section return"><dt>返回</dt><dd>协议名，明文连接或失败返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#adada0b7b990983f351a2340532b5f6a4">negotiated_alpn()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#adada0b7b990983f351a2340532b5f6a4">negotiated_alpn()</a>.</p>
+
+</div>
+</div>
+<a id="a69b4b000da85404a558055d794261852" name="a69b4b000da85404a558055d794261852"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69b4b000da85404a558055d794261852">&#9670;&#160;</a></span>post()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> neforce::http::http2_client::post </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>body</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>content_type</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;application/x-www-form-urlencoded&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>headers</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>发送 POST 请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">url</td><td>请求 URL </td></tr>
+    <tr><td class="paramname">body</td><td>请求正文 </td></tr>
+    <tr><td class="paramname">content_type</td><td>Content-Type 头值 </td></tr>
+    <tr><td class="paramname">headers</td><td>自定义请求头 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>协议错误或超时时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6e244851b27872bf6f9de6983acf6f62" name="a6e244851b27872bf6f9de6983acf6f62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e244851b27872bf6f9de6983acf6f62">&#9670;&#160;</a></span>remote_settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1http_1_1http2__settings.html">http2_settings</a> &amp; neforce::http::http2_client::remote_settings </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取对端 SETTINGS </p>
+<dl class="section return"><dt>返回</dt><dd>对端 SETTINGS 常量引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a6e244851b27872bf6f9de6983acf6f62">remote_settings()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a6e244851b27872bf6f9de6983acf6f62">remote_settings()</a>.</p>
+
+</div>
+</div>
+<a id="a940482546dc4ddcc87ba75669db794c5" name="a940482546dc4ddcc87ba75669db794c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940482546dc4ddcc87ba75669db794c5">&#9670;&#160;</a></span>request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> neforce::http::http2_client::request </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1http__client__request.html">http_client_request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>req</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>发送单个 HTTP/2 请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">req</td><td>请求对象 </td></tr>
+    <tr><td class="paramname">timeout</td><td>请求总超时，0 表示使用配置的接收超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>协议错误、GOAWAY、RST_STREAM、超时或响应超限时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1exception.html" title="异常基类">exception</a></td><td>传输层失败时抛出</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>失败时会关闭底层连接，可通过 <span class="tt"><a class="el" href="#af094a118e4e85b12caa9dfe13054e27c" title="获取最近一次失败的分类">last_failure_kind()</a></span> 区分可重试的 GOAWAY 与致命错误。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a940482546dc4ddcc87ba75669db794c5">request()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a940482546dc4ddcc87ba75669db794c5">request()</a>.</p>
+
+</div>
+</div>
+<a id="a7a2cb9adfd843bdaf18f3e86f8e6b536" name="a7a2cb9adfd843bdaf18f3e86f8e6b536"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a2cb9adfd843bdaf18f3e86f8e6b536">&#9670;&#160;</a></span>request_many()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1http2__client__response.html">http2_client_response</a> &gt; neforce::http::http2_client::request_many </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__client__request.html">http_client_request</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>requests</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>在单连接上多路复用发送一批请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">requests</td><td>请求列表，必须属于同一 origin </td></tr>
+    <tr><td class="paramname">timeout</td><td>整批请求的总超时，0 表示使用配置的接收超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与请求顺序一一对应的响应 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>origin 不一致、致命协议错误、传输失败或明文 prior knowledge 被禁用时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1exception.html" title="异常基类">exception</a></td><td>传输层失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a7a2cb9adfd843bdaf18f3e86f8e6b536">request_many()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7a2cb9adfd843bdaf18f3e86f8e6b536">request_many()</a>.</p>
+
+</div>
+</div>
+<a id="a80f5152081a319a3ce28265a97b5a95a" name="a80f5152081a319a3ce28265a97b5a95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80f5152081a319a3ce28265a97b5a95a">&#9670;&#160;</a></span>set_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http2_client::set_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1http2__client_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置客户端配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>新配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>已建立的连接会被关闭，新配置在下次连接时生效 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a80f5152081a319a3ce28265a97b5a95a">set_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a80f5152081a319a3ce28265a97b5a95a">set_config()</a>.</p>
+
+</div>
+</div>
+<a id="a195dfeaf5ae36ce07d691f93f1027ac3" name="a195dfeaf5ae36ce07d691f93f1027ac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a195dfeaf5ae36ce07d691f93f1027ac3">&#9670;&#160;</a></span>set_ssl_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http2_client::set_ssl_context </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 TLS 上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>TLS 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>上下文会被设置为仅协商 ALPN "h2" </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a195dfeaf5ae36ce07d691f93f1027ac3">set_ssl_context()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a195dfeaf5ae36ce07d691f93f1027ac3">set_ssl_context()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="http2__client_8hpp_source.html">http2_client.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http2__client.html">http2_client</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

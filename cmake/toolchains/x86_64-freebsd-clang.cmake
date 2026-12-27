@@ -5,7 +5,7 @@
 #   - clang / clang++ with lld
 #   - a FreeBSD sysroot extracted from base.txz:
 #       sudo tar -xJpf base.txz -C /opt/freebsd/sysroot
-#   - target dependencies (OpenSSL, ...) available for FreeBSD, either
+#   - target dependencies (libpq, zlib, ...) available for FreeBSD, either
 #     from the sysroot or from the vcpkg triplet x64-freebsd
 #
 # Usage A - dependencies already built for FreeBSD (no vcpkg):
@@ -69,7 +69,7 @@ if(NOT CMAKE_TOOLCHAIN_FILE MATCHES "vcpkg\\.cmake$")
     set(CMAKE_FIND_ROOT_PATH "${FREEBSD_SYSROOT}")
 endif()
 
-# vcpkg builds autotools/make ports (OpenSSL, ...) from CMAKE_<LANG>_FLAGS, not from
+# vcpkg builds autotools/make ports (libpq, icu, ...) from CMAKE_<LANG>_FLAGS, not from
 # CMAKE_<LANG>_COMPILER_TARGET / CMAKE_SYSROOT, so carry both here as well.
 # -fPIC: the project links its static vcpkg dependencies into libNexusForce.so.
 set(CMAKE_C_FLAGS_INIT "--target=${FREEBSD_TARGET_TRIPLE} --sysroot=${FREEBSD_SYSROOT} -fPIC")

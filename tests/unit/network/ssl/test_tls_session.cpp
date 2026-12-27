@@ -180,7 +180,7 @@ TEST(TlsSessionTest, InvalidSessionGettersReturnDefaults) {
     EXPECT_EQ(session.version(), tls_version::tls_1_2);
     EXPECT_EQ(session.cipher_suite(), tls_cipher_suite::tls_aes_128_gcm_sha256);
     EXPECT_FALSE(session.extended_master_secret());
-    EXPECT_EQ(session.age_add(), 0u);
+    EXPECT_EQ(session.age_add().count(), 0u);
     EXPECT_TRUE(session.client_certificate_fingerprint().empty());
     EXPECT_EQ(session.created(), system_clock::time_point());
     EXPECT_EQ(session.lifetime(), seconds(0));
@@ -302,7 +302,7 @@ TEST(TlsSessionTest, DeserializesFormatOneWithoutEmsAndFormatTwoWithEms) {
             tls_session::deserialize(const_byte_view(format_two.data(), format_two.size()));
     ASSERT_TRUE(parsed_two.has_value());
     EXPECT_TRUE(parsed_two->extended_master_secret());
-    EXPECT_EQ(parsed_two->age_add(), 0u);
+    EXPECT_EQ(parsed_two->age_add().count(), 0u);
     EXPECT_TRUE(parsed_two->client_certificate_fingerprint().empty());
 }
 

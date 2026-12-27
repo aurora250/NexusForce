@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: normal_iterator.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('normal__iterator_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -118,8 +139,8 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classneforce_1_1normal__iterator.html#a191b68815c9e0f66af4a3d1d75f2846b">   44</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1normal__iterator.html#a191b68815c9e0f66af4a3d1d75f2846b">normal_iterator</a>() noexcept(<a class="code hl_variable" href="group___type_special_member_function_checks.html#gae51579626a71da72af5702f35389d703">is_nothrow_default_constructible_v</a>&lt;Iterator&gt;) = default;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
 <div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1normal__iterator.html#add3917ffcc4bea2b0b211ed72fe89e3a">   50</a></span>    explicit constexpr <a class="code hl_function" href="classneforce_1_1normal__iterator.html#a191b68815c9e0f66af4a3d1d75f2846b">normal_iterator</a>(const Iterator&amp; iter) noexcept(<a class="code hl_variable" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt;Iterator&gt;) :</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    current_(iter) {}</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1normal__iterator.html#a4782b11c780bc60d0107c242766e1ae0">   50</a></span>    explicit constexpr <a class="code hl_function" href="classneforce_1_1normal__iterator.html#a191b68815c9e0f66af4a3d1d75f2846b">normal_iterator</a>(const Iterator&amp; other) noexcept(<a class="code hl_variable" href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">is_nothrow_copy_constructible_v</a>&lt;Iterator&gt;) :</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    current_(other) {}</div>
 </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iter, enable_if_t&lt;is_convertible_v&lt;Iter, Iterator&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
@@ -184,7 +205,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> LeftIter, <span class="keyword">typename</span> RightIter&gt;</div>
 <div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#ga064d63b1ca495c76cf1318b76969ae5a">  162</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga6a8b8801c0a30a7e84b4b051aa943b64">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#ga064d63b1ca495c76cf1318b76969ae5a">  162</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                                            <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;RightIter&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">return</span> lhs.base() == rhs.base();</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
@@ -192,7 +213,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
 <div class="foldopen" id="foldopen00172" data-start="{" data-end="}">
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gacacc4c0989a810253729753140713d35">  172</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga6a8b8801c0a30a7e84b4b051aa943b64">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs,</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gacacc4c0989a810253729753140713d35">  172</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs,</div>
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                                            <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordflow">return</span> lhs.base() == rhs.base();</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>}</div>
@@ -200,7 +221,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> LeftIter, <span class="keyword">typename</span> RightIter&gt;</div>
 <div class="foldopen" id="foldopen00183" data-start="{" data-end="}">
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gac481adb310a99443fc4d282cda69aecc">  183</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga245168fc07a7b8f6d303ddab962e1bea">operator!=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gac481adb310a99443fc4d282cda69aecc">  183</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>                                            <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;RightIter&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">return</span> lhs.base() != rhs.base();</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
@@ -208,7 +229,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
 <div class="foldopen" id="foldopen00193" data-start="{" data-end="}">
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad6bdfc69c1f021393e7c4d064acf52a7">  193</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="group___function_wrapper.html#ga245168fc07a7b8f6d303ddab962e1bea">operator!=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs,</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad6bdfc69c1f021393e7c4d064acf52a7">  193</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator!=(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs,</div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                                            <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">return</span> lhs.base() != rhs.base();</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>}</div>
@@ -280,7 +301,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span></div>
 <div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> LeftIter, <span class="keyword">typename</span> RightIter&gt;</div>
 <div class="foldopen" id="foldopen00289" data-start="{" data-end="}">
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">  289</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">operator-</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">  289</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">auto</span> operator-(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;LeftIter&gt;</a>&amp; lhs,</div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>                                           <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;RightIter&gt;</a>&amp; rhs) <span class="keyword">noexcept</span></div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        -&gt; <span class="keyword">decltype</span>(lhs.base() - rhs.base()) {</div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">return</span> lhs.base() - rhs.base();</div>
@@ -290,14 +311,14 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keyword">typename</span> normal_iterator&lt;Iterator&gt;::difference_type</div>
 <div class="foldopen" id="foldopen00302" data-start="{" data-end="}">
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad473c7abd612ec1c25e0ad87c2c31fa5">  302</a></span><a class="code hl_function" href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">operator-</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad473c7abd612ec1c25e0ad87c2c31fa5">  302</a></span>operator-(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; lhs, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; rhs) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keywordflow">return</span> lhs.base() - rhs.base();</div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>}</div>
 </div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span></div>
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
 <div class="foldopen" id="foldopen00314" data-start="{" data-end="}">
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">  314</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a> <a class="code hl_function" href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">operator+</a>(<a class="code hl_typedef" href="group___iterator_traits.html#ga739b740baa4f6bb946b91b875c5c345b">iter_difference_t</a>&lt;<a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&gt; n,</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">  314</a></span>NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a> operator+(<a class="code hl_typedef" href="group___iterator_traits.html#ga739b740baa4f6bb946b91b875c5c345b">iter_difference_t</a>&lt;<a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&gt; n,</div>
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>                                                                <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>&amp; iter) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordflow">return</span> <a class="code hl_class" href="classneforce_1_1normal__iterator.html">normal_iterator&lt;Iterator&gt;</a>(iter.base() + n);</div>
 <div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>}</div>
@@ -327,15 +348,11 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1normal__iterator_html_ac7f5f4c02e0ec04654dabdcf68fb81f3"><div class="ttname"><a href="classneforce_1_1normal__iterator.html#ac7f5f4c02e0ec04654dabdcf68fb81f3">neforce::normal_iterator::operator++</a></div><div class="ttdeci">constexpr normal_iterator &amp; operator++() noexcept(noexcept(++current_))</div><div class="ttdoc">前置自增操作符</div><div class="ttdef"><b>定义</b> <a href="#l00078">normal_iterator.hpp:78</a></div></div>
 <div class="ttc" id="aclassneforce_1_1normal__iterator_html_ae1f50db534b1b31e85bdbbdd3ab7a9da"><div class="ttname"><a href="classneforce_1_1normal__iterator.html#ae1f50db534b1b31e85bdbbdd3ab7a9da">neforce::normal_iterator::normal_iterator</a></div><div class="ttdeci">constexpr normal_iterator(const normal_iterator&lt; Iter &gt; &amp;other) noexcept(is_nothrow_copy_constructible_v&lt; Iterator &gt;)</div><div class="ttdoc">从其他normal_iterator转换构造</div><div class="ttdef"><b>定义</b> <a href="#l00059">normal_iterator.hpp:59</a></div></div>
 <div class="ttc" id="aclassneforce_1_1normal__iterator_html_afdaea9e0b6bc589bd8b05087e7c99a97"><div class="ttname"><a href="classneforce_1_1normal__iterator.html#afdaea9e0b6bc589bd8b05087e7c99a97">neforce::normal_iterator::operator--</a></div><div class="ttdeci">constexpr normal_iterator operator--(int) noexcept(noexcept(current_--))</div><div class="ttdoc">后置自减操作符</div><div class="ttdef"><b>定义</b> <a href="#l00102">normal_iterator.hpp:102</a></div></div>
-<div class="ttc" id="agroup___function_wrapper_html_ga245168fc07a7b8f6d303ddab962e1bea"><div class="ttname"><a href="group___function_wrapper.html#ga245168fc07a7b8f6d303ddab962e1bea">neforce::operator!=</a></div><div class="ttdeci">bool operator!=(const function&lt; Res(Args...)&gt; &amp;f, nullptr_t np) noexcept</div><div class="ttdoc">不等于空指针比较</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00556">functional/function.hpp:556</a></div></div>
-<div class="ttc" id="agroup___function_wrapper_html_ga6a8b8801c0a30a7e84b4b051aa943b64"><div class="ttname"><a href="group___function_wrapper.html#ga6a8b8801c0a30a7e84b4b051aa943b64">neforce::operator==</a></div><div class="ttdeci">bool operator==(const function&lt; Res(Args...)&gt; &amp;f, nullptr_t np) noexcept</div><div class="ttdoc">等于空指针比较</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00530">functional/function.hpp:530</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_ga23a03c97995f2a5578d74a2d3fce4df1"><div class="ttname"><a href="group___iterator_traits.html#ga23a03c97995f2a5578d74a2d3fce4df1">neforce::iter_category_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::iterator_category iter_category_t</div><div class="ttdoc">获取迭代器的类别标签</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00084">iterator_traits.hpp:84</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_ga40e6d1c7cc7b8dad6c787116a34245da"><div class="ttname"><a href="group___iterator_traits.html#ga40e6d1c7cc7b8dad6c787116a34245da">neforce::iter_reference_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::reference iter_reference_t</div><div class="ttdoc">获取迭代器的引用类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00116">iterator_traits.hpp:116</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_ga739b740baa4f6bb946b91b875c5c345b"><div class="ttname"><a href="group___iterator_traits.html#ga739b740baa4f6bb946b91b875c5c345b">neforce::iter_difference_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::difference_type iter_difference_t</div><div class="ttdoc">获取迭代器的差值类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00100">iterator_traits.hpp:100</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_gaa88c0c0565f2f6dad8572d86381bd045"><div class="ttname"><a href="group___iterator_traits.html#gaa88c0c0565f2f6dad8572d86381bd045">neforce::iter_pointer_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::pointer iter_pointer_t</div><div class="ttdoc">获取迭代器的指针类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00108">iterator_traits.hpp:108</a></div></div>
 <div class="ttc" id="agroup___iterator_traits_html_gadebbdd6357946ad5a66768c738e48cd2"><div class="ttname"><a href="group___iterator_traits.html#gadebbdd6357946ad5a66768c738e48cd2">neforce::iter_value_t</a></div><div class="ttdeci">typename iterator_traits&lt; Iterator &gt;::value_type iter_value_t</div><div class="ttdoc">获取迭代器的值类型</div><div class="ttdef"><b>定义</b> <a href="iterator__traits_8hpp_source.html#l00092">iterator_traits.hpp:92</a></div></div>
-<div class="ttc" id="agroup___normal_iterators_html_gab2a31b6b3c5af6fd89f265a2fb9bd113"><div class="ttname"><a href="group___normal_iterators.html#gab2a31b6b3c5af6fd89f265a2fb9bd113">neforce::operator-</a></div><div class="ttdeci">constexpr auto operator-(const normal_iterator&lt; LeftIter &gt; &amp;lhs, const normal_iterator&lt; RightIter &gt; &amp;rhs) noexcept -&gt; decltype(lhs.base() - rhs.base())</div><div class="ttdoc">减法运算符</div><div class="ttdef"><b>定义</b> <a href="#l00289">normal_iterator.hpp:289</a></div></div>
-<div class="ttc" id="agroup___normal_iterators_html_gad76d2365c04436d22dcec3d28287f159"><div class="ttname"><a href="group___normal_iterators.html#gad76d2365c04436d22dcec3d28287f159">neforce::operator+</a></div><div class="ttdeci">constexpr normal_iterator&lt; Iterator &gt; operator+(iter_difference_t&lt; normal_iterator&lt; Iterator &gt; &gt; n, const normal_iterator&lt; Iterator &gt; &amp;iter) noexcept</div><div class="ttdoc">加法运算符</div><div class="ttdef"><b>定义</b> <a href="#l00314">normal_iterator.hpp:314</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_gac2ccc147b2ba5ce7bccbbda00d6f9fda"><div class="ttname"><a href="group___type_special_member_function_checks.html#gac2ccc147b2ba5ce7bccbbda00d6f9fda">neforce::is_nothrow_copy_constructible_v</a></div><div class="ttdeci">constexpr bool is_nothrow_copy_constructible_v</div><div class="ttdoc">is_nothrow_copy_constructible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02826">type_traits.hpp:2826</a></div></div>
 <div class="ttc" id="agroup___type_special_member_function_checks_html_gae51579626a71da72af5702f35389d703"><div class="ttname"><a href="group___type_special_member_function_checks.html#gae51579626a71da72af5702f35389d703">neforce::is_nothrow_default_constructible_v</a></div><div class="ttdeci">constexpr bool is_nothrow_default_constructible_v</div><div class="ttdoc">is_nothrow_default_constructible的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l02844">type_traits.hpp:2844</a></div></div>
 <div class="ttc" id="aiterator__traits_8hpp_html"><div class="ttname"><a href="iterator__traits_8hpp.html">iterator_traits.hpp</a></div><div class="ttdoc">迭代器萃取和指针萃取</div></div>
@@ -346,7 +363,7 @@ $(function(){initNavTree('normal__iterator_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>iterator</b></li><li class="navelem"><a href="normal__iterator_8hpp.html">normal_iterator.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

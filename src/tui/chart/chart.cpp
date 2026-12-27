@@ -587,7 +587,7 @@ namespace {
         void line(double x0, double y0, double x1, double y1) {
             // Supersample each dot at four sub-positions.
             // Rounded sub-samples make short segments and shallow diagonals land
-            // on the exact braille dot they cross instead of drifting to a neighbour.
+            // on the exact braille dot they cross instead of drifting to a neighbor.
             const double ax = x0 * 2.0;
             const double ay = y0 * 4.0;
             const double bx = x1 * 2.0;
@@ -2455,19 +2455,19 @@ bool chart_component::on_mouse(const mouse_event& e) {
     return true;
 }
 
-void chart_component::on_animation(const int64_t delta) {
+void chart_component::on_animation(const milliseconds delta) {
     if (!animating_) {
         return;
     }
-    if (delta > 0) {
+    if (delta.count() > 0) {
         animation_elapsed_ += delta;
     }
-    if (animation_duration_ <= 0 || animation_elapsed_ >= animation_duration_) {
+    if (animation_duration_.count() <= 0 || animation_elapsed_ >= animation_duration_) {
         progress_ = animation_to_;
         animating_ = false;
     } else {
-        const auto ratio =
-                static_cast<float>(static_cast<double>(animation_elapsed_) / static_cast<double>(animation_duration_));
+        const auto ratio = static_cast<float>(static_cast<double>(animation_elapsed_.count()) /
+                                              static_cast<double>(animation_duration_.count()));
         progress_ = animation_from_ + (animation_to_ - animation_from_) * ratio;
     }
     progress_ = static_cast<float>(clamp01(static_cast<double>(progress_)));

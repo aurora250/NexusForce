@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1traceroute__report" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::traceroute_report</compoundname>
+    <includes refid="icmp__types_8hpp" local="no">icmp_types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1traceroute__report_1a71059f918d8cc87b104e1b9c13e866e1" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+        <definition>ip_address neforce::traceroute_report::destination</definition>
+        <argsstring></argsstring>
+        <name>destination</name>
+        <qualifiedname>neforce::traceroute_report::destination</qualifiedname>
+        <briefdescription>
+<para>目标地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="135" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__report_1ad5d5b481a7256d76196545254d03cab3" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1traceroute__hop" kindref="compound">traceroute_hop</ref> &gt;</type>
+        <definition>vector&lt;traceroute_hop&gt; neforce::traceroute_report::hops</definition>
+        <argsstring></argsstring>
+        <name>hops</name>
+        <qualifiedname>neforce::traceroute_report::hops</qualifiedname>
+        <briefdescription>
+<para>跳点列表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="136" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__report_1a5c7e02c24fb5ad42a58bcec67a37bbc9" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::traceroute_report::reached</definition>
+        <argsstring></argsstring>
+        <name>reached</name>
+        <qualifiedname>neforce::traceroute_report::reached</qualifiedname>
+        <briefdescription>
+<para>是否到达目标 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="137" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1traceroute__report_1aaf7c4b121f81ed3a6c4b0bbdec29eb6e" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1icmp__error" kindref="compound">icmp_error</ref> &gt;</type>
+        <definition>optional&lt;icmp_error&gt; neforce::traceroute_report::error</definition>
+        <argsstring></argsstring>
+        <name>error</name>
+        <qualifiedname>neforce::traceroute_report::error</qualifiedname>
+        <briefdescription>
+<para>最后的错误 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="138" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Traceroute 结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="5">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::icommon&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="9">
+        <label>neforce::icomparable&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="10">
+        <label>neforce::ihashable&lt; optional&lt; neforce::icmp_error &gt; &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="2">
+        <label>neforce::ip_address</label>
+        <link refid="classneforce_1_1ip__address"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::istringify&lt; ip_address &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="7">
+        <label>neforce::optional&lt; neforce::icmp_error &gt;</label>
+        <link refid="classneforce_1_1optional"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::traceroute_report</label>
+        <link refid="structneforce_1_1traceroute__report"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>destination</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>hops</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>error</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::vector&lt; neforce::traceroute_hop &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="134" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="134" bodyend="139"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1traceroute__report_1a71059f918d8cc87b104e1b9c13e866e1" prot="public" virt="non-virtual"><scope>neforce::traceroute_report</scope><name>destination</name></member>
+      <member refid="structneforce_1_1traceroute__report_1aaf7c4b121f81ed3a6c4b0bbdec29eb6e" prot="public" virt="non-virtual"><scope>neforce::traceroute_report</scope><name>error</name></member>
+      <member refid="structneforce_1_1traceroute__report_1ad5d5b481a7256d76196545254d03cab3" prot="public" virt="non-virtual"><scope>neforce::traceroute_report</scope><name>hops</name></member>
+      <member refid="structneforce_1_1traceroute__report_1a5c7e02c24fb5ad42a58bcec67a37bbc9" prot="public" virt="non-virtual"><scope>neforce::traceroute_report</scope><name>reached</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

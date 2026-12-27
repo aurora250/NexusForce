@@ -1,0 +1,896 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1crl" kind="class" language="C++" prot="public">
+    <compoundname>neforce::crl</compoundname>
+    <includes refid="crl_8hpp" local="no">crl.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1crl_1a7ca638a70aa076b8e24834ab03956997" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const impl &gt;</type>
+        <definition>shared_ptr&lt;const impl&gt; neforce::crl::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::crl::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="276" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="276" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::crl::crl</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>crl</name>
+        <qualifiedname>neforce::crl::crl</qualifiedname>
+        <briefdescription>
+<para>构造无效 CRL </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="73" column="5"/>
+        <referencedby refid="classneforce_1_1crl_1abda0f7252f3bb14a96829f2505c3fc16">is_delta_compatible</referencedby>
+        <referencedby refid="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f">is_revoked_with_delta</referencedby>
+        <referencedby refid="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459">parse</referencedby>
+        <referencedby refid="classneforce_1_1crl_1a3559b6963aafe332b26bc31987b3774d">parse_pem</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a8359d55e2af169c225c86e142501b7cd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::crl::is_valid</qualifiedname>
+        <briefdescription>
+<para>判断是否持有有效 CRL </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="92" column="11"/>
+        <references refid="classneforce_1_1crl_1a8359d55e2af169c225c86e142501b7cd">is_valid</references>
+        <referencedby refid="classneforce_1_1crl_1a8359d55e2af169c225c86e142501b7cd">is_valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::crl::der</definition>
+        <argsstring>() const</argsstring>
+        <name>der</name>
+        <qualifiedname>neforce::crl::der</qualifiedname>
+        <briefdescription>
+<para>导出 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="97" column="18"/>
+        <references refid="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1">der</references>
+        <referencedby refid="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1">der</referencedby>
+        <referencedby refid="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f">is_revoked_with_delta</referencedby>
+        <referencedby refid="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1af35cc4f328e52167da845bacc31d1d96" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::crl::raw</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>raw</name>
+        <qualifiedname>neforce::crl::raw</qualifiedname>
+        <briefdescription>
+<para>获取原始 DER 视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="102" column="22"/>
+        <references refid="classneforce_1_1crl_1af35cc4f328e52167da845bacc31d1d96">raw</references>
+        <referencedby refid="classneforce_1_1crl_1af35cc4f328e52167da845bacc31d1d96">raw</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a9402fcc56206b2ef60fdc6c1fcbf1a96" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::crl::version</definition>
+        <argsstring>() const</argsstring>
+        <name>version</name>
+        <qualifiedname>neforce::crl::version</qualifiedname>
+        <briefdescription>
+<para>获取 CRL 版本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>1 或 2；未携带 version 字段的 CRL 返回 1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="108" column="15"/>
+        <references refid="classneforce_1_1crl_1a9402fcc56206b2ef60fdc6c1fcbf1a96">version</references>
+        <referencedby refid="classneforce_1_1crl_1a9402fcc56206b2ef60fdc6c1fcbf1a96">version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ac31f8decd78608a6e1ba4a954b0e764b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::crl::issuer_name</definition>
+        <argsstring>() const</argsstring>
+        <name>issuer_name</name>
+        <qualifiedname>neforce::crl::issuer_name</qualifiedname>
+        <briefdescription>
+<para>获取颁发者名称的 RFC 2253 文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>形如 &quot;CN=Example CA,O=Example&quot; 的文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="114" column="13"/>
+        <references refid="classneforce_1_1crl_1ac31f8decd78608a6e1ba4a954b0e764b">issuer_name</references>
+        <referencedby refid="classneforce_1_1crl_1ac31f8decd78608a6e1ba4a954b0e764b">issuer_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a7cb23c5e5493d58f0b3a08703cac3d05" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::crl::issuer_der</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>issuer_der</name>
+        <qualifiedname>neforce::crl::issuer_der</qualifiedname>
+        <briefdescription>
+<para>获取颁发者名称的 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Name 的完整 DER 编码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="120" column="22"/>
+        <references refid="classneforce_1_1crl_1a7cb23c5e5493d58f0b3a08703cac3d05">issuer_der</references>
+        <referencedby refid="classneforce_1_1crl_1a7cb23c5e5493d58f0b3a08703cac3d05">issuer_der</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ab3fee42d58d16b96daa104bd97d3fa37" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::crl::this_update</definition>
+        <argsstring>() const</argsstring>
+        <name>this_update</name>
+        <qualifiedname>neforce::crl::this_update</qualifiedname>
+        <briefdescription>
+<para>获取 thisUpdate 时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="125" column="31"/>
+        <references refid="classneforce_1_1crl_1ab3fee42d58d16b96daa104bd97d3fa37">this_update</references>
+        <referencedby refid="classneforce_1_1crl_1ab3fee42d58d16b96daa104bd97d3fa37">this_update</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1adc3de2cafe06fcfc1beba097550af899" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::crl::next_update</definition>
+        <argsstring>() const</argsstring>
+        <name>next_update</name>
+        <qualifiedname>neforce::crl::next_update</qualifiedname>
+        <briefdescription>
+<para>获取 nextUpdate 时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>未携带 nextUpdate 时返回零值时间点 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="131" column="31"/>
+        <references refid="classneforce_1_1crl_1adc3de2cafe06fcfc1beba097550af899">next_update</references>
+        <referencedby refid="classneforce_1_1crl_1adc3de2cafe06fcfc1beba097550af899">next_update</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a3539150bb8d720483ed761f02c8748d1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::has_next_update</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_next_update</name>
+        <qualifiedname>neforce::crl::has_next_update</qualifiedname>
+        <briefdescription>
+<para>是否携带 nextUpdate </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="136" column="11"/>
+        <references refid="classneforce_1_1crl_1a3539150bb8d720483ed761f02c8748d1">has_next_update</references>
+        <referencedby refid="classneforce_1_1crl_1a3539150bb8d720483ed761f02c8748d1">has_next_update</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a7cc84e8f9674cfc7b5e5c7f0d8dc4c18" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1crl__revoked__certificate" kindref="compound">crl_revoked_certificate</ref> &gt;</type>
+        <definition>vector&lt; crl_revoked_certificate &gt; neforce::crl::revoked_certificates</definition>
+        <argsstring>() const</argsstring>
+        <name>revoked_certificates</name>
+        <qualifiedname>neforce::crl::revoked_certificates</qualifiedname>
+        <briefdescription>
+<para>获取全部吊销条目 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="141" column="13"/>
+        <references refid="classneforce_1_1crl_1a7cc84e8f9674cfc7b5e5c7f0d8dc4c18">revoked_certificates</references>
+        <referencedby refid="classneforce_1_1crl_1a7cc84e8f9674cfc7b5e5c7f0d8dc4c18">revoked_certificates</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a67650139e9b50f9e169b017371f7763a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::crl::revoked_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>revoked_count</name>
+        <qualifiedname>neforce::crl::revoked_count</qualifiedname>
+        <briefdescription>
+<para>获取吊销条目数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="146" column="13"/>
+        <references refid="classneforce_1_1crl_1a67650139e9b50f9e169b017371f7763a">revoked_count</references>
+        <referencedby refid="classneforce_1_1crl_1a67650139e9b50f9e169b017371f7763a">revoked_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ad5ec6a34af88068ad4b88139ba46bc98" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1crl__extension" kindref="compound">crl_extension</ref> &gt;</type>
+        <definition>vector&lt; crl_extension &gt; neforce::crl::extensions</definition>
+        <argsstring>() const</argsstring>
+        <name>extensions</name>
+        <qualifiedname>neforce::crl::extensions</qualifiedname>
+        <briefdescription>
+<para>获取 CRL 级扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="151" column="13"/>
+        <references refid="classneforce_1_1crl_1ad5ec6a34af88068ad4b88139ba46bc98">extensions</references>
+        <referencedby refid="classneforce_1_1crl_1ad5ec6a34af88068ad4b88139ba46bc98">extensions</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ae0baedaacbc3ffce68f34716cf5d900a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_revoked</definition>
+        <argsstring>(string_view serial_number) const</argsstring>
+        <name>is_revoked</name>
+        <qualifiedname>neforce::crl::is_revoked</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>serial_number</declname>
+        </param>
+        <briefdescription>
+<para>查询规范化序列号是否被吊销 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>serial_number</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列号，大小写不敏感，允许带前导零 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>被吊销返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="158" column="11"/>
+        <references refid="classneforce_1_1crl_1ae0baedaacbc3ffce68f34716cf5d900a">is_revoked</references>
+        <referencedby refid="classneforce_1_1crl_1aee0c8864afb52de4f5c2da199d04e8a0">is_revoked</referencedby>
+        <referencedby refid="classneforce_1_1crl_1ae0baedaacbc3ffce68f34716cf5d900a">is_revoked</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1aee0c8864afb52de4f5c2da199d04e8a0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_revoked</definition>
+        <argsstring>(const x509_cert &amp;certificate) const</argsstring>
+        <name>is_revoked</name>
+        <qualifiedname>neforce::crl::is_revoked</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>查询证书是否被吊销 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待查询证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>证书序列号出现在本 CRL 中返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="165" column="11"/>
+        <references refid="classneforce_1_1crl_1ae0baedaacbc3ffce68f34716cf5d900a">is_revoked</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ac5fc0846633c321cd7f2993ca7944cb7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::issued_by</definition>
+        <argsstring>(const x509_cert &amp;issuer) const</argsstring>
+        <name>issued_by</name>
+        <qualifiedname>neforce::crl::issued_by</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+<para>判断本 CRL 是否由指定证书对应的 CA 颁发 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>颁发该 CRL 的 CA 证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>CRL 颁发者名称与 issuer 的 subject 名称相同时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="172" column="11"/>
+        <references refid="classneforce_1_1crl_1ac5fc0846633c321cd7f2993ca7944cb7">issued_by</references>
+        <referencedby refid="classneforce_1_1crl_1ac5fc0846633c321cd7f2993ca7944cb7">issued_by</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1afb6c88cc46e2eb1028dbff93cef9392d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::has_unknown_critical_extension</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_unknown_critical_extension</name>
+        <qualifiedname>neforce::crl::has_unknown_critical_extension</qualifiedname>
+        <briefdescription>
+<para>判断本 CRL 是否包含无法识别或不支持的 critical 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>存在影响适用范围的未处理扩展时返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>无法识别或不支持的 critical 扩展会使 CRL 的吊销语义不可靠，调用方应拒绝使用该 CRL </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="179" column="11"/>
+        <references refid="classneforce_1_1crl_1afb6c88cc46e2eb1028dbff93cef9392d">has_unknown_critical_extension</references>
+        <referencedby refid="classneforce_1_1crl_1afb6c88cc46e2eb1028dbff93cef9392d">has_unknown_critical_extension</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a15e8dc66e99d685515a433fae2f739ad" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_time_valid</definition>
+        <argsstring>(system_clock::time_point now) const noexcept</argsstring>
+        <name>is_time_valid</name>
+        <qualifiedname>neforce::crl::is_time_valid</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>now</declname>
+        </param>
+        <briefdescription>
+<para>判断 CRL 在指定时刻是否处于有效期内 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参考时刻 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>now 不早于 thisUpdate 且不晚于 nextUpdate 时返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>未携带 nextUpdate 时只检查 thisUpdate，调用方如需强制要求 nextUpdate 应自行检查 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="187" column="11"/>
+        <references refid="classneforce_1_1crl_1a15e8dc66e99d685515a433fae2f739ad">is_time_valid</references>
+        <referencedby refid="classneforce_1_1crl_1a15e8dc66e99d685515a433fae2f739ad">is_time_valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ad4b65199d34ed91d6e575ff6a2d4ceaa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::verify_signature</definition>
+        <argsstring>(const x509_cert &amp;issuer) const</argsstring>
+        <name>verify_signature</name>
+        <qualifiedname>neforce::crl::verify_signature</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>issuer</declname>
+        </param>
+        <briefdescription>
+<para>用颁发者公钥验证 CRL 签名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>颁发该 CRL 的 CA 证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>签名验证通过返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>仅验证签名本身，不检查签名者与颁发者名称是否匹配、不检查有效期，也不检查扩展 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="195" column="11"/>
+        <references refid="classneforce_1_1crl_1ad4b65199d34ed91d6e575ff6a2d4ceaa">verify_signature</references>
+        <referencedby refid="classneforce_1_1crl_1ad4b65199d34ed91d6e575ff6a2d4ceaa">verify_signature</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a2e90640b50fdef92318c94972e0fbfd8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_delta</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_delta</name>
+        <qualifiedname>neforce::crl::is_delta</qualifiedname>
+        <briefdescription>
+<para>判断是否为 delta CRL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>携带 DeltaCRLIndicator 扩展时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="201" column="11"/>
+        <references refid="classneforce_1_1crl_1a2e90640b50fdef92318c94972e0fbfd8">is_delta</references>
+        <referencedby refid="classneforce_1_1crl_1a2e90640b50fdef92318c94972e0fbfd8">is_delta</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ae42cfe0ed73e2a0c28281264bcbe19ee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::crl::crl_number</definition>
+        <argsstring>() const</argsstring>
+        <name>crl_number</name>
+        <qualifiedname>neforce::crl::crl_number</qualifiedname>
+        <briefdescription>
+<para>获取 CRL 编号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>编号，未携带时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="207" column="15"/>
+        <references refid="classneforce_1_1crl_1ae42cfe0ed73e2a0c28281264bcbe19ee">crl_number</references>
+        <referencedby refid="classneforce_1_1crl_1ae42cfe0ed73e2a0c28281264bcbe19ee">crl_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a2fab77547ec713f931716cb7ec6f9ea5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::crl::base_crl_number</definition>
+        <argsstring>() const</argsstring>
+        <name>base_crl_number</name>
+        <qualifiedname>neforce::crl::base_crl_number</qualifiedname>
+        <briefdescription>
+<para>获取 delta CRL 的基准编号（DeltaCRLIndicator 的 BaseCRLNumber） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>基准 CRL 编号，非 delta CRL 或未携带时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="213" column="15"/>
+        <references refid="classneforce_1_1crl_1a2fab77547ec713f931716cb7ec6f9ea5">base_crl_number</references>
+        <referencedby refid="classneforce_1_1crl_1a2fab77547ec713f931716cb7ec6f9ea5">base_crl_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a52261a2adb4e3474144c318fdebfc9c2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::has_issuing_distribution_point</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_issuing_distribution_point</name>
+        <qualifiedname>neforce::crl::has_issuing_distribution_point</qualifiedname>
+        <briefdescription>
+<para>是否携带 issuingDistributionPoint 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="218" column="11"/>
+        <references refid="classneforce_1_1crl_1a52261a2adb4e3474144c318fdebfc9c2">has_issuing_distribution_point</references>
+        <referencedby refid="classneforce_1_1crl_1a52261a2adb4e3474144c318fdebfc9c2">has_issuing_distribution_point</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1abc985df63e8048a8a82f70af034523c0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1crl__scope" kindref="compound">crl_scope</ref> &gt;</type>
+        <definition>optional&lt; crl_scope &gt; neforce::crl::scope</definition>
+        <argsstring>() const</argsstring>
+        <name>scope</name>
+        <qualifiedname>neforce::crl::scope</qualifiedname>
+        <briefdescription>
+<para>获取 issuingDistributionPoint 描述的作用域 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>作用域，未携带该扩展时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="224" column="15"/>
+        <references refid="classneforce_1_1crl_1abc985df63e8048a8a82f70af034523c0">scope</references>
+        <referencedby refid="classneforce_1_1crl_1abc985df63e8048a8a82f70af034523c0">scope</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1abdc9cb9fdb8097f6950daaaf670046dd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::has_freshest_crl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_freshest_crl</name>
+        <qualifiedname>neforce::crl::has_freshest_crl</qualifiedname>
+        <briefdescription>
+<para>是否携带 FreshestCRL 扩展 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="229" column="11"/>
+        <references refid="classneforce_1_1crl_1abdc9cb9fdb8097f6950daaaf670046dd">has_freshest_crl</references>
+        <referencedby refid="classneforce_1_1crl_1abdc9cb9fdb8097f6950daaaf670046dd">has_freshest_crl</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a2bee386990c589a6fe030984bf2e2ede" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::crl::freshest_crl_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>freshest_crl_count</name>
+        <qualifiedname>neforce::crl::freshest_crl_count</qualifiedname>
+        <briefdescription>
+<para>获取 FreshestCRL 中的 DistributionPoint 数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="234" column="13"/>
+        <references refid="classneforce_1_1crl_1a2bee386990c589a6fe030984bf2e2ede">freshest_crl_count</references>
+        <referencedby refid="classneforce_1_1crl_1a2bee386990c589a6fe030984bf2e2ede">freshest_crl_count</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1adae5cd9883913e435d4e20b17542a21d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::applies_to</definition>
+        <argsstring>(const x509_cert &amp;certificate) const</argsstring>
+        <name>applies_to</name>
+        <qualifiedname>neforce::crl::applies_to</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+<para>判断 CRL 是否覆盖指定证书 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被检查证书 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>IDP 的证书类型约束与 distributionPoint 名称均允许该证书时返回 true</para>
+</simplesect>
+证书携带 CRL Distribution Points 且 CRL 携带 IDP distributionPoint 时，必须存在匹配的 fullName。 缺失名称、重复名称、相对名称或不支持的 GeneralName 均按 fail-closed 返回 false。</para>
+<para><simplesect kind="note"><para>onlySomeReasons 覆盖仍需由调用方另行处理 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="246" column="11"/>
+        <references refid="classneforce_1_1crl_1adae5cd9883913e435d4e20b17542a21d">applies_to</references>
+        <referencedby refid="classneforce_1_1crl_1adae5cd9883913e435d4e20b17542a21d">applies_to</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1ad2caa4b41211b36c1e756f4f9a475ae5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::covers_all_revocation_reasons</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>covers_all_revocation_reasons</name>
+        <qualifiedname>neforce::crl::covers_all_revocation_reasons</qualifiedname>
+        <briefdescription>
+<para>判断 CRL 是否覆盖全部吊销原因 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>未携带 IDP 或未设置 onlySomeReasons 时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="252" column="11"/>
+        <references refid="classneforce_1_1crl_1ad2caa4b41211b36c1e756f4f9a475ae5">covers_all_revocation_reasons</references>
+        <referencedby refid="classneforce_1_1crl_1ad2caa4b41211b36c1e756f4f9a475ae5">covers_all_revocation_reasons</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1abda0f7252f3bb14a96829f2505c3fc16" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::crl::is_delta_compatible</definition>
+        <argsstring>(const crl &amp;base) const</argsstring>
+        <name>is_delta_compatible</name>
+        <qualifiedname>neforce::crl::is_delta_compatible</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" kindref="member">crl</ref> &amp;</type>
+          <declname>base</declname>
+        </param>
+        <briefdescription>
+<para>判断本 delta CRL 是否可应用于指定完整 CRL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整 CRL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>颁发者、作用域、BaseCRLNumber 与 CRL 编号单调性均满足时返回 true</para>
+</simplesect>
+要求 base 携带 cRLNumber、本 CRL 携带 DeltaCRLIndicator 且本 CRL 编号大于基准编号。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="261" column="11"/>
+        <references refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901">crl</references>
+        <references refid="classneforce_1_1crl_1abda0f7252f3bb14a96829f2505c3fc16">is_delta_compatible</references>
+        <referencedby refid="classneforce_1_1crl_1abda0f7252f3bb14a96829f2505c3fc16">is_delta_compatible</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; bool &gt;</type>
+        <definition>optional&lt; bool &gt; neforce::crl::is_revoked_with_delta</definition>
+        <argsstring>(const x509_cert &amp;certificate, const crl &amp;delta) const</argsstring>
+        <name>is_revoked_with_delta</name>
+        <qualifiedname>neforce::crl::is_revoked_with_delta</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" kindref="member">crl</ref> &amp;</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>将本 CRL 与指定 delta CRL 合并后查询证书是否被吊销 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被检查证书 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待应用的 delta CRL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示吊销，false 表示未吊销，两者不兼容或无法给出确定结论时返回空</para>
+</simplesect>
+delta 中 removeFromCRL 条目会抵消 base 中的吊销记录， 仅在 base 与 delta 均覆盖全部吊销原因时才会返回 false。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="272" column="15"/>
+        <references refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901">crl</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1">der</references>
+        <references refid="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f">is_revoked_with_delta</references>
+        <referencedby refid="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f">is_revoked_with_delta</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" kindref="member">crl</ref> &gt;</type>
+        <definition>static optional&lt; crl &gt; neforce::crl::parse</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::crl::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+<para>解析 DER 编码的 CertificateList </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>CRL，结构非法或违反严格 DER/语义约束时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="80" column="22"/>
+        <references refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901">crl</references>
+        <references refid="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1">der</references>
+        <references refid="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459">parse</references>
+        <referencedby refid="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1a3559b6963aafe332b26bc31987b3774d" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" kindref="member">crl</ref> &gt;</type>
+        <definition>static optional&lt; crl &gt; neforce::crl::parse_pem</definition>
+        <argsstring>(string_view pem)</argsstring>
+        <name>parse_pem</name>
+        <qualifiedname>neforce::crl::parse_pem</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>pem</declname>
+        </param>
+        <briefdescription>
+<para>解析 PEM 编码的 CRL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>CRL，分块标签不是 X509 CRL 或内容非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="87" column="22"/>
+        <references refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901">crl</references>
+        <references refid="classneforce_1_1crl_1a3559b6963aafe332b26bc31987b3774d">parse_pem</references>
+        <referencedby refid="classneforce_1_1crl_1a3559b6963aafe332b26bc31987b3774d">parse_pem</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1crl_1ad6f987cdb5b007b506113c0cd3a05f48" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>static unique_ptr&lt; impl &gt; neforce::crl::parse_certificate_list</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse_certificate_list</name>
+        <qualifiedname>neforce::crl::parse_certificate_list</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="278" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crl_1af8b7dee30ed12c0d9b644b70b852a694" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::crl::interpret_crl_extensions</definition>
+        <argsstring>(impl &amp;data)</argsstring>
+        <name>interpret_crl_extensions</name>
+        <qualifiedname>neforce::crl::interpret_crl_extensions</qualifiedname>
+        <param>
+          <type>impl &amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="279" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1crl_1a9b925c9909c2b70714935cb70a4f5087" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1crl__revoked__certificate" kindref="compound">crl_revoked_certificate</ref> *</type>
+        <definition>const crl_revoked_certificate * neforce::crl::find_entry</definition>
+        <argsstring>(const x509_cert &amp;certificate) const</argsstring>
+        <name>find_entry</name>
+        <qualifiedname>neforce::crl::find_entry</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="281" column="36"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>不可变 X.509 证书吊销列表 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>支持 DER 与 PEM 编码的 CertificateList，提供颁发者、更新时间、吊销条目与 CRL 扩展访问，并提供签名验证。 签名验证支持 PKCS#1 v1.5、RSASSA-PSS、ECDSA 与 Ed25519。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" line="68" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/crl.hpp" bodystart="68" bodyend="282"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1crl_1adae5cd9883913e435d4e20b17542a21d" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>applies_to</name></member>
+      <member refid="classneforce_1_1crl_1a2fab77547ec713f931716cb7ec6f9ea5" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>base_crl_number</name></member>
+      <member refid="classneforce_1_1crl_1ad2caa4b41211b36c1e756f4f9a475ae5" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>covers_all_revocation_reasons</name></member>
+      <member refid="classneforce_1_1crl_1af978a0f8fc0060c0e499019d7b910901" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>crl</name></member>
+      <member refid="classneforce_1_1crl_1ae42cfe0ed73e2a0c28281264bcbe19ee" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>crl_number</name></member>
+      <member refid="classneforce_1_1crl_1a96b9941e36a95152e9aedb5ca1f4bfc1" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>der</name></member>
+      <member refid="classneforce_1_1crl_1ad5ec6a34af88068ad4b88139ba46bc98" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>extensions</name></member>
+      <member refid="classneforce_1_1crl_1a9b925c9909c2b70714935cb70a4f5087" prot="private" virt="non-virtual"><scope>neforce::crl</scope><name>find_entry</name></member>
+      <member refid="classneforce_1_1crl_1a2bee386990c589a6fe030984bf2e2ede" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>freshest_crl_count</name></member>
+      <member refid="classneforce_1_1crl_1abdc9cb9fdb8097f6950daaaf670046dd" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>has_freshest_crl</name></member>
+      <member refid="classneforce_1_1crl_1a52261a2adb4e3474144c318fdebfc9c2" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>has_issuing_distribution_point</name></member>
+      <member refid="classneforce_1_1crl_1a3539150bb8d720483ed761f02c8748d1" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>has_next_update</name></member>
+      <member refid="classneforce_1_1crl_1afb6c88cc46e2eb1028dbff93cef9392d" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>has_unknown_critical_extension</name></member>
+      <member refid="classneforce_1_1crl_1a7ca638a70aa076b8e24834ab03956997" prot="private" virt="non-virtual"><scope>neforce::crl</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1crl_1af8b7dee30ed12c0d9b644b70b852a694" prot="private" virt="non-virtual"><scope>neforce::crl</scope><name>interpret_crl_extensions</name></member>
+      <member refid="classneforce_1_1crl_1a2e90640b50fdef92318c94972e0fbfd8" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_delta</name></member>
+      <member refid="classneforce_1_1crl_1abda0f7252f3bb14a96829f2505c3fc16" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_delta_compatible</name></member>
+      <member refid="classneforce_1_1crl_1ae0baedaacbc3ffce68f34716cf5d900a" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_revoked</name></member>
+      <member refid="classneforce_1_1crl_1aee0c8864afb52de4f5c2da199d04e8a0" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_revoked</name></member>
+      <member refid="classneforce_1_1crl_1afd3a925dee26dfea49384c14fa9bc97f" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_revoked_with_delta</name></member>
+      <member refid="classneforce_1_1crl_1a15e8dc66e99d685515a433fae2f739ad" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_time_valid</name></member>
+      <member refid="classneforce_1_1crl_1a8359d55e2af169c225c86e142501b7cd" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1crl_1ac5fc0846633c321cd7f2993ca7944cb7" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>issued_by</name></member>
+      <member refid="classneforce_1_1crl_1a7cb23c5e5493d58f0b3a08703cac3d05" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>issuer_der</name></member>
+      <member refid="classneforce_1_1crl_1ac31f8decd78608a6e1ba4a954b0e764b" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>issuer_name</name></member>
+      <member refid="classneforce_1_1crl_1adc3de2cafe06fcfc1beba097550af899" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>next_update</name></member>
+      <member refid="classneforce_1_1crl_1a69164ce3083170daa5d1128fd46ae459" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>parse</name></member>
+      <member refid="classneforce_1_1crl_1ad6f987cdb5b007b506113c0cd3a05f48" prot="private" virt="non-virtual"><scope>neforce::crl</scope><name>parse_certificate_list</name></member>
+      <member refid="classneforce_1_1crl_1a3559b6963aafe332b26bc31987b3774d" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>parse_pem</name></member>
+      <member refid="classneforce_1_1crl_1af35cc4f328e52167da845bacc31d1d96" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>raw</name></member>
+      <member refid="classneforce_1_1crl_1a7cc84e8f9674cfc7b5e5c7f0d8dc4c18" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>revoked_certificates</name></member>
+      <member refid="classneforce_1_1crl_1a67650139e9b50f9e169b017371f7763a" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>revoked_count</name></member>
+      <member refid="classneforce_1_1crl_1abc985df63e8048a8a82f70af034523c0" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>scope</name></member>
+      <member refid="classneforce_1_1crl_1ab3fee42d58d16b96daa104bd97d3fa37" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>this_update</name></member>
+      <member refid="classneforce_1_1crl_1ad4b65199d34ed91d6e575ff6a2d4ceaa" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>verify_signature</name></member>
+      <member refid="classneforce_1_1crl_1a9402fcc56206b2ef60fdc6c1fcbf1a96" prot="public" virt="non-virtual"><scope>neforce::crl</scope><name>version</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

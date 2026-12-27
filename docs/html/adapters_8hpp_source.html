@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: adapters.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('adapters_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">adapters.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="adapters_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_FUTURE_ADAPTERS_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_FUTURE_ADAPTERS_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="task_8hpp.html">NeForce/core/async/coroutine/task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="promise_8hpp.html">NeForce/core/async/future/promise.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>task&lt;void&gt; future_runner(task&lt;T&gt; child, shared_ptr&lt;promise&lt;T&gt;&gt; promise) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;T&gt;) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            promise-&gt;set_value();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            promise-&gt;set_value(<span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child));</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        promise-&gt;set_exception(<a class="code hl_function" href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">current_exception</a>());</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>task&lt;void&gt; future_result_runner(task&lt;result&lt;T&gt;&gt; child, shared_ptr&lt;promise&lt;T&gt;&gt; promise) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">auto</span> outcome = <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordflow">if</span> (!outcome) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            promise-&gt;set_exception(<a class="code hl_function" href="group___exception_handling.html#ga7044ffcc3b8e51921c44ebc9a78bfbad">make_exception_ptr</a>(system_exception(outcome.error())));</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            <span class="keyword">co_return</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;T&gt;) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            promise-&gt;set_value();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            promise-&gt;set_value(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*outcome));</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        promise-&gt;set_exception(<a class="code hl_function" href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">current_exception</a>());</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>task&lt;void&gt; callback_runner(task&lt;T&gt; child, function&lt;<span class="keywordtype">void</span>(error_code, T)&gt; callback) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;T&gt;) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            callback(error_code{}, T{});</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            callback(error_code{}, <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child));</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> system_exception&amp; e) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        callback(e.code(), T{});</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> exception&amp;) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error), T{});</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error), T{});</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>task&lt;void&gt; callback_result_runner(task&lt;result&lt;T&gt;&gt; child, function&lt;<span class="keywordtype">void</span>(error_code, T)&gt; callback) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keyword">auto</span> outcome = <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span> (!outcome) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            callback(outcome.error(), T{});</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            <span class="keyword">co_return</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;T&gt;) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            callback(error_code{}, T{});</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            callback(error_code{}, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*outcome));</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> system_exception&amp; e) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        callback(e.code(), T{});</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> exception&amp;) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error), T{});</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error), T{});</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>}</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="keyword">inline</span> task&lt;void&gt; callback_result_void_runner(task&lt;result&lt;void&gt;&gt; child, function&lt;<span class="keywordtype">void</span>(error_code)&gt; callback) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keyword">auto</span> outcome = <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        callback(outcome ? error_code{} : outcome.error());</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> system_exception&amp; e) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        callback(e.code());</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> exception&amp;) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error));</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        callback(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error));</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>any_executor adapter_executor(<span class="keyword">const</span> task&lt;T&gt;&amp; child) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">auto</span> executor = child.get_executor();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">if</span> (!executor) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        executor = any_executor(<a class="code hl_function" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">make_inline_executor</a>());</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">return</span> executor;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span><span class="keyword">struct </span>void_callback_task_runner {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    task&lt;void&gt; child_;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_typedef" href="namespaceneforce_1_1tui_1_1easing.html#a840bc9825bc8317c8ed9b68e074610c7">function</a>&lt;void(error_code)&gt; callback_;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    void_callback_task_runner(task&lt;void&gt; child, function&lt;<span class="keywordtype">void</span>(error_code)&gt; callback) :</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    child_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child)),</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    callback_(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(callback)) {}</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    task&lt;void&gt; operator()() {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            <span class="keyword">co_await</span> <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child_);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            callback_(error_code{});</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> system_exception&amp; e) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            callback_(e.code());</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> exception&amp;) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            callback_(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error));</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            callback_(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(errc::io_error));</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        }</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>};</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, enable_if_t&lt;!is_<span class="keywordtype">void</span>_v&lt;T&gt; &amp;&amp; !inner::is_result_v&lt;T&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="group___future_adapters.html#ga831ece803e3f62bacd40aeb86d619b61">  162</a></span><a class="code hl_class" href="classneforce_1_1future.html">future&lt;T&gt;</a> <a class="code hl_function" href="group___future_adapters.html#ga831ece803e3f62bacd40aeb86d619b61">as_future</a>(<a class="code hl_class" href="classneforce_1_1task.html">task&lt;T&gt;</a> child) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keyword">auto</span> state = <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;promise&lt;T&gt;</a>&gt;();</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keyword">auto</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = state-&gt;get_future();</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(<a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(inner::adapter_executor(child), inner::future_runner&lt;T&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(state))));</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
+</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="foldopen" id="foldopen00174" data-start="{" data-end="}">
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="group___future_adapters.html#gabceee72d48d82495c4972e86f608f1bd">  174</a></span><span class="keyword">inline</span> <a class="code hl_class" href="classneforce_1_1future.html">future&lt;void&gt;</a> <a class="code hl_function" href="group___future_adapters.html#ga831ece803e3f62bacd40aeb86d619b61">as_future</a>(<a class="code hl_class" href="classneforce_1_1task.html">task&lt;void&gt;</a> child) {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">auto</span> state = <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;promise&lt;void&gt;</a>&gt;();</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">auto</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = state-&gt;get_future();</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(<a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(inner::adapter_executor(child),</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                 inner::future_runner&lt;void&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(state))));</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>}</div>
+</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="group___future_adapters.html#gae5b05d71a28117a0d93ff159c1e1f09f">  189</a></span><a class="code hl_class" href="classneforce_1_1future.html">future&lt;T&gt;</a> <a class="code hl_function" href="group___future_adapters.html#ga831ece803e3f62bacd40aeb86d619b61">as_future</a>(<a class="code hl_class" href="classneforce_1_1task.html">task</a>&lt;<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;T&gt;</a>&gt; child) {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">auto</span> state = <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;promise&lt;T&gt;</a>&gt;();</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keyword">auto</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a> = state-&gt;get_future();</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(<a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(inner::adapter_executor(child),</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                 inner::future_result_runner&lt;T&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(state))));</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">return</span> <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>}</div>
+</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00205" data-start="{" data-end="}">
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="group___future_adapters.html#gaaf247c295f73a659933afed1dd8a63aa">  205</a></span><a class="code hl_class" href="classneforce_1_1task.html">task&lt;T&gt;</a> <a class="code hl_function" href="group___future_adapters.html#gaaf247c295f73a659933afed1dd8a63aa">from_future</a>(<a class="code hl_class" href="classneforce_1_1future.html">future&lt;T&gt;</a> source) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (<a class="code hl_variable" href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">is_void_v&lt;T&gt;</a>) {</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(source);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        <span class="keyword">co_return</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keyword">co_return</span> <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(source);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    }</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>}</div>
+</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span></div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">  219</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">as_callback</a>(<a class="code hl_class" href="classneforce_1_1task.html">task&lt;void&gt;</a> child, function&lt;<span class="keywordtype">void</span>(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>)&gt; callback) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keyword">auto</span> executor = inner::adapter_executor(child);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keyword">auto</span> runner = <a class="code hl_function" href="group___coroutine.html#gad79b78c8d19f13d9c5198428d9b9705b">make_task</a>(inner::void_callback_task_runner(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(callback)));</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(<a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(executor), <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(runner)));</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>}</div>
+</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, enable_if_t&lt;!is_<span class="keywordtype">void</span>_v&lt;T&gt; &amp;&amp; !inner::is_result_v&lt;T&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="foldopen" id="foldopen00232" data-start="{" data-end="}">
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="group___future_adapters.html#ga78c4ad4b9ca3216224d480d0460effbc">  232</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">as_callback</a>(<a class="code hl_class" href="classneforce_1_1task.html">task&lt;T&gt;</a> child, function&lt;<span class="keywordtype">void</span>(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>, T)&gt; callback) {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keyword">auto</span> executor = inner::adapter_executor(child);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    _NEFORCE <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(executor),</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                                   inner::callback_runner&lt;T&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(callback))));</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>}</div>
+</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, enable_if_t&lt;!is_<span class="keywordtype">void</span>_v&lt;T&gt;, <span class="keywordtype">int</span>&gt; = 0&gt;</div>
+<div class="foldopen" id="foldopen00245" data-start="{" data-end="}">
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="group___future_adapters.html#ga92ca12faed3c7ddb52eeedc9315c65b3">  245</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">as_callback</a>(<a class="code hl_class" href="classneforce_1_1task.html">task</a>&lt;<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;T&gt;</a>&gt; child, function&lt;<span class="keywordtype">void</span>(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>, T)&gt; callback) {</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">auto</span> executor = inner::adapter_executor(child);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    _NEFORCE <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(executor),</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>                                   inner::callback_result_runner&lt;T&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(callback))));</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>}</div>
+</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span></div>
+<div class="foldopen" id="foldopen00256" data-start="{" data-end="}">
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="group___future_adapters.html#gaa36d76b18f9a600e71ef2fed0c5a8a9d">  256</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">as_callback</a>(<a class="code hl_class" href="classneforce_1_1task.html">task</a>&lt;<a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result&lt;void&gt;</a>&gt; child, function&lt;<span class="keywordtype">void</span>(<a class="code hl_class" href="classneforce_1_1error__code.html">error_code</a>)&gt; callback) {</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keyword">auto</span> executor = inner::adapter_executor(child);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(<a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(executor), inner::callback_result_void_runner(<a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child), <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(callback))));</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>}</div>
+</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> <span class="comment">// FutureAdapters</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_FUTURE_ADAPTERS_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1error__code_html"><div class="ttname"><a href="classneforce_1_1error__code.html">neforce::error_code</a></div><div class="ttdoc">错误码</div><div class="ttdef"><b>定义</b> <a href="error__code_8hpp_source.html#l00026">error_code.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1future_html"><div class="ttname"><a href="classneforce_1_1future.html">neforce::future</a></div><div class="ttdoc">独占future类模板</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01010">future.hpp:1010</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
+<div class="ttc" id="agroup___base_type_properties_html_gab2bec1334cb4a7c0ffcbf73e88b170e1"><div class="ttname"><a href="group___base_type_properties.html#gab2bec1334cb4a7c0ffcbf73e88b170e1">neforce::is_void_v</a></div><div class="ttdeci">constexpr bool is_void_v</div><div class="ttdoc">is_void的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00728">type_traits.hpp:728</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga256f3211b785b1c332316414931818dd"><div class="ttname"><a href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a></div><div class="ttdeci">error_code make_error_code(const async_error e) noexcept</div><div class="ttdoc">构造异步错误码</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00080">task.hpp:80</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga5e16bb856839d91c7837a104c88b561c"><div class="ttname"><a href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">neforce::detach</a></div><div class="ttdeci">void detach(task&lt; T &gt; t)</div><div class="ttdoc">分离任务</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00432">fiber/task.hpp:432</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gabb184980d6d8c22ec269d4176698d908"><div class="ttname"><a href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">neforce::spawn</a></div><div class="ttdeci">task&lt; T &gt; spawn(any_executor ex, task&lt; T &gt; t)</div><div class="ttdoc">启动任务</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00414">fiber/task.hpp:414</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gad79b78c8d19f13d9c5198428d9b9705b"><div class="ttname"><a href="group___coroutine.html#gad79b78c8d19f13d9c5198428d9b9705b">neforce::make_task</a></div><div class="ttdeci">auto make_task(F f)</div><div class="ttdoc">包装可调用对象为任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l01107">task.hpp:1107</a></div></div>
+<div class="ttc" id="agroup___exception_handling_html_ga7044ffcc3b8e51921c44ebc9a78bfbad"><div class="ttname"><a href="group___exception_handling.html#ga7044ffcc3b8e51921c44ebc9a78bfbad">neforce::make_exception_ptr</a></div><div class="ttdeci">exception_ptr make_exception_ptr(Ex ex) noexcept</div><div class="ttdoc">创建异常指针</div><div class="ttdef"><b>定义</b> <a href="exception__ptr_8hpp_source.html#l00395">exception_ptr.hpp:395</a></div></div>
+<div class="ttc" id="agroup___exception_handling_html_gaf0efe4ba1751e45e66d3311a3fd348c2"><div class="ttname"><a href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">neforce::current_exception</a></div><div class="ttdeci">exception_ptr current_exception() noexcept</div><div class="ttdoc">获取当前异常</div></div>
+<div class="ttc" id="agroup___executor_html_ga593de793d8249b335a696ee93d9f2ae7"><div class="ttname"><a href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</a></div><div class="ttdeci">inline_executor &amp; make_inline_executor() noexcept</div><div class="ttdoc">获取进程级内联执行器</div></div>
+<div class="ttc" id="agroup___future_adapters_html_ga6171e3301ce4ef0657083a5060f93fbf"><div class="ttname"><a href="group___future_adapters.html#ga6171e3301ce4ef0657083a5060f93fbf">neforce::as_callback</a></div><div class="ttdeci">void as_callback(task&lt; void &gt; child, function&lt; void(error_code)&gt; callback)</div><div class="ttdoc">启动 void 任务并在完成时调用回调</div><div class="ttdef"><b>定义</b> <a href="#l00219">adapters.hpp:219</a></div></div>
+<div class="ttc" id="agroup___future_adapters_html_ga831ece803e3f62bacd40aeb86d619b61"><div class="ttname"><a href="group___future_adapters.html#ga831ece803e3f62bacd40aeb86d619b61">neforce::as_future</a></div><div class="ttdeci">future&lt; T &gt; as_future(task&lt; T &gt; child)</div><div class="ttdoc">启动任务并把结果映射为 future</div><div class="ttdef"><b>定义</b> <a href="#l00162">adapters.hpp:162</a></div></div>
+<div class="ttc" id="agroup___future_adapters_html_gaaf247c295f73a659933afed1dd8a63aa"><div class="ttname"><a href="group___future_adapters.html#gaaf247c295f73a659933afed1dd8a63aa">neforce::from_future</a></div><div class="ttdeci">task&lt; T &gt; from_future(future&lt; T &gt; source)</div><div class="ttdoc">从 future 创建任务</div><div class="ttdef"><b>定义</b> <a href="#l00205">adapters.hpp:205</a></div></div>
+<div class="ttc" id="agroup___shared_pointer_html_gacdaa04ead5936b6c9e0f024297dcf54f"><div class="ttname"><a href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">neforce::make_shared</a></div><div class="ttdeci">enable_if_t&lt;!is_unbounded_array_v&lt; T &gt; &amp;&amp;is_constructible_v&lt; T, Args... &gt;, shared_ptr&lt; T &gt; &gt; make_shared(Args &amp;&amp;... args)</div><div class="ttdoc">融合分配创建共享指针</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00849">shared_ptr.hpp:849</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="anamespaceneforce_1_1tui_1_1easing_html_a840bc9825bc8317c8ed9b68e074610c7"><div class="ttname"><a href="namespaceneforce_1_1tui_1_1easing.html#a840bc9825bc8317c8ed9b68e074610c7">neforce::tui::easing::function</a></div><div class="ttdeci">function&lt; float(float)&gt; function</div><div class="ttdoc">缓动函数类型：输入归一化时间 [0,1]，输出进度 [0,1]</div><div class="ttdef"><b>定义</b> <a href="animation_8hpp_source.html#l00026">animation.hpp:26</a></div></div>
+<div class="ttc" id="apromise_8hpp_html"><div class="ttname"><a href="promise_8hpp.html">promise.hpp</a></div><div class="ttdoc">异步结果生产者</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="atask_8hpp_html"><div class="ttname"><a href="task_8hpp.html">task.hpp</a></div><div class="ttdoc">唯一异步任务类型</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>future</b></li><li class="navelem"><a href="adapters_8hpp.html">adapters.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['配置文件格式_0',['📁 配置文件格式',['../index.html#autotoc_md10',1,'']]]
+  ['选项语法规则_0',['选项语法规则',['../group___command_line.html#option_syntax',1,'']]]
 ];

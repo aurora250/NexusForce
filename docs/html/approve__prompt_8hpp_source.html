@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: approve_prompt.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('approve__prompt_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">approve_prompt.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="approve__prompt_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_COMPONENT_APPROVE_PROMPT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_COMPONENT_APPROVE_PROMPT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="component_8hpp.html">NeForce/tui/component/component.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_COMPONENTS__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">   30</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">approve_result</a> : <a class="code hl_typedef" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca7c6c2e5d48ab37a007cbf70d3ea25fa4">   31</a></span>    pending = -1,        </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869cac7537d6d48ecf261749c09a9f284bd45">   32</a></span>    rejected = 0,        </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca787d5f05953ec39b108869dfdd7733e6">   33</a></span>    <a class="code hl_enumvalue" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca787d5f05953ec39b108869dfdd7733e6">approved</a> = 1,        </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca4cc503a67d155760f6cfe4cb50700d85">   34</a></span>    <a class="code hl_enumvalue" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca4cc503a67d155760f6cfe4cb50700d85">approved_always</a> = 2, </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">   40</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">approve_prompt_option</a> {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9b8c8772ef1f1120fc90130883a762fb">   41</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9b8c8772ef1f1120fc90130883a762fb">title</a> = <span class="stringliteral">&quot;Confirm&quot;</span>;                 </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#aed1c2dc9e5e42eac11502e490972be39">   42</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#aed1c2dc9e5e42eac11502e490972be39">message</a>;                           </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a1b7ab7324578f2097702fda2a6fff89b">   43</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a1b7ab7324578f2097702fda2a6fff89b">approve_label</a> = <span class="stringliteral">&quot;Allow&quot;</span>;           </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ae5dce4c0810058946822b9d1fa95a4b2">   44</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ae5dce4c0810058946822b9d1fa95a4b2">reject_label</a> = <span class="stringliteral">&quot;Deny&quot;</span>;             </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a3ab6ffaa0ec250125cad0f3b9663d9cc">   45</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a3ab6ffaa0ec250125cad0f3b9663d9cc">always_label</a>;                      </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a64df7bb64a7760de894c51215e4d5132">   46</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a64df7bb64a7760de894c51215e4d5132">width</a> = 48;                           </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a11863d8fe16a0e41912355b42d852db8">   47</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a11863d8fe16a0e41912355b42d852db8">default_approve</a> = <span class="keyword">true</span>;              </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ab39425c606319b44aba0d8b7537d66f6">   48</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1state.html">state&lt;approve_result&gt;</a>* <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ab39425c606319b44aba0d8b7537d66f6">result</a> = <span class="keyword">nullptr</span>;  </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a4a6b8ee3d8f9c825203aec6ce8fa0e4e">   49</a></span>    function&lt;void(<a class="code hl_enumeration" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">approve_result</a>)&gt; <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a4a6b8ee3d8f9c825203aec6ce8fa0e4e">on_decide</a>; </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9623a71da43172c246b5eaeb8c867e1d">   50</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9623a71da43172c246b5eaeb8c867e1d">style</a>;                         </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="};">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html">   58</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a0ed88899a4eb0d890f31f2ea415e4603">approve_prompt_view</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">component_base</a> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a0ed88899a4eb0d890f31f2ea415e4603">   64</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a0ed88899a4eb0d890f31f2ea415e4603">approve_prompt_view</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">approve_prompt_option</a> opt);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae1e6096bfaf20660e1d2ac3602034474">   70</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae1e6096bfaf20660e1d2ac3602034474">set_message</a>(<span class="keywordtype">string</span> message);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a2f3c6297535cf7ca8d07eb2c9e9e1ebf">   76</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a2f3c6297535cf7ca8d07eb2c9e9e1ebf">decide</a>(<a class="code hl_enumeration" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">approve_result</a> value);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ad70e0954f06f69b10a751399b8a2afb5">   82</a></span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ad70e0954f06f69b10a751399b8a2afb5">highlighted</a>() const noexcept { <span class="keywordflow">return</span> highlight_; }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a6ebc9f1afab83de05f0bb80a11519ddf">   88</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">approve_result</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a6ebc9f1afab83de05f0bb80a11519ddf">result</a>() const noexcept;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a8ff3e028b6be739172cafa35d9709654">   90</a></span>    <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a8ff3e028b6be739172cafa35d9709654">render</a>() override;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#af925b9b0a6b75eb83877bdc16146936c">   92</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#af925b9b0a6b75eb83877bdc16146936c">on_key</a>(const <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e) override;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#aaa917febb4d6c7b637bec62b84a58e64">   94</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#aaa917febb4d6c7b637bec62b84a58e64">on_mouse</a>(const <a class="code hl_struct" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a>&amp; e) override;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae21ca22e3c5ff36d2c4d5f2dc89884db">   96</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae21ca22e3c5ff36d2c4d5f2dc89884db">focusable</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">approve_prompt_option</a> opt_;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">int</span> highlight_ = 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_enumeration" href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">approve_result</a> own_result_ = <a class="code hl_enumvalue" href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca7c6c2e5d48ab37a007cbf70d3ea25fa4">approve_result::pending</a>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> has_always() const noexcept { <span class="keywordflow">return</span> !opt_.<a class="code hl_variable" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a3ab6ffaa0ec250125cad0f3b9663d9cc">always_label</a>.<a class="code hl_function" href="classneforce_1_1basic__string.html#a6b3909ac25e4def09e6eec5e55a81e2a">empty</a>(); }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    NEFORCE_NODISCARD <span class="keywordtype">int</span> choice_count() const noexcept { <span class="keywordflow">return</span> has_always() ? 3 : 2; }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    NEFORCE_NODISCARD element render_choice(<span class="keywordtype">int</span> index) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>};</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="group___components.html#ga0b9c4168cfc67665706e21efc92e711a">  113</a></span><a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;component_base&gt;</a> NEFORCE_API <a class="code hl_function" href="group___components.html#ga0b9c4168cfc67665706e21efc92e711a">approve_prompt</a>(<a class="code hl_struct" href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">approve_prompt_option</a> opt);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> <span class="comment">// Components</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>NEFORCE_END_COMPONENTS__</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_COMPONENT_APPROVE_PROMPT_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1basic__string_html_a6b3909ac25e4def09e6eec5e55a81e2a"><div class="ttname"><a href="classneforce_1_1basic__string.html#a6b3909ac25e4def09e6eec5e55a81e2a">neforce::basic_string::empty</a></div><div class="ttdeci">constexpr bool empty() const noexcept</div><div class="ttdoc">检查是否为空</div><div class="ttdef"><b>定义</b> <a href="basic__string_8hpp_source.html#l01074">basic_string.hpp:1074</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html_a9e470e8dfb4b42d81d6d6b33d4535c63"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html#a9e470e8dfb4b42d81d6d6b33d4535c63">neforce::tui::component_base::component_base</a></div><div class="ttdeci">component_base()</div><div class="ttdoc">构造组件基类</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_a0ed88899a4eb0d890f31f2ea415e4603"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a0ed88899a4eb0d890f31f2ea415e4603">neforce::tui::components::approve_prompt_view::approve_prompt_view</a></div><div class="ttdeci">approve_prompt_view(approve_prompt_option opt)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_a2f3c6297535cf7ca8d07eb2c9e9e1ebf"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a2f3c6297535cf7ca8d07eb2c9e9e1ebf">neforce::tui::components::approve_prompt_view::decide</a></div><div class="ttdeci">void decide(approve_result value)</div><div class="ttdoc">设置结果并回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_a6ebc9f1afab83de05f0bb80a11519ddf"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a6ebc9f1afab83de05f0bb80a11519ddf">neforce::tui::components::approve_prompt_view::result</a></div><div class="ttdeci">approve_result result() const noexcept</div><div class="ttdoc">当前结果</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_a8ff3e028b6be739172cafa35d9709654"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#a8ff3e028b6be739172cafa35d9709654">neforce::tui::components::approve_prompt_view::render</a></div><div class="ttdeci">element render() override</div><div class="ttdoc">声明式渲染</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_aaa917febb4d6c7b637bec62b84a58e64"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#aaa917febb4d6c7b637bec62b84a58e64">neforce::tui::components::approve_prompt_view::on_mouse</a></div><div class="ttdeci">bool on_mouse(const mouse_event &amp;e) override</div><div class="ttdoc">鼠标事件处理</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_ad70e0954f06f69b10a751399b8a2afb5"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ad70e0954f06f69b10a751399b8a2afb5">neforce::tui::components::approve_prompt_view::highlighted</a></div><div class="ttdeci">int highlighted() const noexcept</div><div class="ttdoc">当前高亮的选项序号</div><div class="ttdef"><b>定义</b> <a href="#l00082">approve_prompt.hpp:82</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_ae1e6096bfaf20660e1d2ac3602034474"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae1e6096bfaf20660e1d2ac3602034474">neforce::tui::components::approve_prompt_view::set_message</a></div><div class="ttdeci">void set_message(string message)</div><div class="ttdoc">设置说明文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_ae21ca22e3c5ff36d2c4d5f2dc89884db"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#ae21ca22e3c5ff36d2c4d5f2dc89884db">neforce::tui::components::approve_prompt_view::focusable</a></div><div class="ttdeci">bool focusable() const override</div><div class="ttdoc">是否可获取焦点</div><div class="ttdef"><b>定义</b> <a href="#l00096">approve_prompt.hpp:96</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1components_1_1approve__prompt__view_html_af925b9b0a6b75eb83877bdc16146936c"><div class="ttname"><a href="classneforce_1_1tui_1_1components_1_1approve__prompt__view.html#af925b9b0a6b75eb83877bdc16146936c">neforce::tui::components::approve_prompt_view::on_key</a></div><div class="ttdeci">bool on_key(const key_event &amp;e) override</div><div class="ttdoc">键盘事件处理</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1state_html"><div class="ttname"><a href="classneforce_1_1tui_1_1state.html">neforce::tui::state</a></div><div class="ttdoc">响应式状态变量</div><div class="ttdef"><b>定义</b> <a href="state_8hpp_source.html#l00035">state.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___components_html_ga0b9c4168cfc67665706e21efc92e711a"><div class="ttname"><a href="group___components.html#ga0b9c4168cfc67665706e21efc92e711a">neforce::tui::components::approve_prompt</a></div><div class="ttdeci">unique_ptr&lt; component_base &gt; approve_prompt(approve_prompt_option opt)</div><div class="ttdoc">创建确认对话框组件</div></div>
+<div class="ttc" id="agroup___components_html_ga16aeb117253dcc208cd4d4e1472b869c"><div class="ttname"><a href="group___components.html#ga16aeb117253dcc208cd4d4e1472b869c">neforce::tui::components::approve_result</a></div><div class="ttdeci">approve_result</div><div class="ttdoc">确认结果</div><div class="ttdef"><b>定义</b> <a href="#l00030">approve_prompt.hpp:30</a></div></div>
+<div class="ttc" id="agroup___components_html_gga16aeb117253dcc208cd4d4e1472b869ca4cc503a67d155760f6cfe4cb50700d85"><div class="ttname"><a href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca4cc503a67d155760f6cfe4cb50700d85">neforce::tui::components::approve_result::approved_always</a></div><div class="ttdeci">@ approved_always</div><div class="ttdoc">总是允许</div><div class="ttdef"><b>定义</b> <a href="#l00034">approve_prompt.hpp:34</a></div></div>
+<div class="ttc" id="agroup___components_html_gga16aeb117253dcc208cd4d4e1472b869ca787d5f05953ec39b108869dfdd7733e6"><div class="ttname"><a href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca787d5f05953ec39b108869dfdd7733e6">neforce::tui::components::approve_result::approved</a></div><div class="ttdeci">@ approved</div><div class="ttdoc">允许</div><div class="ttdef"><b>定义</b> <a href="#l00033">approve_prompt.hpp:33</a></div></div>
+<div class="ttc" id="agroup___components_html_gga16aeb117253dcc208cd4d4e1472b869ca7c6c2e5d48ab37a007cbf70d3ea25fa4"><div class="ttname"><a href="group___components.html#gga16aeb117253dcc208cd4d4e1472b869ca7c6c2e5d48ab37a007cbf70d3ea25fa4">neforce::tui::components::approve_result::pending</a></div><div class="ttdeci">@ pending</div><div class="ttdoc">尚未决定</div><div class="ttdef"><b>定义</b> <a href="#l00031">approve_prompt.hpp:31</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaf78d727d795c78f04880103b6258af39"><div class="ttname"><a href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">neforce::int8_t</a></div><div class="ttdeci">signed char int8_t</div><div class="ttdoc">8位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00097">typeinfo/types.hpp:97</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html">neforce::tui::components::approve_prompt_option</a></div><div class="ttdoc">确认对话框配置</div><div class="ttdef"><b>定义</b> <a href="#l00040">approve_prompt.hpp:40</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a11863d8fe16a0e41912355b42d852db8"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a11863d8fe16a0e41912355b42d852db8">neforce::tui::components::approve_prompt_option::default_approve</a></div><div class="ttdeci">bool default_approve</div><div class="ttdoc">默认选中项是否为允许</div><div class="ttdef"><b>定义</b> <a href="#l00047">approve_prompt.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a1b7ab7324578f2097702fda2a6fff89b"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a1b7ab7324578f2097702fda2a6fff89b">neforce::tui::components::approve_prompt_option::approve_label</a></div><div class="ttdeci">string approve_label</div><div class="ttdoc">允许标签</div><div class="ttdef"><b>定义</b> <a href="#l00043">approve_prompt.hpp:43</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a3ab6ffaa0ec250125cad0f3b9663d9cc"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a3ab6ffaa0ec250125cad0f3b9663d9cc">neforce::tui::components::approve_prompt_option::always_label</a></div><div class="ttdeci">string always_label</div><div class="ttdoc">&quot;总是允许&quot;标签，为空表示不显示该选项</div><div class="ttdef"><b>定义</b> <a href="#l00045">approve_prompt.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a4a6b8ee3d8f9c825203aec6ce8fa0e4e"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a4a6b8ee3d8f9c825203aec6ce8fa0e4e">neforce::tui::components::approve_prompt_option::on_decide</a></div><div class="ttdeci">function&lt; void(approve_result)&gt; on_decide</div><div class="ttdoc">决定回调</div><div class="ttdef"><b>定义</b> <a href="#l00049">approve_prompt.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a64df7bb64a7760de894c51215e4d5132"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a64df7bb64a7760de894c51215e4d5132">neforce::tui::components::approve_prompt_option::width</a></div><div class="ttdeci">int width</div><div class="ttdoc">对话框宽度</div><div class="ttdef"><b>定义</b> <a href="#l00046">approve_prompt.hpp:46</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a9623a71da43172c246b5eaeb8c867e1d"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9623a71da43172c246b5eaeb8c867e1d">neforce::tui::components::approve_prompt_option::style</a></div><div class="ttdeci">tui::style style</div><div class="ttdoc">面板样式</div><div class="ttdef"><b>定义</b> <a href="#l00050">approve_prompt.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_a9b8c8772ef1f1120fc90130883a762fb"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#a9b8c8772ef1f1120fc90130883a762fb">neforce::tui::components::approve_prompt_option::title</a></div><div class="ttdeci">string title</div><div class="ttdoc">标题</div><div class="ttdef"><b>定义</b> <a href="#l00041">approve_prompt.hpp:41</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_ab39425c606319b44aba0d8b7537d66f6"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ab39425c606319b44aba0d8b7537d66f6">neforce::tui::components::approve_prompt_option::result</a></div><div class="ttdeci">state&lt; approve_result &gt; * result</div><div class="ttdoc">结果状态</div><div class="ttdef"><b>定义</b> <a href="#l00048">approve_prompt.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_ae5dce4c0810058946822b9d1fa95a4b2"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#ae5dce4c0810058946822b9d1fa95a4b2">neforce::tui::components::approve_prompt_option::reject_label</a></div><div class="ttdeci">string reject_label</div><div class="ttdoc">拒绝标签</div><div class="ttdef"><b>定义</b> <a href="#l00044">approve_prompt.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1components_1_1approve__prompt__option_html_aed1c2dc9e5e42eac11502e490972be39"><div class="ttname"><a href="structneforce_1_1tui_1_1components_1_1approve__prompt__option.html#aed1c2dc9e5e42eac11502e490972be39">neforce::tui::components::approve_prompt_option::message</a></div><div class="ttdeci">string message</div><div class="ttdoc">说明文本（自动换行）</div><div class="ttdef"><b>定义</b> <a href="#l00042">approve_prompt.hpp:42</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1mouse__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1mouse__event.html">neforce::tui::mouse_event</a></div><div class="ttdoc">鼠标事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00145">events.hpp:145</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>component</b></li><li class="navelem"><a href="approve__prompt_8hpp.html">approve_prompt.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

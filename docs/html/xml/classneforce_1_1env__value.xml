@@ -1,89 +1,241 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
-  <compounddef id="classneforce_1_1env__value" kind="class" language="C++" prot="public" abstract="yes">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1env__value" kind="class" language="C++" prot="public">
     <compoundname>neforce::env_value</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; env_value &gt;</basecompoundref>
-    <derivedcompoundref refid="classneforce_1_1env__variable" prot="public" virt="non-virtual">neforce::env_variable</derivedcompoundref>
     <includes refid="env__value_8hpp" local="no">env_value.hpp</includes>
+    <innerclass refid="unionneforce_1_1env__value_1_1storage__form" prot="private">neforce::env_value::storage_form</innerclass>
     <sectiondef kind="public-type">
-      <memberdef kind="enum" id="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05e" prot="public" static="no" strong="no">
-        <type></type>
-        <name>types</name>
-        <qualifiedname>neforce::env_value::types</qualifiedname>
-        <enumvalue id="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05ea33f041c413b33470c00cdcdc52f7b784" prot="public">
-          <name>Variable</name>
+      <memberdef kind="enum" id="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98f" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>kind</name>
+        <qualifiedname>neforce::env_value::kind</qualifiedname>
+        <enumvalue id="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98fae04aa5104d082e4a51d241391941ba26" prot="public">
+          <name>variable</name>
           <briefdescription>
-<para>变量类型 </para>
+<para>变量 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>环境值类型枚举 </para>
+<para>值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="67" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="67" bodyend="69"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="75" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="75" bodyend="77"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1env__value_1a524722131cd2d40f5171b74c994a12d6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class env_document</definition>
+        <argsstring></argsstring>
+        <name>env_document</name>
+        <qualifiedname>neforce::env_value::env_document</qualifiedname>
+        <param>
+          <type>env_document</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="145" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1env__value_1aab209bc2313722be896d042c6b3156f6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class env_builder</definition>
+        <argsstring></argsstring>
+        <name>env_builder</name>
+        <qualifiedname>neforce::env_value::env_builder</qualifiedname>
+        <param>
+          <type>env_builder</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="146" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1env__value_1a9fafd943f611ec115b50bb9d240cd111" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class env_parser</definition>
+        <argsstring></argsstring>
+        <name>env_parser</name>
+        <qualifiedname>neforce::env_value::env_parser</qualifiedname>
+        <param>
+          <type>env_parser</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="147" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1env__value_1a9de8d5fc50c6980c590af7a6d2b1f85d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class env_variable</definition>
+        <argsstring></argsstring>
+        <name>env_variable</name>
+        <qualifiedname>neforce::env_value::env_variable</qualifiedname>
+        <param>
+          <type>env_variable</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="148" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a6240987f8560f60616d4da7e8808944a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::env_value::inline_value_capacity</definition>
+        <argsstring></argsstring>
+        <name>inline_value_capacity</name>
+        <qualifiedname>neforce::env_value::inline_value_capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="150" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a04d0a1709e5aa6f2fc5cc534be58b84b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::env_value::flag_inline_value</definition>
+        <argsstring></argsstring>
+        <name>flag_inline_value</name>
+        <qualifiedname>neforce::env_value::flag_inline_value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="151" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a9aaa39be58d20c03f556fc0e3a7f562b" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::env_value::quote_shift</definition>
+        <argsstring></argsstring>
+        <name>quote_shift</name>
+        <qualifiedname>neforce::env_value::quote_shift</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="152" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a6d0232aec192278b851e42095656bec8" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::env_value::mask_inline_length</definition>
+        <argsstring></argsstring>
+        <name>mask_inline_length</name>
+        <qualifiedname>neforce::env_value::mask_inline_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="153" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a3b68f89bff047c4dda308825de46ff19" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::env_value::mask_quote</definition>
+        <argsstring></argsstring>
+        <name>mask_quote</name>
+        <qualifiedname>neforce::env_value::mask_quote</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="154" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a844da3b59c64b44c1194aefe94318967" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::env_value::flag_exported</definition>
+        <argsstring></argsstring>
+        <name>flag_exported</name>
+        <qualifiedname>neforce::env_value::flag_exported</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="155" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1env__value_1a3c772d02de1dfb927cd3b24e246b2066" prot="private" static="no" mutable="no">
+        <type>union neforce::env_value::storage_form</type>
+        <definition>union neforce::env_value::storage_form neforce::env_value::storage_</definition>
+        <argsstring></argsstring>
+        <name>storage_</name>
+        <qualifiedname>neforce::env_value::storage_</qualifiedname>
+        <briefdescription>
+<para>值存储 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="200" column="20"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1env__value_1a418243368c98cc862ae65554806ef83e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
-        <definition>virtual neforce::env_value::~env_value</definition>
-        <argsstring>()=default</argsstring>
-        <name>~env_value</name>
-        <qualifiedname>neforce::env_value::~env_value</qualifiedname>
+        <definition>neforce::env_value::env_value</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>env_value</name>
+        <qualifiedname>neforce::env_value::env_value</qualifiedname>
         <briefdescription>
-<para>虚析构函数 </para>
+<para>构造空变量 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="74" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="82" column="5"/>
+        <referencedby refid="classneforce_1_1env__value_1ace828e548d8f409f893313277f28e880" compoundref="env__value_8hpp" startline="91" endline="101">make_variable</referencedby>
+        <referencedby refid="classneforce_1_1env__value_1a82fe7cba10ae3964d08a67f1d6c2d697">to_document</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__value_1a6325a39a9d4513936f062671b01e937a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
-        <type><ref refid="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05e" kindref="member">types</ref></type>
-        <definition>virtual types neforce::env_value::type</definition>
-        <argsstring>() const noexcept=0</argsstring>
+      <memberdef kind="function" id="classneforce_1_1env__value_1a8861d2cd1a3bb323ea8e2013053f3407" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98f" kindref="member">kind</ref></type>
+        <definition>kind neforce::env_value::type</definition>
+        <argsstring>() const noexcept</argsstring>
         <name>type</name>
         <qualifiedname>neforce::env_value::type</qualifiedname>
-        <reimplementedby refid="classneforce_1_1env__variable_1a4d57031580b408aaa735154013f07ea4">type</reimplementedby>
         <briefdescription>
-<para>获取环境值类型 </para>
+<para>获取值类型 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>类型枚举值 </para>
+<para><simplesect kind="return"><para>类型标签 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="80" column="20"/>
-        <referencedby refid="classneforce_1_1env__value_1ae08ade4f736c965896265d63269997c8" compoundref="env__value_8hpp" startline="92" endline="92">is_variable</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1env__value_1aace7b5e230ca08eab1b69d1d26447ce2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
-        <type>const <ref refid="classneforce_1_1env__variable" kindref="compound">env_variable</ref> *</type>
-        <definition>virtual const env_variable * neforce::env_value::as_variable</definition>
-        <argsstring>() const noexcept</argsstring>
-        <name>as_variable</name>
-        <qualifiedname>neforce::env_value::as_variable</qualifiedname>
-        <reimplementedby refid="classneforce_1_1env__variable_1ad844d6337b0e22ac5de128f8864d9ff1">as_variable</reimplementedby>
-        <briefdescription>
-<para>转换为环境变量指针 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>如果是变量类型返回自身指针，否则返回nullptr </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="86" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="86" bodyend="86"/>
-        <references refid="classneforce_1_1env__value_1aace7b5e230ca08eab1b69d1d26447ce2" compoundref="env__value_8hpp" startline="86" endline="86">as_variable</references>
-        <referencedby refid="classneforce_1_1env__value_1aace7b5e230ca08eab1b69d1d26447ce2" compoundref="env__value_8hpp" startline="86" endline="86">as_variable</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="107" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="107" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1env__value_1ae08ade4f736c965896265d63269997c8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -92,18 +244,59 @@
         <name>is_variable</name>
         <qualifiedname>neforce::env_value::is_variable</qualifiedname>
         <briefdescription>
-<para>判断是否为变量类型 </para>
+<para>判断是否为变量 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>如果是变量类型返回true </para>
+<para><simplesect kind="return"><para>是否为变量 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="92" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="92" bodyend="92"/>
-        <references refid="classneforce_1_1env__value_1a6325a39a9d4513936f062671b01e937a">type</references>
-        <references refid="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05ea33f041c413b33470c00cdcdc52f7b784" compoundref="env__value_8hpp" startline="68">Variable</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="113" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="113" bodyend="113"/>
+        <references refid="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98fae04aa5104d082e4a51d241391941ba26" compoundref="env__value_8hpp" startline="76">variable</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1env__value_1a0552d9778358e4ecc87bb061de93b237" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::env_value::element_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>element_count</name>
+        <qualifiedname>neforce::env_value::element_count</qualifiedname>
+        <briefdescription>
+<para>获取值长度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>长度 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="119" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="119" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1env__value_1a69bde0a7f701696d79f4911ed5e5b61f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>env_variable</type>
+        <definition>env_variable neforce::env_value::as_variable</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>as_variable</name>
+        <qualifiedname>neforce::env_value::as_variable</qualifiedname>
+        <briefdescription>
+<para>以变量视图读取 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>变量视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="130" column="19"/>
+        <referencedby refid="classneforce_1_1env__document_1ab03b07872f4c5c94cba2458345677b42" compoundref="env__value_8hpp" startline="745" endline="748">neforce::env_document::get_bool</referencedby>
+        <referencedby refid="classneforce_1_1env__document_1a4ec83da12905961817b7939413d8786c" compoundref="env__value_8hpp" startline="734" endline="737">neforce::env_document::get_double</referencedby>
+        <referencedby refid="classneforce_1_1env__document_1afcb43fbb3f635e55c4dd7218749e18d4" compoundref="env__value_8hpp" startline="712" endline="715">neforce::env_document::get_int</referencedby>
+        <referencedby refid="classneforce_1_1env__document_1a755e1d765e04bac7bae98596b751d8d2" compoundref="env__value_8hpp" startline="723" endline="726">neforce::env_document::get_int64</referencedby>
+        <referencedby refid="classneforce_1_1env__document_1ada16bdc516a3b4dc13eabec11977390e" compoundref="env__value_8hpp" startline="697" endline="704">neforce::env_document::get_string</referencedby>
+        <referencedby refid="structneforce_1_1env__member_1a6d51db4d5b0fb23e5f5975409336865e" compoundref="env__value_8hpp" startline="377" endline="377">neforce::env_member::variable</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1env__value_1a5c6937b7d90b9cd8f2a08a84980562c5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -115,13 +308,15 @@
 <para>转换为字符串 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>环境值的字符串表示 </para>
+<para><simplesect kind="return"><para>值的字符串表示 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="98" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="136" column="13"/>
+        <references refid="classneforce_1_1env__value_1a5c6937b7d90b9cd8f2a08a84980562c5">to_string</references>
+        <referencedby refid="classneforce_1_1env__value_1a5c6937b7d90b9cd8f2a08a84980562c5">to_string</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1env__value_1a82fe7cba10ae3964d08a67f1d6c2d697" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -133,32 +328,156 @@
 <para>转换为文档字符串 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>环境值的文档格式字符串 </para>
+<para><simplesect kind="return"><para>与 <ref refid="classneforce_1_1env__value_1a5c6937b7d90b9cd8f2a08a84980562c5" kindref="member">to_string()</ref> 相同 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="104" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="142" column="13"/>
+        <references refid="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32">env_value</references>
+        <references refid="classneforce_1_1env__value_1a82fe7cba10ae3964d08a67f1d6c2d697">to_document</references>
+        <referencedby refid="classneforce_1_1env__value_1a82fe7cba10ae3964d08a67f1d6c2d697">to_document</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1env__value_1ace828e548d8f409f893313277f28e880" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32" kindref="member">env_value</ref></type>
+        <definition>static env_value neforce::env_value::make_variable</definition>
+        <argsstring>(const string_view text, env_quote quote, bool exported) noexcept</argsstring>
+        <name>make_variable</name>
+        <qualifiedname>neforce::env_value::make_variable</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type><ref refid="group___env_config_1ga716747d7f6468d830302662439718e34" kindref="member">env_quote</ref></type>
+          <declname>quote</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>exported</declname>
+        </param>
+        <briefdescription>
+<para>构造变量值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值文本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>quote</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>引号类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>exported</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否导出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>变量值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="91" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="91" bodyend="101"/>
+        <references refid="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32">env_value</references>
+        <references refid="classneforce_1_1env__value_1ace828e548d8f409f893313277f28e880" compoundref="env__value_8hpp" startline="91" endline="101">make_variable</references>
+        <references refid="group___mermaid_1gga6c0e45957647c2eb16136d0214fe5748a1cb251ec0d568de6a929b520c4aed8d1" compoundref="mermaid_8hpp" startline="29">text</references>
+        <references refid="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98fae04aa5104d082e4a51d241391941ba26" compoundref="env__value_8hpp" startline="76">variable</references>
+        <referencedby refid="classneforce_1_1env__value_1ace828e548d8f409f893313277f28e880" compoundref="env__value_8hpp" startline="91" endline="101">make_variable</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1env__value_1a6153ffb487fa427f8963fbf7f97ef635" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32" kindref="member">env_value</ref></type>
+        <definition>static env_value neforce::env_value::make_inline_variable_unchecked</definition>
+        <argsstring>(string_view text, env_quote quote, bool exported) noexcept</argsstring>
+        <name>make_inline_variable_unchecked</name>
+        <qualifiedname>neforce::env_value::make_inline_variable_unchecked</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type><ref refid="group___env_config_1ga716747d7f6468d830302662439718e34" kindref="member">env_quote</ref></type>
+          <declname>quote</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>exported</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="157" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1env__value_1ab329799b9f4ef3f0ea03c02f8fb46ac4" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>static uint8_t neforce::env_value::pack_flags</definition>
+        <argsstring>(const env_quote quote, const bool exported) noexcept</argsstring>
+        <name>pack_flags</name>
+        <qualifiedname>neforce::env_value::pack_flags</qualifiedname>
+        <param>
+          <type>const <ref refid="group___env_config_1ga716747d7f6468d830302662439718e34" kindref="member">env_quote</ref></type>
+          <declname>quote</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>exported</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="160" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="160" bodyend="162"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1env__value_1a8335be9feea83070a7cf0bf6c570d8f6" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::env_value::is_inline</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_inline</name>
+        <qualifiedname>neforce::env_value::is_inline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="164" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="164" bodyend="164"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>环境值抽象基类 </para>
+<para>环境变量值，16 字节、平凡可析构 </para>
     </briefdescription>
     <detaileddescription>
-<para>提供环境值的统一接口，支持类型识别和字符串转换。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
         <label>neforce::env_value</label>
         <link refid="classneforce_1_1env__value"/>
         <childnode refid="2" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>neforce::env_variable</label>
-        <link refid="classneforce_1_1env__variable"/>
-        <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
@@ -178,16 +497,27 @@
         <link refid="structneforce_1_1istringify"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="61" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="61" bodyend="105"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" line="69" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/env/env_value.hpp" bodystart="69" bodyend="203"/>
     <listofallmembers>
-      <member refid="classneforce_1_1env__value_1aace7b5e230ca08eab1b69d1d26447ce2" prot="public" virt="virtual"><scope>neforce::env_value</scope><name>as_variable</name></member>
+      <member refid="classneforce_1_1env__value_1a69bde0a7f701696d79f4911ed5e5b61f" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>as_variable</name></member>
+      <member refid="classneforce_1_1env__value_1a0552d9778358e4ecc87bb061de93b237" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>element_count</name></member>
+      <member refid="classneforce_1_1env__value_1ab8d240438932207778b4e7731336ce32" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>env_value</name></member>
+      <member refid="classneforce_1_1env__value_1a844da3b59c64b44c1194aefe94318967" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>flag_exported</name></member>
+      <member refid="classneforce_1_1env__value_1a04d0a1709e5aa6f2fc5cc534be58b84b" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>flag_inline_value</name></member>
+      <member refid="classneforce_1_1env__value_1a6240987f8560f60616d4da7e8808944a" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>inline_value_capacity</name></member>
+      <member refid="classneforce_1_1env__value_1a8335be9feea83070a7cf0bf6c570d8f6" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>is_inline</name></member>
       <member refid="classneforce_1_1env__value_1ae08ade4f736c965896265d63269997c8" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>is_variable</name></member>
+      <member refid="classneforce_1_1env__value_1a781464c1347dc90e9f5c8f2ee96fa98f" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>kind</name></member>
+      <member refid="classneforce_1_1env__value_1a6153ffb487fa427f8963fbf7f97ef635" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>make_inline_variable_unchecked</name></member>
+      <member refid="classneforce_1_1env__value_1ace828e548d8f409f893313277f28e880" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>make_variable</name></member>
+      <member refid="classneforce_1_1env__value_1a6d0232aec192278b851e42095656bec8" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>mask_inline_length</name></member>
+      <member refid="classneforce_1_1env__value_1a3b68f89bff047c4dda308825de46ff19" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>mask_quote</name></member>
+      <member refid="classneforce_1_1env__value_1ab329799b9f4ef3f0ea03c02f8fb46ac4" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>pack_flags</name></member>
+      <member refid="classneforce_1_1env__value_1a9aaa39be58d20c03f556fc0e3a7f562b" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>quote_shift</name></member>
+      <member refid="classneforce_1_1env__value_1a3c772d02de1dfb927cd3b24e246b2066" prot="private" virt="non-virtual"><scope>neforce::env_value</scope><name>storage_</name></member>
       <member refid="classneforce_1_1env__value_1a82fe7cba10ae3964d08a67f1d6c2d697" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>to_document</name></member>
       <member refid="classneforce_1_1env__value_1a5c6937b7d90b9cd8f2a08a84980562c5" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>to_string</name></member>
-      <member refid="classneforce_1_1env__value_1a6325a39a9d4513936f062671b01e937a" prot="public" virt="pure-virtual"><scope>neforce::env_value</scope><name>type</name></member>
-      <member refid="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05e" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>types</name></member>
-      <member refid="classneforce_1_1env__value_1ab6ceb676a38ec5b24fcf9dcbdcb3b05ea33f041c413b33470c00cdcdc52f7b784" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>Variable</name></member>
-      <member refid="classneforce_1_1env__value_1a418243368c98cc862ae65554806ef83e" prot="public" virt="virtual"><scope>neforce::env_value</scope><name>~env_value</name></member>
+      <member refid="classneforce_1_1env__value_1a8861d2cd1a3bb323ea8e2013053f3407" prot="public" virt="non-virtual"><scope>neforce::env_value</scope><name>type</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

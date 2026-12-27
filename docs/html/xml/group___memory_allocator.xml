@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___memory_allocator" kind="group">
     <compoundname>MemoryAllocator</compoundname>
     <title>内存分配器</title>
@@ -33,39 +33,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="431" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="431" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="434" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="434" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
-      <memberdef kind="variable" id="group___memory_allocator_1ga4fa5d23f653537b722a18b450b743e60" prot="public" static="no" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="group___memory_allocator_1ga797652039aee9544e67f25d776d7823e" prot="public" static="no" constexpr="yes" mutable="no">
         <type>size_t</type>
-        <definition>size_t neforce::MEMORY_ALIGN_THRESHHOLD</definition>
+        <definition>size_t neforce::memory_align_threshold</definition>
         <argsstring></argsstring>
-        <name>MEMORY_ALIGN_THRESHHOLD</name>
-        <qualifiedname>neforce::MEMORY_ALIGN_THRESHHOLD</qualifiedname>
-        <initializer>= 16</initializer>
+        <name>memory_align_threshold</name>
+        <qualifiedname>neforce::memory_align_threshold</qualifiedname>
         <briefdescription>
+<para>对齐阈值（16字节） </para>
         </briefdescription>
         <detaileddescription>
+<para>小于等于此阈值的对齐要求使用普通分配，大于此值的使用对齐分配。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="29" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="29" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="28" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="28" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1standard__allocator_1afa26666636787d17ccaeb7348cc61140" compoundref="standard__allocator_8hpp" startline="344" endline="358">neforce::standard_allocator&lt; U &gt;::allocate</referencedby>
+        <referencedby refid="classneforce_1_1standard__allocator_1a24ca6de0e11900866b4302e08cedaa05" compoundref="standard__allocator_8hpp" startline="373" endline="380">neforce::standard_allocator&lt; U &gt;::deallocate</referencedby>
+        <referencedby refid="group___sort_algorithms_1ga42f1e7fa192a7c284b6842bb47c5b264" compoundref="sort_8hpp" startline="790" endline="806">neforce::sort</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="group___memory_allocator_1ga761a567df3af48cfcf167dec24453b90" prot="public" static="no" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="group___memory_allocator_1ga5ca6d1feca695010a3bc26aeb4b20b58" prot="public" static="no" constexpr="yes" mutable="no">
         <type>size_t</type>
-        <definition>size_t neforce::MEMORY_BIG_ALLOC_THRESHHOLD</definition>
+        <definition>size_t neforce::memory_big_alloc_threshhold</definition>
         <argsstring></argsstring>
-        <name>MEMORY_BIG_ALLOC_THRESHHOLD</name>
-        <qualifiedname>neforce::MEMORY_BIG_ALLOC_THRESHHOLD</qualifiedname>
-        <initializer>= 4096</initializer>
+        <name>memory_big_alloc_threshhold</name>
+        <qualifiedname>neforce::memory_big_alloc_threshhold</qualifiedname>
         <briefdescription>
+<para>大内存分配阈值（4KB） </para>
         </briefdescription>
         <detaileddescription>
+<para>超过此大小的内存分配被视为大内存分配，使用特殊处理策略。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="37" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="37" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="35" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="35" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1deque__iterator_1a89f36f8e365b04bd800b79fdd723131d" compoundref="deque_8hpp" startline="60" endline="64">neforce::deque_iterator&lt; false, deque, BufSize &gt;::deque_buf_size</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -114,10 +120,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="177" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="177" bodyend="192"/>
-        <references refid="group___memory_allocator_1ga0ab55333431b15a376d8315da2e6977f" compoundref="standard__allocator_8hpp" startline="177" endline="192">neforce::allocate</references>
-        <references refid="group___debug_and_assertions_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="83" endline="85">neforce::is_constant_evaluated</references>
-        <referencedby refid="group___memory_allocator_1ga0ab55333431b15a376d8315da2e6977f" compoundref="standard__allocator_8hpp" startline="177" endline="192">neforce::allocate</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="174" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="174" bodyend="189"/>
+        <references refid="group___memory_allocator_1ga0ab55333431b15a376d8315da2e6977f" compoundref="standard__allocator_8hpp" startline="174" endline="189">neforce::allocate</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <referencedby refid="group___memory_allocator_1ga0ab55333431b15a376d8315da2e6977f" compoundref="standard__allocator_8hpp" startline="174" endline="189">neforce::allocate</referencedby>
+        <referencedby refid="classneforce_1_1vector_1a05f3e049fd576ca5b30a67719e7cf37d" compoundref="vector_8hpp" startline="740" endline="746">neforce::vector&lt; link_type, bucket_allocator &gt;::vector</referencedby>
+        <referencedby refid="classneforce_1_1vector_1af6f857e0068a36f3ddb133edd0e3c596" compoundref="vector_8hpp" startline="753" endline="768">neforce::vector&lt; link_type, bucket_allocator &gt;::vector</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -174,10 +182,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="281" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="281" bodyend="294"/>
-        <references refid="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" compoundref="standard__allocator_8hpp" startline="281" endline="294">neforce::deallocate</references>
-        <references refid="group___debug_and_assertions_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="83" endline="85">neforce::is_constant_evaluated</references>
-        <referencedby refid="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" compoundref="standard__allocator_8hpp" startline="281" endline="294">neforce::deallocate</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="278" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="278" bodyend="291"/>
+        <references refid="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" compoundref="standard__allocator_8hpp" startline="278" endline="291">neforce::deallocate</references>
+        <references refid="group___debug_a_assertions_a_optimize_1gafecd82bf49ca7a61bf972378b73139b9" compoundref="debug_8hpp" startline="114" endline="116">neforce::is_constant_evaluated</references>
+        <referencedby refid="group___memory_allocator_1ga10afb006af757ddac0612f95343e7d23" compoundref="standard__allocator_8hpp" startline="278" endline="291">neforce::deallocate</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___memory_allocator_1gabade10418f7f309f4399393630c146e5" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -226,8 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="405" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="405" bodyend="408"/>
-        <references refid="group___function_wrapper_1ga6a8b8801c0a30a7e84b4b051aa943b64" compoundref="functional_2function_8hpp" startline="530" endline="532">neforce::operator==</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="408" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="408" bodyend="411"/>
       </memberdef>
       <memberdef kind="function" id="group___memory_allocator_1ga2a3ed6eacbc5ae92ab5cea8669b3a57f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -276,8 +283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="417" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="417" bodyend="420"/>
-        <references refid="group___function_wrapper_1ga245168fc07a7b8f6d303ddab962e1bea" compoundref="functional_2function_8hpp" startline="556" endline="558">neforce::operator!=</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="420" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="420" bodyend="423"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

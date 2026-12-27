@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::file_watcher类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1file__watcher.html','','classneforce_1_1file__watcher-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1file__watcher.html','','classneforce_1_1file__watcher-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,26 +119,40 @@ $(function(){initNavTree('classneforce_1_1file__watcher.html','','classneforce_1
 
 <p><code>#include &lt;<a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a720afebc89a03bf1d2b57c42c95ba0c6" id="r_a720afebc89a03bf1d2b57c42c95ba0c6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">event</a> { <br />
+&#160;&#160;<a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6ae2fa538867c3830a859a5b17ab24644b">created</a>
+, <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6ada602f0b162fccbf6b150cfcfc7a7379">deleted</a>
+, <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6a9ae73c65f418e6f79ceb4f0e4a4b98d5">modified</a>
+, <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6aacca362a48577269b87ef58cd46e2c3a">renamed</a>
+, <br />
+&#160;&#160;<a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6a342d671021cebdca17bd07e7b1db8eef">accessed</a>
+, <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">all</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a720afebc89a03bf1d2b57c42c95ba0c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件监视事件枚举  <a href="#a720afebc89a03bf1d2b57c42c95ba0c6">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ab2933ac793915f7f9c5c190c94fde704" id="r_ab2933ac793915f7f9c5c190c94fde704"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a> (<a class="el" href="classneforce_1_1path.html">path</a> <a class="el" href="#a70889175f0faa3f429e578fc7f708f84">watch_path</a>, bool recursive=false)</td></tr>
+<tr class="memitem:ab2933ac793915f7f9c5c190c94fde704" id="r_ab2933ac793915f7f9c5c190c94fde704"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a> (<a class="el" href="classneforce_1_1path.html">path</a> watch_path, bool recursive=false)</td></tr>
 <tr class="memdesc:ab2933ac793915f7f9c5c190c94fde704"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:af05caf983aed91e2c9de9ad979f7450d" id="r_af05caf983aed91e2c9de9ad979f7450d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af05caf983aed91e2c9de9ad979f7450d">~file_watcher</a> ()</td></tr>
 <tr class="memdesc:af05caf983aed91e2c9de9ad979f7450d"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数  <br /></td></tr>
-<tr class="memitem:a2c3393d41909f30e01501e130fa29149" id="r_a2c3393d41909f30e01501e130fa29149"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c3393d41909f30e01501e130fa29149">start</a> (callback_t callback, <a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> events=<a class="el" href="group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d">file_watch_event::ALL</a>)</td></tr>
-<tr class="memdesc:a2c3393d41909f30e01501e130fa29149"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监视  <br /></td></tr>
+<tr class="memitem:aa9c91559f81f797de7afeb1f358dfd82" id="r_aa9c91559f81f797de7afeb1f358dfd82"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa9c91559f81f797de7afeb1f358dfd82">start</a> (callback_t callback, <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a> events=<a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">file_watcher::event::all</a>)</td></tr>
+<tr class="memdesc:aa9c91559f81f797de7afeb1f358dfd82"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始监视  <br /></td></tr>
 <tr class="memitem:adfafb4dcdda9581581a471e9f2b557a0" id="r_adfafb4dcdda9581581a471e9f2b557a0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adfafb4dcdda9581581a471e9f2b557a0">stop</a> ()</td></tr>
 <tr class="memdesc:adfafb4dcdda9581581a471e9f2b557a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止监视  <br /></td></tr>
 <tr class="memitem:a70889175f0faa3f429e578fc7f708f84" id="r_a70889175f0faa3f429e578fc7f708f84"><td class="memItemLeft">const <a class="el" href="classneforce_1_1path.html">path</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a70889175f0faa3f429e578fc7f708f84">watch_path</a> () const noexcept</td></tr>
 <tr class="memdesc:a70889175f0faa3f429e578fc7f708f84"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取监视的目录路径  <br /></td></tr>
-<tr class="memitem:afff9ade76d5d213342ad6140808b0493" id="r_afff9ade76d5d213342ad6140808b0493"><td class="memItemLeft"><a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a>&#160;</td><td class="memItemRight"><a class="el" href="#afff9ade76d5d213342ad6140808b0493">current_events</a> () const noexcept</td></tr>
-<tr class="memdesc:afff9ade76d5d213342ad6140808b0493"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前监视的事件类型  <br /></td></tr>
+<tr class="memitem:a11909cec3aea430517fdd0d02f7efa1f" id="r_a11909cec3aea430517fdd0d02f7efa1f"><td class="memItemLeft"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11909cec3aea430517fdd0d02f7efa1f">current_events</a> () const noexcept</td></tr>
+<tr class="memdesc:a11909cec3aea430517fdd0d02f7efa1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前监视的事件类型  <br /></td></tr>
 <tr class="memitem:a2375821f24739770b4477ff9117aa987" id="r_a2375821f24739770b4477ff9117aa987"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2375821f24739770b4477ff9117aa987">is_watching</a> () const noexcept</td></tr>
 <tr class="memdesc:a2375821f24739770b4477ff9117aa987"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否正在监视  <br /></td></tr>
 <tr class="memitem:a967d044a8f5d4e880c5a67fc1c5bee69" id="r_a967d044a8f5d4e880c5a67fc1c5bee69"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a967d044a8f5d4e880c5a67fc1c5bee69">is_recursive</a> () const noexcept</td></tr>
 <tr class="memdesc:a967d044a8f5d4e880c5a67fc1c5bee69"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否递归监视子目录  <br /></td></tr>
-<tr class="memitem:ae26aa4341263de2f8af05af52e530522" id="r_ae26aa4341263de2f8af05af52e530522"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae26aa4341263de2f8af05af52e530522">update_watch</a> (<a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> events)</td></tr>
-<tr class="memdesc:ae26aa4341263de2f8af05af52e530522"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新监视的事件类型  <br /></td></tr>
+<tr class="memitem:af5fff95c24b6bc258ec17e1636fb717d" id="r_af5fff95c24b6bc258ec17e1636fb717d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af5fff95c24b6bc258ec17e1636fb717d">update_watch</a> (<a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a> events)</td></tr>
+<tr class="memdesc:af5fff95c24b6bc258ec17e1636fb717d"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新监视的事件类型  <br /></td></tr>
 <tr class="memitem:aa05b35013594263d0e5a4318acfcc8a2" id="r_aa05b35013594263d0e5a4318acfcc8a2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa05b35013594263d0e5a4318acfcc8a2">update_recursive</a> (bool recursive)</td></tr>
 <tr class="memdesc:aa05b35013594263d0e5a4318acfcc8a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新递归设置  <br /></td></tr>
 </table>
@@ -125,8 +160,52 @@ Public 成员函数</h2></td></tr>
 <div class="textblock"><p>文件系统监视器 </p>
 <p>监视指定目录中的文件变化事件，支持递归监视子目录。 当文件被创建、删除、修改、重命名或访问时，触发回调函数。 </p>
 
-<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00034">34</a> 行定义.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00030">30</a> 行定义.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a720afebc89a03bf1d2b57c42c95ba0c6" name="a720afebc89a03bf1d2b57c42c95ba0c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a720afebc89a03bf1d2b57c42c95ba0c6">&#9670;&#160;</a></span>event</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">neforce::file_watcher::event</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>文件监视事件枚举 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6ae2fa538867c3830a859a5b17ab24644b" name="a720afebc89a03bf1d2b57c42c95ba0c6ae2fa538867c3830a859a5b17ab24644b"></a>created&#160;</td><td class="fielddoc"><p>文件创建事件 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6ada602f0b162fccbf6b150cfcfc7a7379" name="a720afebc89a03bf1d2b57c42c95ba0c6ada602f0b162fccbf6b150cfcfc7a7379"></a>deleted&#160;</td><td class="fielddoc"><p>文件删除事件 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6a9ae73c65f418e6f79ceb4f0e4a4b98d5" name="a720afebc89a03bf1d2b57c42c95ba0c6a9ae73c65f418e6f79ceb4f0e4a4b98d5"></a>modified&#160;</td><td class="fielddoc"><p>文件修改事件 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6aacca362a48577269b87ef58cd46e2c3a" name="a720afebc89a03bf1d2b57c42c95ba0c6aacca362a48577269b87ef58cd46e2c3a"></a>renamed&#160;</td><td class="fielddoc"><p>文件重命名事件 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6a342d671021cebdca17bd07e7b1db8eef" name="a720afebc89a03bf1d2b57c42c95ba0c6a342d671021cebdca17bd07e7b1db8eef"></a>accessed&#160;</td><td class="fielddoc"><p>文件访问事件 </p>
+<dl class="section warning"><dt>警告</dt><dd>FreeBSD 的 kqueue 后端不支持此事件 </dd>
+<dd>
+Windows 上受 NTFS 最后访问时间策略与延迟聚合影响，可能长时间不触发 </dd></dl>
+</td></tr>
+<tr><td class="fieldname"><a id="a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51" name="a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51"></a>all&#160;</td><td class="fielddoc"><p>所有事件 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00036">36</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="ab2933ac793915f7f9c5c190c94fde704" name="ab2933ac793915f7f9c5c190c94fde704"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab2933ac793915f7f9c5c190c94fde704">&#9670;&#160;</a></span>file_watcher()</h2>
 
@@ -169,9 +248,9 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="file__watcher_8hpp_source.html#l00107">watch_path()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a70889175f0faa3f429e578fc7f708f84">watch_path()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#af05caf983aed91e2c9de9ad979f7450d">~file_watcher()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a11909cec3aea430517fdd0d02f7efa1f">current_events()</a>, <a class="el" href="#af5fff95c24b6bc258ec17e1636fb717d">update_watch()</a> , 以及 <a class="el" href="#af05caf983aed91e2c9de9ad979f7450d">~file_watcher()</a>.</p>
 
 </div>
 </div>
@@ -198,8 +277,8 @@ Public 成员函数</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="afff9ade76d5d213342ad6140808b0493" name="afff9ade76d5d213342ad6140808b0493"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afff9ade76d5d213342ad6140808b0493">&#9670;&#160;</a></span>current_events()</h2>
+<a id="a11909cec3aea430517fdd0d02f7efa1f" name="a11909cec3aea430517fdd0d02f7efa1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11909cec3aea430517fdd0d02f7efa1f">&#9670;&#160;</a></span>current_events()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -208,7 +287,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> neforce::file_watcher::current_events </td>
+          <td class="memname"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a> neforce::file_watcher::current_events </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -216,7 +295,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -224,7 +303,9 @@ Public 成员函数</h2></td></tr>
 <p>获取当前监视的事件类型 </p>
 <dl class="section return"><dt>返回</dt><dd>事件类型 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00113">113</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a11909cec3aea430517fdd0d02f7efa1f">current_events()</a> , 以及 <a class="el" href="#ab2933ac793915f7f9c5c190c94fde704">file_watcher()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a11909cec3aea430517fdd0d02f7efa1f">current_events()</a>.</p>
 
 </div>
 </div>
@@ -246,7 +327,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -254,7 +335,9 @@ Public 成员函数</h2></td></tr>
 <p>检查是否递归监视子目录 </p>
 <dl class="section return"><dt>返回</dt><dd>是否递归 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00125">125</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a967d044a8f5d4e880c5a67fc1c5bee69">is_recursive()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a967d044a8f5d4e880c5a67fc1c5bee69">is_recursive()</a>.</p>
 
 </div>
 </div>
@@ -276,7 +359,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -284,12 +367,14 @@ Public 成员函数</h2></td></tr>
 <p>检查是否正在监视 </p>
 <dl class="section return"><dt>返回</dt><dd>是否正在监视 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00119">119</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#a2375821f24739770b4477ff9117aa987">is_watching()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2375821f24739770b4477ff9117aa987">is_watching()</a>.</p>
 
 </div>
 </div>
-<a id="a2c3393d41909f30e01501e130fa29149" name="a2c3393d41909f30e01501e130fa29149"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c3393d41909f30e01501e130fa29149">&#9670;&#160;</a></span>start()</h2>
+<a id="aa9c91559f81f797de7afeb1f358dfd82" name="aa9c91559f81f797de7afeb1f358dfd82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9c91559f81f797de7afeb1f358dfd82">&#9670;&#160;</a></span>start()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -302,7 +387,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d">file_watch_event::ALL</a></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">file_watcher::event::all</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -316,9 +401,10 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否成功启动</dd></dl>
-<p>启动一个后台线程开始监视文件系统事件。 当指定的事件发生时，回调函数会被调用，参数为文件路径和事件类型。 </p>
+<p>启动一个后台线程开始监视文件系统事件。 当指定的事件发生时，回调函数会被调用，参数为文件路径和事件类型。</p>
+<dl class="section note"><dt>注解</dt><dd>重启 <a class="el" href="#aa9c91559f81f797de7afeb1f358dfd82" title="开始监视">start()</a> 存在短暂的事件窗口，重启期间发生的事件不会被补发。 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="file__constants_8hpp_source.html#l00251">ALL</a>.</p>
+<p class="reference">引用了 <a class="el" href="file__watcher_8hpp_source.html#l00047">all</a>.</p>
 
 </div>
 </div>
@@ -367,10 +453,14 @@ Public 成员函数</h2></td></tr>
 <dl class="section return"><dt>返回</dt><dd>是否成功更新</dd></dl>
 <p>如果正在监视中，会重启监视器以应用新的递归设置。 </p>
 
+<p class="reference">引用了 <a class="el" href="#aa05b35013594263d0e5a4318acfcc8a2">update_recursive()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa05b35013594263d0e5a4318acfcc8a2">update_recursive()</a>.</p>
+
 </div>
 </div>
-<a id="ae26aa4341263de2f8af05af52e530522" name="ae26aa4341263de2f8af05af52e530522"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae26aa4341263de2f8af05af52e530522">&#9670;&#160;</a></span>update_watch()</h2>
+<a id="af5fff95c24b6bc258ec17e1636fb717d" name="af5fff95c24b6bc258ec17e1636fb717d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5fff95c24b6bc258ec17e1636fb717d">&#9670;&#160;</a></span>update_watch()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -378,7 +468,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">bool neforce::file_watcher::update_watch </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -393,6 +483,10 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否成功更新</dd></dl>
 <p>如果正在监视中，会重启监视器以应用新的事件类型。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ab2933ac793915f7f9c5c190c94fde704">file_watcher()</a> , 以及 <a class="el" href="#af5fff95c24b6bc258ec17e1636fb717d">update_watch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af5fff95c24b6bc258ec17e1636fb717d">update_watch()</a>.</p>
 
 </div>
 </div>
@@ -414,15 +508,13 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>获取监视的目录路径 </p>
 <dl class="section return"><dt>返回</dt><dd>目录路径 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="file__watcher_8hpp_source.html">file_watcher.hpp</a> 第 <a class="el" href="file__watcher_8hpp_source.html#l00107">107</a> 行定义.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#ab2933ac793915f7f9c5c190c94fde704">file_watcher()</a>.</p>
 
@@ -445,7 +537,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1file__watcher.html">file_watcher</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

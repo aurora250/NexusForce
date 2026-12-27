@@ -67,7 +67,6 @@ licenses apply to those libraries themselves.
 
 | Library          | Used for                                 | License                                        |
 |------------------|------------------------------------------|------------------------------------------------|
-| OpenSSL          | TLS, X.509, crypto primitives            | Apache-2.0                                     |
 | ICU (ICU4C)      | Locale and Unicode support               | Unicode-DFS-2016                               |
 | zlib             | Deflate compression                      | Zlib                                           |
 | Brotli           | Brotli compression                       | MIT                                            |

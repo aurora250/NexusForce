@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::yaml_null类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1yaml__null.html','','classneforce_1_1yaml__null-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1yaml__null.html','','classneforce_1_1yaml__null-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,69 +110,27 @@ $(function(){initNavTree('classneforce_1_1yaml__null.html','','classneforce_1_1y
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::yaml_null类 参考<span class="mlabels"><span class="mlabel final">final</span></span><div class="ingroups"><a class="el" href="group___config_format.html">配置格式操作</a> &raquo; <a class="el" href="group___yaml_config.html">YAML配置</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::yaml_null类 参考<div class="ingroups"><a class="el" href="group___config_format.html">配置格式操作</a> &raquo; <a class="el" href="group___yaml_config.html">YAML配置</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>YAML空值类型  
+<p>空值视图  
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a>&gt;</code></p>
-<div class="dynheader">
-类 neforce::yaml_null 继承关系图:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1yaml__null__inherit__graph.svg" width="150" height="203"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a5082720091effc2f83992033bb5469f0" id="r_a5082720091effc2f83992033bb5469f0"><td class="memItemLeft"><a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046d">types</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5082720091effc2f83992033bb5469f0">type</a> () const noexcept override</td></tr>
-<tr class="memdesc:a5082720091effc2f83992033bb5469f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取值的具体类型  <br /></td></tr>
-<tr class="inherit_header pub_methods_classneforce_1_1yaml__value"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classneforce_1_1yaml__value')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="classneforce_1_1yaml__value.html">neforce::yaml_value</a></td></tr>
-<tr class="memitem:a5a50e929c520b734e8d4443b324eba39 inherit pub_methods_classneforce_1_1yaml__value" id="r_a5a50e929c520b734e8d4443b324eba39"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html#a5a50e929c520b734e8d4443b324eba39">set_anchor</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;a)</td></tr>
-<tr class="memdesc:a5a50e929c520b734e8d4443b324eba39 inherit pub_methods_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置锚点名  <br /></td></tr>
-<tr class="memitem:a620dd626dd338c517a9fa4b660c4fd63 inherit pub_methods_classneforce_1_1yaml__value" id="r_a620dd626dd338c517a9fa4b660c4fd63"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html#a620dd626dd338c517a9fa4b660c4fd63">set_tag</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;t)</td></tr>
-<tr class="memdesc:a620dd626dd338c517a9fa4b660c4fd63 inherit pub_methods_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置类型标签  <br /></td></tr>
-<tr class="memitem:a201ff4a1bed5cff0727112a24a963e0d inherit pub_methods_classneforce_1_1yaml__value" id="r_a201ff4a1bed5cff0727112a24a963e0d"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html#a201ff4a1bed5cff0727112a24a963e0d">to_string</a> () const</td></tr>
-<tr class="memdesc:a201ff4a1bed5cff0727112a24a963e0d inherit pub_methods_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">紧凑单行序列化  <br /></td></tr>
-<tr class="memitem:adf4d284006754796892b677e63e2fe49 inherit pub_methods_classneforce_1_1yaml__value" id="r_adf4d284006754796892b677e63e2fe49"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html#adf4d284006754796892b677e63e2fe49">to_document</a> () const</td></tr>
-<tr class="memdesc:adf4d284006754796892b677e63e2fe49 inherit pub_methods_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化文档序列化  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1istringify')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; yaml_value &gt;</a></td></tr>
-<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
-<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
-额外继承的成员函数</h2></td></tr>
-<tr class="inherit_header pub_types_classneforce_1_1yaml__value"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classneforce_1_1yaml__value')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 类型 继承自 <a class="el" href="classneforce_1_1yaml__value.html">neforce::yaml_value</a></td></tr>
-<tr class="memitem:a401cb78bb19c1189f01d35527b6a046d inherit pub_types_classneforce_1_1yaml__value" id="r_a401cb78bb19c1189f01d35527b6a046d"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046d">types</a> { <br />
-&#160;&#160;<a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046daf44b9f30f6002d054d617619d2cf30b9">Null</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da665399ca61b66e78aca2dcba11d4d408">Boolean</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da7d84ed12cefebff9ac1365017b371046">Integer</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046daef87c63d3ebb70f5b549980ab7e967b3">Float</a>
-, <br />
-&#160;&#160;<a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da341808e11ba1196f57fbdda20dc3ef98">String</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da1006b2e09e0b3aaaecadda7718f594e7">Timestamp</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da76d6ac6ab82afdaaf8c482b34f432d2e">Sequence</a>
-, <a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046da78d5c58757c2a8a223c6ef69359a5bda">Mapping</a>
-<br />
- }</td></tr>
-<tr class="memdesc:a401cb78bb19c1189f01d35527b6a046d"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML值类型枚举  <a href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046d">更多...</a><br /></td></tr>
-<tr class="inherit_header pub_attribs_classneforce_1_1yaml__value"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_classneforce_1_1yaml__value')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 属性 继承自 <a class="el" href="classneforce_1_1yaml__value.html">neforce::yaml_value</a></td></tr>
-<tr class="memitem:a1fe2d4f8ad791c660dc48e7597169cf6 inherit pub_attribs_classneforce_1_1yaml__value" id="r_a1fe2d4f8ad791c660dc48e7597169cf6"><td class="memItemLeft">
-<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>anchor</b></td></tr>
-<tr class="memdesc:a1fe2d4f8ad791c660dc48e7597169cf6 inherit pub_attribs_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">锚点名（YAML &amp;anchor 语法），空字符串表示无锚点 <br /></td></tr>
-<tr class="memitem:a78cac1dcb3ccf1163a9f81da5fdce7dc inherit pub_attribs_classneforce_1_1yaml__value" id="r_a78cac1dcb3ccf1163a9f81da5fdce7dc"><td class="memItemLeft">
-<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>tag</b></td></tr>
-<tr class="memdesc:a78cac1dcb3ccf1163a9f81da5fdce7dc inherit pub_attribs_classneforce_1_1yaml__value"><td class="mdescLeft">&#160;</td><td class="mdescRight">类型标签（YAML !tag 语法），空字符串表示无标签 <br /></td></tr>
+<tr class="memitem:ac4a0338654ecd6014d75bc69cc280172" id="r_ac4a0338654ecd6014d75bc69cc280172"><td class="memItemLeft">const yaml_null *&#160;</td><td class="memItemRight"><a class="el" href="#ac4a0338654ecd6014d75bc69cc280172">operator-&gt;</a> () const noexcept</td></tr>
+<tr class="memdesc:ac4a0338654ecd6014d75bc69cc280172"><td class="mdescLeft">&#160;</td><td class="mdescRight">访问视图自身  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>YAML空值类型 </p>
-<p>表示YAML中的空值（null、Null、NULL、~）。 这是一个简单的标记类型，不包含任何数据。 </p>
+<div class="textblock"><p>空值视图 </p>
 
-<p class="definition">在文件 <a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a> 第 <a class="el" href="yaml__value_8hpp_source.html#l00309">309</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a> 第 <a class="el" href="yaml__value_8hpp_source.html#l00342">342</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a5082720091effc2f83992033bb5469f0" name="a5082720091effc2f83992033bb5469f0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5082720091effc2f83992033bb5469f0">&#9670;&#160;</a></span>type()</h2>
+<a id="ac4a0338654ecd6014d75bc69cc280172" name="ac4a0338654ecd6014d75bc69cc280172"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4a0338654ecd6014d75bc69cc280172">&#9670;&#160;</a></span>operator-&gt;()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -160,7 +139,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1yaml__value.html#a401cb78bb19c1189f01d35527b6a046d">types</a> neforce::yaml_null::type </td>
+          <td class="memname">const yaml_null * neforce::yaml_null::operator-&gt; </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -168,19 +147,15 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>获取值的具体类型 </p>
-<dl class="section return"><dt>返回</dt><dd>类型枚举值 </dd></dl>
+<p>访问视图自身 </p>
+<dl class="section return"><dt>返回</dt><dd>视图指针 </dd></dl>
 
-<p>实现了 <a class="el" href="classneforce_1_1yaml__value.html#ae7f289c9fe5be7ff0ab9364a183bcb4c">neforce::yaml_value</a>.</p>
-
-<p class="definition">在文件 <a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a> 第 <a class="el" href="yaml__value_8hpp_source.html#l00319">319</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="yaml__value_8hpp_source.html#l00226">neforce::yaml_value::Null</a>.</p>
+<p class="definition">在文件 <a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a> 第 <a class="el" href="yaml__value_8hpp_source.html#l00350">350</a> 行定义.</p>
 
 </div>
 </div>
@@ -201,7 +176,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1yaml__null.html">yaml_null</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,12 +1,12 @@
 var classneforce_1_1ini__builder =
 [
     [ "ini_builder", "classneforce_1_1ini__builder.html#a7db8f0ef8e7b5759245ecd478fde1c9e", null ],
-    [ "ini_builder", "classneforce_1_1ini__builder.html#a235d07c9dbf13bf0a91750859ace1c0c", null ],
+    [ "ini_builder", "classneforce_1_1ini__builder.html#a6f2d9c86ccd4eadd77901fb39187f08b", null ],
     [ "begin_section", "classneforce_1_1ini__builder.html#ae502f406a5f4eb9067a13a1c6c0aaeeb", null ],
-    [ "build", "classneforce_1_1ini__builder.html#a8eafc547dcc54b1c0bd9b0266ea19fd9", null ],
+    [ "build", "classneforce_1_1ini__builder.html#a2cf4740a37d2a6ba8d613b64f56994fb", null ],
     [ "end_section", "classneforce_1_1ini__builder.html#ab55275a012eb726e691e560c5b84b1c2", null ],
     [ "key", "classneforce_1_1ini__builder.html#abd9acddb83f68f65424a1bdeeb458d94", null ],
-    [ "operator=", "classneforce_1_1ini__builder.html#ad3ea4509dc1d6572da5872a8e8591d76", null ],
+    [ "operator=", "classneforce_1_1ini__builder.html#abd51d48d79f7849d87e1f14f9353df7b", null ],
     [ "value", "classneforce_1_1ini__builder.html#a366614b6315a7217ebe8faba81aeea83", null ],
     [ "value", "classneforce_1_1ini__builder.html#a1be5c13d5b9ddd3273f401b8731ae933", null ],
     [ "value", "classneforce_1_1ini__builder.html#ad7e609f82eb27d41e4bc448ca0fcefa6", null ],

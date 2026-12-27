@@ -398,3 +398,54 @@ TEST(DNSServerPool, SortTieBreakersForLastUsedAndIsolation) {
     EXPECT_EQ(candidates[3].address, "iso2");
     EXPECT_EQ(candidates[4].address, "iso3");
 }
+
+TEST(DNSServerPool, UsesDefaultTimeoutForServersWithoutSuccesses) {
+    dns_server_pool::config config;
+    config.max_failures = 3;
+    dns_server_pool pool(config);
+    dns_server zero;
+    zero.address = "zero";
+    zero.successes = 0;
+    zero.rtt_ema = milliseconds{50};
+    dns_server other;
+    other.address = "other";
+    other.successes = 1;
+    other.rtt_ema = milliseconds{100};
+    pool.add_server(zero);
+    pool.add_server(other);
+    const auto order = addresses_of(pool.candidates());
+    ASSERT_EQ(order.size(), 2u);
+    EXPECT_EQ(order[0], "other");
+    EXPECT_EQ(order[1], "zero");
+}
+
+TEST(DNSServerPool, ZeroMaxFailuresDisablesIsolation) {
+    dns_server_pool::config config;
+    config.max_failures = 0;
+    config.isolation_time = seconds{10};
+    config.probe_probability = 0.0;
+    dns_server_pool pool(config);
+    pool.add_server("a");
+    pool.record_failure("a");
+    const auto servers = pool.snapshot();
+    ASSERT_EQ(servers.size(), 1u);
+    EXPECT_EQ(servers[0].consecutive_failures, 1u);
+    EXPECT_LE(servers[0].isolation_until, steady_clock::now());
+    const auto candidates = pool.candidates();
+    ASSERT_EQ(candidates.size(), 1u);
+    EXPECT_EQ(candidates[0].address, "a");
+}
+
+TEST(DNSServerPool, FailureCountSaturatesAtMaximum) {
+    dns_server_pool::config config;
+    config.max_failures = 0;
+    dns_server_pool pool(config);
+    dns_server saturated;
+    saturated.address = "a";
+    saturated.consecutive_failures = 0xFFFFFFFFU;
+    pool.add_server(saturated);
+    pool.record_failure("a");
+    const auto servers = pool.snapshot();
+    ASSERT_EQ(servers.size(), 1u);
+    EXPECT_EQ(servers[0].consecutive_failures, 0xFFFFFFFFU);
+}

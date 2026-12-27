@@ -83,7 +83,7 @@ NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化�
 
 | 指标                         | 状态         | 说明                                     |
 |------------------------------|--------------|------------------------------------------|
-| 📊 **代码规模**              | 36万+ 行     | 源码与头文件 26万+ 行，测试代码 10万+ 行 |
+| 📊 **代码规模**              | 38万+ 行     | 源码与头文件 25万+ 行，测试代码 13万+ 行 |
 | 🔒 **CodeQL 安全分析**       | **0 漏洞**   | 全规则集                                 |
 | 🔍 **Clang-Tidy 静态检查**   | **零警告**   | 全规则集                                 |
 | 🎨 **Clang-Format 代码风格** | **强制统一** | 配置严格，格式统一                       |
@@ -264,7 +264,7 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](https:
 - **HTTP/1.1 服务器** - 完整协议实现：`http_server` / `http_router` / `http_filter` 中间件链
 - **HTTP/2 支持** - 帧层与 HPACK 头部压缩（RFC 7540/7541），10 种帧类型，流状态机，流量控制，TLS+ALPN 协商
 - **Radix Tree 路由** - 基于压缩前缀树的 O(k) 路由匹配，支持静态路径、:param 参数、* 通配符、正则回退
-- **HTTP 高级特性** - Range 请求（206 单/多范围）、gzip/deflate 响应压缩、Chunked 分块传输、CONNECT 隧道
+- **HTTP 高级特性** - Range 请求、gzip/deflate/br 响应压缩、`.br`/`.gz` 预压缩静态资源、Chunked 分块传输、CONNECT 隧道
 - **`multipart_parser` / `chunked_reader`** - 多部分表单解析与分块传输读取
 - **会话管理** - 可插拔 session_store（内存/Redis），CSRF Double-Submit Cookie 防护，Session Fixation 防护
 - **安全中间件** - `csrf_filter` CSRF 防护、`http_security` 安全响应头、`http_cache` HTTP 缓存策略
@@ -414,6 +414,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](https://github.com/aurora2
 ### 📦 压缩 (Compress)
 - **lz4 压缩** - `lz4_compressor` 高速数据压缩/解压
 - **zlib 压缩** - `zlib_compressor` 多策略通用数据压缩/解压
+- **Brotli 压缩** - HTTP `compress_filter` 通过 vcpkg Brotli 支持 `br`，并提供 gzip/deflate 回退
 
 ### 🔌 插件系统 (Plugin)
 - **动态插件管理** - `plugin_manager` 运行时加载卸载插件
@@ -454,7 +455,7 @@ TUI 渲染性能测试详见 [TUI 性能测试记录](https://github.com/aurora2
 
 ## ⚖️ 协议
 
-本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](https://github.com/aurora250/NexusForce/blob/dev/LICENSE) 发布（源码可用，非 OSI 开源许可）。
+本项目基于 [MIT + NO CLAUDE 许可协议（MITNC-1.0）](https://github.com/aurora250/NexusForce/blob/dev/LICENSE) 发布。
 
 本项目包含的第三方代码与链接依赖的版权声明与许可证全文，参见 [THIRD_PARTY_NOTICES](https://github.com/aurora250/NexusForce/blob/dev/THIRD_PARTY_NOTICES.md)。
 分发二进制形式时请随附该文件：MITNC-1.0 协议本身不覆盖移植代码与链接库的署名要求。

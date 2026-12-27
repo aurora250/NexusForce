@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['无锁队列_0',['无锁队列',['../group___lock_free_queue.html',1,'']]]
+  ['持续时间_0',['持续时间',['../group___duration.html',1,'']]]
 ];

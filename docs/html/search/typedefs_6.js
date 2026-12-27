@@ -6,5 +6,6 @@ var searchData=
   ['get_5frebind_5ftype_5ft_3',['get_rebind_type_t',['../group___template_traits_utilities.html#ga850634fafeea59609bc5d68ce6a67385',1,'neforce']]],
   ['getter_4',['getter',['../classneforce_1_1reflect_1_1meta__property.html#ae90102b9f549f789cc1bfcab984c2075',1,'neforce::reflect::meta_property']]],
   ['giga_5',['giga',['../group___s_i_units.html#ga1a79af1968b59499acd1b12e316b803a',1,'neforce']]],
-  ['graph_5ffunction_6',['graph_function',['../group___t_u_i.html#gafc471244ebd617bf703ae6a49e8ca741',1,'neforce::tui']]]
+  ['graph_5ffunction_6',['graph_function',['../group___t_u_i.html#gafc471244ebd617bf703ae6a49e8ca741',1,'neforce::tui']]],
+  ['grouping_5ftype_7',['grouping_type',['../classneforce_1_1ranges_1_1group__by__view.html#a222025aeb227f4ac35ce847e026eb7cc',1,'neforce::ranges::group_by_view']]]
 ];

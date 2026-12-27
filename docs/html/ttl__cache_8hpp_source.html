@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ttl_cache.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ttl__cache_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,11 +117,11 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_CONTAINER_TTL_CACHE_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/async/atomic.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="condition__variable_8hpp.html">NeForce/core/async/condition_variable.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="thread_8hpp.html">NeForce/core/async/thread.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="lru__cache_8hpp.html">NeForce/core/container/lru_cache.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="lru__cache_8hpp.html">NeForce/core/container/lru_cache.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="condition__variable_8hpp.html">NeForce/core/sync/condition_variable.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="thread_8hpp.html">NeForce/core/thread/thread.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
@@ -111,7 +132,7 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#ad34ee15a831ea0079dcb33cc2add201c">   47</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ttl__cache.html#ad34ee15a831ea0079dcb33cc2add201c">clock</a> = <a class="code hl_struct" href="structneforce_1_1steady__clock.html">steady_clock</a>;           </div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#ac9e564f67b079459413dad72d2eda6bc">   48</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ttl__cache.html#ac9e564f67b079459413dad72d2eda6bc">time_point</a> = <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">clock::time_point</a>; </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#a132d034b211e7ef0e5f71ca32646afc1">   49</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ttl__cache.html#a132d034b211e7ef0e5f71ca32646afc1">duration</a> = <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#ada904e5c4376b5d153ad18c53d85b563">clock::duration</a>;     </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#ac1647b63a1964acfc44543bd395a4a1e">   50</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ttl__cache.html#ac1647b63a1964acfc44543bd395a4a1e">size_type</a> = <a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>;             </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#ac1647b63a1964acfc44543bd395a4a1e">   50</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ttl__cache.html#ac1647b63a1964acfc44543bd395a4a1e">size_type</a> = size_t;             </div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
 <div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1ttl__cache.html#a975ef437fc384b3a168bc87ba9f590da">   56</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1ttl__cache.html#a975ef437fc384b3a168bc87ba9f590da">refresh_policy</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
@@ -133,7 +154,7 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    atomic&lt;bool&gt; running_{<span class="keyword">false</span>};                          </div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    refresh_policy refresh_policy_{refresh_policy::never}; </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    duration cleanup_interval_{<a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>(1)};                </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    thread cleanup_thread_;                                </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2">thread</a> cleanup_thread_;                                </div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">mutable</span> mutex cv_mutex_;                               </div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    condition_variable cv_;                                </div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
@@ -158,7 +179,7 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordflow">while</span> (running_) {</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                <a class="code hl_class" href="classneforce_1_1unique__lock.html">unique_lock&lt;mutex&gt;</a> lk(cv_mutex_);</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                <span class="keywordflow">if</span> (cv_.wait_for(lk, cleanup_interval_) == <a class="code hl_enumvalue" href="group___condition_variables.html#gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc">cv_status::timeout</a>) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                    lk.<a class="code hl_function" href="classneforce_1_1unique__lock.html#a90fc8a57f1b9cc437a7f0e6cf6909bc3">unlock_quiet</a>();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                    lk.<a class="code hl_function" href="classneforce_1_1unique__lock.html#aaa1d98ea9196adea0786c1ac58b47cbb">unlock_quiet</a>();</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                    <a class="code hl_function" href="classneforce_1_1ttl__cache.html#ad14b0e8f88545e66d155bbf51f3a2399">cleanup</a>();</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                }</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            }</div>
@@ -251,8 +272,8 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CONTAINER_TTL_CACHE_HPP__</span></div>
 <div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00064">thread.hpp:64</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00041">thread.hpp:41</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ttl__cache_html_a06b87994a4609eeed7196b8765499760"><div class="ttname"><a href="classneforce_1_1ttl__cache.html#a06b87994a4609eeed7196b8765499760">neforce::ttl_cache::size</a></div><div class="ttdeci">size_type size() const noexcept</div><div class="ttdoc">获取当前缓存大小</div><div class="ttdef"><b>定义</b> <a href="#l00239">ttl_cache.hpp:239</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ttl__cache_html_a132d034b211e7ef0e5f71ca32646afc1"><div class="ttname"><a href="classneforce_1_1ttl__cache.html#a132d034b211e7ef0e5f71ca32646afc1">neforce::ttl_cache::duration</a></div><div class="ttdeci">clock::duration duration</div><div class="ttdoc">持续时间类型</div><div class="ttdef"><b>定义</b> <a href="#l00049">ttl_cache.hpp:49</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ttl__cache_html_a28f64ab731fea03826b6314104984c44"><div class="ttname"><a href="classneforce_1_1ttl__cache.html#a28f64ab731fea03826b6314104984c44">neforce::ttl_cache::ttl_cache</a></div><div class="ttdeci">ttl_cache(size_type capacity, duration default_ttl=seconds(60))</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00092">ttl_cache.hpp:92</a></div></div>
@@ -275,21 +296,21 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1ttl__cache_html_ad34ee15a831ea0079dcb33cc2add201c"><div class="ttname"><a href="classneforce_1_1ttl__cache.html#ad34ee15a831ea0079dcb33cc2add201c">neforce::ttl_cache::clock</a></div><div class="ttdeci">steady_clock clock</div><div class="ttdoc">时钟类型</div><div class="ttdef"><b>定义</b> <a href="#l00047">ttl_cache.hpp:47</a></div></div>
 <div class="ttc" id="aclassneforce_1_1ttl__cache_html_adcc445ff144f708f66eb20269d478810"><div class="ttname"><a href="classneforce_1_1ttl__cache.html#adcc445ff144f708f66eb20269d478810">neforce::ttl_cache::contains</a></div><div class="ttdeci">bool contains(const Key &amp;key)</div><div class="ttdoc">检查缓存是否包含指定键</div><div class="ttdef"><b>定义</b> <a href="#l00210">ttl_cache.hpp:210</a></div></div>
 <div class="ttc" id="aclassneforce_1_1unique__lock_html"><div class="ttname"><a href="classneforce_1_1unique__lock.html">neforce::unique_lock</a></div><div class="ttdoc">独占锁管理器模板</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00263">mutex.hpp:263</a></div></div>
-<div class="ttc" id="aclassneforce_1_1unique__lock_html_a90fc8a57f1b9cc437a7f0e6cf6909bc3"><div class="ttname"><a href="classneforce_1_1unique__lock.html#a90fc8a57f1b9cc437a7f0e6cf6909bc3">neforce::unique_lock::unlock_quiet</a></div><div class="ttdeci">void unlock_quiet()</div><div class="ttdoc">解锁互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00401">mutex.hpp:401</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__lock_html_aaa1d98ea9196adea0786c1ac58b47cbb"><div class="ttname"><a href="classneforce_1_1unique__lock.html#aaa1d98ea9196adea0786c1ac58b47cbb">neforce::unique_lock::unlock_quiet</a></div><div class="ttdeci">void unlock_quiet() noexcept</div><div class="ttdoc">解锁互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00401">mutex.hpp:401</a></div></div>
 <div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
 <div class="ttc" id="acondition__variable_8hpp_html"><div class="ttname"><a href="condition__variable_8hpp.html">condition_variable.hpp</a></div><div class="ttdoc">条件变量行为</div></div>
 <div class="ttc" id="agroup___condition_variables_html_gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc"><div class="ttname"><a href="group___condition_variables.html#gga7042881af869b8f1ddb32322ab46a9ffa90272dda245ae1fb3cf197e91a8689dc">neforce::cv_status::timeout</a></div><div class="ttdeci">@ timeout</div><div class="ttdoc">等待超时</div><div class="ttdef"><b>定义</b> <a href="condition__variable_8hpp_source.html#l00035">condition_variable.hpp:35</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00097">typeinfo/types.hpp:97</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
 <div class="ttc" id="agroup___duration_html_ga8254730759b00eba24c4a01b0c8e10c3"><div class="ttname"><a href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">neforce::seconds</a></div><div class="ttdeci">duration&lt; int64_t &gt; seconds</div><div class="ttdoc">秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00158">duration.hpp:158</a></div></div>
-<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00073">none.hpp:73</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1adc127f5d2483352fd20eaddb38feb6d2">neforce::log_placeholder_kind::thread</a></div><div class="ttdeci">@ thread</div><div class="ttdoc">线程 ID</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00034">log_formatter.hpp:34</a></div></div>
+<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00074">none.hpp:74</a></div></div>
 <div class="ttc" id="alru__cache_8hpp_html"><div class="ttname"><a href="lru__cache_8hpp.html">lru_cache.hpp</a></div><div class="ttdoc">LRU缓存实现</div></div>
 <div class="ttc" id="astructneforce_1_1pair_html"><div class="ttname"><a href="structneforce_1_1pair.html">neforce::pair</a></div><div class="ttdoc">存储两个值的元组对</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00096">pair.hpp:96</a></div></div>
 <div class="ttc" id="astructneforce_1_1pair_html_ab20bdba61e909b6e26c0b94c54bc88df"><div class="ttname"><a href="structneforce_1_1pair.html#ab20bdba61e909b6e26c0b94c54bc88df">neforce::pair::second</a></div><div class="ttdeci">T2 second</div><div class="ttdoc">第二个元素</div><div class="ttdef"><b>定义</b> <a href="pair_8hpp_source.html#l00101">pair.hpp:101</a></div></div>
-<div class="ttc" id="astructneforce_1_1steady__clock_html"><div class="ttname"><a href="structneforce_1_1steady__clock.html">neforce::steady_clock</a></div><div class="ttdoc">稳定时钟</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00080">clocks.hpp:80</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html"><div class="ttname"><a href="structneforce_1_1steady__clock.html">neforce::steady_clock</a></div><div class="ttdoc">稳定时钟</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00098">clocks.hpp:98</a></div></div>
 <div class="ttc" id="astructneforce_1_1steady__clock_html_a21d376e7630c7c35cde610180e214a1d"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</a></div><div class="ttdeci">static time_point now() noexcept</div><div class="ttdoc">获取当前时间点</div></div>
-<div class="ttc" id="astructneforce_1_1steady__clock_html_a571235516977f769fec5e0eaaf49e077"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">neforce::steady_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; steady_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00084">clocks.hpp:84</a></div></div>
-<div class="ttc" id="astructneforce_1_1steady__clock_html_ada904e5c4376b5d153ad18c53d85b563"><div class="ttname"><a href="structneforce_1_1steady__clock.html#ada904e5c4376b5d153ad18c53d85b563">neforce::steady_clock::duration</a></div><div class="ttdeci">nanoseconds duration</div><div class="ttdoc">持续时间类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00081">clocks.hpp:81</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html_a571235516977f769fec5e0eaaf49e077"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">neforce::steady_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; steady_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00102">clocks.hpp:102</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html_ada904e5c4376b5d153ad18c53d85b563"><div class="ttname"><a href="structneforce_1_1steady__clock.html#ada904e5c4376b5d153ad18c53d85b563">neforce::steady_clock::duration</a></div><div class="ttdeci">nanoseconds duration</div><div class="ttdoc">持续时间类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00099">clocks.hpp:99</a></div></div>
 <div class="ttc" id="astructneforce_1_1time__point_html"><div class="ttname"><a href="structneforce_1_1time__point.html">neforce::time_point</a></div><div class="ttdoc">时间点类模板</div><div class="ttdef"><b>定义</b> <a href="time__point_8hpp_source.html#l00084">time_point.hpp:84</a></div></div>
 <div class="ttc" id="athread_8hpp_html"><div class="ttname"><a href="thread_8hpp.html">thread.hpp</a></div><div class="ttdoc">线程管理类</div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -299,7 +320,7 @@ $(function(){initNavTree('ttl__cache_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>container</b></li><li class="navelem"><a href="ttl__cache_8hpp.html">ttl_cache.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

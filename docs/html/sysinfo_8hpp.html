@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: sysinfo.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('sysinfo_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sysinfo_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,12 +116,13 @@ $(function(){initNavTree('sysinfo_8hpp.html','',''); });
 
 <p>系统信息查询工具  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="atomic_8hpp_source.html">NeForce/core/async/atomic.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="atomic_8hpp_source.html">NeForce/core/atomic/atomic.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="string_8hpp_source.html">NeForce/core/string/string.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="duration_8hpp_source.html">NeForce/core/time/duration.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 sysinfo.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="sysinfo_8hpp__incl.svg" width="2310" height="1398"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="sysinfo_8hpp__incl.svg" width="2826" height="1744"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="sysinfo_8hpp_source.html">浏览该文件的源代码.</a></p>
@@ -115,14 +137,42 @@ sysinfo.hpp 的引用(Include)关系图:</div>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存信息  <a href="structneforce_1_1sysinfo_1_1memory__info.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asysinfo_3A_3Adisk_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Adisk_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1disk__info.html">neforce::sysinfo::disk_info</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">磁盘空间信息  <a href="structneforce_1_1sysinfo_1_1disk__info.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Asysinfo_3A_3ACPU_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3ACPU_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1_c_p_u__info.html">neforce::sysinfo::CPU_info</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPU信息  <a href="structneforce_1_1sysinfo_1_1_c_p_u__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Asimd_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Asimd_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1simd__info.html">neforce::sysinfo::simd_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行时 SIMD 能力  <a href="structneforce_1_1sysinfo_1_1simd__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__info.html">neforce::sysinfo::cpu_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPU信息  <a href="structneforce_1_1sysinfo_1_1cpu__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Ax86_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Ax86_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__info_1_1x86__info.html">neforce::sysinfo::cpu_info::x86_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">x86 专有 CPU 信息  <a href="structneforce_1_1sysinfo_1_1cpu__info_1_1x86__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Aarm_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Aarm_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__info_1_1arm__info.html">neforce::sysinfo::cpu_info::arm_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM64 专有 CPU 信息  <a href="structneforce_1_1sysinfo_1_1cpu__info_1_1arm__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Ariscv_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Ariscv_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__info_1_1riscv__info.html">neforce::sysinfo::cpu_info::riscv_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RISC-V 专有 CPU 信息  <a href="structneforce_1_1sysinfo_1_1cpu__info_1_1riscv__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Aloongarch_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Finfo_3A_3Aloongarch_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__info_1_1loongarch__info.html">neforce::sysinfo::cpu_info::loongarch_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">LoongArch 专有 CPU 信息  <a href="structneforce_1_1sysinfo_1_1cpu__info_1_1loongarch__info.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asysinfo_3A_3Aos_5Fversion_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Aos_5Fversion_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1os__version__info.html">neforce::sysinfo::os_version_info</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">操作系统版本信息  <a href="structneforce_1_1sysinfo_1_1os__version__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1hardware__info.html">neforce::sysinfo::hardware_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">机器硬件档案  <a href="structneforce_1_1sysinfo_1_1hardware__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Abios_5Fsection" id="r_neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Abios_5Fsection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1hardware__info_1_1bios__section.html">neforce::sysinfo::hardware_info::bios_section</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">BIOS 信息  <a href="structneforce_1_1sysinfo_1_1hardware__info_1_1bios__section.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Aboard_5Fsection" id="r_neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Aboard_5Fsection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1hardware__info_1_1board__section.html">neforce::sysinfo::hardware_info::board_section</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">主板信息  <a href="structneforce_1_1sysinfo_1_1hardware__info_1_1board__section.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Amemory_5Fsection" id="r_neforce_3A_3Asysinfo_3A_3Ahardware_5Finfo_3A_3Amemory_5Fsection"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1hardware__info_1_1memory__section.html">neforce::sysinfo::hardware_info::memory_section</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内存信息  <a href="structneforce_1_1sysinfo_1_1hardware__info_1_1memory__section.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asysinfo_3A_3Anetwork_5Finterface" id="r_neforce_3A_3Asysinfo_3A_3Anetwork_5Finterface"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1network__interface.html">neforce::sysinfo::network_interface</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">网络接口信息  <a href="structneforce_1_1sysinfo_1_1network__interface.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Abattery_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Abattery_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1battery__info.html">neforce::sysinfo::battery_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">电池与电源状态  <a href="structneforce_1_1sysinfo_1_1battery__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Acpu_5Fbreakdown_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Acpu_5Fbreakdown_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1cpu__breakdown__info.html">neforce::sysinfo::cpu_breakdown_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPU 时间构成占比  <a href="structneforce_1_1sysinfo_1_1cpu__breakdown__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Apressure_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Apressure_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1pressure__info.html">neforce::sysinfo::pressure_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">系统资源压力信息  <a href="structneforce_1_1sysinfo_1_1pressure__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Adisk_5Fio_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Adisk_5Fio_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1disk__io__info.html">neforce::sysinfo::disk_io_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">磁盘 I/O 速率  <a href="structneforce_1_1sysinfo_1_1disk__io__info.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Asysinfo_3A_3Anuma_5Fnode_5Finfo" id="r_neforce_3A_3Asysinfo_3A_3Anuma_5Fnode_5Finfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1numa__node__info.html">neforce::sysinfo::numa_node_info</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">NUMA 节点信息  <a href="structneforce_1_1sysinfo_1_1numa__node__info.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Asysinfo_3A_3Amount_5Fpoint" id="r_neforce_3A_3Asysinfo_3A_3Amount_5Fpoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1sysinfo_1_1mount__point.html">neforce::sysinfo::mount_point</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">挂载点信息  <a href="structneforce_1_1sysinfo_1_1mount__point.html#details">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>系统信息查询工具 </p>
@@ -143,7 +193,7 @@ sysinfo.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>system</b></li><li class="navelem"><a href="sysinfo_8hpp.html">sysinfo.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,6 +3,7 @@
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/sync/mutex.hpp>
+#include <NeForce/core/thread/scope_thread.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/network/http/http3/http3_client.hpp>
 #include <NeForce/network/http/http3/http3_server.hpp>
@@ -13,6 +14,7 @@
 #include <NeForce/network/http/http_session.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <helper/http_helpers.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using namespace neforce::http;
@@ -28,6 +30,36 @@ namespace {
         probe.close();
         return port;
     }
+
+    void relax_http_client(http_client& client) {
+        if (!neforce::test::running_on_valgrind()) {
+            return;
+        }
+        auto config = client.get_config();
+        config.connect_timeout = milliseconds(60000);
+        config.send_timeout = milliseconds(60000);
+        config.receive_timeout = milliseconds(60000);
+        client.set_config(config);
+    }
+
+    void relax_http3_server(http_server::http3_server_config& config) {
+        config.accept_timeout = neforce::test::slow_timeout(config.accept_timeout);
+    }
+
+    struct stopping_thread_guard {
+        atomic<bool>& stop;
+        thread& worker;
+
+        void join() {
+            stop.store(true);
+            if (worker.joinable()) {
+                worker.join();
+            }
+        }
+
+        ~stopping_thread_guard() { join(); }
+    };
+
 
     struct untranslated_error {};
 
@@ -363,6 +395,7 @@ TEST(Http3PublicApiTest, HttpClientSelectsHttp3OverUdp) {
             this_thread::sleep_for(milliseconds(10));
         }
     });
+    stopping_thread_guard server_thread_guard{stopping, server_thread};
     this_thread::sleep_for(milliseconds(50));
 
     reactor ioc;
@@ -405,6 +438,7 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerServesRequest) {
     config.port = ports::undef;
     config.certificate_pem = read_text_file(cert);
     config.private_key_pem = read_text_file(key);
+    relax_http3_server(config);
     ASSERT_TRUE(server.enable_http3(config));
     if (!server.start()) {
         GTEST_SKIP() << "http_server failed to bind local port";
@@ -416,6 +450,7 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerServesRequest) {
     http_client client(ioc);
     client.set_preference(http_client::protocol_preference::http3);
     client.set_verify_ssl(false);
+    relax_http_client(client);
     const auto response =
             client.get("https://127.0.0.1:" + to_string(h3_port.value()) + "/h3?message=served-by-http3-listener");
     EXPECT_EQ(static_cast<uint16_t>(response.status), 200U);
@@ -449,6 +484,7 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerAcceptsConcurrentConnectionsAfterRe
     http_server::http3_server_config config;
     config.certificate_pem = read_text_file(cert);
     config.private_key_pem = read_text_file(key);
+    relax_http3_server(config);
     ASSERT_TRUE(server.enable_http3(config));
     ASSERT_TRUE(server.start());
     ASSERT_TRUE(server.enable_http3(config));
@@ -463,10 +499,12 @@ TEST(Http3PublicApiTest, HttpServerH3ListenerAcceptsConcurrentConnectionsAfterRe
     second.set_preference(http_client::protocol_preference::http3);
     first.set_verify_ssl(false);
     second.set_verify_ssl(false);
+    relax_http_client(first);
+    relax_http_client(second);
     http_client_response first_response;
     http_client_response second_response;
-    thread first_worker([&] { first_response = first.get(url); });
-    thread second_worker([&] { second_response = second.get(url); });
+    scope_thread first_worker([&] { first_response = first.get(url); });
+    scope_thread second_worker([&] { second_response = second.get(url); });
     first_worker.join();
     second_worker.join();
 
@@ -504,6 +542,7 @@ TEST(Http3PublicApiTest, HttpServerStopsHttp3FromRequestCallbackThenRestarts) {
     http_server::http3_server_config config;
     config.certificate_pem = read_text_file(cert);
     config.private_key_pem = read_text_file(key);
+    relax_http3_server(config);
     ASSERT_TRUE(server.enable_http3(config));
     ASSERT_TRUE(server.start());
 
@@ -515,6 +554,7 @@ TEST(Http3PublicApiTest, HttpServerStopsHttp3FromRequestCallbackThenRestarts) {
     client_config.fallback_to_http1 = false;
     client_config.receive_timeout = milliseconds(1500);
     client.set_config(client_config);
+    relax_http_client(client);
     const auto first_url = "https://127.0.0.1:" + to_string(server.http3_port().value());
     ASSERT_EQ(client.get(first_url + "/ready").body, "ready");
     const auto completed = client.get(first_url + "/stop");
@@ -566,6 +606,7 @@ TEST(Http3PublicApiTest, SequentialRequestsReuseOneQuicConnection) {
             this_thread::sleep_for_ms(10);
         }
     });
+    stopping_thread_guard server_thread_guard{stopping, server_thread};
     this_thread::sleep_for_ms(50);
 
     reactor ioc;
@@ -672,6 +713,7 @@ TEST(Http3PublicApiTest, MutualTlsAuthenticatesBeforeDispatchingAStream) {
     server_config.private_key_pem = read_text_file(key);
     server_config.verify_client = true;
     server_config.client_trust_store = trust;
+    relax_http3_server(server_config);
     ASSERT_TRUE(server.enable_http3(server_config));
     ASSERT_TRUE(server.start());
 
@@ -683,12 +725,14 @@ TEST(Http3PublicApiTest, MutualTlsAuthenticatesBeforeDispatchingAStream) {
     config.connect_timeout = milliseconds(1200);
     const auto target = "https://localhost:" + to_string(server.http3_port().value()) + "/authenticated";
     http_client anonymous(client_ioc, config);
+    relax_http_client(anonymous);
     EXPECT_EQ(anonymous.get(target).status, http_status::internal_server_error);
     EXPECT_EQ(calls.load(), 0);
 
     config.http3_certificate_pem = server_config.certificate_pem;
     config.http3_private_key_pem = server_config.private_key_pem;
     http_client client(client_ioc, config);
+    relax_http_client(client);
     http_client_request request;
     request.method = http_method::GET();
     request.host = "localhost";
@@ -764,6 +808,7 @@ TEST(Http3PublicApiTest, StreamedUploadAndResponsePreserveBytesAndTrailers) {
     http_server::http3_server_config listener;
     listener.certificate_pem = read_text_file(cert);
     listener.private_key_pem = read_text_file(key);
+    relax_http3_server(listener);
     ASSERT_TRUE(server.enable_http3(listener));
     ASSERT_TRUE(server.start());
 
@@ -773,6 +818,7 @@ TEST(Http3PublicApiTest, StreamedUploadAndResponsePreserveBytesAndTrailers) {
     config.verify_ssl = false;
     config.fallback_to_http1 = false;
     http_client client(client_ioc, config);
+    relax_http_client(client);
     http_client_request request;
     request.method = http_method::POST();
     request.host = "localhost";
@@ -1108,6 +1154,16 @@ TEST(Http3ServerBranchTest, ClassifiesStreamFailures) {
 }
 
 TEST(Http3ServerBranchTest, HandlesStreamResets) {
+    {
+        scripted_http3_transport transport;
+        http_router router;
+        http3_server server(transport, router);
+        server.start();
+        transport.deliver_stream_error(server.control_stream(), http3_error::request_cancelled);
+        EXPECT_TRUE(transport.has_close(http3_error::closed_critical_stream));
+        EXPECT_EQ(transport.close_count(), 1u);
+        server.stop();
+    }
     {
         scripted_http3_transport transport;
         http_router router;
@@ -1536,7 +1592,7 @@ TEST(Http3ServerBranchTest, StopsWhileRequestIsRunning) {
     const auto request = encode_h3_request(0, head);
     transport.deliver(0, false, request.data(), request.size(), true);
     EXPECT_TRUE(wait_for([&] { return entered.load(); }));
-    thread stopper([&] { server.stop(); });
+    scope_thread stopper([&] { server.stop(); });
     for (int attempt = 0; attempt < 500 && server.started(); ++attempt) {
         this_thread::sleep_for_ms(2);
     }

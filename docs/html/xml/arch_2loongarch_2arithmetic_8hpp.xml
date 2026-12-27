@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="arch_2loongarch_2arithmetic_8hpp" kind="file" language="C++">
+    <compoundname>arch/loongarch/arithmetic.hpp</compoundname>
+    <includes refid="scalar_2arithmetic_8hpp" local="yes">NeForce/core/simd/scalar/arithmetic.hpp</includes>
+    <includedby refid="arithmetic_8hpp" local="yes">arithmetic.hpp</includedby>
+    <incdepgraph>
+      <node id="6">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>arithmetic.hpp</label>
+        <link refid="arch_2loongarch_2arithmetic_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/simd/scalar/arithmetic.hpp</label>
+        <link refid="scalar_2arithmetic_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cassert</label>
+      </node>
+      <node id="9">
+        <label>immintrin.h</label>
+      </node>
+      <node id="10">
+        <label>intrin.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>block.hpp</label>
+        <link refid="arch_2arm_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>arithmetic.hpp</label>
+        <link refid="arch_2loongarch_2arithmetic_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>block.hpp</label>
+        <link refid="arch_2loongarch_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>block.hpp</label>
+        <link refid="arch_2riscv_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>block.hpp</label>
+        <link refid="arch_2x86_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>arithmetic.hpp</label>
+        <link refid="arithmetic_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>block.hpp</label>
+        <link refid="block_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeForce/core/simd/scalar/arithmetic.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_SIMD_BRANCH_LOONGARCH</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">NEFORCE_BEGIN_SIMD__</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga89cfcc2456ed349aee390bb7d31c5780" kindref="member">add_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vadd_b(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga3c0a5bf84f38f155b2b850cc56261206" kindref="member">add_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vadd_h(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6180d860bc858f6aa60b9bade00ba426" kindref="member">add_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vadd_w(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6993d141e2225f4543629221279635eb" kindref="member">add_i64</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vadd_d(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga4cec9f71f41e74c2a3844a0fe9b7e71f" kindref="member">sub_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vsub_b(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaa7ae5ff46d89c64cd9fb185fadd6707e" kindref="member">sub_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vsub_h(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga2f15941c4c56c55549a0bf0b59cd049a" kindref="member">sub_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vsub_w(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga713e9a71d1dd6b8cc72cb6c297e5c361" kindref="member">sub_i64</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vsub_d(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gacd8ce308070c5b537b2a9168955cccf2" kindref="member">mullo_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmul_h(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga52ac80076b5ece58b0f69065e2dce387" kindref="member">mullo_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmul_w(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gad6ad5407e312ccb38a614ebc22c61525" kindref="member">saturated_add_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vsadd_b(a,<sp/>b);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga17068866f5287612d03c059b66b54318" kindref="member">saturated_add_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vsadd_h(a,<sp/>b);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga88ae859c176e6d331f7c0e44b1ac0e96" kindref="member">saturated_add_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vsadd_bu(a,<sp/>b);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaf59aabcf67d0bc83c8d806c02bc97d90" kindref="member">saturated_add_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vsadd_hu(a,<sp/>b);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga31a6ff50c74a245a42bcb499a5c60e07" kindref="member">saturated_sub_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vssub_b(a,<sp/>b);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga9d933373a985705eff8f19e636670558" kindref="member">saturated_sub_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vssub_h(a,<sp/>b);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga80eea13b35cfaa1de3c261925fe50c2a" kindref="member">saturated_sub_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vssub_bu(a,<sp/>b);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1f916c9e59a3c7654f408df593e59c82" kindref="member">saturated_sub_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vssub_hu(a,<sp/>b);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga3e870070c653541bce9811f211fa0747" kindref="member">abs_i8</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vabsd_b(v,<sp/>::__lsx_vreplgr2vr_b(0));</highlight></codeline>
+<codeline lineno="176"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1fe17fbdc722c3dff990048b620a3708" kindref="member">abs_i16</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vabsd_h(v,<sp/>::__lsx_vreplgr2vr_h(0));</highlight></codeline>
+<codeline lineno="186"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga970714cc52be05ccf4af48ea827d17c5" kindref="member">abs_i32</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::__lsx_vabsd_w(v,<sp/>::__lsx_vreplgr2vr_w(0));</highlight></codeline>
+<codeline lineno="196"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga332ea79acd6d9b88d51f6cb8c5e3e9f4" kindref="member">min_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_b(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaabe83b3f932924004f9f7ec4f6f9de18" kindref="member">min_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_h(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga57ee3bc77180d6715b15fcb286a9cf80" kindref="member">min_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_w(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gadab1659d902a097d55a116d0109e050d" kindref="member">min_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_bu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6d0222f41c3b909735b568a6030e3244" kindref="member">min_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_hu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga0160ace1049fe46f09765ea367301151" kindref="member">min_u32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmin_wu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gafec1eb0ad094d87c84740c60f07dd8a6" kindref="member">max_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_b(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga8ba90725353f92453f514640b7764106" kindref="member">max_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_h(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"></highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga5f3780daec4cd689df66cc4cc1b99dd5" kindref="member">max_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_w(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaece1b503aec979ea5a0586dd2d2b51d7" kindref="member">max_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_bu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gabb8dccd24223ef7afe2d6e2accc5be1a" kindref="member">max_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_hu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1bcc180f5f38c767bd8490c647d6cb52" kindref="member">max_u32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vmax_wu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"></highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gac40f349a044e30cab62a63b9915a2dae" kindref="member">avg_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vavgr_bu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gae08218f6db72b4ab824079f02a6b1f35" kindref="member">avg_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{<sp/>return<sp/>::__lsx_vavgr_hu(a,<sp/>b);<sp/>}</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"></highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">scalar::madds_i8x16;</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">scalar::mulhi_i16;</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight></codeline>
+<codeline lineno="314"><highlight class="normal">NEFORCE_END_SIMD__</highlight></codeline>
+<codeline lineno="315"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_SIMD_BRANCH_LOONGARCH</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_LOONGARCH_HPP__</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/simd/arch/loongarch/arithmetic.hpp"/>
+  </compounddef>
+</doxygen>

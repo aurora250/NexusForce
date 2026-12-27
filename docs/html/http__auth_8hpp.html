@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: http_auth.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__auth_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">http_auth.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>HTTP Basic/Bearer 认证、JWT 校验、JWKS 与口令哈希适配  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="optional_8hpp_source.html">NeForce/core/utility/optional.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="http__client__message_8hpp_source.html">NeForce/network/http/http_client_message.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+http_auth.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http__auth_8hpp__incl.svg" width="3614" height="2198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="http__auth_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fbasic_5Fcredentials" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fbasic_5Fcredentials"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__basic__credentials.html">neforce::http::http_basic_credentials</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Basic 认证凭据  <a href="structneforce_1_1http_1_1http__basic__credentials.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwk" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwk"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwk.html">neforce::http::http_jwk</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个 JSON Web Key  <a href="structneforce_1_1http_1_1http__jwk.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwks" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwks"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwks.html">neforce::http::http_jwks</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON Web Key Set  <a href="structneforce_1_1http_1_1http__jwks.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fclaims" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fclaims"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwt__claims.html">neforce::http::http_jwt_claims</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JWT 声明  <a href="structneforce_1_1http_1_1http__jwt__claims.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fverifier" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fverifier"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__jwt__verifier.html">neforce::http::http_jwt_verifier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JWT 校验器  <a href="classneforce_1_1http_1_1http__jwt__verifier.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Frbac" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Frbac"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__rbac.html">neforce::http::http_rbac</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">角色到权限的访问控制  <a href="classneforce_1_1http_1_1http__rbac.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fpassword_5Fhash" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fpassword_5Fhash"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__password__hash.html">neforce::http::http_password_hash</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">口令哈希适配层  <a href="classneforce_1_1http_1_1http__password__hash.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gad0c8524dd783d1f7a40cf2b5de78ceb5" id="r_gad0c8524dd783d1f7a40cf2b5de78ceb5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">neforce::http::http_password_scheme</a> : uint8_t { <a class="el" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846">http_password_scheme::pbkdf2_sha256</a>
+, <a class="el" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a51f01b313d48b72f46376150e6e12a98">http_password_scheme::bcrypt</a>
+, <a class="el" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a">http_password_scheme::argon2id</a>
+, <a class="el" href="group___h_t_t_p.html#ggad0c8524dd783d1f7a40cf2b5de78ceb5aad921d60486366258809553a3db49a4a">http_password_scheme::unknown</a>
+ }</td></tr>
+<tr class="memdesc:gad0c8524dd783d1f7a40cf2b5de78ceb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">口令哈希方案  <a href="group___h_t_t_p.html#gad0c8524dd783d1f7a40cf2b5de78ceb5">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:gada6598a423e5b0063681f62afe25db19" id="r_gada6598a423e5b0063681f62afe25db19"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__basic__credentials.html">http_basic_credentials</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#gada6598a423e5b0063681f62afe25db19">neforce::http::http_parse_basic</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header)</td></tr>
+<tr class="memdesc:gada6598a423e5b0063681f62afe25db19"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Authorization: Basic  <br /></td></tr>
+<tr class="memitem:gaf68ef6d3fd1a1546821f9502bddcf6e2" id="r_gaf68ef6d3fd1a1546821f9502bddcf6e2"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#gaf68ef6d3fd1a1546821f9502bddcf6e2">neforce::http::http_parse_bearer</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header)</td></tr>
+<tr class="memdesc:gaf68ef6d3fd1a1546821f9502bddcf6e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Authorization: Bearer  <br /></td></tr>
+<tr class="memitem:ga271837ba47c23d5b92dd94f17f7e806a" id="r_ga271837ba47c23d5b92dd94f17f7e806a"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#ga271837ba47c23d5b92dd94f17f7e806a">neforce::http::http_www_authenticate</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> scheme, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> realm, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> error={})</td></tr>
+<tr class="memdesc:ga271837ba47c23d5b92dd94f17f7e806a"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成单个 WWW-Authenticate challenge  <br /></td></tr>
+<tr class="memitem:gade7beb6644307f660c08da0badfcfbf8" id="r_gade7beb6644307f660c08da0badfcfbf8"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p.html#gade7beb6644307f660c08da0badfcfbf8">neforce::http::http_www_authenticate</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;challenges)</td></tr>
+<tr class="memdesc:gade7beb6644307f660c08da0badfcfbf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">拼接多个 WWW-Authenticate challenge  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>HTTP Basic/Bearer 认证、JWT 校验、JWKS 与口令哈希适配 </p>
+
+<p class="definition">在文件 <a class="el" href="http__auth_8hpp_source.html">http_auth.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__auth_8hpp.html">http_auth.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

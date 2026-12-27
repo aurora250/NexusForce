@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 异步流</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___async_stream.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___async_stream.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,21 +110,466 @@ $(function(){initNavTree('group___async_stream.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">异步流 </div></div>
+  <div class="headertitle"><div class="title">异步流 <div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>异步 I/O 流抽象  
 <a href="#details">更多...</a></p>
+<div class="dynheader">
+异步流 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___async_stream.svg" width="248" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Aasync_5Fstream" id="r_neforce_3A_3Aasync_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1async__stream.html">neforce::async_stream</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步流抽象基类  <a href="classneforce_1_1async__stream.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Astream" id="r_neforce_3A_3Astream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1stream.html">neforce::stream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步流完成契约  <a href="classneforce_1_1stream.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga2f4c95ac77d32c43b4d14bc4844ecc9f" id="r_ga2f4c95ac77d32c43b4d14bc4844ecc9f"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga2f4c95ac77d32c43b4d14bc4844ecc9f">neforce::io_model</a> { <a class="el" href="#gga2f4c95ac77d32c43b4d14bc4844ecc9facee059a84dc4bd66b41dbec1a7047a2f">io_model::readiness</a>
+, <a class="el" href="#gga2f4c95ac77d32c43b4d14bc4844ecc9fa5bfc897d17a3b6c9efc35f3f85c8342d">io_model::completion</a>
+ }</td></tr>
+<tr class="memdesc:ga2f4c95ac77d32c43b4d14bc4844ecc9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">I/O 完成模型  <a href="#ga2f4c95ac77d32c43b4d14bc4844ecc9f">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga06cf5fc28acbb30b7c713146a058cf98" id="r_ga06cf5fc28acbb30b7c713146a058cf98"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:ga06cf5fc28acbb30b7c713146a058cf98"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取直到填满缓冲区  <br /></td></tr>
+<tr class="memitem:ga281b85bd4f8b2a9e6d689b7aaabf5e86" id="r_ga281b85bd4f8b2a9e6d689b7aaabf5e86"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga281b85bd4f8b2a9e6d689b7aaabf5e86">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt; buffer)</td></tr>
+<tr class="memdesc:ga281b85bd4f8b2a9e6d689b7aaabf5e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取直到填满缓冲区  <br /></td></tr>
+<tr class="memitem:gad76e8d85653015abf88bed049553271b" id="r_gad76e8d85653015abf88bed049553271b"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gad76e8d85653015abf88bed049553271b">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1mutable__buffers.html">mutable_buffers</a> &amp;bufs, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:gad76e8d85653015abf88bed049553271b"><td class="mdescLeft">&#160;</td><td class="mdescRight">依次读取直到填满全部缓冲区  <br /></td></tr>
+<tr class="memitem:ga784b18b9875d112ca8387e4189561cc7" id="r_ga784b18b9875d112ca8387e4189561cc7"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga784b18b9875d112ca8387e4189561cc7">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1mutable__buffers.html">mutable_buffers</a> &amp;bufs)</td></tr>
+<tr class="memdesc:ga784b18b9875d112ca8387e4189561cc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">依次读取直到填满全部缓冲区  <br /></td></tr>
+<tr class="memitem:ga6ed3c31957efeba99bc684d1b8e87afa" id="r_ga6ed3c31957efeba99bc684d1b8e87afa"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga6ed3c31957efeba99bc684d1b8e87afa">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1dynamic__buffer.html">dynamic_buffer</a> &amp;buf, size_t n, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:ga6ed3c31957efeba99bc684d1b8e87afa"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取到动态缓冲区  <br /></td></tr>
+<tr class="memitem:gaada3d1ed3104bd75b47ecc62ea718e9b" id="r_gaada3d1ed3104bd75b47ecc62ea718e9b"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaada3d1ed3104bd75b47ecc62ea718e9b">neforce::async_read</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1dynamic__buffer.html">dynamic_buffer</a> &amp;buf, size_t n)</td></tr>
+<tr class="memdesc:gaada3d1ed3104bd75b47ecc62ea718e9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取到动态缓冲区  <br /></td></tr>
+<tr class="memitem:gaf1b053428cb6d0fcce8d57ce2ed9660c" id="r_gaf1b053428cb6d0fcce8d57ce2ed9660c"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">neforce::async_write</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; buffer, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:gaf1b053428cb6d0fcce8d57ce2ed9660c"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入直到全部发送  <br /></td></tr>
+<tr class="memitem:gad66b216844a3e2b842a1ae5ce1b4f66d" id="r_gad66b216844a3e2b842a1ae5ce1b4f66d"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gad66b216844a3e2b842a1ae5ce1b4f66d">neforce::async_write</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt; buffer)</td></tr>
+<tr class="memdesc:gad66b216844a3e2b842a1ae5ce1b4f66d"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入直到全部发送  <br /></td></tr>
+<tr class="memitem:gaf0c6581e0ec9eee4f036ef03e498e81f" id="r_gaf0c6581e0ec9eee4f036ef03e498e81f"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf0c6581e0ec9eee4f036ef03e498e81f">neforce::async_write</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1const__buffers.html">const_buffers</a> &amp;bufs, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:gaf0c6581e0ec9eee4f036ef03e498e81f"><td class="mdescLeft">&#160;</td><td class="mdescRight">依次写入全部缓冲区  <br /></td></tr>
+<tr class="memitem:ga08a02ac0907cab38d6a1f7ba27ebca78" id="r_ga08a02ac0907cab38d6a1f7ba27ebca78"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga08a02ac0907cab38d6a1f7ba27ebca78">neforce::async_write</a> (<a class="el" href="classneforce_1_1stream.html">stream</a> &amp;s, <a class="el" href="classneforce_1_1const__buffers.html">const_buffers</a> &amp;bufs)</td></tr>
+<tr class="memdesc:ga08a02ac0907cab38d6a1f7ba27ebca78"><td class="mdescLeft">&#160;</td><td class="mdescRight">依次写入全部缓冲区  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>异步 I/O 流抽象 </p>
-</div></div><!-- contents -->
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga2f4c95ac77d32c43b4d14bc4844ecc9f" name="ga2f4c95ac77d32c43b4d14bc4844ecc9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2f4c95ac77d32c43b4d14bc4844ecc9f">&#9670;&#160;</a></span>io_model</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga2f4c95ac77d32c43b4d14bc4844ecc9f">neforce::io_model</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>I/O 完成模型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga2f4c95ac77d32c43b4d14bc4844ecc9facee059a84dc4bd66b41dbec1a7047a2f" name="gga2f4c95ac77d32c43b4d14bc4844ecc9facee059a84dc4bd66b41dbec1a7047a2f"></a>readiness&#160;</td><td class="fielddoc"><p>就绪模型 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2f4c95ac77d32c43b4d14bc4844ecc9fa5bfc897d17a3b6c9efc35f3f85c8342d" name="gga2f4c95ac77d32c43b4d14bc4844ecc9fa5bfc897d17a3b6c9efc35f3f85c8342d"></a>completion&#160;</td><td class="fielddoc"><p>完成模型 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="stream_8hpp_source.html">stream.hpp</a> 第 <a class="el" href="stream_8hpp_source.html#l00031">31</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="gaada3d1ed3104bd75b47ecc62ea718e9b" name="gaada3d1ed3104bd75b47ecc62ea718e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaada3d1ed3104bd75b47ecc62ea718e9b">&#9670;&#160;</a></span>async_read() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1dynamic__buffer.html">dynamic_buffer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取到动态缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buf</td><td>动态缓冲区 </td></tr>
+    <tr><td class="paramname">n</td><td>最少读取字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>读取字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="ga6ed3c31957efeba99bc684d1b8e87afa" name="ga6ed3c31957efeba99bc684d1b8e87afa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6ed3c31957efeba99bc684d1b8e87afa">&#9670;&#160;</a></span>async_read() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1dynamic__buffer.html">dynamic_buffer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取到动态缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buf</td><td>动态缓冲区 </td></tr>
+    <tr><td class="paramname">n</td><td>最少读取字节数 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>读取字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="ga281b85bd4f8b2a9e6d689b7aaabf5e86" name="ga281b85bd4f8b2a9e6d689b7aaabf5e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga281b85bd4f8b2a9e6d689b7aaabf5e86">&#9670;&#160;</a></span>async_read() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取直到填满缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buffer</td><td>接收缓冲区 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总读取字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="ga06cf5fc28acbb30b7c713146a058cf98" name="ga06cf5fc28acbb30b7c713146a058cf98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga06cf5fc28acbb30b7c713146a058cf98">&#9670;&#160;</a></span>async_read() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取直到填满缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buffer</td><td>接收缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总读取字节数或错误；对端提前关闭时返回短读 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaada3d1ed3104bd75b47ecc62ea718e9b">async_read()</a>, <a class="el" href="#ga6ed3c31957efeba99bc684d1b8e87afa">async_read()</a>, <a class="el" href="#ga281b85bd4f8b2a9e6d689b7aaabf5e86">async_read()</a>, <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>, <a class="el" href="#ga784b18b9875d112ca8387e4189561cc7">async_read()</a> , 以及 <a class="el" href="#gad76e8d85653015abf88bed049553271b">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="ga784b18b9875d112ca8387e4189561cc7" name="ga784b18b9875d112ca8387e4189561cc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga784b18b9875d112ca8387e4189561cc7">&#9670;&#160;</a></span>async_read() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1mutable__buffers.html">mutable_buffers</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>依次读取直到填满全部缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">bufs</td><td>多个接收缓冲区 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总读取字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="gad76e8d85653015abf88bed049553271b" name="gad76e8d85653015abf88bed049553271b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad76e8d85653015abf88bed049553271b">&#9670;&#160;</a></span>async_read() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1mutable__buffers.html">mutable_buffers</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>依次读取直到填满全部缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">bufs</td><td>多个接收缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总读取字节数或错误；对端提前关闭时返回短读 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga06cf5fc28acbb30b7c713146a058cf98">async_read()</a>.</p>
+
+</div>
+</div>
+<a id="ga08a02ac0907cab38d6a1f7ba27ebca78" name="ga08a02ac0907cab38d6a1f7ba27ebca78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga08a02ac0907cab38d6a1f7ba27ebca78">&#9670;&#160;</a></span>async_write() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1const__buffers.html">const_buffers</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>依次写入全部缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">bufs</td><td>多个发送缓冲区 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总写入字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">async_write()</a>.</p>
+
+</div>
+</div>
+<a id="gaf0c6581e0ec9eee4f036ef03e498e81f" name="gaf0c6581e0ec9eee4f036ef03e498e81f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0c6581e0ec9eee4f036ef03e498e81f">&#9670;&#160;</a></span>async_write() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1const__buffers.html">const_buffers</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bufs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>依次写入全部缓冲区 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">bufs</td><td>多个发送缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总写入字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">async_write()</a>.</p>
+
+</div>
+</div>
+<a id="gad66b216844a3e2b842a1ae5ce1b4f66d" name="gad66b216844a3e2b842a1ae5ce1b4f66d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad66b216844a3e2b842a1ae5ce1b4f66d">&#9670;&#160;</a></span>async_write() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入直到全部发送 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buffer</td><td>发送缓冲区 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总写入字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">async_write()</a>.</p>
+
+</div>
+</div>
+<a id="gaf1b053428cb6d0fcce8d57ce2ed9660c" name="gaf1b053428cb6d0fcce8d57ce2ed9660c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">&#9670;&#160;</a></span>async_write() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::async_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1stream.html">stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1memory__view.html">memory_view</a>&lt; const char &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>写入直到全部发送 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>异步流 </td></tr>
+    <tr><td class="paramname">buffer</td><td>发送缓冲区 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>总写入字节数或错误 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">async_write()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga08a02ac0907cab38d6a1f7ba27ebca78">async_write()</a>, <a class="el" href="#gaf0c6581e0ec9eee4f036ef03e498e81f">async_write()</a>, <a class="el" href="#gad66b216844a3e2b842a1ae5ce1b4f66d">async_write()</a> , 以及 <a class="el" href="#gaf1b053428cb6d0fcce8d57ce2ed9660c">async_write()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
@@ -116,7 +582,7 @@ $(function(){initNavTree('group___async_stream.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

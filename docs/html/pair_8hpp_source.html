@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: pair.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('pair_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('pair_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -364,7 +385,7 @@ $(function(){initNavTree('pair_8hpp_source.html','',''); });
 <div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    }</div>
 </div>
 <div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span></div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno"><a class="line" href="structneforce_1_1pair.html#a47fcf82a3cdc3ce3422c3b877980c047">  440</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="structneforce_1_1pair.html#a47fcf82a3cdc3ce3422c3b877980c047">to_hash</a>() const noexcept { <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="hash_8hpp.html#a7b20f36f30c6dde054b9bb09b7dfb589">hash_combine_all</a>(<a class="code hl_variable" href="structneforce_1_1pair.html#ae2d663c438be534f5e20f1d33a2b7b6b">first</a>, <a class="code hl_variable" href="structneforce_1_1pair.html#ab20bdba61e909b6e26c0b94c54bc88df">second</a>); }</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno"><a class="line" href="structneforce_1_1pair.html#a47fcf82a3cdc3ce3422c3b877980c047">  440</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="structneforce_1_1pair.html#a47fcf82a3cdc3ce3422c3b877980c047">to_hash</a>() const noexcept { <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___hash_generic.html#ga7b20f36f30c6dde054b9bb09b7dfb589">hash_combine_all</a>(<a class="code hl_variable" href="structneforce_1_1pair.html#ae2d663c438be534f5e20f1d33a2b7b6b">first</a>, <a class="code hl_variable" href="structneforce_1_1pair.html#ab20bdba61e909b6e26c0b94c54bc88df">second</a>); }</div>
 <div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span></div>
 <div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    NEFORCE_CONSTEXPR14 <span class="keywordtype">void</span></div>
 <div class="foldopen" id="foldopen00447" data-start="{" data-end="}">
@@ -428,7 +449,7 @@ $(function(){initNavTree('pair_8hpp_source.html','',''); });
 <div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span><span class="preprocessor">#define __NEFORCE_BUILD_PAIR_TUPLE_SIZE(CV) \</span></div>
 <div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="preprocessor">    template &lt;typename T1, typename T2&gt;     \</span></div>
 <div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span><span class="preprocessor">    struct tuple_size&lt;pair&lt;T1, T2&gt; CV&gt; : integral_constant&lt;size_t, 2&gt; {};</span></div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno"><a class="line" href="group___tuple.html#ga99595d1f405e40ccf972afe97ed9a9d5">  549</a></span><a class="code hl_define" href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a>(__NEFORCE_BUILD_PAIR_TUPLE_SIZE)</div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno"><a class="line" href="group___tuple.html#ga99595d1f405e40ccf972afe97ed9a9d5">  549</a></span><a class="code hl_function" href="group___tuple.html#ga395ec579dc357d74e84e9dd068899dd5">NEFORCE_MACRO_RANGES_CV</a>(__NEFORCE_BUILD_PAIR_TUPLE_SIZE)</div>
 <div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span><span class="preprocessor">#undef __NEFORCE_BUILD_PAIR_TUPLE_SIZE</span></div>
 <div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span></div>
 <div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Index, <span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
@@ -637,28 +658,30 @@ $(function(){initNavTree('pair_8hpp_source.html','',''); });
 <div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span> </div>
 <div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>    <span class="keyword">template</span> &lt;_NEFORCE <span class="keywordtype">size_t</span> I, <span class="keyword">typename</span> T1, <span class="keyword">typename</span> T2&gt;</div>
 <div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    <span class="keyword">struct </span>tuple_element&lt;I, _NEFORCE pair&lt;T1, T2&gt;&gt; {</div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        <span class="keyword">using </span>type = _NEFORCE tuple_element_t&lt;I, _NEFORCE pair&lt;T1, T2&gt;&gt;;</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = _NEFORCE tuple_element_t&lt;I, _NEFORCE pair&lt;T1, T2&gt;&gt;;</div>
 <div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>    };</div>
 <div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>} <span class="comment">// namespace std</span></div>
 <div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span> </div>
 <div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_UTILITY_PAIR_HPP__</span></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
-<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01189">future.hpp:1189</a></div></div>
+<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01370">future.hpp:1370</a></div></div>
+<div class="ttc" id="agroup___hash_generic_html_ga7b20f36f30c6dde054b9bb09b7dfb589"><div class="ttname"><a href="group___hash_generic.html#ga7b20f36f30c6dde054b9bb09b7dfb589">neforce::hash_combine_all</a></div><div class="ttdeci">constexpr size_t hash_combine_all(const Types &amp;... values) noexcept</div><div class="ttdoc">混合多个哈希值</div><div class="ttdef"><b>定义</b> <a href="hash_8hpp_source.html#l00140">hash.hpp:140</a></div></div>
 <div class="ttc" id="agroup___integer_sequence_html_ga05100867bd68ca47f2098124ceb69311"><div class="ttname"><a href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">neforce::index_sequence</a></div><div class="ttdeci">integer_sequence&lt; size_t, Values... &gt; index_sequence</div><div class="ttdoc">索引序列</div><div class="ttdef"><b>定义</b> <a href="integer__sequence_8hpp_source.html#l00068">integer_sequence.hpp:68</a></div></div>
 <div class="ttc" id="agroup___integer_sequence_html_ga6bd0f1597ccc9681f8e656794dee4fea"><div class="ttname"><a href="group___integer_sequence.html#ga6bd0f1597ccc9681f8e656794dee4fea">neforce::index_sequence_for</a></div><div class="ttdeci">make_index_sequence&lt; sizeof...(Types)&gt; index_sequence_for</div><div class="ttdoc">根据类型参数包生成索引序列</div><div class="ttdef"><b>定义</b> <a href="integer__sequence_8hpp_source.html#l00088">integer_sequence.hpp:88</a></div></div>
 <div class="ttc" id="agroup___pair_html_ga8ba7be57322c36c8bc13d6c50dbc0c4c"><div class="ttname"><a href="group___pair.html#ga8ba7be57322c36c8bc13d6c50dbc0c4c">neforce::make_pair</a></div><div class="ttdeci">constexpr pair&lt; unwrap_ref_decay_t&lt; T1 &gt;, unwrap_ref_decay_t&lt; T2 &gt; &gt; make_pair(T1 &amp;&amp;x, T2 &amp;&amp;y) noexcept(conjunction&lt; is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T1 &gt;, T1 &gt;, is_nothrow_constructible&lt; unwrap_ref_decay_t&lt; T2 &gt;, T2 &gt; &gt;::value)</div><div class="ttdoc">创建pair的辅助函数</div><div class="ttdef"><b>定义</b> <a href="#l00471">pair.hpp:471</a></div></div>
 <div class="ttc" id="agroup___reference_wrapper_html_ga956c157e4c8b4f329dbc718f411ac82d"><div class="ttname"><a href="group___reference_wrapper.html#ga956c157e4c8b4f329dbc718f411ac82d">neforce::unwrap_ref_decay_t</a></div><div class="ttdeci">typename unwrap_ref_decay&lt; T &gt;::type unwrap_ref_decay_t</div><div class="ttdoc">unwrap_ref_decay的便捷别名</div><div class="ttdef"><b>定义</b> <a href="reference__wrapper_8hpp_source.html#l00233">reference_wrapper.hpp:233</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="highlight_8hpp_source.html#l00032">highlight.hpp:32</a></div></div>
 <div class="ttc" id="agroup___tuple_html_ga097530af97a9274d9c9a35853cb9f31b"><div class="ttname"><a href="group___tuple.html#ga097530af97a9274d9c9a35853cb9f31b">neforce::tuple_element_t</a></div><div class="ttdeci">typename tuple_element&lt; Index, Types... &gt;::type tuple_element_t</div><div class="ttdoc">tuple_element的类型别名</div><div class="ttdef"><b>定义</b> <a href="#l00052">pair.hpp:52</a></div></div>
 <div class="ttc" id="agroup___tuple_html_ga0f12ee48accc173d7dc0448503e819a6"><div class="ttname"><a href="group___tuple.html#ga0f12ee48accc173d7dc0448503e819a6">neforce::tuple_size_v</a></div><div class="ttdeci">constexpr size_t tuple_size_v</div><div class="ttdoc">tuple_size的类型别名</div><div class="ttdef"><b>定义</b> <a href="#l00037">pair.hpp:37</a></div></div>
+<div class="ttc" id="agroup___tuple_html_ga395ec579dc357d74e84e9dd068899dd5"><div class="ttname"><a href="group___tuple.html#ga395ec579dc357d74e84e9dd068899dd5">neforce::NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">NEFORCE_MACRO_RANGES_CV(__NEFORCE_BUILD_ARRAY_TUPLE_SIZE) template&lt; size_t Idx</div><div class="ttdoc">数组的元组元素类型特化</div></div>
 <div class="ttc" id="agroup___tuple_html_ga5feed6585276180f8f2491c86ad79f16"><div class="ttname"><a href="group___tuple.html#ga5feed6585276180f8f2491c86ad79f16">neforce::tuple_extract_base_t</a></div><div class="ttdeci">typename tuple_element&lt; Index, Types... &gt;::tuple_type tuple_extract_base_t</div><div class="ttdoc">获取tuple元素基类型的类型别名</div><div class="ttdef"><b>定义</b> <a href="#l00060">pair.hpp:60</a></div></div>
-<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00710">c++config.hpp:710</a></div></div>
+<div class="ttc" id="agroup___type_range_macros_html_ga2032ee051ba8db7cbb55294148af56a4"><div class="ttname"><a href="group___type_range_macros.html#ga2032ee051ba8db7cbb55294148af56a4">NEFORCE_MACRO_RANGES_CV</a></div><div class="ttdeci">#define NEFORCE_MACRO_RANGES_CV(MAC)</div><div class="ttdoc">cv限定符列表宏</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l01092">c++config.hpp:1092</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga8f016dc0792f4b698f38abb48c34c25b"><div class="ttname"><a href="group___type_traits_utilities.html#ga8f016dc0792f4b698f38abb48c34c25b">neforce::conjunction_v</a></div><div class="ttdeci">constexpr bool conjunction_v</div><div class="ttdoc">conjunction的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00321">type_traits.hpp:321</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_ga92c50bf8e7847d7337041d7de81c3336"><div class="ttname"><a href="group___type_traits_utilities.html#ga92c50bf8e7847d7337041d7de81c3336">neforce::enable_if_t</a></div><div class="ttdeci">typename enable_if&lt; Test, T &gt;::type enable_if_t</div><div class="ttdoc">enable_if的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00118">type_traits.hpp:118</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_gaa9ea3c80d957cac4f923264b29fddb54"><div class="ttname"><a href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">neforce::conditional_t</a></div><div class="ttdeci">typename conditional&lt; Test, T1, T2 &gt;::type conditional_t</div><div class="ttdoc">conditional的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00145">type_traits.hpp:145</a></div></div>
 <div class="ttc" id="agroup___type_traits_utilities_html_gae016f5f8d9f3c0cda56c990b5499aa99"><div class="ttname"><a href="group___type_traits_utilities.html#gae016f5f8d9f3c0cda56c990b5499aa99">neforce::type_identity_t</a></div><div class="ttdeci">typename type_identity&lt; T &gt;::type type_identity_t</div><div class="ttdoc">type_identity的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00209">type_traits.hpp:209</a></div></div>
-<div class="ttc" id="ahash_8hpp_html_a7b20f36f30c6dde054b9bb09b7dfb589"><div class="ttname"><a href="hash_8hpp.html#a7b20f36f30c6dde054b9bb09b7dfb589">neforce::hash_combine_all</a></div><div class="ttdeci">constexpr size_t hash_combine_all(const Types &amp;... values) noexcept</div><div class="ttdoc">混合多个哈希值</div><div class="ttdef"><b>定义</b> <a href="hash_8hpp_source.html#l00308">hash.hpp:308</a></div></div>
 <div class="ttc" id="aicommon_8hpp_html"><div class="ttname"><a href="icommon_8hpp.html">icommon.hpp</a></div><div class="ttdoc">基本接口基类</div></div>
 <div class="ttc" id="ainteger__sequence_8hpp_html"><div class="ttname"><a href="integer__sequence_8hpp.html">integer_sequence.hpp</a></div><div class="ttdoc">整数序列工具</div></div>
 <div class="ttc" id="areference__wrapper_8hpp_html"><div class="ttname"><a href="reference__wrapper_8hpp.html">reference_wrapper.hpp</a></div><div class="ttdoc">引用包装器</div></div>
@@ -699,7 +722,7 @@ $(function(){initNavTree('pair_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1pair_html_afdfa3da1728ccd319926bd289d6b5795"><div class="ttname"><a href="structneforce_1_1pair.html#afdfa3da1728ccd319926bd289d6b5795">neforce::pair::operator=</a></div><div class="ttdeci">constexpr pair &amp; operator=(type_identity_t&lt; const T &amp; &gt; p) noexcept(conjunction&lt; is_nothrow_copy_assignable&lt; T1 &gt;, is_nothrow_copy_assignable&lt; T2 &gt; &gt;::value)</div><div class="ttdoc">拷贝赋值运算符</div><div class="ttdef"><b>定义</b> <a href="#l00347">pair.hpp:347</a></div></div>
 <div class="ttc" id="astructneforce_1_1tuple__element_html"><div class="ttname"><a href="structneforce_1_1tuple__element.html">neforce::tuple_element</a></div><div class="ttdoc">获取tuple元素类型的特化</div><div class="ttdef"><b>定义</b> <a href="#l00501">pair.hpp:496</a></div></div>
 <div class="ttc" id="astructneforce_1_1tuple__size_html"><div class="ttname"><a href="structneforce_1_1tuple__size.html">neforce::tuple_size</a></div><div class="ttdoc">获取tuple大小的特化</div><div class="ttdef"><b>定义</b> <a href="#l00026">pair.hpp:26</a></div></div>
-<div class="ttc" id="astructneforce_1_1unpack__utility__construct__tag_html"><div class="ttname"><a href="structneforce_1_1unpack__utility__construct__tag.html">neforce::unpack_utility_construct_tag</a></div><div class="ttdoc">解包工具构造标签</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00520">typeinfo/types.hpp:520</a></div></div>
+<div class="ttc" id="astructneforce_1_1unpack__utility__construct__tag_html"><div class="ttname"><a href="structneforce_1_1unpack__utility__construct__tag.html">neforce::unpack_utility_construct_tag</a></div><div class="ttdoc">解包工具构造标签</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00534">typeinfo/types.hpp:534</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -707,7 +730,7 @@ $(function(){initNavTree('pair_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>utility</b></li><li class="navelem"><a href="pair_8hpp.html">pair.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

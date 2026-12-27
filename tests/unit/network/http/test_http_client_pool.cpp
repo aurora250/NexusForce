@@ -40,7 +40,7 @@ TEST(HttpCircuitBreakerTest, OpensAfterThresholdAndHalfOpens) {
     breaker.on_failure();
     EXPECT_EQ(breaker.state(), http_circuit_state::open);
     EXPECT_FALSE(breaker.allow());
-    std::this_thread::sleep_for(std::chrono::milliseconds(15));
+    this_thread::sleep_for(milliseconds(15));
     EXPECT_TRUE(breaker.allow());
     EXPECT_EQ(breaker.state(), http_circuit_state::half_open);
     breaker.on_success();
@@ -50,7 +50,7 @@ TEST(HttpCircuitBreakerTest, OpensAfterThresholdAndHalfOpens) {
 TEST(HttpCircuitBreakerTest, HalfOpenFailureReopens) {
     http_circuit_breaker breaker(1, milliseconds(1));
     breaker.on_failure();
-    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    this_thread::sleep_for(milliseconds(2));
     EXPECT_TRUE(breaker.allow());
     breaker.on_failure();
     EXPECT_EQ(breaker.state(), http_circuit_state::open);
@@ -59,7 +59,7 @@ TEST(HttpCircuitBreakerTest, HalfOpenFailureReopens) {
 TEST(HttpCircuitBreakerTest, HalfOpenLimitsConcurrentProbes) {
     http_circuit_breaker breaker(1, milliseconds(1), 1);
     breaker.on_failure();
-    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    this_thread::sleep_for(milliseconds(2));
     EXPECT_TRUE(breaker.allow());
     EXPECT_FALSE(breaker.allow());
     breaker.on_success();

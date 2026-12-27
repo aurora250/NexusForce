@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="deprecated" kind="page">
     <compoundname>deprecated</compoundname>
     <title>弃用列表</title>
@@ -7,26 +7,38 @@
     </briefdescription>
     <detaileddescription>
 <para><variablelist>
+<varlistentry><term>成员 <ref refid="group___function_binders_1ga7d545effd5c29c85f733bdf64a7cf8f4" kindref="member">neforce::bind</ref>  (Func &amp;&amp;func, BoundArgs &amp;&amp;... args)</term></varlistentry>
+<listitem><para><anchor id="deprecated_1_deprecated000006"/>use lambda or bind_front instead of bind</para>
+<para><anchor id="deprecated_1_deprecated000007"/>use lambda or bind_front instead of bind</para>
+<para><anchor id="deprecated_1_deprecated000008"/>use lambda or bind_front instead of bind</para>
+<para><anchor id="deprecated_1_deprecated000009"/>use lambda or bind_front instead of bind </para>
+</listitem>
+<varlistentry><term>成员 <ref refid="group___numeric_algorithms_1gad558e3eda93293705ed566f8c6cf8d76" kindref="member">neforce::iota</ref>  (Iterator first, Iterator last, T value)</term></varlistentry>
+<listitem><para><anchor id="deprecated_1_deprecated000001"/>using sequence_fill instead of iota </para>
+</listitem>
 <varlistentry><term>成员 <ref refid="group___memory_order_1gab929dd7161018c9091d124d0ac6c6ffc" kindref="member">neforce::memory_order_modifier</ref>  </term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000001"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。 </para>
+<listitem><para><anchor id="deprecated_1_deprecated000002"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。  </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="group___memory_order_1ga3d0b2b44fde876fc12a03a142142dafa" kindref="member">neforce::operator&amp;</ref>  (<ref refid="group___memory_order_1ga6c8ae7c1b2f51ad0fc22ca0044bab9f7" kindref="member">memory_order</ref> mo, <ref refid="group___memory_order_1gab929dd7161018c9091d124d0ac6c6ffc" kindref="member">memory_order_modifier</ref> mod) noexcept</term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000003"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。  </para>
+<listitem><para><anchor id="deprecated_1_deprecated000004"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。  </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="group___memory_order_1gaac2fd6266ced57c7adadbf5a9909af1a" kindref="member">neforce::operator|</ref>  (<ref refid="group___memory_order_1ga6c8ae7c1b2f51ad0fc22ca0044bab9f7" kindref="member">memory_order</ref> mo, <ref refid="group___memory_order_1gab929dd7161018c9091d124d0ac6c6ffc" kindref="member">memory_order_modifier</ref> mod) noexcept</term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000002"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。  </para>
+<listitem><para><anchor id="deprecated_1_deprecated000003"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。  </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="structneforce_1_1redis__connect_1a7bc9d2c0013e8395156d6b99b510a981" kindref="member">neforce::redis_connect::get_character_set</ref>  () const noexcept override</term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000006"/>Redis不支持字符集概念  </para>
+<listitem><para><anchor id="deprecated_1_deprecated000012"/>Redis不支持字符集概念 </para>
+<para><anchor id="deprecated_1_deprecated000013"/>Redis not support setting character sets </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="structneforce_1_1redis__connect_1a9163fc655657a3a2f1c6f826fb9a86ee" kindref="member">neforce::redis_connect::set_character_set</ref>  (const string &amp;) noexcept override</term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000005"/>Redis不支持设置字符集  </para>
+<listitem><para><anchor id="deprecated_1_deprecated000010"/>Redis不支持设置字符集 </para>
+<para><anchor id="deprecated_1_deprecated000011"/>Redis not support setting character sets </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="group___memory_order_1ga70f7c11acf5775a627a045a3ef2e9bb3" kindref="member">neforce::rtm_status_flag</ref>  </term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000004"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE 和RTM）已在后续处理器中被弃用或默认禁用。使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE 功能，并在运行时做好fallback 处理。  </para>
+<listitem><para><anchor id="deprecated_1_deprecated000005"/>根据 Intel 的安全公告与软件开发者手册更新，Intel® TSX 指令集扩展（包括 HLE和RTM）已在后续处理器中被弃用或默认禁用。 使用此特性前，必须通过 CPUID 检查处理器是否支持 HLE功能，并在运行时做好fallback 处理。  </para>
 </listitem>
 <varlistentry><term>成员 <ref refid="structneforce_1_1sqlite__result_1a938c4f145f015aa376b132d226a19451" kindref="member">neforce::sqlite_result::row_count</ref>  () const noexcept override</term></varlistentry>
-<listitem><para><anchor id="deprecated_1_deprecated000007"/>SQLite无法高效获取行数，建议使用COUNT(*) </para>
+<listitem><para><anchor id="deprecated_1_deprecated000014"/>建议使用COUNT(*) </para>
+<para><anchor id="deprecated_1_deprecated000015"/>use COUNT(*) instead of using this function</para>
 </listitem>
 </variablelist>
 </para>

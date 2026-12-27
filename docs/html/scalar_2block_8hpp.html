@@ -1,0 +1,278 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: block.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('scalar_2block_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">block.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>标量后端的批量内核  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;NeForce/core/simd/scalar/arithmetic.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/scalar/bitwise.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/scalar/bytes.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/scalar/compare.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/scalar/memory.hpp&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+scalar/block.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="scalar_2block_8hpp__incl.svg" width="1823" height="838"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="scalar_2block_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga7d28c40b015575992687ed8384df0861" id="r_ga7d28c40b015575992687ed8384df0861"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga7d28c40b015575992687ed8384df0861">neforce::simd::add_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga7d28c40b015575992687ed8384df0861"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号整数加法  <br /></td></tr>
+<tr class="memitem:ga410daa127f4da157bc34e256bd149009" id="r_ga410daa127f4da157bc34e256bd149009"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga410daa127f4da157bc34e256bd149009">neforce::simd::add_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga410daa127f4da157bc34e256bd149009"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号整数加法  <br /></td></tr>
+<tr class="memitem:gaa5c7c4dcb56fdd136e578c0af0b8e6c1" id="r_gaa5c7c4dcb56fdd136e578c0af0b8e6c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa5c7c4dcb56fdd136e578c0af0b8e6c1">neforce::simd::add_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaa5c7c4dcb56fdd136e578c0af0b8e6c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号整数加法  <br /></td></tr>
+<tr class="memitem:gab9539a8a9fbb31cbd59542fd3054fae1" id="r_gab9539a8a9fbb31cbd59542fd3054fae1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gab9539a8a9fbb31cbd59542fd3054fae1">neforce::simd::add_i64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gab9539a8a9fbb31cbd59542fd3054fae1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量64-bit 有符号整数加法  <br /></td></tr>
+<tr class="memitem:ga743574173a912fca33fa8242f445e8aa" id="r_ga743574173a912fca33fa8242f445e8aa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga743574173a912fca33fa8242f445e8aa">neforce::simd::sub_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga743574173a912fca33fa8242f445e8aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号整数减法  <br /></td></tr>
+<tr class="memitem:ga761ae8e92479a74f15876899f0346980" id="r_ga761ae8e92479a74f15876899f0346980"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga761ae8e92479a74f15876899f0346980">neforce::simd::sub_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga761ae8e92479a74f15876899f0346980"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号整数减法  <br /></td></tr>
+<tr class="memitem:ga81e107b80125c51b592da69f5b763f71" id="r_ga81e107b80125c51b592da69f5b763f71"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga81e107b80125c51b592da69f5b763f71">neforce::simd::sub_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga81e107b80125c51b592da69f5b763f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号整数减法  <br /></td></tr>
+<tr class="memitem:ga102edf597408689897209f1f5754b39c" id="r_ga102edf597408689897209f1f5754b39c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga102edf597408689897209f1f5754b39c">neforce::simd::sub_i64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga102edf597408689897209f1f5754b39c"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量64-bit 有符号整数减法  <br /></td></tr>
+<tr class="memitem:gae4c9e9e5c4105633dd3317eb0856774c" id="r_gae4c9e9e5c4105633dd3317eb0856774c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gae4c9e9e5c4105633dd3317eb0856774c">neforce::simd::mullo_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gae4c9e9e5c4105633dd3317eb0856774c"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 整数乘法（取低半部分）  <br /></td></tr>
+<tr class="memitem:ga322d1a600f18c9c9178060a2a351ee34" id="r_ga322d1a600f18c9c9178060a2a351ee34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga322d1a600f18c9c9178060a2a351ee34">neforce::simd::mullo_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga322d1a600f18c9c9178060a2a351ee34"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 整数乘法（取低半部分）  <br /></td></tr>
+<tr class="memitem:gaafdafe4e8f76a2f95a11266d7332d814" id="r_gaafdafe4e8f76a2f95a11266d7332d814"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaafdafe4e8f76a2f95a11266d7332d814">neforce::simd::mulhi_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaafdafe4e8f76a2f95a11266d7332d814"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号整数乘法（取高半部分）  <br /></td></tr>
+<tr class="memitem:gadf375c402ff71748463a7a614976eddf" id="r_gadf375c402ff71748463a7a614976eddf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gadf375c402ff71748463a7a614976eddf">neforce::simd::madds_i8x16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gadf375c402ff71748463a7a614976eddf"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 相邻对乘加（相邻 i8 相乘后累加为 i16）  <br /></td></tr>
+<tr class="memitem:ga57aa4eca3c53bd7811b2d101fcd9394e" id="r_ga57aa4eca3c53bd7811b2d101fcd9394e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga57aa4eca3c53bd7811b2d101fcd9394e">neforce::simd::saturated_add_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga57aa4eca3c53bd7811b2d101fcd9394e"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号饱和加法  <br /></td></tr>
+<tr class="memitem:ga411f144e2920378aef388493906e41ce" id="r_ga411f144e2920378aef388493906e41ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga411f144e2920378aef388493906e41ce">neforce::simd::saturated_add_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga411f144e2920378aef388493906e41ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号饱和加法  <br /></td></tr>
+<tr class="memitem:ga17e35f412d1e665cb212296c1f7452a8" id="r_ga17e35f412d1e665cb212296c1f7452a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga17e35f412d1e665cb212296c1f7452a8">neforce::simd::saturated_add_u8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga17e35f412d1e665cb212296c1f7452a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 无符号饱和加法  <br /></td></tr>
+<tr class="memitem:ga02fc16365b0d0830c32b26a5ab4ee0e2" id="r_ga02fc16365b0d0830c32b26a5ab4ee0e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga02fc16365b0d0830c32b26a5ab4ee0e2">neforce::simd::saturated_add_u16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga02fc16365b0d0830c32b26a5ab4ee0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 无符号饱和加法  <br /></td></tr>
+<tr class="memitem:ga83c2bd3c4556cf76a9cdf5b286f9ed45" id="r_ga83c2bd3c4556cf76a9cdf5b286f9ed45"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga83c2bd3c4556cf76a9cdf5b286f9ed45">neforce::simd::saturated_sub_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga83c2bd3c4556cf76a9cdf5b286f9ed45"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号饱和减法  <br /></td></tr>
+<tr class="memitem:gab316b62e4d145fef6b714a0937cb3526" id="r_gab316b62e4d145fef6b714a0937cb3526"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gab316b62e4d145fef6b714a0937cb3526">neforce::simd::saturated_sub_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gab316b62e4d145fef6b714a0937cb3526"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号饱和减法  <br /></td></tr>
+<tr class="memitem:ga6b83b81de453bce495caac96a524214e" id="r_ga6b83b81de453bce495caac96a524214e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga6b83b81de453bce495caac96a524214e">neforce::simd::saturated_sub_u8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga6b83b81de453bce495caac96a524214e"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 无符号饱和减法  <br /></td></tr>
+<tr class="memitem:ga8f8dbe9189d101a597677c7ec4fd2c1b" id="r_ga8f8dbe9189d101a597677c7ec4fd2c1b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga8f8dbe9189d101a597677c7ec4fd2c1b">neforce::simd::saturated_sub_u16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga8f8dbe9189d101a597677c7ec4fd2c1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 无符号饱和减法  <br /></td></tr>
+<tr class="memitem:ga9304dba49dcad55595a4f8ce47ac8bc6" id="r_ga9304dba49dcad55595a4f8ce47ac8bc6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga9304dba49dcad55595a4f8ce47ac8bc6">neforce::simd::min_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga9304dba49dcad55595a4f8ce47ac8bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号最小值  <br /></td></tr>
+<tr class="memitem:ga8465085e24c83911987b805932052032" id="r_ga8465085e24c83911987b805932052032"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga8465085e24c83911987b805932052032">neforce::simd::min_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga8465085e24c83911987b805932052032"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号最小值  <br /></td></tr>
+<tr class="memitem:ga07d51546e80a5f6acbf6cb7b1d9b3fa8" id="r_ga07d51546e80a5f6acbf6cb7b1d9b3fa8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga07d51546e80a5f6acbf6cb7b1d9b3fa8">neforce::simd::min_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga07d51546e80a5f6acbf6cb7b1d9b3fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号最小值  <br /></td></tr>
+<tr class="memitem:gacda9fcf10703518c5ffff55b88ae10c6" id="r_gacda9fcf10703518c5ffff55b88ae10c6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gacda9fcf10703518c5ffff55b88ae10c6">neforce::simd::min_u8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gacda9fcf10703518c5ffff55b88ae10c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 无符号最小值  <br /></td></tr>
+<tr class="memitem:gabf6851ee0ba552ba1ca5d90c8e21f5fc" id="r_gabf6851ee0ba552ba1ca5d90c8e21f5fc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gabf6851ee0ba552ba1ca5d90c8e21f5fc">neforce::simd::min_u16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gabf6851ee0ba552ba1ca5d90c8e21f5fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 无符号最小值  <br /></td></tr>
+<tr class="memitem:gad4a57aaf80d31aecfef7d536acf233e9" id="r_gad4a57aaf80d31aecfef7d536acf233e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gad4a57aaf80d31aecfef7d536acf233e9">neforce::simd::min_u32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gad4a57aaf80d31aecfef7d536acf233e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 无符号最小值  <br /></td></tr>
+<tr class="memitem:ga2f2b2ce22a223b5f7af2b2a6a19502ef" id="r_ga2f2b2ce22a223b5f7af2b2a6a19502ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga2f2b2ce22a223b5f7af2b2a6a19502ef">neforce::simd::max_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga2f2b2ce22a223b5f7af2b2a6a19502ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号最大值  <br /></td></tr>
+<tr class="memitem:gae66526dc6af5176b08b66e42fbf827a8" id="r_gae66526dc6af5176b08b66e42fbf827a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gae66526dc6af5176b08b66e42fbf827a8">neforce::simd::max_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gae66526dc6af5176b08b66e42fbf827a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号最大值  <br /></td></tr>
+<tr class="memitem:ga7483156c21422f172aadf2c312917df8" id="r_ga7483156c21422f172aadf2c312917df8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga7483156c21422f172aadf2c312917df8">neforce::simd::max_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga7483156c21422f172aadf2c312917df8"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号最大值  <br /></td></tr>
+<tr class="memitem:gac858a2b77b2eda5f7c4c4aa27a23d925" id="r_gac858a2b77b2eda5f7c4c4aa27a23d925"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gac858a2b77b2eda5f7c4c4aa27a23d925">neforce::simd::max_u8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gac858a2b77b2eda5f7c4c4aa27a23d925"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 无符号最大值  <br /></td></tr>
+<tr class="memitem:ga8ae870cfe5a0edb064cdaeb701ef671d" id="r_ga8ae870cfe5a0edb064cdaeb701ef671d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga8ae870cfe5a0edb064cdaeb701ef671d">neforce::simd::max_u16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga8ae870cfe5a0edb064cdaeb701ef671d"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 无符号最大值  <br /></td></tr>
+<tr class="memitem:ga2e1512e0ad50ca5f81848ddb343fbbe0" id="r_ga2e1512e0ad50ca5f81848ddb343fbbe0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga2e1512e0ad50ca5f81848ddb343fbbe0">neforce::simd::max_u32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga2e1512e0ad50ca5f81848ddb343fbbe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 无符号最大值  <br /></td></tr>
+<tr class="memitem:ga64f7a97ff127ea50c02dc7a66fc4e538" id="r_ga64f7a97ff127ea50c02dc7a66fc4e538"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga64f7a97ff127ea50c02dc7a66fc4e538">neforce::simd::avg_u8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga64f7a97ff127ea50c02dc7a66fc4e538"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 无符号平均值（向上取整）  <br /></td></tr>
+<tr class="memitem:gaa95e80e6d8c9d2a7f78540a731f4e897" id="r_gaa95e80e6d8c9d2a7f78540a731f4e897"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa95e80e6d8c9d2a7f78540a731f4e897">neforce::simd::avg_u16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaa95e80e6d8c9d2a7f78540a731f4e897"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 无符号平均值（向上取整）  <br /></td></tr>
+<tr class="memitem:gaf1dcf6d198eb8a03b8755ec15f109eb6" id="r_gaf1dcf6d198eb8a03b8755ec15f109eb6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaf1dcf6d198eb8a03b8755ec15f109eb6">neforce::simd::abs_i8_block</a> (void *dst, const void *src, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaf1dcf6d198eb8a03b8755ec15f109eb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号整数绝对值  <br /></td></tr>
+<tr class="memitem:ga25dea8e89cea8dc64b60afacc116aae2" id="r_ga25dea8e89cea8dc64b60afacc116aae2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga25dea8e89cea8dc64b60afacc116aae2">neforce::simd::abs_i16_block</a> (void *dst, const void *src, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga25dea8e89cea8dc64b60afacc116aae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号整数绝对值  <br /></td></tr>
+<tr class="memitem:ga26e8c0b3492a3ce1798508244d4845f5" id="r_ga26e8c0b3492a3ce1798508244d4845f5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga26e8c0b3492a3ce1798508244d4845f5">neforce::simd::abs_i32_block</a> (void *dst, const void *src, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga26e8c0b3492a3ce1798508244d4845f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号整数绝对值  <br /></td></tr>
+<tr class="memitem:ga0eb59f3f99d937803b65e4a38fde6b3f" id="r_ga0eb59f3f99d937803b65e4a38fde6b3f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga0eb59f3f99d937803b65e4a38fde6b3f">neforce::simd::bit_and_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga0eb59f3f99d937803b65e4a38fde6b3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量按位与  <br /></td></tr>
+<tr class="memitem:ga7b9aa75e2d3415bee1eccea200c1cc65" id="r_ga7b9aa75e2d3415bee1eccea200c1cc65"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga7b9aa75e2d3415bee1eccea200c1cc65">neforce::simd::bit_or_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga7b9aa75e2d3415bee1eccea200c1cc65"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量按位或  <br /></td></tr>
+<tr class="memitem:ga80c071e97bd03112ee097a77e81f753e" id="r_ga80c071e97bd03112ee097a77e81f753e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga80c071e97bd03112ee097a77e81f753e">neforce::simd::bit_xor_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga80c071e97bd03112ee097a77e81f753e"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量按位异或  <br /></td></tr>
+<tr class="memitem:ga3bf41aafacba951b61a45bf48f4da0fb" id="r_ga3bf41aafacba951b61a45bf48f4da0fb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga3bf41aafacba951b61a45bf48f4da0fb">neforce::simd::bit_andnot_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga3bf41aafacba951b61a45bf48f4da0fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量按位与非  <br /></td></tr>
+<tr class="memitem:ga6a02f9530eb867388ee83f04bb2db80d" id="r_ga6a02f9530eb867388ee83f04bb2db80d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga6a02f9530eb867388ee83f04bb2db80d">neforce::simd::bit_not_block</a> (void *dst, const void *src, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga6a02f9530eb867388ee83f04bb2db80d"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量按位取反  <br /></td></tr>
+<tr class="memitem:ga99f79b63de276addbbedc1ed53faf1f6" id="r_ga99f79b63de276addbbedc1ed53faf1f6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga99f79b63de276addbbedc1ed53faf1f6">neforce::simd::cmpeq_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga99f79b63de276addbbedc1ed53faf1f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 相等比较  <br /></td></tr>
+<tr class="memitem:ga41cebf9b0f220334e87dd3fc2cb19fb3" id="r_ga41cebf9b0f220334e87dd3fc2cb19fb3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga41cebf9b0f220334e87dd3fc2cb19fb3">neforce::simd::cmpeq_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga41cebf9b0f220334e87dd3fc2cb19fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 相等比较  <br /></td></tr>
+<tr class="memitem:ga4e0b3cb6682c593f466c886cc9ceca80" id="r_ga4e0b3cb6682c593f466c886cc9ceca80"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga4e0b3cb6682c593f466c886cc9ceca80">neforce::simd::cmpeq_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga4e0b3cb6682c593f466c886cc9ceca80"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 相等比较  <br /></td></tr>
+<tr class="memitem:ga9301e44a807111536cac150d9a8af1e8" id="r_ga9301e44a807111536cac150d9a8af1e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga9301e44a807111536cac150d9a8af1e8">neforce::simd::cmpeq_i64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga9301e44a807111536cac150d9a8af1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量64-bit 相等比较  <br /></td></tr>
+<tr class="memitem:ga377895f5a9448587aa924b04fddc5e00" id="r_ga377895f5a9448587aa924b04fddc5e00"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga377895f5a9448587aa924b04fddc5e00">neforce::simd::cmpgt_i8_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga377895f5a9448587aa924b04fddc5e00"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量8-bit 有符号大于比较  <br /></td></tr>
+<tr class="memitem:ga25b84872357aa3a616e815b57bd78289" id="r_ga25b84872357aa3a616e815b57bd78289"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga25b84872357aa3a616e815b57bd78289">neforce::simd::cmpgt_i16_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga25b84872357aa3a616e815b57bd78289"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量16-bit 有符号大于比较  <br /></td></tr>
+<tr class="memitem:gad9e2c2496b474eeee63539606d98d374" id="r_gad9e2c2496b474eeee63539606d98d374"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gad9e2c2496b474eeee63539606d98d374">neforce::simd::cmpgt_i32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gad9e2c2496b474eeee63539606d98d374"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量32-bit 有符号大于比较  <br /></td></tr>
+<tr class="memitem:gabc454a4c4b360887ecc14cf307406f8f" id="r_gabc454a4c4b360887ecc14cf307406f8f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gabc454a4c4b360887ecc14cf307406f8f">neforce::simd::cmpgt_i64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gabc454a4c4b360887ecc14cf307406f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量64-bit 有符号大于比较  <br /></td></tr>
+<tr class="memitem:ga24af2ba510a05569b8cad18c7f331bb3" id="r_ga24af2ba510a05569b8cad18c7f331bb3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga24af2ba510a05569b8cad18c7f331bb3">neforce::simd::cmpeq_f32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga24af2ba510a05569b8cad18c7f331bb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量单精度浮点相等比较  <br /></td></tr>
+<tr class="memitem:gaf7fa17c93c414f12723b19ded6dd2285" id="r_gaf7fa17c93c414f12723b19ded6dd2285"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaf7fa17c93c414f12723b19ded6dd2285">neforce::simd::cmpgt_f32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaf7fa17c93c414f12723b19ded6dd2285"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量单精度浮点大于比较  <br /></td></tr>
+<tr class="memitem:ga3505f0e59ddfd615abc9c54cd3605234" id="r_ga3505f0e59ddfd615abc9c54cd3605234"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga3505f0e59ddfd615abc9c54cd3605234">neforce::simd::cmpge_f32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga3505f0e59ddfd615abc9c54cd3605234"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量单精度浮点大于等于比较  <br /></td></tr>
+<tr class="memitem:gad3fd850fb339b112776bdef9a496a4a1" id="r_gad3fd850fb339b112776bdef9a496a4a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gad3fd850fb339b112776bdef9a496a4a1">neforce::simd::cmplt_f32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gad3fd850fb339b112776bdef9a496a4a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量单精度浮点小于比较  <br /></td></tr>
+<tr class="memitem:gaf594a43acf8a63cb4b68e9dc9803a097" id="r_gaf594a43acf8a63cb4b68e9dc9803a097"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaf594a43acf8a63cb4b68e9dc9803a097">neforce::simd::cmple_f32_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaf594a43acf8a63cb4b68e9dc9803a097"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量单精度浮点小于等于比较  <br /></td></tr>
+<tr class="memitem:ga5789c995da44c818d66e0adb6989ef12" id="r_ga5789c995da44c818d66e0adb6989ef12"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga5789c995da44c818d66e0adb6989ef12">neforce::simd::cmpeq_f64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga5789c995da44c818d66e0adb6989ef12"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量双精度浮点相等比较  <br /></td></tr>
+<tr class="memitem:ga4a060d50ef03150e73bba51d176a2265" id="r_ga4a060d50ef03150e73bba51d176a2265"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga4a060d50ef03150e73bba51d176a2265">neforce::simd::cmpgt_f64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga4a060d50ef03150e73bba51d176a2265"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量双精度浮点大于比较  <br /></td></tr>
+<tr class="memitem:gaa1e69f4f6fca6bcdefcc3d5ef8277bbe" id="r_gaa1e69f4f6fca6bcdefcc3d5ef8277bbe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa1e69f4f6fca6bcdefcc3d5ef8277bbe">neforce::simd::cmpge_f64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:gaa1e69f4f6fca6bcdefcc3d5ef8277bbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量双精度浮点大于等于比较  <br /></td></tr>
+<tr class="memitem:ga38587f9793dfc4e58943b6e4ad43c838" id="r_ga38587f9793dfc4e58943b6e4ad43c838"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga38587f9793dfc4e58943b6e4ad43c838">neforce::simd::cmplt_f64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga38587f9793dfc4e58943b6e4ad43c838"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量双精度浮点小于比较  <br /></td></tr>
+<tr class="memitem:ga7e1ef0edb4c73fec874fb587abad00f0" id="r_ga7e1ef0edb4c73fec874fb587abad00f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga7e1ef0edb4c73fec874fb587abad00f0">neforce::simd::cmple_f64_block</a> (void *dst, const void *lhs, const void *rhs, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga7e1ef0edb4c73fec874fb587abad00f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量双精度浮点小于等于比较  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>标量后端的批量内核 </p>
+<p>按 16 字节定长向量分块、尾部按字节补齐。 </p>
+
+<p class="definition">在文件 <a class="el" href="scalar_2block_8hpp_source.html">scalar/block.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><b>scalar</b></li><li class="navelem"><a href="scalar_2block_8hpp.html">block.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

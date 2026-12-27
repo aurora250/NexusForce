@@ -1,6 +1,5 @@
 var console_8hpp =
 [
-    [ "neforce::sys_console::console_size", "structneforce_1_1sys__console_1_1console__size.html", "structneforce_1_1sys__console_1_1console__size" ],
     [ "neforce::eprint", "group___console_i_o.html#ga3e6f7f773c274b920ede60b065124d52", null ],
     [ "neforce::eprintf", "group___console_i_o.html#ga4b72b3af7d79273d61126853be035b8b", null ],
     [ "neforce::eprintfln", "group___console_i_o.html#ga80e9de3dce78f805bf1dfe58b0af2547", null ],

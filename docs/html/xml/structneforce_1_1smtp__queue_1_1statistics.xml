@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1smtp__queue_1_1statistics" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::smtp_queue::statistics</compoundname>
+    <includes refid="smtp__queue_8hpp" local="no">smtp_queue.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1statistics_1aff9d2b3dbc37c304f35daea78a696008" prot="public" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_queue::statistics::pending</definition>
+        <argsstring></argsstring>
+        <name>pending</name>
+        <qualifiedname>neforce::smtp_queue::statistics::pending</qualifiedname>
+        <briefdescription>
+<para>当前待投递条目数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="88" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="88" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1statistics_1a9b17d12dd89d853f1bb720f7f1d4b4ac" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::smtp_queue::statistics::attempts</definition>
+        <argsstring></argsstring>
+        <name>attempts</name>
+        <qualifiedname>neforce::smtp_queue::statistics::attempts</qualifiedname>
+        <briefdescription>
+<para>所有条目累计记录的投递尝试次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="89" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1statistics_1a325b99f247e948cf041b3efa068f24d9" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::smtp_queue::statistics::failures</definition>
+        <argsstring></argsstring>
+        <name>failures</name>
+        <qualifiedname>neforce::smtp_queue::statistics::failures</qualifiedname>
+        <briefdescription>
+<para>至少失败过一次的条目数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="90" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="90" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1smtp__queue_1_1statistics_1a3bc1af6fca2ad4548b6138312c615374" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::statistics::last_error</definition>
+        <argsstring></argsstring>
+        <name>last_error</name>
+        <qualifiedname>neforce::smtp_queue::statistics::last_error</qualifiedname>
+        <briefdescription>
+<para>最近一次失败条目的诊断信息，无失败时为空 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="91" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>队列统计快照 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="1">
+        <label>neforce::smtp_queue::statistics</label>
+        <link refid="structneforce_1_1smtp__queue_1_1statistics"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>last_error</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="87" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="87" bodyend="92"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1smtp__queue_1_1statistics_1a9b17d12dd89d853f1bb720f7f1d4b4ac" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::statistics</scope><name>attempts</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1statistics_1a325b99f247e948cf041b3efa068f24d9" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::statistics</scope><name>failures</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1statistics_1a3bc1af6fca2ad4548b6138312c615374" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::statistics</scope><name>last_error</name></member>
+      <member refid="structneforce_1_1smtp__queue_1_1statistics_1aff9d2b3dbc37c304f35daea78a696008" prot="public" virt="non-virtual"><scope>neforce::smtp_queue::statistics</scope><name>pending</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

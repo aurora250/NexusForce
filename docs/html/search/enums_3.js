@@ -1,12 +1,22 @@
 var searchData=
 [
-  ['daemon_5fstate_0',['daemon_state',['../classneforce_1_1daemon.html#a200a37191cdcfc3d52691b5cff27e98f',1,'neforce::daemon']]],
-  ['date_5fstyle_1',['date_style',['../classneforce_1_1locale.html#a8731a34e41103a3550f53b3d0d78a65b',1,'neforce::locale']]],
-  ['datetime_5ftype_2',['datetime_type',['../classneforce_1_1toml__datetime.html#ae97b44cc0f1bf4820b84f0e688ad7856',1,'neforce::toml_datetime']]],
-  ['db_5ftype_3',['db_type',['../group___database.html#ga7451fab9155dbad9bd8877f7761573f1',1,'neforce']]],
-  ['delete_5fpolicy_4',['delete_policy',['../classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715',1,'neforce::temp_file']]],
-  ['direction_5',['direction',['../structneforce_1_1tui_1_1style.html#a194151bb3049cfbbf7db04d1320395d2',1,'neforce::tui::style']]],
-  ['dns_5fclass_6',['dns_class',['../group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06',1,'neforce']]],
-  ['dns_5fopcode_7',['dns_opcode',['../group___d_n_s.html#gaf089145255700aa06c27bd9442ec6a7d',1,'neforce']]],
-  ['dns_5fresponse_8',['dns_response',['../group___d_n_s.html#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a',1,'neforce']]]
+  ['dane_5fstatus_0',['dane_status',['../group___s_m_t_p.html#ga27ff9bcf634e64a7568b7740272bfb39',1,'neforce']]],
+  ['data_5fconnection_5fmode_1',['data_connection_mode',['../ftp__constants_8hpp.html#a91a9fb0c1aa6708cc5916ea8d909ff42',1,'neforce']]],
+  ['data_5fprotection_2',['data_protection',['../ftp__constants_8hpp.html#aa7898b634bd8a16d2b8b7e03bcd56237',1,'neforce']]],
+  ['datetime_5ftype_3',['datetime_type',['../classneforce_1_1toml__datetime.html#ad30133053036f3dcb9223fa4f2b7e5c0',1,'neforce::toml_datetime']]],
+  ['db_5ftype_4',['db_type',['../group___database.html#ga7451fab9155dbad9bd8877f7761573f1',1,'neforce']]],
+  ['delete_5fpolicy_5',['delete_policy',['../classneforce_1_1temp__file.html#a8a079333c239b8aac120d5c7f40e2715',1,'neforce::temp_file']]],
+  ['delivery_5fstatus_6',['delivery_status',['../classneforce_1_1smtp__relay.html#a06a2f53ca31376eac1babe8c476f3bed',1,'neforce::smtp_relay']]],
+  ['destination_5funreachable_5fcode_7',['destination_unreachable_code',['../group___i_c_m_p.html#ga3db102bf17cc3134bcf4119f408025fe',1,'neforce']]],
+  ['diff_5fkind_8',['diff_kind',['../group___t_u_i.html#ga2beb8e02c902de9f2a2689f5902b1942',1,'neforce::tui']]],
+  ['digest_5falgorithm_9',['digest_algorithm',['../group___crypto.html#ga8e4b306144bfd587f403b23b1c83df7d',1,'neforce']]],
+  ['direction_10',['direction',['../structneforce_1_1tui_1_1style.html#a194151bb3049cfbbf7db04d1320395d2',1,'neforce::tui::style']]],
+  ['dkim_5fcanonicalization_11',['dkim_canonicalization',['../group___s_m_t_p.html#ga2a51913bf222578379b4adbce39a89fd',1,'neforce']]],
+  ['dkim_5fstatus_12',['dkim_status',['../group___s_m_t_p.html#ga8df3083f3ab3ceaa47cf3158ff227df1',1,'neforce']]],
+  ['dmarc_5falignment_5fmode_13',['dmarc_alignment_mode',['../group___s_m_t_p.html#ga35513e1a8c38b825c0aaa2a6e305c74e',1,'neforce']]],
+  ['dmarc_5fpolicy_14',['dmarc_policy',['../group___s_m_t_p.html#gaaef8dc7570cb70e53f8abbe774685d62',1,'neforce']]],
+  ['dns_5fclass_15',['dns_class',['../group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06',1,'neforce']]],
+  ['dns_5fopcode_16',['dns_opcode',['../group___d_n_s.html#gaf089145255700aa06c27bd9442ec6a7d',1,'neforce']]],
+  ['dns_5fresponse_17',['dns_response',['../group___d_n_s.html#ga0b9f4bdc924a9cc1e31f3eef0ff95b8a',1,'neforce']]],
+  ['dns_5fsection_18',['dns_section',['../group___d_n_s.html#ga123c237a2a6ad8b5c5a077ef761bb86a',1,'neforce']]]
 ];

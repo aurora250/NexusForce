@@ -136,6 +136,12 @@ bool tcp_socket::connect(const ip_address& endpoint, const milliseconds timeout,
     return true;
 }
 
+void tcp_socket::reset_close() noexcept {
+    ::linger option{1, 0};
+    ::setsockopt(fd_, SOL_SOCKET, SO_LINGER, reinterpret_cast<const char*>(&option), sizeof(option));
+    close();
+}
+
 ssize_t tcp_socket::send(const memory_view<const char> data, const int flags) {
     if (!is_open()) {
         NEFORCE_THROW_EXCEPTION(value_exception("Socket is not open"));

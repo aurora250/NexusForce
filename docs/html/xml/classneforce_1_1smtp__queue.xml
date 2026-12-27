@@ -1,0 +1,1012 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1smtp__queue" kind="class" language="C++" prot="public">
+    <compoundname>neforce::smtp_queue</compoundname>
+    <includes refid="smtp__queue_8hpp" local="no">smtp_queue.hpp</includes>
+    <innerclass refid="structneforce_1_1smtp__queue_1_1config" prot="public">neforce::smtp_queue::config</innerclass>
+    <innerclass refid="structneforce_1_1smtp__queue_1_1entry" prot="public">neforce::smtp_queue::entry</innerclass>
+    <innerclass refid="structneforce_1_1smtp__queue_1_1damage" prot="public">neforce::smtp_queue::damage</innerclass>
+    <innerclass refid="structneforce_1_1smtp__queue_1_1statistics" prot="public">neforce::smtp_queue::statistics</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1smtp__queue_1adf5000251b53f767427cecbca4a74db4" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1smtp__queue_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::smtp_queue::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::smtp_queue::config_</qualifiedname>
+        <briefdescription>
+<para>队列配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="95" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="95" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__queue_1abd70600cbc0509ad2b80b170a88527ab" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::smtp_queue::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::smtp_queue::mutex_</qualifiedname>
+        <briefdescription>
+<para>串行化本进程内的 spool 访问 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="96" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a31f84af6433476849a14cebb0d7a4fa0" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1path" kindref="compound">path</ref></type>
+        <definition>path neforce::smtp_queue::entry_path</definition>
+        <argsstring>(const string &amp;id) const</argsstring>
+        <name>entry_path</name>
+        <qualifiedname>neforce::smtp_queue::entry_path</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="98" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1acde5e04ec9c3b815bc5eed498c1f0ca7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_queue::ensure_directory</definition>
+        <argsstring>() const</argsstring>
+        <name>ensure_directory</name>
+        <qualifiedname>neforce::smtp_queue::ensure_directory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a90f255f42e13481f196e4b94bc0b59d8" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::enqueue_entry</definition>
+        <argsstring>(entry value)</argsstring>
+        <name>enqueue_entry</name>
+        <qualifiedname>neforce::smtp_queue::enqueue_entry</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">entry</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="100" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a143d228ec5907aa4c42039af10463567" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_queue::smtp_queue</definition>
+        <argsstring>()</argsstring>
+        <name>smtp_queue</name>
+        <qualifiedname>neforce::smtp_queue::smtp_queue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="103" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1ad47de4cfb789e2bc7c8cfe7c90eee62f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_queue::smtp_queue</definition>
+        <argsstring>(const smtp_queue &amp;)=delete</argsstring>
+        <name>smtp_queue</name>
+        <qualifiedname>neforce::smtp_queue::smtp_queue</qualifiedname>
+        <param>
+          <type>const smtp_queue &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="105" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a8e1c79b363bda2623d44d6b6d5a0f86f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>smtp_queue &amp;</type>
+        <definition>smtp_queue &amp; neforce::smtp_queue::operator=</definition>
+        <argsstring>(const smtp_queue &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::smtp_queue::operator=</qualifiedname>
+        <param>
+          <type>const smtp_queue &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="106" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1aa8a9f04f8b12793b83a96a57a0668d73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_queue::smtp_queue</definition>
+        <argsstring>(smtp_queue &amp;&amp;)=delete</argsstring>
+        <name>smtp_queue</name>
+        <qualifiedname>neforce::smtp_queue::smtp_queue</qualifiedname>
+        <param>
+          <type>smtp_queue &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="107" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1abad1521ab2340a749bdf8dfdd300bf8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>smtp_queue &amp;</type>
+        <definition>smtp_queue &amp; neforce::smtp_queue::operator=</definition>
+        <argsstring>(smtp_queue &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::smtp_queue::operator=</qualifiedname>
+        <param>
+          <type>smtp_queue &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="108" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a6a361ce67a6e877dbc4f36fadedf139e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_queue::smtp_queue</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>smtp_queue</name>
+        <qualifiedname>neforce::smtp_queue::smtp_queue</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1smtp__queue_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>队列配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="116" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a331a2fcd2732095b2a4ae58219b37f15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_queue::set_config</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>set_config</name>
+        <qualifiedname>neforce::smtp_queue::set_config</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1smtp__queue_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>设置队列配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="124" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1ad225f0d55cf1b5e827ffede7ecf9fef5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1smtp__queue_1_1config" kindref="compound">config</ref> &amp;</type>
+        <definition>const config &amp; neforce::smtp_queue::get_config</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_config</name>
+        <qualifiedname>neforce::smtp_queue::get_config</qualifiedname>
+        <briefdescription>
+<para>获取当前配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>配置常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="130" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a31e7b67bf5ee600736003b7b99d0007b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::enqueue</definition>
+        <argsstring>(const smtp_message &amp;message, const string &amp;next_hop=&quot;&quot;, const string &amp;id=&quot;&quot;)</argsstring>
+        <name>enqueue</name>
+        <qualifiedname>neforce::smtp_queue::enqueue</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>next_hop</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+<para>将邮件写入队列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待投递邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>next_hop</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计划投递的下一跳主机，空表示由中继重新路由 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指定条目 id，空表示自动生成 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>实际使用的条目 id </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法、邮件为空或序列化后超过 <computeroutput>max_message_size</computeroutput> 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>spool 文件写入或重命名失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="141" column="12"/>
+        <references refid="classneforce_1_1smtp__queue_1a31e7b67bf5ee600736003b7b99d0007b">enqueue</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1a31e7b67bf5ee600736003b7b99d0007b">enqueue</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a8bdcd483877d2bba3ee897c83de0d50d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::smtp_queue::enqueue_bounce</definition>
+        <argsstring>(const smtp_message &amp;original, const string &amp;reason, int status=0)</argsstring>
+        <name>enqueue_bounce</name>
+        <qualifiedname>neforce::smtp_queue::enqueue_bounce</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>original</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>reason</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>status</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>将投递失败邮件转换为退信并写入队列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>original</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reason</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>诊断信息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SMTP 诊断码，0 表示未知 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>退信条目 id，原始发件人为空时返回空 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列化后超过 <computeroutput>max_message_size</computeroutput> 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>spool 文件写入或重命名失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="152" column="12"/>
+        <references refid="classneforce_1_1smtp__queue_1a8bdcd483877d2bba3ee897c83de0d50d">enqueue_bounce</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1a8bdcd483877d2bba3ee897c83de0d50d">enqueue_bounce</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1aa9f4506e583c42fde385ccdddad2b183" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">entry</ref> &gt;</type>
+        <definition>vector&lt; entry &gt; neforce::smtp_queue::due</definition>
+        <argsstring>(system_clock::time_point now, size_t limit=0)</argsstring>
+        <name>due</name>
+        <qualifiedname>neforce::smtp_queue::due</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>now</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>limit</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>查询在指定时刻到期的队列条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参考时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>limit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大返回数量，0 表示不限 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>按 <computeroutput>next_retry</computeroutput> 升序排列的到期条目 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="162" column="13"/>
+        <references refid="classneforce_1_1smtp__queue_1aa9f4506e583c42fde385ccdddad2b183">due</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1aa9f4506e583c42fde385ccdddad2b183">due</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1ab09f2e9ada95f263f7205aaf813d2b26" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">entry</ref> &gt;</type>
+        <definition>vector&lt; entry &gt; neforce::smtp_queue::list</definition>
+        <argsstring>(vector&lt; damage &gt; *damaged=nullptr)</argsstring>
+        <name>list</name>
+        <qualifiedname>neforce::smtp_queue::list</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1smtp__queue_1_1damage" kindref="compound">damage</ref> &gt; *</type>
+          <declname>damaged</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>列出所有未删除的队列条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>damaged</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选输出；不为空时写入本次扫描跳过的损坏文件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>按入队时间升序排列的条目 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>已用尽 <computeroutput>max_attempts</computeroutput> 的条目仍会被列出 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="172" column="13"/>
+        <references refid="classneforce_1_1smtp__queue_1ab09f2e9ada95f263f7205aaf813d2b26">list</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1ab09f2e9ada95f263f7205aaf813d2b26">list</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1adfea3285ecb623ba313cae09ac9e9d03" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_queue::size</definition>
+        <argsstring>()</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::smtp_queue::size</qualifiedname>
+        <briefdescription>
+<para>获取队列条目数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>有效条目数量 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>损坏文件不计数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="181" column="13"/>
+        <references refid="classneforce_1_1smtp__queue_1adfea3285ecb623ba313cae09ac9e9d03">size</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1adfea3285ecb623ba313cae09ac9e9d03">size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a21ca99e2b01e484a74b126cdfa6eea21" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1smtp__queue_1_1statistics" kindref="compound">statistics</ref></type>
+        <definition>statistics neforce::smtp_queue::stats</definition>
+        <argsstring>()</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::smtp_queue::stats</qualifiedname>
+        <briefdescription>
+<para>获取队列统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>待投递数量、累计尝试、失败条目数与最近错误 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="189" column="17"/>
+        <references refid="classneforce_1_1smtp__queue_1a21ca99e2b01e484a74b126cdfa6eea21">stats</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1a21ca99e2b01e484a74b126cdfa6eea21">stats</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a421f407e53c5d929a41e955f0a57f3c6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">entry</ref> &gt;</type>
+        <definition>optional&lt; entry &gt; neforce::smtp_queue::load</definition>
+        <argsstring>(const string &amp;id)</argsstring>
+        <name>load</name>
+        <qualifiedname>neforce::smtp_queue::load</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>按 id 读取条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条目 id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>找到且解析成功时返回条目，否则返回空 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法或目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="198" column="15"/>
+        <references refid="classneforce_1_1smtp__queue_1a421f407e53c5d929a41e955f0a57f3c6">load</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1a421f407e53c5d929a41e955f0a57f3c6">load</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1ad3c3879e915d9aa00bccc55fef369d9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_queue::remove</definition>
+        <argsstring>(const string &amp;id)</argsstring>
+        <name>remove</name>
+        <qualifiedname>neforce::smtp_queue::remove</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>按 id 删除条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条目 id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>删除成功返回 true；条目不存在返回 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法或目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="207" column="10"/>
+        <references refid="classneforce_1_1smtp__queue_1ad3c3879e915d9aa00bccc55fef369d9c">remove</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1ad3c3879e915d9aa00bccc55fef369d9c">remove</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1adb993c4c57c40e1735a0e2a94a4a09a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_queue::mark_attempt</definition>
+        <argsstring>(const string &amp;id, const string &amp;error, system_clock::time_point next_retry)</argsstring>
+        <name>mark_attempt</name>
+        <qualifiedname>neforce::smtp_queue::mark_attempt</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>next_retry</declname>
+        </param>
+        <briefdescription>
+<para>记录一次投递尝试 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条目 id </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次失败原因 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>next_retry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>下次可重试时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>条目存在且更新成功返回 true </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法或目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建或重写失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="218" column="10"/>
+        <references refid="classneforce_1_1smtp__queue_1adb993c4c57c40e1735a0e2a94a4a09a7">mark_attempt</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1adb993c4c57c40e1735a0e2a94a4a09a7">mark_attempt</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1aedf2850b14be1c5477dad057d4961d5e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_queue::claim</definition>
+        <argsstring>(const string &amp;id, milliseconds lease, system_clock::time_point now=system_clock::now())</argsstring>
+        <name>claim</name>
+        <qualifiedname>neforce::smtp_queue::claim</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>lease</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>now</declname>
+          <defval><ref refid="structneforce_1_1system__clock_1a6ec41371ab7c4b29358f7fbb43431d09" kindref="member">system_clock::now</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>获取条目的投递租约 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条目 id </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lease</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>租约时长，必须为正 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参考时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功获取租约返回 true，条目不存在或租约仍被其他调用方持有返回 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法、租约时长非正或目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="229" column="10"/>
+        <references refid="classneforce_1_1smtp__queue_1aedf2850b14be1c5477dad057d4961d5e">claim</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1aedf2850b14be1c5477dad057d4961d5e">claim</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1af94eb2fe3518f63e40b44cf4a395e1b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_queue::release</definition>
+        <argsstring>(const string &amp;id)</argsstring>
+        <name>release</name>
+        <qualifiedname>neforce::smtp_queue::release</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>释放条目的投递租约 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>条目 id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功释放尚未过期的租约返回 true </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="237" column="10"/>
+        <references refid="classneforce_1_1smtp__queue_1af94eb2fe3518f63e40b44cf4a395e1b7">release</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1af94eb2fe3518f63e40b44cf4a395e1b7">release</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__queue_1a268d0a01a3de0bdae18e25fb0a3c6f7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_queue::update</definition>
+        <argsstring>(const entry &amp;value)</argsstring>
+        <name>update</name>
+        <qualifiedname>neforce::smtp_queue::update</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">entry</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>原子重写条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>完整条目，<computeroutput>id</computeroutput> 必须有效 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入成功返回 true </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>id 非法或目录配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1file__exception" kindref="compound">file_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录无法创建或重写失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="246" column="10"/>
+        <references refid="classneforce_1_1smtp__queue_1a268d0a01a3de0bdae18e25fb0a3c6f7e">update</references>
+        <referencedby refid="classneforce_1_1smtp__queue_1a268d0a01a3de0bdae18e25fb0a3c6f7e">update</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>SMTP 投递队列 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>消息以 <computeroutput>&amp;lt;id&amp;gt;.msg</computeroutput> 文件保存在配置的目录中，文件内容为可逆的头部元数据加原始邮件正文。 队列提供入队、枚举、读取、删除以及记录投递尝试等操作。</para>
+<para><simplesect kind="note"><para>同一进程内请复用同一个实例 </para>
+</simplesect>
+<simplesect kind="warning"><para>队列不是事务性的 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" line="46" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_queue.hpp" bodystart="46" bodyend="247"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1smtp__queue_1aedf2850b14be1c5477dad057d4961d5e" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>claim</name></member>
+      <member refid="classneforce_1_1smtp__queue_1adf5000251b53f767427cecbca4a74db4" prot="private" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>config_</name></member>
+      <member refid="classneforce_1_1smtp__queue_1aa9f4506e583c42fde385ccdddad2b183" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>due</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a31e7b67bf5ee600736003b7b99d0007b" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>enqueue</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a8bdcd483877d2bba3ee897c83de0d50d" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>enqueue_bounce</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a90f255f42e13481f196e4b94bc0b59d8" prot="private" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>enqueue_entry</name></member>
+      <member refid="classneforce_1_1smtp__queue_1acde5e04ec9c3b815bc5eed498c1f0ca7" prot="private" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>ensure_directory</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a31f84af6433476849a14cebb0d7a4fa0" prot="private" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>entry_path</name></member>
+      <member refid="classneforce_1_1smtp__queue_1ad225f0d55cf1b5e827ffede7ecf9fef5" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>get_config</name></member>
+      <member refid="classneforce_1_1smtp__queue_1ab09f2e9ada95f263f7205aaf813d2b26" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>list</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a421f407e53c5d929a41e955f0a57f3c6" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>load</name></member>
+      <member refid="classneforce_1_1smtp__queue_1adb993c4c57c40e1735a0e2a94a4a09a7" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>mark_attempt</name></member>
+      <member refid="classneforce_1_1smtp__queue_1abd70600cbc0509ad2b80b170a88527ab" prot="private" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a8e1c79b363bda2623d44d6b6d5a0f86f" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1smtp__queue_1abad1521ab2340a749bdf8dfdd300bf8e" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1smtp__queue_1af94eb2fe3518f63e40b44cf4a395e1b7" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>release</name></member>
+      <member refid="classneforce_1_1smtp__queue_1ad3c3879e915d9aa00bccc55fef369d9c" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>remove</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a331a2fcd2732095b2a4ae58219b37f15" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>set_config</name></member>
+      <member refid="classneforce_1_1smtp__queue_1adfea3285ecb623ba313cae09ac9e9d03" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>size</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a143d228ec5907aa4c42039af10463567" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>smtp_queue</name></member>
+      <member refid="classneforce_1_1smtp__queue_1ad47de4cfb789e2bc7c8cfe7c90eee62f" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>smtp_queue</name></member>
+      <member refid="classneforce_1_1smtp__queue_1aa8a9f04f8b12793b83a96a57a0668d73" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>smtp_queue</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a6a361ce67a6e877dbc4f36fadedf139e" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>smtp_queue</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a21ca99e2b01e484a74b126cdfa6eea21" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>stats</name></member>
+      <member refid="classneforce_1_1smtp__queue_1a268d0a01a3de0bdae18e25fb0a3c6f7e" prot="public" virt="non-virtual"><scope>neforce::smtp_queue</scope><name>update</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

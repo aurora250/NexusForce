@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1async__byte__source" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::async_byte_source</compoundname>
+    <includes refid="byte__stream_8hpp" local="no">byte_stream.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1async__byte__source_1a2c87737f54e9bbbe8db63297ce64cedd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::async_byte_source::~async_byte_source</definition>
+        <argsstring>()=default</argsstring>
+        <name>~async_byte_source</name>
+        <qualifiedname>neforce::async_byte_source::~async_byte_source</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="157" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__byte__source_1a2c2132fddf0298ddee7ecdb8754e7895" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___i_o_error_1gae223f0ccfce79e9877893e847b85430a" kindref="member">io_result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>virtual task&lt; io_result&lt; size_t &gt; &gt; neforce::async_byte_source::async_read_some</definition>
+        <argsstring>(byte_view buffer, cancellation_slot slot={})=0</argsstring>
+        <name>async_read_some</name>
+        <qualifiedname>neforce::async_byte_source::async_read_some</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1ga2221fcc874b427ef59ef81278d2ee8e7" kindref="member">byte_view</ref></type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>异步读取一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数；0 表示 EOF </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="165" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>异步字节读取源 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" line="155" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/io/byte_stream.hpp" bodystart="155" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1async__byte__source_1a2c2132fddf0298ddee7ecdb8754e7895" prot="public" virt="pure-virtual"><scope>neforce::async_byte_source</scope><name>async_read_some</name></member>
+      <member refid="classneforce_1_1async__byte__source_1a2c87737f54e9bbbe8db63297ce64cedd" prot="public" virt="virtual"><scope>neforce::async_byte_source</scope><name>~async_byte_source</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

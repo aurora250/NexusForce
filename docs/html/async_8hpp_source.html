@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: async.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('async_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('async_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,11 +113,11 @@ $(function(){initNavTree('async_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">async.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="async_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_ASYNC_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_ASYNC_HPP__</span></div>
+<a href="async_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_FUTURE_ASYNC_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_FUTURE_ASYNC_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="packaged__task_8hpp.html">NeForce/core/async/packaged_task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="packaged__task_8hpp.html">NeForce/core/async/future/packaged_task.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="call__wrapper_8hpp.html">NeForce/core/functional/call_wrapper.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
@@ -104,17 +125,17 @@ $(function(){initNavTree('async_8hpp_source.html','',''); });
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Func, <span class="keyword">typename</span>... Args&gt;</div>
 <div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group___async.html#ga3b100cc284ba1351140d99912b389764">   43</a></span>NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1future.html">future</a>&lt;<a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt; <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(<a class="code hl_enumeration" href="group___async.html#ga5cb3a59f429bfc428307430ce64f8e5f">launch</a> policy, Func&amp;&amp; <a class="code hl_class" href="classneforce_1_1function.html">function</a>, Args&amp;&amp;... args) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="group___async.html#ga3b100cc284ba1351140d99912b389764">   43</a></span>NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1future.html">future</a>&lt;<a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt; <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(<a class="code hl_enumeration" href="group___async.html#ga5cb3a59f429bfc428307430ce64f8e5f">launch</a> policy, Func&amp;&amp; function, Args&amp;&amp;... args) {</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">using </span>Wrapper = <a class="code hl_struct" href="structneforce_1_1call__wrapper.html">call_wrapper</a>&lt;Func, Args...&gt;;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">using </span>AsyncState = inner::__future_base::async_state_impl&lt;Wrapper, <a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt;;</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">using </span>DeferredState = inner::__future_base::deferred_state&lt;Wrapper, <a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt;;</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;inner::__future_base::state_base&gt;</a> state;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">if</span> ((policy &amp; <a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a>) == <a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a>) {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        state = _NEFORCE <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;AsyncState&gt;</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_class" href="classneforce_1_1function.html">function</a>), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        state = _NEFORCE <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;AsyncState&gt;</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(function), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (!state) {</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        state = _NEFORCE <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;DeferredState&gt;</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_class" href="classneforce_1_1function.html">function</a>), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        state = _NEFORCE <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;DeferredState&gt;</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(function), _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_class" href="classneforce_1_1future.html">future</a>&lt;<a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt;(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(state));</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
@@ -122,8 +143,8 @@ $(function(){initNavTree('async_8hpp_source.html','',''); });
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Func, <span class="keyword">typename</span>... Args&gt;</div>
 <div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="group___async.html#ga1e0319f6a6950bfda67d4a1eb2e31ebb">   70</a></span>NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1future.html">future</a>&lt;<a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt; <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(Func&amp;&amp; <a class="code hl_class" href="classneforce_1_1function.html">function</a>, Args&amp;&amp;... args) {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(<a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a> | <a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">launch::deferred</a>, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(<a class="code hl_class" href="classneforce_1_1function.html">function</a>),</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="group___async.html#ga1e0319f6a6950bfda67d4a1eb2e31ebb">   70</a></span>NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1future.html">future</a>&lt;<a class="code hl_typedef" href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">async_result_t</a>&lt;Func, Args...&gt;&gt; <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(Func&amp;&amp; function, Args&amp;&amp;... args) {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___async.html#ga3b100cc284ba1351140d99912b389764">async</a>(<a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">launch::async</a> | <a class="code hl_enumvalue" href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">launch::deferred</a>, _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Func&gt;</a>(function),</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                          _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...);</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
 </div>
@@ -131,19 +152,18 @@ $(function(){initNavTree('async_8hpp_source.html','',''); });
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> <span class="comment">// AsyncComponents</span></div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_ASYNC_HPP__</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_FUTURE_ASYNC_HPP__</span></div>
 <div class="ttc" id="acall__wrapper_8hpp_html"><div class="ttname"><a href="call__wrapper_8hpp.html">call_wrapper.hpp</a></div><div class="ttdoc">延迟调用包装</div></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1future_html"><div class="ttname"><a href="classneforce_1_1future.html">neforce::future</a></div><div class="ttdoc">独占future类模板</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00856">future.hpp:856</a></div></div>
+<div class="ttc" id="aclassneforce_1_1future_html"><div class="ttname"><a href="classneforce_1_1future.html">neforce::future</a></div><div class="ttdoc">独占future类模板</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01010">future.hpp:1010</a></div></div>
 <div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
 <div class="ttc" id="agroup___async_html_ga3b100cc284ba1351140d99912b389764"><div class="ttname"><a href="group___async.html#ga3b100cc284ba1351140d99912b389764">neforce::async</a></div><div class="ttdeci">future&lt; async_result_t&lt; Func, Args... &gt; &gt; async(launch policy, Func &amp;&amp;function, Args &amp;&amp;... args)</div><div class="ttdoc">异步执行函数（指定策略）</div><div class="ttdef"><b>定义</b> <a href="#l00043">async.hpp:43</a></div></div>
-<div class="ttc" id="agroup___async_html_ga5cb3a59f429bfc428307430ce64f8e5f"><div class="ttname"><a href="group___async.html#ga5cb3a59f429bfc428307430ce64f8e5f">neforce::launch</a></div><div class="ttdeci">launch</div><div class="ttdoc">异步启动策略枚举</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00105">future.hpp:105</a></div></div>
-<div class="ttc" id="agroup___async_html_gac8262c6cb66019c2802377e25ab562ab"><div class="ttname"><a href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a></div><div class="ttdeci">invoke_result_t&lt; decay_t&lt; Func &gt;, decay_t&lt; Args &gt;... &gt; async_result_t</div><div class="ttdoc">异步调用结果类型推导</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00133">future.hpp:133</a></div></div>
-<div class="ttc" id="agroup___async_html_gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5"><div class="ttname"><a href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">neforce::launch::async</a></div><div class="ttdeci">@ async</div><div class="ttdoc">异步执行，在新线程中运行</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00106">future.hpp:106</a></div></div>
-<div class="ttc" id="agroup___async_html_gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86"><div class="ttname"><a href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">neforce::launch::deferred</a></div><div class="ttdeci">@ deferred</div><div class="ttdoc">延迟执行，在获取结果时运行</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00107">future.hpp:107</a></div></div>
+<div class="ttc" id="agroup___async_html_ga5cb3a59f429bfc428307430ce64f8e5f"><div class="ttname"><a href="group___async.html#ga5cb3a59f429bfc428307430ce64f8e5f">neforce::launch</a></div><div class="ttdeci">launch</div><div class="ttdoc">异步启动策略枚举</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00095">future.hpp:95</a></div></div>
+<div class="ttc" id="agroup___async_html_gac8262c6cb66019c2802377e25ab562ab"><div class="ttname"><a href="group___async.html#gac8262c6cb66019c2802377e25ab562ab">neforce::async_result_t</a></div><div class="ttdeci">invoke_result_t&lt; decay_t&lt; Func &gt;, decay_t&lt; Args &gt;... &gt; async_result_t</div><div class="ttdoc">异步调用结果类型推导</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00123">future.hpp:123</a></div></div>
+<div class="ttc" id="agroup___async_html_gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5"><div class="ttname"><a href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa0df93e34273b367bb63bad28c94c78d5">neforce::launch::async</a></div><div class="ttdeci">@ async</div><div class="ttdoc">异步执行，在新线程中运行</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00096">future.hpp:96</a></div></div>
+<div class="ttc" id="agroup___async_html_gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86"><div class="ttname"><a href="group___async.html#gga5cb3a59f429bfc428307430ce64f8e5fa43fff3df3fc0b3417c86dc3040fb2d86">neforce::launch::deferred</a></div><div class="ttdeci">@ deferred</div><div class="ttdoc">延迟执行，在获取结果时运行</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l00097">future.hpp:97</a></div></div>
 <div class="ttc" id="agroup___shared_pointer_html_gacdaa04ead5936b6c9e0f024297dcf54f"><div class="ttname"><a href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">neforce::make_shared</a></div><div class="ttdeci">enable_if_t&lt;!is_unbounded_array_v&lt; T &gt; &amp;&amp;is_constructible_v&lt; T, Args... &gt;, shared_ptr&lt; T &gt; &gt; make_shared(Args &amp;&amp;... args)</div><div class="ttdoc">融合分配创建共享指针</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00849">shared_ptr.hpp:849</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="apackaged__task_8hpp_html"><div class="ttname"><a href="packaged__task_8hpp.html">packaged_task.hpp</a></div><div class="ttdoc">NeForce 异步任务包装器</div></div>
 <div class="ttc" id="astructneforce_1_1call__wrapper_html"><div class="ttname"><a href="structneforce_1_1call__wrapper.html">neforce::call_wrapper</a></div><div class="ttdoc">延迟调用包装器</div><div class="ttdef"><b>定义</b> <a href="call__wrapper_8hpp_source.html#l00029">call_wrapper.hpp:29</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
@@ -152,8 +172,8 @@ $(function(){initNavTree('async_8hpp_source.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="async_8hpp.html">async.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>future</b></li><li class="navelem"><a href="async_8hpp.html">async.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

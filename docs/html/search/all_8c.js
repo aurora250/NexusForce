@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['架构检测_0',['架构检测',['../group___architecture_detection.html',1,'']]]
+  ['最优参数推导_0',['最优参数推导',['../group___bloom_filter.html#optimal_parameters',1,'']]]
 ];

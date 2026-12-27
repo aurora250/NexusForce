@@ -1,0 +1,414 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ranges::chunk_iterator&lt; BaseIter, Sentinel &gt; 模板类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ranges_1_1chunk__iterator.html','','classneforce_1_1ranges_1_1chunk__iterator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ranges::chunk_iterator&lt; BaseIter, Sentinel &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___range_views.html">范围视图</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>分块视图的迭代器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a544822e589cbc26d6c841bf4e53b34ac" id="r_a544822e589cbc26d6c841bf4e53b34ac"><td class="memItemLeft"><a id="a544822e589cbc26d6c841bf4e53b34ac" name="a544822e589cbc26d6c841bf4e53b34ac"></a>
+using&#160;</td><td class="memItemRight"><b>iterator_category</b></td></tr>
+<tr class="memdesc:a544822e589cbc26d6c841bf4e53b34ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类别 <br /></td></tr>
+<tr class="memitem:ab774b6d693a0335851b6d0afecb541c8" id="r_ab774b6d693a0335851b6d0afecb541c8"><td class="memItemLeft"><a id="ab774b6d693a0335851b6d0afecb541c8" name="ab774b6d693a0335851b6d0afecb541c8"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b></td></tr>
+<tr class="memdesc:ab774b6d693a0335851b6d0afecb541c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素类型 <br /></td></tr>
+<tr class="memitem:a77af0675fd86ec4b1e0efc8292198be2" id="r_a77af0675fd86ec4b1e0efc8292198be2"><td class="memItemLeft"><a id="a77af0675fd86ec4b1e0efc8292198be2" name="a77af0675fd86ec4b1e0efc8292198be2"></a>
+using&#160;</td><td class="memItemRight"><b>difference_type</b></td></tr>
+<tr class="memdesc:a77af0675fd86ec4b1e0efc8292198be2"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器距离类型 <br /></td></tr>
+<tr class="memitem:a3ce07a6329d3ac53047cfc5579f051ae" id="r_a3ce07a6329d3ac53047cfc5579f051ae"><td class="memItemLeft"><a id="a3ce07a6329d3ac53047cfc5579f051ae" name="a3ce07a6329d3ac53047cfc5579f051ae"></a>
+using&#160;</td><td class="memItemRight"><b>pointer</b></td></tr>
+<tr class="memdesc:a3ce07a6329d3ac53047cfc5579f051ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素指针类型 <br /></td></tr>
+<tr class="memitem:a398be0aeac8e5ec411bbaa305c7e3cd7" id="r_a398be0aeac8e5ec411bbaa305c7e3cd7"><td class="memItemLeft"><a id="a398be0aeac8e5ec411bbaa305c7e3cd7" name="a398be0aeac8e5ec411bbaa305c7e3cd7"></a>
+using&#160;</td><td class="memItemRight"><b>reference</b></td></tr>
+<tr class="memdesc:a398be0aeac8e5ec411bbaa305c7e3cd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">元素引用类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a880f75c0aee8a745ad023e4d9b2c423e" id="r_a880f75c0aee8a745ad023e4d9b2c423e"><td class="memItemLeft"><a id="a880f75c0aee8a745ad023e4d9b2c423e" name="a880f75c0aee8a745ad023e4d9b2c423e"></a>
+constexpr&#160;</td><td class="memItemRight"><b>chunk_iterator</b> ()=default</td></tr>
+<tr class="memdesc:a880f75c0aee8a745ad023e4d9b2c423e"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a682f481b9d5f37a8a74883db0bbdeb0a" id="r_a682f481b9d5f37a8a74883db0bbdeb0a"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a682f481b9d5f37a8a74883db0bbdeb0a">chunk_iterator</a> (BaseIter current, Sentinel end, <a class="el" href="#a77af0675fd86ec4b1e0efc8292198be2">difference_type</a> chunk)</td></tr>
+<tr class="memdesc:a682f481b9d5f37a8a74883db0bbdeb0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造分块迭代器  <br /></td></tr>
+<tr class="memitem:abcf27a633a3dcb18ff1885d6a71b90b4" id="r_abcf27a633a3dcb18ff1885d6a71b90b4"><td class="memItemLeft">constexpr <a class="el" href="#a398be0aeac8e5ec411bbaa305c7e3cd7">reference</a>&#160;</td><td class="memItemRight"><a class="el" href="#abcf27a633a3dcb18ff1885d6a71b90b4">operator*</a> () const</td></tr>
+<tr class="memdesc:abcf27a633a3dcb18ff1885d6a71b90b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">解引用迭代器，得到当前块  <br /></td></tr>
+<tr class="memitem:acc3bcf54c4c1fe0d9fc6f5c0cb1195ee" id="r_acc3bcf54c4c1fe0d9fc6f5c0cb1195ee"><td class="memItemLeft">constexpr <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acc3bcf54c4c1fe0d9fc6f5c0cb1195ee">operator++</a> ()</td></tr>
+<tr class="memdesc:acc3bcf54c4c1fe0d9fc6f5c0cb1195ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">前置递增，整体前进一块  <br /></td></tr>
+<tr class="memitem:a8c65e201caebf38949d4c4cee83465d4" id="r_a8c65e201caebf38949d4c4cee83465d4"><td class="memItemLeft">constexpr <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8c65e201caebf38949d4c4cee83465d4">operator++</a> (int)</td></tr>
+<tr class="memdesc:a8c65e201caebf38949d4c4cee83465d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">后置递增  <br /></td></tr>
+<tr class="memitem:ad02eccc1cd5799f19cf9a2b92a9e39cf" id="r_ad02eccc1cd5799f19cf9a2b92a9e39cf"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#ad02eccc1cd5799f19cf9a2b92a9e39cf">operator==</a> (const <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a> &amp;other) const</td></tr>
+<tr class="memdesc:ad02eccc1cd5799f19cf9a2b92a9e39cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较，只比较当前块起始迭代器  <br /></td></tr>
+<tr class="memitem:a6bfacd29851ae0debefae828c47c44d9" id="r_a6bfacd29851ae0debefae828c47c44d9"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a6bfacd29851ae0debefae828c47c44d9">operator!=</a> (const <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a> &amp;other) const</td></tr>
+<tr class="memdesc:a6bfacd29851ae0debefae828c47c44d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt;<br />
+class neforce::ranges::chunk_iterator&lt; BaseIter, Sentinel &gt;</div><p>分块视图的迭代器 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">BaseIter</td><td>底层迭代器类型 </td></tr>
+    <tr><td class="paramname">Sentinel</td><td>底层哨兵类型</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>每次解引用返回一个长度不超过 chunk 的子范围，递增时整体前进 chunk </p>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00029">29</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a682f481b9d5f37a8a74883db0bbdeb0a" name="a682f481b9d5f37a8a74883db0bbdeb0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a682f481b9d5f37a8a74883db0bbdeb0a">&#9670;&#160;</a></span>chunk_iterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::chunk_iterator </td>
+          <td>(</td>
+          <td class="paramtype">BaseIter</td>          <td class="paramname"><span class="paramname"><em>current</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Sentinel</td>          <td class="paramname"><span class="paramname"><em>end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a77af0675fd86ec4b1e0efc8292198be2">difference_type</a></td>          <td class="paramname"><span class="paramname"><em>chunk</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造分块迭代器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">current</td><td>当前块起始迭代器 </td></tr>
+    <tr><td class="paramname">end</td><td>底层哨兵 </td></tr>
+    <tr><td class="paramname">chunk</td><td>每块的目标长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00048">48</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a6bfacd29851ae0debefae828c47c44d9" name="a6bfacd29851ae0debefae828c47c44d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bfacd29851ae0debefae828c47c44d9">&#9670;&#160;</a></span>operator!=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a>&lt; BaseIter, Sentinel &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>不等比较 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>另一个迭代器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>是否不相等 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00096">96</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abcf27a633a3dcb18ff1885d6a71b90b4" name="abcf27a633a3dcb18ff1885d6a71b90b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcf27a633a3dcb18ff1885d6a71b90b4">&#9670;&#160;</a></span>operator*()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a398be0aeac8e5ec411bbaa305c7e3cd7">reference</a> <a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::operator* </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解引用迭代器，得到当前块 </p>
+<dl class="section return"><dt>返回</dt><dd>当前块 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00060">60</a> 行定义.</p>
+
+</div>
+</div>
+<a id="acc3bcf54c4c1fe0d9fc6f5c0cb1195ee" name="acc3bcf54c4c1fe0d9fc6f5c0cb1195ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc3bcf54c4c1fe0d9fc6f5c0cb1195ee">&#9670;&#160;</a></span>operator++() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a> &amp; <a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>前置递增，整体前进一块 </p>
+<dl class="section return"><dt>返回</dt><dd>递增后的迭代器引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00066">66</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8c65e201caebf38949d4c4cee83465d4" name="a8c65e201caebf38949d4c4cee83465d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c65e201caebf38949d4c4cee83465d4">&#9670;&#160;</a></span>operator++() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a> <a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>后置递增 </p>
+<dl class="section return"><dt>返回</dt><dd>递增前的迭代器副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00076">76</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad02eccc1cd5799f19cf9a2b92a9e39cf" name="ad02eccc1cd5799f19cf9a2b92a9e39cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad02eccc1cd5799f19cf9a2b92a9e39cf">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;forward_iterator BaseIter, sentinel_for&lt; BaseIter &gt; Sentinel&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1ranges_1_1chunk__iterator.html">neforce::ranges::chunk_iterator</a>&lt; BaseIter, Sentinel &gt;::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a880f75c0aee8a745ad023e4d9b2c423e">chunk_iterator</a>&lt; BaseIter, Sentinel &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>相等比较，只比较当前块起始迭代器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>另一个迭代器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>是否相等 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a> 第 <a class="el" href="chunk__view_8hpp_source.html#l00087">87</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="chunk__view_8hpp_source.html">chunk_view.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="classneforce_1_1ranges_1_1chunk__iterator.html">chunk_iterator</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

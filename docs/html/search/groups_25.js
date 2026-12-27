@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['函数包装器_0',['函数包装器',['../group___function_wrapper.html',1,'']]]
+  ['全局分配器_0',['全局分配器',['../group___global_allocator.html',1,'']]]
 ];

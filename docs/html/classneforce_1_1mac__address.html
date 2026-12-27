@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::mac_address类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1mac__address.html','','classneforce_1_1mac__address-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1mac__address.html','','classneforce_1_1mac__address-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -105,17 +126,18 @@ $(function(){initNavTree('classneforce_1_1mac__address.html','','classneforce_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
-<tr class="memitem:aafb31d4331dd5294762a2da503d8e167" id="r_aafb31d4331dd5294762a2da503d8e167"><td class="memItemLeft"><a id="aafb31d4331dd5294762a2da503d8e167" name="aafb31d4331dd5294762a2da503d8e167"></a>
-using&#160;</td><td class="memItemRight"><b>bytes_type</b> = <a class="el" href="classneforce_1_1array.html">array</a>&lt;<a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a>, <a class="el" href="#a4b08f8d1bc5e94d8c8e901ebc855dfc6">MAC_LEN</a>&gt;</td></tr>
-<tr class="memdesc:aafb31d4331dd5294762a2da503d8e167"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC地址字节数组类型 <br /></td></tr>
+<tr class="memitem:aa7ddb2f41b08884ac2a9e7d4462a2b98" id="r_aa7ddb2f41b08884ac2a9e7d4462a2b98"><td class="memItemLeft"><a id="aa7ddb2f41b08884ac2a9e7d4462a2b98" name="aa7ddb2f41b08884ac2a9e7d4462a2b98"></a>
+using&#160;</td><td class="memItemRight"><b>bytes_type</b></td></tr>
+<tr class="memdesc:aa7ddb2f41b08884ac2a9e7d4462a2b98"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC 地址字节数组类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ac18b242fb828b25c42b3120f7bc2a876" id="r_ac18b242fb828b25c42b3120f7bc2a876"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address</a> () noexcept=default</td></tr>
-<tr class="memdesc:ac18b242fb828b25c42b3120f7bc2a876"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
-<tr class="memitem:a160d586a1a6d59983b0460524366fd21" id="r_a160d586a1a6d59983b0460524366fd21"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a160d586a1a6d59983b0460524366fd21">mac_address</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *<a class="el" href="#a85f9e8dee1e189a1e4cf22e455702dc5">bytes</a>) noexcept</td></tr>
+<tr class="memitem:ac18b242fb828b25c42b3120f7bc2a876" id="r_ac18b242fb828b25c42b3120f7bc2a876"><td class="memItemLeft"><a id="ac18b242fb828b25c42b3120f7bc2a876" name="ac18b242fb828b25c42b3120f7bc2a876"></a>
+&#160;</td><td class="memItemRight"><b>mac_address</b> () noexcept=default</td></tr>
+<tr class="memdesc:ac18b242fb828b25c42b3120f7bc2a876"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a160d586a1a6d59983b0460524366fd21" id="r_a160d586a1a6d59983b0460524366fd21"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a160d586a1a6d59983b0460524366fd21">mac_address</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *bytes) noexcept</td></tr>
 <tr class="memdesc:a160d586a1a6d59983b0460524366fd21"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字节数组构造  <br /></td></tr>
-<tr class="memitem:a711d371322c45fbe9c90720a4864f6b9" id="r_a711d371322c45fbe9c90720a4864f6b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a711d371322c45fbe9c90720a4864f6b9">mac_address</a> (const <a class="el" href="#aafb31d4331dd5294762a2da503d8e167">bytes_type</a> &amp;<a class="el" href="#a85f9e8dee1e189a1e4cf22e455702dc5">bytes</a>) noexcept</td></tr>
+<tr class="memitem:a711d371322c45fbe9c90720a4864f6b9" id="r_a711d371322c45fbe9c90720a4864f6b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a711d371322c45fbe9c90720a4864f6b9">mac_address</a> (const <a class="el" href="#aa7ddb2f41b08884ac2a9e7d4462a2b98">bytes_type</a> &amp;bytes) noexcept</td></tr>
 <tr class="memdesc:a711d371322c45fbe9c90720a4864f6b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字节数组容器构造  <br /></td></tr>
 <tr class="memitem:a00d06f3240eeff2cd1a2b35ab12f30c3" id="r_a00d06f3240eeff2cd1a2b35ab12f30c3"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a00d06f3240eeff2cd1a2b35ab12f30c3">to_string</a> () const</td></tr>
 <tr class="memdesc:a00d06f3240eeff2cd1a2b35ab12f30c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串表示  <br /></td></tr>
@@ -123,24 +145,24 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a49f6bdbb1746faef10c44d51aed348a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
 <tr class="memitem:ac3028cc2005b649575c075c9ab813976" id="r_ac3028cc2005b649575c075c9ab813976"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac3028cc2005b649575c075c9ab813976">operator!=</a> (const <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address</a> &amp;other) const noexcept</td></tr>
 <tr class="memdesc:ac3028cc2005b649575c075c9ab813976"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a85f9e8dee1e189a1e4cf22e455702dc5" id="r_a85f9e8dee1e189a1e4cf22e455702dc5"><td class="memItemLeft">const <a class="el" href="#aafb31d4331dd5294762a2da503d8e167">bytes_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a85f9e8dee1e189a1e4cf22e455702dc5">bytes</a> () const noexcept</td></tr>
-<tr class="memdesc:a85f9e8dee1e189a1e4cf22e455702dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取MAC地址字节数组  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1istringify')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; mac_address &gt;</a></td></tr>
-<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
-<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
+<tr class="memitem:a85f9e8dee1e189a1e4cf22e455702dc5" id="r_a85f9e8dee1e189a1e4cf22e455702dc5"><td class="memItemLeft">const <a class="el" href="#aa7ddb2f41b08884ac2a9e7d4462a2b98">bytes_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a85f9e8dee1e189a1e4cf22e455702dc5">bytes</a> () const noexcept</td></tr>
+<tr class="memdesc:a85f9e8dee1e189a1e4cf22e455702dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 MAC 地址字节数组  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; mac_address &gt;</a></td></tr>
+<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
+<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
 <tr class="memitem:ab054ed64ca71523865a305490f474214" id="r_ab054ed64ca71523865a305490f474214"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab054ed64ca71523865a305490f474214">parse</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str)</td></tr>
-<tr class="memdesc:ab054ed64ca71523865a305490f474214"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字符串解析MAC地址  <br /></td></tr>
+<tr class="memdesc:ab054ed64ca71523865a305490f474214"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字符串解析 MAC 地址  <br /></td></tr>
 <tr class="memitem:ae1ae16b3b107a0cc01d7635a58fec908" id="r_ae1ae16b3b107a0cc01d7635a58fec908"><td class="memItemLeft">static <a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae1ae16b3b107a0cc01d7635a58fec908">parse</a> (const <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &amp;ip, const char *iface=nullptr)</td></tr>
-<tr class="memdesc:ae1ae16b3b107a0cc01d7635a58fec908"><td class="mdescLeft">&#160;</td><td class="mdescRight">从IP地址获取MAC地址  <br /></td></tr>
+<tr class="memdesc:ae1ae16b3b107a0cc01d7635a58fec908"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 IP 地址获取 MAC 地址  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
-<tr class="memitem:a4b08f8d1bc5e94d8c8e901ebc855dfc6" id="r_a4b08f8d1bc5e94d8c8e901ebc855dfc6"><td class="memItemLeft"><a id="a4b08f8d1bc5e94d8c8e901ebc855dfc6" name="a4b08f8d1bc5e94d8c8e901ebc855dfc6"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>MAC_LEN</b> = 6</td></tr>
-<tr class="memdesc:a4b08f8d1bc5e94d8c8e901ebc855dfc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC地址字节长度 <br /></td></tr>
+<tr class="memitem:adbce802438385087e93c00a49e876e5b" id="r_adbce802438385087e93c00a49e876e5b"><td class="memItemLeft"><a id="adbce802438385087e93c00a49e876e5b" name="adbce802438385087e93c00a49e876e5b"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>mac_len</b></td></tr>
+<tr class="memdesc:adbce802438385087e93c00a49e876e5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC 地址字节长度 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>MAC地址封装类 </p>
@@ -208,38 +230,8 @@ MAC 地址表示格式</h1>
 
 <p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00084">84</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="ac18b242fb828b25c42b3120f7bc2a876" name="ac18b242fb828b25c42b3120f7bc2a876"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac18b242fb828b25c42b3120f7bc2a876">&#9670;&#160;</a></span>mac_address() <span class="overload">[1/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">neforce::mac_address::mac_address </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>默认构造函数 </p>
-<p>创建全零的MAC地址。 </p>
-
-<p class="reference">被这些函数引用 <a class="el" href="mac__address_8hpp_source.html#l00104">mac_address()</a>, <a class="el" href="mac__address_8hpp_source.html#l00155">operator!=()</a> , 以及 <a class="el" href="mac__address_8hpp_source.html#l00148">operator==()</a>.</p>
-
-</div>
-</div>
 <a id="a160d586a1a6d59983b0460524366fd21" name="a160d586a1a6d59983b0460524366fd21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a160d586a1a6d59983b0460524366fd21">&#9670;&#160;</a></span>mac_address() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a160d586a1a6d59983b0460524366fd21">&#9670;&#160;</a></span>mac_address() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -264,19 +256,19 @@ MAC 地址表示格式</h1>
 <p>从字节数组构造 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bytes</td><td>指向6字节数据的指针 </td></tr>
+    <tr><td class="paramname">bytes</td><td>指向 6 字节数据的指针 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00104">104</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00102">102</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="mac__address_8hpp_source.html#l00161">bytes()</a>, <a class="el" href="shift_8hpp_source.html#l00090">neforce::copy()</a>, <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address()</a> , 以及 <a class="el" href="mac__address_8hpp_source.html#l00086">MAC_LEN</a>.</p>
+<p class="reference">引用了 <a class="el" href="mac__address_8hpp_source.html#l00152">bytes()</a>, <a class="el" href="shift_8hpp_source.html#l00110">neforce::copy()</a>, <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address()</a> , 以及 <a class="el" href="mac__address_8hpp_source.html#l00086">mac_len</a>.</p>
 
 </div>
 </div>
 <a id="a711d371322c45fbe9c90720a4864f6b9" name="a711d371322c45fbe9c90720a4864f6b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a711d371322c45fbe9c90720a4864f6b9">&#9670;&#160;</a></span>mac_address() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a711d371322c45fbe9c90720a4864f6b9">&#9670;&#160;</a></span>mac_address() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -287,7 +279,7 @@ MAC 地址表示格式</h1>
         <tr>
           <td class="memname">neforce::mac_address::mac_address </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#aafb31d4331dd5294762a2da503d8e167">bytes_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#aa7ddb2f41b08884ac2a9e7d4462a2b98">bytes_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -301,14 +293,14 @@ MAC 地址表示格式</h1>
 <p>从字节数组容器构造 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">bytes</td><td>MAC地址字节数组 </td></tr>
+    <tr><td class="paramname">bytes</td><td>MAC 地址字节数组 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00110">110</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00108">108</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="mac__address_8hpp_source.html#l00161">bytes()</a>.</p>
+<p class="reference">引用了 <a class="el" href="mac__address_8hpp_source.html#l00152">bytes()</a>.</p>
 
 </div>
 </div>
@@ -323,7 +315,7 @@ MAC 地址表示格式</h1>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="#aafb31d4331dd5294762a2da503d8e167">bytes_type</a> &amp; neforce::mac_address::bytes </td>
+          <td class="memname">const <a class="el" href="#aa7ddb2f41b08884ac2a9e7d4462a2b98">bytes_type</a> &amp; neforce::mac_address::bytes </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -336,12 +328,12 @@ MAC 地址表示格式</h1>
 </table>
 </div><div class="memdoc">
 
-<p>获取MAC地址字节数组 </p>
-<dl class="section return"><dt>返回</dt><dd>6字节数组的常量引用 </dd></dl>
+<p>获取 MAC 地址字节数组 </p>
+<dl class="section return"><dt>返回</dt><dd>6 字节数组的常量引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00161">161</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00152">152</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="mac__address_8hpp_source.html#l00104">mac_address()</a> , 以及 <a class="el" href="mac__address_8hpp_source.html#l00110">mac_address()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="mac__address_8hpp_source.html#l00102">mac_address()</a> , 以及 <a class="el" href="mac__address_8hpp_source.html#l00108">mac_address()</a>.</p>
 
 </div>
 </div>
@@ -371,13 +363,13 @@ MAC 地址表示格式</h1>
 <p>不等比较运算符 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td>另一个MAC地址 </td></tr>
+    <tr><td class="paramname">other</td><td>另一个 MAC 地址 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>地址不同返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>地址不同返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00155">155</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00146">146</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address()</a>.</p>
 
@@ -409,13 +401,13 @@ MAC 地址表示格式</h1>
 <p>相等比较运算符 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td>另一个MAC地址 </td></tr>
+    <tr><td class="paramname">other</td><td>另一个 MAC 地址 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>地址相同返回true </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>地址相同返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00148">148</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="mac__address_8hpp_source.html">mac_address.hpp</a> 第 <a class="el" href="mac__address_8hpp_source.html#l00139">139</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="#ac18b242fb828b25c42b3120f7bc2a876">mac_address()</a>.</p>
 
@@ -448,19 +440,18 @@ MAC 地址表示格式</h1>
 </table>
 </div><div class="memdoc">
 
-<p>从IP地址获取MAC地址 </p>
+<p>从 IP 地址获取 MAC 地址 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ip</td><td>IP地址对象 </td></tr>
-    <tr><td class="paramname">iface</td><td>网络接口名称（Linux可选） </td></tr>
+    <tr><td class="paramname">ip</td><td>IP 地址对象 </td></tr>
+    <tr><td class="paramname">iface</td><td>网络接口名称（Linux） </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>成功返回MAC地址，失败返回none</dd></dl>
-<p>通过ARP查询指定IP对应的MAC地址。</p>
-<dl class="section note"><dt>注解</dt><dd>仅在本地网络中有效，需要目标主机在线且可达。 </dd>
+<dl class="section return"><dt>返回</dt><dd>成功返回 MAC 地址 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅在本地网络中有效，需要目标主机在线且可达 </dd>
 <dd>
-此操作可能需要适当的系统权限。 </dd></dl>
+此操作可能需要适当的系统权限 </dd></dl>
 
 </div>
 </div>
@@ -487,18 +478,14 @@ MAC 地址表示格式</h1>
 </table>
 </div><div class="memdoc">
 
-<p>从字符串解析MAC地址 </p>
+<p>从字符串解析 MAC 地址 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">str</td><td>MAC地址字符串 </td></tr>
+    <tr><td class="paramname">str</td><td>MAC 地址字符串 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>解析成功返回MAC地址对象，失败返回none</dd></dl>
-<p>支持的格式：</p><ul>
-<li>"00:11:22:33:44:55"（冒号分隔）</li>
-<li>"00-11-22-33-44-55"（连字符分隔） </li>
-</ul>
+<dl class="section return"><dt>返回</dt><dd>解析成功返回 MAC 地址对象 </dd></dl>
 
 </div>
 </div>
@@ -526,7 +513,7 @@ MAC 地址表示格式</h1>
 </div><div class="memdoc">
 
 <p>转换为字符串表示 </p>
-<dl class="section return"><dt>返回</dt><dd>格式化的MAC地址字符串 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>格式化的 MAC 地址字符串 </dd></dl>
 
 </div>
 </div>
@@ -547,7 +534,7 @@ MAC 地址表示格式</h1>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1mac__address.html">mac_address</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

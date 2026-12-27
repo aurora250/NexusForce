@@ -74,16 +74,16 @@ public:
      * @brief 子进程配置
      */
     struct child_config {
-        string name;                       ///< 唯一名称
-        string executable;                 ///< 可执行文件路径
-        vector<string> args;               ///< 命令行参数
-        string work_dir;                   ///< 工作目录（空=继承）
-        int max_restarts{5};               ///< 最大自动重启次数
-        int restart_delay_ms{1000};        ///< 重启前等待时间
-        int health_check_interval_ms{0};   ///< 健康检查间隔
-        int graceful_timeout_ms{5000};     ///< 停止时的优雅超时
-        bool capture_output{false};        ///< 是否捕获子进程输出
-        vector<pair<string, string>> envs; ///< 额外环境变量
+        string name;                           ///< 唯一名称
+        path executable;                       ///< 可执行文件路径
+        vector<string> args;                   ///< 命令行参数
+        path work_dir;                         ///< 工作目录，空即继承父工作目录
+        int max_restarts{5};                   ///< 最大自动重启次数
+        milliseconds restart_delay{1000};      ///< 重启前等待时间
+        milliseconds health_check_interval{0}; ///< 健康检查间隔
+        milliseconds graceful_timeout{5000};   ///< 停止时的优雅超时
+        bool capture_output{false};            ///< 是否捕获子进程输出
+        vector<pair<string, string>> envs;     ///< 额外环境变量
     };
 
     /**
@@ -92,7 +92,7 @@ public:
     struct child_status {
         string name;                    ///< 名称
         process::native_id_type pid{0}; ///< 进程 ID
-        int exit_code{0};               ///< 最后退出码
+        int32_t exit_code{0};           ///< 最后退出码
         int restart_count{0};           ///< 已重启次数
         bool running{false};            ///< 是否正在运行
     };
@@ -108,14 +108,14 @@ private:
         unique_ptr<process> proc;
         int restart_count{0};
         int exit_code{0};
-        int64_t last_health_check_ms{0};
+        milliseconds last_health_check{0};
         bool running{false};
     };
 
     atomic<state> state_{state::stopped};
     native_handle_type pid_handle_;
-    string pid_path_;
-    string work_dir_{"/"};
+    path pid_path_;
+    path work_dir_{"/"};
 
     unique_ptr<signal_guard> signal_guard_;
 
@@ -131,8 +131,8 @@ private:
     child_exit_callback on_child_exit_;
 
     atomic<bool> watchdog_enabled_{false};
-    atomic<int> watchdog_timeout_ms_{0};
-    atomic<int64_t> last_ping_{0};
+    atomic<milliseconds> watchdog_timeout_{0};
+    atomic<milliseconds> last_ping_{0};
     thread watchdog_thread_;
 
     void setup_signal_handlers();
@@ -177,15 +177,15 @@ public:
      * @return 父进程返回 false，子进程返回 true
      * @note Windows 上始终返回 true
      */
-    bool daemonize(const string& work_dir = "/");
+    bool daemonize(const path& work_dir = path{"/"});
 
     /**
      * @brief 创建并锁定 PID 文件
      * @param path PID 文件路径
-     * @return true 创建成功；false 已被其他实例锁定
+     * @return true 创建成功，false 已被其他实例锁定
      * @throws daemon_exception 创建失败时抛出
      */
-    bool write_pid_file(const string& path);
+    bool write_pid_file(const path& path);
 
     /**
      * @brief 删除 PID 文件并释放锁
@@ -195,7 +195,7 @@ public:
     /**
      * @brief 检查 PID 文件是否被锁定
      */
-    NEFORCE_NODISCARD static bool is_pid_file_locked(const string& path);
+    NEFORCE_NODISCARD static bool is_pid_file_locked(const path& pth);
 
     /**
      * @brief 添加受管理的子进程
@@ -248,9 +248,9 @@ public:
 
     /**
      * @brief 设置看门狗超时
-     * @param timeout_ms 超时毫秒数，0 表示禁用
+     * @param timeout 超时时间，0 表示禁用
      */
-    void set_watchdog_timeout(int timeout_ms);
+    void set_watchdog_timeout(milliseconds timeout);
 
     /**
      * @brief 通知 systemd 服务已就绪

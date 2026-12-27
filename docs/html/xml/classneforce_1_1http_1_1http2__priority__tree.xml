@@ -1,0 +1,430 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http2__priority__tree" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http2_priority_tree</compoundname>
+    <includes refid="http2__protocol_8hpp" local="no">http2_protocol.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1http2__priority__tree_1_1node" prot="private">neforce::http::http2_priority_tree::node</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__priority__tree_1af4c18e8c07d08c45b4bc6f46ddcac563" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>, node &gt;</type>
+        <definition>flat_unordered_map&lt;uint32_t, node&gt; neforce::http::http2_priority_tree::nodes_</definition>
+        <argsstring></argsstring>
+        <name>nodes_</name>
+        <qualifiedname>neforce::http::http2_priority_tree::nodes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="254" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="254" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a414eb4e47c9e9fe3e104de4d648b236a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http2_priority_tree::ensure_stream</definition>
+        <argsstring>(uint32_t stream_id)</argsstring>
+        <name>ensure_stream</name>
+        <qualifiedname>neforce::http::http2_priority_tree::ensure_stream</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="256" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1af87a923ae08aaf647138579880ccb6ae" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http2_priority_tree::detach</definition>
+        <argsstring>(uint32_t stream_id)</argsstring>
+        <name>detach</name>
+        <qualifiedname>neforce::http::http2_priority_tree::detach</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="257" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a936b7eb041ff362cc3766d05774e22ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http2_priority_tree::http2_priority_tree</definition>
+        <argsstring>()</argsstring>
+        <name>http2_priority_tree</name>
+        <qualifiedname>neforce::http::http2_priority_tree::http2_priority_tree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="260" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1aa4058f138171b9716428b85dcc288a4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_priority_tree::update</definition>
+        <argsstring>(uint32_t stream_id, const http2_priority &amp;priority)</argsstring>
+        <name>update</name>
+        <qualifiedname>neforce::http::http2_priority_tree::update</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http2__priority" kindref="compound">http2_priority</ref> &amp;</type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+<para>插入或更新流的优先级 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID，必须非 0 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>priority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>优先级信息，weight 为线上编码值（0 表示权重 1，255 表示权重 256） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>更新成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="268" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1aae16737a2e196faa0bd83da207949f6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_priority_tree::remove</definition>
+        <argsstring>(uint32_t stream_id)</argsstring>
+        <name>remove</name>
+        <qualifiedname>neforce::http::http2_priority_tree::remove</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>移除流，并把其子流改为依赖其父流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>流存在且移除成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="275" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a86e5cc0d330691f5e7fa1796013ecf3e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_priority_tree::contains</definition>
+        <argsstring>(uint32_t stream_id) const noexcept</argsstring>
+        <name>contains</name>
+        <qualifiedname>neforce::http::http2_priority_tree::contains</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>检查流是否已登记 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已登记返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="282" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a320ed20e3da6d639b0ce03e7db87ae13" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::http::http2_priority_tree::parent</definition>
+        <argsstring>(uint32_t stream_id) const noexcept</argsstring>
+        <name>parent</name>
+        <qualifiedname>neforce::http::http2_priority_tree::parent</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>获取流的父流 ID </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>父流 ID，流未登记时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="289" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1acdbbae22da13a1fc4333055b7ff61d52" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::http::http2_priority_tree::weight</definition>
+        <argsstring>(uint32_t stream_id) const noexcept</argsstring>
+        <name>weight</name>
+        <qualifiedname>neforce::http::http2_priority_tree::weight</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>获取流的线上编码权重 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0 到 255 的编码权重，流未登记时返回默认值 15 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="296" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a3bb0ed94e8b0b6813b35bbf303a126df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::http::http2_priority_tree::effective_weight</definition>
+        <argsstring>(uint32_t stream_id) const noexcept</argsstring>
+        <name>effective_weight</name>
+        <qualifiedname>neforce::http::http2_priority_tree::effective_weight</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>获取流的实际权重 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>1 到 256 的实际权重，流未登记时返回默认值 16 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="303" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a8b67605c02089c9666a450362c59bbf6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>vector&lt; uint32_t &gt; neforce::http::http2_priority_tree::children</definition>
+        <argsstring>(uint32_t stream_id) const</argsstring>
+        <name>children</name>
+        <qualifiedname>neforce::http::http2_priority_tree::children</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <briefdescription>
+<para>获取流的直接子流列表 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>子流 ID 列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="310" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1af5ae1121b9e05d60aeddeee65c7de644" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_priority_tree::is_descendant</definition>
+        <argsstring>(uint32_t stream_id, uint32_t ancestor) const noexcept</argsstring>
+        <name>is_descendant</name>
+        <qualifiedname>neforce::http::http2_priority_tree::is_descendant</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>ancestor</declname>
+        </param>
+        <briefdescription>
+<para>检查一个流是否位于另一个流的子树中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待检查的流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ancestor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可能的祖先流 ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>stream_id 等于 ancestor 或位于其子树中返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="318" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a4229f41d447f3dbf3eb4231294fef355" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>vector&lt; uint32_t &gt; neforce::http::http2_priority_tree::priority_order</definition>
+        <argsstring>() const</argsstring>
+        <name>priority_order</name>
+        <qualifiedname>neforce::http::http2_priority_tree::priority_order</qualifiedname>
+        <briefdescription>
+<para>计算整棵树的优先级遍历顺序 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>从根开始的深度优先顺序，同一父节点的子流按有效权重降序排列，权重相同时按流 ID 升序排列 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="324" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1a8a6c6c1c3a11b70324aefc0b545805dd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::http::http2_priority_tree::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::http::http2_priority_tree::size</qualifiedname>
+        <briefdescription>
+<para>获取树中根以外的已登记的流数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>流数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="330" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__priority__tree_1aa78fef98af400715f179d723da8c79ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http2_priority_tree::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>neforce::http::http2_priority_tree::clear</qualifiedname>
+        <briefdescription>
+<para>清空所有流并重建空树 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="335" column="10"/>
+        <references refid="classneforce_1_1http_1_1http2__priority__tree_1aa78fef98af400715f179d723da8c79ef">clear</references>
+        <referencedby refid="classneforce_1_1http_1_1http2__priority__tree_1aa78fef98af400715f179d723da8c79ef">clear</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/2 流优先级依赖树 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>维护流之间的依赖关系、权重与独占标记。 树根固定为流 0，未在树中登记的流按默认优先级处理（依赖流 0、权重 16）。 PRIORITY 帧可为尚未打开的空闲流建立占位节点，HEADERS 帧携带的优先级也在同一棵树中更新。</para>
+<para><simplesect kind="warning"><para>本类不是线程安全的 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="245" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="245" bodyend="336"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a8b67605c02089c9666a450362c59bbf6" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>children</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1aa78fef98af400715f179d723da8c79ef" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>clear</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a86e5cc0d330691f5e7fa1796013ecf3e" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>contains</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1af87a923ae08aaf647138579880ccb6ae" prot="private" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>detach</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a3bb0ed94e8b0b6813b35bbf303a126df" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>effective_weight</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a414eb4e47c9e9fe3e104de4d648b236a" prot="private" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>ensure_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a936b7eb041ff362cc3766d05774e22ac" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>http2_priority_tree</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1af5ae1121b9e05d60aeddeee65c7de644" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>is_descendant</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1af4c18e8c07d08c45b4bc6f46ddcac563" prot="private" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>nodes_</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a320ed20e3da6d639b0ce03e7db87ae13" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>parent</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a4229f41d447f3dbf3eb4231294fef355" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>priority_order</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1aae16737a2e196faa0bd83da207949f6d" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>remove</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1a8a6c6c1c3a11b70324aefc0b545805dd" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>size</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1aa4058f138171b9716428b85dcc288a4f" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>update</name></member>
+      <member refid="classneforce_1_1http_1_1http2__priority__tree_1acdbbae22da13a1fc4333055b7ff61d52" prot="public" virt="non-virtual"><scope>neforce::http::http2_priority_tree</scope><name>weight</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

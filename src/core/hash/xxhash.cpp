@@ -190,15 +190,15 @@ namespace {
         for (size_t i = 0; i < 8; i += 2) {
             const ::uint64x2_t data_vec = vld1q_u64(reinterpret_cast<const neon_u64*>(data + i * 8));
             const ::uint64x2_t key_vec =
-                    ::veorq_u64(data_vec, vld1q_u64(reinterpret_cast<const neon_u64*>(secret + i * 8)));
+                    veorq_u64(data_vec, vld1q_u64(reinterpret_cast<const neon_u64*>(secret + i * 8)));
 
             const ::uint64x2_t swapped = vextq_u64(data_vec, data_vec, 1);
             ::uint64x2_t acc_vec = vld1q_u64(reinterpret_cast<const neon_u64*>(acc + i));
-            acc_vec = ::vaddq_u64(acc_vec, swapped);
+            acc_vec = vaddq_u64(acc_vec, swapped);
 
-            const ::uint32x4_t key_u32 = ::vreinterpretq_u32_u64(key_vec);
-            const ::uint64x2_t product = ::vmull_u32(::vget_low_u32(key_u32), ::vget_high_u32(key_u32));
-            acc_vec = ::vaddq_u64(acc_vec, product);
+            const ::uint32x4_t key_u32 = vreinterpretq_u32_u64(key_vec);
+            const ::uint64x2_t product = vmull_u32(vget_low_u32(key_u32), vget_high_u32(key_u32));
+            acc_vec = vaddq_u64(acc_vec, product);
 
             vst1q_u64(reinterpret_cast<neon_u64*>(acc + i), acc_vec);
         }

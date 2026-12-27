@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ipackage.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ipackage_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ipackage_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -140,7 +161,7 @@ $(function(){initNavTree('ipackage_8hpp_source.html','',''); });
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structneforce_1_1ipackage.html#ada39825f8477a3477689e82e869c24b1">   92</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_typedef" href="structneforce_1_1ipackage.html#a64cac633509e5457c20755adbd43013a">package_type</a> <a class="code hl_function" href="structneforce_1_1ipackage.html#ada39825f8477a3477689e82e869c24b1">value</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a>; }</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="structneforce_1_1ipackage.html#ac278cde2c6bdf631880a1752d27d1b33">   98</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="code hl_function" href="structneforce_1_1ipackage.html#ac278cde2c6bdf631880a1752d27d1b33">to_int64</a>() const noexcept { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a>); }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="structneforce_1_1ipackage.html#ac278cde2c6bdf631880a1752d27d1b33">   98</a></span>    NEFORCE_NODISCARD <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> <a class="code hl_function" href="structneforce_1_1ipackage.html#ac278cde2c6bdf631880a1752d27d1b33">to_int64</a>() const noexcept { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a><span class="keyword">&gt;</span>(<a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a>); }</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="structneforce_1_1ipackage.html#a0fa5edb34662651e7f6e85a68c982dfd">  104</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> <a class="code hl_function" href="structneforce_1_1ipackage.html#a0fa5edb34662651e7f6e85a68c982dfd">bytes</a>() noexcept { <span class="keywordflow">return</span> <span class="keyword">sizeof</span>(<a class="code hl_typedef" href="structneforce_1_1ipackage.html#a64cac633509e5457c20755adbd43013a">package_type</a>); }</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
@@ -180,7 +201,7 @@ $(function(){initNavTree('ipackage_8hpp_source.html','',''); });
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        <span class="keywordflow">if</span> (other.value_ == 0) {</div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            NEFORCE_THROW_EXCEPTION(<a class="code hl_struct" href="structneforce_1_1math__exception.html">math_exception</a>(<span class="stringliteral">&quot;Division by zero&quot;</span>));</div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        }</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        <a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a> /= other.value_;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        <a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a> /= other.<a class="code hl_variable" href="structneforce_1_1ipackage.html#a74278dfe7631eaa0ef16d03365cb2e10">value_</a>;</div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="keywordflow">return</span> derived();</div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    }</div>
 </div>
@@ -255,13 +276,13 @@ $(function(){initNavTree('ipackage_8hpp_source.html','',''); });
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>NEFORCE_END_NAMESPACE__</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_INTERFACE_IPACKAGE_HPP__</span></div>
 <div class="ttc" id="agroup___base_type_properties_html_ga6fcb1c62c84e7247c26261bf2b271b56"><div class="ttname"><a href="group___base_type_properties.html#ga6fcb1c62c84e7247c26261bf2b271b56">neforce::is_arithmetic_v</a></div><div class="ttdeci">constexpr bool is_arithmetic_v</div><div class="ttdoc">is_arithmetic的便捷变量模板</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00927">type_traits.hpp:927</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga0b098d32ebd9cc922390914e765ca674"><div class="ttname"><a href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">neforce::int64_t</a></div><div class="ttdeci">long int64_t</div><div class="ttdoc">64位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00086">typeinfo/types.hpp:86</a></div></div>
-<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00109">typeinfo/types.hpp:109</a></div></div>
-<div class="ttc" id="agroup___math_functions_html_gab94dbdf460bf3c861b16565e98837f1d"><div class="ttname"><a href="group___math_functions.html#gab94dbdf460bf3c861b16565e98837f1d">neforce::mod</a></div><div class="ttdeci">constexpr enable_if_t&lt; is_floating_point_v&lt; T &gt;, T &gt; mod(const T x, const T y)</div><div class="ttdoc">浮点数取模运算</div><div class="ttdef"><b>定义</b> <a href="math_8hpp_source.html#l00358">math.hpp:358</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaeb2e937665218c4098c40d49b13533af"><div class="ttname"><a href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">neforce::int64_t</a></div><div class="ttdeci">long long int64_t</div><div class="ttdoc">64位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00118">typeinfo/types.hpp:118</a></div></div>
+<div class="ttc" id="agroup___math_functions_html_gab94dbdf460bf3c861b16565e98837f1d"><div class="ttname"><a href="group___math_functions.html#gab94dbdf460bf3c861b16565e98837f1d">neforce::mod</a></div><div class="ttdeci">constexpr enable_if_t&lt; is_floating_point_v&lt; T &gt;, T &gt; mod(const T x, const T y)</div><div class="ttdoc">浮点数取模运算</div><div class="ttdef"><b>定义</b> <a href="math_8hpp_source.html#l00308">math.hpp:308</a></div></div>
 <div class="ttc" id="aicommon_8hpp_html"><div class="ttname"><a href="icommon_8hpp.html">icommon.hpp</a></div><div class="ttdoc">基本接口基类</div></div>
 <div class="ttc" id="ainumeric_8hpp_html"><div class="ttname"><a href="inumeric_8hpp.html">inumeric.hpp</a></div><div class="ttdoc">数值操作接口</div></div>
 <div class="ttc" id="amath_8hpp_html"><div class="ttname"><a href="math_8hpp.html">math.hpp</a></div><div class="ttdoc">数学函数库</div></div>
-<div class="ttc" id="astructneforce_1_1hash_html"><div class="ttname"><a href="structneforce_1_1hash.html">neforce::hash</a></div><div class="ttdoc">哈希函数的主模板</div><div class="ttdef"><b>定义</b> <a href="hash_8hpp_source.html#l00095">hash.hpp:95</a></div></div>
+<div class="ttc" id="astructneforce_1_1hash_html"><div class="ttname"><a href="structneforce_1_1hash.html">neforce::hash</a></div><div class="ttdoc">哈希函数的主模板</div><div class="ttdef"><b>定义</b> <a href="hash_8hpp_source.html#l00040">hash.hpp:40</a></div></div>
 <div class="ttc" id="astructneforce_1_1iarithmetic_html"><div class="ttname"><a href="structneforce_1_1iarithmetic.html">neforce::iarithmetic</a></div><div class="ttdoc">算术运算接口基类</div><div class="ttdef"><b>定义</b> <a href="inumeric_8hpp_source.html#l00030">inumeric.hpp:30</a></div></div>
 <div class="ttc" id="astructneforce_1_1ibinary_html"><div class="ttname"><a href="structneforce_1_1ibinary.html">neforce::ibinary</a></div><div class="ttdoc">位运算接口基类</div><div class="ttdef"><b>定义</b> <a href="inumeric_8hpp_source.html#l00189">inumeric.hpp:189</a></div></div>
 <div class="ttc" id="astructneforce_1_1icommon_html"><div class="ttname"><a href="structneforce_1_1icommon.html">neforce::icommon</a></div><div class="ttdoc">通用接口，同时具备可比较和可哈希功能</div><div class="ttdef"><b>定义</b> <a href="icommon_8hpp_source.html#l00193">icommon.hpp:193</a></div></div>
@@ -290,8 +311,8 @@ $(function(){initNavTree('ipackage_8hpp_source.html','',''); });
 <div class="ttc" id="astructneforce_1_1ipackage_html_ae72a50582400c9bed28da1d7b2f37c7e"><div class="ttname"><a href="structneforce_1_1ipackage.html#ae72a50582400c9bed28da1d7b2f37c7e">neforce::ipackage::bits</a></div><div class="ttdeci">static constexpr size_t bits() noexcept</div><div class="ttdoc">获取类型位大小</div><div class="ttdef"><b>定义</b> <a href="#l00110">ipackage.hpp:110</a></div></div>
 <div class="ttc" id="astructneforce_1_1ipackage_html_aee84c88f612070cc6e9b4eae3aced584"><div class="ttname"><a href="structneforce_1_1ipackage.html#aee84c88f612070cc6e9b4eae3aced584">neforce::ipackage::operator&gt;&gt;=</a></div><div class="ttdeci">constexpr T &amp; operator&gt;&gt;=(const uint32_t shift)</div><div class="ttdoc">右移赋值操作符</div><div class="ttdef"><b>定义</b> <a href="#l00267">ipackage.hpp:267</a></div></div>
 <div class="ttc" id="astructneforce_1_1ipackage_html_aef0076d7d8c07af43e8c39a6c94a67a1"><div class="ttname"><a href="structneforce_1_1ipackage.html#aef0076d7d8c07af43e8c39a6c94a67a1">neforce::ipackage::swap</a></div><div class="ttdeci">constexpr void swap(T &amp;other) noexcept</div><div class="ttdoc">交换内容</div><div class="ttdef"><b>定义</b> <a href="#l00122">ipackage.hpp:122</a></div></div>
-<div class="ttc" id="astructneforce_1_1math__exception_html"><div class="ttname"><a href="structneforce_1_1math__exception.html">neforce::math_exception</a></div><div class="ttdoc">数学计算异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00198">exception.hpp:198</a></div></div>
-<div class="ttc" id="astructneforce_1_1value__exception_html"><div class="ttname"><a href="structneforce_1_1value__exception.html">neforce::value_exception</a></div><div class="ttdoc">变量处理异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00192">exception.hpp:192</a></div></div>
+<div class="ttc" id="astructneforce_1_1math__exception_html"><div class="ttname"><a href="structneforce_1_1math__exception.html">neforce::math_exception</a></div><div class="ttdoc">数学计算异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00213">exception.hpp:213</a></div></div>
+<div class="ttc" id="astructneforce_1_1value__exception_html"><div class="ttname"><a href="structneforce_1_1value__exception.html">neforce::value_exception</a></div><div class="ttdoc">变量处理异常</div><div class="ttdef"><b>定义</b> <a href="exception_8hpp_source.html#l00207">exception.hpp:207</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -299,7 +320,7 @@ $(function(){initNavTree('ipackage_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>interface</b></li><li class="navelem"><a href="ipackage_8hpp.html">ipackage.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

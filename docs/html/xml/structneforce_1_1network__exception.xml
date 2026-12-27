@@ -1,19 +1,42 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1network__exception" kind="struct" language="C++" prot="public">
     <compoundname>neforce::network_exception</compoundname>
     <basecompoundref refid="structneforce_1_1system__exception" prot="public" virt="non-virtual">neforce::system_exception</basecompoundref>
-    <derivedcompoundref refid="structhttp__exception" prot="public" virt="non-virtual">http_exception</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1dns__exception" prot="public" virt="non-virtual">neforce::dns_exception</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1ftp__exception" prot="public" virt="non-virtual">neforce::ftp_exception</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1smtp__exception" prot="public" virt="non-virtual">neforce::smtp_exception</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1http__exception" prot="public" virt="non-virtual">neforce::http_exception</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1socket__exception" prot="public" virt="non-virtual">neforce::socket_exception</derivedcompoundref>
-    <includes refid="system__exception_8hpp" local="no">system_exception.hpp</includes>
+    <derivedcompoundref refid="structneforce_1_1ssl__exception" prot="public" virt="non-virtual">neforce::ssl_exception</derivedcompoundref>
+    <derivedcompoundref refid="structwebsocket__exception" prot="public" virt="non-virtual">websocket_exception</derivedcompoundref>
+    <includes refid="network__exception_8hpp" local="no">network_exception.hpp</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+        <definition>static error_code neforce::network_exception::last_error</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>last_error</name>
+        <qualifiedname>neforce::network_exception::last_error</qualifiedname>
+        <briefdescription>
+<para>获取当前线程最后一次网络调用的系统错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>系统错误码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="69" column="23"/>
+        <references refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3">last_error</references>
+        <referencedby refid="structneforce_1_1socket__exception_1a9d80a91da2a8eaf7da99e104dfd5204f">neforce::socket_exception::is_would_block</referencedby>
+        <referencedby refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3">last_error</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1network__exception_1a89e1d9a2788deb1e23f053d698b7f075" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1network__exception_1ad451f69021297d677abd78276c11282a" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::network_exception::network_exception</definition>
-        <argsstring>(const char *info=&quot;Network Operation or Action Failed.&quot;, const error_code code=last_error()) noexcept</argsstring>
+        <argsstring>(const char *info=&quot;Network Operation or Action Failed.&quot;, const error_code code=network_exception::last_error()) noexcept</argsstring>
         <name>network_exception</name>
         <qualifiedname>neforce::network_exception::network_exception</qualifiedname>
         <param>
@@ -24,7 +47,7 @@
         <param>
           <type>const <ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
           <declname>code</declname>
-          <defval><ref refid="group___error_code_1ga7da0a00b538fca01dcfea41a3feb8321" kindref="member">last_error</ref>()</defval>
+          <defval><ref refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3" kindref="member">network_exception::last_error</ref>()</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -32,7 +55,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="83" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" bodystart="83" bodyend="85"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="71" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="71" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1network__exception_1aa4b175a597fb202e4fef9ea794b6ee41" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::network_exception::network_exception</definition>
+        <argsstring>(const string &amp;info, const error_code code=network_exception::last_error()) noexcept</argsstring>
+        <name>network_exception</name>
+        <qualifiedname>neforce::network_exception::network_exception</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+          <declname>code</declname>
+          <defval><ref refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3" kindref="member">network_exception::last_error</ref>()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="75" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="75" bodyend="76"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1network__exception_1a7591a5dbcf43452127c1a892fa412725" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -50,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="87" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" bodystart="87" bodyend="88"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="78" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="78" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1network__exception_1ad72094cf393509c6e7b407334c533384" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -68,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="90" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" bodystart="90" bodyend="91"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="81" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="81" bodyend="82"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1network__exception_1a9f5acd8fe79897090ac74c1892b59650" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -82,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="93" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="84" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1network__exception_1adaa452d850f60ddb05ac7ccaa779894c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type>const char *</type>
@@ -91,8 +137,8 @@
         <name>type</name>
         <qualifiedname>neforce::network_exception::type</qualifiedname>
         <reimplements refid="structneforce_1_1exception_1a894b80a406db269fa18cde6422101197">type</reimplements>
-        <reimplementedby refid="structneforce_1_1smtp__exception_1aa7f5b93362cc985672b7b359719e3c02">type</reimplementedby>
         <reimplementedby refid="structneforce_1_1socket__exception_1a5c1b97cbcdfe219a89e8c2aa33dbb01e">type</reimplementedby>
+        <reimplementedby refid="structneforce_1_1ssl__exception_1ae09501a02f12c4843f297616b246e16c">type</reimplementedby>
         <briefdescription>
 <para>获取异常类型 </para>
         </briefdescription>
@@ -103,7 +149,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="95" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" bodystart="95" bodyend="95"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="86" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="86" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1network__exception_1ae6bb323e6546eaec48c38fb115477353" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="structneforce_1_1exception" kindref="compound">exception</ref> *</type>
+        <definition>exception * neforce::network_exception::clone</definition>
+        <argsstring>() const override</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::network_exception::clone</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1ae10e5ff34d88c32a79cd8fe7069d3598">clone</reimplements>
+        <reimplementedby refid="structneforce_1_1socket__exception_1a3ebdb15a92f16ae684036c6a096eb293">clone</reimplementedby>
+        <briefdescription>
+<para>克隆当前动态类型的异常 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新分配的异常对象，调用方负责释放 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="87" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="87" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1network__exception_1ab26eb92b995cc79e26a6990a4205a04b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::network_exception::rethrow</definition>
+        <argsstring>() const override</argsstring>
+        <name>rethrow</name>
+        <qualifiedname>neforce::network_exception::rethrow</qualifiedname>
+        <reimplements refid="structneforce_1_1exception_1a8f1dff9df0b622c026b9bf3042027f62">rethrow</reimplements>
+        <reimplementedby refid="structneforce_1_1socket__exception_1aad3b91d4d6667413a1a58d4474ecabfc">rethrow</reimplementedby>
+        <briefdescription>
+<para>按当前动态类型重新抛出异常 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="88" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="88" bodyend="88"/>
+        <references refid="group___performance_hints_1gab99eaaeea0b03af7fb2b2eac5333eb61" compoundref="c_09_09config_8hpp" startline="840">NEFORCE_NORETURN</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -113,12 +197,6 @@
     </detaileddescription>
     <inheritancegraph>
       <node id="4">
-        <label>http_exception</label>
-        <link refid="structhttp__exception"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="5">
         <label>neforce::dns_exception</label>
         <link refid="classneforce_1_1dns__exception"/>
         <childnode refid="1" relation="public-inheritance">
@@ -128,9 +206,9 @@
         <label>neforce::exception</label>
         <link refid="structneforce_1_1exception"/>
       </node>
-      <node id="6">
-        <label>neforce::ftp_exception</label>
-        <link refid="structneforce_1_1ftp__exception"/>
+      <node id="5">
+        <label>neforce::http_exception</label>
+        <link refid="structneforce_1_1http__exception"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
@@ -140,15 +218,15 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
-        <label>neforce::smtp_exception</label>
-        <link refid="structneforce_1_1smtp__exception"/>
+      <node id="6">
+        <label>neforce::socket_exception</label>
+        <link refid="structneforce_1_1socket__exception"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
-        <label>neforce::socket_exception</label>
-        <link refid="structneforce_1_1socket__exception"/>
+      <node id="7">
+        <label>neforce::ssl_exception</label>
+        <link refid="structneforce_1_1ssl__exception"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
@@ -156,6 +234,12 @@
         <label>neforce::system_exception</label>
         <link refid="structneforce_1_1system__exception"/>
         <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>websocket_exception</label>
+        <link refid="structwebsocket__exception"/>
+        <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
     </inheritancegraph>
@@ -202,25 +286,33 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" line="82" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/system_exception.hpp" bodystart="82" bodyend="96"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" line="64" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/network_exception.hpp" bodystart="64" bodyend="89"/>
     <listofallmembers>
+      <member refid="structneforce_1_1exception_1accd1509db3d1a656e018082c8a69b3fb" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>clear_trace</name></member>
+      <member refid="structneforce_1_1network__exception_1ae6bb323e6546eaec48c38fb115477353" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>clone</name></member>
       <member refid="structneforce_1_1system__exception_1ada8397813b9f1f832a2c4556b41084ff" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>code</name></member>
       <member refid="structneforce_1_1system__exception_1af2ce9019b46965c6bcd065f0efae0406" prot="protected" virt="non-virtual"><scope>neforce::network_exception</scope><name>code_</name></member>
       <member refid="structneforce_1_1exception_1ae64bcc0873cb85a3b913e43b523ac45c" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1a9ae6ab2dc5699adfc63ec7571e87ec94" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1a295286b9d2ce7d9338815964b564e289" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>exception</name></member>
       <member refid="structneforce_1_1exception_1ae2992fe5862a76e5fae94c9290aca38e" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>exception</name></member>
-      <member refid="structneforce_1_1network__exception_1a89e1d9a2788deb1e23f053d698b7f075" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>network_exception</name></member>
+      <member refid="structneforce_1_1network__exception_1af8b4f2a69ce830d482bd1ad485e4c5a3" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>last_error</name></member>
+      <member refid="structneforce_1_1network__exception_1ad451f69021297d677abd78276c11282a" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>network_exception</name></member>
+      <member refid="structneforce_1_1network__exception_1aa4b175a597fb202e4fef9ea794b6ee41" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1network__exception_1a7591a5dbcf43452127c1a892fa412725" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1network__exception_1ad72094cf393509c6e7b407334c533384" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>network_exception</name></member>
       <member refid="structneforce_1_1exception_1a159169892770b6020d5ab0bcbf6066e5" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>operator=</name></member>
       <member refid="structneforce_1_1exception_1a9e4ddd8f9b01a26777cff21e282511a5" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>operator=</name></member>
-      <member refid="structneforce_1_1system__exception_1a500e1d408cd16e8086ad3b2ace9be198" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>system_exception</name></member>
+      <member refid="structneforce_1_1network__exception_1ab26eb92b995cc79e26a6990a4205a04b" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>rethrow</name></member>
+      <member refid="structneforce_1_1exception_1ad79c5ef6eac39f5871dff7972f720b5b" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>set_trace</name></member>
+      <member refid="structneforce_1_1system__exception_1afec17f685e0f123020b432ac056c564b" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>system_exception</name></member>
+      <member refid="structneforce_1_1system__exception_1acf1a46301bb6603b24247b6b20b7d06a" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>system_exception</name></member>
       <member refid="structneforce_1_1system__exception_1a291b38afbef06d3012c734d098d92816" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>system_exception</name></member>
       <member refid="structneforce_1_1system__exception_1a18f794f91a1b3310bc2aa6a38c2dac59" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>system_exception</name></member>
+      <member refid="structneforce_1_1exception_1aa4f44907d7541de080b45c0721aca0a2" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>trace</name></member>
       <member refid="structneforce_1_1network__exception_1adaa452d850f60ddb05ac7ccaa779894c" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>type</name></member>
       <member refid="structneforce_1_1exception_1a4c6dcdeed9716bc2d4eed8d28a9a6d14" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>what</name></member>
-      <member refid="structneforce_1_1exception_1aaa0545c19e5f71dd3da3ef74e19c190e" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>~exception</name></member>
+      <member refid="structneforce_1_1exception_1ad1fd1013c2e005defa9393e23287371d" prot="public" virt="virtual"><scope>neforce::network_exception</scope><name>~exception</name></member>
       <member refid="structneforce_1_1network__exception_1a9f5acd8fe79897090ac74c1892b59650" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>~network_exception</name></member>
       <member refid="structneforce_1_1system__exception_1ac40c2ccd9ed14c2a4446ed96fec6e61f" prot="public" virt="non-virtual"><scope>neforce::network_exception</scope><name>~system_exception</name></member>
     </listofallmembers>

@@ -23,7 +23,7 @@ namespace {
         return true;
     }
 
-    size_t resident_bytes() {
+    byte_size resident_bytes() {
         const auto mi = process::get_memory_info(process::current_id());
         return mi.working_set_size;
     }
@@ -303,7 +303,7 @@ TEST(MemoryPool, ThreadExitReturnsCachedBlocks) {
 
 TEST(MemoryPool, PurgeReleasesResidentMemory) {
     memory_pool pool;
-    const size_t before = resident_bytes();
+    const byte_size before = resident_bytes();
     vector<void*> blocks;
     for (size_t index = 0; index < 20000; ++index) {
         void* block = pool.allocate(256);
@@ -311,7 +311,7 @@ TEST(MemoryPool, PurgeReleasesResidentMemory) {
         memory_set(block, 0x77, 256);
         blocks.push_back(block);
     }
-    const size_t inflated = resident_bytes();
+    const byte_size inflated = resident_bytes();
     const size_t pool_bytes = pool.stats().peak_mapped_bytes;
     for (void* block: blocks) {
         pool.deallocate(block, 256);
@@ -322,7 +322,7 @@ TEST(MemoryPool, PurgeReleasesResidentMemory) {
     EXPECT_EQ(pool.stats().mapped_bytes, 0U);
     EXPECT_EQ(pool.stats().cached_empty_bytes, 0U);
     EXPECT_TRUE(pool.verify());
-    const size_t after = resident_bytes();
+    const byte_size after = resident_bytes();
     if (inflated <= before || inflated - before > pool_bytes * 4) {
         GTEST_SKIP() << "resident size is dominated by an external profiler";
     }

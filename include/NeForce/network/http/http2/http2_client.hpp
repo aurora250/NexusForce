@@ -210,9 +210,9 @@ private:
         bool end_stream_requested{false};
         bool response_headers_received{false};
         bool inactive{false};
-        size_t received_body_size_{0};
+        byte_size received_body_size_;
         response_sink* sink_{nullptr};
-        int64_t receive_window{0};
+        byte_size receive_window;
         byte_vector header_block;
         http2_client_response response;
     };
@@ -235,8 +235,8 @@ private:
     size_t pending_head_{0};
     vector<http2_client_response> batch_results_;
     size_t finalized_{0};
-    uint64_t batch_body_bytes_{0};
-    int64_t receive_connection_window_{0};
+    byte_size batch_body_bytes_;
+    byte_size receive_connection_window_;
     byte_vector orphan_header_block_;
     byte_vector pending_input_;
     byte_vector outbound_;
@@ -277,7 +277,7 @@ private:
     void flush_output();
     void feed(const byte_t* data, size_t len);
     bool pump_once(steady_clock::time_point deadline);
-    bool wait_readable_once(int timeout_ms) const;
+    bool wait_readable_once(milliseconds timeout) const;
     string receive_http1_head(steady_clock::time_point deadline, response_sink* sink);
 
     void handle_frame(http2_frame_type type, http2_flag flags, uint32_t stream_id, const byte_t* payload, size_t len);

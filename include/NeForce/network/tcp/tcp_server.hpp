@@ -225,7 +225,7 @@ private:
     void create_acceptor(const ip_address& endpoint, int backlog) override;
     optional<unique_ptr<tcp_socket>> accept_one() override;
     bool prepare_client(tcp_socket& client) override;
-    size_t pending_handshake_limit() const noexcept override { return worker_count_ > 1 ? worker_count_ / 2 : 1; }
+    size_t pending_handshake_limit() const noexcept override;
 
 public:
     /**

@@ -13,7 +13,8 @@ struct stacktrace_symbol {
 };
 
 NEFORCE_NODISCARD NEFORCE_API bool resolve_stacktrace_symbol(const string& module, uint64_t runtime_address,
-                                                             uint64_t image_base, stacktrace_symbol& symbol);
+                                                             uint64_t image_base, stacktrace_symbol& symbol,
+                                                             bool resolve_source = true);
 
 NEFORCE_END_INNER__
 NEFORCE_END_NAMESPACE__

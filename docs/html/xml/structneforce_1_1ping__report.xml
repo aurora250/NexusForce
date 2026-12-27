@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ping__report" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ping_report</compoundname>
+    <includes refid="icmp__types_8hpp" local="no">icmp_types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ping__report_1af086a7c9a93c7d1b0069cce302c117b0" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ip__address" kindref="compound">ip_address</ref></type>
+        <definition>ip_address neforce::ping_report::destination</definition>
+        <argsstring></argsstring>
+        <name>destination</name>
+        <qualifiedname>neforce::ping_report::destination</qualifiedname>
+        <briefdescription>
+<para>目标地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="98" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1ping__report_1ab62af1316b4301306f0f7ab87035c80a" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1ping__result" kindref="compound">ping_result</ref> &gt;</type>
+        <definition>vector&lt;ping_result&gt; neforce::ping_report::replies</definition>
+        <argsstring></argsstring>
+        <name>replies</name>
+        <qualifiedname>neforce::ping_report::replies</qualifiedname>
+        <briefdescription>
+<para>每次探测结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="99" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1ping__report_1a07b46e49337660eb89b9f99195361563" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1ping__statistics" kindref="compound">ping_statistics</ref></type>
+        <definition>ping_statistics neforce::ping_report::statistics</definition>
+        <argsstring></argsstring>
+        <name>statistics</name>
+        <qualifiedname>neforce::ping_report::statistics</qualifiedname>
+        <briefdescription>
+<para>汇总统计 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="100" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Ping 多次探测结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="8">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="5">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::ip_address</label>
+        <link refid="classneforce_1_1ip__address"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::istringify&lt; ip_address &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="1">
+        <label>neforce::ping_report</label>
+        <link refid="structneforce_1_1ping__report"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>destination</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>replies</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>statistics</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::ping_statistics</label>
+        <link refid="structneforce_1_1ping__statistics"/>
+        <childnode refid="8" relation="usage">
+          <edgelabel>avg_rtt</edgelabel>
+          <edgelabel>max_rtt</edgelabel>
+          <edgelabel>min_rtt</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::vector&lt; neforce::ping_result &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="97" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="97" bodyend="101"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ping__report_1af086a7c9a93c7d1b0069cce302c117b0" prot="public" virt="non-virtual"><scope>neforce::ping_report</scope><name>destination</name></member>
+      <member refid="structneforce_1_1ping__report_1ab62af1316b4301306f0f7ab87035c80a" prot="public" virt="non-virtual"><scope>neforce::ping_report</scope><name>replies</name></member>
+      <member refid="structneforce_1_1ping__report_1a07b46e49337660eb89b9f99195361563" prot="public" virt="non-virtual"><scope>neforce::ping_report</scope><name>statistics</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

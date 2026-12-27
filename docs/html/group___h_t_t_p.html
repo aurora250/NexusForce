@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: HTTP</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___h_t_t_p.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___h_t_t_p.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,256 +119,231 @@ $(function(){initNavTree('group___h_t_t_p.html','',''); });
 <div class="dynheader">
 HTTP 的协作图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___h_t_t_p.svg" width="204" height="38"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___h_t_t_p.svg" width="242" height="292"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 专题</h2></td></tr>
-<tr class="memitem:WebSocket" id="r_WebSocket"><td class="memItemLeft">&#160;</td><td class="memItemRight">WebSocket </td></tr>
-<tr class="memdesc:group___web_socket"><td class="mdescLeft">&#160;</td><td class="mdescRight">WebSocket升级协议实现 <br /></td></tr>
+<tr class="memitem:HTTPFilter" id="r_HTTPFilter"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_filter.html">HTTP 过滤器</a></td></tr>
+<tr class="memdesc:group___h_t_t_p_filter"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP 过滤器组件 <br /></td></tr>
+<tr class="memitem:HTTP2" id="r_HTTP2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p2.html">HTTP/2</a></td></tr>
+<tr class="memdesc:group___h_t_t_p2"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 组件 <br /></td></tr>
+<tr class="memitem:HTTP3" id="r_HTTP3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p3.html">HTTP/3</a></td></tr>
+<tr class="memdesc:group___h_t_t_p3"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 协议组件 <br /></td></tr>
+<tr class="memitem:HTTPMetricsNames" id="r_HTTPMetricsNames"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_metrics_names.html">标准指标名</a></td></tr>
+<tr class="memitem:HTTPSession" id="r_HTTPSession"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html">Session</a></td></tr>
+<tr class="memdesc:group___h_t_t_p_session"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP 会话管理 <br /></td></tr>
+<tr class="memitem:WebSocket" id="r_WebSocket"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group___web_socket.html">WebSocket</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aasync_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Aasync_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1async__filter.html">neforce::http::async_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步过滤器基类（回调模式）  <a href="classneforce_1_1http_1_1async__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Achunked_5Fbody_5Freader" id="r_neforce_3A_3Ahttp_3A_3Achunked_5Fbody_5Freader"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1chunked__body__reader.html">neforce::http::chunked_body_reader</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP Chunked Transfer Encoding 读取器  <a href="classneforce_1_1http_1_1chunked__body__reader.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Acsrf_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Acsrf_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1csrf__filter.html">neforce::http::csrf_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CSRF防护过滤器  <a href="classneforce_1_1http_1_1csrf__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahealth_5Fcheck_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Ahealth_5Fcheck_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1health__check__filter.html">neforce::http::health_check_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">健康检查端点过滤器  <a href="classneforce_1_1http_1_1health__check__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fconnection" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fconnection"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http2__connection.html">neforce::http::http2_connection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 连接管理器  <a href="classneforce_1_1http_1_1http2__connection.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fframe_5Fheader" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fframe_5Fheader"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__frame__header.html">neforce::http::http2_frame_header</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 帧头（RFC 7540 §4.1），9 字节 packed 布局  <a href="structneforce_1_1http_1_1http2__frame__header.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings_5Fentry" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings_5Fentry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__settings__entry.html">neforce::http::http2_settings_entry</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SETTINGS 帧中的单个参数条目  <a href="structneforce_1_1http_1_1http2__settings__entry.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fpriority" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fpriority"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__priority.html">neforce::http::http2_priority</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">流优先级信息（RFC 7540 §5.3）  <a href="structneforce_1_1http_1_1http2__priority.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fdata_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fdata_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__data__frame.html">neforce::http::http2_data_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DATA 帧（RFC 7540 §6.1）  <a href="structneforce_1_1http_1_1http2__data__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fheaders_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fheaders_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__headers__frame.html">neforce::http::http2_headers_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HEADERS 帧（RFC 7540 §6.2）  <a href="structneforce_1_1http_1_1http2__headers__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Frst_5Fstream_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Frst_5Fstream_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__rst__stream__frame.html">neforce::http::http2_rst_stream_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RST_STREAM 帧（RFC 7540 §6.4）  <a href="structneforce_1_1http_1_1http2__rst__stream__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__settings__frame.html">neforce::http::http2_settings_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SETTINGS 帧（RFC 7540 §6.5）  <a href="structneforce_1_1http_1_1http2__settings__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fping_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fping_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__ping__frame.html">neforce::http::http2_ping_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">PING 帧（RFC 7540 §6.7）  <a href="structneforce_1_1http_1_1http2__ping__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fgoaway_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fgoaway_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__goaway__frame.html">neforce::http::http2_goaway_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">GOAWAY 帧（RFC 7540 §6.8）  <a href="structneforce_1_1http_1_1http2__goaway__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fwindow_5Fupdate_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fwindow_5Fupdate_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__window__update__frame.html">neforce::http::http2_window_update_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">WINDOW_UPDATE 帧（RFC 7540 §6.9）  <a href="structneforce_1_1http_1_1http2__window__update__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fpush_5Fpromise_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fpush_5Fpromise_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__push__promise__frame.html">neforce::http::http2_push_promise_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">PUSH_PROMISE 帧（RFC 7540 §6.6）  <a href="structneforce_1_1http_1_1http2__push__promise__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fcontinuation_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fcontinuation_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http2__continuation__frame.html">neforce::http::http2_continuation_frame</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CONTINUATION 帧（RFC 7540 §6.10）  <a href="structneforce_1_1http_1_1http2__continuation__frame.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahpack_5Fheader_5Ffield" id="r_neforce_3A_3Ahttp_3A_3Ahpack_5Fheader_5Ffield"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1hpack__header__field.html">neforce::http::hpack_header_field</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HPACK 头部字段（名值对）  <a href="structneforce_1_1http_1_1hpack__header__field.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahpack_5Fencoder" id="r_neforce_3A_3Ahttp_3A_3Ahpack_5Fencoder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1hpack__encoder.html">neforce::http::hpack_encoder</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HPACK 头部编码器（RFC 7541）  <a href="classneforce_1_1http_1_1hpack__encoder.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahpack_5Fdecoder" id="r_neforce_3A_3Ahttp_3A_3Ahpack_5Fdecoder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1hpack__decoder.html">neforce::http::hpack_decoder</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HPACK 头部解码器（RFC 7541）  <a href="classneforce_1_1http_1_1hpack__decoder.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fframer" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fframer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http2__framer.html">neforce::http::http2_framer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 帧编解码器  <a href="classneforce_1_1http_1_1http2__framer.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fstream" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fstream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http2__stream.html">neforce::http::http2_stream</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 流状态机  <a href="classneforce_1_1http_1_1http2__stream.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fflow_5Fcontrol" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fflow_5Fcontrol"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http2__flow__control.html">neforce::http::http2_flow_control</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 流量控制器  <a href="classneforce_1_1http_1_1http2__flow__control.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings" id="r_neforce_3A_3Ahttp_3A_3Ahttp2_5Fsettings"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http2__settings.html">neforce::http::http2_settings</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 连接设置管理器  <a href="classneforce_1_1http_1_1http2__settings.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Acached_5Fresponse" id="r_neforce_3A_3Ahttp_3A_3Acached_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1cached__response.html">neforce::http::cached_response</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">缓存的HTTP响应  <a href="structneforce_1_1http_1_1cached__response.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aresponse_5Fcache" id="r_neforce_3A_3Ahttp_3A_3Aresponse_5Fcache"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1response__cache.html">neforce::http::response_cache</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP响应缓存  <a href="classneforce_1_1http_1_1response__cache.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Acache_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Acache_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1cache__filter.html">neforce::http::cache_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP缓存过滤器  <a href="classneforce_1_1http_1_1cache__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fbasic_5Fcredentials" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fbasic_5Fcredentials"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__basic__credentials.html">neforce::http::http_basic_credentials</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Basic 认证凭据  <a href="structneforce_1_1http_1_1http__basic__credentials.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwk" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwk"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwk.html">neforce::http::http_jwk</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">单个 JSON Web Key  <a href="structneforce_1_1http_1_1http__jwk.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwks" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwks"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwks.html">neforce::http::http_jwks</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON Web Key Set  <a href="structneforce_1_1http_1_1http__jwks.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fclaims" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fclaims"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__jwt__claims.html">neforce::http::http_jwt_claims</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JWT 声明  <a href="structneforce_1_1http_1_1http__jwt__claims.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fverifier" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fjwt_5Fverifier"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__jwt__verifier.html">neforce::http::http_jwt_verifier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JWT 校验器  <a href="classneforce_1_1http_1_1http__jwt__verifier.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Frbac" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Frbac"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__rbac.html">neforce::http::http_rbac</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">角色到权限的访问控制  <a href="classneforce_1_1http_1_1http__rbac.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fpassword_5Fhash" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fpassword_5Fhash"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__password__hash.html">neforce::http::http_password_hash</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">口令哈希适配层  <a href="classneforce_1_1http_1_1http__password__hash.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fstream_5Fhandle" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fstream_5Fhandle"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__stream__handle.html">neforce::http::http_stream_handle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式请求控制句柄  <a href="classneforce_1_1http_1_1http__stream__handle.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fstream_5Fobserver" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fstream_5Fobserver"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__stream__observer.html">neforce::http::http_stream_observer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式响应观察者  <a href="structneforce_1_1http_1_1http__stream__observer.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__client.html">neforce::http::http_client</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP客户端类  <a href="classneforce_1_1http_1_1http__client.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fresponse" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__client__response.html">neforce::http::http_client_response</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP客户端响应结构  <a href="structneforce_1_1http_1_1http__client__response.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Frequest" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Frequest"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__client__request.html">neforce::http::http_client_request</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP客户端请求结构  <a href="structneforce_1_1http_1_1http__client__request.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Acompress_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Acompress_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1compress__filter.html">neforce::http::compress_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP响应压缩过滤器  <a href="classneforce_1_1http_1_1compress__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter.html">neforce::http::http_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP过滤器基类  <a href="classneforce_1_1http_1_1http__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Ffilter_5Fchain" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Ffilter_5Fchain"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__filter__chain.html">neforce::http::http_filter_chain</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP过滤器链  <a href="classneforce_1_1http_1_1http__filter__chain.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Acors_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Acors_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1cors__filter.html">neforce::http::cors_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CORS跨域过滤器  <a href="classneforce_1_1http_1_1cors__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Alogging_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Alogging_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1logging__filter.html">neforce::http::logging_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">日志记录过滤器  <a href="classneforce_1_1http_1_1logging__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Astatic_5Ffile_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Astatic_5Ffile_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1static__file__filter.html">neforce::http::static_file_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">静态文件服务过滤器  <a href="classneforce_1_1http_1_1static__file__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aauthentication_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Aauthentication_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1authentication__filter.html">neforce::http::authentication_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">认证过滤器  <a href="classneforce_1_1http_1_1authentication__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fcircuit_5Fbreaker" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fcircuit_5Fbreaker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__circuit__breaker.html">neforce::http::http_circuit_breaker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">连续失败熔断器  <a href="classneforce_1_1http_1_1http__circuit__breaker.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool_5Fconfig" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool_5Fconfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__client__pool__config.html">neforce::http::http_client_pool_config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接池与熔断配置  <a href="structneforce_1_1http_1_1http__client__pool__config.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool_5Fstats" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool_5Fstats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__client__pool__stats.html">neforce::http::http_client_pool_stats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接池统计快照  <a href="structneforce_1_1http_1_1http__client__pool__stats.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fclient_5Fpool"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__client__pool.html">neforce::http::http_client_pool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP 客户端连接池  <a href="classneforce_1_1http_1_1http__client__pool.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fmetric_5Flabels" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fmetric_5Flabels"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__metric__labels.html">neforce::http::http_metric_labels</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">指标标签集合  <a href="structneforce_1_1http_1_1http__metric__labels.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fmetrics" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fmetrics"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__metrics.html">neforce::http::http_metrics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">进程内 HTTP 指标注册表  <a href="classneforce_1_1http_1_1http__metrics.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Ftrace_5Fcontext" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Ftrace_5Fcontext"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__trace__context.html">neforce::http::http_trace_context</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">W3C TraceContext  <a href="structneforce_1_1http_1_1http__trace__context.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fspan_5Fdata" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fspan_5Fdata"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__span__data.html">neforce::http::http_span_data</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">导出的 span 数据  <a href="structneforce_1_1http_1_1http__span__data.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fspan_5Fexporter" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fspan_5Fexporter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__span__exporter.html">neforce::http::http_span_exporter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">span 导出接口  <a href="classneforce_1_1http_1_1http__span__exporter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Ftracer" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Ftracer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__tracer.html">neforce::http::http_tracer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">进程内 tracer  <a href="classneforce_1_1http_1_1http__tracer.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Abyte_5Frange" id="r_neforce_3A_3Ahttp_3A_3Abyte_5Frange"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1byte__range.html">neforce::http::byte_range</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">字节范围结构体  <a href="structneforce_1_1http_1_1byte__range.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Frouter" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Frouter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__router.html">neforce::http::http_router</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP路由器类  <a href="classneforce_1_1http_1_1http__router.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Asecurity_5Fheaders_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Asecurity_5Fheaders_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1security__headers__filter.html">neforce::http::security_headers_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP安全头过滤器  <a href="classneforce_1_1http_1_1security__headers__filter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Froute_5Fbuilder" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Froute_5Fbuilder"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__route__builder.html">neforce::http::http_route_builder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">链式路由构建器  <a href="classneforce_1_1http_1_1http__route__builder.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Froute_5Fgroup" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Froute_5Fgroup"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__route__group.html">neforce::http::http_route_group</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP路由分组  <a href="classneforce_1_1http_1_1http__route__group.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fserver" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fserver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__server.html">neforce::http::http_server</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/HTTPS服务器类  <a href="classneforce_1_1http_1_1http__server.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fproblem_5Ffield_5Ferror" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fproblem_5Ffield_5Ferror"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__problem__field__error.html">neforce::http::http_problem_field_error</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Problem Details <span class="tt">errors</span> 扩展中的单条字段错误  <a href="structneforce_1_1http_1_1http__problem__field__error.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Asse_5Fevent_5Ffields" id="r_neforce_3A_3Ahttp_3A_3Asse_5Fevent_5Ffields"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1sse__event__fields.html">neforce::http::sse_event_fields</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server-Sent Events 事件字段  <a href="structneforce_1_1http_1_1sse__event__fields.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fsession_5Fhandle" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fsession_5Fhandle"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http__session__handle.html">neforce::http::http_session_handle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">惰性会话句柄  <a href="classneforce_1_1http_1_1http__session__handle.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fserver_5Frequest" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fserver_5Frequest"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__server__request.html">neforce::http::http_server_request</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP服务器请求结构  <a href="structneforce_1_1http_1_1http__server__request.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fserver_5Fresponse" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fserver_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__server__response.html">neforce::http::http_server_response</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP服务器响应结构  <a href="structneforce_1_1http_1_1http__server__response.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fcookie" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fcookie"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__cookie.html">neforce::http::http_cookie</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP Cookie结构  <a href="structneforce_1_1http_1_1http__cookie.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp_5Fsession" id="r_neforce_3A_3Ahttp_3A_3Ahttp_5Fsession"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http__session.html">neforce::http::http_session</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP会话结构  <a href="structneforce_1_1http_1_1http__session.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Alb_5Fbackend" id="r_neforce_3A_3Ahttp_3A_3Alb_5Fbackend"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1lb__backend.html">neforce::http::lb_backend</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">负载均衡后端节点  <a href="structneforce_1_1http_1_1lb__backend.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aload_5Fbalancer" id="r_neforce_3A_3Ahttp_3A_3Aload_5Fbalancer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1load__balancer.html">neforce::http::load_balancer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP负载均衡管理器  <a href="classneforce_1_1http_1_1load__balancer.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Amultipart_5Ffield" id="r_neforce_3A_3Ahttp_3A_3Amultipart_5Ffield"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1multipart__field.html">neforce::http::multipart_field</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">multipart/form-data 单个字段  <a href="structneforce_1_1http_1_1multipart__field.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Amultipart_5Fparser" id="r_neforce_3A_3Ahttp_3A_3Amultipart_5Fparser"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1multipart__parser.html">neforce::http::multipart_parser</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">multipart/form-data 解析器  <a href="classneforce_1_1http_1_1multipart__parser.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aroute_5Ftrie" id="r_neforce_3A_3Ahttp_3A_3Aroute_5Ftrie"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1route__trie.html">neforce::http::route_trie</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">段式Trie路由器  <a href="classneforce_1_1http_1_1route__trie.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Atoken_5Fbucket" id="r_neforce_3A_3Ahttp_3A_3Atoken_5Fbucket"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1token__bucket.html">neforce::http::token_bucket</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">令牌桶数据结构  <a href="structneforce_1_1http_1_1token__bucket.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Atoken_5Fbucket_5Flimiter" id="r_neforce_3A_3Ahttp_3A_3Atoken_5Fbucket_5Flimiter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1token__bucket__limiter.html">neforce::http::token_bucket_limiter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">令牌桶限流管理器  <a href="classneforce_1_1http_1_1token__bucket__limiter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Atoken_5Fbucket_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Atoken_5Fbucket_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1token__bucket__filter.html">neforce::http::token_bucket_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">令牌桶HTTP限流过滤器  <a href="classneforce_1_1http_1_1token__bucket__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aproxy_5Fbackend" id="r_neforce_3A_3Ahttp_3A_3Aproxy_5Fbackend"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1proxy__backend.html">neforce::http::proxy_backend</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向代理后端服务器配置  <a href="structneforce_1_1http_1_1proxy__backend.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter" id="r_neforce_3A_3Ahttp_3A_3Areverse_5Fproxy_5Ffilter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1reverse__proxy__filter.html">neforce::http::reverse_proxy_filter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP反向代理过滤器  <a href="classneforce_1_1http_1_1reverse__proxy__filter.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Asession_5Fstore" id="r_neforce_3A_3Ahttp_3A_3Asession_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1session__store.html">neforce::http::session_store</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">会话存储抽象接口  <a href="classneforce_1_1http_1_1session__store.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Amemory_5Fsession_5Fstore" id="r_neforce_3A_3Ahttp_3A_3Amemory_5Fsession_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1memory__session__store.html">neforce::http::memory_session_store</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">基于内存的会话存储实现  <a href="classneforce_1_1http_1_1memory__session__store.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Fstore" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1redis__session__store.html">neforce::http::redis_session_store</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis后端会话存储  <a href="classneforce_1_1http_1_1redis__session__store.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Awebsocket_5Fdeflate_5Fconfig" id="r_neforce_3A_3Ahttp_3A_3Awebsocket_5Fdeflate_5Fconfig"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1websocket__deflate__config.html">neforce::http::websocket_deflate_config</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">permessage-deflate 扩展配置  <a href="structneforce_1_1http_1_1websocket__deflate__config.html#details">更多...</a><br /></td></tr>
-<tr class="memitem:neforce_3A_3Ahttp_3A_3Awebsocket_5Fdeflate" id="r_neforce_3A_3Ahttp_3A_3Awebsocket_5Fdeflate"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1websocket__deflate.html">neforce::http::websocket_deflate</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">per-message deflate 压缩/解压器  <a href="classneforce_1_1http_1_1websocket__deflate.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aload_5Fbalancer" id="r_neforce_3A_3Ahttp_3A_3Aload_5Fbalancer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1load__balancer.html">neforce::http::load_balancer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP负载均衡管理器  <a href="classneforce_1_1http_1_1load__balancer.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 类型定义</h2></td></tr>
+<tr class="memitem:ga45ebb6f6bb00bc04fe1e9d9e1ce370ba" id="r_ga45ebb6f6bb00bc04fe1e9d9e1ce370ba"><td class="memItemLeft"><a id="ga45ebb6f6bb00bc04fe1e9d9e1ce370ba" name="ga45ebb6f6bb00bc04fe1e9d9e1ce370ba"></a>
+using&#160;</td><td class="memItemRight"><b>neforce::http::http_context</b></td></tr>
+<tr class="memdesc:ga45ebb6f6bb00bc04fe1e9d9e1ce370ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求上下文，跨过滤器/中间件传递任意数据 <br /></td></tr>
+<tr class="memitem:ga8c06e758c1163bf1e53f16dd8fe52272" id="r_ga8c06e758c1163bf1e53f16dd8fe52272"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga8c06e758c1163bf1e53f16dd8fe52272">neforce::http::http_push_handler</a></td></tr>
+<tr class="memdesc:ga8c06e758c1163bf1e53f16dd8fe52272"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 服务端推送处理器  <br /></td></tr>
+<tr class="memitem:ga4636483672f60b6c07f3772b20654bf0" id="r_ga4636483672f60b6c07f3772b20654bf0"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ga4636483672f60b6c07f3772b20654bf0">neforce::http::http_problem_extensions</a></td></tr>
+<tr class="memdesc:ga4636483672f60b6c07f3772b20654bf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">RFC 9457 Problem Details 扩展成员集合  <br /></td></tr>
 <tr class="memitem:gaf5206366b9367d7f118365ad62b26ff5" id="r_gaf5206366b9367d7f118365ad62b26ff5"><td class="memItemLeft"><a id="gaf5206366b9367d7f118365ad62b26ff5" name="gaf5206366b9367d7f118365ad62b26ff5"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::http::http_request</b> = <a class="el" href="structneforce_1_1http_1_1http__server__request.html">http_server_request</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::http::http_request</b></td></tr>
 <tr class="memdesc:gaf5206366b9367d7f118365ad62b26ff5"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP请求类型别名 <br /></td></tr>
 <tr class="memitem:ga7430ee17f3275c4a16eec508c2bf7ff3" id="r_ga7430ee17f3275c4a16eec508c2bf7ff3"><td class="memItemLeft"><a id="ga7430ee17f3275c4a16eec508c2bf7ff3" name="ga7430ee17f3275c4a16eec508c2bf7ff3"></a>
-using&#160;</td><td class="memItemRight"><b>neforce::http::http_response</b> = <a class="el" href="structneforce_1_1http_1_1http__server__response.html">http_server_response</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>neforce::http::http_response</b></td></tr>
 <tr class="memdesc:ga7430ee17f3275c4a16eec508c2bf7ff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP响应类型别名 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
-<tr class="memitem:gac11d9ecd1a39eb6d5a1988be691ec0d6" id="r_gac11d9ecd1a39eb6d5a1988be691ec0d6"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gac11d9ecd1a39eb6d5a1988be691ec0d6">neforce::http::http2_frame_type</a> : uint8_t { <br />
-&#160;&#160;<a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6ae44f9e348e41cb272efa87387728571b">http2_frame_type::DATA</a> = 0x0
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6a1242249ca7c09fa7634e292cf2819f85">http2_frame_type::HEADERS</a> = 0x1
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6acaf55db72c49969e2ed270adbcd0a8f5">http2_frame_type::PRIORITY</a> = 0x2
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6ab1f3602a647feee25f03b754f03316c0">http2_frame_type::RST_STREAM</a> = 0x3
+<tr class="memitem:gad0c8524dd783d1f7a40cf2b5de78ceb5" id="r_gad0c8524dd783d1f7a40cf2b5de78ceb5"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gad0c8524dd783d1f7a40cf2b5de78ceb5">neforce::http::http_password_scheme</a> : uint8_t { <a class="el" href="#ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846">http_password_scheme::pbkdf2_sha256</a>
+, <a class="el" href="#ggad0c8524dd783d1f7a40cf2b5de78ceb5a51f01b313d48b72f46376150e6e12a98">http_password_scheme::bcrypt</a>
+, <a class="el" href="#ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a">http_password_scheme::argon2id</a>
+, <a class="el" href="#ggad0c8524dd783d1f7a40cf2b5de78ceb5aad921d60486366258809553a3db49a4a">http_password_scheme::unknown</a>
+ }</td></tr>
+<tr class="memdesc:gad0c8524dd783d1f7a40cf2b5de78ceb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">口令哈希方案  <a href="#gad0c8524dd783d1f7a40cf2b5de78ceb5">更多...</a><br /></td></tr>
+<tr class="memitem:ga42efc0a69821d90b593633f04f6aa24a" id="r_ga42efc0a69821d90b593633f04f6aa24a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga42efc0a69821d90b593633f04f6aa24a">neforce::http::http_stream_completion</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#gga42efc0a69821d90b593633f04f6aa24aab46fcfc8570e99c4f30c788b35032504">http_stream_completion::not_streaming</a>
+, <a class="el" href="#gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1">http_stream_completion::complete</a>
+, <a class="el" href="#gga42efc0a69821d90b593633f04f6aa24aa38881e0a24039dc2621e1d6f86cb71f7">http_stream_completion::cancelled</a>
+, <a class="el" href="#gga42efc0a69821d90b593633f04f6aa24aa56c27b1ab1a5a5a0eae853cabb4dc0c1">http_stream_completion::timed_out</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6aed6f7aca7887a927b9ed3d62aa347a86">http2_frame_type::SETTINGS</a> = 0x4
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6aa2302bddf66a619a09f67beb7c446504">http2_frame_type::PUSH_PROMISE</a> = 0x5
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6ae07ff41a486c27c095a15898dcca34d1">http2_frame_type::PING</a> = 0x6
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6a21c426cbdb92c2439053c570eb511c30">http2_frame_type::GOAWAY</a> = 0x7
-, <br />
-&#160;&#160;<a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6a8930ff86ec057f61f21407e49bf82e6d">http2_frame_type::WINDOW_UPDATE</a> = 0x8
-, <a class="el" href="#ggac11d9ecd1a39eb6d5a1988be691ec0d6aa912ad8cd8aeb3f2762b4359d4c36583">http2_frame_type::CONTINUATION</a> = 0x9
+&#160;&#160;<a class="el" href="#gga42efc0a69821d90b593633f04f6aa24aa26934eb377001f66e37289a5c93fe284">http_stream_completion::failed</a>
 <br />
  }</td></tr>
-<tr class="memdesc:gac11d9ecd1a39eb6d5a1988be691ec0d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 帧类型（RFC 7540 §6）  <a href="#gac11d9ecd1a39eb6d5a1988be691ec0d6">更多...</a><br /></td></tr>
-<tr class="memitem:gada225e3a5ddc9a71fc7af99daeaebfcf" id="r_gada225e3a5ddc9a71fc7af99daeaebfcf"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gada225e3a5ddc9a71fc7af99daeaebfcf">neforce::http::http2_error</a> : uint32_t { <br />
-&#160;&#160;<a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfad306b6fdee05fe87455110ddf6501e6c">http2_error::NO_ERROR</a> = 0x0
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa23f149f0f9ae9ed9e0119e7209178a5d">http2_error::PROTOCOL_ERROR</a> = 0x1
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfae8c0c70879b5895c615677261d64a1ee">http2_error::INTERNAL_ERROR</a> = 0x2
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa20973c7b1b8e3fe85f3926d10271a8d4">http2_error::FLOW_CONTROL_ERROR</a> = 0x3
+<tr class="memdesc:ga42efc0a69821d90b593633f04f6aa24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式交换的完成状态  <a href="#ga42efc0a69821d90b593633f04f6aa24a">更多...</a><br /></td></tr>
+<tr class="memitem:gaa29308531155abd7160bb1cb22031d97" id="r_gaa29308531155abd7160bb1cb22031d97"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaa29308531155abd7160bb1cb22031d97">neforce::http::http_client_error</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="#ggaa29308531155abd7160bb1cb22031d97a334c4a4c42fdb79d7ebc3e73b517e6f8">http_client_error::none</a>
+, <a class="el" href="#ggaa29308531155abd7160bb1cb22031d97ab640a0ce465fa2a4150c36b305c1c11b">http_client_error::connect</a>
+, <a class="el" href="#ggaa29308531155abd7160bb1cb22031d97a2541d938b0a58946090d7abdde0d3890">http_client_error::send</a>
+, <a class="el" href="#ggaa29308531155abd7160bb1cb22031d97acbd71f0d3114139d38a8d080d610e5fd">http_client_error::receive</a>
 , <br />
-&#160;&#160;<a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa653e43604415577e4a01fef2e382c9d1">http2_error::SETTINGS_TIMEOUT</a> = 0x4
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa795fcd4a9695a63ff230ad23d4122917">http2_error::STREAM_CLOSED</a> = 0x5
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa3d53bd153221a9a3bc76c346f457b3c3">http2_error::FRAME_SIZE_ERROR</a> = 0x6
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa3e2449dc6a7f4aee6278f70865604374">http2_error::REFUSED_STREAM</a> = 0x7
-, <br />
-&#160;&#160;<a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa2027c027133e22c8929e2874dc44dd36">http2_error::CANCEL</a> = 0x8
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa4d8716f0326b9aaf347c6f217e62e8bc">http2_error::COMPRESSION_ERROR</a> = 0x9
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa9bccf65b7a01f8d62c945340236971ae">http2_error::CONNECT_ERROR</a> = 0xA
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfa3b119c9fe92621433d72165a79e94409">http2_error::ENHANCE_YOUR_CALM</a> = 0xB
-, <br />
-&#160;&#160;<a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfae5102d0ed2cad3aac7cb2d47d14d3b2e">http2_error::INADEQUATE_SECURITY</a> = 0xC
-, <a class="el" href="#ggada225e3a5ddc9a71fc7af99daeaebfcfac54d292457fb2007bab47625c8aa42fa">http2_error::HTTP_1_1_REQUIRED</a> = 0xD
+&#160;&#160;<a class="el" href="#ggaa29308531155abd7160bb1cb22031d97a90272dda245ae1fb3cf197e91a8689dc">http_client_error::timeout</a>
+, <a class="el" href="#ggaa29308531155abd7160bb1cb22031d97a81788ba0d7d02d81c063dbca621ba11b">http_client_error::protocol</a>
+, <a class="el" href="#ggaa29308531155abd7160bb1cb22031d97a38881e0a24039dc2621e1d6f86cb71f7">http_client_error::cancelled</a>
 <br />
  }</td></tr>
-<tr class="memdesc:gada225e3a5ddc9a71fc7af99daeaebfcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 错误码（RFC 7540 §7）  <a href="#gada225e3a5ddc9a71fc7af99daeaebfcf">更多...</a><br /></td></tr>
-<tr class="memitem:ga732e3de637bb479a0c79de4242f47de8" id="r_ga732e3de637bb479a0c79de4242f47de8"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga732e3de637bb479a0c79de4242f47de8">neforce::http::http2_settings_id</a> : uint16_t { <br />
-&#160;&#160;<a class="el" href="#gga732e3de637bb479a0c79de4242f47de8ab21db98ae5570cf2d2eea1ae84dadc0c">http2_settings_id::HEADER_TABLE_SIZE</a> = 0x1
-, <a class="el" href="#gga732e3de637bb479a0c79de4242f47de8a230ce83dbccb31567e5e780d698c7d1d">http2_settings_id::ENABLE_PUSH</a> = 0x2
-, <a class="el" href="#gga732e3de637bb479a0c79de4242f47de8af6fa2500b99d7b98c0bb4479135f7967">http2_settings_id::MAX_CONCURRENT_STREAMS</a> = 0x3
-, <a class="el" href="#gga732e3de637bb479a0c79de4242f47de8addacca0555b4339b6e9dd1818d95e338">http2_settings_id::INITIAL_WINDOW_SIZE</a> = 0x4
+<tr class="memdesc:gaa29308531155abd7160bb1cb22031d97"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP 客户端结构化错误分类  <a href="#gaa29308531155abd7160bb1cb22031d97">更多...</a><br /></td></tr>
+<tr class="memitem:ga547ae36cb4b1f7a5029fe2b6fb890c88" id="r_ga547ae36cb4b1f7a5029fe2b6fb890c88"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga547ae36cb4b1f7a5029fe2b6fb890c88">neforce::http::http_circuit_state</a> : uint8_t { <a class="el" href="#gga547ae36cb4b1f7a5029fe2b6fb890c88a349e686330723975502e9ef4f939a5ac">http_circuit_state::closed</a>
+, <a class="el" href="#gga547ae36cb4b1f7a5029fe2b6fb890c88a7cef8a734855777c2a9d0caf42666e69">http_circuit_state::open</a>
+, <a class="el" href="#gga547ae36cb4b1f7a5029fe2b6fb890c88a19b68b9675242d0153b6085920a5dad8">http_circuit_state::half_open</a>
+ }</td></tr>
+<tr class="memdesc:ga547ae36cb4b1f7a5029fe2b6fb890c88"><td class="mdescLeft">&#160;</td><td class="mdescRight">熔断状态  <a href="#ga547ae36cb4b1f7a5029fe2b6fb890c88">更多...</a><br /></td></tr>
+<tr class="memitem:ga5f338c16fc6daaf2070004e05bec8cce" id="r_ga5f338c16fc6daaf2070004e05bec8cce"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga5f338c16fc6daaf2070004e05bec8cce">neforce::http::range_parse_result</a> : uint8_t { <a class="el" href="#gga5f338c16fc6daaf2070004e05bec8ccea444bcb3a3fcf8389296c49467f27e1d6">range_parse_result::ok</a>
+, <a class="el" href="#gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c">range_parse_result::unsatisfiable</a>
+, <a class="el" href="#gga5f338c16fc6daaf2070004e05bec8ccea567bc1d268f135496de3d5b946b691f3">range_parse_result::ignore</a>
+ }</td></tr>
+<tr class="memdesc:ga5f338c16fc6daaf2070004e05bec8cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Range 头解析结果  <a href="#ga5f338c16fc6daaf2070004e05bec8cce">更多...</a><br /></td></tr>
+<tr class="memitem:ga193f37a18c778ceb7dbff16598179a4a" id="r_ga193f37a18c778ceb7dbff16598179a4a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga193f37a18c778ceb7dbff16598179a4a">neforce::http::multipart_error</a> { <br />
+&#160;&#160;<a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8">multipart_error::none</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e">multipart_error::missing_content_type</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0">multipart_error::missing_boundary</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11">multipart_error::invalid_boundary</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga732e3de637bb479a0c79de4242f47de8ae787c90dc72d889f3497d9f97ab0236e">http2_settings_id::MAX_FRAME_SIZE</a> = 0x5
-, <a class="el" href="#gga732e3de637bb479a0c79de4242f47de8a3b178b97bc72243896a77eed1af09f19">http2_settings_id::MAX_HEADER_LIST_SIZE</a> = 0x6
+&#160;&#160;<a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2">multipart_error::malformed_body</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8">multipart_error::missing_disposition</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923">multipart_error::missing_name</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342">multipart_error::too_many_parts</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019">multipart_error::part_too_large</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350">multipart_error::total_too_large</a>
+, <a class="el" href="#gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948">multipart_error::headers_too_large</a>
 <br />
  }</td></tr>
-<tr class="memdesc:ga732e3de637bb479a0c79de4242f47de8"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 SETTINGS 参数标识符（RFC 7540 §6.5.2）  <a href="#ga732e3de637bb479a0c79de4242f47de8">更多...</a><br /></td></tr>
-<tr class="memitem:gaadc69c9550350c47c775873440200c15" id="r_gaadc69c9550350c47c775873440200c15"><td class="memItemLeft"><a id="gaadc69c9550350c47c775873440200c15" name="gaadc69c9550350c47c775873440200c15"></a>enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaadc69c9550350c47c775873440200c15">neforce::http::http2_stream_state</a> </td></tr>
-<tr class="memdesc:gaadc69c9550350c47c775873440200c15"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 流状态（RFC 7540 §5.1） <br /></td></tr>
-<tr class="memitem:gaf6b6bb3dae52d6afe10be25d22c4c5ab" id="r_gaf6b6bb3dae52d6afe10be25d22c4c5ab"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gaf6b6bb3dae52d6afe10be25d22c4c5ab">neforce::http::lb_strategy</a> : uint8_t { <a class="el" href="#ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71">lb_strategy::ROUND_ROBIN</a>
-, <a class="el" href="#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">lb_strategy::LEAST_CONNECTIONS</a>
-, <a class="el" href="#ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c">lb_strategy::WEIGHTED</a>
-, <a class="el" href="#ggaf6b6bb3dae52d6afe10be25d22c4c5aba170e02e86972c2be8559884cc3c12254">lb_strategy::RANDOM</a>
- }</td></tr>
-<tr class="memdesc:gaf6b6bb3dae52d6afe10be25d22c4c5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">负载均衡策略  <a href="#gaf6b6bb3dae52d6afe10be25d22c4c5ab">更多...</a><br /></td></tr>
+<tr class="memdesc:ga193f37a18c778ceb7dbff16598179a4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">multipart/form-data 解析错误类别  <a href="#ga193f37a18c778ceb7dbff16598179a4a">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga55ac6b4a45b33e8b7c93b980dd505ac8" id="r_ga55ac6b4a45b33e8b7c93b980dd505ac8"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga55ac6b4a45b33e8b7c93b980dd505ac8">neforce::http::parse_ranges</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> range_header, <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> file_size, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> max_ranges=100)</td></tr>
-<tr class="memdesc:ga55ac6b4a45b33e8b7c93b980dd505ac8"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析HTTP Range头部值  <br /></td></tr>
-<tr class="memitem:gab27deecbac2ba18fcfaacf4c2240f23c" id="r_gab27deecbac2ba18fcfaacf4c2240f23c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab27deecbac2ba18fcfaacf4c2240f23c">neforce::http::build_content_range</a> (const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;range, <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> total_size)</td></tr>
-<tr class="memdesc:gab27deecbac2ba18fcfaacf4c2240f23c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建Content-Range头部值  <br /></td></tr>
-<tr class="memitem:ga75944b5e7ea41c362843a9e4b4539358" id="r_ga75944b5e7ea41c362843a9e4b4539358"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga75944b5e7ea41c362843a9e4b4539358">neforce::http::build_multipart_ranges</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt; &amp;ranges, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, <a class="el" href="classneforce_1_1function.html">function</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>(const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;)&gt; get_range_body, <a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a> total_size=0)</td></tr>
+<tr class="memitem:gada6598a423e5b0063681f62afe25db19" id="r_gada6598a423e5b0063681f62afe25db19"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__basic__credentials.html">http_basic_credentials</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gada6598a423e5b0063681f62afe25db19">neforce::http::http_parse_basic</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header)</td></tr>
+<tr class="memdesc:gada6598a423e5b0063681f62afe25db19"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Authorization: Basic  <br /></td></tr>
+<tr class="memitem:gaf68ef6d3fd1a1546821f9502bddcf6e2" id="r_gaf68ef6d3fd1a1546821f9502bddcf6e2"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf68ef6d3fd1a1546821f9502bddcf6e2">neforce::http::http_parse_bearer</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> header)</td></tr>
+<tr class="memdesc:gaf68ef6d3fd1a1546821f9502bddcf6e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Authorization: Bearer  <br /></td></tr>
+<tr class="memitem:ga271837ba47c23d5b92dd94f17f7e806a" id="r_ga271837ba47c23d5b92dd94f17f7e806a"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga271837ba47c23d5b92dd94f17f7e806a">neforce::http::http_www_authenticate</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> scheme, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> realm, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> error={})</td></tr>
+<tr class="memdesc:ga271837ba47c23d5b92dd94f17f7e806a"><td class="mdescLeft">&#160;</td><td class="mdescRight">生成单个 WWW-Authenticate challenge  <br /></td></tr>
+<tr class="memitem:gade7beb6644307f660c08da0badfcfbf8" id="r_gade7beb6644307f660c08da0badfcfbf8"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gade7beb6644307f660c08da0badfcfbf8">neforce::http::http_www_authenticate</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;challenges)</td></tr>
+<tr class="memdesc:gade7beb6644307f660c08da0badfcfbf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">拼接多个 WWW-Authenticate challenge  <br /></td></tr>
+<tr class="memitem:ga2dea58c06a26796b11b38de65067b456" id="r_ga2dea58c06a26796b11b38de65067b456"><td class="memItemLeft"><a class="el" href="#ga5f338c16fc6daaf2070004e05bec8cce">range_parse_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga2dea58c06a26796b11b38de65067b456">neforce::http::parse_ranges_ex</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> range_header, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> file_size, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt; &amp;ranges, size_t max_ranges=100)</td></tr>
+<tr class="memdesc:ga2dea58c06a26796b11b38de65067b456"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Range 头并区分可满足性  <br /></td></tr>
+<tr class="memitem:gab27deecbac2ba18fcfaacf4c2240f23c" id="r_gab27deecbac2ba18fcfaacf4c2240f23c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab27deecbac2ba18fcfaacf4c2240f23c">neforce::http::build_content_range</a> (const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;range, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> total_size)</td></tr>
+<tr class="memdesc:gab27deecbac2ba18fcfaacf4c2240f23c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建 Content-Range 头部值  <br /></td></tr>
+<tr class="memitem:ga75944b5e7ea41c362843a9e4b4539358" id="r_ga75944b5e7ea41c362843a9e4b4539358"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga75944b5e7ea41c362843a9e4b4539358">neforce::http::build_multipart_ranges</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt; &amp;ranges, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, function&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>(const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;)&gt; get_range_body, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> total_size=0)</td></tr>
 <tr class="memdesc:ga75944b5e7ea41c362843a9e4b4539358"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建multipart/byteranges响应体  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-变量</h2></td></tr>
-<tr class="memitem:ga1950ca4b27fec9bae7ad5b4b67c51b24" id="r_ga1950ca4b27fec9bae7ad5b4b67c51b24"><td class="memItemLeft"><a id="ga1950ca4b27fec9bae7ad5b4b67c51b24" name="ga1950ca4b27fec9bae7ad5b4b67c51b24"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_MAX_FRAME_SIZE</b> = 16384</td></tr>
-<tr class="memdesc:ga1950ca4b27fec9bae7ad5b4b67c51b24"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 最大帧负载大小（RFC 7540 §4.1） <br /></td></tr>
-<tr class="memitem:gae715d0fc2b7d86b4d922241f24904e87" id="r_gae715d0fc2b7d86b4d922241f24904e87"><td class="memItemLeft"><a id="gae715d0fc2b7d86b4d922241f24904e87" name="gae715d0fc2b7d86b4d922241f24904e87"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_DEFAULT_HEADER_TABLE_SIZE</b> = 4096</td></tr>
-<tr class="memdesc:gae715d0fc2b7d86b4d922241f24904e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">HPACK 默认动态表大小 <br /></td></tr>
-<tr class="memitem:gad3cbcd6dfe6305abb3394c59b8ab5e64" id="r_gad3cbcd6dfe6305abb3394c59b8ab5e64"><td class="memItemLeft"><a id="gad3cbcd6dfe6305abb3394c59b8ab5e64" name="gad3cbcd6dfe6305abb3394c59b8ab5e64"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_DEFAULT_MAX_CONCURRENT_STREAMS</b> = 100</td></tr>
-<tr class="memdesc:gad3cbcd6dfe6305abb3394c59b8ab5e64"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认最大并发流数 <br /></td></tr>
-<tr class="memitem:ga305a6fad2740872d6fdda25132f7a134" id="r_ga305a6fad2740872d6fdda25132f7a134"><td class="memItemLeft"><a id="ga305a6fad2740872d6fdda25132f7a134" name="ga305a6fad2740872d6fdda25132f7a134"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_DEFAULT_INITIAL_WINDOW_SIZE</b> = 65535</td></tr>
-<tr class="memdesc:ga305a6fad2740872d6fdda25132f7a134"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认初始流控窗口 <br /></td></tr>
-<tr class="memitem:gadeddfc7399e5e14a6e09fd1f95262f9d" id="r_gadeddfc7399e5e14a6e09fd1f95262f9d"><td class="memItemLeft"><a id="gadeddfc7399e5e14a6e09fd1f95262f9d" name="gadeddfc7399e5e14a6e09fd1f95262f9d"></a>
-constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_DEFAULT_MAX_HEADER_LIST_SIZE</b> = 0xFFFFFFFF</td></tr>
-<tr class="memdesc:gadeddfc7399e5e14a6e09fd1f95262f9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认最大头部列表大小 <br /></td></tr>
-<tr class="memitem:gab11f34302b08839a77d5eb90488d6eb8" id="r_gab11f34302b08839a77d5eb90488d6eb8"><td class="memItemLeft"><a id="gab11f34302b08839a77d5eb90488d6eb8" name="gab11f34302b08839a77d5eb90488d6eb8"></a>
-constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>neforce::http::HPACK_STATIC_TABLE_SIZE</b> = 61</td></tr>
-<tr class="memdesc:gab11f34302b08839a77d5eb90488d6eb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">HPACK 静态表条目数 <br /></td></tr>
-<tr class="memitem:ga4c117075a78d1b04897816319685feae" id="r_ga4c117075a78d1b04897816319685feae"><td class="memItemLeft"><a id="ga4c117075a78d1b04897816319685feae" name="ga4c117075a78d1b04897816319685feae"></a>
-constexpr <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><b>neforce::http::HTTP2_CLIENT_PREFACE</b> = &quot;PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n&quot;</td></tr>
-<tr class="memdesc:ga4c117075a78d1b04897816319685feae"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/2 客户端连接前言（RFC 7540 §3.5） <br /></td></tr>
+<tr class="memitem:gae03452d62e4ac43fc398bb6bbf5bf10c" id="r_gae03452d62e4ac43fc398bb6bbf5bf10c"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#gae03452d62e4ac43fc398bb6bbf5bf10c">neforce::http::sse_event</a> (const <a class="el" href="structneforce_1_1http_1_1sse__event__fields.html">sse_event_fields</a> &amp;fields)</td></tr>
+<tr class="memdesc:gae03452d62e4ac43fc398bb6bbf5bf10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">编码一个 Server-Sent Events 事件帧  <br /></td></tr>
+<tr class="memitem:ga9b1edb622a48fec94cac95ae08e6d676" id="r_ga9b1edb622a48fec94cac95ae08e6d676"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga9b1edb622a48fec94cac95ae08e6d676">neforce::http::sse_event</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data)</td></tr>
+<tr class="memdesc:ga9b1edb622a48fec94cac95ae08e6d676"><td class="mdescLeft">&#160;</td><td class="mdescRight">编码一个只包含 data 字段的 SSE 事件帧  <br /></td></tr>
+<tr class="memitem:ga50e2cabef3956c5cc4d2ee1b2c4a22dd" id="r_ga50e2cabef3956c5cc4d2ee1b2c4a22dd"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga50e2cabef3956c5cc4d2ee1b2c4a22dd">neforce::http::sse_comment</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> comment)</td></tr>
+<tr class="memdesc:ga50e2cabef3956c5cc4d2ee1b2c4a22dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">编码一个 SSE 注释帧  <br /></td></tr>
+<tr class="memitem:gab04d6bd6b52d8d140b05f495fd773921" id="r_gab04d6bd6b52d8d140b05f495fd773921"><td class="memTemplParams" colspan="2">template&lt;typename... Middlewares&gt; </td></tr>
+<tr class="memitem:gab04d6bd6b52d8d140b05f495fd773921 template"><td class="memItemLeft">http_route_group&#160;</td><td class="memItemRight"><a class="el" href="#gab04d6bd6b52d8d140b05f495fd773921">neforce::http::http_router::group</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;prefix, Middlewares &amp;&amp;... middlewares)</td></tr>
+<tr class="memdesc:gab04d6bd6b52d8d140b05f495fd773921"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建带中间件的路由分组  <br /></td></tr>
+<tr class="memitem:gad57c9f37d25cf46b759b1962ccf0feba" id="r_gad57c9f37d25cf46b759b1962ccf0feba"><td class="memTemplParams" colspan="2">template&lt;typename... Middlewares&gt; </td></tr>
+<tr class="memitem:gad57c9f37d25cf46b759b1962ccf0feba template"><td class="memItemLeft">http_route_group&#160;</td><td class="memItemRight"><a class="el" href="#gad57c9f37d25cf46b759b1962ccf0feba">neforce::http::http_route_group::group</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;prefix, Middlewares &amp;&amp;... middlewares)</td></tr>
+<tr class="memdesc:gad57c9f37d25cf46b759b1962ccf0feba"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建带中间件的嵌套分组  <br /></td></tr>
+<tr class="memitem:ga8ce0cf9fab48390d82851e3f4e08a18b" id="r_ga8ce0cf9fab48390d82851e3f4e08a18b"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename... Rest&gt; </td></tr>
+<tr class="memitem:ga8ce0cf9fab48390d82851e3f4e08a18b template"><td class="memItemLeft"><a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga8ce0cf9fab48390d82851e3f4e08a18b">neforce::http::http_route_builder::produces</a> (First &amp;&amp;first, Second &amp;&amp;second, Rest &amp;&amp;... rest)</td></tr>
+<tr class="memdesc:ga8ce0cf9fab48390d82851e3f4e08a18b"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明多个可生成的媒体类型  <br /></td></tr>
+<tr class="memitem:ga9635a4af078859c247a015f36b194741" id="r_ga9635a4af078859c247a015f36b194741"><td class="memTemplParams" colspan="2">template&lt;typename First, typename Second, typename... Rest&gt; </td></tr>
+<tr class="memitem:ga9635a4af078859c247a015f36b194741 template"><td class="memItemLeft"><a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga9635a4af078859c247a015f36b194741">neforce::http::http_route_builder::consumes</a> (First &amp;&amp;first, Second &amp;&amp;second, Rest &amp;&amp;... rest)</td></tr>
+<tr class="memdesc:ga9635a4af078859c247a015f36b194741"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明多个可接受的请求媒体类型  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP协议及操作 </p>
-<p>本模块提供了完整的 HTTP/1.1 协议支持，涵盖客户端与服务端消息结构、Cookie与会话管理、 路由分发、中间件过滤器链以及 WebSocket 升级协议。</p>
+<p>本模块提供 HTTP/1.1 客户端与服务端、HTTP/2 客户端与服务端、 WebSocket 客户端与服务端、gRPC、SSE 与流式背压、 Cookie/会话、路由、中间件过滤器链、反向代理与 CONNECT 隧道。</p>
 <h1 class="doxsection"><a class="anchor" id="standards"></a>
 遵循的国际标准</h1>
-<p>本实现严格遵循以下 IETF RFC 与相关标准规范：</p>
 <p><b>HTTP/1.1 核心协议：</b></p><ul>
 <li>**IETF RFC 9110**：HTTP Semantics（HTTP 语义） <a href="https://www.rfc-editor.org/rfc/rfc9110.html">https://www.rfc-editor.org/rfc/rfc9110.html</a></li>
 <li>**IETF RFC 9112**：HTTP/1.1（消息语法与路由） <a href="https://www.rfc-editor.org/rfc/rfc9112.html">https://www.rfc-editor.org/rfc/rfc9112.html</a></li>
 </ul>
 <p><b>HTTP/2 核心协议：</b></p><ul>
-<li>**IETF RFC 7540**：HTTP/2（帧层、流、连接管理） <a href="https://www.rfc-editor.org/rfc/rfc7540.html">https://www.rfc-editor.org/rfc/rfc7540.html</a></li>
+<li>**IETF RFC 9113**：HTTP/2（帧层、流、连接管理，替代 RFC 7540） <a href="https://www.rfc-editor.org/rfc/rfc9113.html">https://www.rfc-editor.org/rfc/rfc9113.html</a></li>
+<li>**IETF RFC 9114**：HTTP/3 <a href="https://www.rfc-editor.org/rfc/rfc9114.html">https://www.rfc-editor.org/rfc/rfc9114.html</a></li>
+<li>**IETF RFC 9000**：QUIC v1 传输协议 <a href="https://www.rfc-editor.org/rfc/rfc9000.html">https://www.rfc-editor.org/rfc/rfc9000.html</a></li>
+<li>**IETF RFC 9204**：QPACK <a href="https://www.rfc-editor.org/rfc/rfc9204.html">https://www.rfc-editor.org/rfc/rfc9204.html</a></li>
 <li>**IETF RFC 7541**：HPACK（HTTP/2 头部压缩算法） <a href="https://www.rfc-editor.org/rfc/rfc7541.html">https://www.rfc-editor.org/rfc/rfc7541.html</a></li>
+</ul>
+<p><b>gRPC 与流式：</b></p><ul>
+<li>**gRPC over HTTP/2**：https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md</li>
+<li>**WHATWG HTML Server-Sent Events**：https://html.spec.whatwg.org/multipage/server-sent-events.html</li>
 </ul>
 <p><b>HTTP 扩展能力：</b></p><ul>
 <li>**IETF RFC 9110 §8**：内容编码协商（Accept-Encoding / Content-Encoding）</li>
 <li>**IETF RFC 9110 §14**：字节范围请求（Range / Content-Range / 206 Partial Content）</li>
 <li>**IETF RFC 9110 §9.3.6**：CONNECT 方法（TCP 隧道代理）</li>
+<li>**IETF RFC 9111**：HTTP 缓存（Cache-Control / Vary / Age / 条件请求） <a href="https://www.rfc-editor.org/rfc/rfc9111.html">https://www.rfc-editor.org/rfc/rfc9111.html</a></li>
+</ul>
+<p><b>表单与多部分：</b></p><ul>
+<li>**IETF RFC 7578**：multipart/form-data <a href="https://www.rfc-editor.org/rfc/rfc7578.html">https://www.rfc-editor.org/rfc/rfc7578.html</a></li>
+<li>**IETF RFC 2046 §5.1**：multipart 媒体类型与 boundary 语法 <a href="https://www.rfc-editor.org/rfc/rfc2046.html">https://www.rfc-editor.org/rfc/rfc2046.html</a></li>
 </ul>
 <p><b>HTTP 状态码与头字段注册：</b></p><ul>
 <li>**IANA HTTP Status Code Registry**：HTTP 状态码注册表 <a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml">https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml</a></li>
@@ -474,7 +470,7 @@ WebSocket 协议细节</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">RSV1-3  </td><td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">保留位，用于扩展  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Opcode  </td><td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">帧类型：Continuation(0)、Text(1)、Binary(2)、Close(8)、Ping(9)、Pong(10)  </td></tr>
+<td class="markdownTableBodyNone">Opcode  </td><td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">Continuation(0)、Text(1)、Binary(2)、Close(8)、Ping(9)、Pong(10)  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">MASK  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">客户端到服务器的帧必须设置掩码  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -488,7 +484,7 @@ WebSocket 协议细节</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">1000  </td><td class="markdownTableBodyNone">Normal Closure  </td><td class="markdownTableBodyNone">正常关闭  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">1001  </td><td class="markdownTableBodyNone">Going Away  </td><td class="markdownTableBodyNone">端点离开（如浏览器关闭）  </td></tr>
+<td class="markdownTableBodyNone">1001  </td><td class="markdownTableBodyNone">Going Away  </td><td class="markdownTableBodyNone">端点离开  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">1002  </td><td class="markdownTableBodyNone">Protocol Error  </td><td class="markdownTableBodyNone">协议错误  </td></tr>
 <tr class="markdownTableRowEven">
@@ -500,37 +496,51 @@ WebSocket 协议细节</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">1011  </td><td class="markdownTableBodyNone">Internal Error  </td><td class="markdownTableBodyNone">服务器内部错误  </td></tr>
 </table>
+<h1 class="doxsection"><a class="anchor" id="http_conformance"></a>
+当前一致性状态</h1>
+<ul>
+<li>**h2spec 2.6.0**：TLS ALPN HTTP/2 服务端 146/146 通过。</li>
+<li>**nghttp2 客户端**：TLS ALPN、:status、DATA、GOAWAY 互操作通过。</li>
+<li>**Autobahn|Testsuite**：1.1.1、2.1 用例通过。</li>
+<li>**进程互操作**：curl、Python h2/grpc/websockets 共 13 项通过。</li>
+<li>**HTTP/2 防护**：请求体 16 MiB、头块 1 MiB、优先级节点 1024、单连接 RST 1000 次上限。</li>
+<li>**HTTP/3/QUIC/QPACK**：QUIC UDP/TLS 1.3/包保护/丢包恢复/迁移、HTTP/3 帧/控制流/请求流、QPACK 静态/动态表与 Huffman。</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="implementation_details"></a>
 实现细节</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">特性  </th><th class="markdownTableHeadNone">规范参数  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">HTTP 版本  </td><td class="markdownTableBodyNone">HTTP/1.1（RFC 9112）与 HTTP/2（RFC 7540）  </td></tr>
+<td class="markdownTableBodyNone">HTTP 版本  </td><td class="markdownTableBodyNone">HTTP/1.1 客户端/服务端；HTTP/2 客户端/服务端（ALPN/h2c；客户端单连接顺序复用）  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">HTTP/2 帧层  </td><td class="markdownTableBodyNone">9 种帧类型：DATA / HEADERS / SETTINGS / PING / GOAWAY / RST_STREAM / WINDOW_UPDATE / PRIORITY / PUSH_PROMISE  </td></tr>
+<td class="markdownTableBodyNone">HTTP/2 帧层  </td><td class="markdownTableBodyNone">DATA / HEADERS / CONTINUATION / SETTINGS / PING / GOAWAY / RST_STREAM / WINDOW_UPDATE / PRIORITY / PUSH_PROMISE  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HTTP/2 客户端  </td><td class="markdownTableBodyNone">h2c Upgrade、TLS ALPN、HPACK、流控、trailers、PING/GOAWAY/RST、连接复用  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">HTTP/2 Push/优先级  </td><td class="markdownTableBodyNone">优先级树（依赖/权重/独占/环）、加权公平调度、PUSH_PROMISE、SETTINGS_ENABLE_PUSH  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">HPACK 头部压缩  </td><td class="markdownTableBodyNone">静态表 61 项 + 动态表 + Huffman 编码（RFC 7541）  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">头部字段大小写  </td><td class="markdownTableBodyNone">不区分大小写，存储为原始大小写  </td></tr>
+<td class="markdownTableBodyNone">头部字段大小写  </td><td class="markdownTableBodyNone">名称大小写不敏感，存储为原始大小写  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">分块传输编码  </td><td class="markdownTableBodyNone">流式增量 chunked 解析，支持 Trailing Headers  </td></tr>
+<td class="markdownTableBodyNone">分块传输编码  </td><td class="markdownTableBodyNone">严格 chunked 状态机，请求侧支持 Trailer  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">内容协商  </td><td class="markdownTableBodyNone">Accept-Encoding 解析，gzip/deflate 响应压缩  </td></tr>
+<td class="markdownTableBodyNone">内容协商  </td><td class="markdownTableBodyNone">Accept-Encoding q 值排序，gzip/zlib-deflate 响应压缩  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">字节范围请求  </td><td class="markdownTableBodyNone">单范围 206 与多范围 multipart/byteranges 206  </td></tr>
+<td class="markdownTableBodyNone">字节范围请求  </td><td class="markdownTableBodyNone">单范围 206 与多范围 multipart/byteranges 206，区分非法/不可满足  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">CONNECT 隧道  </td><td class="markdownTableBodyNone">双工 TCP 隧道中继，用于 HTTPS 代理  </td></tr>
+<td class="markdownTableBodyNone">CONNECT 隧道  </td><td class="markdownTableBodyNone">双工 TCP 隧道 + half-close；目标白名单强制；客户端 HTTPS 代理 CONNECT + TLS-in-TLS  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">路由匹配  </td><td class="markdownTableBodyNone">基于 Segment Radix Tree 的 O(k) 前缀匹配；静态路径、路径参数（:id）、通配符（*）、正则表达式回退  </td></tr>
+<td class="markdownTableBodyNone">路由匹配  </td><td class="markdownTableBodyNone">静态路径、路径参数（:id）、通配符（*）优先；显式正则回退  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">中间件执行顺序  </td><td class="markdownTableBodyNone">预过滤 → 核心过滤 → 路由处理 → 后过滤  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">会话存储  </td><td class="markdownTableBodyNone">可插拔 session_store（内存 / Redis 后端）  </td></tr>
+<td class="markdownTableBodyNone">会话存储  </td><td class="markdownTableBodyNone">内置内存表（shared_ptr 生命周期）或可插拔 store（内存/Redis）  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Cookie 解析  </td><td class="markdownTableBodyNone">支持 Set-Cookie 和 Cookie 头  </td></tr>
+<td class="markdownTableBodyNone">Cookie 解析  </td><td class="markdownTableBodyNone">支持 Set-Cookie 和 Cookie 头；Max-Age 优先于 Expires  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">会话标识符  </td><td class="markdownTableBodyNone">支持 JESSIONID, SESSIONID, PHPSESSID 等常见名称  </td></tr>
+<td class="markdownTableBodyNone">会话标识符  </td><td class="markdownTableBodyNone">默认 JSESSIONID，可配置为 SESSIONID/PHPSESSID 等  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">CSRF 防护  </td><td class="markdownTableBodyNone">Double-Submit Cookie 模式，仅验证状态变更方法  </td></tr>
 <tr class="markdownTableRowOdd">
@@ -538,23 +548,38 @@ WebSocket 协议细节</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">IO Context  </td><td class="markdownTableBodyNone">Linux epoll 边缘触发，min-heap 定时器，单线程异步 I/O  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">WebSocket 运行模式  </td><td class="markdownTableBodyNone">线程模式（3线程/会话）和事件驱动模式（零线程）双模  </td></tr>
+<td class="markdownTableBodyNone">WebSocket 运行模式  </td><td class="markdownTableBodyNone">默认线程模式（3 线程/会话）；事件驱动模式需显式注入 reactor  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">WebSocket 心跳  </td><td class="markdownTableBodyNone">周期性发送 Ping 帧，等待 Pong 响应  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">WebSocket 压缩  </td><td class="markdownTableBodyNone">permessage-deflate（RFC 7692），支持窗口比特位协商与上下文接管  </td></tr>
+<td class="markdownTableBodyNone">WebSocket 客户端  </td><td class="markdownTableBodyNone">ws/wss、握手接受校验、子协议、MASK、分片、UTF-8、关闭码、ping/pong、deflate  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">WebSocket 压缩  </td><td class="markdownTableBodyNone">permessage-deflate（RFC 7692），窗口位协商与上下文接管  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">WebSocket 升级  </td><td class="markdownTableBodyNone">通用 Upgrade 分发器，支持自定义协议处理器  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">gRPC  </td><td class="markdownTableBodyNone">unary、server-stream、bidi、gzip、grpc-accept-encoding、拦截器、trailers  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SSE/流式  </td><td class="markdownTableBodyNone">stream_body/set_sse/sse_event；HTTP/1.1 chunked 与 HTTP/2 DATA、窗口背压  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">HTTP/3 协议  </td><td class="markdownTableBodyNone">QUIC UDP/TLS 1.3/包保护/丢包恢复/迁移、QUIC 连接流状态、HTTP/3 帧/控制流/请求流、QPACK 静态/动态表与 Huffman  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HTTP/3 边界  </td><td class="markdownTableBodyNone">UDP/丢包恢复/拥塞控制与 QUIC TLS 1.3  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">外部一致性  </td><td class="markdownTableBodyNone">h2spec、nghttp2、Autobahn、curl、Python h2/grpc/websockets  </td></tr>
 </table>
-<dl class="section note"><dt>注解</dt><dd>本模块的 HTTP 解析器严格遵循 RFC 9112 语法规则，支持分块传输编码（chunked） 和 Content-Length 两种方式确定消息体长度。WebSocket 实现完整支持 RFC 6455 定义的控制帧（Ping/Pong/Close）和分片消息，并支持 RFC 7692 定义的 permessage-deflate 压缩扩展。HTTP/2 协议层提供纯 C++14 同步帧编解码， 传输层由 <a class="el" href="classneforce_1_1io__context.html" title="统一异步操作核心">io_context</a> 驱动。</dd></dl>
 <dl class="section warning"><dt>警告</dt><dd>生产环境中应始终通过 HTTPS 使用 Secure 属性的 Cookie， 并在敏感路由上启用 CSRF 防护。WebSocket 连接应考虑使用 WSS（WebSocket Secure）。</dd></dl>
 <dl class="section see"><dt>参见</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc9110.html">https://www.rfc-editor.org/rfc/rfc9110.html</a> </dd>
 <dd>
 <a href="https://www.rfc-editor.org/rfc/rfc9112.html">https://www.rfc-editor.org/rfc/rfc9112.html</a> </dd>
 <dd>
-<a href="https://www.rfc-editor.org/rfc/rfc7540.html">https://www.rfc-editor.org/rfc/rfc7540.html</a> </dd>
+<a href="https://www.rfc-editor.org/rfc/rfc9113.html">https://www.rfc-editor.org/rfc/rfc9113.html</a> </dd>
 <dd>
 <a href="https://www.rfc-editor.org/rfc/rfc7541.html">https://www.rfc-editor.org/rfc/rfc7541.html</a> </dd>
+<dd>
+<a href="https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md">https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md</a> </dd>
+<dd>
+<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">https://html.spec.whatwg.org/multipage/server-sent-events.html</a> </dd>
 <dd>
 <a href="https://www.rfc-editor.org/rfc/rfc6265.html">https://www.rfc-editor.org/rfc/rfc6265.html</a> </dd>
 <dd>
@@ -565,9 +590,56 @@ WebSocket 协议细节</h1>
 <a href="https://www.rfc-editor.org/rfc/rfc6066.html">https://www.rfc-editor.org/rfc/rfc6066.html</a> </dd>
 <dd>
 <a href="https://fetch.spec.whatwg.org/">https://fetch.spec.whatwg.org/</a></dd></dl>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
-<a id="gada225e3a5ddc9a71fc7af99daeaebfcf" name="gada225e3a5ddc9a71fc7af99daeaebfcf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gada225e3a5ddc9a71fc7af99daeaebfcf">&#9670;&#160;</a></span>http2_error</h2>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">类型定义说明</h2>
+<a id="ga4636483672f60b6c07f3772b20654bf0" name="ga4636483672f60b6c07f3772b20654bf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4636483672f60b6c07f3772b20654bf0">&#9670;&#160;</a></span>http_problem_extensions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga4636483672f60b6c07f3772b20654bf0">neforce::http::http_problem_extensions</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RFC 9457 Problem Details 扩展成员集合 </p>
+<p>键为扩展成员名，值为字符串形式的内容。 </p>
+
+<p class="definition">在文件 <a class="el" href="http__server__message_8hpp_source.html">http_server_message.hpp</a> 第 <a class="el" href="http__server__message_8hpp_source.html#l00055">55</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga8c06e758c1163bf1e53f16dd8fe52272" name="ga8c06e758c1163bf1e53f16dd8fe52272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8c06e758c1163bf1e53f16dd8fe52272">&#9670;&#160;</a></span>http_push_handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ga8c06e758c1163bf1e53f16dd8fe52272">neforce::http::http_push_handler</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>HTTP/2 服务端推送处理器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>推送资源路径，必须以 '/' 开头 </td></tr>
+    <tr><td class="paramname">headers</td><td>附加请求头 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已发起推送返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅 HTTP/2 连接会注入该回调 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__server__message_8hpp_source.html">http_server_message.hpp</a> 第 <a class="el" href="http__server__message_8hpp_source.html#l00047">47</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">枚举类型说明</h2>
+<a id="ga547ae36cb4b1f7a5029fe2b6fb890c88" name="ga547ae36cb4b1f7a5029fe2b6fb890c88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga547ae36cb4b1f7a5029fe2b6fb890c88">&#9670;&#160;</a></span>http_circuit_state</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -576,7 +648,7 @@ WebSocket 协议细节</h1>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#gada225e3a5ddc9a71fc7af99daeaebfcf">neforce::http::http2_error</a> : <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>
+          <td class="memname">enum class <a class="el" href="#ga547ae36cb4b1f7a5029fe2b6fb890c88">neforce::http::http_circuit_state</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
         </tr>
       </table>
   </td>
@@ -586,44 +658,22 @@ WebSocket 协议细节</h1>
 </table>
 </div><div class="memdoc">
 
-<p>HTTP/2 错误码（RFC 7540 §7） </p>
+<p>熔断状态 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfad306b6fdee05fe87455110ddf6501e6c" name="ggada225e3a5ddc9a71fc7af99daeaebfcfad306b6fdee05fe87455110ddf6501e6c"></a>NO_ERROR&#160;</td><td class="fielddoc"><p>无错误 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga547ae36cb4b1f7a5029fe2b6fb890c88a349e686330723975502e9ef4f939a5ac" name="gga547ae36cb4b1f7a5029fe2b6fb890c88a349e686330723975502e9ef4f939a5ac"></a>closed&#160;</td><td class="fielddoc"><p>正常 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa23f149f0f9ae9ed9e0119e7209178a5d" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa23f149f0f9ae9ed9e0119e7209178a5d"></a>PROTOCOL_ERROR&#160;</td><td class="fielddoc"><p>协议错误 </p>
+<tr><td class="fieldname"><a id="gga547ae36cb4b1f7a5029fe2b6fb890c88a7cef8a734855777c2a9d0caf42666e69" name="gga547ae36cb4b1f7a5029fe2b6fb890c88a7cef8a734855777c2a9d0caf42666e69"></a>open&#160;</td><td class="fielddoc"><p>熔断 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfae8c0c70879b5895c615677261d64a1ee" name="ggada225e3a5ddc9a71fc7af99daeaebfcfae8c0c70879b5895c615677261d64a1ee"></a>INTERNAL_ERROR&#160;</td><td class="fielddoc"><p>内部错误 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa20973c7b1b8e3fe85f3926d10271a8d4" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa20973c7b1b8e3fe85f3926d10271a8d4"></a>FLOW_CONTROL_ERROR&#160;</td><td class="fielddoc"><p>流控违规 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa653e43604415577e4a01fef2e382c9d1" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa653e43604415577e4a01fef2e382c9d1"></a>SETTINGS_TIMEOUT&#160;</td><td class="fielddoc"><p>SETTINGS 确认超时 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa795fcd4a9695a63ff230ad23d4122917" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa795fcd4a9695a63ff230ad23d4122917"></a>STREAM_CLOSED&#160;</td><td class="fielddoc"><p>流已关闭 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa3d53bd153221a9a3bc76c346f457b3c3" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa3d53bd153221a9a3bc76c346f457b3c3"></a>FRAME_SIZE_ERROR&#160;</td><td class="fielddoc"><p>帧大小错误 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa3e2449dc6a7f4aee6278f70865604374" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa3e2449dc6a7f4aee6278f70865604374"></a>REFUSED_STREAM&#160;</td><td class="fielddoc"><p>流被拒绝 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa2027c027133e22c8929e2874dc44dd36" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa2027c027133e22c8929e2874dc44dd36"></a>CANCEL&#160;</td><td class="fielddoc"><p>流取消 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa4d8716f0326b9aaf347c6f217e62e8bc" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa4d8716f0326b9aaf347c6f217e62e8bc"></a>COMPRESSION_ERROR&#160;</td><td class="fielddoc"><p>压缩错误 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa9bccf65b7a01f8d62c945340236971ae" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa9bccf65b7a01f8d62c945340236971ae"></a>CONNECT_ERROR&#160;</td><td class="fielddoc"><p>CONNECT 错误 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfa3b119c9fe92621433d72165a79e94409" name="ggada225e3a5ddc9a71fc7af99daeaebfcfa3b119c9fe92621433d72165a79e94409"></a>ENHANCE_YOUR_CALM&#160;</td><td class="fielddoc"><p>速率过高 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfae5102d0ed2cad3aac7cb2d47d14d3b2e" name="ggada225e3a5ddc9a71fc7af99daeaebfcfae5102d0ed2cad3aac7cb2d47d14d3b2e"></a>INADEQUATE_SECURITY&#160;</td><td class="fielddoc"><p>安全不足 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggada225e3a5ddc9a71fc7af99daeaebfcfac54d292457fb2007bab47625c8aa42fa" name="ggada225e3a5ddc9a71fc7af99daeaebfcfac54d292457fb2007bab47625c8aa42fa"></a>HTTP_1_1_REQUIRED&#160;</td><td class="fielddoc"><p>需要 HTTP/1.1 </p>
+<tr><td class="fieldname"><a id="gga547ae36cb4b1f7a5029fe2b6fb890c88a19b68b9675242d0153b6085920a5dad8" name="gga547ae36cb4b1f7a5029fe2b6fb890c88a19b68b9675242d0153b6085920a5dad8"></a>half_open&#160;</td><td class="fielddoc"><p>半开探测 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00063">63</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__pool_8hpp_source.html">http_client_pool.hpp</a> 第 <a class="el" href="http__client__pool_8hpp_source.html#l00022">22</a> 行定义.</p>
 
 </div>
 </div>
-<a id="gac11d9ecd1a39eb6d5a1988be691ec0d6" name="gac11d9ecd1a39eb6d5a1988be691ec0d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gac11d9ecd1a39eb6d5a1988be691ec0d6">&#9670;&#160;</a></span>http2_frame_type</h2>
+<a id="gaa29308531155abd7160bb1cb22031d97" name="gaa29308531155abd7160bb1cb22031d97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa29308531155abd7160bb1cb22031d97">&#9670;&#160;</a></span>http_client_error</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -632,7 +682,7 @@ WebSocket 协议细节</h1>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#gac11d9ecd1a39eb6d5a1988be691ec0d6">neforce::http::http2_frame_type</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+          <td class="memname">enum class <a class="el" href="#gaa29308531155abd7160bb1cb22031d97">neforce::http::http_client_error</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
         </tr>
       </table>
   </td>
@@ -642,36 +692,30 @@ WebSocket 协议细节</h1>
 </table>
 </div><div class="memdoc">
 
-<p>HTTP/2 帧类型（RFC 7540 §6） </p>
+<p>HTTP 客户端结构化错误分类 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6ae44f9e348e41cb272efa87387728571b" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6ae44f9e348e41cb272efa87387728571b"></a>DATA&#160;</td><td class="fielddoc"><p>请求/响应体数据 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97a334c4a4c42fdb79d7ebc3e73b517e6f8" name="ggaa29308531155abd7160bb1cb22031d97a334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>无错误 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6a1242249ca7c09fa7634e292cf2819f85" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6a1242249ca7c09fa7634e292cf2819f85"></a>HEADERS&#160;</td><td class="fielddoc"><p>头部块 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97ab640a0ce465fa2a4150c36b305c1c11b" name="ggaa29308531155abd7160bb1cb22031d97ab640a0ce465fa2a4150c36b305c1c11b"></a>connect&#160;</td><td class="fielddoc"><p>连接或代理隧道建立失败 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6acaf55db72c49969e2ed270adbcd0a8f5" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6acaf55db72c49969e2ed270adbcd0a8f5"></a>PRIORITY&#160;</td><td class="fielddoc"><p>流优先级 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97a2541d938b0a58946090d7abdde0d3890" name="ggaa29308531155abd7160bb1cb22031d97a2541d938b0a58946090d7abdde0d3890"></a>send&#160;</td><td class="fielddoc"><p>请求发送失败 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6ab1f3602a647feee25f03b754f03316c0" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6ab1f3602a647feee25f03b754f03316c0"></a>RST_STREAM&#160;</td><td class="fielddoc"><p>流终止 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97acbd71f0d3114139d38a8d080d610e5fd" name="ggaa29308531155abd7160bb1cb22031d97acbd71f0d3114139d38a8d080d610e5fd"></a>receive&#160;</td><td class="fielddoc"><p>对端关闭或接收失败 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6aed6f7aca7887a927b9ed3d62aa347a86" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6aed6f7aca7887a927b9ed3d62aa347a86"></a>SETTINGS&#160;</td><td class="fielddoc"><p>连接配置参数 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97a90272dda245ae1fb3cf197e91a8689dc" name="ggaa29308531155abd7160bb1cb22031d97a90272dda245ae1fb3cf197e91a8689dc"></a>timeout&#160;</td><td class="fielddoc"><p>连接、发送、接收或请求超时 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6aa2302bddf66a619a09f67beb7c446504" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6aa2302bddf66a619a09f67beb7c446504"></a>PUSH_PROMISE&#160;</td><td class="fielddoc"><p>服务端推送承诺 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97a81788ba0d7d02d81c063dbca621ba11b" name="ggaa29308531155abd7160bb1cb22031d97a81788ba0d7d02d81c063dbca621ba11b"></a>protocol&#160;</td><td class="fielddoc"><p>响应解析、分帧或协议错误 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6ae07ff41a486c27c095a15898dcca34d1" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6ae07ff41a486c27c095a15898dcca34d1"></a>PING&#160;</td><td class="fielddoc"><p>连接活性检测 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6a21c426cbdb92c2439053c570eb511c30" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6a21c426cbdb92c2439053c570eb511c30"></a>GOAWAY&#160;</td><td class="fielddoc"><p>优雅关闭连接 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6a8930ff86ec057f61f21407e49bf82e6d" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6a8930ff86ec057f61f21407e49bf82e6d"></a>WINDOW_UPDATE&#160;</td><td class="fielddoc"><p>流控窗口更新 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ggac11d9ecd1a39eb6d5a1988be691ec0d6aa912ad8cd8aeb3f2762b4359d4c36583" name="ggac11d9ecd1a39eb6d5a1988be691ec0d6aa912ad8cd8aeb3f2762b4359d4c36583"></a>CONTINUATION&#160;</td><td class="fielddoc"><p>头部块续帧 </p>
+<tr><td class="fieldname"><a id="ggaa29308531155abd7160bb1cb22031d97a38881e0a24039dc2621e1d6f86cb71f7" name="ggaa29308531155abd7160bb1cb22031d97a38881e0a24039dc2621e1d6f86cb71f7"></a>cancelled&#160;</td><td class="fielddoc"><p>本地取消 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00043">43</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00047">47</a> 行定义.</p>
 
 </div>
 </div>
-<a id="ga732e3de637bb479a0c79de4242f47de8" name="ga732e3de637bb479a0c79de4242f47de8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga732e3de637bb479a0c79de4242f47de8">&#9670;&#160;</a></span>http2_settings_id</h2>
+<a id="gad0c8524dd783d1f7a40cf2b5de78ceb5" name="gad0c8524dd783d1f7a40cf2b5de78ceb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0c8524dd783d1f7a40cf2b5de78ceb5">&#9670;&#160;</a></span>http_password_scheme</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -680,7 +724,7 @@ WebSocket 协议细节</h1>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#ga732e3de637bb479a0c79de4242f47de8">neforce::http::http2_settings_id</a> : <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>
+          <td class="memname">enum class <a class="el" href="#gad0c8524dd783d1f7a40cf2b5de78ceb5">neforce::http::http_password_scheme</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
         </tr>
       </table>
   </td>
@@ -690,28 +734,24 @@ WebSocket 协议细节</h1>
 </table>
 </div><div class="memdoc">
 
-<p>HTTP/2 SETTINGS 参数标识符（RFC 7540 §6.5.2） </p>
+<p>口令哈希方案 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8ab21db98ae5570cf2d2eea1ae84dadc0c" name="gga732e3de637bb479a0c79de4242f47de8ab21db98ae5570cf2d2eea1ae84dadc0c"></a>HEADER_TABLE_SIZE&#160;</td><td class="fielddoc"><p>HPACK 动态表最大大小 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846" name="ggad0c8524dd783d1f7a40cf2b5de78ceb5a8bf00f8d77a17aef6161a4916e825846"></a>pbkdf2_sha256&#160;</td><td class="fielddoc"><p>PBKDF2-HMAC-SHA256 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8a230ce83dbccb31567e5e780d698c7d1d" name="gga732e3de637bb479a0c79de4242f47de8a230ce83dbccb31567e5e780d698c7d1d"></a>ENABLE_PUSH&#160;</td><td class="fielddoc"><p>是否启用服务端推送 </p>
+<tr><td class="fieldname"><a id="ggad0c8524dd783d1f7a40cf2b5de78ceb5a51f01b313d48b72f46376150e6e12a98" name="ggad0c8524dd783d1f7a40cf2b5de78ceb5a51f01b313d48b72f46376150e6e12a98"></a>bcrypt&#160;</td><td class="fielddoc"><p>bcrypt（<span class="tt">$2b$</span> 格式） </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8af6fa2500b99d7b98c0bb4479135f7967" name="gga732e3de637bb479a0c79de4242f47de8af6fa2500b99d7b98c0bb4479135f7967"></a>MAX_CONCURRENT_STREAMS&#160;</td><td class="fielddoc"><p>最大并发流数 </p>
+<tr><td class="fieldname"><a id="ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a" name="ggad0c8524dd783d1f7a40cf2b5de78ceb5a167a2eb277550fdbfeb0b239569ac03a"></a>argon2id&#160;</td><td class="fielddoc"><p>Argon2id </p>
 </td></tr>
-<tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8addacca0555b4339b6e9dd1818d95e338" name="gga732e3de637bb479a0c79de4242f47de8addacca0555b4339b6e9dd1818d95e338"></a>INITIAL_WINDOW_SIZE&#160;</td><td class="fielddoc"><p>流级初始窗口大小 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8ae787c90dc72d889f3497d9f97ab0236e" name="gga732e3de637bb479a0c79de4242f47de8ae787c90dc72d889f3497d9f97ab0236e"></a>MAX_FRAME_SIZE&#160;</td><td class="fielddoc"><p>最大帧负载大小 </p>
-</td></tr>
-<tr><td class="fieldname"><a id="gga732e3de637bb479a0c79de4242f47de8a3b178b97bc72243896a77eed1af09f19" name="gga732e3de637bb479a0c79de4242f47de8a3b178b97bc72243896a77eed1af09f19"></a>MAX_HEADER_LIST_SIZE&#160;</td><td class="fielddoc"><p>最大头部列表大小 </p>
+<tr><td class="fieldname"><a id="ggad0c8524dd783d1f7a40cf2b5de78ceb5aad921d60486366258809553a3db49a4a" name="ggad0c8524dd783d1f7a40cf2b5de78ceb5aad921d60486366258809553a3db49a4a"></a>unknown&#160;</td><td class="fielddoc"><p>无法识别的方案 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00083">83</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__auth_8hpp_source.html">http_auth.hpp</a> 第 <a class="el" href="http__auth_8hpp_source.html#l00242">242</a> 行定义.</p>
 
 </div>
 </div>
-<a id="gaf6b6bb3dae52d6afe10be25d22c4c5ab" name="gaf6b6bb3dae52d6afe10be25d22c4c5ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gaf6b6bb3dae52d6afe10be25d22c4c5ab">&#9670;&#160;</a></span>lb_strategy</h2>
+<a id="ga42efc0a69821d90b593633f04f6aa24a" name="ga42efc0a69821d90b593633f04f6aa24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga42efc0a69821d90b593633f04f6aa24a">&#9670;&#160;</a></span>http_stream_completion</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -720,7 +760,7 @@ WebSocket 协议细节</h1>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="#gaf6b6bb3dae52d6afe10be25d22c4c5ab">neforce::http::lb_strategy</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+          <td class="memname">enum class <a class="el" href="#ga42efc0a69821d90b593633f04f6aa24a">neforce::http::http_stream_completion</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
         </tr>
       </table>
   </td>
@@ -730,19 +770,106 @@ WebSocket 协议细节</h1>
 </table>
 </div><div class="memdoc">
 
-<p>负载均衡策略 </p>
+<p>流式交换的完成状态 </p>
 <table class="fieldtable">
-<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71" name="ggaf6b6bb3dae52d6afe10be25d22c4c5aba1ebd8dbf8c34e255f5cbf28f35860b71"></a>ROUND_ROBIN&#160;</td><td class="fielddoc"><p>轮询 </p>
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga42efc0a69821d90b593633f04f6aa24aab46fcfc8570e99c4f30c788b35032504" name="gga42efc0a69821d90b593633f04f6aa24aab46fcfc8570e99c4f30c788b35032504"></a>not_streaming&#160;</td><td class="fielddoc"><p>非流式交换 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600" name="ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600"></a>LEAST_CONNECTIONS&#160;</td><td class="fielddoc"><p>最少连接 </p>
+<tr><td class="fieldname"><a id="gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1" name="gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1"></a>complete&#160;</td><td class="fielddoc"><p>正文和尾部字段已完整接收 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c" name="ggaf6b6bb3dae52d6afe10be25d22c4c5abae9d8ebf89324671ee286fa7bf1a2c16c"></a>WEIGHTED&#160;</td><td class="fielddoc"><p>加权轮询 </p>
+<tr><td class="fieldname"><a id="gga42efc0a69821d90b593633f04f6aa24aa38881e0a24039dc2621e1d6f86cb71f7" name="gga42efc0a69821d90b593633f04f6aa24aa38881e0a24039dc2621e1d6f86cb71f7"></a>cancelled&#160;</td><td class="fielddoc"><p>本地取消 </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ggaf6b6bb3dae52d6afe10be25d22c4c5aba170e02e86972c2be8559884cc3c12254" name="ggaf6b6bb3dae52d6afe10be25d22c4c5aba170e02e86972c2be8559884cc3c12254"></a>RANDOM&#160;</td><td class="fielddoc"><p>随机 </p>
+<tr><td class="fieldname"><a id="gga42efc0a69821d90b593633f04f6aa24aa56c27b1ab1a5a5a0eae853cabb4dc0c1" name="gga42efc0a69821d90b593633f04f6aa24aa56c27b1ab1a5a5a0eae853cabb4dc0c1"></a>timed_out&#160;</td><td class="fielddoc"><p>等待发送或接收进展超时 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga42efc0a69821d90b593633f04f6aa24aa26934eb377001f66e37289a5c93fe284" name="gga42efc0a69821d90b593633f04f6aa24aa26934eb377001f66e37289a5c93fe284"></a>failed&#160;</td><td class="fielddoc"><p>连接、传输、正文生成或协议错误 </p>
 </td></tr>
 </table>
 
-<p class="definition">在文件 <a class="el" href="load__balancer_8hpp_source.html">load_balancer.hpp</a> 第 <a class="el" href="load__balancer_8hpp_source.html#l00028">28</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00035">35</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga193f37a18c778ceb7dbff16598179a4a" name="ga193f37a18c778ceb7dbff16598179a4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga193f37a18c778ceb7dbff16598179a4a">&#9670;&#160;</a></span>multipart_error</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga193f37a18c778ceb7dbff16598179a4a">neforce::http::multipart_error</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>multipart/form-data 解析错误类别 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8" name="gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8"></a>none&#160;</td><td class="fielddoc"><p>无错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e" name="gga193f37a18c778ceb7dbff16598179a4aab261c32bbfbe77f311bd660180904b2e"></a>missing_content_type&#160;</td><td class="fielddoc"><p>Content-Type 不是 multipart/form-data 或缺少该头 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0" name="gga193f37a18c778ceb7dbff16598179a4aa054d8e8492ebe6973612f6aae0b2ece0"></a>missing_boundary&#160;</td><td class="fielddoc"><p>Content-Type 缺少 boundary 参数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11" name="gga193f37a18c778ceb7dbff16598179a4aa9d7e571061f94c0de9acc8fc78f4aa11"></a>invalid_boundary&#160;</td><td class="fielddoc"><p>boundary 长度不在 1-70 字节或含非法字符 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2" name="gga193f37a18c778ceb7dbff16598179a4aaa0ad2a0b0a7c1888f2b2bec2b63ef5a2"></a>malformed_body&#160;</td><td class="fielddoc"><p>报文结构非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8" name="gga193f37a18c778ceb7dbff16598179a4aa30a45fc2fd40ce7ef222f272cd89c2d8"></a>missing_disposition&#160;</td><td class="fielddoc"><p>part 缺少 Content-Disposition 头 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923" name="gga193f37a18c778ceb7dbff16598179a4aab06d1db11321396efb70c5c483b11923"></a>missing_name&#160;</td><td class="fielddoc"><p>Content-Disposition 缺少 name 参数 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342" name="gga193f37a18c778ceb7dbff16598179a4aa935ac13ecfe02907cd50a8d4d0636342"></a>too_many_parts&#160;</td><td class="fielddoc"><p>part 数量超过 max_fields </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019" name="gga193f37a18c778ceb7dbff16598179a4aaf62e1b73110ffb3297bef6d93dddf019"></a>part_too_large&#160;</td><td class="fielddoc"><p>单个 part 正文超过 max_field_size </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350" name="gga193f37a18c778ceb7dbff16598179a4aa91bea70b0239116f3209aae4562f6350"></a>total_too_large&#160;</td><td class="fielddoc"><p>累计正文超过 max_total_size </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948" name="gga193f37a18c778ceb7dbff16598179a4aa7ca3e288ec9dd83266d521342930d948"></a>headers_too_large&#160;</td><td class="fielddoc"><p>part 头部超过 max_header_size </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="multipart__parser_8hpp_source.html">multipart_parser.hpp</a> 第 <a class="el" href="multipart__parser_8hpp_source.html#l00025">25</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga5f338c16fc6daaf2070004e05bec8cce" name="ga5f338c16fc6daaf2070004e05bec8cce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f338c16fc6daaf2070004e05bec8cce">&#9670;&#160;</a></span>range_parse_result</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga5f338c16fc6daaf2070004e05bec8cce">neforce::http::range_parse_result</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Range 头解析结果 </p>
+<p>RFC 9110 §14.2/§14.4 要求区分语法错误或未知单位（忽略 Range，200）与合法但不可满足（416）。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga5f338c16fc6daaf2070004e05bec8ccea444bcb3a3fcf8389296c49467f27e1d6" name="gga5f338c16fc6daaf2070004e05bec8ccea444bcb3a3fcf8389296c49467f27e1d6"></a>ok&#160;</td><td class="fielddoc"><p>至少有一个可满足范围 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c" name="gga5f338c16fc6daaf2070004e05bec8cceac96c3b9644f1609709c073a02cce0f7c"></a>unsatisfiable&#160;</td><td class="fielddoc"><p>语法合法但没有任何可满足范围 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga5f338c16fc6daaf2070004e05bec8ccea567bc1d268f135496de3d5b946b691f3" name="gga5f338c16fc6daaf2070004e05bec8ccea567bc1d268f135496de3d5b946b691f3"></a>ignore&#160;</td><td class="fielddoc"><p>语法错误、未知单位或范围数量超限，应忽略 Range </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="http__range_8hpp_source.html">http_range.hpp</a> 第 <a class="el" href="http__range_8hpp_source.html#l00033">33</a> 行定义.</p>
 
 </div>
 </div>
@@ -761,12 +888,12 @@ WebSocket 协议细节</h1>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>total_size</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>total_size</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>构建Content-Range头部值 </p>
+<p>构建 Content-Range 头部值 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">range</td><td>字节范围 </td></tr>
@@ -774,7 +901,7 @@ WebSocket 协议细节</h1>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>Content-Range值，如 "bytes 0-1023/4096" </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>Content-Range </dd></dl>
 
 <p class="reference">引用了 <a class="el" href="#gab27deecbac2ba18fcfaacf4c2240f23c">build_content_range()</a>.</p>
 
@@ -806,12 +933,12 @@ WebSocket 协议细节</h1>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1function.html">function</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>(const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;)&gt;</td>          <td class="paramname"><span class="paramname"><em>get_range_body</em></span>, </td>
+          <td class="paramtype">function&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>(const <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &amp;)&gt;</td>          <td class="paramname"><span class="paramname"><em>get_range_body</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>total_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>total_size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -835,44 +962,473 @@ WebSocket 协议细节</h1>
 
 </div>
 </div>
-<a id="ga55ac6b4a45b33e8b7c93b980dd505ac8" name="ga55ac6b4a45b33e8b7c93b980dd505ac8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga55ac6b4a45b33e8b7c93b980dd505ac8">&#9670;&#160;</a></span>parse_ranges()</h2>
+<a id="ga9635a4af078859c247a015f36b194741" name="ga9635a4af078859c247a015f36b194741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9635a4af078859c247a015f36b194741">&#9670;&#160;</a></span>consumes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename... Rest&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::consumes </td>
+          <td>(</td>
+          <td class="paramtype">First &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Second &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rest &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明多个可接受的请求媒体类型 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>第一个媒体类型 </td></tr>
+    <tr><td class="paramname">second</td><td>第二个媒体类型 </td></tr>
+    <tr><td class="paramname">rest</td><td>其余媒体类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__router_8hpp_source.html">http_router.hpp</a> 第 <a class="el" href="http__router_8hpp_source.html#l00786">786</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="classneforce_1_1http_1_1http__route__builder.html#aa764c963730ef561d3a6e3782678c01e">consumes()</a>, <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a> , 以及 <a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a>.</p>
+
+</div>
+</div>
+<a id="gad57c9f37d25cf46b759b1962ccf0feba" name="gad57c9f37d25cf46b759b1962ccf0feba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad57c9f37d25cf46b759b1962ccf0feba">&#9670;&#160;</a></span>group() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Middlewares&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">http_route_group neforce::http::http_route_group::group </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prefix</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Middlewares &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>middlewares</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建带中间件的嵌套分组 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prefix</td><td>相对于当前分组的前缀 </td></tr>
+    <tr><td class="paramname">middlewares</td><td>嵌套分组私有的中间件对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>嵌套分组 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__router_8hpp_source.html">http_router.hpp</a> 第 <a class="el" href="http__router_8hpp_source.html#l00769">769</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>, <a class="el" href="classneforce_1_1http_1_1http__route__group.html#a2425225dd95f9d25c2bd855f14dc92d9">group()</a> , 以及 <a class="el" href="classneforce_1_1http_1_1http__route__group.html#abe4324fb6506b8369753fcd6297faad4">prefix()</a>.</p>
+
+</div>
+</div>
+<a id="gab04d6bd6b52d8d140b05f495fd773921" name="gab04d6bd6b52d8d140b05f495fd773921"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab04d6bd6b52d8d140b05f495fd773921">&#9670;&#160;</a></span>group() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Middlewares&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">http_route_group neforce::http::http_router::group </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>prefix</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Middlewares &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>middlewares</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建带中间件的路由分组 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prefix</td><td>分组路径前缀 </td></tr>
+    <tr><td class="paramname">middlewares</td><td>分组共享的中间件对象，所有权将被转移给分组 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>路由分组对象 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__router_8hpp_source.html">http_router.hpp</a> 第 <a class="el" href="http__router_8hpp_source.html#l00761">761</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a> , 以及 <a class="el" href="classneforce_1_1http_1_1http__router.html#ae02d3f1fe0f67380e00b897108412dd7">group()</a>.</p>
+
+</div>
+</div>
+<a id="gada6598a423e5b0063681f62afe25db19" name="gada6598a423e5b0063681f62afe25db19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gada6598a423e5b0063681f62afe25db19">&#9670;&#160;</a></span>http_parse_basic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__basic__credentials.html">http_basic_credentials</a> &gt; neforce::http::http_parse_basic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>header</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 Authorization: Basic </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">header</td><td>头值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>凭据，失败返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gada6598a423e5b0063681f62afe25db19">http_parse_basic()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gada6598a423e5b0063681f62afe25db19">http_parse_basic()</a>.</p>
+
+</div>
+</div>
+<a id="gaf68ef6d3fd1a1546821f9502bddcf6e2" name="gaf68ef6d3fd1a1546821f9502bddcf6e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf68ef6d3fd1a1546821f9502bddcf6e2">&#9670;&#160;</a></span>http_parse_bearer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::http::http_parse_bearer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>header</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 Authorization: Bearer </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">header</td><td>头值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>token，失败返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gaf68ef6d3fd1a1546821f9502bddcf6e2">http_parse_bearer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gaf68ef6d3fd1a1546821f9502bddcf6e2">http_parse_bearer()</a>.</p>
+
+</div>
+</div>
+<a id="gade7beb6644307f660c08da0badfcfbf8" name="gade7beb6644307f660c08da0badfcfbf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade7beb6644307f660c08da0badfcfbf8">&#9670;&#160;</a></span>http_www_authenticate() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::http_www_authenticate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>challenges</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拼接多个 WWW-Authenticate challenge </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">challenges</td><td>challenge 列表，按给定顺序以逗号分隔拼接 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>适合写入单个 <span class="tt">WWW-Authenticate</span> 头的值 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>调用方可先用单 challenge 重载生成每一项，再拼接 Basic 与 Bearer </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga271837ba47c23d5b92dd94f17f7e806a">http_www_authenticate()</a>.</p>
+
+</div>
+</div>
+<a id="ga271837ba47c23d5b92dd94f17f7e806a" name="ga271837ba47c23d5b92dd94f17f7e806a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga271837ba47c23d5b92dd94f17f7e806a">&#9670;&#160;</a></span>http_www_authenticate() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::http_www_authenticate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>scheme</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>realm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>error</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>生成单个 WWW-Authenticate challenge </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scheme</td><td>Basic/Bearer </td></tr>
+    <tr><td class="paramname">realm</td><td>域 </td></tr>
+    <tr><td class="paramname">error</td><td>可选 error </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>头值 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga271837ba47c23d5b92dd94f17f7e806a">http_www_authenticate()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gade7beb6644307f660c08da0badfcfbf8">http_www_authenticate()</a> , 以及 <a class="el" href="#ga271837ba47c23d5b92dd94f17f7e806a">http_www_authenticate()</a>.</p>
+
+</div>
+</div>
+<a id="ga2dea58c06a26796b11b38de65067b456" name="ga2dea58c06a26796b11b38de65067b456"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2dea58c06a26796b11b38de65067b456">&#9670;&#160;</a></span>parse_ranges_ex()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt; neforce::http::parse_ranges </td>
+          <td class="memname"><a class="el" href="#ga5f338c16fc6daaf2070004e05bec8cce">range_parse_result</a> neforce::http::parse_ranges_ex </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>range_header</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>file_size</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>file_size</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>max_ranges</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1byte__range.html">byte_range</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ranges</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_ranges</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>解析HTTP Range头部值 </p>
+<p>解析 Range 头并区分可满足性 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">range_header</td><td>Range头部值（不含"bytes="前缀） </td></tr>
-    <tr><td class="paramname">file_size</td><td>文件总大小 </td></tr>
-    <tr><td class="paramname">max_ranges</td><td>最大允许的范围数量，超出时拒绝整个请求 </td></tr>
+    <tr><td class="paramname">range_header</td><td>Range 字段值 </td></tr>
+    <tr><td class="paramname">file_size</td><td>表示总长度 </td></tr>
+    <tr><td class="paramname">ranges</td><td>输出可满足范围 </td></tr>
+    <tr><td class="paramname">max_ranges</td><td>最大允许范围数量 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>解析出的字节范围列表，无效返回空vector </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>解析结果 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="#ga55ac6b4a45b33e8b7c93b980dd505ac8">parse_ranges()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ga2dea58c06a26796b11b38de65067b456">parse_ranges_ex()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#ga55ac6b4a45b33e8b7c93b980dd505ac8">parse_ranges()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ga2dea58c06a26796b11b38de65067b456">parse_ranges_ex()</a>.</p>
+
+</div>
+</div>
+<a id="ga8ce0cf9fab48390d82851e3f4e08a18b" name="ga8ce0cf9fab48390d82851e3f4e08a18b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8ce0cf9fab48390d82851e3f4e08a18b">&#9670;&#160;</a></span>produces()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename First, typename Second, typename... Rest&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder</a> &amp; neforce::http::http_route_builder::produces </td>
+          <td>(</td>
+          <td class="paramtype">First &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Second &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>second</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rest &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>rest</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明多个可生成的媒体类型 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>第一个媒体类型 </td></tr>
+    <tr><td class="paramname">second</td><td>第二个媒体类型 </td></tr>
+    <tr><td class="paramname">rest</td><td>其余媒体类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http__router_8hpp_source.html">http_router.hpp</a> 第 <a class="el" href="http__router_8hpp_source.html#l00777">777</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>, <a class="el" href="classneforce_1_1http_1_1http__route__builder.html#a318ab55105823d38fa691b54fc65b1ad">http_route_builder()</a> , 以及 <a class="el" href="classneforce_1_1http_1_1http__route__builder.html#ac1d994e92597ccdab28180da3edfc0fe">produces()</a>.</p>
+
+</div>
+</div>
+<a id="ga50e2cabef3956c5cc4d2ee1b2c4a22dd" name="ga50e2cabef3956c5cc4d2ee1b2c4a22dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga50e2cabef3956c5cc4d2ee1b2c4a22dd">&#9670;&#160;</a></span>sse_comment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::sse_comment </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>comment</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>编码一个 SSE 注释帧 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">comment</td><td>注释文本，通常用于心跳 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>以空行结尾的注释帧文本 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>comment 含有 CR/LF 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ga50e2cabef3956c5cc4d2ee1b2c4a22dd">sse_comment()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga50e2cabef3956c5cc4d2ee1b2c4a22dd">sse_comment()</a>.</p>
+
+</div>
+</div>
+<a id="gae03452d62e4ac43fc398bb6bbf5bf10c" name="gae03452d62e4ac43fc398bb6bbf5bf10c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae03452d62e4ac43fc398bb6bbf5bf10c">&#9670;&#160;</a></span>sse_event() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::sse_event </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1sse__event__fields.html">sse_event_fields</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fields</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>编码一个 Server-Sent Events 事件帧 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fields</td><td>事件字段 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>以空行结尾的 SSE 帧文本 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1http__exception.html" title="HTTP操作异常">http_exception</a></td><td>event 或 id 含有 CR/LF 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>输出使用 LF 作为行分隔符 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#gae03452d62e4ac43fc398bb6bbf5bf10c">sse_event()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gae03452d62e4ac43fc398bb6bbf5bf10c">sse_event()</a> , 以及 <a class="el" href="#ga9b1edb622a48fec94cac95ae08e6d676">sse_event()</a>.</p>
+
+</div>
+</div>
+<a id="ga9b1edb622a48fec94cac95ae08e6d676" name="ga9b1edb622a48fec94cac95ae08e6d676"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9b1edb622a48fec94cac95ae08e6d676">&#9670;&#160;</a></span>sse_event() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::sse_event </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>编码一个只包含 data 字段的 SSE 事件帧 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>事件数据，每一行都会编码为独立的 data 字段 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>以空行结尾的 SSE 帧文本 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#gae03452d62e4ac43fc398bb6bbf5bf10c">sse_event()</a>.</p>
 
 </div>
 </div>
@@ -889,7 +1445,7 @@ WebSocket 协议细节</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___memory_view" kind="group">
     <compoundname>MemoryView</compoundname>
     <title>内存视图</title>
@@ -18,14 +18,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="468" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="468" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="470" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="470" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="group___memory_view_1ga533a464153c7fc34d3fa5d92854c8613" prot="public" static="no">
+      <memberdef kind="typedef" id="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" prot="public" static="no">
         <type>memory_view&lt; const byte_t &gt;</type>
-        <definition>using neforce::cbyte_view = memory_view&lt;const byte_t&gt;</definition>
+        <definition>using neforce::const_byte_view = memory_view&lt;const byte_t&gt;</definition>
         <argsstring></argsstring>
-        <name>cbyte_view</name>
-        <qualifiedname>neforce::cbyte_view</qualifiedname>
+        <name>const_byte_view</name>
+        <qualifiedname>neforce::const_byte_view</qualifiedname>
         <briefdescription>
 <para>常量字节视图类型别名 </para>
         </briefdescription>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="471" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="471" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="473" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="473" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -43,7 +43,6 @@
         <argsstring></argsstring>
         <name>dynamic_extent</name>
         <qualifiedname>neforce::dynamic_extent</qualifiedname>
-        <initializer>= numeric_traits&lt;size_t&gt;::max()</initializer>
         <briefdescription>
 <para>动态范围标记，表示大小在运行时确定 </para>
         </briefdescription>
@@ -51,11 +50,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="28" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="28" bodyend="-1"/>
-        <referencedby refid="classneforce_1_1memory__view_1a91f62e341c3fe709a3ce2213242a5fa8">neforce::memory_view&lt; char &gt;::explicit</referencedby>
-        <referencedby refid="classneforce_1_1memory__view_1af2c1f93eb5a232c820ded179af35aa24">neforce::memory_view&lt; char &gt;::explicit</referencedby>
-        <referencedby refid="classneforce_1_1memory__view_1a61443f4e9ae317d77bd801d9791a63ae">neforce::memory_view&lt; char &gt;::memory_view</referencedby>
-        <referencedby refid="classneforce_1_1memory__view_1a03a62d7864952e7ad43d244634166da7" compoundref="memory__view_8hpp" startline="437" endline="446">neforce::memory_view&lt; char &gt;::view</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="29" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="29" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1memory__view_1af4c3fa4f1967d2c685441495a554c710">neforce::memory_view&lt; T &gt;::explicit</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a05c25c6b43f671ef68ee1e0af59da2f9">neforce::memory_view&lt; T &gt;::explicit</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a61443f4e9ae317d77bd801d9791a63ae">neforce::memory_view&lt; T &gt;::memory_view</referencedby>
+        <referencedby refid="classneforce_1_1memory__view_1a03a62d7864952e7ad43d244634166da7" compoundref="memory__view_8hpp" startline="438" endline="448">neforce::memory_view&lt; T &gt;::view</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -85,7 +84,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="451" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="451" declcolumn="1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="453" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="453" declcolumn="1"/>
       </memberdef>
       <memberdef kind="function" id="group___memory_view_1ga3601ad894280cb83527c3793dcdccb9e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -112,7 +111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="454" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="454" declcolumn="1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="456" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="456" declcolumn="1"/>
       </memberdef>
       <memberdef kind="function" id="group___memory_view_1ga1c48945597bda63f2c4304de5e6a5ce9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -139,7 +138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="457" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="457" declcolumn="1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="459" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="459" declcolumn="1"/>
       </memberdef>
       <memberdef kind="function" id="group___memory_view_1ga2c2e73107a5dc06c1ca9bc9335469a9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -169,9 +168,53 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="464" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="464" declcolumn="1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="466" column="1" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" declline="466" declcolumn="1"/>
       </memberdef>
-      <memberdef kind="function" id="group___memory_view_1ga5122ad3a28d48add15ca6ad9ac01dd93" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="group___memory_view_1gac9243ccb836cc7c64b5bef7eadda3cb6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::constant_time_equal</definition>
+        <argsstring>(const const_byte_view lhs, const const_byte_view rhs) noexcept</argsstring>
+        <name>constant_time_equal</name>
+        <qualifiedname>neforce::constant_time_equal</qualifiedname>
+        <param>
+          <type>const const_byte_view</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const const_byte_view</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>恒定时间比较两个字节视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左侧视图 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>大小相同且内容完全一致返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="482" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="482" bodyend="484"/>
+        <references refid="group___memory_functions_1ga52ddbed325ff2c2527f0b094850413ce" compoundref="memory_2memory_8hpp" startline="225" endline="233">neforce::constant_time_equal</references>
+      </memberdef>
+      <memberdef kind="function" id="group___memory_view_1ga165ab634169ff87d9cdaec8f75f429a8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename To</type>
@@ -186,10 +229,10 @@
           </param>
         </templateparamlist>
         <type>memory_view&lt; To, Extent &gt;</type>
-        <definition>memory_view&lt; To, Extent &gt; neforce::dynamic_view_cast</definition>
+        <definition>memory_view&lt; To, Extent &gt; neforce::reinterpret_view_cast</definition>
         <argsstring>(const memory_view&lt; From, Extent &gt; &amp;view) noexcept</argsstring>
-        <name>dynamic_view_cast</name>
-        <qualifiedname>neforce::dynamic_view_cast</qualifiedname>
+        <name>reinterpret_view_cast</name>
+        <qualifiedname>neforce::reinterpret_view_cast</qualifiedname>
         <param>
           <type>const memory_view&lt; From, Extent &gt; &amp;</type>
           <declname>view</declname>
@@ -200,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="475" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="475" bodyend="477"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" line="488" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_view.hpp" bodystart="488" bodyend="490"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

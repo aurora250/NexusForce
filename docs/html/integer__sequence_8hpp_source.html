@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: integer_sequence.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('integer__sequence_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('integer__sequence_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -120,7 +141,7 @@ $(function(){initNavTree('integer__sequence_8hpp_source.html','',''); });
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span>... Values&gt;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">   68</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">index_sequence</a> = <a class="code hl_struct" href="structneforce_1_1integer__sequence.html">integer_sequence</a>&lt;<a class="code hl_typedef" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, Values...&gt;;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">   68</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">index_sequence</a> = <a class="code hl_struct" href="structneforce_1_1integer__sequence.html">integer_sequence</a>&lt;size_t, Values...&gt;;</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> Size&gt;</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="group___integer_sequence.html#ga772b7d48974acef72320f9e7275143f3">   78</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___integer_sequence.html#ga772b7d48974acef72320f9e7275143f3">make_index_sequence</a> = <a class="code hl_typedef" href="group___integer_sequence.html#gae48c478ebc031959e347736d8ae95679">make_integer_sequence&lt;size_t, Size&gt;</a>;</div>
@@ -156,7 +177,6 @@ $(function(){initNavTree('integer__sequence_8hpp_source.html','',''); });
 <div class="ttc" id="agroup___integer_sequence_html_ga6bd0f1597ccc9681f8e656794dee4fea"><div class="ttname"><a href="group___integer_sequence.html#ga6bd0f1597ccc9681f8e656794dee4fea">neforce::index_sequence_for</a></div><div class="ttdeci">make_index_sequence&lt; sizeof...(Types)&gt; index_sequence_for</div><div class="ttdoc">根据类型参数包生成索引序列</div><div class="ttdef"><b>定义</b> <a href="#l00088">integer_sequence.hpp:88</a></div></div>
 <div class="ttc" id="agroup___integer_sequence_html_ga772b7d48974acef72320f9e7275143f3"><div class="ttname"><a href="group___integer_sequence.html#ga772b7d48974acef72320f9e7275143f3">neforce::make_index_sequence</a></div><div class="ttdeci">make_integer_sequence&lt; size_t, Size &gt; make_index_sequence</div><div class="ttdoc">生成指定长度的索引序列</div><div class="ttdef"><b>定义</b> <a href="#l00078">integer_sequence.hpp:78</a></div></div>
 <div class="ttc" id="agroup___integer_sequence_html_gae48c478ebc031959e347736d8ae95679"><div class="ttname"><a href="group___integer_sequence.html#gae48c478ebc031959e347736d8ae95679">neforce::make_integer_sequence</a></div><div class="ttdeci">__make_integer_seq&lt; integer_sequence, T, Size &gt; make_integer_sequence</div><div class="ttdoc">生成指定长度的整数序列</div><div class="ttdef"><b>定义</b> <a href="#l00053">integer_sequence.hpp:53</a></div></div>
-<div class="ttc" id="agroup___platform_dependent_types_html_ga31f116430081a5b50d607a7dc714b717"><div class="ttname"><a href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">neforce::size_t</a></div><div class="ttdeci">uint64_t size_t</div><div class="ttdoc">无符号大小类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00161">typeinfo/types.hpp:161</a></div></div>
 <div class="ttc" id="astructneforce_1_1build__index__tuple_html"><div class="ttname"><a href="structneforce_1_1build__index__tuple.html">neforce::build_index_tuple</a></div><div class="ttdoc">构建指定长度的索引元组</div><div class="ttdef"><b>定义</b> <a href="#l00116">integer_sequence.hpp:116</a></div></div>
 <div class="ttc" id="astructneforce_1_1build__index__tuple_html_a46dd8e69228fa656149bf068cec0b1f9"><div class="ttname"><a href="structneforce_1_1build__index__tuple.html#a46dd8e69228fa656149bf068cec0b1f9">neforce::build_index_tuple::type</a></div><div class="ttdeci">decltype(build_index_tuple::convert(make_index_sequence&lt; Num &gt;{})) type</div><div class="ttdoc">生成的索引元组类型</div><div class="ttdef"><b>定义</b> <a href="#l00125">integer_sequence.hpp:125</a></div></div>
 <div class="ttc" id="astructneforce_1_1index__tuple_html"><div class="ttname"><a href="structneforce_1_1index__tuple.html">neforce::index_tuple</a></div><div class="ttdoc">索引元组容器</div><div class="ttdef"><b>定义</b> <a href="#l00106">integer_sequence.hpp:106</a></div></div>
@@ -172,7 +192,7 @@ $(function(){initNavTree('integer__sequence_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>utility</b></li><li class="navelem"><a href="integer__sequence_8hpp.html">integer_sequence.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

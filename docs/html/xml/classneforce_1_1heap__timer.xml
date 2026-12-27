@@ -1,0 +1,535 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1heap__timer" kind="class" language="C++" prot="public">
+    <compoundname>neforce::heap_timer</compoundname>
+    <includes refid="heap__timer_8hpp" local="no">heap_timer.hpp</includes>
+    <innerclass refid="structneforce_1_1heap__timer_1_1expired__entry" prot="public">neforce::heap_timer::expired_entry</innerclass>
+    <innerclass refid="structneforce_1_1heap__timer_1_1entry" prot="private">neforce::heap_timer::entry</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>using neforce::heap_timer::token = uint64_t</definition>
+        <argsstring></argsstring>
+        <name>token</name>
+        <qualifiedname>neforce::heap_timer::token</qualifiedname>
+        <briefdescription>
+<para>定时器标识符类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="40" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1a082b1c8295b5e31ffe7b385ce0c7aff1" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::heap_timer::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::heap_timer::mutex_</qualifiedname>
+        <briefdescription>
+<para>保护堆与状态表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="133" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1a2ea72a0925b665ef5443deb0ecf5ff4f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; entry &gt;</type>
+        <definition>vector&lt;entry&gt; neforce::heap_timer::heap_</definition>
+        <argsstring></argsstring>
+        <name>heap_</name>
+        <qualifiedname>neforce::heap_timer::heap_</qualifiedname>
+        <briefdescription>
+<para>最小堆 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="134" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1ab1aba6b6eac6ae6d4acde30ef4932f61" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">token</ref>, <ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;token, uint8_t&gt; neforce::heap_timer::states_</definition>
+        <argsstring></argsstring>
+        <name>states_</name>
+        <qualifiedname>neforce::heap_timer::states_</qualifiedname>
+        <briefdescription>
+<para>标识符到标记映射，0 待触发 / 1 已取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="135" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1a19ba5026ca159edf4fba96ada32ae200" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref> &gt;</type>
+        <definition>atomic&lt;nanoseconds&gt; neforce::heap_timer::next_deadline_</definition>
+        <argsstring></argsstring>
+        <name>next_deadline_</name>
+        <qualifiedname>neforce::heap_timer::next_deadline_</qualifiedname>
+        <briefdescription>
+<para>最早到期时间提示 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="136" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1a53c2d29a62c42513e59ac5c0397905dd" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">token</ref></type>
+        <definition>token neforce::heap_timer::next_id_</definition>
+        <argsstring></argsstring>
+        <name>next_id_</name>
+        <qualifiedname>neforce::heap_timer::next_id_</qualifiedname>
+        <briefdescription>
+<para>标识符计数器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="137" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="137" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1heap__timer_1afd05f54dde348b8664e5f3d6b60e373e" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::heap_timer::live_</definition>
+        <argsstring></argsstring>
+        <name>live_</name>
+        <qualifiedname>neforce::heap_timer::live_</qualifiedname>
+        <briefdescription>
+<para>未取消且未触发的条目数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="138" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="138" bodyend="138"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a0884eb22db16955fbc8c26a45cf3d90d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::heap_timer::heap_timer</definition>
+        <argsstring>()=default</argsstring>
+        <name>heap_timer</name>
+        <qualifiedname>neforce::heap_timer::heap_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="52" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1afcd35d554dd3e40bac1960b190791aa0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::heap_timer::~heap_timer</definition>
+        <argsstring>()=default</argsstring>
+        <name>~heap_timer</name>
+        <qualifiedname>neforce::heap_timer::~heap_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="53" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a671a6ad236439752b5ec471db46bae78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::heap_timer::heap_timer</definition>
+        <argsstring>(const heap_timer &amp;)=delete</argsstring>
+        <name>heap_timer</name>
+        <qualifiedname>neforce::heap_timer::heap_timer</qualifiedname>
+        <param>
+          <type>const heap_timer &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="55" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a5b0816cd5bb3c099bc736fd1ab45cf8b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>heap_timer &amp;</type>
+        <definition>heap_timer &amp; neforce::heap_timer::operator=</definition>
+        <argsstring>(const heap_timer &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::heap_timer::operator=</qualifiedname>
+        <param>
+          <type>const heap_timer &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="56" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a27e0b476085570dfbedafc49c899b062" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">token</ref></type>
+        <definition>token neforce::heap_timer::insert</definition>
+        <argsstring>(const steady_clock::time_point &amp;deadline, uintptr_t payload=0)</argsstring>
+        <name>insert</name>
+        <qualifiedname>neforce::heap_timer::insert</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref> &amp;</type>
+          <declname>deadline</declname>
+        </param>
+        <param>
+          <type>uintptr_t</type>
+          <declname>payload</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>插入一个定时项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>deadline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绝对到期时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>调用方载荷，容器原样返回 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>定时项标识符 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="64" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1adc7c4a63fbb72ea8eed39c332002bd67" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::heap_timer::cancel</definition>
+        <argsstring>(token id)</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::heap_timer::cancel</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">token</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>取消定时项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>定时项标识符 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>定时项仍在等待中并成功标记取消返回 true，已触发或已取消返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="71" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a335b96446fbf53eac606d218170c46fd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::heap_timer::next_deadline</definition>
+        <argsstring>(steady_clock::time_point &amp;out) const</argsstring>
+        <name>next_deadline</name>
+        <qualifiedname>neforce::heap_timer::next_deadline</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>获取最早到期时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出最早到期时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>存在待触发的定时项返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="78" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1ad3639f9739b24ebc64e68634a55d67bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref></type>
+        <definition>nanoseconds neforce::heap_timer::next_deadline</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>next_deadline</name>
+        <qualifiedname>neforce::heap_timer::next_deadline</qualifiedname>
+        <briefdescription>
+<para>获取最早到期时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>最早到期时间距 <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> 纪元的纳秒数，0 表示当前没有待触发项 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="84" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1af520901b7a9c1804c0779b5adc5ab18e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::heap_timer::drain_expired</definition>
+        <argsstring>(const steady_clock::time_point &amp;now, expired_entry *out, size_t max_count)</argsstring>
+        <name>drain_expired</name>
+        <qualifiedname>neforce::heap_timer::drain_expired</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref> &amp;</type>
+          <declname>now</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1heap__timer_1_1expired__entry" kindref="compound">expired_entry</ref> *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>max_count</declname>
+        </param>
+        <briefdescription>
+<para>取出已到期的定时项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出数组，容量至少为 max_count </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次最多取出的条目数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>实际取出并写入 out 的条目数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="93" column="12"/>
+        <references refid="classneforce_1_1heap__timer_1af520901b7a9c1804c0779b5adc5ab18e">drain_expired</references>
+        <referencedby refid="classneforce_1_1heap__timer_1af520901b7a9c1804c0779b5adc5ab18e">drain_expired</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a192658bd7a200f38bccda4fdc32040a9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::heap_timer::contains</definition>
+        <argsstring>(token id) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>neforce::heap_timer::contains</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" kindref="member">token</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>判断某个定时项是否仍在等待中 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>定时项标识符 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>尚未触发且未被取消返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="100" column="11"/>
+        <references refid="classneforce_1_1heap__timer_1a192658bd7a200f38bccda4fdc32040a9">contains</references>
+        <referencedby refid="classneforce_1_1heap__timer_1a192658bd7a200f38bccda4fdc32040a9">contains</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1aaae54c1ef1044eaa0e8ade19edd19386" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::heap_timer::size</definition>
+        <argsstring>() const</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::heap_timer::size</qualifiedname>
+        <briefdescription>
+<para>待触发定时项数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="105" column="13"/>
+        <references refid="classneforce_1_1heap__timer_1aaae54c1ef1044eaa0e8ade19edd19386">size</references>
+        <referencedby refid="classneforce_1_1heap__timer_1aaae54c1ef1044eaa0e8ade19edd19386">size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1add64a66886e3e83b0543fb5fb78d9831" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::heap_timer::empty</definition>
+        <argsstring>() const</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::heap_timer::empty</qualifiedname>
+        <briefdescription>
+<para>是否没有待触发定时项 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="110" column="11"/>
+        <references refid="classneforce_1_1heap__timer_1add64a66886e3e83b0543fb5fb78d9831">empty</references>
+        <referencedby refid="classneforce_1_1heap__timer_1add64a66886e3e83b0543fb5fb78d9831">empty</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1ab9bd4f43fa7b48033ab98643b75b41d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::heap_timer::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>neforce::heap_timer::clear</qualifiedname>
+        <briefdescription>
+<para>清空全部定时项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>被清空的项不会回调，调用方需自行回收 payload 关联的资源 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="116" column="10"/>
+        <references refid="classneforce_1_1heap__timer_1ab9bd4f43fa7b48033ab98643b75b41d4">clear</references>
+        <referencedby refid="classneforce_1_1heap__timer_1ab9bd4f43fa7b48033ab98643b75b41d4">clear</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1adb391c754674776c5344596bec4756a2" prot="private" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::heap_timer::later</definition>
+        <argsstring>(const entry &amp;lhs, const entry &amp;rhs) noexcept</argsstring>
+        <name>later</name>
+        <qualifiedname>neforce::heap_timer::later</qualifiedname>
+        <param>
+          <type>const entry &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const entry &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="129" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1a53f9b0cb50da626763b778080f8643e3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::heap_timer::drop_cancelled_locked</definition>
+        <argsstring>()</argsstring>
+        <name>drop_cancelled_locked</name>
+        <qualifiedname>neforce::heap_timer::drop_cancelled_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="130" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1heap__timer_1ab85431d1d7f21b27a193f50c735913ef" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::heap_timer::refresh_hint_locked</definition>
+        <argsstring>()</argsstring>
+        <name>refresh_hint_locked</name>
+        <qualifiedname>neforce::heap_timer::refresh_hint_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="131" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>最小堆定时器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/heap_timer.hpp" bodystart="35" bodyend="139"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1heap__timer_1adc7c4a63fbb72ea8eed39c332002bd67" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>cancel</name></member>
+      <member refid="classneforce_1_1heap__timer_1ab9bd4f43fa7b48033ab98643b75b41d4" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>clear</name></member>
+      <member refid="classneforce_1_1heap__timer_1a192658bd7a200f38bccda4fdc32040a9" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>contains</name></member>
+      <member refid="classneforce_1_1heap__timer_1af520901b7a9c1804c0779b5adc5ab18e" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>drain_expired</name></member>
+      <member refid="classneforce_1_1heap__timer_1a53f9b0cb50da626763b778080f8643e3" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>drop_cancelled_locked</name></member>
+      <member refid="classneforce_1_1heap__timer_1add64a66886e3e83b0543fb5fb78d9831" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>empty</name></member>
+      <member refid="classneforce_1_1heap__timer_1a2ea72a0925b665ef5443deb0ecf5ff4f" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>heap_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a0884eb22db16955fbc8c26a45cf3d90d" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>heap_timer</name></member>
+      <member refid="classneforce_1_1heap__timer_1a671a6ad236439752b5ec471db46bae78" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>heap_timer</name></member>
+      <member refid="classneforce_1_1heap__timer_1a27e0b476085570dfbedafc49c899b062" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>insert</name></member>
+      <member refid="classneforce_1_1heap__timer_1adb391c754674776c5344596bec4756a2" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>later</name></member>
+      <member refid="classneforce_1_1heap__timer_1afd05f54dde348b8664e5f3d6b60e373e" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>live_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a082b1c8295b5e31ffe7b385ce0c7aff1" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a335b96446fbf53eac606d218170c46fd" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>next_deadline</name></member>
+      <member refid="classneforce_1_1heap__timer_1ad3639f9739b24ebc64e68634a55d67bb" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>next_deadline</name></member>
+      <member refid="classneforce_1_1heap__timer_1a19ba5026ca159edf4fba96ada32ae200" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>next_deadline_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a53c2d29a62c42513e59ac5c0397905dd" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>next_id_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a5b0816cd5bb3c099bc736fd1ab45cf8b" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1heap__timer_1ab85431d1d7f21b27a193f50c735913ef" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>refresh_hint_locked</name></member>
+      <member refid="classneforce_1_1heap__timer_1aaae54c1ef1044eaa0e8ade19edd19386" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>size</name></member>
+      <member refid="classneforce_1_1heap__timer_1ab1aba6b6eac6ae6d4acde30ef4932f61" prot="private" virt="non-virtual"><scope>neforce::heap_timer</scope><name>states_</name></member>
+      <member refid="classneforce_1_1heap__timer_1a85b34f77c6aea9fb6f7fcd2b215fdc69" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>token</name></member>
+      <member refid="classneforce_1_1heap__timer_1afcd35d554dd3e40bac1960b190791aa0" prot="public" virt="non-virtual"><scope>neforce::heap_timer</scope><name>~heap_timer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

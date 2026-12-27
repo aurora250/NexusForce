@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::tui::application类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tui_1_1application.html','','classneforce_1_1tui_1_1application-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1application.html','','classneforce_1_1tui_1_1application-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -103,7 +124,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:a6fb526c83f93bc502761359af5a02e8a" id="r_a6fb526c83f93bc502761359af5a02e8a"><td class="memTemplParams" colspan="2">template&lt;typename RootComponent, typename... Args&gt; </td></tr>
 <tr class="memitem:a6fb526c83f93bc502761359af5a02e8a template"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a6fb526c83f93bc502761359af5a02e8a">with_component</a> (Args &amp;&amp;... args)</td></tr>
 <tr class="memdesc:a6fb526c83f93bc502761359af5a02e8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置根组件  <br /></td></tr>
-<tr class="memitem:a9c0a172996c7d1954ae3d13ab6c4c46c" id="r_a9c0a172996c7d1954ae3d13ab6c4c46c"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9c0a172996c7d1954ae3d13ab6c4c46c">with_theme</a> (const <a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a> &amp;<a class="el" href="structneforce_1_1tui_1_1theme.html">theme</a>)</td></tr>
+<tr class="memitem:a9c0a172996c7d1954ae3d13ab6c4c46c" id="r_a9c0a172996c7d1954ae3d13ab6c4c46c"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9c0a172996c7d1954ae3d13ab6c4c46c">with_theme</a> (const theme &amp;theme)</td></tr>
 <tr class="memdesc:a9c0a172996c7d1954ae3d13ab6c4c46c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置主题  <br /></td></tr>
 <tr class="memitem:a81a2968450333214f259d5fadb591cf9" id="r_a81a2968450333214f259d5fadb591cf9"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a81a2968450333214f259d5fadb591cf9">with_fps</a> (int fps)</td></tr>
 <tr class="memdesc:a81a2968450333214f259d5fadb591cf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置最大刷新帧率  <br /></td></tr>
@@ -113,6 +134,35 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a8b420a217c571504c4e51f8c0b3df01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻塞运行事件循环  <br /></td></tr>
 <tr class="memitem:acdff5e50f87c30dde16ae3f498f92eac" id="r_acdff5e50f87c30dde16ae3f498f92eac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acdff5e50f87c30dde16ae3f498f92eac">quit</a> (int exit_code=0)</td></tr>
 <tr class="memdesc:acdff5e50f87c30dde16ae3f498f92eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求退出应用  <br /></td></tr>
+<tr class="memitem:a6c474a2e932468df9aae77361e3f1137" id="r_a6c474a2e932468df9aae77361e3f1137"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c474a2e932468df9aae77361e3f1137">suspend</a> ()</td></tr>
+<tr class="memdesc:a6c474a2e932468df9aae77361e3f1137"><td class="mdescLeft">&#160;</td><td class="mdescRight">让出终端  <br /></td></tr>
+<tr class="memitem:ab0e64422f6e0b926ca9598c6883c900d" id="r_ab0e64422f6e0b926ca9598c6883c900d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab0e64422f6e0b926ca9598c6883c900d">resume</a> ()</td></tr>
+<tr class="memdesc:ab0e64422f6e0b926ca9598c6883c900d"><td class="mdescLeft">&#160;</td><td class="mdescRight">收回终端  <br /></td></tr>
+<tr class="memitem:acf9e17bb5ee8e55e01bef873d7871ee5" id="r_acf9e17bb5ee8e55e01bef873d7871ee5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acf9e17bb5ee8e55e01bef873d7871ee5">suspended</a> () const noexcept</td></tr>
+<tr class="memdesc:acf9e17bb5ee8e55e01bef873d7871ee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否处于让出终端状态  <br /></td></tr>
+<tr class="memitem:ad58ea97b4ece559708daf95c24c07929" id="r_ad58ea97b4ece559708daf95c24c07929"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad58ea97b4ece559708daf95c24c07929">with_two_stage_quit</a> (bool enable=true) noexcept</td></tr>
+<tr class="memdesc:ad58ea97b4ece559708daf95c24c07929"><td class="mdescLeft">&#160;</td><td class="mdescRight">开关两段式 Ctrl+C 退出  <br /></td></tr>
+<tr class="memitem:a834e2854f1649e9b866dfa1469f3d166" id="r_a834e2854f1649e9b866dfa1469f3d166"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a834e2854f1649e9b866dfa1469f3d166">quit_pending</a> () const noexcept</td></tr>
+<tr class="memdesc:a834e2854f1649e9b866dfa1469f3d166"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否处于待确认退出的状态  <br /></td></tr>
+<tr class="memitem:a23e421611bbe5b8e334ea67c3eda6287" id="r_a23e421611bbe5b8e334ea67c3eda6287"><td class="memItemLeft">application &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a23e421611bbe5b8e334ea67c3eda6287">on_quit_hint</a> (function&lt; void(bool)&gt; cb)</td></tr>
+<tr class="memdesc:a23e421611bbe5b8e334ea67c3eda6287"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置待确认状态变化回调  <br /></td></tr>
+<tr class="memitem:a178d0741c52d589195bed32ab4d2f3bd" id="r_a178d0741c52d589195bed32ab4d2f3bd"><td class="memItemLeft"><a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a178d0741c52d589195bed32ab4d2f3bd">shortcuts</a> () noexcept</td></tr>
+<tr class="memdesc:a178d0741c52d589195bed32ab4d2f3bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取全局快捷键表  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a01578fc1b3dc8e798233c9cbf2490c79" id="r_a01578fc1b3dc8e798233c9cbf2490c79"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a01578fc1b3dc8e798233c9cbf2490c79">request_quit</a> (int exit_code=0) noexcept</td></tr>
+<tr class="memdesc:a01578fc1b3dc8e798233c9cbf2490c79"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求退出当前正在运行的应用  <br /></td></tr>
+<tr class="memitem:a0b9f4ea0328cdaeba6d0d69439036a29" id="r_a0b9f4ea0328cdaeba6d0d69439036a29"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0b9f4ea0328cdaeba6d0d69439036a29">has_selection</a> () noexcept</td></tr>
+<tr class="memdesc:a0b9f4ea0328cdaeba6d0d69439036a29"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前帧是否存在鼠标选区  <br /></td></tr>
+<tr class="memitem:aeb82c281074a94c6b632a689e0477d35" id="r_aeb82c281074a94c6b632a689e0477d35"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#aeb82c281074a94c6b632a689e0477d35">selection_text</a> ()</td></tr>
+<tr class="memdesc:aeb82c281074a94c6b632a689e0477d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取当前选区文本  <br /></td></tr>
+<tr class="memitem:a694ca30a88ca26a89d1192d34c0bb204" id="r_a694ca30a88ca26a89d1192d34c0bb204"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a694ca30a88ca26a89d1192d34c0bb204">copy_selection</a> ()</td></tr>
+<tr class="memdesc:a694ca30a88ca26a89d1192d34c0bb204"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制当前选区到剪贴板  <br /></td></tr>
+<tr class="memitem:a16f9008638a6f674b18ad1b6c9685cce" id="r_a16f9008638a6f674b18ad1b6c9685cce"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a16f9008638a6f674b18ad1b6c9685cce">suspend_current</a> ()</td></tr>
+<tr class="memdesc:a16f9008638a6f674b18ad1b6c9685cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">挂起当前正在运行的应用（恢复终端状态）  <br /></td></tr>
+<tr class="memitem:a11bd0e1ece52f4662742b6df7c86f46b" id="r_a11bd0e1ece52f4662742b6df7c86f46b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a11bd0e1ece52f4662742b6df7c86f46b">resume_current</a> ()</td></tr>
+<tr class="memdesc:a11bd0e1ece52f4662742b6df7c86f46b"><td class="mdescLeft">&#160;</td><td class="mdescRight">恢复当前正在运行的应用  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>TUI应用程序入口 </p>
@@ -127,10 +177,100 @@ Public 成员函数</h2></td></tr>
 <div class="ttc" id="aclassneforce_1_1tui_1_1application_html_a81a2968450333214f259d5fadb591cf9"><div class="ttname"><a href="#a81a2968450333214f259d5fadb591cf9">neforce::tui::application::with_fps</a></div><div class="ttdeci">application &amp; with_fps(int fps)</div><div class="ttdoc">设置最大刷新帧率</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1application_html_a8b420a217c571504c4e51f8c0b3df01e"><div class="ttname"><a href="#a8b420a217c571504c4e51f8c0b3df01e">neforce::tui::application::run</a></div><div class="ttdeci">int run()</div><div class="ttdoc">阻塞运行事件循环</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1application_html_a9c0a172996c7d1954ae3d13ab6c4c46c"><div class="ttname"><a href="#a9c0a172996c7d1954ae3d13ab6c4c46c">neforce::tui::application::with_theme</a></div><div class="ttdeci">application &amp; with_theme(const theme &amp;theme)</div><div class="ttdoc">设置主题</div></div>
-<div class="ttc" id="agroup___t_u_i_html_ga41217bfd0af3992bd574656d88835808"><div class="ttname"><a href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">neforce::tui::dark_theme</a></div><div class="ttdeci">constexpr theme dark_theme</div><div class="ttdoc">预置暗色主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00215">style.hpp:215</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga41217bfd0af3992bd574656d88835808"><div class="ttname"><a href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">neforce::tui::dark_theme</a></div><div class="ttdeci">constexpr theme dark_theme</div><div class="ttdoc">预置暗色主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00235">style.hpp:235</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00043">43</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00045">45</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a694ca30a88ca26a89d1192d34c0bb204" name="a694ca30a88ca26a89d1192d34c0bb204"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a694ca30a88ca26a89d1192d34c0bb204">&#9670;&#160;</a></span>copy_selection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::copy_selection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>复制当前选区到剪贴板 </p>
+<dl class="section return"><dt>返回</dt><dd>成功复制返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a694ca30a88ca26a89d1192d34c0bb204">copy_selection()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a694ca30a88ca26a89d1192d34c0bb204">copy_selection()</a>.</p>
+
+</div>
+</div>
+<a id="a0b9f4ea0328cdaeba6d0d69439036a29" name="a0b9f4ea0328cdaeba6d0d69439036a29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b9f4ea0328cdaeba6d0d69439036a29">&#9670;&#160;</a></span>has_selection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::has_selection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>当前帧是否存在鼠标选区 </p>
+<dl class="section return"><dt>返回</dt><dd>存在选区返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a0b9f4ea0328cdaeba6d0d69439036a29">has_selection()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0b9f4ea0328cdaeba6d0d69439036a29">has_selection()</a>.</p>
+
+</div>
+</div>
+<a id="a23e421611bbe5b8e334ea67c3eda6287" name="a23e421611bbe5b8e334ea67c3eda6287"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23e421611bbe5b8e334ea67c3eda6287">&#9670;&#160;</a></span>on_quit_hint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">application &amp; neforce::tui::application::on_quit_hint </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void(bool)&gt;</td>          <td class="paramname"><span class="paramname"><em>cb</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置待确认状态变化回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cb</td><td>回调，参数为是否待确认</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>供应用在状态行之类的位置提示。 </p>
+
+</div>
+</div>
 <a id="acdff5e50f87c30dde16ae3f498f92eac" name="acdff5e50f87c30dde16ae3f498f92eac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acdff5e50f87c30dde16ae3f498f92eac">&#9670;&#160;</a></span>quit()</h2>
 
@@ -156,6 +296,130 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a834e2854f1649e9b866dfa1469f3d166" name="a834e2854f1649e9b866dfa1469f3d166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a834e2854f1649e9b866dfa1469f3d166">&#9670;&#160;</a></span>quit_pending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::quit_pending </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否处于待确认退出的状态 </p>
+<dl class="section return"><dt>返回</dt><dd>是否待确认 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00173">173</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="application_8hpp_source.html#l00173">quit_pending()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="application_8hpp_source.html#l00173">quit_pending()</a>.</p>
+
+</div>
+</div>
+<a id="a01578fc1b3dc8e798233c9cbf2490c79" name="a01578fc1b3dc8e798233c9cbf2490c79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01578fc1b3dc8e798233c9cbf2490c79">&#9670;&#160;</a></span>request_quit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::request_quit </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>exit_code</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>请求退出当前正在运行的应用 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">exit_code</td><td>退出码 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>有运行中的应用时返回 true </dd></dl>
+
+</div>
+</div>
+<a id="ab0e64422f6e0b926ca9598c6883c900d" name="ab0e64422f6e0b926ca9598c6883c900d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0e64422f6e0b926ca9598c6883c900d">&#9670;&#160;</a></span>resume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::application::resume </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>收回终端 </p>
+<p>重新进入交替屏幕缓冲区、恢复鼠标与括号粘贴、回到原始模式，并强制整屏重绘 </p>
+
+<p class="reference">引用了 <a class="el" href="#ab0e64422f6e0b926ca9598c6883c900d">resume()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab0e64422f6e0b926ca9598c6883c900d">resume()</a>.</p>
+
+</div>
+</div>
+<a id="a11bd0e1ece52f4662742b6df7c86f46b" name="a11bd0e1ece52f4662742b6df7c86f46b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11bd0e1ece52f4662742b6df7c86f46b">&#9670;&#160;</a></span>resume_current()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::resume_current </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>恢复当前正在运行的应用 </p>
+<dl class="section return"><dt>返回</dt><dd>有运行中的应用并成功恢复时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a11bd0e1ece52f4662742b6df7c86f46b">resume_current()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a11bd0e1ece52f4662742b6df7c86f46b">resume_current()</a>.</p>
+
+</div>
+</div>
 <a id="a8b420a217c571504c4e51f8c0b3df01e" name="a8b420a217c571504c4e51f8c0b3df01e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8b420a217c571504c4e51f8c0b3df01e">&#9670;&#160;</a></span>run()</h2>
 
@@ -173,6 +437,157 @@ Public 成员函数</h2></td></tr>
 
 <p>阻塞运行事件循环 </p>
 <dl class="section return"><dt>返回</dt><dd>退出码 </dd></dl>
+
+</div>
+</div>
+<a id="aeb82c281074a94c6b632a689e0477d35" name="aeb82c281074a94c6b632a689e0477d35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb82c281074a94c6b632a689e0477d35">&#9670;&#160;</a></span>selection_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::tui::application::selection_text </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>读取当前选区文本 </p>
+<dl class="section return"><dt>返回</dt><dd>选区文本；无选区时返回空串 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aeb82c281074a94c6b632a689e0477d35">selection_text()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aeb82c281074a94c6b632a689e0477d35">selection_text()</a>.</p>
+
+</div>
+</div>
+<a id="a178d0741c52d589195bed32ab4d2f3bd" name="a178d0741c52d589195bed32ab4d2f3bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a178d0741c52d589195bed32ab4d2f3bd">&#9670;&#160;</a></span>shortcuts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1tui_1_1keymap.html">keymap</a> * neforce::tui::application::shortcuts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取全局快捷键表 </p>
+<dl class="section return"><dt>返回</dt><dd>快捷键表引用，应用可在运行前追加全局绑定 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅在 <span class="tt"><a class="el" href="#a8b420a217c571504c4e51f8c0b3df01e" title="阻塞运行事件循环">run()</a></span> 之后有效。 </dd></dl>
+
+</div>
+</div>
+<a id="a6c474a2e932468df9aae77361e3f1137" name="a6c474a2e932468df9aae77361e3f1137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c474a2e932468df9aae77361e3f1137">&#9670;&#160;</a></span>suspend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::application::suspend </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>让出终端 </p>
+<p>退出交替屏幕缓冲区、关闭鼠标与括号粘贴、恢复终端原始属性并显示光标， 使调用方可以把终端交给交互式子进程。此时应用仍持有组件树与状态。 </p>
+
+<p class="reference">引用了 <a class="el" href="#a6c474a2e932468df9aae77361e3f1137">suspend()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a6c474a2e932468df9aae77361e3f1137">suspend()</a>.</p>
+
+</div>
+</div>
+<a id="a16f9008638a6f674b18ad1b6c9685cce" name="a16f9008638a6f674b18ad1b6c9685cce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f9008638a6f674b18ad1b6c9685cce">&#9670;&#160;</a></span>suspend_current()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::suspend_current </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>挂起当前正在运行的应用（恢复终端状态） </p>
+<dl class="section return"><dt>返回</dt><dd>有运行中的应用并成功挂起时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a16f9008638a6f674b18ad1b6c9685cce">suspend_current()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a16f9008638a6f674b18ad1b6c9685cce">suspend_current()</a>.</p>
+
+</div>
+</div>
+<a id="acf9e17bb5ee8e55e01bef873d7871ee5" name="acf9e17bb5ee8e55e01bef873d7871ee5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf9e17bb5ee8e55e01bef873d7871ee5">&#9670;&#160;</a></span>suspended()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::tui::application::suspended </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否处于让出终端状态 </p>
+<dl class="section return"><dt>返回</dt><dd>是否已让出 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00157">157</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="application_8hpp_source.html#l00157">suspended()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="application_8hpp_source.html#l00157">suspended()</a>.</p>
 
 </div>
 </div>
@@ -217,9 +632,9 @@ template&lt;typename RootComponent, typename... Args&gt; </div>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00061">61</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="application_8hpp_source.html">application.hpp</a> 第 <a class="el" href="application_8hpp_source.html#l00063">63</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00973">neforce::make_unique()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a> , 以及 <a class="el" href="unique__ptr_8hpp_source.html#l00976">neforce::make_unique()</a>.</p>
 
 </div>
 </div>
@@ -301,6 +716,41 @@ template&lt;typename RootComponent, typename... Args&gt; </div>
 
 </div>
 </div>
+<a id="ad58ea97b4ece559708daf95c24c07929" name="ad58ea97b4ece559708daf95c24c07929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad58ea97b4ece559708daf95c24c07929">&#9670;&#160;</a></span>with_two_stage_quit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">application &amp; neforce::tui::application::with_two_stage_quit </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>开关两段式 Ctrl+C 退出 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用</dd></dl>
+<p>启用后第一次 <span class="tt">Ctrl+C</span> 只进入"待确认"状态，第二次才真正退出； 两秒内没有第二次按键会自动复位。 </p>
+
+</div>
+</div>
 <hr/>该类的文档由以下文件生成:<ul>
 <li><a class="el" href="application_8hpp_source.html">application.hpp</a></li>
 </ul>
@@ -318,7 +768,7 @@ template&lt;typename RootComponent, typename... Args&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1application.html">application</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

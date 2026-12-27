@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: async 目录参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('dir_929902eb0e8583dec3e7168f06be60e2.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dir_929902eb0e8583dec3e7168f06be60e2.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,100 +116,15 @@ $(function(){initNavTree('dir_929902eb0e8583dec3e7168f06be60e2.html','',''); });
 <div class="dynheader">
 async 的目录依赖关系图</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="dir_929902eb0e8583dec3e7168f06be60e2_dep.svg" width="1179" height="182"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="dir_929902eb0e8583dec3e7168f06be60e2_dep.svg" width="844" height="416"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
-文件</h2></td></tr>
-<tr class="memitem:async_2Ehpp" id="r_async_2Ehpp"><td class="memItemLeft"><a href="async_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="async_8hpp.html">async.hpp</a></td></tr>
-<tr class="memdesc:async_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步执行函数 <br /></td></tr>
-<tr class="memitem:async_5Fcompose_2Ehpp" id="r_async_5Fcompose_2Ehpp"><td class="memItemLeft"><a href="async__compose_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="async__compose_8hpp.html">async_compose.hpp</a></td></tr>
-<tr class="memdesc:async__compose_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">组合异步操作 <br /></td></tr>
-<tr class="memitem:async_5Fresult_2Ehpp" id="r_async_5Fresult_2Ehpp"><td class="memItemLeft"><a href="async__result_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="async__result_8hpp.html">async_result.hpp</a></td></tr>
-<tr class="memdesc:async__result_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">完成令牌模型 <br /></td></tr>
-<tr class="memitem:async_5Fstream_2Ehpp" id="r_async_5Fstream_2Ehpp"><td class="memItemLeft"><a href="async__stream_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="async__stream_8hpp.html">async_stream.hpp</a></td></tr>
-<tr class="memdesc:async__stream_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步流抽象基类 <br /></td></tr>
-<tr class="memitem:atomic_2Ehpp" id="r_atomic_2Ehpp"><td class="memItemLeft"><a href="atomic_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="atomic_8hpp.html">atomic.hpp</a></td></tr>
-<tr class="memdesc:atomic_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子类型完整实现 <br /></td></tr>
-<tr class="memitem:atomic_5Fbase_2Ehpp" id="r_atomic_5Fbase_2Ehpp"><td class="memItemLeft"><a href="atomic__base_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="atomic__base_8hpp.html">atomic_base.hpp</a></td></tr>
-<tr class="memdesc:atomic__base_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子操作基本工具 <br /></td></tr>
-<tr class="memitem:atomic_5Ffutex_2Ehpp" id="r_atomic_5Ffutex_2Ehpp"><td class="memItemLeft"><a href="atomic__futex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="atomic__futex_8hpp.html">atomic_futex.hpp</a></td></tr>
-<tr class="memdesc:atomic__futex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子快速用户态互斥锁实现 <br /></td></tr>
-<tr class="memitem:atomic_5Ftimed_5Fwait_2Ehpp" id="r_atomic_5Ftimed_5Fwait_2Ehpp"><td class="memItemLeft"><a href="atomic__timed__wait_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="atomic__timed__wait_8hpp.html">atomic_timed_wait.hpp</a></td></tr>
-<tr class="memdesc:atomic__timed__wait_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">带超时的原子等待机制 <br /></td></tr>
-<tr class="memitem:atomic_5Fwait_2Ehpp" id="r_atomic_5Fwait_2Ehpp"><td class="memItemLeft"><a href="atomic__wait_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="atomic__wait_8hpp.html">atomic_wait.hpp</a></td></tr>
-<tr class="memdesc:atomic__wait_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子等待/通知机制 <br /></td></tr>
-<tr class="memitem:barrier_2Ehpp" id="r_barrier_2Ehpp"><td class="memItemLeft"><a href="barrier_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="barrier_8hpp.html">barrier.hpp</a></td></tr>
-<tr class="memdesc:barrier_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">屏障实现 <br /></td></tr>
-<tr class="memitem:call_5Fonce_2Ehpp" id="r_call_5Fonce_2Ehpp"><td class="memItemLeft"><a href="call__once_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="call__once_8hpp.html">call_once.hpp</a></td></tr>
-<tr class="memdesc:call__once_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">单次调用 <br /></td></tr>
-<tr class="memitem:cancellation_5Fslot_2Ehpp" id="r_cancellation_5Fslot_2Ehpp"><td class="memItemLeft"><a href="cancellation__slot_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="cancellation__slot_8hpp.html">cancellation_slot.hpp</a></td></tr>
-<tr class="memdesc:cancellation__slot_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步操作取消槽 <br /></td></tr>
-<tr class="memitem:channel_2Ehpp" id="r_channel_2Ehpp"><td class="memItemLeft"><a href="channel_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="channel_8hpp.html">channel.hpp</a></td></tr>
-<tr class="memdesc:channel_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">CSP 有缓冲消息通道 <br /></td></tr>
-<tr class="memitem:co_5Fspawn_2Ehpp" id="r_co_5Fspawn_2Ehpp"><td class="memItemLeft"><a href="co__spawn_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="co__spawn_8hpp.html">co_spawn.hpp</a></td></tr>
-<tr class="memdesc:co__spawn_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程启动器 <br /></td></tr>
-<tr class="memitem:condition_5Fvariable_2Ehpp" id="r_condition_5Fvariable_2Ehpp"><td class="memItemLeft"><a href="condition__variable_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="condition__variable_8hpp.html">condition_variable.hpp</a></td></tr>
-<tr class="memdesc:condition__variable_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">条件变量行为 <br /></td></tr>
-<tr class="memitem:coroutine_2Ehpp" id="r_coroutine_2Ehpp"><td class="memItemLeft"><a href="coroutine_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="coroutine_8hpp.html">coroutine.hpp</a></td></tr>
-<tr class="memdesc:coroutine_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程支持 <br /></td></tr>
-<tr class="memitem:executor_2Ehpp" id="r_executor_2Ehpp"><td class="memItemLeft"><a href="executor_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="executor_8hpp.html">executor.hpp</a></td></tr>
-<tr class="memdesc:executor_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">多态执行器抽象 <br /></td></tr>
-<tr class="memitem:futex_2Ehpp" id="r_futex_2Ehpp"><td class="memItemLeft"><a href="futex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="futex_8hpp.html">futex.hpp</a></td></tr>
-<tr class="memdesc:futex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">快速用户空间互斥锁 <br /></td></tr>
-<tr class="memitem:future_2Ehpp" id="r_future_2Ehpp"><td class="memItemLeft"><a href="future_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="future_8hpp.html">future.hpp</a></td></tr>
-<tr class="memdesc:future_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步结果消费者 <br /></td></tr>
-<tr class="memitem:generator_2Ehpp" id="r_generator_2Ehpp"><td class="memItemLeft"><a href="generator_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="generator_8hpp.html">generator.hpp</a></td></tr>
-<tr class="memdesc:generator_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程工具 <br /></td></tr>
-<tr class="memitem:hazard_5Fptr_2Ehpp" id="r_hazard_5Fptr_2Ehpp"><td class="memItemLeft"><a href="hazard__ptr_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="hazard__ptr_8hpp.html">hazard_ptr.hpp</a></td></tr>
-<tr class="memdesc:hazard__ptr_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">无锁编程中的险象指针实现 <br /></td></tr>
-<tr class="memitem:io_5Fcontext_2Ehpp" id="r_io_5Fcontext_2Ehpp"><td class="memItemLeft"><a href="io__context_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="io__context_8hpp.html">io_context.hpp</a></td></tr>
-<tr class="memdesc:io__context_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">统一异步操作核心 <br /></td></tr>
-<tr class="memitem:latch_2Ehpp" id="r_latch_2Ehpp"><td class="memItemLeft"><a href="latch_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="latch_8hpp.html">latch.hpp</a></td></tr>
-<tr class="memdesc:latch_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">闩锁实现 <br /></td></tr>
-<tr class="memitem:lazy_5Fthread_2Ehpp" id="r_lazy_5Fthread_2Ehpp"><td class="memItemLeft"><a href="lazy__thread_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="lazy__thread_8hpp.html">lazy_thread.hpp</a></td></tr>
-<tr class="memdesc:lazy__thread_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">延迟启动线程实现 <br /></td></tr>
-<tr class="memitem:lock_5Ffree_5Fqueue_2Ehpp" id="r_lock_5Ffree_5Fqueue_2Ehpp"><td class="memItemLeft"><a href="lock__free__queue_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="lock__free__queue_8hpp.html">lock_free_queue.hpp</a></td></tr>
-<tr class="memdesc:lock__free__queue_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">无锁队列 <br /></td></tr>
-<tr class="memitem:memory_5Forder_2Ehpp" id="r_memory_5Forder_2Ehpp"><td class="memItemLeft"><a href="memory__order_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="memory__order_8hpp.html">memory_order.hpp</a></td></tr>
-<tr class="memdesc:memory__order_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">原子内存序定义 <br /></td></tr>
-<tr class="memitem:mutex_2Ehpp" id="r_mutex_2Ehpp"><td class="memItemLeft"><a href="mutex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="mutex_8hpp.html">mutex.hpp</a></td></tr>
-<tr class="memdesc:mutex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">互斥锁 <br /></td></tr>
-<tr class="memitem:named_5Fmutex_2Ehpp" id="r_named_5Fmutex_2Ehpp"><td class="memItemLeft"><a href="named__mutex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="named__mutex_8hpp.html">named_mutex.hpp</a></td></tr>
-<tr class="memdesc:named__mutex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">命名互斥锁 <br /></td></tr>
-<tr class="memitem:packaged_5Ftask_2Ehpp" id="r_packaged_5Ftask_2Ehpp"><td class="memItemLeft"><a href="packaged__task_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="packaged__task_8hpp.html">packaged_task.hpp</a></td></tr>
-<tr class="memdesc:packaged__task_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">NeForce 异步任务包装器 <br /></td></tr>
-<tr class="memitem:promise_2Ehpp" id="r_promise_2Ehpp"><td class="memItemLeft"><a href="promise_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="promise_8hpp.html">promise.hpp</a></td></tr>
-<tr class="memdesc:promise_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步结果生产者 <br /></td></tr>
-<tr class="memitem:scope_5Fthread_2Ehpp" id="r_scope_5Fthread_2Ehpp"><td class="memItemLeft"><a href="scope__thread_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="scope__thread_8hpp.html">scope_thread.hpp</a></td></tr>
-<tr class="memdesc:scope__thread_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">作用域线程 <br /></td></tr>
-<tr class="memitem:semaphore_2Ehpp" id="r_semaphore_2Ehpp"><td class="memItemLeft"><a href="semaphore_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="semaphore_8hpp.html">semaphore.hpp</a></td></tr>
-<tr class="memdesc:semaphore_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">信号量支持 <br /></td></tr>
-<tr class="memitem:shared_5Fmutex_2Ehpp" id="r_shared_5Fmutex_2Ehpp"><td class="memItemLeft"><a href="shared__mutex_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="shared__mutex_8hpp.html">shared_mutex.hpp</a></td></tr>
-<tr class="memdesc:shared__mutex_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">共享互斥锁支持 <br /></td></tr>
-<tr class="memitem:signals_2Ehpp" id="r_signals_2Ehpp"><td class="memItemLeft"><a href="signals_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="signals_8hpp.html">signals.hpp</a></td></tr>
-<tr class="memdesc:signals_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">信号槽机制 <br /></td></tr>
-<tr class="memitem:stop_5Ftoken_2Ehpp" id="r_stop_5Ftoken_2Ehpp"><td class="memItemLeft"><a href="stop__token_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="stop__token_8hpp.html">stop_token.hpp</a></td></tr>
-<tr class="memdesc:stop__token_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止令牌实现 <br /></td></tr>
-<tr class="memitem:strand_2Ehpp" id="r_strand_2Ehpp"><td class="memItemLeft"><a href="strand_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="strand_8hpp.html">strand.hpp</a></td></tr>
-<tr class="memdesc:strand_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">串行化执行器 <br /></td></tr>
-<tr class="memitem:this_5Fthread_2Ehpp" id="r_this_5Fthread_2Ehpp"><td class="memItemLeft"><a href="this__thread_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="this__thread_8hpp.html">this_thread.hpp</a></td></tr>
-<tr class="memdesc:this__thread_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前线程操作 <br /></td></tr>
-<tr class="memitem:thread_2Ehpp" id="r_thread_2Ehpp"><td class="memItemLeft"><a href="thread_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="thread_8hpp.html">thread.hpp</a></td></tr>
-<tr class="memdesc:thread_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程管理类 <br /></td></tr>
-<tr class="memitem:thread_5Fexit_5Fnotifier_2Ehpp" id="r_thread_5Fexit_5Fnotifier_2Ehpp"><td class="memItemLeft"><a href="thread__exit__notifier_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><b>thread_exit_notifier.hpp</b></td></tr>
-<tr class="memitem:thread_5Fexit_5Fregister_2Ehpp" id="r_thread_5Fexit_5Fregister_2Ehpp"><td class="memItemLeft"><a href="thread__exit__register_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="thread__exit__register_8hpp.html">thread_exit_register.hpp</a></td></tr>
-<tr class="memdesc:thread__exit__register_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程退出回调支持 <br /></td></tr>
-<tr class="memitem:thread_5Fpool_2Ehpp" id="r_thread_5Fpool_2Ehpp"><td class="memItemLeft"><a href="thread__pool_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="thread__pool_8hpp.html">thread_pool.hpp</a></td></tr>
-<tr class="memdesc:thread__pool_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程池实现 <br /></td></tr>
-<tr class="memitem:thread_5Ftracker_2Ehpp" id="r_thread_5Ftracker_2Ehpp"><td class="memItemLeft"><a href="thread__tracker_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="thread__tracker_8hpp.html">thread_tracker.hpp</a></td></tr>
-<tr class="memdesc:thread__tracker_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程跟踪器 <br /></td></tr>
-<tr class="memitem:timer_2Ehpp" id="r_timer_2Ehpp"><td class="memItemLeft"><a href="timer_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="timer_8hpp.html">timer.hpp</a></td></tr>
-<tr class="memdesc:timer_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步定时器 <br /></td></tr>
-<tr class="memitem:use_5Fawaitable_2Ehpp" id="r_use_5Fawaitable_2Ehpp"><td class="memItemLeft"><a href="use__awaitable_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="use__awaitable_8hpp.html">use_awaitable.hpp</a></td></tr>
-<tr class="memdesc:use__awaitable_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程 awaitable 完成令牌 <br /></td></tr>
-<tr class="memitem:virtual_5Fthread_2Ehpp" id="r_virtual_5Fthread_2Ehpp"><td class="memItemLeft"><a href="virtual__thread_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="virtual__thread_8hpp.html">virtual_thread.hpp</a></td></tr>
-<tr class="memdesc:virtual__thread_8hpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">虚拟线程实现 <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-subdirs" class="groupheader"><a id="subdirs" name="subdirs"></a>
+目录</h2></td></tr>
+<tr class="memitem:coroutine" id="r_coroutine"><td class="memItemLeft"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="dir_f5ab70a01084f2e3b818eb3deeec3681.html">coroutine</a></td></tr>
+<tr class="memitem:execution" id="r_execution"><td class="memItemLeft"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="dir_8776964577142a229364d549c7822502.html">execution</a></td></tr>
+<tr class="memitem:future" id="r_future"><td class="memItemLeft"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="dir_a20fcfd7051f218c86df39d76571e08c.html">future</a></td></tr>
+<tr class="memitem:io" id="r_io"><td class="memItemLeft"><span class="iconfolder"><div class="folder-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="dir_08690bc738aaf5b327cdb38be0b73b84.html">io</a></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -204,7 +140,7 @@ async 的目录依赖关系图</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

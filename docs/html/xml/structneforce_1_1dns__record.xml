@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1dns__record" kind="struct" language="C++" prot="public">
     <compoundname>neforce::dns_record</compoundname>
     <includes refid="dns__message_8hpp" local="no">dns_message.hpp</includes>
@@ -8,11 +8,20 @@
         <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
         <name>raw</name>
         <qualifiedname>neforce::dns_record::raw</qualifiedname>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435af9bcb8c04a23b034b5b570a6d5eee0e1" prot="public">
+          <name>RAW_RR</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>未知/原始记录占位，真实类型由 <computeroutput>wire_type</computeroutput> 携带 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee" prot="public">
           <name>A</name>
           <initializer>= 1</initializer>
           <briefdescription>
-<para>IPv4地址记录 </para>
+<para>IPv4 地址记录 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -53,6 +62,15 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435ae65c2549610725a29d3017a8de0a807a" prot="public">
+          <name>HINFO</name>
+          <initializer>= 13</initializer>
+          <briefdescription>
+<para>主机信息记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a3c664fd85387cbca373c05db3e988d05" prot="public">
           <name>MX</name>
           <initializer>= 15</initializer>
@@ -71,11 +89,20 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a33b6c34a8625daba60c02bcc869ca028" prot="public">
+          <name>SIG</name>
+          <initializer>= 24</initializer>
+          <briefdescription>
+<para>签名记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a1bfb5bacebcce15040018f3ccf5d58e3" prot="public">
           <name>AAAA</name>
           <initializer>= 28</initializer>
           <briefdescription>
-<para>IPv6地址记录 </para>
+<para>IPv6 地址记录 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -89,15 +116,140 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a5f374e999746b950bb3884d2287b253e" prot="public">
+          <name>NAPTR</name>
+          <initializer>= 35</initializer>
+          <briefdescription>
+<para>命名权威指针记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a0234bbfb21acae413f1ac4060db84793" prot="public">
+          <name>DS</name>
+          <initializer>= 43</initializer>
+          <briefdescription>
+<para>委派签名记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a31f00cfc512d533f6009fdbb73ea66ae" prot="public">
+          <name>SSHFP</name>
+          <initializer>= 44</initializer>
+          <briefdescription>
+<para>SSH 主机密钥指纹记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a4ab156fb32e6a52cc2356e5cf87c0ad6" prot="public">
+          <name>RRSIG</name>
+          <initializer>= 46</initializer>
+          <briefdescription>
+<para>资源记录签名 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a0098ca0d04950a3e0eb64caa825a85a0" prot="public">
+          <name>NSEC</name>
+          <initializer>= 47</initializer>
+          <briefdescription>
+<para>下一安全记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a2f4603c43438398cd683cbdedef16c6e" prot="public">
+          <name>DNSKEY</name>
+          <initializer>= 48</initializer>
+          <briefdescription>
+<para>DNS 公钥记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a89bb61cfa4ab47923319f680c3fa646c" prot="public">
+          <name>NSEC3</name>
+          <initializer>= 50</initializer>
+          <briefdescription>
+<para>NSEC3 哈希认证拒绝记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a3a337cd5d51df1478887aacee54475fe" prot="public">
+          <name>NSEC3PARAM</name>
+          <initializer>= 51</initializer>
+          <briefdescription>
+<para>NSEC3 参数记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435aecf21dc5ed9343bf6d9fffaf07f43e1a" prot="public">
+          <name>TLSA</name>
+          <initializer>= 52</initializer>
+          <briefdescription>
+<para>TLS 证书关联记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a4a6f2510c329944ca2c694f0762dd907" prot="public">
+          <name>SVCB</name>
+          <initializer>= 64</initializer>
+          <briefdescription>
+<para>服务绑定记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a93515963f183aa45a79bfeaaffb79f5d" prot="public">
+          <name>HTTPS</name>
+          <initializer>= 65</initializer>
+          <briefdescription>
+<para>HTTPS 服务绑定记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a03c158f1bde458e9be6dbb473e7d796b" prot="public">
+          <name>ANY</name>
+          <initializer>= 255</initializer>
+          <briefdescription>
+<para>任意类型 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435ad29e64e435a046126ef96a633beeb0f2" prot="public">
+          <name>URI</name>
+          <initializer>= 256</initializer>
+          <briefdescription>
+<para>URI 记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a225e7e414200acafa1da0500dd4f725a" prot="public">
+          <name>CAA</name>
+          <initializer>= 257</initializer>
+          <briefdescription>
+<para>证书颁发机构授权记录 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
-<para>DNS记录类型枚举 </para>
+<para>DNS 记录类型枚举 </para>
         </briefdescription>
         <detaileddescription>
-<para>定义常见的DNS记录类型。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="293" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="293" bodyend="303"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="321" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="321" bodyend="348"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -114,8 +266,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="305" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="305" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" compoundref="dns__message_8hpp" startline="324" endline="329">dns_record</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="350" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="350" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1dns__record_1a8b8fb17c9fc80622a7005225a7ea867b" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -124,30 +275,45 @@
         <name>data</name>
         <qualifiedname>neforce::dns_record::data</qualifiedname>
         <briefdescription>
-<para>记录数据 </para>
+<para>记录数据的人类可读表示，未知类型为十六进制 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="306" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="306" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" compoundref="dns__message_8hpp" startline="324" endline="329">dns_record</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="351" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="351" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1dns__record_1a82660a9363319aaadeec407152f69778" prot="public" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::dns_record::ttl</definition>
+      <memberdef kind="variable" id="structneforce_1_1dns__record_1a842dbf788aeb68982e976e430a9ca67d" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::dns_record::rdata</definition>
+        <argsstring></argsstring>
+        <name>rdata</name>
+        <qualifiedname>neforce::dns_record::rdata</qualifiedname>
+        <briefdescription>
+<para>规范化 RDATA </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="352" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="352" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016">raw_record</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__record_1a9bb9dae4a668849dffdcbc086c59e66f" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::dns_record::ttl</definition>
         <argsstring></argsstring>
         <name>ttl</name>
         <qualifiedname>neforce::dns_record::ttl</qualifiedname>
         <briefdescription>
-<para>生存时间（秒） </para>
+<para>生存时间 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="307" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="307" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" compoundref="dns__message_8hpp" startline="324" endline="329">dns_record</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="353" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="353" bodyend="353"/>
+        <referencedby refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016">raw_record</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1dns__record_1a45e5bd9d30fd495a6825cbe5ef163adf" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435" kindref="member">raw</ref></type>
@@ -155,7 +321,6 @@
         <argsstring></argsstring>
         <name>type</name>
         <qualifiedname>neforce::dns_record::type</qualifiedname>
-        <initializer>{<ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee" kindref="member">raw::A</ref>}</initializer>
         <briefdescription>
 <para>记录类型 </para>
         </briefdescription>
@@ -163,8 +328,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="308" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="308" bodyend="308"/>
-        <referencedby refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" compoundref="dns__message_8hpp" startline="324" endline="329">dns_record</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="354" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="354" bodyend="354"/>
+        <referencedby refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016">raw_record</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__record_1a691fbe73afa04f63356c7e4d2c5629f0" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::dns_record::wire_type</definition>
+        <argsstring></argsstring>
+        <name>wire_type</name>
+        <qualifiedname>neforce::dns_record::wire_type</qualifiedname>
+        <briefdescription>
+<para>线上类型编号，0 表示使用 type 的值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="355" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="355" bodyend="355"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1dns__record_1aeac4b605209bdb3a5a70897d15f4e165" prot="public" static="no" mutable="no">
         <type><ref refid="group___d_n_s_1gacf25e2c681fec01ffd7aa44f4fc73b06" kindref="member">dns_class</ref></type>
@@ -179,30 +359,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="309" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="309" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" compoundref="dns__message_8hpp" startline="324" endline="329">dns_record</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="356" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="356" bodyend="356"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1dns__record_1a8c34354dec050aca18e755d1cf621c46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1dns__record_1a7e8d84e4d9c43b8e1398e7d78dad511b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::dns_record::dns_record</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>dns_record</name>
         <qualifiedname>neforce::dns_record::dns_record</qualifiedname>
         <briefdescription>
-<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="314" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="358" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1dns__record_1aa65c106aeee214310fe28063b5bfcad6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::dns_record::dns_record</definition>
-        <argsstring>(string n, const raw t, const dns_class c, const uint32_t ttl_val, string d) noexcept</argsstring>
+        <argsstring>(string n, raw t, dns_class c, uint32_t ttl_val, string d)</argsstring>
         <name>dns_record</name>
         <qualifiedname>neforce::dns_record::dns_record</qualifiedname>
         <param>
@@ -210,15 +388,15 @@
           <declname>n</declname>
         </param>
         <param>
-          <type>const <ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435" kindref="member">raw</ref></type>
+          <type><ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435" kindref="member">raw</ref></type>
           <declname>t</declname>
         </param>
         <param>
-          <type>const <ref refid="group___d_n_s_1gacf25e2c681fec01ffd7aa44f4fc73b06" kindref="member">dns_class</ref></type>
+          <type><ref refid="group___d_n_s_1gacf25e2c681fec01ffd7aa44f4fc73b06" kindref="member">dns_class</ref></type>
           <declname>c</declname>
         </param>
         <param>
-          <type>const <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
           <declname>ttl_val</declname>
         </param>
         <param>
@@ -274,20 +452,159 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="324" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="324" bodyend="329"/>
-        <references refid="structneforce_1_1dns__record_1aeac4b605209bdb3a5a70897d15f4e165" compoundref="dns__message_8hpp" startline="309">class_type</references>
-        <references refid="structneforce_1_1dns__record_1a8b8fb17c9fc80622a7005225a7ea867b" compoundref="dns__message_8hpp" startline="306">data</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
-        <references refid="structneforce_1_1dns__record_1ac087666e1c452a42a79960c62a88407a" compoundref="dns__message_8hpp" startline="305">name</references>
-        <references refid="structneforce_1_1dns__record_1a82660a9363319aaadeec407152f69778" compoundref="dns__message_8hpp" startline="307">ttl</references>
-        <references refid="structneforce_1_1dns__record_1a45e5bd9d30fd495a6825cbe5ef163adf" compoundref="dns__message_8hpp" startline="308" endline="308">type</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="368" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1dns__record_1a4958f6fcde9640f3e830c135267cb2c6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::dns_record::effective_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>effective_type</name>
+        <qualifiedname>neforce::dns_record::effective_type</qualifiedname>
+        <briefdescription>
+<para>获取实际的线上类型编号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>wire_type 非 0 时返回 wire_type，否则返回 type 的转换值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="374" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>dns_record</type>
+        <definition>static dns_record neforce::dns_record::raw_record</definition>
+        <argsstring>(string n, uint16_t type, dns_class c, seconds ttl, byte_vector rdata)</argsstring>
+        <name>raw_record</name>
+        <qualifiedname>neforce::dns_record::raw_record</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type><ref refid="group___d_n_s_1gacf25e2c681fec01ffd7aa44f4fc73b06" kindref="member">dns_class</ref></type>
+          <declname>c</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>ttl</declname>
+        </param>
+        <param>
+          <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+          <declname>rdata</declname>
+        </param>
+        <briefdescription>
+<para>构造一条携带原始 RDATA 的资源记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>线上类型编号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>查询类 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ttl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>生存时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rdata</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始 RDATA 字节，不得包含压缩名称 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>记录对象，type 为 RAW_RR 且 wire_type 为给定类型 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="385" column="23"/>
+        <references refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016">raw_record</references>
+        <references refid="structneforce_1_1dns__record_1a842dbf788aeb68982e976e430a9ca67d" compoundref="dns__message_8hpp" startline="352">rdata</references>
+        <references refid="structneforce_1_1dns__record_1a9bb9dae4a668849dffdcbc086c59e66f" compoundref="dns__message_8hpp" startline="353" endline="353">ttl</references>
+        <references refid="structneforce_1_1dns__record_1a45e5bd9d30fd495a6825cbe5ef163adf" compoundref="dns__message_8hpp" startline="354" endline="354">type</references>
+        <referencedby refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016">raw_record</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1dns__record_1aa925256ee1470738d2f122bb260bf0ba" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::dns_record::serialize_record</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>serialize_record</name>
+        <qualifiedname>neforce::dns_record::serialize_record</qualifiedname>
+        <param>
+          <type>const dns_record &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>序列化一条资源记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待序列化的记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>记录在报文中的完整字节表示 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录名称非法、RDATA 过长或文本数据无法转换时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="393" column="24"/>
+        <references refid="structneforce_1_1dns__record_1aa925256ee1470738d2f122bb260bf0ba">serialize_record</references>
+        <referencedby refid="structneforce_1_1dns__record_1aa925256ee1470738d2f122bb260bf0ba">serialize_record</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>DNS资源记录结构 </para>
     </briefdescription>
     <detaileddescription>
-<para>表示一个DNS资源记录，包含域名、类型、数据、TTL等信息。 </para>
     </detaileddescription>
     <collaborationgraph>
       <node id="2">
@@ -302,6 +619,22 @@
         <childnode refid="2" relation="usage">
           <edgelabel>data</edgelabel>
           <edgelabel>name</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>rdata</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>ttl</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::duration&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="7">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
         </childnode>
       </node>
       <node id="3">
@@ -320,26 +653,54 @@
         <label>neforce::ihashable&lt; T &gt;</label>
         <link refid="structneforce_1_1ihashable"/>
       </node>
+      <node id="6">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="286" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="286" bodyend="330"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="316" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="316" bodyend="394"/>
     <listofallmembers>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>A</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a1bfb5bacebcce15040018f3ccf5d58e3" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>AAAA</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a03c158f1bde458e9be6dbb473e7d796b" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>ANY</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a225e7e414200acafa1da0500dd4f725a" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>CAA</name></member>
       <member refid="structneforce_1_1dns__record_1aeac4b605209bdb3a5a70897d15f4e165" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>class_type</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a7777541bc446baafd900e56be271dfde" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>CNAME</name></member>
       <member refid="structneforce_1_1dns__record_1a8b8fb17c9fc80622a7005225a7ea867b" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>data</name></member>
-      <member refid="structneforce_1_1dns__record_1a8c34354dec050aca18e755d1cf621c46" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>dns_record</name></member>
-      <member refid="structneforce_1_1dns__record_1afa067f0d368172495c81d231743a14fb" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>dns_record</name></member>
+      <member refid="structneforce_1_1dns__record_1a7e8d84e4d9c43b8e1398e7d78dad511b" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>dns_record</name></member>
+      <member refid="structneforce_1_1dns__record_1aa65c106aeee214310fe28063b5bfcad6" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>dns_record</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a2f4603c43438398cd683cbdedef16c6e" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>DNSKEY</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a0234bbfb21acae413f1ac4060db84793" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>DS</name></member>
+      <member refid="structneforce_1_1dns__record_1a4958f6fcde9640f3e830c135267cb2c6" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>effective_type</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435ae65c2549610725a29d3017a8de0a807a" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>HINFO</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a93515963f183aa45a79bfeaaffb79f5d" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>HTTPS</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a3c664fd85387cbca373c05db3e988d05" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>MX</name></member>
       <member refid="structneforce_1_1dns__record_1ac087666e1c452a42a79960c62a88407a" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>name</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a5f374e999746b950bb3884d2287b253e" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>NAPTR</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a9fd6696cac7c9d4037c2cd61155efc23" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>NS</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a0098ca0d04950a3e0eb64caa825a85a0" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>NSEC</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a89bb61cfa4ab47923319f680c3fa646c" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>NSEC3</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a3a337cd5d51df1478887aacee54475fe" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>NSEC3PARAM</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a92d1e6055a192028d9d483d9b30bdb72" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>PTR</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>raw</name></member>
+      <member refid="structneforce_1_1dns__record_1abeb2f59de66f0221b64f50622577e016" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>raw_record</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435af9bcb8c04a23b034b5b570a6d5eee0e1" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>RAW_RR</name></member>
+      <member refid="structneforce_1_1dns__record_1a842dbf788aeb68982e976e430a9ca67d" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>rdata</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a4ab156fb32e6a52cc2356e5cf87c0ad6" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>RRSIG</name></member>
+      <member refid="structneforce_1_1dns__record_1aa925256ee1470738d2f122bb260bf0ba" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>serialize_record</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a33b6c34a8625daba60c02bcc869ca028" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>SIG</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a556ecbc1c46f94488afd231e78be0695" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>SOA</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435aad8480a7b1c42012aa57e8de759a74b0" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>SRV</name></member>
-      <member refid="structneforce_1_1dns__record_1a82660a9363319aaadeec407152f69778" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>ttl</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a31f00cfc512d533f6009fdbb73ea66ae" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>SSHFP</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a4a6f2510c329944ca2c694f0762dd907" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>SVCB</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435aecf21dc5ed9343bf6d9fffaf07f43e1a" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>TLSA</name></member>
+      <member refid="structneforce_1_1dns__record_1a9bb9dae4a668849dffdcbc086c59e66f" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>ttl</name></member>
       <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a9a05a2060cdedb3db6fc2e7b12c78cfe" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>TXT</name></member>
       <member refid="structneforce_1_1dns__record_1a45e5bd9d30fd495a6825cbe5ef163adf" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>type</name></member>
+      <member refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435ad29e64e435a046126ef96a633beeb0f2" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>URI</name></member>
+      <member refid="structneforce_1_1dns__record_1a691fbe73afa04f63356c7e4d2c5629f0" prot="public" virt="non-virtual"><scope>neforce::dns_record</scope><name>wire_type</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

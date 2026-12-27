@@ -16,7 +16,7 @@ namespace {
         char data[192];
     };
 
-    size_t resident_bytes() {
+    byte_size resident_bytes() {
         const auto mi = process::get_memory_info(process::current_id());
         return mi.working_set_size;
     }
@@ -191,7 +191,7 @@ TEST(AllocatorOverride, RepeatedLargeAllocationsDoNotInflateResidentMemory) {
         block[(1U << 20) - 1] = 2;
         ::operator delete(block);
     }
-    const size_t after_warmup = resident_bytes();
+    const byte_size after_warmup = resident_bytes();
     const size_t map_calls_warmup = pool.stats().os_map_calls;
     const size_t unmap_calls_warmup = pool.stats().os_unmap_calls;
     for (int round = 0; round < 512; ++round) {
@@ -200,7 +200,7 @@ TEST(AllocatorOverride, RepeatedLargeAllocationsDoNotInflateResidentMemory) {
         block[0] = 3;
         ::operator delete(block);
     }
-    const size_t after = resident_bytes();
+    const byte_size after = resident_bytes();
     // The exact signal: reusing one cached region must not map or unmap anything.
     EXPECT_EQ(pool.stats().os_map_calls, map_calls_warmup);
     EXPECT_EQ(pool.stats().os_unmap_calls, unmap_calls_warmup);

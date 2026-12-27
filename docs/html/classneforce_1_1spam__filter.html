@@ -1,0 +1,341 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::spam_filter类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1spam__filter.html','','classneforce_1_1spam__filter-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::spam_filter类 参考<div class="ingroups"><a class="el" href="group___s_m_t_p.html">SMTP</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>基于规则的可配置反垃圾过滤器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">反垃圾过滤配置  <a href="structneforce_1_1spam__filter_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a84398299eb8116905a33f6ab37553d27" id="r_a84398299eb8116905a33f6ab37553d27"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84398299eb8116905a33f6ab37553d27">spam_filter</a> (<a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a84398299eb8116905a33f6ab37553d27"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定配置构造  <br /></td></tr>
+<tr class="memitem:a12280479fe0705c980ac177d38882863" id="r_a12280479fe0705c980ac177d38882863"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a12280479fe0705c980ac177d38882863">score</a> (const <a class="el" href="structneforce_1_1smtp__transaction.html">smtp_transaction</a> &amp;transaction) const</td></tr>
+<tr class="memdesc:a12280479fe0705c980ac177d38882863"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算邮件事务的垃圾评分  <br /></td></tr>
+<tr class="memitem:aa439fd1702c15ce0d50bcd4daf181e0b" id="r_aa439fd1702c15ce0d50bcd4daf181e0b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa439fd1702c15ce0d50bcd4daf181e0b">is_spam</a> (const <a class="el" href="structneforce_1_1smtp__transaction.html">smtp_transaction</a> &amp;transaction) const</td></tr>
+<tr class="memdesc:aa439fd1702c15ce0d50bcd4daf181e0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断邮件事务是否为垃圾邮件  <br /></td></tr>
+<tr class="memitem:a94fd917dac4720c788f2ae8563d66f63" id="r_a94fd917dac4720c788f2ae8563d66f63"><td class="memItemLeft">const <a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a94fd917dac4720c788f2ae8563d66f63">configuration</a> () const noexcept</td></tr>
+<tr class="memdesc:a94fd917dac4720c788f2ae8563d66f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前配置  <br /></td></tr>
+<tr class="memitem:af27d5e4478e291dfae5a3657d8ee956a" id="r_af27d5e4478e291dfae5a3657d8ee956a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af27d5e4478e291dfae5a3657d8ee956a">set_config</a> (<a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a> cfg) noexcept</td></tr>
+<tr class="memdesc:af27d5e4478e291dfae5a3657d8ee956a"><td class="mdescLeft">&#160;</td><td class="mdescRight">替换配置  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>基于规则的可配置反垃圾过滤器 </p>
+<p>评分项：</p><ul>
+<li>超出收件人上限</li>
+<li>缺失 Date/Message-ID</li>
+<li>全大写主题</li>
+<li>危险附件扩展名</li>
+<li>主题/正文关键词</li>
+<li>发件人或收件人黑名单 </li>
+</ul>
+
+<p class="definition">在文件 <a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a> 第 <a class="el" href="smtp__security_8hpp_source.html#l00564">564</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a84398299eb8116905a33f6ab37553d27" name="a84398299eb8116905a33f6ab37553d27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84398299eb8116905a33f6ab37553d27">&#9670;&#160;</a></span>spam_filter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::spam_filter::spam_filter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>使用指定配置构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>过滤配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a94fd917dac4720c788f2ae8563d66f63" name="a94fd917dac4720c788f2ae8563d66f63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94fd917dac4720c788f2ae8563d66f63">&#9670;&#160;</a></span>configuration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a> &amp; neforce::spam_filter::configuration </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前配置 </p>
+<dl class="section return"><dt>返回</dt><dd>配置常量引用 </dd></dl>
+
+</div>
+</div>
+<a id="aa439fd1702c15ce0d50bcd4daf181e0b" name="aa439fd1702c15ce0d50bcd4daf181e0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa439fd1702c15ce0d50bcd4daf181e0b">&#9670;&#160;</a></span>is_spam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::spam_filter::is_spam </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1smtp__transaction.html">smtp_transaction</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transaction</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断邮件事务是否为垃圾邮件 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transaction</td><td>SMTP 事务 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>命中黑名单或评分达到阈值返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a12280479fe0705c980ac177d38882863" name="a12280479fe0705c980ac177d38882863"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12280479fe0705c980ac177d38882863">&#9670;&#160;</a></span>score()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::spam_filter::score </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1smtp__transaction.html">smtp_transaction</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transaction</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算邮件事务的垃圾评分 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">transaction</td><td>SMTP 事务 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>垃圾评分 </dd></dl>
+
+</div>
+</div>
+<a id="af27d5e4478e291dfae5a3657d8ee956a" name="af27d5e4478e291dfae5a3657d8ee956a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af27d5e4478e291dfae5a3657d8ee956a">&#9670;&#160;</a></span>set_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::spam_filter::set_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1spam__filter_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>替换配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>新配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af27d5e4478e291dfae5a3657d8ee956a">set_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af27d5e4478e291dfae5a3657d8ee956a">set_config()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="smtp__security_8hpp_source.html">smtp_security.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1spam__filter.html">spam_filter</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

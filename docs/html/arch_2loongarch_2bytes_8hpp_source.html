@@ -1,0 +1,195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: bytes.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('arch_2loongarch_2bytes_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">arch/loongarch/bytes.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SIMD_BYTES_LOONGARCH_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SIMD_BYTES_LOONGARCH_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;NeForce/core/simd/scalar/bytes.hpp&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#ifdef NEFORCE_SIMD_BRANCH_LOONGARCH</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>NEFORCE_BEGIN_SIMD__</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1ab30da2b5ac579b2f8ea2a1c8ea4001">fill_i8</a>(uint8_t c) <span class="keyword">noexcept</span> { return ::__lsx_vreplgr2vr_b(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(c)); }</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga27b4530dc0a1c902467a4155724592f5">fill_i16</a>(<span class="keyword">const</span> uint16_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    return ::__lsx_vreplgr2vr_h(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(v));</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga971d0d53a34eec26dcbb28b41faeb21f">fill_i32</a>(<span class="keyword">const</span> uint32_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    return ::__lsx_vreplgr2vr_w(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(v));</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga668a2856d511e647e1d62bc6f4562912">fill_i</a>(<span class="keyword">const</span> T v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(T) &lt;= 4, <span class="stringliteral">&quot;fill_i not supports value types upper than 4 bytes&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    NEFORCE_IF_CONSTEXPR(<span class="keyword">sizeof</span>(T) == 1) { <span class="keywordflow">return</span> <a class="code hl_function" href="group___s_i_m_d.html#ga1ab30da2b5ac579b2f8ea2a1c8ea4001">fill_i8</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a><span class="keyword">&gt;</span>(v)); }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    NEFORCE_IF_CONSTEXPR(<span class="keyword">sizeof</span>(T) == 2) { <span class="keywordflow">return</span> <a class="code hl_function" href="group___s_i_m_d.html#ga27b4530dc0a1c902467a4155724592f5">fill_i16</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a><span class="keyword">&gt;</span>(v)); }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group___s_i_m_d.html#ga971d0d53a34eec26dcbb28b41faeb21f">fill_i32</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a><span class="keyword">&gt;</span>(v));</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gae4c2fe3d46f8fa2f488e7a409368b9bf">load_unaligned</a>(<span class="keyword">const</span> <span class="keywordtype">void</span>* ptr) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> __lsx_vld(ptr, 0); }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaed0c4de133b63662bb9f41f2b388afc9">match_bytes</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> { return ::__lsx_vseq_b(a, b); }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <span class="keywordtype">int</span> <a class="code hl_function" href="group___s_i_m_d.html#ga2dc1266058fc3107ecbf2f0b634df3af">to_bitmask</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(__lsx_vpickve2gr_w(::__lsx_vmskltz_b(v), 0)) &amp; 0xFFFF;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>}</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaa0bf40fb2afec5d5e5ea00da98998d35">blend_bytes</a>(vec128_t a, vec128_t b, vec128_t mask) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_function" href="group___coroutine.html#gae205b5bed89203d92be588e7dfcbb143">select</a> = __lsx_vslti_b(mask, 0);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    return ::__lsx_vbitsel_v(a, b, select);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">using </span>scalar::contains_byte;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keyword">using </span>scalar::count_byte;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">using </span>scalar::find_first_byte;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="keyword">using </span>scalar::find_last_byte;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">using </span>scalar::has_any_zero;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">using </span>scalar::is_all_zero;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">using </span>scalar::load_bytes_n;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keyword">using </span>scalar::reverse_bytes;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">using </span>scalar::shuffle_bytes;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">using </span>scalar::store_bytes_n;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>NEFORCE_END_SIMD__</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_SIMD_BRANCH_LOONGARCH</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SIMD_BYTES_LOONGARCH_HPP__</span></div>
+<div class="ttc" id="agroup___core_types_html_ga146242c39a2b187142d7b3ca35872740"><div class="ttname"><a href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">neforce::byte_t</a></div><div class="ttdeci">unsigned char byte_t</div><div class="ttdoc">字节类型，定义为无符号字符</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00039">typeinfo/types.hpp:39</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gae205b5bed89203d92be588e7dfcbb143"><div class="ttname"><a href="group___coroutine.html#gae205b5bed89203d92be588e7dfcbb143">neforce::select</a></div><div class="ttdeci">task&lt; select_result&lt; Awaiters... &gt; &gt; select(Awaiters... awaiters)</div><div class="ttdoc">多路等待</div><div class="ttdef"><b>定义</b> <a href="select_8hpp_source.html#l00427">select.hpp:427</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_ga844fe12cff03022a86002ef10fdc86b2"><div class="ttname"><a href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE_INLINE</div><div class="ttdoc">强制内联并显式添加 inline 关键字</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00809">c++config.hpp:809</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga0ebf766978a7e2e91cd299bad0fd8c18"><div class="ttname"><a href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">neforce::simd::vec128_t</a></div><div class="ttdeci">::__m128i vec128_t</div><div class="ttdoc">128-bit 整型向量（16×i8 / 8×i16 / 4×i32 / 2×i64）</div><div class="ttdef"><b>定义</b> <a href="simd_2types_8hpp_source.html#l00059">simd/types.hpp:59</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1ab30da2b5ac579b2f8ea2a1c8ea4001"><div class="ttname"><a href="group___s_i_m_d.html#ga1ab30da2b5ac579b2f8ea2a1c8ea4001">neforce::simd::fill_i8</a></div><div class="ttdeci">vec128_t fill_i8(uint8_t c) noexcept</div><div class="ttdoc">将单 8-bit 值广播到 128-bit SIMD 向量的全部 16 个位置</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00018">scalar/bytes.hpp:18</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga27b4530dc0a1c902467a4155724592f5"><div class="ttname"><a href="group___s_i_m_d.html#ga27b4530dc0a1c902467a4155724592f5">neforce::simd::fill_i16</a></div><div class="ttdeci">vec128_t fill_i16(const uint16_t v) noexcept</div><div class="ttdoc">将单 16-bit 值广播到 128-bit SIMD 向量的全部 8 个位置</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00031">scalar/bytes.hpp:31</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga2dc1266058fc3107ecbf2f0b634df3af"><div class="ttname"><a href="group___s_i_m_d.html#ga2dc1266058fc3107ecbf2f0b634df3af">neforce::simd::to_bitmask</a></div><div class="ttdeci">int to_bitmask(vec128_t v) noexcept</div><div class="ttdoc">提取向量中每个字节的最高位，组成 16-bit 掩码</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00100">scalar/bytes.hpp:100</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga668a2856d511e647e1d62bc6f4562912"><div class="ttname"><a href="group___s_i_m_d.html#ga668a2856d511e647e1d62bc6f4562912">neforce::simd::fill_i</a></div><div class="ttdeci">vec128_t fill_i(const T v) noexcept</div><div class="ttdoc">按类型大小自动选择广播宽度</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00059">scalar/bytes.hpp:59</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga971d0d53a34eec26dcbb28b41faeb21f"><div class="ttname"><a href="group___s_i_m_d.html#ga971d0d53a34eec26dcbb28b41faeb21f">neforce::simd::fill_i32</a></div><div class="ttdeci">vec128_t fill_i32(const uint32_t v) noexcept</div><div class="ttdoc">将单 32-bit 值广播到 128-bit SIMD 向量的全部 4 个位置</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00044">scalar/bytes.hpp:44</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaa0bf40fb2afec5d5e5ea00da98998d35"><div class="ttname"><a href="group___s_i_m_d.html#gaa0bf40fb2afec5d5e5ea00da98998d35">neforce::simd::blend_bytes</a></div><div class="ttdeci">vec128_t blend_bytes(vec128_t a, vec128_t b, vec128_t mask) noexcept</div><div class="ttdoc">按掩码逐字节混合两个向量</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00235">scalar/bytes.hpp:235</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gae4c2fe3d46f8fa2f488e7a409368b9bf"><div class="ttname"><a href="group___s_i_m_d.html#gae4c2fe3d46f8fa2f488e7a409368b9bf">neforce::simd::load_unaligned</a></div><div class="ttdeci">vec128_t load_unaligned(const void *ptr) noexcept</div><div class="ttdoc">非对齐加载 16 字节到 128-bit SIMD 向量</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00072">scalar/bytes.hpp:72</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaed0c4de133b63662bb9f41f2b388afc9"><div class="ttname"><a href="group___s_i_m_d.html#gaed0c4de133b63662bb9f41f2b388afc9">neforce::simd::match_bytes</a></div><div class="ttdeci">vec128_t match_bytes(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">逐字节比较两个 128-bit SIMD 向量的相等性</div><div class="ttdef"><b>定义</b> <a href="scalar_2bytes_8hpp_source.html#l00087">scalar/bytes.hpp:87</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><b>arch</b></li><li class="navelem"><b>loongarch</b></li><li class="navelem"><b>bytes.hpp</b></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-option(NEXUSFORCE_BUILD_FUZZERS "Build libFuzzer targets for HTTP parsers" OFF)
+option(NEXUSFORCE_BUILD_FUZZERS "Build libFuzzer targets for protocol parsers" OFF)
 
 if(NOT NEXUSFORCE_BUILD_FUZZERS)
     return()
@@ -52,5 +52,74 @@ foreach(name header chunked hpack websocket grpc)
     endif()
     set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
 endforeach()
+
+foreach(name dns_message dns_response)
+    set(target "fuzz_${name}")
+    add_executable(${target} "fuzz_${name}.cpp")
+    target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+    target_compile_features(${target} PRIVATE cxx_std_20)
+    target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+    target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+    if(WIN32)
+        set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+    endif()
+    set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+endforeach()
+
+foreach(name mime policy security)
+    set(target "fuzz_smtp_${name}")
+    add_executable(${target} "fuzz_smtp_${name}.cpp")
+    target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+    target_compile_features(${target} PRIVATE cxx_std_20)
+    target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+    target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+    if(WIN32)
+        set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+    endif()
+    set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+endforeach()
+
+foreach(name tls_extensions tls_record)
+    set(target "fuzz_${name}")
+    add_executable(${target} "fuzz_${name}.cpp"
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/tls_crypto.cpp)
+    target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+    target_compile_features(${target} PRIVATE cxx_std_20)
+    target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+    target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+    if(WIN32)
+        set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+    endif()
+    set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+endforeach()
+
+set(target "fuzz_dtls_record")
+add_executable(${target} "fuzz_dtls_record.cpp"
+        ${PROJECT_SOURCE_DIR}/src/network/ssl/tls_crypto.cpp
+        ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls_record.cpp
+        ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls13_record.cpp)
+target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+target_compile_features(${target} PRIVATE cxx_std_20)
+target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+if(WIN32)
+    set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+endif()
+set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+
+set(target "fuzz_x509_parse")
+add_executable(${target} "fuzz_x509_parse.cpp"
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/x509.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/key.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/asn1.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/pem.cpp)
+target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+target_compile_features(${target} PRIVATE cxx_std_20)
+target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+if(WIN32)
+    set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+endif()
+set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
 
 unset(_nexusforce_fuzz_flags)

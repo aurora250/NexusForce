@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1mail__address" kind="class" language="C++" prot="public">
+    <compoundname>neforce::mail_address</compoundname>
+    <includes refid="mail__address_8hpp" local="no">mail_address.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1mail__address_1adb0ffa1085abffc4871e1e5e0f427518" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mail_address::local_part_</definition>
+        <argsstring></argsstring>
+        <name>local_part_</name>
+        <qualifiedname>neforce::mail_address::local_part_</qualifiedname>
+        <briefdescription>
+<para>本地部分 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="103" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1mail__address_1a20bf05619ea160f7e553f905a61a8625" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mail_address::domain_</definition>
+        <argsstring></argsstring>
+        <name>domain_</name>
+        <qualifiedname>neforce::mail_address::domain_</qualifiedname>
+        <briefdescription>
+<para>规范化域名 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="104" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="104" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mail_address::mail_address</definition>
+        <argsstring>()=default</argsstring>
+        <name>mail_address</name>
+        <qualifiedname>neforce::mail_address::mail_address</qualifiedname>
+        <briefdescription>
+<para>默认构造空地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="39" column="5"/>
+        <referencedby refid="classneforce_1_1mail__address_1a8c65261ed3796d9fef93eb4f752d4665">from_string</referencedby>
+        <referencedby refid="classneforce_1_1mail__address_1a75f18f1a231c33bb799ba7882ec44bf8" compoundref="mail__address_8hpp" startline="100" endline="100">operator!=</referencedby>
+        <referencedby refid="classneforce_1_1mail__address_1aca61af7f94788e3f93e8a05f792975fd" compoundref="mail__address_8hpp" startline="91" endline="93">operator==</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1a547d026b9e74e9672c8e14376458ddf3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::mail_address::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::mail_address::is_valid</qualifiedname>
+        <briefdescription>
+<para>检查地址是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>local-part 与 domain 均非空时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="60" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="60" bodyend="60"/>
+        <referencedby refid="classneforce_1_1mail__address_1aea33e7ce1a3e6479cb7a9d4fe787afe3" compoundref="mail__address_8hpp" startline="66" endline="66">operator bool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1aea33e7ce1a3e6479cb7a9d4fe787afe3" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::mail_address::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>neforce::mail_address::operator bool</qualifiedname>
+        <briefdescription>
+<para>布尔转换 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>地址有效时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="66" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="66" bodyend="66"/>
+        <references refid="classneforce_1_1mail__address_1a547d026b9e74e9672c8e14376458ddf3" compoundref="mail__address_8hpp" startline="60" endline="60">is_valid</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1ab09a04a2e8628547997d9cbf39f1c856" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::mail_address::local_part</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>local_part</name>
+        <qualifiedname>neforce::mail_address::local_part</qualifiedname>
+        <briefdescription>
+<para>获取 local-part </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>local-part 原文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="72" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1ac14cbc887f4aa63192dfe5a2e38d5da6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::mail_address::domain</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>domain</name>
+        <qualifiedname>neforce::mail_address::domain</qualifiedname>
+        <briefdescription>
+<para>获取域名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>小写规范化的域名 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="78" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1af9dc27221758416d01d945885cd94c2d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::mail_address::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>neforce::mail_address::to_string</qualifiedname>
+        <briefdescription>
+<para>转换为 <computeroutput>local-part@<ref refid="classneforce_1_1mail__address_1ac14cbc887f4aa63192dfe5a2e38d5da6" kindref="member">domain</ref></computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>规范化后的地址字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="84" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1aca61af7f94788e3f93e8a05f792975fd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::mail_address::operator==</definition>
+        <argsstring>(const mail_address &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::mail_address::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" kindref="member">mail_address</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>地址相等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>local-part 与域名都相等时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="91" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="91" bodyend="93"/>
+        <references refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c">mail_address</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1a75f18f1a231c33bb799ba7882ec44bf8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::mail_address::operator!=</definition>
+        <argsstring>(const mail_address &amp;other) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::mail_address::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" kindref="member">mail_address</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>地址不等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不相等时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="100" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="100" bodyend="100"/>
+        <references refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c">mail_address</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1mail__address_1a5ad1e1b2d4a58b403c470940381777fd" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" kindref="member">mail_address</ref> &gt;</type>
+        <definition>static optional&lt; mail_address &gt; neforce::mail_address::parse</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::mail_address::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解析 bare 邮件地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>邮件地址文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回地址对象，失败返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="46" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1mail__address_1a8c65261ed3796d9fef93eb4f752d4665" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" kindref="member">mail_address</ref></type>
+        <definition>static mail_address neforce::mail_address::from_string</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>from_string</name>
+        <qualifiedname>neforce::mail_address::from_string</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解析 bare 邮件地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>邮件地址文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析后的地址对象 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址语法非法时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="54" column="26"/>
+        <references refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c">mail_address</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>邮件地址值类型 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>表示 RFC 5321/5322 的 bare addr-spec，即 <computeroutput>local-part@<ref refid="classneforce_1_1mail__address_1ac14cbc887f4aa63192dfe5a2e38d5da6" kindref="member">domain</ref></computeroutput>， 不含显示名、尖括号、注释或路由信息。</para>
+<para>解析规则：<itemizedlist>
+<listitem><para>local-part 支持 dot-atom 或带转义的 quoted-string</para>
+</listitem><listitem><para>domain 按 DNS 标签校验，并统一规范化为小写</para>
+</listitem><listitem><para>拒绝 CR/LF、控制字符、空标签、首尾连字符和超长地址</para>
+</listitem><listitem><para>不进行 IDN 转码，非 ASCII 地址由调用方先转换为 A-label </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/util/mail_address.hpp" bodystart="34" bodyend="105"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1mail__address_1ac14cbc887f4aa63192dfe5a2e38d5da6" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>domain</name></member>
+      <member refid="classneforce_1_1mail__address_1a20bf05619ea160f7e553f905a61a8625" prot="private" virt="non-virtual"><scope>neforce::mail_address</scope><name>domain_</name></member>
+      <member refid="classneforce_1_1mail__address_1a8c65261ed3796d9fef93eb4f752d4665" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>from_string</name></member>
+      <member refid="classneforce_1_1mail__address_1a547d026b9e74e9672c8e14376458ddf3" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1mail__address_1ab09a04a2e8628547997d9cbf39f1c856" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>local_part</name></member>
+      <member refid="classneforce_1_1mail__address_1adb0ffa1085abffc4871e1e5e0f427518" prot="private" virt="non-virtual"><scope>neforce::mail_address</scope><name>local_part_</name></member>
+      <member refid="classneforce_1_1mail__address_1ad1146cadec33ead72708aaac0d70f75c" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>mail_address</name></member>
+      <member refid="classneforce_1_1mail__address_1aea33e7ce1a3e6479cb7a9d4fe787afe3" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>operator bool</name></member>
+      <member refid="classneforce_1_1mail__address_1a75f18f1a231c33bb799ba7882ec44bf8" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1mail__address_1aca61af7f94788e3f93e8a05f792975fd" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1mail__address_1a5ad1e1b2d4a58b403c470940381777fd" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>parse</name></member>
+      <member refid="classneforce_1_1mail__address_1af9dc27221758416d01d945885cd94c2d" prot="public" virt="non-virtual"><scope>neforce::mail_address</scope><name>to_string</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

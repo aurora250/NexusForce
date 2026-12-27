@@ -1,9 +1,25 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1http__filter__chain" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::http_filter_chain</compoundname>
     <includes refid="http__filter_8hpp" local="no">http_filter.hpp</includes>
     <innerclass refid="structneforce_1_1http_1_1http__filter__chain_1_1filter__entry" prot="private">neforce::http::http_filter_chain::filter_entry</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http__filter__chain_1a6f883fcd672d6d9e3a821182ffa1accb" prot="private" static="no">
+        <type>function&lt; void(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;, <ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;, const <ref refid="structneforce_1_1exception" kindref="compound">exception</ref> &amp;)&gt;</type>
+        <definition>using neforce::http::http_filter_chain::exception_handler_t = function&lt;void(http_request&amp;, http_response&amp;, const exception&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>exception_handler_t</name>
+        <qualifiedname>neforce::http::http_filter_chain::exception_handler_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="99" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1http_1_1http__filter__chain_1a69d6465556410d01908e10fc1a8e0707" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; filter_entry &gt;</type>
@@ -18,7 +34,72 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="100" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" bodystart="100" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="101" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__filter__chain_1a60630a354dc5a0f6bbffe61b8500f688" prot="private" static="no" mutable="no">
+        <type>exception_handler_t</type>
+        <definition>exception_handler_t neforce::http::http_filter_chain::exception_handler_</definition>
+        <argsstring></argsstring>
+        <name>exception_handler_</name>
+        <qualifiedname>neforce::http::http_filter_chain::exception_handler_</qualifiedname>
+        <briefdescription>
+<para>过滤器异常处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="102" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a130d6eaccbfc218e1cda57fa771ee2a9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_filter_chain::handle_exception</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response, const exception &amp;e)</argsstring>
+        <name>handle_exception</name>
+        <qualifiedname>neforce::http::http_filter_chain::handle_exception</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1exception" kindref="compound">exception</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="104" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a520f27591ef62ee17ec9c230b9a1271a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_filter_chain::handle_unknown_exception</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response)</argsstring>
+        <name>handle_unknown_exception</name>
+        <qualifiedname>neforce::http::http_filter_chain::handle_unknown_exception</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="105" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -34,7 +115,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="103" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="108" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a37ceccdb223f530ca0e0f27da6e8924f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -48,7 +129,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="104" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" bodystart="104" bodyend="104"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="109" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="109" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a86a970a492e3a660fb53e5d71eda10f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -65,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="106" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="111" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1ace5627d6066ab962fec9a579a0698c5c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>http_filter_chain &amp;</type>
@@ -82,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="107" column="23"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="112" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a84a489b83345635d6e6481c07c03d9b8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -99,7 +180,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="109" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="114" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1abb359c57f7d4274aab1c9a4cf8a85f5b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>http_filter_chain &amp;</type>
@@ -116,7 +197,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="110" column="23"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="115" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a85e8c15107114dd44351e93f90bd68f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -145,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="116" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="121" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1aa6485537009da74770a61882d35a8235" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -174,7 +255,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="122" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="127" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1ab7dd5d7a533a25f4e1cfc5b888a8b289" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -189,10 +270,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="127" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="132" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::http::http_filter_chain::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -207,9 +288,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="133" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" bodystart="133" bodyend="133"/>
-        <references refid="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" compoundref="http__filter_8hpp" startline="133" endline="133">size</references>
-        <referencedby refid="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" compoundref="http__filter_8hpp" startline="133" endline="133">size</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="138" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="138" bodyend="138"/>
+        <references refid="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" compoundref="http__filter_8hpp" startline="138" endline="138">size</references>
+        <referencedby refid="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" compoundref="http__filter_8hpp" startline="138" endline="138">size</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1aafef3c429ceb1976cdcff16e611e0671" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -227,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="139" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" bodystart="139" bodyend="139"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="144" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="144" bodyend="144"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a0c25fb799949ecf14418500a33b71c73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -270,7 +351,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="147" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="152" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1aeea0ff5acba01fa807f7f9f3847c45c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -287,7 +368,7 @@
           <declname>response</declname>
         </param>
         <briefdescription>
-<para>执行所有后过滤器 </para>
+<para>逆序执行所有后过滤器 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -311,7 +392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="154" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="159" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1ab25a6680e5a63dd8eff756b1b84455db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -328,11 +409,11 @@
           <declname>response</declname>
         </param>
         <param>
-          <type><ref refid="http__server__message_8hpp_1a34c5cca07de8cde09405efac6276eb5d" kindref="member">http_context</ref> &amp;</type>
+          <type><ref refid="group___h_t_t_p_1ga45ebb6f6bb00bc04fe1e9d9e1ce370ba" kindref="member">http_context</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(bool)&gt;</type>
+          <type>function&lt; void(bool)&gt;</type>
           <declname>next</declname>
         </param>
         <briefdescription>
@@ -376,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="163" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="168" column="10"/>
         <references refid="group___iterator_operation_1gaec610c752e80ab2196ab3377eb84e06b" compoundref="iterator_8hpp" startline="157" endline="161">neforce::next</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a18e26a719180644c6d4e480412798d5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -394,15 +475,15 @@
           <declname>response</declname>
         </param>
         <param>
-          <type><ref refid="http__server__message_8hpp_1a34c5cca07de8cde09405efac6276eb5d" kindref="member">http_context</ref> &amp;</type>
+          <type><ref refid="group___h_t_t_p_1ga45ebb6f6bb00bc04fe1e9d9e1ce370ba" kindref="member">http_context</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void()&gt;</type>
+          <type>function&lt; void()&gt;</type>
           <declname>next</declname>
         </param>
         <briefdescription>
-<para>异步执行所有后过滤器（回调链模式） </para>
+<para>异步执行所有后过滤器 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -442,8 +523,38 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="173" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="178" column="10"/>
         <references refid="group___iterator_operation_1gaec610c752e80ab2196ab3377eb84e06b" compoundref="iterator_8hpp" startline="157" endline="161">neforce::next</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a2de714353847fddf43d7d3d078b49655" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_filter_chain::set_exception_handler</definition>
+        <argsstring>(exception_handler_t handler)</argsstring>
+        <name>set_exception_handler</name>
+        <qualifiedname>neforce::http::http_filter_chain::set_exception_handler</qualifiedname>
+        <param>
+          <type>exception_handler_t</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>设置过滤器异常处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异常处理器，接收请求、响应与异常 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="185" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="185" bodyend="185"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http__filter__chain_1a6160b1ea925d2dfb88954ff9a1d393fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -484,7 +595,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="181" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="192" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -493,23 +604,28 @@
     <detaileddescription>
 <para>管理多个过滤器的有序执行，支持预过滤、后过滤和核心过滤。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" line="94" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_filter.hpp" bodystart="94" bodyend="182"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" line="93" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/http_filter.hpp" bodystart="93" bodyend="193"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a85e8c15107114dd44351e93f90bd68f1" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>add_filter</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1aa6485537009da74770a61882d35a8235" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>add_filter_ref</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1ab7dd5d7a533a25f4e1cfc5b888a8b289" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>clear</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1aafef3c429ceb1976cdcff16e611e0671" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>empty</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter__chain_1a60630a354dc5a0f6bbffe61b8500f688" prot="private" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>exception_handler_</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter__chain_1a6f883fcd672d6d9e3a821182ffa1accb" prot="private" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>exception_handler_t</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a6160b1ea925d2dfb88954ff9a1d393fe" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>execute_filters</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1aeea0ff5acba01fa807f7f9f3847c45c8" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>execute_post_filters</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a18e26a719180644c6d4e480412798d5f" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>execute_post_filters_async</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a0c25fb799949ecf14418500a33b71c73" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>execute_pre_filters</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1ab25a6680e5a63dd8eff756b1b84455db" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>execute_pre_filters_async</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a69d6465556410d01908e10fc1a8e0707" prot="private" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>filters_</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter__chain_1a130d6eaccbfc218e1cda57fa771ee2a9" prot="private" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>handle_exception</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter__chain_1a520f27591ef62ee17ec9c230b9a1271a" prot="private" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>handle_unknown_exception</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1af54717629af7da834b873326e123771d" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>http_filter_chain</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a86a970a492e3a660fb53e5d71eda10f7" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>http_filter_chain</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a84a489b83345635d6e6481c07c03d9b8" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>http_filter_chain</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1ace5627d6066ab962fec9a579a0698c5c" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>operator=</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1abb359c57f7d4274aab1c9a4cf8a85f5b" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter__chain_1a2de714353847fddf43d7d3d078b49655" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>set_exception_handler</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a81186de91effea46d43aefbdacb861fb" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>size</name></member>
       <member refid="classneforce_1_1http_1_1http__filter__chain_1a37ceccdb223f530ca0e0f27da6e8924f" prot="public" virt="non-virtual"><scope>neforce::http::http_filter_chain</scope><name>~http_filter_chain</name></member>
     </listofallmembers>

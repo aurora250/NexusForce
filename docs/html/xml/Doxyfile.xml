@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxyfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="doxyfile.xsd" version="1.16.0" xml:lang="zh">
+<doxyfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="doxyfile.xsd" version="1.18.0" xml:lang="zh">
   <option  id='DOXYFILE_ENCODING' default='yes' type='string'><value><![CDATA[UTF-8]]></value></option>
   <option  id='PROJECT_NAME' default='no' type='string'><value><![CDATA[NexusForce]]></value></option>
-  <option  id='PROJECT_NUMBER' default='no' type='string'><value><![CDATA[1.0.0]]></value></option>
+  <option  id='PROJECT_NUMBER' default='no' type='string'><value><![CDATA[2.0.0]]></value></option>
   <option  id='PROJECT_BRIEF' default='no' type='string'><value><![CDATA["A rigorously engineered full-stack C++ backend library."]]></value></option>
   <option  id='PROJECT_LOGO' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PROJECT_ICON' default='yes' type='string'><value><![CDATA[]]></value></option>
@@ -109,7 +109,7 @@
   <option  id='REQ_TRACEABILITY_INFO' default='yes' type='string'><value>YES</value></option>
   <option  id='ENABLED_SECTIONS' default='yes' type='stringlist'>
   </option>
-  <option  id='MAX_INITIALIZER_LINES' default='yes' type='int'><value>30</value></option>
+  <option  id='MAX_INITIALIZER_LINES' default='no' type='int'><value>0</value></option>
   <option  id='SHOW_USED_FILES' default='yes' type='bool'><value>YES</value></option>
   <option  id='SHOW_FILES' default='yes' type='bool'><value>YES</value></option>
   <option  id='SHOW_NAMESPACES' default='yes' type='bool'><value>YES</value></option>
@@ -314,17 +314,16 @@
   </option>
   <option  id='PREDEFINED' default='no' type='stringlist'>
     <value><![CDATA[NEXUSFORCE_ENABLE_DOXYGEN=1]]></value>
-    <value><![CDATA[NEFORCE_USING_SSO]]></value>
     <value><![CDATA[NEFORCE_USING_INTEL_TSX]]></value>
     <value><![CDATA[NEFORCE_USING_IO_URING]]></value>
+    <value><![CDATA[NEFORCE_USING_MEMORY_POOL_OVERRIDE]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_POSTGRESQL]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_MYSQL]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_SQLITE3]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_HIREDIS]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_ZLIB]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_LZ4]]></value>
-    <value><![CDATA[NEFORCE_SUPPORT_OPENSSL]]></value>
-    <value><![CDATA[NEFORCE_SUPPORT_PCRE2]]></value>
+    <value><![CDATA[NEFORCE_SUPPORT_LOCALE]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_ICU]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_SIMD]]></value>
     <value><![CDATA[NEFORCE_SUPPORT_INTEL_TSX]]></value>
@@ -423,6 +422,7 @@
   <option  id='HIDE_UNDOC_RELATIONS' default='yes' type='bool'><value>YES</value></option>
   <option  id='HAVE_DOT' default='no' type='bool'><value>YES</value></option>
   <option  id='DOT_NUM_THREADS' default='yes' type='int'><value>0</value></option>
+  <option  id='DOT_BATCH_SIZE' default='yes' type='int'><value>50</value></option>
   <option  id='DOT_COMMON_ATTR' default='yes' type='string'><value><![CDATA["fontname=Helvetica,fontsize=10"]]></value></option>
   <option  id='DOT_EDGE_ATTR' default='yes' type='string'><value><![CDATA["labelfontname=Helvetica,labelfontsize=10"]]></value></option>
   <option  id='DOT_NODE_ATTR' default='yes' type='string'><value><![CDATA["shape=box,height=0.2,width=0.4"]]></value></option>
@@ -457,9 +457,14 @@
   </option>
   <option  id='PLANTUMLFILE_DIRS' default='yes' type='stringlist'>
   </option>
+  <option  id='MERMAID_PATH' default='yes' type='string'><value><![CDATA[]]></value></option>
+  <option  id='MERMAID_CONFIG_FILE' default='yes' type='string'><value><![CDATA[]]></value></option>
+  <option  id='MERMAID_RENDER_MODE' default='yes' type='string'><value>AUTO</value></option>
+  <option  id='MERMAID_JS_URL' default='yes' type='string'><value><![CDATA[https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs]]></value></option>
+  <option  id='MERMAIDFILE_DIRS' default='yes' type='stringlist'>
+  </option>
   <option  id='DOT_GRAPH_MAX_NODES' default='no' type='int'><value>100</value></option>
   <option  id='MAX_DOT_GRAPH_DEPTH' default='no' type='int'><value>10</value></option>
-  <option  id='DOT_MULTI_TARGETS' default='yes' type='bool'><value>NO</value></option>
   <option  id='GENERATE_LEGEND' default='yes' type='bool'><value>YES</value></option>
   <option  id='DOT_CLEANUP' default='yes' type='bool'><value>YES</value></option>
   <option  id='MSCGEN_TOOL' default='yes' type='string'><value><![CDATA[]]></value></option>

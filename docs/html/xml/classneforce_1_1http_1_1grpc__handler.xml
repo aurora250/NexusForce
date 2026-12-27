@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1grpc__handler" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::grpc_handler</compoundname>
     <includes refid="grpc_8hpp" local="no">grpc.hpp</includes>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="classneforce_1_1http_1_1grpc__handler_1a669e9633283c0499a05eafe406a27d16" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref>(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;)&gt;</type>
+        <type>function&lt; <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref>(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;)&gt;</type>
         <definition>using neforce::http::grpc_handler::unary_handler = function&lt;grpc_message(const grpc_message&amp;)&gt;</definition>
         <argsstring></argsstring>
         <name>unary_handler</name>
@@ -16,10 +16,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="158" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="158" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="765" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="765" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1http_1_1grpc__handler_1ac066eec0248b01ab13b2b97cbf4e02e4" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;, <ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref>)&gt;)&gt;</type>
+        <type>function&lt; void(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;, function&lt; void(<ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref>)&gt;)&gt;</type>
         <definition>using neforce::http::grpc_handler::stream_handler = function&lt;void(const grpc_message&amp;, function&lt;void(grpc_message)&gt;)&gt;</definition>
         <argsstring></argsstring>
         <name>stream_handler</name>
@@ -30,7 +30,40 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="159" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="159" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="766" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="766" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__handler_1acea1fca111a4c62c88103482a406cb1e" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::grpc_handler::require_te_trailers</definition>
+        <argsstring></argsstring>
+        <name>require_te_trailers</name>
+        <qualifiedname>neforce::http::grpc_handler::require_te_trailers</qualifiedname>
+        <briefdescription>
+<para>是否强制要求 TE: trailers </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="769" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="769" bodyend="769"/>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a74ec60c19ebe322119099baf71675817">validate_request</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__handler_1a74cd10ef4e101a01496cde6532e19205" prot="public" static="no" mutable="no">
+        <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+        <definition>grpc_compression neforce::http::grpc_handler::response_compression</definition>
+        <argsstring></argsstring>
+        <name>response_compression</name>
+        <qualifiedname>neforce::http::grpc_handler::response_compression</qualifiedname>
+        <briefdescription>
+<para>一元调用的响应压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="770" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="770" bodyend="770"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -46,14 +79,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="182" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="182" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="773" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="773" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1grpc__handler_1a28df9c6bc6607a6f4fa2f5de7d475ed4" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1grpc__interceptor__chain" kindref="compound">grpc_interceptor_chain</ref></type>
+        <definition>grpc_interceptor_chain neforce::http::grpc_handler::interceptors_</definition>
+        <argsstring></argsstring>
+        <name>interceptors_</name>
+        <qualifiedname>neforce::http::grpc_handler::interceptors_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="774" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="774" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a6eaf3a6709d60b25017cf251dab286f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a0a9edd6af2f24be2e429fb7258d15ad5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::http::grpc_handler::grpc_handler</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>grpc_handler</name>
         <qualifiedname>neforce::http::grpc_handler::grpc_handler</qualifiedname>
         <briefdescription>
@@ -62,12 +109,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="161" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="777" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a07dc25b9239ebd79879fd997af87f492" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1ac3a960e250322988e026af1cb379215d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type></type>
         <definition>virtual neforce::http::grpc_handler::~grpc_handler</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>()</argsstring>
         <name>~grpc_handler</name>
         <qualifiedname>neforce::http::grpc_handler::~grpc_handler</qualifiedname>
         <briefdescription>
@@ -76,7 +123,35 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="162" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="778" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a124bbf21dbe82c58a98a1bd96cc72547" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1grpc__interceptor__chain" kindref="compound">grpc_interceptor_chain</ref> &amp;</type>
+        <definition>grpc_interceptor_chain &amp; neforce::http::grpc_handler::interceptors</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>interceptors</name>
+        <qualifiedname>neforce::http::grpc_handler::interceptors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="780" column="29"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a4efce2431cf9da855d0bd716462f7947" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1http_1_1grpc__interceptor__chain" kindref="compound">grpc_interceptor_chain</ref> &amp;</type>
+        <definition>const grpc_interceptor_chain &amp; neforce::http::grpc_handler::interceptors</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>interceptors</name>
+        <qualifiedname>neforce::http::grpc_handler::interceptors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="782" column="35"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a9dcc8c3fffd82b6af2c8aa5a8b43246d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -97,17 +172,426 @@
           <declname>handler</declname>
         </param>
         <briefdescription>
-<para>处理一元(unary) gRPC调用 </para>
+<para>处理一元 (unary) gRPC 调用 </para>
         </briefdescription>
         <detaileddescription>
-<para>解码请求帧 -&gt; 调用 handler -&gt; 编码响应帧 </para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>业务处理函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>请求必须恰好包含一条消息且 content-type 以 application/grpc 开始 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="169" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="791" column="10"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a9dcc8c3fffd82b6af2c8aa5a8b43246d">process_unary</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a9dcc8c3fffd82b6af2c8aa5a8b43246d">process_unary</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a7e6b41a5e5191babdf48f7af860fbdd0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::http::grpc_handler::process_server_stream</definition>
+        <argsstring>(http2_connection &amp;connection, uint32_t stream_id, const byte_t *data, size_t len, const stream_handler &amp;handler)</argsstring>
+        <name>process_server_stream</name>
+        <qualifiedname>neforce::http::grpc_handler::process_server_stream</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+          <declname>connection</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>const stream_handler &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>处理 HTTP/2 服务端流式调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>connection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP/2 连接 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 DATA </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流处理器，通过 sink 逐条发送响应消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="801" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a7e6b41a5e5191babdf48f7af860fbdd0">process_server_stream</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a7e6b41a5e5191babdf48f7af860fbdd0">process_server_stream</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a71074bce21c83a10febcc5014b92e7c2">process_server_stream</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a71074bce21c83a10febcc5014b92e7c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::http::grpc_handler::process_server_stream</definition>
+        <argsstring>(http2_connection &amp;connection, uint32_t stream_id, const byte_t *data, size_t len, const stream_handler &amp;handler, const grpc_stream_settings &amp;settings)</argsstring>
+        <name>process_server_stream</name>
+        <qualifiedname>neforce::http::grpc_handler::process_server_stream</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+          <declname>connection</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>const stream_handler &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__stream__settings" kindref="compound">grpc_stream_settings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>处理 HTTP/2 服务端流式调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>connection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP/2 连接 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 DATA </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流处理器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>压缩协商与拦截器配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="813" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a7e6b41a5e5191babdf48f7af860fbdd0">process_server_stream</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a589718b4c787fd6f281ab0769befc858" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::http::grpc_handler::process_client_stream</definition>
+        <argsstring>(http2_connection &amp;connection, uint32_t stream_id, const byte_t *data, size_t len, const function&lt; void(const grpc_message &amp;)&gt; &amp;handler, const grpc_message &amp;response, const grpc_stream_settings &amp;settings)</argsstring>
+        <name>process_client_stream</name>
+        <qualifiedname>neforce::http::grpc_handler::process_client_stream</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+          <declname>connection</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>const function&lt; void(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;)&gt; &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__stream__settings" kindref="compound">grpc_stream_settings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>处理 gRPC 客户端流式调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>connection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP/2 连接 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 DATA，可包含多条 gRPC 消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>逐条请求消息回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端结束后发送的唯一响应消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>压缩协商配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="826" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a589718b4c787fd6f281ab0769befc858">process_client_stream</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a88ac1d6517c78f31521c9c6eef61b462">process_client_stream</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a589718b4c787fd6f281ab0769befc858">process_client_stream</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a88ac1d6517c78f31521c9c6eef61b462" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::http::grpc_handler::process_client_stream</definition>
+        <argsstring>(http2_connection &amp;connection, uint32_t stream_id, const byte_t *data, size_t len, const function&lt; void(const grpc_message &amp;)&gt; &amp;handler, const function&lt; grpc_message()&gt; &amp;responder, const grpc_stream_settings &amp;settings)</argsstring>
+        <name>process_client_stream</name>
+        <qualifiedname>neforce::http::grpc_handler::process_client_stream</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http2__connection" kindref="compound">http2_connection</ref> &amp;</type>
+          <declname>connection</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>const function&lt; void(const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;)&gt; &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <param>
+          <type>const function&lt; <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref>()&gt; &amp;</type>
+          <declname>responder</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__stream__settings" kindref="compound">grpc_stream_settings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>处理 gRPC 客户端流式调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>connection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP/2 连接 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stream_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>流 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 DATA，可包含多条 gRPC 消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>逐条请求消息回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>responder</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端结束时的响应生成器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>settings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>压缩协商配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="840" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a589718b4c787fd6f281ab0769befc858">process_client_stream</references>
+      </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a144beec916c7152d6c47fb0a2b05e43d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>static void neforce::http::grpc_handler::send_error</definition>
@@ -130,10 +614,38 @@
 <para>发送gRPC错误响应 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>gRPC 状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>状态说明 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="174" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="850" column="17"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a144beec916c7152d6c47fb0a2b05e43d">send_error</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a144beec916c7152d6c47fb0a2b05e43d">send_error</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1ad7995674df44f48b7ae7252fdf6e84c9" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="http__constants_8hpp_1a29061e70490dc2afa6bbf6304e14d56e" kindref="member">http_status</ref></type>
@@ -146,20 +658,469 @@
           <declname>status</declname>
         </param>
         <briefdescription>
-<para>将gRPC状态映射到HTTP状态码 </para>
+<para>将 gRPC 状态映射到最接近的 HTTP 状态码 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>status</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>gRPC 状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>对应的 HTTP 状态码 </para>
+</simplesect>
+<simplesect kind="note"><para>该映射仅用于 HTTP/1.1 等非 gRPC 传输或诊断展示，gRPC over HTTP/2 应使用 HTTP 200 + grpc-status </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="179" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="858" column="24"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1ad7995674df44f48b7ae7252fdf6e84c9">grpc_to_http_status</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1ad7995674df44f48b7ae7252fdf6e84c9">grpc_to_http_status</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a74ec60c19ebe322119099baf71675817" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">grpc_status</ref></type>
+        <definition>static grpc_status neforce::http::grpc_handler::validate_request</definition>
+        <argsstring>(const http_request &amp;request, bool require_te_trailers, bool &amp;te_warning)</argsstring>
+        <name>validate_request</name>
+        <qualifiedname>neforce::http::grpc_handler::validate_request</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>require_te_trailers</declname>
+        </param>
+        <param>
+          <type>bool &amp;</type>
+          <declname>te_warning</declname>
+        </param>
+        <briefdescription>
+<para>校验 gRPC 请求的 HTTP/2 映射要求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>require_te_trailers</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否强制要求 TE: trailers </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>te_warning</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>未携带 TE: trailers 时置为 true </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果，ok 表示可继续处理 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="867" column="24"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1acea1fca111a4c62c88103482a406cb1e" compoundref="grpc_8hpp" startline="769" endline="769">require_te_trailers</references>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a74ec60c19ebe322119099baf71675817">validate_request</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a74ec60c19ebe322119099baf71675817">validate_request</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a86c851fd3bd7801a612a1b12c75f550a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" kindref="member">grpc_status</ref></type>
+        <definition>static grpc_status neforce::http::grpc_handler::validate_message_encoding</definition>
+        <argsstring>(const http_request &amp;request, const grpc_message &amp;message)</argsstring>
+        <name>validate_message_encoding</name>
+        <qualifiedname>neforce::http::grpc_handler::validate_message_encoding</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>校验消息压缩标志与 grpc-encoding 协商是否一致 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待校验消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>校验结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="875" column="24"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a86c851fd3bd7801a612a1b12c75f550a">validate_message_encoding</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a86c851fd3bd7801a612a1b12c75f550a">validate_message_encoding</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a07f9d5722983a93bf2a743ed05b3a300" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::grpc_handler::parse_timeout</definition>
+        <argsstring>(string_view value, uint64_t &amp;timeout_milliseconds)</argsstring>
+        <name>parse_timeout</name>
+        <qualifiedname>neforce::http::grpc_handler::parse_timeout</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &amp;</type>
+          <declname>timeout_milliseconds</declname>
+        </param>
+        <briefdescription>
+<para>解析 grpc-timeout 头 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>头部值，格式为 1-8 位数字加单位（H/M/S/m/u/n） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>timeout_milliseconds</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出超时毫秒数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="883" column="17"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a07f9d5722983a93bf2a743ed05b3a300">parse_timeout</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a07f9d5722983a93bf2a743ed05b3a300">parse_timeout</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a118360afa4ee531198bd3b90eae003cd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::grpc_handler::encode_message</definition>
+        <argsstring>(const string &amp;message)</argsstring>
+        <name>encode_message</name>
+        <qualifiedname>neforce::http::grpc_handler::encode_message</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>对 grpc-message 做 percent-encoding </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>编码后的消息 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="890" column="19"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a118360afa4ee531198bd3b90eae003cd">encode_message</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a118360afa4ee531198bd3b90eae003cd">encode_message</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a883b0d22116d07322db434183ebd96bc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::grpc_handler::decode_message</definition>
+        <argsstring>(string_view value)</argsstring>
+        <name>decode_message</name>
+        <qualifiedname>neforce::http::grpc_handler::decode_message</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>对 grpc-message 做 percent-decoding </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>编码后的消息 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>原始消息，非法转义序列按字面量保留 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="897" column="19"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a883b0d22116d07322db434183ebd96bc">decode_message</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a883b0d22116d07322db434183ebd96bc">decode_message</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a3e3019bd46c76601ab12b0371a9968d9" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::grpc_handler::compression_supported</definition>
+        <argsstring>(string_view encoding) noexcept</argsstring>
+        <name>compression_supported</name>
+        <qualifiedname>neforce::http::grpc_handler::compression_supported</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>encoding</declname>
+        </param>
+        <briefdescription>
+<para>检查 gRPC 压缩算法名称是否受支持 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>encoding</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>grpc-encoding 值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>支持返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="904" column="18"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a3e3019bd46c76601ab12b0371a9968d9">compression_supported</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a3e3019bd46c76601ab12b0371a9968d9">compression_supported</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1aa2c55f921ea568b27145a0d875b1c2ec" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>static string_view neforce::http::grpc_handler::compression_name</definition>
+        <argsstring>(grpc_compression compression) noexcept</argsstring>
+        <name>compression_name</name>
+        <qualifiedname>neforce::http::grpc_handler::compression_name</qualifiedname>
+        <param>
+          <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+          <declname>compression</declname>
+        </param>
+        <briefdescription>
+<para>获取压缩算法的规范名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>压缩算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&quot;identity&quot; 或 &quot;gzip&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="911" column="25"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1aa2c55f921ea568b27145a0d875b1c2ec">compression_name</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1aa2c55f921ea568b27145a0d875b1c2ec">compression_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a9fa39e866672bc2ac6a33ee04c2ff49c" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::grpc_handler::accepts_encoding</definition>
+        <argsstring>(string_view accept_encoding, grpc_compression compression)</argsstring>
+        <name>accepts_encoding</name>
+        <qualifiedname>neforce::http::grpc_handler::accepts_encoding</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>accept_encoding</declname>
+        </param>
+        <param>
+          <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+          <declname>compression</declname>
+        </param>
+        <briefdescription>
+<para>判断 grpc-accept-encoding 是否接受指定压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>accept_encoding</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>grpc-accept-encoding 头值，逗号分隔 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>compression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待协商的响应压缩算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="919" column="18"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a9fa39e866672bc2ac6a33ee04c2ff49c">accepts_encoding</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a9fa39e866672bc2ac6a33ee04c2ff49c">accepts_encoding</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a6eae96f6df1479c75760c9aac525bd18" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref></type>
+        <definition>static grpc_message neforce::http::grpc_handler::compress_message</definition>
+        <argsstring>(const grpc_message &amp;message, grpc_compression compression)</argsstring>
+        <name>compress_message</name>
+        <qualifiedname>neforce::http::grpc_handler::compress_message</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" kindref="member">grpc_compression</ref></type>
+          <declname>compression</declname>
+        </param>
+        <briefdescription>
+<para>按 gRPC 压缩算法压缩消息负载 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>明文输入消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>compression</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>算法 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>压缩后的消息，compressed 标志已设置 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1http__exception" kindref="compound">http_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>算法不受支持、zlib 未编译或输入已带压缩标志 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="928" column="26"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a6eae96f6df1479c75760c9aac525bd18">compress_message</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a6eae96f6df1479c75760c9aac525bd18">compress_message</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1grpc__handler_1a5d46ed5939c7bc258a16c5e7e1e061a2" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref></type>
+        <definition>static grpc_message neforce::http::grpc_handler::decompress_message</definition>
+        <argsstring>(const grpc_message &amp;message, string_view encoding)</argsstring>
+        <name>decompress_message</name>
+        <qualifiedname>neforce::http::grpc_handler::decompress_message</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1grpc__message" kindref="compound">grpc_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>encoding</declname>
+        </param>
+        <briefdescription>
+<para>按 gRPC 压缩算法解压消息负载 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入消息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>encoding</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>grpc-encoding 值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解压后的消息，compressed 为 false </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1http__exception" kindref="compound">http_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>算法不受支持、zlib 未编译、数据损坏或压缩标志与编码矛盾 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="937" column="26"/>
+        <references refid="classneforce_1_1http_1_1grpc__handler_1a5d46ed5939c7bc258a16c5e7e1e061a2">decompress_message</references>
+        <referencedby refid="classneforce_1_1http_1_1grpc__handler_1a5d46ed5939c7bc258a16c5e7e1e061a2">decompress_message</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>gRPC服务处理器基类 </para>
+<para>gRPC 服务处理器基类 </para>
     </briefdescription>
     <detaileddescription>
-<para>基于HTTP请求/响应模型实现gRPC unary调用。 将gRPC帧解码为请求消息，执行处理逻辑，编码响应消息。</para>
+<para>基于 HTTP 请求/响应模型实现 gRPC unary 调用。 将 gRPC 帧解码为请求消息，执行处理逻辑，编码响应消息。</para>
 <para>使用示例： <programlisting><codeline><highlight class="keyword">class<sp/></highlight><highlight class="normal">MyService<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>grpc_handler<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>grpc_message<sp/><ref refid="group___thread_1gab48dfcd9fbacf6954f0263d088d8f43c" kindref="member">handle</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>grpc_message&amp;<sp/>request)</highlight><highlight class="keyword"><sp/>override<sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>response<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Hello<sp/>&quot;</highlight><highlight class="normal"><sp/>+<sp/><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>(request.payload);</highlight></codeline>
@@ -167,23 +1128,42 @@
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline><highlight class="normal">};</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>在HTTP路由中使用</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>在<sp/>HTTP<sp/>路由中使用</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal">router.post(</highlight><highlight class="stringliteral">&quot;/my.package.MyService/MyMethod&quot;</highlight><highlight class="normal">,<sp/>[&amp;](<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref>&amp;<sp/>req,<sp/><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref>&amp;<sp/>res)<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>MyService<sp/>svc;</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>svc.process_unary(req,<sp/>res);</highlight></codeline>
 <codeline><highlight class="normal">});</highlight></codeline>
 </programlisting> </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="156" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="156" bodyend="183"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="763" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="763" bodyend="938"/>
     <listofallmembers>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a9fa39e866672bc2ac6a33ee04c2ff49c" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>accepts_encoding</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a6eae96f6df1479c75760c9aac525bd18" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>compress_message</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1aa2c55f921ea568b27145a0d875b1c2ec" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>compression_name</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a3e3019bd46c76601ab12b0371a9968d9" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>compression_supported</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a883b0d22116d07322db434183ebd96bc" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>decode_message</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a5d46ed5939c7bc258a16c5e7e1e061a2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>decompress_message</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a118360afa4ee531198bd3b90eae003cd" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>encode_message</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1a339ead657d209eddc9c8ffcd2295f913" prot="private" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>framer_</name></member>
-      <member refid="classneforce_1_1http_1_1grpc__handler_1a6eaf3a6709d60b25017cf251dab286f8" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>grpc_handler</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a0a9edd6af2f24be2e429fb7258d15ad5" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>grpc_handler</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1ad7995674df44f48b7ae7252fdf6e84c9" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>grpc_to_http_status</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a124bbf21dbe82c58a98a1bd96cc72547" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>interceptors</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a4efce2431cf9da855d0bd716462f7947" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>interceptors</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a28df9c6bc6607a6f4fa2f5de7d475ed4" prot="private" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>interceptors_</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a07f9d5722983a93bf2a743ed05b3a300" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>parse_timeout</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a589718b4c787fd6f281ab0769befc858" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>process_client_stream</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a88ac1d6517c78f31521c9c6eef61b462" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>process_client_stream</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a7e6b41a5e5191babdf48f7af860fbdd0" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>process_server_stream</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a71074bce21c83a10febcc5014b92e7c2" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>process_server_stream</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1a9dcc8c3fffd82b6af2c8aa5a8b43246d" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>process_unary</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1acea1fca111a4c62c88103482a406cb1e" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>require_te_trailers</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a74cd10ef4e101a01496cde6532e19205" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>response_compression</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1a144beec916c7152d6c47fb0a2b05e43d" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>send_error</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1ac066eec0248b01ab13b2b97cbf4e02e4" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>stream_handler</name></member>
       <member refid="classneforce_1_1http_1_1grpc__handler_1a669e9633283c0499a05eafe406a27d16" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>unary_handler</name></member>
-      <member refid="classneforce_1_1http_1_1grpc__handler_1a07dc25b9239ebd79879fd997af87f492" prot="public" virt="virtual"><scope>neforce::http::grpc_handler</scope><name>~grpc_handler</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a86c851fd3bd7801a612a1b12c75f550a" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>validate_message_encoding</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1a74ec60c19ebe322119099baf71675817" prot="public" virt="non-virtual"><scope>neforce::http::grpc_handler</scope><name>validate_request</name></member>
+      <member refid="classneforce_1_1http_1_1grpc__handler_1ac3a960e250322988e026af1cb379215d" prot="public" virt="virtual"><scope>neforce::http::grpc_handler</scope><name>~grpc_handler</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

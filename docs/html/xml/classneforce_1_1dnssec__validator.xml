@@ -1,0 +1,441 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dnssec__validator" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dnssec_validator</compoundname>
+    <includes refid="dnssec_8hpp" local="no">dnssec.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dnssec__validator_1a07c6c8ceeeeb0505e8d04803ab42c744" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; impl &gt;</type>
+        <definition>shared_ptr&lt;impl&gt; neforce::dnssec_validator::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::dnssec_validator::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="261" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="261" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a59062081c57a89249e45c31b21974d66" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dnssec_validator::dnssec_validator</definition>
+        <argsstring>(dnssec_fetch fetch, vector&lt; dns_record &gt; trust_anchors={})</argsstring>
+        <name>dnssec_validator</name>
+        <qualifiedname>neforce::dnssec_validator::dnssec_validator</qualifiedname>
+        <param>
+          <type><ref refid="group___d_n_s_1gafbbaf9437973f74091ec26ff9ffffbda" kindref="member">dnssec_fetch</ref></type>
+          <declname>fetch</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt;</type>
+          <declname>trust_anchors</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fetch</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNSKEY/DS 查询回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>trust_anchors</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>信任锚 DS 记录，为空时使用内置根区信任锚 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="186" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a76d7fddcfb8bf3512685e182b8218e28" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dnssec__validation" kindref="compound">dnssec_validation</ref></type>
+        <definition>dnssec_validation neforce::dnssec_validator::validate</definition>
+        <argsstring>(const dns_query_result &amp;result, string_view qname, dns_record::raw qtype) const</argsstring>
+        <name>validate</name>
+        <qualifiedname>neforce::dnssec_validator::validate</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__query__result" kindref="compound">dns_query_result</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>qname</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435" kindref="member">dns_record::raw</ref></type>
+          <declname>qtype</declname>
+        </param>
+        <briefdescription>
+<para>验证一次 DNS 应答 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待验证应答 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>qname</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>查询名称 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>qtype</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>查询类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>验证结论 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="195" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a6ee850e732db03b81ee78792eae2e367" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1dnssec__dnskey" kindref="compound">dnssec_dnskey</ref> &gt;</type>
+        <definition>static optional&lt; dnssec_dnskey &gt; neforce::dnssec_validator::parse_dnskey</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_dnskey</name>
+        <qualifiedname>neforce::dnssec_validator::parse_dnskey</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 DNSKEY 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNSKEY 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析结果，格式无效时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="203" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a191e504244717786dcf76ce52c935ded" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1dnssec__ds" kindref="compound">dnssec_ds</ref> &gt;</type>
+        <definition>static optional&lt; dnssec_ds &gt; neforce::dnssec_validator::parse_ds</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_ds</name>
+        <qualifiedname>neforce::dnssec_validator::parse_ds</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 DS 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DS 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析结果，格式无效时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="210" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a80b46d01522c8392fca89324fdc3cb4d" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1dnssec__rrsig" kindref="compound">dnssec_rrsig</ref> &gt;</type>
+        <definition>static optional&lt; dnssec_rrsig &gt; neforce::dnssec_validator::parse_rrsig</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_rrsig</name>
+        <qualifiedname>neforce::dnssec_validator::parse_rrsig</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 RRSIG 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RRSIG 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析结果，格式无效时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="217" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a6c9d7bf15c470d94dd5df18200acb806" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>static uint16_t neforce::dnssec_validator::key_tag</definition>
+        <argsstring>(const dns_record &amp;dnskey)</argsstring>
+        <name>key_tag</name>
+        <qualifiedname>neforce::dnssec_validator::key_tag</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>dnskey</declname>
+        </param>
+        <briefdescription>
+<para>计算 DNSKEY 的密钥标签 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dnskey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNSKEY 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>密钥标签，格式无效时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="224" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a7ea4f6801130a84a5fe1274402141aee" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::dnssec_validator::verify_ds</definition>
+        <argsstring>(const dns_record &amp;ds, const dns_record &amp;dnskey)</argsstring>
+        <name>verify_ds</name>
+        <qualifiedname>neforce::dnssec_validator::verify_ds</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>ds</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>dnskey</declname>
+        </param>
+        <briefdescription>
+<para>用 DNSKEY 校验 DS 摘要 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ds</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DS 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dnskey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DNSKEY 资源记录 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>摘要匹配且标签/算法一致时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="232" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a91fc97e2930870140f82fca0c474a8a4" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::dnssec_validator::verify_rrsig</definition>
+        <argsstring>(const vector&lt; dns_record &gt; &amp;rrset, const dns_record &amp;rrsig, const dns_record &amp;dnskey, seconds now=0, string *error=nullptr)</argsstring>
+        <name>verify_rrsig</name>
+        <qualifiedname>neforce::dnssec_validator::verify_rrsig</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt; &amp;</type>
+          <declname>rrset</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>rrsig</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>dnskey</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>now</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> *</type>
+          <declname>error</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>用 DNSKEY 校验 RRset 的 RRSIG </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rrset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>同一 name/type/class 的资源记录集合 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rrsig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>覆盖该 RRset 的 RRSIG 记录 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>dnskey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名密钥记录 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>now</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>校验时刻，0 表示系统当前时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选失败原因输出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>签名有效返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="243" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1a28299f30fc1d4c6a0804f510b4dc7266" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::dnssec_validator::is_supported_algorithm</definition>
+        <argsstring>(uint8_t algorithm) noexcept</argsstring>
+        <name>is_supported_algorithm</name>
+        <qualifiedname>neforce::dnssec_validator::is_supported_algorithm</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>algorithm</declname>
+        </param>
+        <briefdescription>
+<para>查询算法是否受支持 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>algorithm</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>IANA DNSSEC 算法号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>支持返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="251" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dnssec__validator_1af3b6379148af2db4a79cd3bb7c79c171" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &gt;</type>
+        <definition>static vector&lt; dns_record &gt; neforce::dnssec_validator::default_trust_anchors</definition>
+        <argsstring>()</argsstring>
+        <name>default_trust_anchors</name>
+        <qualifiedname>neforce::dnssec_validator::default_trust_anchors</qualifiedname>
+        <briefdescription>
+<para>获取内置根区信任锚 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>DS 资源记录列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="257" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DNSSEC 验证器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>验证器使用可注入的查询回调获取 DNSKEY/DS 记录，并以配置的信任锚为起点，自顶向下验证 DNSKEY 链， 再用链上密钥校验应答中的 RRSIG；NXDOMAIN/NODATA 使用 NSEC/NSEC3 认证拒绝证明。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="179" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="179" bodyend="262"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dnssec__validator_1af3b6379148af2db4a79cd3bb7c79c171" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>default_trust_anchors</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a59062081c57a89249e45c31b21974d66" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>dnssec_validator</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a07c6c8ceeeeb0505e8d04803ab42c744" prot="private" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a28299f30fc1d4c6a0804f510b4dc7266" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>is_supported_algorithm</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a6c9d7bf15c470d94dd5df18200acb806" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>key_tag</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a6ee850e732db03b81ee78792eae2e367" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>parse_dnskey</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a191e504244717786dcf76ce52c935ded" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>parse_ds</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a80b46d01522c8392fca89324fdc3cb4d" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>parse_rrsig</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a76d7fddcfb8bf3512685e182b8218e28" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>validate</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a7ea4f6801130a84a5fe1274402141aee" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>verify_ds</name></member>
+      <member refid="classneforce_1_1dnssec__validator_1a91fc97e2930870140f82fca0c474a8a4" prot="public" virt="non-virtual"><scope>neforce::dnssec_validator</scope><name>verify_rrsig</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

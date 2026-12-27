@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1http2__framer" kind="class" language="C++" prot="public">
     <compoundname>neforce::http::http2_framer</compoundname>
     <includes refid="http2__protocol_8hpp" local="no">http2_protocol.hpp</includes>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1http_1_1http2__framer_1a1fb2c8c2580cb02342c5f95f14ad688e" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; void(<ref refid="group___h_t_t_p_1gac11d9ecd1a39eb6d5a1988be691ec0d6" kindref="member">http2_frame_type</ref> type, <ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> flags, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> stream_id, const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *payload, <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref> len)&gt;</type>
-        <definition>using neforce::http::http2_framer::frame_callback = 
-function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const byte_t* payload, size_t len)&gt;</definition>
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http2__framer_1aa753cd2859745affe3907faa555336be" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___h_t_t_p2_1gac11d9ecd1a39eb6d5a1988be691ec0d6" kindref="member">http2_frame_type</ref> type, <ref refid="group___h_t_t_p2_1ga72c574390d28fc61403d0e6bf0627ff5" kindref="member">http2_flag</ref> flags, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> stream_id, const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *payload, size_t len)&gt;</type>
+        <definition>using neforce::http::http2_framer::frame_callback = function&lt;void(http2_frame_type type, http2_flag flags, uint32_t stream_id,
+                                        const byte_t* payload, size_t len)&gt;</definition>
         <argsstring></argsstring>
         <name>frame_callback</name>
         <qualifiedname>neforce::http::http2_framer::frame_callback</qualifiedname>
@@ -17,7 +17,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="343" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="343" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="624" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="624" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -34,55 +34,37 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="348" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="348" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="628" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="628" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__framer_1a93da48db6e1eee7cd316434e894f2d4c" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
-        <definition>size_t neforce::http::http2_framer::expected_length_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__framer_1a613a74b08073c39de7a6cbeca5642f16" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::http2_framer::max_frame_size_</definition>
         <argsstring></argsstring>
-        <name>expected_length_</name>
-        <qualifiedname>neforce::http::http2_framer::expected_length_</qualifiedname>
-        <initializer>= 0</initializer>
+        <name>max_frame_size_</name>
+        <qualifiedname>neforce::http::http2_framer::max_frame_size_</qualifiedname>
         <briefdescription>
-<para>当前帧期望的负载长度 </para>
+<para>本端允许的最大帧负载大小 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="350" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="350" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="629" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="629" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__framer_1a1cbe12fcfbe04c4da4409c72f37409b0" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1http_1_1http2__frame__header" kindref="compound">http2_frame_header</ref></type>
-        <definition>http2_frame_header neforce::http::http2_framer::current_header_</definition>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__framer_1a63d3431fbc195589db73ad5fb14a9095" prot="private" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p2_1gada225e3a5ddc9a71fc7af99daeaebfcf" kindref="member">http2_error</ref></type>
+        <definition>http2_error neforce::http::http2_framer::error_</definition>
         <argsstring></argsstring>
-        <name>current_header_</name>
-        <qualifiedname>neforce::http::http2_framer::current_header_</qualifiedname>
-        <initializer>{}</initializer>
+        <name>error_</name>
+        <qualifiedname>neforce::http::http2_framer::error_</qualifiedname>
         <briefdescription>
-<para>当前正在解析的帧头 </para>
+<para>最近一次解析错误 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="352" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="352" bodyend="352"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1http2__framer_1aef005e25917204925fffdbe15036ee17" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::http2_framer::reading_header_</definition>
-        <argsstring></argsstring>
-        <name>reading_header_</name>
-        <qualifiedname>neforce::http::http2_framer::reading_header_</qualifiedname>
-        <initializer>= true</initializer>
-        <briefdescription>
-<para>是否正在读取帧头（9 字节） </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="354" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="354" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="630" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="630" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -102,7 +84,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="357" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="633" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a22afca448d0606730701b549db23bb49" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -120,7 +102,29 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="358" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="634" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a0b476425e7049520896900308dafbca9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::http::http2_framer::encode_priority_frame</definition>
+        <argsstring>(uint32_t stream_id, const http2_priority &amp;priority)</argsstring>
+        <name>encode_priority_frame</name>
+        <qualifiedname>neforce::http::http2_framer::encode_priority_frame</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http2__priority" kindref="compound">http2_priority</ref> &amp;</type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="635" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a8306525312fdf9cc95aa5dd32a4b3953" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -138,7 +142,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="359" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="636" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a5e21643fb993b7839a253ebbd1283f00" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -156,7 +160,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="360" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="637" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a73550de92340cc59c896e16b39721f36" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -174,7 +178,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="361" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="638" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a63faa74e2d3d34daca3c052e3484d912" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -192,7 +196,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="362" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="639" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a1dd95fe4c0b0e0faa31b5d12b57a3721" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -210,7 +214,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="363" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="640" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a78dcea6e36ccac23877e0eb64dcd54bb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -228,7 +232,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="364" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="641" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a88b889558d544b6fc20003e6d3cc9740" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
@@ -246,10 +250,283 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="365" column="24"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="642" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a9a60fb61d0edb2418cfa0ca7b2aba8f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::http2_framer::parse_headers_payload</definition>
+        <argsstring>(http2_flag flags, const byte_t *payload, size_t len, http2_headers_payload &amp;out, http2_error &amp;error)</argsstring>
+        <name>parse_headers_payload</name>
+        <qualifiedname>neforce::http::http2_framer::parse_headers_payload</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p2_1ga72c574390d28fc61403d0e6bf0627ff5" kindref="member">http2_flag</ref></type>
+          <declname>flags</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http2__headers__payload" kindref="compound">http2_headers_payload</ref> &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p2_1gada225e3a5ddc9a71fc7af99daeaebfcf" kindref="member">http2_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解析 HEADERS/PUSH_PROMISE 负载中的 PADDED 与 PRIORITY 字段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>flags</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧标志 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧负载 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>负载长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出剥离后的头部块与优先级信息 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>失败时输出错误码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="653" column="17"/>
+        <references refid="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e">error</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a878fdc93fc8f7218a72386e97abda33a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::http::http2_framer::parse_data_payload</definition>
+        <argsstring>(http2_flag flags, const byte_t *payload, size_t len, byte_vector &amp;data, uint8_t &amp;pad_length, http2_error &amp;error)</argsstring>
+        <name>parse_data_payload</name>
+        <qualifiedname>neforce::http::http2_framer::parse_data_payload</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p2_1ga72c574390d28fc61403d0e6bf0627ff5" kindref="member">http2_flag</ref></type>
+          <declname>flags</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>payload</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &amp;</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref> &amp;</type>
+          <declname>pad_length</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p2_1gada225e3a5ddc9a71fc7af99daeaebfcf" kindref="member">http2_error</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>解析 DATA 负载并剥离填充 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>flags</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧标志 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧负载 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>负载长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出剥离填充后的数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pad_length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出填充长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>失败时输出错误码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解析成功返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>调用方应按整个负载长度记账 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="667" column="17"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e">error</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a0f6b5fc968ffba09d41216762627b8d6" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http2_framer::set_max_frame_size</definition>
+        <argsstring>(byte_size size) noexcept</argsstring>
+        <name>set_max_frame_size</name>
+        <qualifiedname>neforce::http::http2_framer::set_max_frame_size</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>设置本端允许接收的最大帧负载大小 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SETTINGS_MAX_FRAME_SIZE，超范围时按 RFC 取值范围截断 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="674" column="10"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a282aa5a752a64c4cc6c07b14124caa4c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1byte__size" kindref="compound">byte_size</ref></type>
+        <definition>byte_size neforce::http::http2_framer::max_frame_size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>max_frame_size</name>
+        <qualifiedname>neforce::http::http2_framer::max_frame_size</qualifiedname>
+        <briefdescription>
+<para>获取本端允许接收的最大帧负载大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="679" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a3672a3a7971e09e33bc53336275cf8e9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http2_framer::has_error</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_error</name>
+        <qualifiedname>neforce::http::http2_framer::has_error</qualifiedname>
+        <briefdescription>
+<para>最近一次解码是否失败 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="684" column="11"/>
+        <references refid="classneforce_1_1http_1_1http2__framer_1a3672a3a7971e09e33bc53336275cf8e9">has_error</references>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1a3672a3a7971e09e33bc53336275cf8e9">has_error</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___h_t_t_p2_1gada225e3a5ddc9a71fc7af99daeaebfcf" kindref="member">http2_error</ref></type>
+        <definition>http2_error neforce::http::http2_framer::error</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>error</name>
+        <qualifiedname>neforce::http::http2_framer::error</qualifiedname>
+        <briefdescription>
+<para>获取最近一次解码错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="689" column="18"/>
+        <references refid="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e">error</references>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e">error</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1a878fdc93fc8f7218a72386e97abda33a">parse_data_payload</referencedby>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1a9a60fb61d0edb2418cfa0ca7b2aba8f0">parse_headers_payload</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1a51d43d0f71268f2cf72a8f2c552f92d5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http2_framer::reset_error</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reset_error</name>
+        <qualifiedname>neforce::http::http2_framer::reset_error</qualifiedname>
+        <briefdescription>
+<para>清除解码错误状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="694" column="10"/>
+        <references refid="classneforce_1_1http_1_1http2__framer_1a51d43d0f71268f2cf72a8f2c552f92d5">reset_error</references>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1a51d43d0f71268f2cf72a8f2c552f92d5">reset_error</referencedby>
+      </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1http2__framer_1ad1776497f1b169a07bfbe58cf9c8ce35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::http::http2_framer::decode_frames</definition>
@@ -261,7 +538,7 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
           <declname>data</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>len</declname>
         </param>
         <param>
@@ -269,37 +546,73 @@ function&lt;void(http2_frame_type type, uint8_t flags, uint32_t stream_id, const
           <declname>cb</declname>
         </param>
         <briefdescription>
+<para>解码字节流并回调每个完整帧 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新到达的字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cb</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>帧回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="367" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="702" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1http_1_1http2__framer_1ad1776497f1b169a07bfbe58cf9c8ce35">decode_frames</references>
+        <referencedby refid="classneforce_1_1http_1_1http2__framer_1ad1776497f1b169a07bfbe58cf9c8ce35">decode_frames</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP/2 帧编解码器 </para>
     </briefdescription>
     <detaileddescription>
-<para>负责 HTTP/2 帧的编码和字节流解析。 支持不完整帧的缓冲和回调式解码。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" line="341" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2_protocol.hpp" bodystart="341" bodyend="368"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" line="622" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http2/http2_protocol.hpp" bodystart="622" bodyend="703"/>
     <listofallmembers>
-      <member refid="classneforce_1_1http_1_1http2__framer_1a1cbe12fcfbe04c4da4409c72f37409b0" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>current_header_</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1ad1776497f1b169a07bfbe58cf9c8ce35" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>decode_frames</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a88b889558d544b6fc20003e6d3cc9740" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_continuation_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1addfa0b09ed4f1744a8c38f16e9ffde45" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_data_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a1dd95fe4c0b0e0faa31b5d12b57a3721" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_goaway_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a22afca448d0606730701b549db23bb49" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_headers_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a63faa74e2d3d34daca3c052e3484d912" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_ping_frame</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a0b476425e7049520896900308dafbca9" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_priority_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a8306525312fdf9cc95aa5dd32a4b3953" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_push_promise_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a5e21643fb993b7839a253ebbd1283f00" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_rst_stream_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a73550de92340cc59c896e16b39721f36" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_settings_frame</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1a78dcea6e36ccac23877e0eb64dcd54bb" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>encode_window_update_frame</name></member>
-      <member refid="classneforce_1_1http_1_1http2__framer_1a93da48db6e1eee7cd316434e894f2d4c" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>expected_length_</name></member>
-      <member refid="classneforce_1_1http_1_1http2__framer_1a1fb2c8c2580cb02342c5f95f14ad688e" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>frame_callback</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1aff6c4901d7bc549b21796340b60b414e" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>error</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a63d3431fbc195589db73ad5fb14a9095" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>error_</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1aa753cd2859745affe3907faa555336be" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>frame_callback</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a3672a3a7971e09e33bc53336275cf8e9" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>has_error</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a282aa5a752a64c4cc6c07b14124caa4c" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>max_frame_size</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a613a74b08073c39de7a6cbeca5642f16" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>max_frame_size_</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a878fdc93fc8f7218a72386e97abda33a" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>parse_data_payload</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a9a60fb61d0edb2418cfa0ca7b2aba8f0" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>parse_headers_payload</name></member>
       <member refid="classneforce_1_1http_1_1http2__framer_1ae9c237f61dc60c9c0cdbcd7e3fdbcf4b" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>partial_buffer_</name></member>
-      <member refid="classneforce_1_1http_1_1http2__framer_1aef005e25917204925fffdbe15036ee17" prot="private" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>reading_header_</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a51d43d0f71268f2cf72a8f2c552f92d5" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>reset_error</name></member>
+      <member refid="classneforce_1_1http_1_1http2__framer_1a0f6b5fc968ffba09d41216762627b8d6" prot="public" virt="non-virtual"><scope>neforce::http::http2_framer</scope><name>set_max_frame_size</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

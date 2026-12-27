@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::load_balancer类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1load__balancer.html','','classneforce_1_1http_1_1load__balancer-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1load__balancer.html','','classneforce_1_1http_1_1load__balancer-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,59 +119,285 @@ $(function(){initNavTree('classneforce_1_1http_1_1load__balancer.html','','class
 
 <p><code>#include &lt;<a class="el" href="load__balancer_8hpp_source.html">load_balancer.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:backend" id="r_backend"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">负载均衡后端节点  <a href="structneforce_1_1http_1_1load__balancer_1_1backend.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a159a56292fbc24e62fe2cffcb55f1b41" id="r_a159a56292fbc24e62fe2cffcb55f1b41"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> : uint8_t { <a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428">round_robin</a>
+, <a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6">least_connections</a>
+, <a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41a4faf3f7dac80284242e824e45f36be51">weighted</a>
+, <a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41a7ddf32e17a6ac5ce04a8ecbf782ca509">random</a>
+ }</td></tr>
+<tr class="memdesc:a159a56292fbc24e62fe2cffcb55f1b41"><td class="mdescLeft">&#160;</td><td class="mdescRight">负载均衡策略  <a href="#a159a56292fbc24e62fe2cffcb55f1b41">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a087f8555b19d08fb53a45247e3027633" id="r_a087f8555b19d08fb53a45247e3027633"><td class="memItemLeft"><a id="a087f8555b19d08fb53a45247e3027633" name="a087f8555b19d08fb53a45247e3027633"></a>
-void&#160;</td><td class="memItemRight"><b>set_max_failures</b> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">max</a>)</td></tr>
-<tr class="memdesc:a087f8555b19d08fb53a45247e3027633"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置容忍的最大连续失败次数 <br /></td></tr>
-<tr class="memitem:ac5f614d6766998d237351059cd1825ce" id="r_ac5f614d6766998d237351059cd1825ce"><td class="memItemLeft"><a id="ac5f614d6766998d237351059cd1825ce" name="ac5f614d6766998d237351059cd1825ce"></a>
-void&#160;</td><td class="memItemRight"><b>set_health_check_interval</b> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms)</td></tr>
-<tr class="memdesc:ac5f614d6766998d237351059cd1825ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置健康检查间隔 <br /></td></tr>
-<tr class="memitem:a1947c0f76e6a767c2ecac70d4c0648b9" id="r_a1947c0f76e6a767c2ecac70d4c0648b9"><td class="memItemLeft"><a id="a1947c0f76e6a767c2ecac70d4c0648b9" name="a1947c0f76e6a767c2ecac70d4c0648b9"></a>
-void&#160;</td><td class="memItemRight"><b>set_health_check_timeout</b> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms)</td></tr>
-<tr class="memdesc:a1947c0f76e6a767c2ecac70d4c0648b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置健康检查超时 <br /></td></tr>
-<tr class="memitem:a982be71c581a329630e03a89990ee940" id="r_a982be71c581a329630e03a89990ee940"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a982be71c581a329630e03a89990ee940">select_backend</a> ()</td></tr>
-<tr class="memdesc:a982be71c581a329630e03a89990ee940"><td class="mdescLeft">&#160;</td><td class="mdescRight">选择后端节点  <br /></td></tr>
-<tr class="memitem:a1766afd72980ba656956d86b41120c6f" id="r_a1766afd72980ba656956d86b41120c6f"><td class="memItemLeft"><a id="a1766afd72980ba656956d86b41120c6f" name="a1766afd72980ba656956d86b41120c6f"></a>
-void&#160;</td><td class="memItemRight"><b>mark_failure</b> (<a class="el" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> *backend)</td></tr>
-<tr class="memdesc:a1766afd72980ba656956d86b41120c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记后端请求失败 <br /></td></tr>
-<tr class="memitem:aaa19c987dbef23ade884fc77a87474d6" id="r_aaa19c987dbef23ade884fc77a87474d6"><td class="memItemLeft"><a id="aaa19c987dbef23ade884fc77a87474d6" name="aaa19c987dbef23ade884fc77a87474d6"></a>
-void&#160;</td><td class="memItemRight"><b>run_health_checks</b> ()</td></tr>
-<tr class="memdesc:aaa19c987dbef23ade884fc77a87474d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行健康检查（将所有标记为不健康但已恢复的节点恢复） <br /></td></tr>
+<tr class="memitem:a86acb4a2be2957fd43a0d2f2bd20ff0e" id="r_a86acb4a2be2957fd43a0d2f2bd20ff0e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a86acb4a2be2957fd43a0d2f2bd20ff0e">add_backend</a> (backend backend)</td></tr>
+<tr class="memdesc:a86acb4a2be2957fd43a0d2f2bd20ff0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加后端节点  <br /></td></tr>
+<tr class="memitem:af2020c273d71278baee061d43c7631cb" id="r_af2020c273d71278baee061d43c7631cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af2020c273d71278baee061d43c7631cb">remove_backend</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;host, <a class="el" href="structneforce_1_1ports.html">ports</a> port)</td></tr>
+<tr class="memdesc:af2020c273d71278baee061d43c7631cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除后端节点  <br /></td></tr>
+<tr class="memitem:a247e7373ef94ba7f00d9e613767d0e66" id="r_a247e7373ef94ba7f00d9e613767d0e66"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a247e7373ef94ba7f00d9e613767d0e66">set_strategy</a> (<a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a> s)</td></tr>
+<tr class="memdesc:a247e7373ef94ba7f00d9e613767d0e66"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置负载均衡策略  <br /></td></tr>
+<tr class="memitem:a65c7352787a1b66bf3834f7ada06ec46" id="r_a65c7352787a1b66bf3834f7ada06ec46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a65c7352787a1b66bf3834f7ada06ec46">set_health_check</a> (health_check_handler handler)</td></tr>
+<tr class="memdesc:a65c7352787a1b66bf3834f7ada06ec46"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置健康检查回调  <br /></td></tr>
+<tr class="memitem:a087f8555b19d08fb53a45247e3027633" id="r_a087f8555b19d08fb53a45247e3027633"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a087f8555b19d08fb53a45247e3027633">set_max_failures</a> (size_t max)</td></tr>
+<tr class="memdesc:a087f8555b19d08fb53a45247e3027633"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置容忍的最大连续失败次数  <br /></td></tr>
+<tr class="memitem:ac5f614d6766998d237351059cd1825ce" id="r_ac5f614d6766998d237351059cd1825ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac5f614d6766998d237351059cd1825ce">set_health_check_interval</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms)</td></tr>
+<tr class="memdesc:ac5f614d6766998d237351059cd1825ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置健康检查间隔  <br /></td></tr>
+<tr class="memitem:a1947c0f76e6a767c2ecac70d4c0648b9" id="r_a1947c0f76e6a767c2ecac70d4c0648b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1947c0f76e6a767c2ecac70d4c0648b9">set_health_check_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> ms)</td></tr>
+<tr class="memdesc:a1947c0f76e6a767c2ecac70d4c0648b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置健康检查超时  <br /></td></tr>
+<tr class="memitem:a83177beb0291d3f6c37f83fc5cda849d" id="r_a83177beb0291d3f6c37f83fc5cda849d"><td class="memItemLeft"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a83177beb0291d3f6c37f83fc5cda849d">acquire_backend</a> ()</td></tr>
+<tr class="memdesc:a83177beb0291d3f6c37f83fc5cda849d"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取后端节点  <br /></td></tr>
+<tr class="memitem:ae469c69e5ebaff3820cf003c4acd5142" id="r_ae469c69e5ebaff3820cf003c4acd5142"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae469c69e5ebaff3820cf003c4acd5142">mark_failure</a> (const <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; backend &gt; &amp;backend)</td></tr>
+<tr class="memdesc:ae469c69e5ebaff3820cf003c4acd5142"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记后端请求失败  <br /></td></tr>
+<tr class="memitem:aaa19c987dbef23ade884fc77a87474d6" id="r_aaa19c987dbef23ade884fc77a87474d6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaa19c987dbef23ade884fc77a87474d6">run_health_checks</a> ()</td></tr>
+<tr class="memdesc:aaa19c987dbef23ade884fc77a87474d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行健康检查  <br /></td></tr>
+<tr class="memitem:a5c7e0198c148f1f9c70e5584ad0d9d20" id="r_a5c7e0198c148f1f9c70e5584ad0d9d20"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5c7e0198c148f1f9c70e5584ad0d9d20">execute_with_failover</a> (const <a class="el" href="structneforce_1_1http_1_1http__method.html">http_method</a> &amp;method, size_t max_attempts, const failover_attempt_handler &amp;attempt, bool retry_non_idempotent=false)</td></tr>
+<tr class="memdesc:a5c7e0198c148f1f9c70e5584ad0d9d20"><td class="mdescLeft">&#160;</td><td class="mdescRight">带故障转移的请求执行辅助  <br /></td></tr>
 <tr class="memitem:a42092ffeb25235b191de3aa846006765" id="r_a42092ffeb25235b191de3aa846006765"><td class="memItemLeft"><a id="a42092ffeb25235b191de3aa846006765" name="a42092ffeb25235b191de3aa846006765"></a>
 <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><b>backend_hosts</b> () const</td></tr>
 <tr class="memdesc:a42092ffeb25235b191de3aa846006765"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取后端主机列表快照 <br /></td></tr>
+<tr class="memitem:aa6fb58b8858b3e472c5762cbcdd24107" id="r_aa6fb58b8858b3e472c5762cbcdd24107"><td class="memItemLeft"><a id="aa6fb58b8858b3e472c5762cbcdd24107" name="aa6fb58b8858b3e472c5762cbcdd24107"></a>
+size_t&#160;</td><td class="memItemRight"><b>backend_count</b> () const</td></tr>
+<tr class="memdesc:aa6fb58b8858b3e472c5762cbcdd24107"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取后端数量 <br /></td></tr>
+<tr class="memitem:a82f6192320635204b6c5706df806dbbd" id="r_a82f6192320635204b6c5706df806dbbd"><td class="memItemLeft"><a id="a82f6192320635204b6c5706df806dbbd" name="a82f6192320635204b6c5706df806dbbd"></a>
+<a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a>&#160;</td><td class="memItemRight"><b>lb_strategy</b> () const</td></tr>
+<tr class="memdesc:a82f6192320635204b6c5706df806dbbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前策略 <br /></td></tr>
 <tr class="memitem:a49ba581471c121430c2f4f36e97d55e6" id="r_a49ba581471c121430c2f4f36e97d55e6"><td class="memItemLeft"><a id="a49ba581471c121430c2f4f36e97d55e6" name="a49ba581471c121430c2f4f36e97d55e6"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>healthy_count</b> () const</td></tr>
+size_t&#160;</td><td class="memItemRight"><b>healthy_count</b> () const</td></tr>
 <tr class="memdesc:a49ba581471c121430c2f4f36e97d55e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取健康节点数 <br /></td></tr>
+<tr class="memitem:ab2fdea40eb06585b8d3e44bdcb2da1af" id="r_ab2fdea40eb06585b8d3e44bdcb2da1af"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab2fdea40eb06585b8d3e44bdcb2da1af">is_healthy</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;host, <a class="el" href="structneforce_1_1ports.html">ports</a> port) const</td></tr>
+<tr class="memdesc:ab2fdea40eb06585b8d3e44bdcb2da1af"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询指定后端是否健康  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:a128dbf648a9179c1ba098d60e92f777f" id="r_a128dbf648a9179c1ba098d60e92f777f"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a128dbf648a9179c1ba098d60e92f777f">release_backend</a> (<a class="el" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> *backend)</td></tr>
-<tr class="memdesc:a128dbf648a9179c1ba098d60e92f777f"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放后端节点（请求完成）  <br /></td></tr>
+<tr class="memitem:a5c3282cc87e125ad0cac5cd66ce5df86" id="r_a5c3282cc87e125ad0cac5cd66ce5df86"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5c3282cc87e125ad0cac5cd66ce5df86">release_backend</a> (const <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; backend &gt; &amp;backend) noexcept</td></tr>
+<tr class="memdesc:a5c3282cc87e125ad0cac5cd66ce5df86"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放后端节点  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP负载均衡管理器 </p>
 <p>管理多个后端节点，按策略分发请求。 支持主动健康检查和故障转移。</p>
 <p>使用示例： </p><div class="fragment"><div class="line">load_balancer lb;</div>
-<div class="line">lb.add_backend({<span class="stringliteral">&quot;web1&quot;</span>, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a>(8080)});</div>
-<div class="line">lb.add_backend({<span class="stringliteral">&quot;web2&quot;</span>, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a>(8080)});</div>
-<div class="line">lb.set_strategy(<a class="code hl_enumvalue" href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">lb_strategy::LEAST_CONNECTIONS</a>);</div>
+<div class="line">lb.<a class="code hl_function" href="#a86acb4a2be2957fd43a0d2f2bd20ff0e">add_backend</a>({<span class="stringliteral">&quot;web1&quot;</span>, <a class="code hl_function" href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">ports</a>(8080)});</div>
+<div class="line">lb.<a class="code hl_function" href="#a86acb4a2be2957fd43a0d2f2bd20ff0e">add_backend</a>({<span class="stringliteral">&quot;web2&quot;</span>, <a class="code hl_function" href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">ports</a>(8080)});</div>
+<div class="line">lb.<a class="code hl_function" href="#a247e7373ef94ba7f00d9e613767d0e66">set_strategy</a>(<a class="code hl_enumvalue" href="#a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6">load_balancer::strategy::least_connections</a>);</div>
 <div class="line"> </div>
-<div class="line"><span class="keyword">auto</span>* backend = lb.<a class="code hl_function" href="#a982be71c581a329630e03a89990ee940">select_backend</a>();</div>
+<div class="line"><span class="keyword">auto</span> backend = lb.<a class="code hl_function" href="#a83177beb0291d3f6c37f83fc5cda849d">acquire_backend</a>();</div>
 <div class="line"><span class="keywordflow">if</span> (backend) {</div>
 <div class="line">    <span class="comment">// 转发请求到 backend</span></div>
-<div class="line">    lb.<a class="code hl_function" href="#a128dbf648a9179c1ba098d60e92f777f">release_backend</a>(backend);  <span class="comment">// 请求完成后调用</span></div>
+<div class="line">    lb.<a class="code hl_function" href="#a5c3282cc87e125ad0cac5cd66ce5df86">release_backend</a>(backend);  <span class="comment">// 请求完成后调用</span></div>
 <div class="line">}</div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a128dbf648a9179c1ba098d60e92f777f"><div class="ttname"><a href="#a128dbf648a9179c1ba098d60e92f777f">neforce::http::load_balancer::release_backend</a></div><div class="ttdeci">static void release_backend(lb_backend *backend)</div><div class="ttdoc">释放后端节点（请求完成）</div></div>
-<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a982be71c581a329630e03a89990ee940"><div class="ttname"><a href="#a982be71c581a329630e03a89990ee940">neforce::http::load_balancer::select_backend</a></div><div class="ttdeci">lb_backend * select_backend()</div><div class="ttdoc">选择后端节点</div></div>
-<div class="ttc" id="agroup___h_t_t_p_html_ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600"><div class="ttname"><a href="group___h_t_t_p.html#ggaf6b6bb3dae52d6afe10be25d22c4c5aba9b5adc9c167d99cbc016b883cf6a8600">neforce::http::lb_strategy::LEAST_CONNECTIONS</a></div><div class="ttdeci">@ LEAST_CONNECTIONS</div><div class="ttdoc">最少连接</div><div class="ttdef"><b>定义</b> <a href="load__balancer_8hpp_source.html#l00030">load_balancer.hpp:30</a></div></div>
-<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00124">ports.hpp:124</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6"><div class="ttname"><a href="#a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6">neforce::http::load_balancer::strategy::least_connections</a></div><div class="ttdeci">@ least_connections</div><div class="ttdoc">最少连接</div><div class="ttdef"><b>定义</b> <a href="load__balancer_8hpp_source.html#l00054">load_balancer.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a247e7373ef94ba7f00d9e613767d0e66"><div class="ttname"><a href="#a247e7373ef94ba7f00d9e613767d0e66">neforce::http::load_balancer::set_strategy</a></div><div class="ttdeci">void set_strategy(strategy s)</div><div class="ttdoc">设置负载均衡策略</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a5c3282cc87e125ad0cac5cd66ce5df86"><div class="ttname"><a href="#a5c3282cc87e125ad0cac5cd66ce5df86">neforce::http::load_balancer::release_backend</a></div><div class="ttdeci">static void release_backend(const shared_ptr&lt; backend &gt; &amp;backend) noexcept</div><div class="ttdoc">释放后端节点</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a83177beb0291d3f6c37f83fc5cda849d"><div class="ttname"><a href="#a83177beb0291d3f6c37f83fc5cda849d">neforce::http::load_balancer::acquire_backend</a></div><div class="ttdeci">shared_ptr&lt; backend &gt; acquire_backend()</div><div class="ttdoc">获取后端节点</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1load__balancer_html_a86acb4a2be2957fd43a0d2f2bd20ff0e"><div class="ttname"><a href="#a86acb4a2be2957fd43a0d2f2bd20ff0e">neforce::http::load_balancer::add_backend</a></div><div class="ttdeci">void add_backend(backend backend)</div><div class="ttdoc">添加后端节点</div></div>
+<div class="ttc" id="astructneforce_1_1ports_html_a789c965359ed369ce0e688981473899f"><div class="ttname"><a href="structneforce_1_1ports.html#a789c965359ed369ce0e688981473899f">neforce::ports::ports</a></div><div class="ttdeci">constexpr ports() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
 </div><!-- fragment --> 
-<p class="definition">在文件 <a class="el" href="load__balancer_8hpp_source.html">load_balancer.hpp</a> 第 <a class="el" href="load__balancer_8hpp_source.html#l00078">78</a> 行定义.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a128dbf648a9179c1ba098d60e92f777f" name="a128dbf648a9179c1ba098d60e92f777f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a128dbf648a9179c1ba098d60e92f777f">&#9670;&#160;</a></span>release_backend()</h2>
+<p class="definition">在文件 <a class="el" href="load__balancer_8hpp_source.html">load_balancer.hpp</a> 第 <a class="el" href="load__balancer_8hpp_source.html#l00046">46</a> 行定义.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a159a56292fbc24e62fe2cffcb55f1b41" name="a159a56292fbc24e62fe2cffcb55f1b41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a159a56292fbc24e62fe2cffcb55f1b41">&#9670;&#160;</a></span>strategy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41">neforce::http::load_balancer::strategy</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>负载均衡策略 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428" name="a159a56292fbc24e62fe2cffcb55f1b41a4412c3395f407a75c2adce7824ebf428"></a>round_robin&#160;</td><td class="fielddoc"><p>轮询 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6" name="a159a56292fbc24e62fe2cffcb55f1b41a26f49922aaca22245f213dfd5e55f3e6"></a>least_connections&#160;</td><td class="fielddoc"><p>最少连接 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a159a56292fbc24e62fe2cffcb55f1b41a4faf3f7dac80284242e824e45f36be51" name="a159a56292fbc24e62fe2cffcb55f1b41a4faf3f7dac80284242e824e45f36be51"></a>weighted&#160;</td><td class="fielddoc"><p>加权轮询 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a159a56292fbc24e62fe2cffcb55f1b41a7ddf32e17a6ac5ce04a8ecbf782ca509" name="a159a56292fbc24e62fe2cffcb55f1b41a7ddf32e17a6ac5ce04a8ecbf782ca509"></a>random&#160;</td><td class="fielddoc"><p>随机 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="load__balancer_8hpp_source.html">load_balancer.hpp</a> 第 <a class="el" href="load__balancer_8hpp_source.html#l00052">52</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a83177beb0291d3f6c37f83fc5cda849d" name="a83177beb0291d3f6c37f83fc5cda849d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83177beb0291d3f6c37f83fc5cda849d">&#9670;&#160;</a></span>acquire_backend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a> &gt; neforce::http::load_balancer::acquire_backend </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取后端节点 </p>
+<dl class="section return"><dt>返回</dt><dd>选中节点的共享指针，无可选节点返回空指针 </dd></dl>
+
+</div>
+</div>
+<a id="a86acb4a2be2957fd43a0d2f2bd20ff0e" name="a86acb4a2be2957fd43a0d2f2bd20ff0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86acb4a2be2957fd43a0d2f2bd20ff0e">&#9670;&#160;</a></span>add_backend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::add_backend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a></td>          <td class="paramname"><span class="paramname"><em>backend</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加后端节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">backend</td><td>后端节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5c7e0198c148f1f9c70e5584ad0d9d20" name="a5c7e0198c148f1f9c70e5584ad0d9d20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c7e0198c148f1f9c70e5584ad0d9d20">&#9670;&#160;</a></span>execute_with_failover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::load_balancer::execute_with_failover </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1http__method.html">http_method</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>method</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_attempts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const failover_attempt_handler &amp;</td>          <td class="paramname"><span class="paramname"><em>attempt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>retry_non_idempotent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>带故障转移的请求执行辅助 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">method</td><td>请求方法 </td></tr>
+    <tr><td class="paramname">max_attempts</td><td>最大尝试次数 </td></tr>
+    <tr><td class="paramname">attempt</td><td>单次尝试回调 </td></tr>
+    <tr><td class="paramname">retry_non_idempotent</td><td>是否允许非幂等方法重试 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任意一次尝试成功返回true </dd></dl>
+
+</div>
+</div>
+<a id="ab2fdea40eb06585b8d3e44bdcb2da1af" name="ab2fdea40eb06585b8d3e44bdcb2da1af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2fdea40eb06585b8d3e44bdcb2da1af">&#9670;&#160;</a></span>is_healthy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::load_balancer::is_healthy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询指定后端是否健康 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>后端主机 </td></tr>
+    <tr><td class="paramname">port</td><td>后端端口 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已登记且健康返回 true，未登记的 backend 视为健康 </dd></dl>
+
+</div>
+</div>
+<a id="ae469c69e5ebaff3820cf003c4acd5142" name="ae469c69e5ebaff3820cf003c4acd5142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae469c69e5ebaff3820cf003c4acd5142">&#9670;&#160;</a></span>mark_failure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::mark_failure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>backend</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>标记后端请求失败 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">backend</td><td><a class="el" href="#a83177beb0291d3f6c37f83fc5cda849d" title="获取后端节点">acquire_backend()</a> 返回的节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5c3282cc87e125ad0cac5cd66ce5df86" name="a5c3282cc87e125ad0cac5cd66ce5df86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c3282cc87e125ad0cac5cd66ce5df86">&#9670;&#160;</a></span>release_backend()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -161,35 +408,65 @@ void&#160;</td><td class="memItemRight"><b>run_health_checks</b> ()</td></tr>
         <tr>
           <td class="memname">void neforce::http::load_balancer::release_backend </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1load__balancer_1_1backend.html">backend</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>backend</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>释放后端节点（请求完成） </p>
+<p>释放后端节点 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">backend</td><td>select_backend返回的节点指针 </td></tr>
+    <tr><td class="paramname">backend</td><td>后端节点 </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a982be71c581a329630e03a89990ee940" name="a982be71c581a329630e03a89990ee940"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a982be71c581a329630e03a89990ee940">&#9670;&#160;</a></span>select_backend()</h2>
+<a id="af2020c273d71278baee061d43c7631cb" name="af2020c273d71278baee061d43c7631cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2020c273d71278baee061d43c7631cb">&#9670;&#160;</a></span>remove_backend()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1http_1_1lb__backend.html">lb_backend</a> * neforce::http::load_balancer::select_backend </td>
+          <td class="memname">void neforce::http::load_balancer::remove_backend </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>移除后端节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>主机 </td></tr>
+    <tr><td class="paramname">port</td><td>端口 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaa19c987dbef23ade884fc77a87474d6" name="aaa19c987dbef23ade884fc77a87474d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa19c987dbef23ade884fc77a87474d6">&#9670;&#160;</a></span>run_health_checks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::run_health_checks </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -197,8 +474,135 @@ void&#160;</td><td class="memItemRight"><b>run_health_checks</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>选择后端节点 </p>
-<dl class="section return"><dt>返回</dt><dd>选中的后端，无可选用节点返回nullptr </dd></dl>
+<p>运行健康检查 </p>
+<p>成功探测会恢复节点并清零连续失败计数；失败探测累计连续失败次数，达到阈值后标记为不健康。 </p>
+
+</div>
+</div>
+<a id="a65c7352787a1b66bf3834f7ada06ec46" name="a65c7352787a1b66bf3834f7ada06ec46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65c7352787a1b66bf3834f7ada06ec46">&#9670;&#160;</a></span>set_health_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::set_health_check </td>
+          <td>(</td>
+          <td class="paramtype">health_check_handler</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置健康检查回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>健康检查回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac5f614d6766998d237351059cd1825ce" name="ac5f614d6766998d237351059cd1825ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5f614d6766998d237351059cd1825ce">&#9670;&#160;</a></span>set_health_check_interval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::set_health_check_interval </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置健康检查间隔 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ms</td><td>健康检查间隔 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1947c0f76e6a767c2ecac70d4c0648b9" name="a1947c0f76e6a767c2ecac70d4c0648b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1947c0f76e6a767c2ecac70d4c0648b9">&#9670;&#160;</a></span>set_health_check_timeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::set_health_check_timeout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置健康检查超时 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ms</td><td>健康检查超时 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a087f8555b19d08fb53a45247e3027633" name="a087f8555b19d08fb53a45247e3027633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a087f8555b19d08fb53a45247e3027633">&#9670;&#160;</a></span>set_max_failures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::set_max_failures </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置容忍的最大连续失败次数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">max</td><td>容忍的最大连续失败次数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="algorithm_2compare_8hpp_source.html#l00133">neforce::max()</a>.</p>
+
+</div>
+</div>
+<a id="a247e7373ef94ba7f00d9e613767d0e66" name="a247e7373ef94ba7f00d9e613767d0e66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a247e7373ef94ba7f00d9e613767d0e66">&#9670;&#160;</a></span>set_strategy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::load_balancer::set_strategy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a159a56292fbc24e62fe2cffcb55f1b41">strategy</a></td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置负载均衡策略 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>负载均衡策略 </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -219,7 +623,7 @@ void&#160;</td><td class="memItemRight"><b>run_health_checks</b> ()</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1load__balancer.html">load_balancer</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

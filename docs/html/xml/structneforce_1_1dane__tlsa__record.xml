@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dane__tlsa__record" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::dane_tlsa_record</compoundname>
+    <includes refid="smtp__transport__policy_8hpp" local="no">smtp_transport_policy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dane__tlsa__record_1a81dcb8e03e07f3300cf9f5f82303946e" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dane_tlsa_record::usage</definition>
+        <argsstring></argsstring>
+        <name>usage</name>
+        <qualifiedname>neforce::dane_tlsa_record::usage</qualifiedname>
+        <briefdescription>
+<para>证书用途：0=PKIX-TA，1=PKIX-EE，2=DANE-TA，3=DANE-EE </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="288" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="288" bodyend="288"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dane__tlsa__record_1ac136793177c10be7b1f860bc128fdbeb" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dane_tlsa_record::selector</definition>
+        <argsstring></argsstring>
+        <name>selector</name>
+        <qualifiedname>neforce::dane_tlsa_record::selector</qualifiedname>
+        <briefdescription>
+<para>选择器：0=完整证书，1=SubjectPublicKeyInfo </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="289" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="289" bodyend="289"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dane__tlsa__record_1a06dc3324c465217c35b65390ec62f5ae" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dane_tlsa_record::matching</definition>
+        <argsstring></argsstring>
+        <name>matching</name>
+        <qualifiedname>neforce::dane_tlsa_record::matching</qualifiedname>
+        <briefdescription>
+<para>匹配方式：0=精确匹配，1=SHA-256，2=SHA-512 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="290" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="290" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dane__tlsa__record_1aa54dad566934ed651417f59de97221d4" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::dane_tlsa_record::data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>neforce::dane_tlsa_record::data</qualifiedname>
+        <briefdescription>
+<para>关联数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="291" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="291" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>TLSA 记录 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::dane_tlsa_record</label>
+        <link refid="structneforce_1_1dane__tlsa__record"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>data</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" line="287" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_transport_policy.hpp" bodystart="287" bodyend="292"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dane__tlsa__record_1aa54dad566934ed651417f59de97221d4" prot="public" virt="non-virtual"><scope>neforce::dane_tlsa_record</scope><name>data</name></member>
+      <member refid="structneforce_1_1dane__tlsa__record_1a06dc3324c465217c35b65390ec62f5ae" prot="public" virt="non-virtual"><scope>neforce::dane_tlsa_record</scope><name>matching</name></member>
+      <member refid="structneforce_1_1dane__tlsa__record_1ac136793177c10be7b1f860bc128fdbeb" prot="public" virt="non-virtual"><scope>neforce::dane_tlsa_record</scope><name>selector</name></member>
+      <member refid="structneforce_1_1dane__tlsa__record_1a81dcb8e03e07f3300cf9f5f82303946e" prot="public" virt="non-virtual"><scope>neforce::dane_tlsa_record</scope><name>usage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

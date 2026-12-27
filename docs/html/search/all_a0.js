@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['用户组件_0',['用户组件',['../group___components.html',1,'']]]
+  ['特性_0',['🚀 特性',['../index.html#autotoc_md19',1,'']]],
+  ['特殊值处理_1',['特殊值处理',['../group___math_functions.html#special_values',1,'']]]
 ];

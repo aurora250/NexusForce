@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1endian" kind="struct" language="C++" prot="public">
     <compoundname>neforce::endian</compoundname>
     <includes refid="endian_8hpp" local="no">endian.hpp</includes>
@@ -10,9 +10,6 @@
         <argsstring></argsstring>
         <name>is_little_endian</name>
         <qualifiedname>neforce::endian::is_little_endian</qualifiedname>
-        <initializer>                               =
-
-true</initializer>
         <briefdescription>
 <para>编译时检测是否为小端序 </para>
         </briefdescription>
@@ -28,7 +25,6 @@ true</initializer>
         <argsstring></argsstring>
         <name>is_big_endian</name>
         <qualifiedname>neforce::endian::is_big_endian</qualifiedname>
-        <initializer>= !<ref refid="structneforce_1_1endian_1a47e82ea6a6fa11978938c173634fe850" kindref="member">is_little_endian</ref></initializer>
         <briefdescription>
 <para>编译时检测是否为大端序 </para>
         </briefdescription>
@@ -54,6 +50,8 @@ true</initializer>
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="58" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="58" bodyend="61"/>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
+        <references refid="group___performance_hints_1gaf5b311b7bc679b66403be1fd559da1bf" compoundref="c_09_09config_8hpp" startline="865">NEFORCE_CONST_FUNCTION</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1aa06c7caee763e45919e7748aaba71e16" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
@@ -118,13 +116,13 @@ true</initializer>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="75" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="75" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1ab57b7ec1668751df45bcce0707cc6554" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>static constexpr uint64_t neforce::endian::byteswap64</definition>
         <argsstring>(uint64_t value) noexcept</argsstring>
         <name>byteswap64</name>
         <qualifiedname>neforce::endian::byteswap64</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -507,7 +505,40 @@ true</initializer>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="240" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="240" bodyend="242"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1ab3ea939bdf373fae6fbfadb749085aa6" compoundref="byte__cursor_8hpp" startline="145" endline="152">neforce::http::byte_cursor::try_read_le16</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1aace5a3b9da07bc23a9ae64683d54045f" compoundref="byte__reader_8hpp" startline="189" endline="196">neforce::byte_reader::read_le16</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1endian_1ad3b14f092042f23841b35246c22e8bd1" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>static constexpr uint32_t neforce::endian::read_le24</definition>
+        <argsstring>(const byte_t *data) noexcept</argsstring>
+        <name>read_le24</name>
+        <qualifiedname>neforce::endian::read_le24</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>读取24位小端整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节数组指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取的24位整数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="249" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="249" bodyend="252"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="classneforce_1_1byte__reader_1ab126f480b3d4923efd077d567ac92b0f" compoundref="byte__reader_8hpp" startline="202" endline="209">neforce::byte_reader::read_le24</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a6f47f08acca23efd32c3d6c454f80b27" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -538,14 +569,14 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="249" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="249" bodyend="252"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="259" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="259" bodyend="262"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1a17245540a686e4f4182b50b035480616" compoundref="byte__cursor_8hpp" startline="158" endline="165">neforce::http::byte_cursor::try_read_le32</referencedby>
-        <referencedby refid="group___hash_primary_1ga654eebd13fac3d583c859c20f79cac1c" compoundref="hash_8hpp" startline="428" endline="485">neforce::XXH32</referencedby>
-        <referencedby refid="group___hash_primary_1ga78fcbfa4542424810750fc62137a3579" compoundref="hash_8hpp" startline="499" endline="573">neforce::XXH64</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a7b01ecb27e0f5e17d3ce10eda723f00b" compoundref="byte__reader_8hpp" startline="215" endline="222">neforce::byte_reader::read_le32</referencedby>
+        <referencedby refid="group___hash_fast_1ga654eebd13fac3d583c859c20f79cac1c" compoundref="xxhash_8hpp" startline="34" endline="82">neforce::XXH32</referencedby>
+        <referencedby refid="group___hash_fast_1ga78fcbfa4542424810750fc62137a3579" compoundref="xxhash_8hpp" startline="96" endline="161">neforce::XXH64</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1ad1a2570c272b9276d906f5a349dc4638" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>static constexpr uint64_t neforce::endian::read_le64</definition>
         <argsstring>(const byte_t *data) noexcept</argsstring>
         <name>read_le64</name>
@@ -573,10 +604,10 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="259" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="259" bodyend="264"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="269" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="269" bodyend="274"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1a3d89ae183ac64541d5e80cbce0426098" compoundref="byte__cursor_8hpp" startline="171" endline="178">neforce::http::byte_cursor::try_read_le64</referencedby>
-        <referencedby refid="group___hash_primary_1ga78fcbfa4542424810750fc62137a3579" compoundref="hash_8hpp" startline="499" endline="573">neforce::XXH64</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a891e0e567435418feb52fdc45225b8c4" compoundref="byte__reader_8hpp" startline="228" endline="235">neforce::byte_reader::read_le64</referencedby>
+        <referencedby refid="group___hash_fast_1ga78fcbfa4542424810750fc62137a3579" compoundref="xxhash_8hpp" startline="96" endline="161">neforce::XXH64</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a7c6a7b7e57e55d88b7dfa697f5111289" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
@@ -607,9 +638,10 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="271" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="271" bodyend="273"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="281" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="281" bodyend="283"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1a84103ee3ca949ed07cf86ca483459540" compoundref="byte__cursor_8hpp" startline="93" endline="100">neforce::http::byte_cursor::try_read_be16</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1afc034acd2e9bd6760c4a40fa8fe7a901" compoundref="byte__reader_8hpp" startline="123" endline="130">neforce::byte_reader::read_be16</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1aa3916767ff4b8ba3e32644f0fa261e8d" compoundref="byte__reader_8hpp" startline="162" endline="170">neforce::byte_reader::read_be48</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1ae5e6e2edf5a4f5a7b187665266411260" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -640,9 +672,9 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="280" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="280" bodyend="283"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="290" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="290" bodyend="293"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1a4eda5ed4b782272f48ee45f995ed7ea4" compoundref="byte__cursor_8hpp" startline="106" endline="113">neforce::http::byte_cursor::try_read_be24</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a7b055bcf304cc770137f6956d4b87a5b" compoundref="byte__reader_8hpp" startline="136" endline="143">neforce::byte_reader::read_be24</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a9218d99f4e101d01892659f129decfce" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -673,12 +705,13 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="290" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="290" bodyend="293"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="300" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="300" bodyend="303"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1a004a8786c125709850d8336de02bbebb" compoundref="byte__cursor_8hpp" startline="119" endline="126">neforce::http::byte_cursor::try_read_be32</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1ae12edd524733f968961530f9383c67c5" compoundref="byte__reader_8hpp" startline="149" endline="156">neforce::byte_reader::read_be32</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1aa3916767ff4b8ba3e32644f0fa261e8d" compoundref="byte__reader_8hpp" startline="162" endline="170">neforce::byte_reader::read_be48</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a28100ddbbe57ff8a554707b2bba3a047" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>static constexpr uint64_t neforce::endian::read_be64</definition>
         <argsstring>(const byte_t *data) noexcept</argsstring>
         <name>read_be64</name>
@@ -706,9 +739,9 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="300" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="300" bodyend="305"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="310" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="310" bodyend="315"/>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
-        <referencedby refid="classneforce_1_1http_1_1byte__cursor_1ac374eb480fffbb236d338e47a79b92e9" compoundref="byte__cursor_8hpp" startline="132" endline="139">neforce::http::byte_cursor::try_read_be64</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a83e55fc19495f285b638dca4424277f6" compoundref="byte__reader_8hpp" startline="176" endline="183">neforce::byte_reader::read_be64</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1adcb3339e378c8b1480ea0e0277e9073b" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -749,7 +782,50 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="312" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="312" bodyend="315"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="322" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="322" bodyend="325"/>
+        <referencedby refid="classneforce_1_1byte__writer_1aff8ac55dd2ee3182acd67ce919d7c3f3" compoundref="byte__writer_8hpp" startline="205" endline="212">neforce::byte_writer::write_le16</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1endian_1ae695a1b66217b14e6eeb30d0a5791a1c" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static constexpr void neforce::endian::write_le24</definition>
+        <argsstring>(byte_t *dest, uint32_t value) noexcept</argsstring>
+        <name>write_le24</name>
+        <qualifiedname>neforce::endian::write_le24</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>dest</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>写入24位小端整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字节数组指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要写入的值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="332" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="332" bodyend="336"/>
+        <referencedby refid="classneforce_1_1byte__writer_1a9fe5e6f910c85e651159d4d8123b3c9a" compoundref="byte__writer_8hpp" startline="219" endline="226">neforce::byte_writer::write_le24</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a038835348d80e905e5c69d7829cf36d8" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -790,7 +866,8 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="322" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="322" bodyend="326"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="343" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="343" bodyend="347"/>
+        <referencedby refid="classneforce_1_1byte__writer_1a8cd6de3e1e30aa197707783d90dc10fb" compoundref="byte__writer_8hpp" startline="233" endline="240">neforce::byte_writer::write_le32</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1aa756bcb2b3313ca826e174ff4509701f" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -803,7 +880,7 @@ true</initializer>
           <declname>dest</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -831,7 +908,8 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="333" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="333" bodyend="337"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="354" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="354" bodyend="358"/>
+        <referencedby refid="classneforce_1_1byte__writer_1ab0569e2f7bb471392b11d1f5b3b86684" compoundref="byte__writer_8hpp" startline="247" endline="254">neforce::byte_writer::write_le64</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1aa7a46057b7ebdba0b7b73a04c51fd89f" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -872,7 +950,10 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="344" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="344" bodyend="347"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="365" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="365" bodyend="368"/>
+        <referencedby refid="classneforce_1_1byte__writer_1a438dcebff32dd3d638beb78f0088448f" compoundref="byte__writer_8hpp" startline="301" endline="308">neforce::byte_writer::patch_be16</referencedby>
+        <referencedby refid="classneforce_1_1byte__writer_1a24b2e299dd3771c7110f1a5a5069c837" compoundref="byte__writer_8hpp" startline="132" endline="139">neforce::byte_writer::write_be16</referencedby>
+        <referencedby refid="classneforce_1_1byte__writer_1ab6c9580dbabcd6e98422de39a2f0adb8" compoundref="byte__writer_8hpp" startline="176" endline="184">neforce::byte_writer::write_be48</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1aa0db47338beb50dfa09fed4050902c57" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -913,7 +994,10 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="354" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="354" bodyend="358"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="375" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="375" bodyend="379"/>
+        <referencedby refid="classneforce_1_1byte__writer_1aba5da8c6e60f3dec8e43f98adf9a6d80" compoundref="byte__writer_8hpp" startline="316" endline="323">neforce::byte_writer::patch_be32</referencedby>
+        <referencedby refid="classneforce_1_1byte__writer_1a2e78a8c3f8a4df78f77f0c99a10974e4" compoundref="byte__writer_8hpp" startline="162" endline="169">neforce::byte_writer::write_be32</referencedby>
+        <referencedby refid="classneforce_1_1byte__writer_1ab6c9580dbabcd6e98422de39a2f0adb8" compoundref="byte__writer_8hpp" startline="176" endline="184">neforce::byte_writer::write_be48</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1endian_1a400e7457a0a48479e0055cd42ca985d9" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -926,7 +1010,7 @@ true</initializer>
           <declname>dest</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -954,7 +1038,9 @@ true</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="365" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="365" bodyend="369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="386" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="386" bodyend="390"/>
+        <referencedby refid="classneforce_1_1byte__writer_1aad23bca99224056142c32be82ff02026" compoundref="byte__writer_8hpp" startline="331" endline="338">neforce::byte_writer::patch_be64</referencedby>
+        <referencedby refid="classneforce_1_1byte__writer_1aeadaf99f7dbbd259f01273865a24dfa5" compoundref="byte__writer_8hpp" startline="191" endline="198">neforce::byte_writer::write_be64</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -1149,7 +1235,7 @@ true</initializer>
     <detaileddescription>
 <para>提供编译时和运行时的端序检测，以及各种端序转换函数。 支持整型类型的字节序转换和原始字节数组的读写操作。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="33" bodyend="370"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/endian.hpp" bodystart="33" bodyend="391"/>
     <listofallmembers>
       <member refid="structneforce_1_1endian_1ab6475f24751a7143aa1873729806cf61" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>be_to_host</name></member>
       <member refid="structneforce_1_1endian_1aa06c7caee763e45919e7748aaba71e16" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>byteswap16</name></member>
@@ -1176,6 +1262,7 @@ true</initializer>
       <member refid="structneforce_1_1endian_1a9218d99f4e101d01892659f129decfce" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_be32</name></member>
       <member refid="structneforce_1_1endian_1a28100ddbbe57ff8a554707b2bba3a047" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_be64</name></member>
       <member refid="structneforce_1_1endian_1a469c2a8cd0b0daa5046a91ee0b0aeb5f" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_le16</name></member>
+      <member refid="structneforce_1_1endian_1ad3b14f092042f23841b35246c22e8bd1" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_le24</name></member>
       <member refid="structneforce_1_1endian_1a6f47f08acca23efd32c3d6c454f80b27" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_le32</name></member>
       <member refid="structneforce_1_1endian_1ad1a2570c272b9276d906f5a349dc4638" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>read_le64</name></member>
       <member refid="structneforce_1_1endian_1a0f02ae6b160f14cca9a8cfd6969ce00a" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>swap_endian</name></member>
@@ -1183,6 +1270,7 @@ true</initializer>
       <member refid="structneforce_1_1endian_1aa0db47338beb50dfa09fed4050902c57" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_be32</name></member>
       <member refid="structneforce_1_1endian_1a400e7457a0a48479e0055cd42ca985d9" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_be64</name></member>
       <member refid="structneforce_1_1endian_1adcb3339e378c8b1480ea0e0277e9073b" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_le16</name></member>
+      <member refid="structneforce_1_1endian_1ae695a1b66217b14e6eeb30d0a5791a1c" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_le24</name></member>
       <member refid="structneforce_1_1endian_1a038835348d80e905e5c69d7829cf36d8" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_le32</name></member>
       <member refid="structneforce_1_1endian_1aa756bcb2b3313ca826e174ff4509701f" prot="public" virt="non-virtual"><scope>neforce::endian</scope><name>write_le64</name></member>
     </listofallmembers>

@@ -1,0 +1,467 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___h_t_t_p3" kind="group">
+    <compoundname>HTTP3</compoundname>
+    <title>HTTP/3</title>
+    <innerclass refid="structneforce_1_1http_1_1http3__client__response" prot="public">neforce::http::http3_client_response</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__client" prot="public">neforce::http::http3_client</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http3__settings" prot="public">neforce::http::http3_settings</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http3__frame" prot="public">neforce::http::http3_frame</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__frame__codec" prot="public">neforce::http::http3_frame_codec</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http3__request__head" prot="public">neforce::http::http3_request_head</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http3__encoded__request" prot="public">neforce::http::http3_encoded_request</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__message__codec" prot="public">neforce::http::http3_message_codec</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__stream__assembler" prot="public">neforce::http::http3_stream_assembler</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__session" prot="public">neforce::http::http3_session</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http3__server__options" prot="public">neforce::http::http3_server_options</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__server" prot="public">neforce::http::http3_server</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__transport" prot="public">neforce::http::http3_transport</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1http3__memory__pair" prot="public">neforce::http::http3_memory_pair</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1quic__udp__transport" prot="public">neforce::http::quic_udp_transport</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1quic__udp__client" prot="public">neforce::http::quic_udp_client</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1quic__udp__server" prot="public">neforce::http::quic_udp_server</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___h_t_t_p3_1ga60970e0db5a69fc0d5bb0bcb7d48054e" prot="public" static="no" strong="yes">
+        <type>uint64_t</type>
+        <name>http3_error</name>
+        <qualifiedname>neforce::http::http3_error</qualifiedname>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea7fa49f1a086c46bfc9e5f5fe279a82c0" prot="public">
+          <name>no_error</name>
+          <initializer>= 0x100</initializer>
+          <briefdescription>
+<para>无错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea14b3f1aa3ae3d5a467072da8d5c2736d" prot="public">
+          <name>general_protocol_error</name>
+          <initializer>= 0x101</initializer>
+          <briefdescription>
+<para>通用协议错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea3d9fd48f8a61d2ef1bcabffb3e2c2336" prot="public">
+          <name>internal_error</name>
+          <initializer>= 0x102</initializer>
+          <briefdescription>
+<para>内部错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea6f4f752af1d3d432a64e2200f7691537" prot="public">
+          <name>stream_creation_error</name>
+          <initializer>= 0x103</initializer>
+          <briefdescription>
+<para>流创建错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea8376b77896149b1aa08b5c319c4ca7aa" prot="public">
+          <name>closed_critical_stream</name>
+          <initializer>= 0x104</initializer>
+          <briefdescription>
+<para>关键流被关闭 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054eac62481ab75d27f5670a55a5497a5010b" prot="public">
+          <name>frame_unexpected</name>
+          <initializer>= 0x105</initializer>
+          <briefdescription>
+<para>帧出现在不允许的流上 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea4080e803926452cb85fbe0c7d3ba2419" prot="public">
+          <name>frame_error</name>
+          <initializer>= 0x106</initializer>
+          <briefdescription>
+<para>帧格式错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054eaa715cfd2cacd83ffe0e1acbe80fc155d" prot="public">
+          <name>excessive_load</name>
+          <initializer>= 0x107</initializer>
+          <briefdescription>
+<para>负载过高 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ead83d51c1e5c9fff87cf8578a67564acc" prot="public">
+          <name>id_error</name>
+          <initializer>= 0x108</initializer>
+          <briefdescription>
+<para>流 ID 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea0d9d7c325747d7f0b2a294067892310b" prot="public">
+          <name>settings_error</name>
+          <initializer>= 0x109</initializer>
+          <briefdescription>
+<para>SETTINGS 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea23bddac3882c3f5be3668b4fb2fa79d3" prot="public">
+          <name>missing_settings</name>
+          <initializer>= 0x10a</initializer>
+          <briefdescription>
+<para>缺少 SETTINGS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea56b0a9bee8433282a3ac825c56a33f1b" prot="public">
+          <name>request_rejected</name>
+          <initializer>= 0x10b</initializer>
+          <briefdescription>
+<para>请求被拒绝 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea09e447b4e8364a963ee6f7ff9fe53f08" prot="public">
+          <name>request_cancelled</name>
+          <initializer>= 0x10c</initializer>
+          <briefdescription>
+<para>请求被取消 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea66981c0963244425441383ade09af144" prot="public">
+          <name>request_incomplete</name>
+          <initializer>= 0x10d</initializer>
+          <briefdescription>
+<para>请求不完整 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea3b88c396feaa8d7ea9ef543c807fd633" prot="public">
+          <name>message_error</name>
+          <initializer>= 0x10e</initializer>
+          <briefdescription>
+<para>消息错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea62c47ac85649a455d1586432e41880b0" prot="public">
+          <name>connect_error</name>
+          <initializer>= 0x10f</initializer>
+          <briefdescription>
+<para>CONNECT 隧道错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea7ce51f3b98f1f9e4457ca6ed4acd36c1" prot="public">
+          <name>version_fallback</name>
+          <initializer>= 0x110</initializer>
+          <briefdescription>
+<para>版本回退 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054eaaa7b4da5086b8e36172cb9a86b19f6ab" prot="public">
+          <name>qpack_decompression_failed</name>
+          <initializer>= 0x200</initializer>
+          <briefdescription>
+<para>QPACK 解压失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054ea2c4e0ac5477fb95d24aed52a7ded25d4" prot="public">
+          <name>qpack_encoder_stream_error</name>
+          <initializer>= 0x201</initializer>
+          <briefdescription>
+<para>QPACK 编码器流错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga60970e0db5a69fc0d5bb0bcb7d48054eaa25357c1396359ac8a3f6d42fc337c75" prot="public">
+          <name>qpack_decoder_stream_error</name>
+          <initializer>= 0x202</initializer>
+          <briefdescription>
+<para>QPACK 解码器流错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/3 错误码 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="40" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="40" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p3_1gaa59cb7dd8fa19d24355f44698929926a" prot="public" static="no" strong="yes">
+        <type>uint64_t</type>
+        <name>http3_stream_type</name>
+        <qualifiedname>neforce::http::http3_stream_type</qualifiedname>
+        <enumvalue id="group___h_t_t_p3_1ggaa59cb7dd8fa19d24355f44698929926aafc5364bf9dbfa34954526becad136d4b" prot="public">
+          <name>control</name>
+          <initializer>= 0x00</initializer>
+          <briefdescription>
+<para>控制流 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1ggaa59cb7dd8fa19d24355f44698929926aa21a361d96e3e13f5f109748c2a9d2434" prot="public">
+          <name>push</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+<para>服务端推送流 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1ggaa59cb7dd8fa19d24355f44698929926aa69cf4c7ca3b11d2d90366db22022178a" prot="public">
+          <name>qpack_encoder</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+<para>QPACK 编码器流 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1ggaa59cb7dd8fa19d24355f44698929926aa46735f009e487cf92ab93676e4805ae1" prot="public">
+          <name>qpack_decoder</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+<para>QPACK 解码器流 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/3 单向流类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="67" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="67" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p3_1ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e" prot="public" static="no" strong="yes">
+        <type>uint64_t</type>
+        <name>http3_frame_type</name>
+        <qualifiedname>neforce::http::http3_frame_type</qualifiedname>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea8d777f385d3dfec8815d20f7496026dc" prot="public">
+          <name>data</name>
+          <initializer>= 0x00</initializer>
+          <briefdescription>
+<para>DATA 正文 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea4340fd73e75df7a9d9e45902a59ba3a4" prot="public">
+          <name>headers</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+<para>HEADERS 字段段 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea205755495ad87413afd6ce05649d364a" prot="public">
+          <name>cancel_push</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+<para>CANCEL_PUSH </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea2e5d8aa3dfa8ef34ca5131d20f9dad51" prot="public">
+          <name>settings</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+<para>SETTINGS </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8eaef52e7dd536183f7c7457e9cbe061c2e" prot="public">
+          <name>push_promise</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+<para>PUSH_PROMISE </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea5e6fcb9c648d799cd888502c85db4b84" prot="public">
+          <name>goaway</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+<para>GOAWAY </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea9cb0c27cd19375cc79894a8fab691639" prot="public">
+          <name>max_push_id</name>
+          <initializer>= 0x0d</initializer>
+          <briefdescription>
+<para>MAX_PUSH_ID </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga8b28c5c2dea9a4f1bc8b887a8dbb3b8eaf0145ce9cb83656a0ac63f7e269aecdb" prot="public">
+          <name>duplicate_push</name>
+          <initializer>= 0x0e</initializer>
+          <briefdescription>
+<para>DUPLICATE_PUSH </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/3 帧类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="78" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="78" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___h_t_t_p3_1ga6e1c4e443d1e14de20c111ec1cc3030e" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>http3_send_result</name>
+        <qualifiedname>neforce::http::http3_send_result</qualifiedname>
+        <enumvalue id="group___h_t_t_p3_1gga6e1c4e443d1e14de20c111ec1cc3030ea3e4d891a5df3d6d0d7dd9432a1bc6470" prot="public">
+          <name>accepted</name>
+          <briefdescription>
+<para>完整写入已被传输层接收，可能仍在等待发送 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga6e1c4e443d1e14de20c111ec1cc3030eab8328ce74de4af0fd6e177d2f9a840ec" prot="public">
+          <name>would_block</name>
+          <briefdescription>
+<para>待发送队列已满，本次写入未被消费 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___h_t_t_p3_1gga6e1c4e443d1e14de20c111ec1cc3030ea26934eb377001f66e37289a5c93fe284" prot="public">
+          <name>failed</name>
+          <briefdescription>
+<para>流参数无效或连接无法继续发送 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>HTTP/3 传输写入结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" line="22" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_transport.hpp" bodystart="22" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group___h_t_t_p3_1gad446e6e2f19c295b9f5364a84b38d5bb" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::http::http3_settings_qpack_max_table_capacity</definition>
+        <argsstring></argsstring>
+        <name>http3_settings_qpack_max_table_capacity</name>
+        <qualifiedname>neforce::http::http3_settings_qpack_max_table_capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="89" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p3_1gadf86a29b7bdfcf4fc89f89c010ad6b7a" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::http::http3_settings_max_field_section_size</definition>
+        <argsstring></argsstring>
+        <name>http3_settings_max_field_section_size</name>
+        <qualifiedname>neforce::http::http3_settings_max_field_section_size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="90" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p3_1gafbbf88c35fa1e8bda4197628da54355f" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::http::http3_settings_qpack_blocked_streams</definition>
+        <argsstring></argsstring>
+        <name>http3_settings_qpack_blocked_streams</name>
+        <qualifiedname>neforce::http::http3_settings_qpack_blocked_streams</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="91" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p3_1ga3fbcce17a9605266b9f6764ebe2fddfa" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::http::http3_settings_enable_connect_protocol</definition>
+        <argsstring></argsstring>
+        <name>http3_settings_enable_connect_protocol</name>
+        <qualifiedname>neforce::http::http3_settings_enable_connect_protocol</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="92" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group___h_t_t_p3_1gac1ff40b360b828d31559ea513e496327" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::http::http3_settings_h3_datagram</definition>
+        <argsstring></argsstring>
+        <name>http3_settings_h3_datagram</name>
+        <qualifiedname>neforce::http::http3_settings_h3_datagram</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" line="93" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_protocol.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/3 协议组件 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

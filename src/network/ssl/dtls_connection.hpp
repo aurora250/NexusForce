@@ -1,12 +1,12 @@
 #ifndef NEFORCE_NETWORK_SSL_DTLS_CONNECTION_HPP__
 #define NEFORCE_NETWORK_SSL_DTLS_CONNECTION_HPP__
-
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/x509.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
+#include <NeForce/core/time/duration.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
 #include <NeForce/network/ssl/tls/tls_types.hpp>
 #include "dtls_interface.hpp"
@@ -45,10 +45,10 @@ public:
     NEFORCE_NODISCARD bool is_valid() const noexcept override;
     NEFORCE_NODISCARD bool is_established() const noexcept override;
 
-    void set_retransmit_timeout(unsigned int milliseconds);
+    void set_retransmit_timeout(milliseconds ms);
     void set_max_retransmissions(size_t count);
     void set_fragment_size(size_t size);
-    void set_handshake_timeout(unsigned int milliseconds);
+    void set_handshake_timeout(milliseconds ms);
 
 private:
     struct flight_record {
@@ -81,7 +81,7 @@ private:
     void cancel_flight() noexcept;
     NEFORCE_NODISCARD bool send_alert(uint8_t level, uint8_t description) noexcept;
     NEFORCE_NODISCARD bool send_datagram(const byte_vector& datagram, bool transient_ok = false);
-    NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, unsigned int timeout_ms);
+    NEFORCE_NODISCARD int wait_datagram(byte_vector& datagram, milliseconds timeout);
 
     NEFORCE_NODISCARD byte_vector make_client_hello() const;
     NEFORCE_NODISCARD byte_vector cookie_context(const_byte_view client_hello) const;
@@ -132,14 +132,14 @@ private:
     bool flight_active_{false};
     bool flight_timed_{false};
     bool awaiting_response_{false};
-    int64_t last_resend_ms_{0};
+    milliseconds last_resend_{0};
     size_t retransmit_count_{0};
-    int64_t flight_deadline_ms_{0};
-    unsigned int retransmit_initial_ms_{1000};
-    unsigned int retransmit_max_ms_{8000};
+    milliseconds flight_deadline_{0};
+    milliseconds retransmit_initial_{1000};
+    milliseconds retransmit_max_{8000};
     size_t max_retransmissions_{6};
-    unsigned int handshake_timeout_ms_{60000};
-    unsigned int read_timeout_ms_{30000};
+    milliseconds handshake_timeout_{60000};
+    milliseconds read_timeout_{30000};
     size_t fragment_size_{1024};
 
     bool client_cert_requested_{false};

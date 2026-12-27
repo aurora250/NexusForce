@@ -15,6 +15,8 @@
 #include "NeForce/core/string/string_view.hpp"
 #include "NeForce/core/system/pipe.hpp"
 #include "NeForce/core/thread/thread.hpp"
+#include "NeForce/core/time/duration.hpp"
+#include "NeForce/core/utility/byte_size.hpp"
 #include "NeForce/core/utility/optional.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -79,11 +81,11 @@ public:
      * 包含进程的工作集和页面文件使用情况。
      */
     struct memory_info {
-        size_t virtual_size{0};          /**< 虚拟内存大小（字节） */
-        size_t working_set_size{0};      /**< 当前工作集大小（字节） */
-        size_t peak_working_set_size{0}; /**< 峰值工作集大小（字节） */
-        size_t pagefile_usage{0};        /**< 当前页面文件使用量（字节） */
-        size_t peak_pagefile_usage{0};   /**< 峰值页面文件使用量（字节） */
+        byte_size virtual_size{0};          ///< 虚拟内存大小
+        byte_size working_set_size{0};      ///< 当前工作集大小
+        byte_size peak_working_set_size{0}; ///< 峰值工作集大小
+        byte_size pagefile_usage{0};        ///< 当前页面文件使用量
+        byte_size peak_pagefile_usage{0};   ///< 峰值页面文件使用量
     };
 
     /**
@@ -93,9 +95,9 @@ public:
      * 包含进程的用户态、内核态和墙上时间。
      */
     struct time_info {
-        uint64_t user_time_ms{0};   /**< 用户态 CPU 时间（毫秒） */
-        uint64_t kernel_time_ms{0}; /**< 内核态 CPU 时间（毫秒） */
-        uint64_t wall_time_ms{0};   /**< 自进程启动以来的墙上时间（毫秒） */
+        milliseconds user_time{0};   ///< 用户态 CPU 时间
+        milliseconds kernel_time{0}; ///< 内核态 CPU 时间
+        milliseconds wall_time{0};   ///< 自进程启动以来的墙上时间
     };
 
     /**
@@ -103,11 +105,11 @@ public:
      * @brief 进程状态枚举
      */
     enum class state {
-        running,   /**< 进程正在运行 */
-        suspended, /**< 进程已被挂起 */
-        stopped,   /**< 进程被调试器跟踪而暂停（Linux） */
-        exited,    /**< 进程已退出 */
-        unknown    /**< 进程状态未知 */
+        running,   ///< 进程正在运行
+        suspended, ///< 进程已被挂起
+        stopped,   ///< 进程被调试器跟踪而暂停（Linux）
+        exited,    ///< 进程已退出
+        unknown    ///< 进程状态未知
     };
 
     /**
@@ -127,12 +129,12 @@ public:
      *   - execute 恒为 false
      */
     enum class permission {
-        read = 0x01,       /**< 读取权限 */
-        write = 0x02,      /**< 写入权限 */
-        execute = 0x04,    /**< 执行权限 */
-        terminate = 0x08,  /**< 终止权限 */
-        query_info = 0x10, /**< 查询信息权限 */
-        all = 0xFF         /**< 所有权限 */
+        read = 0x01,       ///< 读取权限
+        write = 0x02,      ///< 写入权限
+        execute = 0x04,    ///< 执行权限
+        terminate = 0x08,  ///< 终止权限
+        query_info = 0x10, ///< 查询信息权限
+        all = 0xFF         ///< 所有权限
     };
 
     /**
@@ -140,18 +142,18 @@ public:
      * @brief 进程特权级别
      */
     enum class privilege_level {
-        privileged,     /**< 具有管理员/root 权限 */
-        not_privileged, /**< 普通权限 */
-        unknown         /**< 无法确定权限级别 */
+        privileged,     ///< 具有管理员/root 权限
+        not_privileged, ///< 普通权限
+        unknown         ///< 无法确定权限级别
     };
 
     /**
      * @brief 提权工具选择
      */
     enum class elevation_tool {
-        auto_, /**< Windows 忽略此选项；Linux 自动尝试 pkexec，回退至 sudo */
-        sudo,  /**< Linux 强制使用 sudo 提权 */
-        pkexec /**< Linux 强制使用 pkexec 提权 */
+        auto_, ///< Windows 忽略此选项；Linux 自动尝试 pkexec，回退至 sudo
+        sudo,  ///< Linux 强制使用 sudo 提权
+        pkexec ///< Linux 强制使用 pkexec 提权
     };
 
     /**
@@ -172,11 +174,11 @@ public:
      * @brief 进程 I/O 统计
      */
     struct io_info {
-        uint64_t read_bytes{0};       ///< 累计读取字节
-        uint64_t write_bytes{0};      ///< 累计写入字节
-        uint64_t read_operations{0};  ///< 读操作次数
-        uint64_t write_operations{0}; ///< 写操作次数
-        uint64_t other_bytes{0};      ///< 其它 I/O 字节（Windows）
+        byte_size read_bytes{0};       ///< 累计读取字节
+        byte_size write_bytes{0};      ///< 累计写入字节
+        byte_size read_operations{0};  ///< 读操作次数
+        byte_size write_operations{0}; ///< 写操作次数
+        byte_size other_bytes{0};      ///< 其它 I/O 字节（Windows）
     };
 
     /**
@@ -209,9 +211,9 @@ public:
         uint32_t tid{0};              ///< 线程 ID
         string name;                  ///< 线程名，无法获取时为空
         state status{state::unknown}; ///< 线程状态
-        uint64_t user_time_ms{0};     ///< 用户态 CPU 时间（毫秒）
-        uint64_t system_time_ms{0};   ///< 内核态 CPU 时间（毫秒）
-        uint64_t start_time_ms{0};    ///< 启动时刻（Unix 纪元毫秒）
+        milliseconds user_time{0};    ///< 用户态 CPU 时间
+        milliseconds system_time{0};  ///< 内核态 CPU 时间
+        milliseconds start_time{0};   ///< 启动时刻（Unix 纪元）
     };
 
     /**
@@ -219,9 +221,9 @@ public:
      * @brief shell 命令执行结果
      */
     struct shell_result {
-        int exit_code{-1}; /**< 命令退出码 */
-        string output;     /**< 标准输出 */
-        string error;      /**< 错误输出 */
+        int32_t exit_code{-1}; ///< 命令退出码
+        string output;         ///< 标准输出
+        string error;          ///< 错误输出
     };
 
     /**
@@ -240,11 +242,11 @@ public:
         uint32_t threads{0};          ///< 线程数
         int32_t nice{0};              ///< nice 值（Linux）
         bool kernel_thread{false};    ///< 是否为内核线程（Linux）
-        uint64_t rss_bytes{0};        ///< 常驻内存（字节）
-        uint64_t virtual_bytes{0};    ///< 虚拟内存（字节，Linux）
-        uint64_t user_time_ms{0};     ///< 用户态 CPU 时间（毫秒）
-        uint64_t system_time_ms{0};   ///< 内核态 CPU 时间（毫秒）
-        uint64_t start_time_ms{0};    ///< 启动时刻（Unix 纪元毫秒）
+        byte_size rss_bytes{0};       ///< 常驻内存
+        byte_size virtual_bytes{0};   ///< 虚拟内存（Linux）
+        milliseconds user_time{0};    ///< 用户态 CPU 时间
+        milliseconds system_time{0};  ///< 内核态 CPU 时间
+        milliseconds start_time{0};   ///< 启动时刻（Unix 纪元）
         io_info io;                   ///< 进程 I/O 统计
     };
 
@@ -254,48 +256,46 @@ private:
     void close_handles() noexcept;
     void detach_handles() noexcept;
 
-    native_id_type process_id_{0}; /**< 子进程 ID */
-    int exit_code_{-1};            /**< 子进程退出码，-1 表示尚未退出 */
-    bool started_{false};          /**< 子进程是否已启动 */
-    bool finished_{false};         /**< 子进程是否已完成 */
+    native_id_type process_id_{0}; ///< 子进程 ID
+    int32_t exit_code_{-1};        ///< 子进程退出码，-1 表示尚未退出
+    bool started_{false};          ///< 子进程是否已启动
+    bool finished_{false};         ///< 子进程是否已完成
 
-    string work_dir_;                       /**< 子进程工作目录 */
-    vector<pair<string, string>> env_vars_; /**< 子进程环境变量列表 */
-    bool capture_stdout_{false};            /**< 是否捕获标准输出 */
-    bool capture_stderr_{false};            /**< 是否捕获标准错误 */
-    string stdin_data_;                     /**< 预设的 stdin 输入数据 */
+    path work_dir_;                         ///< 子进程工作目录
+    vector<pair<string, string>> env_vars_; ///< 子进程环境变量列表
+    bool capture_stdout_{false};            ///< 是否捕获标准输出
+    bool capture_stderr_{false};            ///< 是否捕获标准错误
+    string stdin_data_;                     ///< 预设的 stdin 输入数据
 
-    string stdout_file_; /**< stdout 重定向文件路径 */
-    string stderr_file_; /**< stderr 重定向文件路径 */
+    path stdout_file_; ///< stdout 重定向文件路径
+    path stderr_file_; ///< stderr 重定向文件路径
 
-    pipe* external_stdin_pipe_{nullptr};  /**< 外部提供的 stdin 管道（不拥有所有权） */
-    pipe* external_stdout_pipe_{nullptr}; /**< 外部提供的 stdout 管道（不拥有所有权） */
-    pipe* external_stderr_pipe_{nullptr}; /**< 外部提供的 stderr 管道（不拥有所有权） */
+    pipe* external_stdin_pipe_{nullptr};  ///< 外部提供的 stdin 管道（不拥有所有权）
+    pipe* external_stdout_pipe_{nullptr}; ///< 外部提供的 stdout 管道（不拥有所有权）
+    pipe* external_stderr_pipe_{nullptr}; ///< 外部提供的 stderr 管道（不拥有所有权）
 
-    bool detached_{false}; /**< 是否已与子进程分离（分离后析构不终止子进程） */
+    bool detached_{false}; ///< 是否已与子进程分离（分离后析构不终止子进程）
 
-    pipe stdout_pipe_; /**< stdout 管道 */
-    pipe stderr_pipe_; /**< stderr 管道 */
-    pipe stdin_pipe_;  /**< stdin 管道 */
+    pipe stdout_pipe_; ///< stdout 管道
+    pipe stderr_pipe_; ///< stderr 管道
+    pipe stdin_pipe_;  ///< stdin 管道
 
-    string stdout_buf_; /**< stdout 数据缓冲区 */
-    string stderr_buf_; /**< stderr 数据缓冲区 */
+    string stdout_buf_; ///< stdout 数据缓冲区
+    string stderr_buf_; ///< stderr 数据缓冲区
 
-    thread reader_thread_;               /**< 异步读取线程 */
-    atomic<bool> reader_running_{false}; /**< 读取线程运行标志 */
+    thread reader_thread_;               ///< 异步读取线程
+    atomic<bool> reader_running_{false}; ///< 读取线程运行标志
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    void* process_handle_{nullptr}; /**< Windows 进程句柄 */
-    void* thread_handle_{nullptr};  /**< Windows 主线程句柄 */
+    native_handle_type process_handle_{nullptr}; ///< Windows 进程句柄
+    native_handle_type thread_handle_{nullptr};  ///< Windows 主线程句柄
 #endif
 
 public:
     /**
      * @brief 默认构造
-     *
-     * 不启动任何进程
      */
-    process() = default;
+    process();
 
     /**
      * @brief 析构
@@ -322,14 +322,14 @@ public:
      * @param dir 工作目录路径
      * @return 自身引用
      */
-    process& set_work_dir(const string& dir);
+    process& set_work_dir(string dir);
 
     /**
      * @brief 设置子进程工作目录
      * @param dir 工作目录路径
      * @return 自身引用
      */
-    process& set_work_dir(const path& dir) { return set_work_dir(dir.str()); }
+    process& set_work_dir(const path& dir);
 
     /**
      * @brief 设置子进程环境变量
@@ -365,14 +365,14 @@ public:
      * @param file_path 文件路径
      * @return 自身引用
      */
-    process& set_stdout_file(const string& file_path);
+    process& set_stdout_file(const path& file_path);
 
     /**
      * @brief 将 stderr 重定向到文件
      * @param file_path 文件路径
      * @return 自身引用
      */
-    process& set_stderr_file(const string& file_path);
+    process& set_stderr_file(const path& file_path);
 
     /**
      * @brief 设置外部管道作为 stdin
@@ -447,49 +447,75 @@ public:
 
     /**
      * @brief 等待子进程退出
-     * @param timeout_ms 超时毫秒数，-1 表示无限等待
+     * @param timeout 超时毫秒数，-1 表示无限等待
      * @return 退出码，-1 表示超时
      * @throws process_exception 等待失败时抛出
      */
-    int wait(int timeout_ms = -1);
+    int wait(milliseconds timeout = milliseconds{-1});
 
-    /** @brief 终止子进程（SIGTERM → 短暂等待 → SIGKILL） */
+    /**
+     * @brief 终止子进程
+     */
     void terminate();
 
-    /** @brief 挂起子进程 */
+    /**
+     * @brief 挂起子进程
+     */
     void suspend();
 
-    /** @brief 恢复子进程 */
+    /**
+     * @brief 恢复子进程
+     */
     void resume();
 
-    /** @brief 显式关闭进程句柄并清理资源 */
+    /**
+     * @brief 显式关闭进程句柄并清理资源
+     */
     void close() noexcept;
 
-    /** @brief 子进程是否正在运行 */
+    /**
+     * @brief 子进程是否正在运行
+     */
     NEFORCE_NODISCARD bool is_running() const;
 
-    /** @brief 获取子进程状态 */
+    /**
+     * @brief 获取子进程状态
+     */
     NEFORCE_NODISCARD state get_state() const;
 
-    /** @brief 获取子进程内存信息 */
+    /**
+     * @brief 获取子进程内存信息
+     */
     NEFORCE_NODISCARD memory_info get_memory_info() const;
 
-    /** @brief 获取子进程时间信息 */
+    /**
+     * @brief 获取子进程时间信息
+     */
     NEFORCE_NODISCARD time_info get_time_info() const;
 
-    /** @brief 获取子进程 I/O 统计 */
+    /**
+     * @brief 获取子进程 I/O 统计
+     */
     NEFORCE_NODISCARD io_info get_io_info() const;
 
-    /** @brief 子进程 ID */
+    /**
+     * @brief 子进程 ID
+     */
     NEFORCE_NODISCARD native_id_type id() const noexcept { return process_id_; }
 
-    /** @brief 子进程退出码（仅在 wait() 返回后有效） */
+    /**
+     * @brief 子进程退出码
+     */
     NEFORCE_NODISCARD int exit_code() const noexcept { return exit_code_; }
 
-    /** @brief 获取捕获的标准输出 */
+    /**
+     * @brief 获取捕获的标准输出
+     */
     NEFORCE_NODISCARD const string& stdout_output() const noexcept { return stdout_buf_; }
 
-    /** @brief 获取捕获的标准错误 */
+    /**
+     * @brief 获取捕获的标准错误
+     */
     NEFORCE_NODISCARD const string& stderr_output() const noexcept { return stderr_buf_; }
 
     /**
@@ -499,28 +525,31 @@ public:
      */
     void write_stdin(const string& data);
 
-    /** @brief 关闭子进程的 stdin */
+    /**
+     * @brief 关闭子进程的 stdin
+     */
     void close_stdin();
 
     /**
      * @brief 执行 shell 命令并获取输出
      * @param command 命令字符串
-     * @param timeout_ms 超时毫秒，-1 无限等待
+     * @param timeout 超时时间，-1 无限等待
      * @return 包含退出码和 stdout+stderr 的 shell_result
      * @throws process_exception 命令为空、执行失败或超时
      */
-    NEFORCE_NODISCARD static shell_result execute_shell(const string& command, int timeout_ms = -1);
+    NEFORCE_NODISCARD static shell_result execute_shell(const string& command, milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 以管理员/root 权限执行 shell 命令
      * @param command 命令字符串
-     * @param timeout_ms 超时毫秒，-1 无限等待
+     * @param timeout 超时时间，-1 无限等待
      * @param tool 提权工具选择
      * @return 包含退出码的 shell_result
      * @throws process_exception 命令为空、执行失败或超时
      * @note 提权执行不进行输出捕获
      */
-    NEFORCE_NODISCARD static shell_result execute_elevated_shell(const string& command, int timeout_ms = -1,
+    NEFORCE_NODISCARD static shell_result execute_elevated_shell(const string& command,
+                                                                 milliseconds timeout = milliseconds{-1},
                                                                  elevation_tool tool = elevation_tool::auto_);
 
     /**
@@ -536,23 +565,24 @@ public:
      * @brief 同步运行进程并返回退出码
      * @param executable 可执行文件路径
      * @param args 命令行参数
-     * @param timeout_ms 超时毫秒，-1 无限等待
+     * @param timeout 超时时间，-1 无限等待
      * @return 退出码
      * @throws process_exception 超时或执行失败
      * @note 不捕获子进程输出，输出直接写入当前进程的 stdout/stderr
      */
-    NEFORCE_NODISCARD static int run(const string& executable, const vector<string>& args = {}, int timeout_ms = -1);
+    NEFORCE_NODISCARD static int run(const string& executable, const vector<string>& args = {},
+                                     milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 同步运行进程并捕获 stdout
      * @param executable 可执行文件路径
      * @param args 命令行参数
-     * @param timeout_ms 超时毫秒，-1 无限等待
+     * @param timeout 超时时间，-1 无限等待
      * @return 退出码与捕获的标准输出
      * @throws process_exception 超时或执行失败
      */
     NEFORCE_NODISCARD static shell_result run_capture(const string& executable, const vector<string>& args = {},
-                                                      int timeout_ms = -1);
+                                                      milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 获取当前进程 ID
@@ -677,10 +707,10 @@ public:
 
     /**
      * @brief 扫描 socket inode 到属主进程的映射
-     * @param timeout_ms 扫描时限（毫秒），-1 表示不限制
+     * @param timeout 扫描时限，-1 表示不限制
      * @return 扫描结果，包含完成状态与不可读进程数
      */
-    NEFORCE_NODISCARD static socket_owner_scan scan_socket_owners(int timeout_ms = -1);
+    NEFORCE_NODISCARD static socket_owner_scan scan_socket_owners(milliseconds timeout = milliseconds{-1});
 
     /**
      * @brief 查询进程调度优先级

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1http_1_1http__session" kind="struct" language="C++" prot="public">
     <compoundname>neforce::http::http_session</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; http_session &gt;</basecompoundref>
@@ -18,11 +18,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="166" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="166" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="171" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="171" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a1bffcab20cf6cb348cd12c4d4171446f" prot="public" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
-        <definition>unordered_map&lt;string, string&gt; neforce::http::http_session::data</definition>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a32cb5d745fbd60bd8050f9de43af75cf" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt;string, string&gt; neforce::http::http_session::data</definition>
         <argsstring></argsstring>
         <name>data</name>
         <qualifiedname>neforce::http::http_session::data</qualifiedname>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="167" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="167" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="172" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="172" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a99587d921c76b8dd7c2fd5888d45d0db" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref></type>
@@ -41,7 +41,6 @@
         <argsstring></argsstring>
         <name>last_access</name>
         <qualifiedname>neforce::http::http_session::last_access</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1datetime_1accdbfaebbe11e2bbe26fa9cf78b964e4" kindref="member">datetime::now</ref>()}</initializer>
         <briefdescription>
 <para>最后访问时间 </para>
         </briefdescription>
@@ -49,8 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="168" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="168" bodyend="168"/>
-        <referencedby refid="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71" compoundref="http__session_8hpp" startline="267" endline="267">idle_time</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="173" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="173" bodyend="173"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a1eaa2a332f671def81a3197a51b589a1" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref></type>
@@ -58,7 +56,6 @@
         <argsstring></argsstring>
         <name>create_time</name>
         <qualifiedname>neforce::http::http_session::create_time</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1datetime_1accdbfaebbe11e2bbe26fa9cf78b964e4" kindref="member">datetime::now</ref>()}</initializer>
         <briefdescription>
 <para>创建时间 </para>
         </briefdescription>
@@ -66,8 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="169" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="169" bodyend="169"/>
-        <referencedby refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" compoundref="http__session_8hpp" startline="261" endline="261">age</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="174" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="174" bodyend="174"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1af3fb14a2417f2d94e31abe6de09b7573" prot="public" static="no" mutable="no">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
@@ -75,7 +71,6 @@
         <argsstring></argsstring>
         <name>max_age</name>
         <qualifiedname>neforce::http::http_session::max_age</qualifiedname>
-        <initializer>{1800}</initializer>
         <briefdescription>
 <para>最大空闲时间，默认30分钟 </para>
         </briefdescription>
@@ -83,7 +78,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="170" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="170" bodyend="170"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="175" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="175" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1adfbb17140c3921b30ced6e3826641e90" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::http::http_session::max_lifetime</definition>
+        <argsstring></argsstring>
+        <name>max_lifetime</name>
+        <qualifiedname>neforce::http::http_session::max_lifetime</qualifiedname>
+        <briefdescription>
+<para>绝对最大生命周期，0 表示不限制 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="176" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="176" bodyend="176"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a4ac9d62a3ef16d35cdf060893e5b80a1" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -91,7 +101,6 @@
         <argsstring></argsstring>
         <name>is_new</name>
         <qualifiedname>neforce::http::http_session::is_new</qualifiedname>
-        <initializer>= true</initializer>
         <briefdescription>
 <para>是否为新创建的会话 </para>
         </briefdescription>
@@ -99,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="171" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="171" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="177" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="177" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1aa079c262c71e13650f27aaf96993181e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -107,7 +116,6 @@
         <argsstring></argsstring>
         <name>invalidated</name>
         <qualifiedname>neforce::http::http_session::invalidated</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否已无效化 </para>
         </briefdescription>
@@ -115,13 +123,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="172" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="172" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="178" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="178" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__session_1a80e3ec0232ec4690edab0743b4ea252a" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref> &gt;</type>
+        <definition>shared_ptr&lt;mutex&gt; neforce::http::http_session::mtx_</definition>
+        <argsstring></argsstring>
+        <name>mtx_</name>
+        <qualifiedname>neforce::http::http_session::mtx_</qualifiedname>
+        <briefdescription>
+<para>保护会话可变状态的互斥量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="321" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="321" bodyend="321"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a2efbaabae18d3541534b57a5c3d914a6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
-        <definition>string &amp; neforce::http::http_session::operator[]</definition>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a261e57736717923bf5cd83df4edca9af" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session__slot" kindref="compound">http_session_slot</ref></type>
+        <definition>http_session_slot neforce::http::http_session::operator[]</definition>
         <argsstring>(const string &amp;key)</argsstring>
         <name>operator[]</name>
         <qualifiedname>neforce::http::http_session::operator[]</qualifiedname>
@@ -142,17 +167,17 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>值的引用</para>
+<simplesect kind="return"><para>可赋值、可转换为字符串的槽位代理 </para>
 </simplesect>
-如果键不存在，会自动创建空字符串条目。 访问时会自动更新last_access。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="182" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="185" column="24"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a16c5e859273369a12f76e5a815bcde40" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
-        <definition>string_view neforce::http::http_session::get</definition>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a3d59fc7ae72a65a35cffa6dbcc54285d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_session::get</definition>
         <argsstring>(const string &amp;key) const</argsstring>
         <name>get</name>
         <qualifiedname>neforce::http::http_session::get</qualifiedname>
@@ -173,13 +198,24 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>值的字符串视图，不存在返回空字符串 </para>
+<simplesect kind="return"><para>值的字符串视图，不存在返回空字符串</para>
+</simplesect>
+获取值的副本 <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>值的副本，不存在返回空字符串 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="189" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="197" column="13"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1ae5a0bdd5cd74f17c219aaad1ba85ff77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -220,7 +256,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="196" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="204" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a3a68a0b0c84f962450f77803b668da72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -251,7 +287,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="203" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="211" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a01df8fc5706a3618ec5001cf1c8aa678" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -266,7 +302,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="208" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="216" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a667a5bcb35174b91a59d0faddda54729" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -297,7 +333,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="215" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="223" column="11"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a794e37b277c7e735c54c59d71c92504f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -309,11 +345,10 @@
 <para>无效化会话 </para>
         </briefdescription>
         <detaileddescription>
-<para>标记会话为无效，通常用于用户登出。 不会立即清除数据，但is_valid()会返回false。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="223" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="228" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1acd07b29f87d507108358f819a3a8bcd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -325,11 +360,10 @@
 <para>重新生成会话ID </para>
         </briefdescription>
         <detaileddescription>
-<para>生成新的随机ID，保留所有会话数据。 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="230" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="233" column="10"/>
         <references refid="structneforce_1_1http_1_1http__session_1acd07b29f87d507108358f819a3a8bcd6">regenerate_id</references>
         <referencedby refid="structneforce_1_1http_1_1http__session_1acd07b29f87d507108358f819a3a8bcd6">regenerate_id</referencedby>
       </memberdef>
@@ -343,11 +377,13 @@
 <para>更新最后访问时间 </para>
         </briefdescription>
         <detaileddescription>
-<para>将last_access更新为当前时间，并将is_new设为false。 在每次请求处理时应调用此方法。 </para>
+<para><simplesect kind="note"><para>在每次请求处理时应调用此方法 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="238" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="245" column="10"/>
         <references refid="structneforce_1_1http_1_1http__session_1ab74f0c36cfb29112c7492cc7ebd33f6c">touch</references>
         <referencedby refid="structneforce_1_1http_1_1http__session_1ab74f0c36cfb29112c7492cc7ebd33f6c">touch</referencedby>
       </memberdef>
@@ -361,17 +397,13 @@
 <para>检查会话是否有效 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>有效返回true</para>
+<para><simplesect kind="return"><para>有效返回true </para>
 </simplesect>
-会话无效的条件：<itemizedlist>
-<listitem><para>已调用invalidate()</para>
-</listitem><listitem><para>超过max_age无活动 </para>
-</listitem></itemizedlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="248" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="251" column="11"/>
         <references refid="structneforce_1_1http_1_1http__session_1a3e21fd74d059227ff90aa1a097583c6c">is_valid</references>
         <referencedby refid="structneforce_1_1http_1_1http__session_1a3e21fd74d059227ff90aa1a097583c6c">is_valid</referencedby>
       </memberdef>
@@ -405,11 +437,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="255" column="11"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="258" column="11"/>
         <references refid="structneforce_1_1http_1_1http__session_1adc02fd5bd4b946ca9e6973977479a7ac">expired</references>
         <referencedby refid="structneforce_1_1http_1_1http__session_1adc02fd5bd4b946ca9e6973977479a7ac">expired</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a1e2557210bb9ef59ce0cb2aef59b90ad" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___h_t_t_p_session_1ga2eefc63ea0f949e2fc1b8681da5a6dd3" kindref="member">http_session_cleanup_state</ref></type>
+        <definition>http_session_cleanup_state neforce::http::http_session::cleanup_state</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cleanup_state</name>
+        <qualifiedname>neforce::http::http_session::cleanup_state</qualifiedname>
+        <briefdescription>
+<para>获取会话的清理状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话当前清理状态 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="264" column="33"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a1e2557210bb9ef59ce0cb2aef59b90ad">cleanup_state</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a1e2557210bb9ef59ce0cb2aef59b90ad">cleanup_state</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
         <definition>seconds neforce::http::http_session::age</definition>
         <argsstring>() const noexcept</argsstring>
@@ -425,13 +477,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="261" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="261" bodyend="261"/>
-        <references refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" compoundref="http__session_8hpp" startline="261" endline="261">age</references>
-        <references refid="structneforce_1_1http_1_1http__session_1a1eaa2a332f671def81a3197a51b589a1" compoundref="http__session_8hpp" startline="169" endline="169">create_time</references>
-        <references refid="classneforce_1_1datetime_1accdbfaebbe11e2bbe26fa9cf78b964e4">neforce::datetime::now</references>
-        <referencedby refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" compoundref="http__session_8hpp" startline="261" endline="261">age</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="270" column="14"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0">age</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0">age</referencedby>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a8178c2856af9e2debf0ed0d7e80a607c">set_max_age</referencedby>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
         <definition>seconds neforce::http::http_session::idle_time</definition>
         <argsstring>() const noexcept</argsstring>
@@ -447,9 +498,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="267" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="267" bodyend="267"/>
-        <references refid="structneforce_1_1http_1_1http__session_1a99587d921c76b8dd7c2fd5888d45d0db" compoundref="http__session_8hpp" startline="168" endline="168">last_access</references>
-        <references refid="classneforce_1_1datetime_1accdbfaebbe11e2bbe26fa9cf78b964e4">neforce::datetime::now</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="276" column="14"/>
+        <references refid="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71">idle_time</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71">idle_time</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a60bbdb39cae69f6f08c201d00220ee8d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -467,7 +518,223 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="273" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="282" column="13"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a60bbdb39cae69f6f08c201d00220ee8d">to_string</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a60bbdb39cae69f6f08c201d00220ee8d">to_string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1aef63133c0cc9e122ceb4f8b44905a1db" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_session::session_id</definition>
+        <argsstring>() const</argsstring>
+        <name>session_id</name>
+        <qualifiedname>neforce::http::http_session::session_id</qualifiedname>
+        <briefdescription>
+<para>获取会话ID的副本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话ID </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="288" column="13"/>
+        <references refid="structneforce_1_1http_1_1http__session_1aef63133c0cc9e122ceb4f8b44905a1db">session_id</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1aef63133c0cc9e122ceb4f8b44905a1db">session_id</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1adefaec5d16568402b95e806e2c1b6cc9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session::is_new_session</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_new_session</name>
+        <qualifiedname>neforce::http::http_session::is_new_session</qualifiedname>
+        <briefdescription>
+<para>会话是否为新创建且尚未下发 Cookie </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>新会话返回true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="294" column="11"/>
+        <references refid="structneforce_1_1http_1_1http__session_1adefaec5d16568402b95e806e2c1b6cc9">is_new_session</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1adefaec5d16568402b95e806e2c1b6cc9">is_new_session</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a2829804797f89111ab7552b9a60250cc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>flat_unordered_map&lt; string, string &gt; neforce::http::http_session::data_snapshot</definition>
+        <argsstring>() const</argsstring>
+        <name>data_snapshot</name>
+        <qualifiedname>neforce::http::http_session::data_snapshot</qualifiedname>
+        <briefdescription>
+<para>获取会话数据的快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数据副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="300" column="25"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a2829804797f89111ab7552b9a60250cc">data_snapshot</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a2829804797f89111ab7552b9a60250cc">data_snapshot</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a8ad5ae0a719adb7af88e637b69216933" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__session" kindref="compound">http_session</ref></type>
+        <definition>http_session neforce::http::http_session::clone</definition>
+        <argsstring>() const</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::http::http_session::clone</qualifiedname>
+        <briefdescription>
+<para>复制会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>内容一致、拥有独立互斥量的会话副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="306" column="19"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a8ad5ae0a719adb7af88e637b69216933">clone</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a8ad5ae0a719adb7af88e637b69216933">clone</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a8178c2856af9e2debf0ed0d7e80a607c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session::set_max_age</definition>
+        <argsstring>(seconds age) noexcept</argsstring>
+        <name>set_max_age</name>
+        <qualifiedname>neforce::http::http_session::set_max_age</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>age</declname>
+        </param>
+        <briefdescription>
+<para>设置最大空闲时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>age</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大空闲时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="312" column="10"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0">age</references>
+        <references refid="structneforce_1_1http_1_1http__session_1a8178c2856af9e2debf0ed0d7e80a607c">set_max_age</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a8178c2856af9e2debf0ed0d7e80a607c">set_max_age</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a533103a3a05fe89d602978b478224f7b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session::set_last_access</definition>
+        <argsstring>(datetime time) noexcept</argsstring>
+        <name>set_last_access</name>
+        <qualifiedname>neforce::http::http_session::set_last_access</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1datetime" kindref="compound">datetime</ref></type>
+          <declname>time</declname>
+        </param>
+        <briefdescription>
+<para>设置最后访问时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>time</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最后访问时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="318" column="10"/>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="structneforce_1_1http_1_1http__session_1a533103a3a05fe89d602978b478224f7b">set_last_access</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a533103a3a05fe89d602978b478224f7b">set_last_access</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a129a32b4eb3dc0cb29cdc846dfdb5d10" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::http_session::generate_id</definition>
+        <argsstring>()</argsstring>
+        <name>generate_id</name>
+        <qualifiedname>neforce::http::http_session::generate_id</qualifiedname>
+        <briefdescription>
+<para>生成新的随机会话 ID </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>32 位十六进制的会话 ID </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="239" column="20"/>
+        <references refid="structneforce_1_1http_1_1http__session_1a129a32b4eb3dc0cb29cdc846dfdb5d10">generate_id</references>
+        <referencedby refid="structneforce_1_1http_1_1http__session_1a129a32b4eb3dc0cb29cdc846dfdb5d10">generate_id</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1a99cec075a48991b4845e09a0a9fd4f71" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_session::touch_locked</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>touch_locked</name>
+        <qualifiedname>neforce::http::http_session::touch_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="323" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1ab2459bc2799a71fdf56ebbc8ae1a1564" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session::is_valid_locked</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid_locked</name>
+        <qualifiedname>neforce::http::http_session::is_valid_locked</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="324" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1http__session_1af9f873563012500304b257be9b23d974" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http_session::expired_locked</definition>
+        <argsstring>(seconds max_inactive) const noexcept</argsstring>
+        <name>expired_locked</name>
+        <qualifiedname>neforce::http::http_session::expired_locked</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>max_inactive</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="325" column="11"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -475,9 +742,7 @@
     </briefdescription>
     <detaileddescription>
 <para>表示一个服务器端HTTP会话，用于存储用户会话数据。 每个会话有唯一的ID，可以存储键值对数据。</para>
-<para><simplesect kind="note"><para>此类不是线程安全的。session_manager::get_session() 返回的裸指针仅在调用者持有 session_manager 锁时有效。 不要在锁外缓存或跨线程共享该指针。</para>
-</simplesect>
-使用示例： <programlisting><codeline><highlight class="comment">//<sp/>创建新会话</highlight><highlight class="normal"></highlight></codeline>
+<para>使用示例： <programlisting><codeline><highlight class="comment">//<sp/>创建新会话</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal">http_session<sp/>session;</highlight></codeline>
 <codeline><highlight class="normal">session.id<sp/>=<sp/>generate_session_id();</highlight></codeline>
 <codeline><highlight class="normal">session.max_age<sp/>=<sp/>3600;<sp/><sp/></highlight><highlight class="comment">//<sp/>1小时</highlight><highlight class="normal"></highlight></codeline>
@@ -534,6 +799,10 @@
         <label>neforce::duration&lt; int64_t &gt;</label>
         <link refid="structneforce_1_1duration"/>
       </node>
+      <node id="7">
+        <label>neforce::flat_unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1flat__unordered__map"/>
+      </node>
       <node id="1">
         <label>neforce::http::http_session</label>
         <link refid="structneforce_1_1http_1_1http__session"/>
@@ -551,6 +820,7 @@
         </childnode>
         <childnode refid="14" relation="usage">
           <edgelabel>max_age</edgelabel>
+          <edgelabel>max_lifetime</edgelabel>
         </childnode>
       </node>
       <node id="4">
@@ -599,34 +869,43 @@
         <label>neforce::istringify&lt; http_session &gt;</label>
         <link refid="structneforce_1_1istringify"/>
       </node>
-      <node id="7">
-        <label>neforce::unordered_map&lt; neforce::basic_string&lt; char &gt;, neforce::basic_string&lt; char &gt; &gt;</label>
-        <link refid="classneforce_1_1unordered__map"/>
-      </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="165" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="165" bodyend="274"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" line="170" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_session.hpp" bodystart="170" bodyend="326"/>
     <listofallmembers>
       <member refid="structneforce_1_1http_1_1http__session_1a2daf94e76f37734647d8be95080aa7e0" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>age</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a1e2557210bb9ef59ce0cb2aef59b90ad" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>cleanup_state</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a01df8fc5706a3618ec5001cf1c8aa678" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>clear</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a8ad5ae0a719adb7af88e637b69216933" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>clone</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a667a5bcb35174b91a59d0faddda54729" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>contains</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a1eaa2a332f671def81a3197a51b589a1" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>create_time</name></member>
-      <member refid="structneforce_1_1http_1_1http__session_1a1bffcab20cf6cb348cd12c4d4171446f" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>data</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a32cb5d745fbd60bd8050f9de43af75cf" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>data</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a2829804797f89111ab7552b9a60250cc" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>data_snapshot</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1adc02fd5bd4b946ca9e6973977479a7ac" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>expired</name></member>
-      <member refid="structneforce_1_1http_1_1http__session_1a16c5e859273369a12f76e5a815bcde40" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>get</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1af9f873563012500304b257be9b23d974" prot="private" virt="non-virtual"><scope>neforce::http::http_session</scope><name>expired_locked</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a129a32b4eb3dc0cb29cdc846dfdb5d10" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>generate_id</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a3d59fc7ae72a65a35cffa6dbcc54285d" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>get</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a71bdeb650916b1d0743aa89b7bb2004b" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>id</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1abe7983dd27838fa45165ca985baf4c71" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>idle_time</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a794e37b277c7e735c54c59d71c92504f" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>invalidate</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1aa079c262c71e13650f27aaf96993181e" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>invalidated</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a4ac9d62a3ef16d35cdf060893e5b80a1" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>is_new</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1adefaec5d16568402b95e806e2c1b6cc9" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>is_new_session</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a3e21fd74d059227ff90aa1a097583c6c" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>is_valid</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1ab2459bc2799a71fdf56ebbc8ae1a1564" prot="private" virt="non-virtual"><scope>neforce::http::http_session</scope><name>is_valid_locked</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a99587d921c76b8dd7c2fd5888d45d0db" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>last_access</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1af3fb14a2417f2d94e31abe6de09b7573" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>max_age</name></member>
-      <member refid="structneforce_1_1http_1_1http__session_1a2efbaabae18d3541534b57a5c3d914a6" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>operator[]</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1adfbb17140c3921b30ced6e3826641e90" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>max_lifetime</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a80e3ec0232ec4690edab0743b4ea252a" prot="private" virt="non-virtual"><scope>neforce::http::http_session</scope><name>mtx_</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a261e57736717923bf5cd83df4edca9af" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>operator[]</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1acd07b29f87d507108358f819a3a8bcd6" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>regenerate_id</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a3a68a0b0c84f962450f77803b668da72" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>remove</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1aef63133c0cc9e122ceb4f8b44905a1db" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>session_id</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1ae5a0bdd5cd74f17c219aaad1ba85ff77" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>set</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a533103a3a05fe89d602978b478224f7b" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>set_last_access</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a8178c2856af9e2debf0ed0d7e80a607c" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>set_max_age</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1a60bbdb39cae69f6f08c201d00220ee8d" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>to_string</name></member>
       <member refid="structneforce_1_1http_1_1http__session_1ab74f0c36cfb29112c7492cc7ebd33f6c" prot="public" virt="non-virtual"><scope>neforce::http::http_session</scope><name>touch</name></member>
+      <member refid="structneforce_1_1http_1_1http__session_1a99cec075a48991b4845e09a0a9fd4f71" prot="private" virt="non-virtual"><scope>neforce::http::http_session</scope><name>touch_locked</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

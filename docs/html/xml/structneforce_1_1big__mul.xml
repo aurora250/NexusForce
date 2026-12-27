@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1big__mul" kind="struct" language="C++" prot="public">
     <compoundname>neforce::big_mul</compoundname>
     <includes refid="static__numeric_8hpp" local="no">static_numeric.hpp</includes>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="162" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="162" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="164" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="164" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -39,37 +39,6 @@
         <argsstring></argsstring>
         <name>half_range</name>
         <qualifiedname>neforce::big_mul::half_range</qualifiedname>
-        <initializer>= static_cast&lt;<ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref>&gt;(1) &lt;&lt; (sizeof(<ref refid="group___platform_dependent_types_1gaf791f51377e0355ca3db92eb7d546a8e" kindref="member">intmax_t</ref>) * 4)</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="150" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="150" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5b2b2f44c25348095ba52f31ce36a34c" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::x_low</definition>
-        <argsstring></argsstring>
-        <name>x_low</name>
-        <qualifiedname>neforce::big_mul::x_low</qualifiedname>
-        <initializer>= X % half_range</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="151" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="151" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a3fa498b7aec80c2eab7dd46786de2475" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::x_high</definition>
-        <argsstring></argsstring>
-        <name>x_high</name>
-        <qualifiedname>neforce::big_mul::x_high</qualifiedname>
-        <initializer>= X / half_range</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -78,13 +47,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="152" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="152" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a1b9f4be7444089f5662918a82181d494" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5b2b2f44c25348095ba52f31ce36a34c" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::y_low</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::x_low</definition>
         <argsstring></argsstring>
-        <name>y_low</name>
-        <qualifiedname>neforce::big_mul::y_low</qualifiedname>
-        <initializer>= Y % half_range</initializer>
+        <name>x_low</name>
+        <qualifiedname>neforce::big_mul::x_low</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -93,13 +61,12 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="153" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="153" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a636f1fdef7af3adfafa3f37c92dce90e" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a3fa498b7aec80c2eab7dd46786de2475" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::y_high</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::x_high</definition>
         <argsstring></argsstring>
-        <name>y_high</name>
-        <qualifiedname>neforce::big_mul::y_high</qualifiedname>
-        <initializer>= Y / half_range</initializer>
+        <name>x_high</name>
+        <qualifiedname>neforce::big_mul::x_high</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -108,15 +75,13 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="154" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="154" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1ae7ee2557aa5303448a3ab3dd9ce6176e" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a1b9f4be7444089f5662918a82181d494" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::low_product</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::y_low</definition>
         <argsstring></argsstring>
-        <name>low_product</name>
-        <qualifiedname>neforce::big_mul::low_product</qualifiedname>
-        <initializer>= x_low * y_low</initializer>
+        <name>y_low</name>
+        <qualifiedname>neforce::big_mul::y_low</qualifiedname>
         <briefdescription>
-<para>低位乘积 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -124,15 +89,13 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="155" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="155" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a9aa0784789a93bd561d1e7026875c5ce" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a636f1fdef7af3adfafa3f37c92dce90e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_product1</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::y_high</definition>
         <argsstring></argsstring>
-        <name>cross_product1</name>
-        <qualifiedname>neforce::big_mul::cross_product1</qualifiedname>
-        <initializer>= x_low * y_high</initializer>
+        <name>y_high</name>
+        <qualifiedname>neforce::big_mul::y_high</qualifiedname>
         <briefdescription>
-<para>交叉乘积1 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -140,15 +103,14 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="156" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="156" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5486cb559e1b12494190a00237e33e1f" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1ae7ee2557aa5303448a3ab3dd9ce6176e" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_product2</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::low_product</definition>
         <argsstring></argsstring>
-        <name>cross_product2</name>
-        <qualifiedname>neforce::big_mul::cross_product2</qualifiedname>
-        <initializer>= x_high * y_low</initializer>
+        <name>low_product</name>
+        <qualifiedname>neforce::big_mul::low_product</qualifiedname>
         <briefdescription>
-<para>交叉乘积2 </para>
+<para>低位乘积 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -156,15 +118,14 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="157" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="157" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a05e6479e411869a8101e38d63a8cfcda" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a9aa0784789a93bd561d1e7026875c5ce" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_sum</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_product1</definition>
         <argsstring></argsstring>
-        <name>cross_sum</name>
-        <qualifiedname>neforce::big_mul::cross_sum</qualifiedname>
-        <initializer>= cross_product1 + cross_product2</initializer>
+        <name>cross_product1</name>
+        <qualifiedname>neforce::big_mul::cross_product1</qualifiedname>
         <briefdescription>
-<para>交叉和 </para>
+<para>交叉乘积1 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -172,15 +133,14 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="158" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="158" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5beab9a845e06a9092670ab4f0a1598d" prot="private" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5486cb559e1b12494190a00237e33e1f" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
-        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_sum_low</definition>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_product2</definition>
         <argsstring></argsstring>
-        <name>cross_sum_low</name>
-        <qualifiedname>neforce::big_mul::cross_sum_low</qualifiedname>
-        <initializer>= cross_sum * half_range</initializer>
+        <name>cross_product2</name>
+        <qualifiedname>neforce::big_mul::cross_product2</qualifiedname>
         <briefdescription>
-<para>交叉和的低位部分 </para>
+<para>交叉乘积2 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -188,14 +148,42 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="159" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="159" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a05e6479e411869a8101e38d63a8cfcda" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_sum</definition>
+        <argsstring></argsstring>
+        <name>cross_sum</name>
+        <qualifiedname>neforce::big_mul::cross_sum</qualifiedname>
+        <briefdescription>
+<para>交叉和 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="160" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1big__mul_1a5beab9a845e06a9092670ab4f0a1598d" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
+        <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_sum_low</definition>
+        <argsstring></argsstring>
+        <name>cross_sum_low</name>
+        <qualifiedname>neforce::big_mul::cross_sum_low</qualifiedname>
+        <briefdescription>
+<para>交叉和的低位部分 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="161" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="structneforce_1_1big__mul_1a2fb0b6147b600aae0866caebe58ca662" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
         <definition>uintmax_t neforce::big_mul&lt; X, Y &gt;::cross_sum_high</definition>
         <argsstring></argsstring>
         <name>cross_sum_high</name>
         <qualifiedname>neforce::big_mul::cross_sum_high</qualifiedname>
-        <initializer>                                  =
-cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</initializer>
         <briefdescription>
 <para>交叉和的高位部分 </para>
         </briefdescription>
@@ -203,7 +191,7 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="160" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="160" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="162" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="162" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -213,7 +201,6 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
         <argsstring></argsstring>
         <name>result_high</name>
         <qualifiedname>neforce::big_mul::result_high</qualifiedname>
-        <initializer>= <ref refid="structneforce_1_1big__add_1a5de675d86f191dcbd62ba24409a98561" kindref="member">result_type::result_high</ref></initializer>
         <briefdescription>
 <para>乘法结果的高位 </para>
         </briefdescription>
@@ -221,7 +208,7 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="164" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="164" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="166" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1big__mul_1a992b2fa30077f305758cf522dab2bfcb" prot="public" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="group___platform_dependent_types_1ga6b799fca75477134492afc81da80d464" kindref="member">uintmax_t</ref></type>
@@ -229,7 +216,6 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
         <argsstring></argsstring>
         <name>result_low</name>
         <qualifiedname>neforce::big_mul::result_low</qualifiedname>
-        <initializer>= <ref refid="structneforce_1_1big__add_1a3b148e24cf7c4f0944c7124cc1b4cc91" kindref="member">result_type::result_low</ref></initializer>
         <briefdescription>
 <para>乘法结果的低位 </para>
         </briefdescription>
@@ -237,7 +223,7 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="165" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="165" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="167" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="167" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -263,7 +249,7 @@ cross_sum / half_range + ((cross_sum &lt; cross_product1) ? half_range : 0)</ini
 </parameterlist>
 使用分治策略计算两个大整数的乘积，防止溢出。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="148" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="148" bodyend="166"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" line="150" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/static_numeric.hpp" bodystart="150" bodyend="168"/>
     <listofallmembers>
       <member refid="structneforce_1_1big__mul_1a9aa0784789a93bd561d1e7026875c5ce" prot="private" virt="non-virtual"><scope>neforce::big_mul</scope><name>cross_product1</name></member>
       <member refid="structneforce_1_1big__mul_1a5486cb559e1b12494190a00237e33e1f" prot="private" virt="non-virtual"><scope>neforce::big_mul</scope><name>cross_product2</name></member>

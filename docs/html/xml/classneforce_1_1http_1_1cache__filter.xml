@@ -1,41 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1http_1_1cache__filter" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::http::cache_filter</compoundname>
     <basecompoundref refid="classneforce_1_1http_1_1http__filter" prot="public" virt="non-virtual">neforce::http::http_filter</basecompoundref>
     <includes refid="http__cache_8hpp" local="no">http_cache.hpp</includes>
-    <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a35c55b2d45d6247fdb601d9d747fcaf4" prot="public" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::cache_filter::enabled</definition>
-        <argsstring></argsstring>
-        <name>enabled</name>
-        <qualifiedname>neforce::http::cache_filter::enabled</qualifiedname>
-        <initializer>{true}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="118" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="118" bodyend="118"/>
-      </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a996592157a9fa0ae466d9e83786bff5f" prot="public" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool neforce::http::cache_filter::cache_only_get</definition>
-        <argsstring></argsstring>
-        <name>cache_only_get</name>
-        <qualifiedname>neforce::http::cache_filter::cache_only_get</qualifiedname>
-        <initializer>{true}</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="119" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="119" bodyend="119"/>
-      </memberdef>
-    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a376a1c8653c22acae3f557ef11ac17b6" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1http_1_1response__cache" kindref="compound">response_cache</ref> *</type>
@@ -43,14 +11,71 @@
         <argsstring></argsstring>
         <name>cache_</name>
         <qualifiedname>neforce::http::cache_filter::cache_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="133" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="133" bodyend="133"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="205" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="205" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a1362930189c748dbbd99dcb0e6320eb8" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1redis__cache__store" kindref="compound">redis_cache_store</ref> *</type>
+        <definition>redis_cache_store* neforce::http::cache_filter::shared_cache_</definition>
+        <argsstring></argsstring>
+        <name>shared_cache_</name>
+        <qualifiedname>neforce::http::cache_filter::shared_cache_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="206" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="206" bodyend="206"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a35c55b2d45d6247fdb601d9d747fcaf4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::cache_filter::enabled</definition>
+        <argsstring></argsstring>
+        <name>enabled</name>
+        <qualifiedname>neforce::http::cache_filter::enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="209" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="209" bodyend="209"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a996592157a9fa0ae466d9e83786bff5f" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::cache_filter::cache_only_get</definition>
+        <argsstring></argsstring>
+        <name>cache_only_get</name>
+        <qualifiedname>neforce::http::cache_filter::cache_only_get</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="210" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="210" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1cache__filter_1a30f33203a5f3b9ce479f53585eafa154" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::cache_filter::cache_with_cookies</definition>
+        <argsstring></argsstring>
+        <name>cache_with_cookies</name>
+        <qualifiedname>neforce::http::cache_filter::cache_with_cookies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="211" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="211" bodyend="211"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -66,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="121" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="214" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1ae8502c99c62ac7d8be1f830da796da8d" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -84,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="122" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="122" bodyend="123"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="216" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="216" bodyend="217"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1adf39ea527284ae85f5172cb227fb1ad7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -102,7 +127,89 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="125" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="125" bodyend="125"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="219" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="219" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1a48a06bb1d6343438a8d32cc2eecb152e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::cache_filter::set_shared_cache</definition>
+        <argsstring>(redis_cache_store *cache)</argsstring>
+        <name>set_shared_cache</name>
+        <qualifiedname>neforce::http::cache_filter::set_shared_cache</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1redis__cache__store" kindref="compound">redis_cache_store</ref> *</type>
+          <declname>cache</declname>
+        </param>
+        <briefdescription>
+<para>设置共享缓存后端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cache</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Redis 共享缓存，nullptr 表示禁用共享缓存 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>设置后 pre_filter 先查共享缓存，未命中再查本地变体缓存</para>
+</simplesect>
+post_filter 同时写入本地与共享缓存。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="228" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="228" bodyend="228"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1a44537eb0cf4fc231ccadf9b17ba92008" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1redis__cache__store" kindref="compound">redis_cache_store</ref> *</type>
+        <definition>redis_cache_store * neforce::http::cache_filter::shared_cache</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>shared_cache</name>
+        <qualifiedname>neforce::http::cache_filter::shared_cache</qualifiedname>
+        <briefdescription>
+<para>获取共享缓存后端 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="233" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="233" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1ac9087fbedeedee04835b8391e3534160" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1cache__filter__shared__stats" kindref="compound">cache_filter_shared_stats</ref></type>
+        <definition>cache_filter_shared_stats neforce::http::cache_filter::shared_stats</definition>
+        <argsstring>() const</argsstring>
+        <name>shared_stats</name>
+        <qualifiedname>neforce::http::cache_filter::shared_stats</qualifiedname>
+        <briefdescription>
+<para>获取共享缓存统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>共享缓存统计，未绑定共享缓存时返回全零 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="239" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1a6dabd5c03c12ec4672853ba69d72a74d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1response__cache_1_1cache__stats" kindref="compound">response_cache::cache_stats</ref></type>
+        <definition>response_cache::cache_stats neforce::http::cache_filter::stats</definition>
+        <argsstring>() const</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::http::cache_filter::stats</qualifiedname>
+        <briefdescription>
+<para>读取底层缓存统计 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>缓存统计快照，未绑定缓存时返回全零快照 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="245" column="34"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1ab0e3b98a63ad5e0cad138398c310afda" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -140,13 +247,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>返回false表示中断后续处理</para>
+<simplesect kind="return"><para>返回false表示中断后续处理 </para>
 </simplesect>
-在请求处理前调用，可以检查请求、修改请求或提前返回响应。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="127" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="247" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1acd11a0f59edc9363567ee7e69bf19d86" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -180,15 +287,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-在响应发送前调用，可以修改响应头或正文。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="128" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="248" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1a0b264122ac69358e5a4dfd2626c6225b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -222,15 +329,15 @@
 <parametername>response</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>HTTP响应</para>
+<para>HTTP响应 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-执行实际的过滤逻辑。通常由具体处理器实现， 中间件过滤器可能不实现此方法。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="129" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="129" bodyend="129"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="249" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="249" bodyend="249"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1http_1_1cache__filter_1aa74ab3abd62f7446cd8a1e06f80fe629" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -249,14 +356,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="130" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="130" bodyend="130"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="250" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="250" bodyend="250"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>HTTP缓存过滤器 </para>
     </briefdescription>
     <detaileddescription>
-<para>自动缓存GET请求的响应，处理If-None-Match和If-Modified-Since。 </para>
+<para>自动缓存 GET 请求的响应，处理If-None-Match和If-Modified-Since。 可选绑定 <computeroutput><ref refid="classneforce_1_1http_1_1redis__cache__store" kindref="compound">redis_cache_store</ref></computeroutput> 作为跨实例共享缓存。 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
@@ -282,18 +389,24 @@
         <link refid="classneforce_1_1http_1_1http__filter"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="116" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="116" bodyend="134"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" line="203" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_cache.hpp" bodystart="203" bodyend="251"/>
     <listofallmembers>
       <member refid="classneforce_1_1http_1_1cache__filter_1a376a1c8653c22acae3f557ef11ac17b6" prot="private" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>cache_</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1ae9f36ac807a02c90632b7bb9547d5451" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>cache_filter</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1ae8502c99c62ac7d8be1f830da796da8d" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>cache_filter</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1a996592157a9fa0ae466d9e83786bff5f" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>cache_only_get</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1a30f33203a5f3b9ce479f53585eafa154" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>cache_with_cookies</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1a0b264122ac69358e5a4dfd2626c6225b" prot="public" virt="virtual"><scope>neforce::http::cache_filter</scope><name>do_filter</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1a35c55b2d45d6247fdb601d9d747fcaf4" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>enabled</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1aa74ab3abd62f7446cd8a1e06f80fe629" prot="public" virt="virtual"><scope>neforce::http::cache_filter</scope><name>name</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1acd11a0f59edc9363567ee7e69bf19d86" prot="public" virt="virtual"><scope>neforce::http::cache_filter</scope><name>post_filter</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1ab0e3b98a63ad5e0cad138398c310afda" prot="public" virt="virtual"><scope>neforce::http::cache_filter</scope><name>pre_filter</name></member>
       <member refid="classneforce_1_1http_1_1cache__filter_1adf39ea527284ae85f5172cb227fb1ad7" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>set_cache</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1a48a06bb1d6343438a8d32cc2eecb152e" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>set_shared_cache</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1a44537eb0cf4fc231ccadf9b17ba92008" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>shared_cache</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1a1362930189c748dbbd99dcb0e6320eb8" prot="private" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>shared_cache_</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1ac9087fbedeedee04835b8391e3534160" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>shared_stats</name></member>
+      <member refid="classneforce_1_1http_1_1cache__filter_1a6dabd5c03c12ec4672853ba69d72a74d" prot="public" virt="non-virtual"><scope>neforce::http::cache_filter</scope><name>stats</name></member>
       <member refid="classneforce_1_1http_1_1http__filter_1a157ba2513278a823db4ea1b36be341f0" prot="public" virt="virtual"><scope>neforce::http::cache_filter</scope><name>~http_filter</name></member>
     </listofallmembers>
   </compounddef>

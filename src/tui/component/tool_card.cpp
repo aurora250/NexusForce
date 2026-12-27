@@ -33,9 +33,9 @@ void tool_card::setup() {
     add_child(move(owned));
 }
 
-void tool_card::set_status(const tool_status status, const int64_t elapsed_ms) {
-    if (elapsed_ms >= 0) {
-        opt_.elapsed_ms = elapsed_ms;
+void tool_card::set_status(const tool_status status, const milliseconds elapsed) {
+    if (elapsed.count() >= 0) {
+        opt_.elapsed = elapsed;
     }
     if (opt_.status == status) {
         schedule_render();
@@ -145,16 +145,16 @@ element tool_card::render() {
                                           style::wrap_mode::none));
     }
 
-    if (opt_.elapsed_ms > 0) {
+    if (opt_.elapsed.count() > 0) {
         tui::style elapsed_style = opt_.summary_style;
         if (!elapsed_style.dim.has_value()) {
             elapsed_style.dim = true;
         }
-        const int64_t seconds = opt_.elapsed_ms / 1000;
-        const int64_t tenths = (opt_.elapsed_ms % 1000) / 100;
-        head.push_back(element::rich_text(
-                {text_span{"  " + to_string(seconds) + "." + to_string(tenths) + "s", elapsed_style}}, elapsed_style,
-                style::wrap_mode::none));
+        const milliseconds seconds = opt_.elapsed / 1000;
+        const milliseconds tenths = (opt_.elapsed % 1000) / 100;
+        head.push_back(
+                element::rich_text({text_span{format("  {}.{}s", seconds.count(), tenths.count()), elapsed_style}},
+                                   elapsed_style, style::wrap_mode::none));
     }
 
     if (output_ != nullptr) {
@@ -168,9 +168,9 @@ element tool_card::render() {
         key += opt_.summary;
         key += '\x1f';
         key += to_string(static_cast<int64_t>(opt_.status));
-        if (opt_.elapsed_ms > 0) {
+        if (opt_.elapsed.count() > 0) {
             key += '\x1f';
-            key += to_string(opt_.elapsed_ms);
+            key += to_string(opt_.elapsed.count());
         }
         if (key != header_key_) {
             header_key_ = move(key);
@@ -193,13 +193,13 @@ bool tool_card::on_key(const key_event& e) {
     return false;
 }
 
-void tool_card::on_animation(const int64_t delta) {
+void tool_card::on_animation(const milliseconds delta) {
     if (opt_.status != tool_status::running) {
         return;
     }
-    opt_.elapsed_ms += delta;
+    opt_.elapsed += delta;
     frame_accum_ += delta;
-    constexpr int64_t interval = 90;
+    constexpr milliseconds interval = 90;
     if (frame_accum_ >= interval) {
         frame_accum_ %= interval;
         ++frame_;

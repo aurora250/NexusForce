@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1highlighter" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::tui::highlighter</compoundname>
+    <includes refid="highlight_8hpp" local="no">highlight.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1highlighter_1a9befec616d67cd1005b630411ed5210c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::tui::highlighter::~highlighter</definition>
+        <argsstring>()</argsstring>
+        <name>~highlighter</name>
+        <qualifiedname>neforce::tui::highlighter::~highlighter</qualifiedname>
+        <briefdescription>
+<para>析构高亮器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/highlight.hpp" line="74" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1highlighter_1a864ea5e5875a70de117cb8cfbb661285" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void neforce::tui::highlighter::highlight_line</definition>
+        <argsstring>(string_view line, highlight_state &amp;state, vector&lt; syntax_run &gt; &amp;out) const =0</argsstring>
+        <name>highlight_line</name>
+        <qualifiedname>neforce::tui::highlighter::highlight_line</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>line</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1highlight__state" kindref="compound">highlight_state</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1tui_1_1syntax__run" kindref="compound">syntax_run</ref> &gt; &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>高亮一行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>单行文本（不含换行符） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>跨行词法状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出记号列表，函数入口会清空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>必须按 begin 升序、互不重叠地填充 out；未覆盖的区间视为 plain </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/highlight.hpp" line="83" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>语言高亮器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/highlight.hpp" line="69" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/highlight.hpp" bodystart="69" bodyend="84"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1highlighter_1a864ea5e5875a70de117cb8cfbb661285" prot="public" virt="pure-virtual"><scope>neforce::tui::highlighter</scope><name>highlight_line</name></member>
+      <member refid="classneforce_1_1tui_1_1highlighter_1a9befec616d67cd1005b630411ed5210c" prot="public" virt="virtual"><scope>neforce::tui::highlighter</scope><name>~highlighter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -7,8 +7,6 @@ NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_HTTP__
 
 namespace {
-    uint64_t current_time_ms() { return static_cast<uint64_t>(steady_clock::now().since_epoch().count() / 1'000'000); }
-
     string_view stored_header(const flat_unordered_map<string, string>& headers, const string& name) {
         for (const auto& entry: headers) {
             if (entry.first.compare_ignore_case(name.view()) == 0) {
@@ -98,7 +96,7 @@ namespace {
     }
 
     // Returns the numeric value of a Cache-Control directive, or none when the directive is absent / malformed.
-    optional<int64_t> cache_control_seconds(const string_view cache_control, const string_view directive) {
+    optional<seconds> cache_control(const string_view cache_control, const string_view directive) {
         const string lower = string(cache_control).lowercase();
         size_t pos = 0;
         while (pos <= lower.size()) {
@@ -178,8 +176,8 @@ namespace {
         if (http_header_list_contains(cc, "no-cache")) {
             return true;
         }
-        const auto max_age = cache_control_seconds(cc, "max-age");
-        return max_age.has_value() && max_age.value() == 0;
+        const auto max = cache_control(cc, "max-age");
+        return max.has_value() && max.value().count() == 0;
     }
 
     bool request_no_store(const http_request& request) {
@@ -247,15 +245,15 @@ namespace {
 
     seconds effective_max_age(const http_response& response, const seconds fallback, const bool shared_cache) {
         const string_view cc = response.header(http_key::Cache_Control());
-        const auto private_max_age = cache_control_seconds(cc, "max-age");
+        const auto private_max_age = cache_control(cc, "max-age");
         if (shared_cache) {
-            const auto shared_max_age = cache_control_seconds(cc, "s-maxage");
+            const auto shared_max_age = cache_control(cc, "s-maxage");
             if (shared_max_age.has_value()) {
-                return seconds{shared_max_age.value()};
+                return shared_max_age.value();
             }
         }
         if (private_max_age.has_value()) {
-            return seconds{private_max_age.value()};
+            return private_max_age.value();
         }
         const auto expires = response.header(http_key::Expires());
         if (!expires.empty()) {
@@ -303,7 +301,7 @@ optional<response_cache::cached_response> response_cache::get_locked(const strin
         return none;
     }
 
-    entry.last_access_ms = current_time_ms();
+    entry.last_access = steady_clock::now_milliseconds();
     ++hits_;
 
     return entry.response;
@@ -313,11 +311,11 @@ void response_cache::put_locked(const string& key, cached_response&& cached) {
     if (entries_.size() >= max_entries) {
         evict_lru();
     }
-    entries_[key] = {move(cached), current_time_ms()};
+    entries_[key] = {move(cached), steady_clock::now_milliseconds()};
 }
 
 optional<response_cache::cached_response> response_cache::get(const string& key) {
-    // Exclusive: get() updates last_access_ms (LRU bookkeeping),
+    // Exclusive: get() updates last_access (LRU bookkeeping),
     // so a shared lock here would be a data race with concurrent readers.
     lock<shared_mutex> lk(mutex_);
     return get_locked(key);
@@ -454,12 +452,12 @@ void response_cache::evict_lru() {
         return;
     }
 
-    uint64_t oldest_ms = numeric_traits<uint64_t>::max();
+    milliseconds oldest = numeric_traits<typename milliseconds::rep>::max();
     string oldest_key;
 
     for (const auto& kv: entries_) {
-        if (kv.second.last_access_ms < oldest_ms) {
-            oldest_ms = kv.second.last_access_ms;
+        if (kv.second.last_access < oldest) {
+            oldest = kv.second.last_access;
             oldest_key = kv.first;
         }
     }

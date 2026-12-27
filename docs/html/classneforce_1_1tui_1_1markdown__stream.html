@@ -1,0 +1,386 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::tui::markdown_stream类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1markdown__stream.html','','classneforce_1_1tui_1_1markdown__stream-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::tui::markdown_stream类 参考<div class="ingroups"><a class="el" href="group___t_u_i.html">TUI</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>流式 Markdown 渲染器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="markdown_8hpp_source.html">markdown.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a740342cfa7f247e9b058856c44eee16e" id="r_a740342cfa7f247e9b058856c44eee16e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a740342cfa7f247e9b058856c44eee16e">markdown_stream</a> (<a class="el" href="structneforce_1_1tui_1_1markdown__option.html">markdown_option</a> opt={})</td></tr>
+<tr class="memdesc:a740342cfa7f247e9b058856c44eee16e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:ab85fd648a7b82efb478d3f838807cfeb" id="r_ab85fd648a7b82efb478d3f838807cfeb"><td class="memItemLeft"><a id="ab85fd648a7b82efb478d3f838807cfeb" name="ab85fd648a7b82efb478d3f838807cfeb"></a>
+&#160;</td><td class="memItemRight"><b>~markdown_stream</b> ()</td></tr>
+<tr class="memdesc:ab85fd648a7b82efb478d3f838807cfeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
+<tr class="memitem:a4b7a1f377be1d01d4f73f6cb34846670" id="r_a4b7a1f377be1d01d4f73f6cb34846670"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b7a1f377be1d01d4f73f6cb34846670">append</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> chunk)</td></tr>
+<tr class="memdesc:a4b7a1f377be1d01d4f73f6cb34846670"><td class="mdescLeft">&#160;</td><td class="mdescRight">追加文本  <br /></td></tr>
+<tr class="memitem:aaba6f3a29e6940e379a91fee2288567a" id="r_aaba6f3a29e6940e379a91fee2288567a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaba6f3a29e6940e379a91fee2288567a">set_text</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text)</td></tr>
+<tr class="memdesc:aaba6f3a29e6940e379a91fee2288567a"><td class="mdescLeft">&#160;</td><td class="mdescRight">替换全文  <br /></td></tr>
+<tr class="memitem:a8f807a9563a3acafc127e2a781f603c8" id="r_a8f807a9563a3acafc127e2a781f603c8"><td class="memItemLeft"><a id="a8f807a9563a3acafc127e2a781f603c8" name="a8f807a9563a3acafc127e2a781f603c8"></a>
+void&#160;</td><td class="memItemRight"><b>reset</b> ()</td></tr>
+<tr class="memdesc:a8f807a9563a3acafc127e2a781f603c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置为空 <br /></td></tr>
+<tr class="memitem:a35b52fdfa9c8faf28e46f52a016736d5" id="r_a35b52fdfa9c8faf28e46f52a016736d5"><td class="memItemLeft">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a35b52fdfa9c8faf28e46f52a016736d5">render</a> (int width=0)</td></tr>
+<tr class="memdesc:a35b52fdfa9c8faf28e46f52a016736d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染当前内容  <br /></td></tr>
+<tr class="memitem:a31a67bc934ec5d80a1465be54db51265" id="r_a31a67bc934ec5d80a1465be54db51265"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a31a67bc934ec5d80a1465be54db51265">text</a> () const noexcept</td></tr>
+<tr class="memdesc:a31a67bc934ec5d80a1465be54db51265"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前全文  <br /></td></tr>
+<tr class="memitem:a8a819daa7c32c7f40f0f2c722084689d" id="r_a8a819daa7c32c7f40f0f2c722084689d"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8a819daa7c32c7f40f0f2c722084689d">sealed_bytes</a> () const noexcept</td></tr>
+<tr class="memdesc:a8a819daa7c32c7f40f0f2c722084689d"><td class="mdescLeft">&#160;</td><td class="mdescRight">已封口字节数  <br /></td></tr>
+<tr class="memitem:a475d396072054f27a6116a92a21981ae" id="r_a475d396072054f27a6116a92a21981ae"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a475d396072054f27a6116a92a21981ae">sealed_blocks</a> () const noexcept</td></tr>
+<tr class="memdesc:a475d396072054f27a6116a92a21981ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">已封口块数  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>流式 Markdown 渲染器 </p>
+<p>把"逐块追加"的 Markdown 增量渲染成稳定的元素树。</p>
+<p>已完成的块在围栏代码块之外的最后一个空行处封口，只解析一次； 每帧仅重新解析尾部那个尚未完成的块， 保证未闭合的代码块、表格或列表不会被从中间切断。</p>
+<div class="fragment"><div class="line"><a class="code hl_function" href="#a740342cfa7f247e9b058856c44eee16e">markdown_stream</a> <a class="code hl_class" href="classneforce_1_1stream.html">stream</a>(opt);</div>
+<div class="line"><a class="code hl_class" href="classneforce_1_1stream.html">stream</a>.append(chunk);            <span class="comment">// 每次收到正文片段</span></div>
+<div class="line">view = <a class="code hl_class" href="classneforce_1_1stream.html">stream</a>.render(width);     <span class="comment">// 每帧取一次</span></div>
+<div class="ttc" id="aclassneforce_1_1stream_html"><div class="ttname"><a href="classneforce_1_1stream.html">neforce::stream</a></div><div class="ttdoc">异步流完成契约</div><div class="ttdef"><b>定义</b> <a href="stream_8hpp_source.html#l00041">stream.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1markdown__stream_html_a740342cfa7f247e9b058856c44eee16e"><div class="ttname"><a href="#a740342cfa7f247e9b058856c44eee16e">neforce::tui::markdown_stream::markdown_stream</a></div><div class="ttdeci">markdown_stream(markdown_option opt={})</div><div class="ttdoc">构造函数</div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="markdown_8hpp_source.html">markdown.hpp</a> 第 <a class="el" href="markdown_8hpp_source.html#l00147">147</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a740342cfa7f247e9b058856c44eee16e" name="a740342cfa7f247e9b058856c44eee16e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a740342cfa7f247e9b058856c44eee16e">&#9670;&#160;</a></span>markdown_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::tui::markdown_stream::markdown_stream </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1tui_1_1markdown__option.html">markdown_option</a></td>          <td class="paramname"><span class="paramname"><em>opt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">opt</td><td>渲染配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab85fd648a7b82efb478d3f838807cfeb">~markdown_stream()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a4b7a1f377be1d01d4f73f6cb34846670" name="a4b7a1f377be1d01d4f73f6cb34846670"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b7a1f377be1d01d4f73f6cb34846670">&#9670;&#160;</a></span>append()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::markdown_stream::append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>chunk</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>追加文本 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chunk</td><td>追加的片段 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a35b52fdfa9c8faf28e46f52a016736d5" name="a35b52fdfa9c8faf28e46f52a016736d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35b52fdfa9c8faf28e46f52a016736d5">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1tui_1_1element.html">element</a> &amp; neforce::tui::markdown_stream::render </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>渲染当前内容 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>渲染宽度，非正数表示沿用构造时的宽度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>元素树；未封口部分每帧重新解析 </dd></dl>
+
+</div>
+</div>
+<a id="a475d396072054f27a6116a92a21981ae" name="a475d396072054f27a6116a92a21981ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a475d396072054f27a6116a92a21981ae">&#9670;&#160;</a></span>sealed_blocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::tui::markdown_stream::sealed_blocks </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已封口块数 </p>
+<dl class="section return"><dt>返回</dt><dd>块数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a475d396072054f27a6116a92a21981ae">sealed_blocks()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a475d396072054f27a6116a92a21981ae">sealed_blocks()</a>.</p>
+
+</div>
+</div>
+<a id="a8a819daa7c32c7f40f0f2c722084689d" name="a8a819daa7c32c7f40f0f2c722084689d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a819daa7c32c7f40f0f2c722084689d">&#9670;&#160;</a></span>sealed_bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::tui::markdown_stream::sealed_bytes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已封口字节数 </p>
+<dl class="section return"><dt>返回</dt><dd>字节数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8a819daa7c32c7f40f0f2c722084689d">sealed_bytes()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8a819daa7c32c7f40f0f2c722084689d">sealed_bytes()</a>.</p>
+
+</div>
+</div>
+<a id="aaba6f3a29e6940e379a91fee2288567a" name="aaba6f3a29e6940e379a91fee2288567a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba6f3a29e6940e379a91fee2288567a">&#9670;&#160;</a></span>set_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::tui::markdown_stream::set_text </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>替换全文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>新全文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a31a67bc934ec5d80a1465be54db51265">text()</a>.</p>
+
+</div>
+</div>
+<a id="a31a67bc934ec5d80a1465be54db51265" name="a31a67bc934ec5d80a1465be54db51265"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31a67bc934ec5d80a1465be54db51265">&#9670;&#160;</a></span>text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::tui::markdown_stream::text </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>当前全文 </p>
+<dl class="section return"><dt>返回</dt><dd>文本视图 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aaba6f3a29e6940e379a91fee2288567a">set_text()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="markdown_8hpp_source.html">markdown.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="classneforce_1_1tui_1_1markdown__stream.html">markdown_stream</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

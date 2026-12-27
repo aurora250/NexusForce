@@ -161,7 +161,7 @@ daemon::~daemon() {
     }
 }
 
-bool daemon::daemonize(const string& work_dir) {
+bool daemon::daemonize(const path& work_dir) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ignore = work_dir;
     return true;
@@ -208,7 +208,7 @@ bool daemon::daemonize(const string& work_dir) {
 #endif
 }
 
-bool daemon::write_pid_file(const string& path) {
+bool daemon::write_pid_file(const path& path) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     const wstring wpath = character::to_wstring(path.view());
     const ::HANDLE hFile = ::CreateFileW(wpath.data(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
@@ -273,9 +273,9 @@ void daemon::remove_pid_file() {
 #endif
 }
 
-bool daemon::is_pid_file_locked(const string& path) {
+bool daemon::is_pid_file_locked(const path& pth) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    const wstring wpath = character::to_wstring(path.view());
+    const wstring wpath = character::to_wstring(pth.view());
     const ::HANDLE hFile = ::CreateFileW(wpath.data(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                                          FILE_ATTRIBUTE_NORMAL, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) {
@@ -290,7 +290,7 @@ bool daemon::is_pid_file_locked(const string& path) {
     ::CloseHandle(hFile);
     return locked;
 #else
-    const int fd = ::open(path.data(), O_RDONLY | O_CLOEXEC);
+    const int fd = ::open(pth.data(), O_RDONLY | O_CLOEXEC);
     if (fd < 0) {
         return false;
     }
@@ -409,7 +409,7 @@ void daemon::stop_all_children() {
     for (auto& kv: children_) {
         if (kv.second.running && kv.second.proc != nullptr) {
             kv.second.proc->terminate();
-            const int ec = kv.second.proc->wait(kv.second.config.graceful_timeout_ms);
+            const int ec = kv.second.proc->wait(kv.second.config.graceful_timeout);
             kv.second.exit_code = ec;
             kv.second.running = false;
             kv.second.proc.reset();
@@ -431,7 +431,7 @@ void daemon::check_and_restart_children() {
         string exited_name;
         int exit_code = 0;
         bool should_restart = false;
-        int restart_delay_ms = 0;
+        milliseconds restart_delay = 0;
         child_exit_callback callback;
         {
             lock<mutex> guard(children_mutex_);
@@ -444,10 +444,10 @@ void daemon::check_and_restart_children() {
                 continue;
             }
 
-            if (entry.config.health_check_interval_ms > 0 && entry.proc->is_running()) {
-                const int64_t now = steady_clock::now().since_epoch().to_milli().count();
-                if (now - entry.last_health_check_ms >= entry.config.health_check_interval_ms) {
-                    entry.last_health_check_ms = now;
+            if (entry.config.health_check_interval.count() > 0 && entry.proc->is_running()) {
+                const auto now = steady_clock::now_milliseconds();
+                if (now - entry.last_health_check >= entry.config.health_check_interval) {
+                    entry.last_health_check = now;
                     const bool healthy = entry.proc->is_running();
                     if (!healthy) {
                         entry.running = false;
@@ -465,7 +465,7 @@ void daemon::check_and_restart_children() {
             entry.proc.reset();
             exited_name = entry.config.name;
             exit_code = entry.exit_code;
-            restart_delay_ms = entry.config.restart_delay_ms;
+            restart_delay = entry.config.restart_delay;
             should_restart = entry.config.max_restarts > 0 && entry.restart_count < entry.config.max_restarts;
             callback = on_child_exit_;
         }
@@ -489,7 +489,7 @@ void daemon::check_and_restart_children() {
             }
         }
 
-        this_thread::sleep_for(milliseconds(restart_delay_ms));
+        this_thread::sleep_for(milliseconds(restart_delay));
 
         lock<mutex> guard(children_mutex_);
         const auto it = children_.find(name);
@@ -560,7 +560,7 @@ int daemon::run() {
 
     signal_guard_ = make_unique<signal_guard>();
 
-    if (watchdog_timeout_ms_.load() > 0) {
+    if (watchdog_timeout_.load().count() > 0) {
         watchdog_enabled_ = true;
         watchdog_ping();
         watchdog_thread_ = thread(&daemon::watchdog_loop, this);
@@ -574,7 +574,7 @@ int daemon::run() {
 
     state_ = state::running;
 
-    constexpr uint32_t check_interval_ms = 500;
+    constexpr milliseconds check_interval = 500;
     while (state_ == state::running || state_ == state::reloading) {
         if (state_ == state::reloading) {
             state_ = state::running;
@@ -586,7 +586,7 @@ int daemon::run() {
             }
         }
 
-        const bool should_stop = shutdown_event_.wait(check_interval_ms);
+        const bool should_stop = shutdown_event_.wait(check_interval);
 
         if (should_stop) {
             state_ = state::stopping;
@@ -626,9 +626,9 @@ void daemon::request_reload() {
     reload_event_.set();
 }
 
-void daemon::watchdog_ping() { last_ping_.store(steady_clock::now().since_epoch().to_milli().count()); }
+void daemon::watchdog_ping() { last_ping_.store(steady_clock::now_milliseconds()); }
 
-void daemon::set_watchdog_timeout(const int timeout_ms) { watchdog_timeout_ms_ = timeout_ms; }
+void daemon::set_watchdog_timeout(const milliseconds timeout) { watchdog_timeout_ = timeout; }
 
 void daemon::watchdog_loop() {
     while (watchdog_enabled_) {
@@ -638,15 +638,15 @@ void daemon::watchdog_loop() {
             break;
         }
 
-        const int timeout_ms = watchdog_timeout_ms_.load();
-        if (timeout_ms <= 0) {
+        const milliseconds timeout = watchdog_timeout_.load();
+        if (timeout.count() <= 0) {
             continue;
         }
 
-        const int64_t last = last_ping_.load();
-        const int64_t now = steady_clock::now().since_epoch().to_milli().count();
+        const milliseconds last = last_ping_.load();
+        const milliseconds now = steady_clock::now_milliseconds();
 
-        if (now - last > static_cast<int64_t>(timeout_ms)) {
+        if (now - last > timeout) {
             request_shutdown();
             break;
         }

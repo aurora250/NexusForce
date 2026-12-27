@@ -95,6 +95,14 @@ public:
     bool connect(const ip_address& endpoint, milliseconds timeout, bool was_blocking = true);
 
     /**
+     * @brief 强制重置并关闭 socket
+     *
+     * 关闭时丢弃发送缓冲区中尚未发送的数据，并立即向对端发送 RST 段。
+     * 适用于需要快速释放资源或主动中止连接的场景。
+     */
+    void reset_close() noexcept;
+
+    /**
      * @brief 发送数据
      * @param data 要发送的数据
      * @param flags 发送标志

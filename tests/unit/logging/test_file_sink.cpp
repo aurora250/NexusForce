@@ -228,7 +228,10 @@ TEST_F(FileSinkTest, AutoFlushWritesAfterInterval) {
     file_sink sink(filename, 10_MB, false);
     sink.set_formatter(make_unique<log_formatter>("{message}"));
     sink.set_flush_interval(20);
-    this_thread::sleep_for(30_ms);
+    for (int attempt = 0; attempt < 200 && !sink.should_auto_flush(); ++attempt) {
+        this_thread::sleep_for(milliseconds(5));
+    }
+    ASSERT_TRUE(sink.should_auto_flush());
     sink.log(make_event("auto flush entry"));
     file in;
     ASSERT_TRUE(in.open(filename));

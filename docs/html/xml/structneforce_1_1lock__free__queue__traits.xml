@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1lock__free__queue__traits" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::lock_free_queue_traits</compoundname>
+    <includes refid="lock__free__queue_8hpp" local="no">lock_free_queue.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" prot="public" static="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>using neforce::lock_free_queue_traits::size_t = _NEFORCE size_t</definition>
+        <argsstring></argsstring>
+        <name>size_t</name>
+        <qualifiedname>neforce::lock_free_queue_traits::size_t</qualifiedname>
+        <briefdescription>
+<para>通用尺寸类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="180" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1lock__free__queue__traits_1a9b3d66b2a5d79ccd0a4c68f399b95d0d" prot="public" static="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>using neforce::lock_free_queue_traits::index_t = _NEFORCE size_t</definition>
+        <argsstring></argsstring>
+        <name>index_t</name>
+        <qualifiedname>neforce::lock_free_queue_traits::index_t</qualifiedname>
+        <briefdescription>
+<para>入队/出队索引类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="183" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="183" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1a9a5d95e73f2f24217ccbb666fbf2cbbe" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::BLOCK_SIZE</definition>
+        <argsstring></argsstring>
+        <name>BLOCK_SIZE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::BLOCK_SIZE</qualifiedname>
+        <briefdescription>
+<para>每个 block 存储的元素数量，必须为 2 的幂 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="186" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1a4ad83a06f24f500a169ded2e77dfb48e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</definition>
+        <argsstring></argsstring>
+        <name>EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</name>
+        <qualifiedname>neforce::lock_free_queue_traits::EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</qualifiedname>
+        <briefdescription>
+<para>显式生产者 block 空状态由逐元素标志切换为计数器的阈值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="189" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1af7f2033e1893666ae272c2bc32c84109" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::EXPLICIT_INITIAL_INDEX_SIZE</definition>
+        <argsstring></argsstring>
+        <name>EXPLICIT_INITIAL_INDEX_SIZE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::EXPLICIT_INITIAL_INDEX_SIZE</qualifiedname>
+        <briefdescription>
+<para>单个显式生产者预期持有的满 block 数量，必须为 2 的幂 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="192" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="192" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1ad34548908c39c71831bcd8d25c90e7b5" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::IMPLICIT_INITIAL_INDEX_SIZE</definition>
+        <argsstring></argsstring>
+        <name>IMPLICIT_INITIAL_INDEX_SIZE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::IMPLICIT_INITIAL_INDEX_SIZE</qualifiedname>
+        <briefdescription>
+<para>单个隐式生产者预期持有的满 block 数量，必须为 2 的幂 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="195" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="195" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1a80928e764e5fce068d762f38e2b70b41" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</definition>
+        <argsstring></argsstring>
+        <name>INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</qualifiedname>
+        <briefdescription>
+<para>线程 ID 到隐式生产者的哈希表初始大小，必须为 2 的幂 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="198" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1afd751a4e98fe4019fef2d44b2f37e280" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>_NEFORCE uint32_t neforce::lock_free_queue_traits::EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</definition>
+        <argsstring></argsstring>
+        <name>EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</qualifiedname>
+        <briefdescription>
+<para>显式消费者在触发全体消费者轮转前最多消费的元素数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="201" column="40" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1ae1819d837e8670c54e97e861f0000868" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+        <definition>_NEFORCE size_t neforce::lock_free_queue_traits::MAX_SUBQUEUE_SIZE</definition>
+        <argsstring></argsstring>
+        <name>MAX_SUBQUEUE_SIZE</name>
+        <qualifiedname>neforce::lock_free_queue_traits::MAX_SUBQUEUE_SIZE</qualifiedname>
+        <briefdescription>
+<para>单个子队列的最大元素数（含），超出则入队失败，按块大小向上取整 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="204" column="38" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1a1a4007eee2a5fd09d087da8ef92c04de" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int neforce::lock_free_queue_traits::MAX_SEMA_SPINS</definition>
+        <argsstring></argsstring>
+        <name>MAX_SEMA_SPINS</name>
+        <qualifiedname>neforce::lock_free_queue_traits::MAX_SEMA_SPINS</qualifiedname>
+        <briefdescription>
+<para>等待信号量时自旋的次数（保留字段，供阻塞变体使用） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="207" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1lock__free__queue__traits_1ad2a361232454963ada6bc807dfd39931" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::lock_free_queue_traits::RECYCLE_ALLOCATED_BLOCKS</definition>
+        <argsstring></argsstring>
+        <name>RECYCLE_ALLOCATED_BLOCKS</name>
+        <qualifiedname>neforce::lock_free_queue_traits::RECYCLE_ALLOCATED_BLOCKS</qualifiedname>
+        <briefdescription>
+<para>是否将动态分配的 block 回收进内部 free list </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="210" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="210" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue__traits_1a8db231e48dc9ccef7118a81b3ce2c680" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>static void * neforce::lock_free_queue_traits::malloc</definition>
+        <argsstring>(_NEFORCE size_t size)</argsstring>
+        <name>malloc</name>
+        <qualifiedname>neforce::lock_free_queue_traits::malloc</qualifiedname>
+        <param>
+          <type>_NEFORCE <ref refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" kindref="member">size_t</ref></type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>自定义内存分配函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>分配的内存指针，失败返回 nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="217" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="217" bodyend="220"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1lock__free__queue__traits_1a33cd4b5804a700082c0107d49fa5ae56" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::lock_free_queue_traits::free</definition>
+        <argsstring>(void *ptr)</argsstring>
+        <name>free</name>
+        <qualifiedname>neforce::lock_free_queue_traits::free</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+<para>自定义内存释放函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ptr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要释放的内存指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="226" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="226" bodyend="226"/>
+        <references refid="structneforce_1_1lock__free__queue__traits_1a33cd4b5804a700082c0107d49fa5ae56" compoundref="lock__free__queue_8hpp" startline="226" endline="226">free</references>
+        <referencedby refid="structneforce_1_1lock__free__queue__traits_1a33cd4b5804a700082c0107d49fa5ae56" compoundref="lock__free__queue_8hpp" startline="226" endline="226">free</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>无锁队列特征配置 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>通过继承本结构体并覆写所需字段，可定制队列的块大小、 索引容量、子队列大小上限与内存分配函数等。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" line="178" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/lock_free_queue.hpp" bodystart="178" bodyend="227"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a9a5d95e73f2f24217ccbb666fbf2cbbe" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>BLOCK_SIZE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a4ad83a06f24f500a169ded2e77dfb48e" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>EXPLICIT_BLOCK_EMPTY_COUNTER_THRESHOLD</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1afd751a4e98fe4019fef2d44b2f37e280" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>EXPLICIT_CONSUMER_CONSUMPTION_QUOTA_BEFORE_ROTATE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1af7f2033e1893666ae272c2bc32c84109" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>EXPLICIT_INITIAL_INDEX_SIZE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a33cd4b5804a700082c0107d49fa5ae56" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>free</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1ad34548908c39c71831bcd8d25c90e7b5" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>IMPLICIT_INITIAL_INDEX_SIZE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a9b3d66b2a5d79ccd0a4c68f399b95d0d" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>index_t</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a80928e764e5fce068d762f38e2b70b41" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>INITIAL_IMPLICIT_PRODUCER_HASH_SIZE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a8db231e48dc9ccef7118a81b3ce2c680" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>malloc</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1a1a4007eee2a5fd09d087da8ef92c04de" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>MAX_SEMA_SPINS</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1ae1819d837e8670c54e97e861f0000868" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>MAX_SUBQUEUE_SIZE</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1ad2a361232454963ada6bc807dfd39931" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>RECYCLE_ALLOCATED_BLOCKS</name></member>
+      <member refid="structneforce_1_1lock__free__queue__traits_1ae7b48cbf8c59f7acede133ce1a70765b" prot="public" virt="non-virtual"><scope>neforce::lock_free_queue_traits</scope><name>size_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

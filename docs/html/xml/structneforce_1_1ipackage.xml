@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ipackage" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ipackage</compoundname>
     <basecompoundref refid="structneforce_1_1icommon" prot="public" virt="non-virtual">neforce::icommon&lt; T &gt;</basecompoundref>
@@ -43,7 +43,6 @@
         <argsstring></argsstring>
         <name>value_</name>
         <qualifiedname>neforce::ipackage::value_</qualifiedname>
-        <initializer>{static_cast&lt;<ref refid="structneforce_1_1ipackage_1a64cac633509e5457c20755adbd43013a" kindref="member">package_type</ref>&gt;(0)}</initializer>
         <briefdescription>
 <para>存储的数值 </para>
         </briefdescription>
@@ -53,6 +52,7 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" line="53" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" bodystart="53" bodyend="53"/>
         <referencedby refid="structneforce_1_1icharacter_1ab9630667271c82631614fe66b5e90979" compoundref="icharacter_8hpp" startline="54" endline="56">neforce::icharacter&lt; character, char &gt;::operator bool</referencedby>
+        <referencedby refid="structneforce_1_1ipackage_1a4c30e02fc8ab3f74997f2377a0d3e366" compoundref="ipackage_8hpp" startline="174" endline="180">neforce::ipackage&lt; integer8, int8_t &gt;::operator/=</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -244,10 +244,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" line="92" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" bodystart="92" bodyend="92"/>
+        <referencedby refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" compoundref="thread__pool_8hpp" startline="333" endline="338">neforce::task_info::exec_time</referencedby>
         <referencedby refid="structneforce_1_1icharacter_1aba08ea52fe3156f94ff74a719325f5d7" compoundref="icharacter_8hpp" startline="47" endline="48">neforce::icharacter&lt; character, char &gt;::icharacter</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ipackage_1ac278cde2c6bdf631880a1752d27d1b33" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::ipackage&lt; T, PackageT &gt;::to_int64</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_int64</name>
@@ -265,7 +266,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" line="98" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" bodystart="98" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ipackage_1acde7b1c934c36bd7a20bb9fd73139de2" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::ipackage&lt; T, PackageT &gt;::to_hash</definition>
         <argsstring>() const noexcept</argsstring>
         <name>to_hash</name>
@@ -795,7 +796,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="structneforce_1_1ipackage_1a0fa5edb34662651e7f6e85a68c982dfd" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>static constexpr size_t neforce::ipackage&lt; T, PackageT &gt;::bytes</definition>
         <argsstring>() noexcept</argsstring>
         <name>bytes</name>
@@ -813,7 +814,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" line="104" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/interface/ipackage.hpp" bodystart="104" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ipackage_1ae72a50582400c9bed28da1d7b2f37c7e" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>static constexpr size_t neforce::ipackage&lt; T, PackageT &gt;::bits</definition>
         <argsstring>() noexcept</argsstring>
         <name>bits</name>

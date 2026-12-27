@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: hazard_ptr.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('hazard__ptr_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,12 +113,12 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">hazard_ptr.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="hazard__ptr_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_HAZARD_PTR_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_HAZARD_PTR_HPP__</span></div>
+<a href="hazard__ptr_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_MEMORY_HAZARD_PTR_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_MEMORY_HAZARD_PTR_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="sort_8hpp.html">NeForce/core/algorithm/sort.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/async/atomic.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/atomic/atomic.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="deleter_8hpp.html">NeForce/core/utility/deleter.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_NAMESPACE__</div>
@@ -124,14 +145,14 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
 <div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1hazard__pointer__record.html#ace7fade2f615219dc5bea4d4a8a9840c">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#ace7fade2f615219dc5bea4d4a8a9840c">release</a>() {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.store(<span class="keyword">nullptr</span>, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">store</a>(<span class="keyword">nullptr</span>, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a41bec2b176b23d0af55dd08369f845b6">active</a>.store(<span class="keyword">false</span>, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>);</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
 </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1hazard__pointer__record.html#af727ccc2eeef7314197224f7eaf0dab0">   68</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#af727ccc2eeef7314197224f7eaf0dab0">protect</a>(<span class="keywordtype">void</span>* ptr) { <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.store(ptr, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>); }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1hazard__pointer__record.html#af727ccc2eeef7314197224f7eaf0dab0">   68</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#af727ccc2eeef7314197224f7eaf0dab0">protect</a>(<span class="keywordtype">void</span>* ptr) { <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">store</a>(ptr, <a class="code hl_variable" href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">memory_order_release</a>); }</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1hazard__pointer__record.html#af748b4af975362f743f27d5510b189aa">   74</a></span>    NEFORCE_NODISCARD <span class="keywordtype">void</span>* <a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#af748b4af975362f743f27d5510b189aa">get_protected</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1hazard__pointer__record.html#af748b4af975362f743f27d5510b189aa">   74</a></span>    NEFORCE_NODISCARD <span class="keywordtype">void</span>* <a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#af748b4af975362f743f27d5510b189aa">get_protected</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a706fcc1ddeda7388318e39c40606bbc4">hazard_ptr</a>.<a class="code hl_function" href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">load</a>(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>); }</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
 </div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
@@ -211,8 +232,8 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="foldopen" id="foldopen00182" data-start="{" data-end="}">
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="structneforce_1_1retire__list.html#af68c493338764a3b4aac2754bdf41d90">  182</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structneforce_1_1retire__list.html#af68c493338764a3b4aac2754bdf41d90">clear</a>() {</div>
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="keywordflow">while</span> (<a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a> != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a>-&gt;next;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a>-&gt;destroy();</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a>-&gt;<a class="code hl_variable" href="classneforce_1_1hazard__pointer__obj__base.html#a508bd9833008bae25e0bd9534d50ada0">next</a>;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a>-&gt;<a class="code hl_function" href="classneforce_1_1hazard__pointer__obj__base.html#a0fa987d8875f7edfe8773e3b44c4f08b">destroy</a>();</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keyword">delete</span> <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a>;</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            <a class="code hl_variable" href="structneforce_1_1retire__list.html#a1682ac06baf2bf2469ed4b4b87d0239a">head</a> = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        }</div>
@@ -236,16 +257,16 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;void*&gt;</a> get_hazard_pointers() {</div>
 <div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;void*&gt;</a> hazards;</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* current = head_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = head_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keywordflow">while</span> (current != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            <span class="keywordflow">if</span> (current-&gt;<a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a41bec2b176b23d0af55dd08369f845b6">active</a>.<a class="code hl_function" href="structneforce_1_1atomic_3_01bool_01_4.html#a2de95000bf32f847cd4fd0be4c180ab6">load</a>(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>)) {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                <span class="keywordtype">void</span>* ptr = current-&gt;<a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#af748b4af975362f743f27d5510b189aa">get_protected</a>();</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keywordflow">while</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;active.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>)) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                <span class="keywordtype">void</span>* ptr = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;get_protected();</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>                <span class="keywordflow">if</span> (ptr != <span class="keyword">nullptr</span>) {</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                    hazards.<a class="code hl_function" href="classneforce_1_1vector.html#aaaf6ef9757003f129c44904ff01cf261">push_back</a>(ptr);</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                }</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            }</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            current = current-&gt;<a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a67d8f78878d982c3fee7bb6b5d8caa39">next</a>.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        }</div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">return</span> hazards;</div>
@@ -256,7 +277,7 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        _NEFORCE <a class="code hl_function" href="group___sort_algorithms.html#ga42f1e7fa192a7c284b6842bb47c5b264">sort</a>(hazards.begin(), hazards.end(), <a class="code hl_struct" href="structneforce_1_1less.html">less&lt;void*&gt;</a>());</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        <span class="keyword">auto</span>&amp; thread_list = get_thread_retire_list();</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <a class="code hl_class" href="classneforce_1_1hazard__pointer__obj__base.html">hazard_pointer_obj_base</a>* current = thread_list.head;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <a class="code hl_class" href="classneforce_1_1hazard__pointer__obj__base.html">hazard_pointer_obj_base</a>* <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = thread_list.head;</div>
 <div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        thread_list.head = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        thread_list.count = 0;</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
@@ -264,19 +285,19 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordtype">size_t</span> keep_count = 0;</div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <a class="code hl_class" href="classneforce_1_1hazard__pointer__obj__base.html">hazard_pointer_obj_base</a>* destroy_head = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">while</span> (current != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = current-&gt;<a class="code hl_variable" href="classneforce_1_1hazard__pointer__obj__base.html#a508bd9833008bae25e0bd9534d50ada0">next</a>;</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            <span class="keywordtype">void</span>* inner_ptr = current-&gt;<a class="code hl_function" href="classneforce_1_1hazard__pointer__obj__base.html#a46e6a275198a6cbb921c33ab66db8623">get_ptr</a>();</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">while</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            <span class="keywordtype">void</span>* inner_ptr = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;get_ptr();</div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            <span class="keywordflow">if</span> (_NEFORCE <a class="code hl_function" href="group___bound_algorithms.html#gac9f4d7db36e212d9cad25083bc1ce2c8">binary_search</a>(hazards.begin(), hazards.end(), inner_ptr, <a class="code hl_struct" href="structneforce_1_1less.html">less&lt;void*&gt;</a>())) {</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>                current-&gt;<a class="code hl_variable" href="classneforce_1_1hazard__pointer__obj__base.html#a508bd9833008bae25e0bd9534d50ada0">next</a> = keep_head;</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                keep_head = current;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>                <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next = keep_head;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                keep_head = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>;</div>
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                ++keep_count;</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>                current-&gt;<a class="code hl_variable" href="classneforce_1_1hazard__pointer__obj__base.html#a508bd9833008bae25e0bd9534d50ada0">next</a> = destroy_head;</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                destroy_head = current;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>                <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next = destroy_head;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                destroy_head = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>;</div>
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            }</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            current = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>            <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        }</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keywordflow">while</span> (destroy_head != <span class="keyword">nullptr</span>) {</div>
@@ -295,11 +316,11 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
 <div class="foldopen" id="foldopen00284" data-start="{" data-end="}">
 <div class="line"><a id="l00284" name="l00284"></a><span class="lineno"><a class="line" href="classneforce_1_1hazard__pointer__domain.html#a33a99f3683d91a609b098c69d03d43d8">  284</a></span>    <a class="code hl_function" href="classneforce_1_1hazard__pointer__domain.html#a33a99f3683d91a609b098c69d03d43d8">~hazard_pointer_domain</a>() {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* current = head_.load();</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">while</span> (current != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = current-&gt;<a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a67d8f78878d982c3fee7bb6b5d8caa39">next</a>.load();</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            <span class="keyword">delete</span> current;</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            current = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = head_.load();</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        <span class="keywordflow">while</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>            <span class="keyword">auto</span>* <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a> = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next.load();</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            <span class="keyword">delete</span> <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = <a class="code hl_function" href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">next</a>;</div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    }</div>
 </div>
@@ -309,12 +330,12 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span></div>
 <div class="foldopen" id="foldopen00302" data-start="{" data-end="}">
 <div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="classneforce_1_1hazard__pointer__domain.html#ae6bded5a5c5d730616a2f0048da781c2">  302</a></span>    <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* <a class="code hl_function" href="classneforce_1_1hazard__pointer__domain.html#ae6bded5a5c5d730616a2f0048da781c2">acquire_record</a>() {</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* current = head_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">while</span> (current != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            <span class="keywordflow">if</span> (current-&gt;<a class="code hl_function" href="structneforce_1_1hazard__pointer__record.html#a295354daab00a8a8e5cf211a6aecba9c">try_acquire</a>()) {</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>                <span class="keywordflow">return</span> current;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>* <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = head_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">while</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;try_acquire()) {</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>                <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>;</div>
 <div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            }</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            current = current-&gt;<a class="code hl_variable" href="structneforce_1_1hazard__pointer__record.html#a67d8f78878d982c3fee7bb6b5d8caa39">next</a>.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a> = <a class="code hl_enumvalue" href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">current</a>-&gt;next.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>);</div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        }</div>
 <div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
 <div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        <span class="keyword">auto</span>* new_record = <span class="keyword">new</span> <a class="code hl_struct" href="structneforce_1_1hazard__pointer__record.html">hazard_pointer_record</a>();</div>
@@ -516,7 +537,7 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span> <span class="comment">// AsyncComponents</span></div>
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span> </div>
 <div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_HAZARD_PTR_HPP__</span></div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_MEMORY_HAZARD_PTR_HPP__</span></div>
 <div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
 <div class="ttc" id="aclassneforce_1_1hazard__pointer__domain_html"><div class="ttname"><a href="classneforce_1_1hazard__pointer__domain.html">neforce::hazard_pointer_domain</a></div><div class="ttdoc">险象指针域</div><div class="ttdef"><b>定义</b> <a href="#l00199">hazard_ptr.hpp:199</a></div></div>
 <div class="ttc" id="aclassneforce_1_1hazard__pointer__domain_html_a06c913f230e5f0c404132bad32ab52df"><div class="ttname"><a href="classneforce_1_1hazard__pointer__domain.html#a06c913f230e5f0c404132bad32ab52df">neforce::hazard_pointer_domain::reclaim</a></div><div class="ttdeci">void reclaim()</div><div class="ttdoc">手动触发回收</div><div class="ttdef"><b>定义</b> <a href="#l00348">hazard_ptr.hpp:348</a></div></div>
@@ -545,24 +566,25 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1hazard__pointer_html_a657c9a1da59e96544336363f71989187"><div class="ttname"><a href="classneforce_1_1hazard__pointer.html#a657c9a1da59e96544336363f71989187">neforce::hazard_pointer::try_protect</a></div><div class="ttdeci">bool try_protect(T *&amp;ptr, const atomic&lt; T * &gt; &amp;src)</div><div class="ttdoc">尝试保护一个原子指针</div><div class="ttdef"><b>定义</b> <a href="#l00458">hazard_ptr.hpp:458</a></div></div>
 <div class="ttc" id="aclassneforce_1_1hazard__pointer_html_a746419000b193b6ff981ff5ad826a4e8"><div class="ttname"><a href="classneforce_1_1hazard__pointer.html#a746419000b193b6ff981ff5ad826a4e8">neforce::hazard_pointer::~hazard_pointer</a></div><div class="ttdeci">~hazard_pointer()</div><div class="ttdoc">析构函数</div><div class="ttdef"><b>定义</b> <a href="#l00391">hazard_ptr.hpp:391</a></div></div>
 <div class="ttc" id="aclassneforce_1_1hazard__pointer_html_a79277d67406eefe8710415fcc51dd6c9"><div class="ttname"><a href="classneforce_1_1hazard__pointer.html#a79277d67406eefe8710415fcc51dd6c9">neforce::hazard_pointer::swap</a></div><div class="ttdeci">void swap(hazard_pointer &amp;other) noexcept</div><div class="ttdoc">交换两个险象指针</div><div class="ttdef"><b>定义</b> <a href="#l00490">hazard_ptr.hpp:490</a></div></div>
-<div class="ttc" id="aclassneforce_1_1list_html"><div class="ttname"><a href="classneforce_1_1list.html">neforce::list</a></div><div class="ttdoc">双向链表容器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00185">list.hpp:185</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html_aaaf6ef9757003f129c44904ff01cf261"><div class="ttname"><a href="classneforce_1_1vector.html#aaaf6ef9757003f129c44904ff01cf261">neforce::vector::push_back</a></div><div class="ttdeci">constexpr void push_back(const T &amp;value)</div><div class="ttdoc">在末尾拷贝插入元素</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00887">vector.hpp:887</a></div></div>
+<div class="ttc" id="aclassneforce_1_1list_html"><div class="ttname"><a href="classneforce_1_1list.html">neforce::list</a></div><div class="ttdoc">双向链表容器</div><div class="ttdef"><b>定义</b> <a href="list_8hpp_source.html#l00186">list.hpp:186</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html_aaaf6ef9757003f129c44904ff01cf261"><div class="ttname"><a href="classneforce_1_1vector.html#aaaf6ef9757003f129c44904ff01cf261">neforce::vector::push_back</a></div><div class="ttdeci">constexpr void push_back(const T &amp;value)</div><div class="ttdoc">在末尾拷贝插入元素</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01168">vector.hpp:1168</a></div></div>
 <div class="ttc" id="adeleter_8hpp_html"><div class="ttname"><a href="deleter_8hpp.html">deleter.hpp</a></div><div class="ttdoc">智能指针删除器</div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_ga57a2cf85645286e20c82caae70cd13dc"><div class="ttname"><a href="group___args_forward_functions.html#ga57a2cf85645286e20c82caae70cd13dc">neforce::addressof</a></div><div class="ttdeci">constexpr T * addressof(T &amp;x) noexcept</div><div class="ttdoc">获取对象的地址</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03084">type_traits.hpp:3084</a></div></div>
 <div class="ttc" id="agroup___bound_algorithms_html_gac9f4d7db36e212d9cad25083bc1ce2c8"><div class="ttname"><a href="group___bound_algorithms.html#gac9f4d7db36e212d9cad25083bc1ce2c8">neforce::binary_search</a></div><div class="ttdeci">constexpr bool binary_search(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">在有序范围内进行二分查找</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00144">search.hpp:144</a></div></div>
 <div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___file_html_gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000"><div class="ttname"><a href="group___file.html#gga59bf04aad37b76dacb9f25a18f666b35a43b5c9175984c071f30b873fdce0a000">neforce::file_pointer::current</a></div><div class="ttdeci">@ current</div><div class="ttdoc">从当前位置开始</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00190">file_constants.hpp:190</a></div></div>
 <div class="ttc" id="agroup___hazard_pointer_html_ga757d2e15cc17d64bd720dd099b9ac814"><div class="ttname"><a href="group___hazard_pointer.html#ga757d2e15cc17d64bd720dd099b9ac814">neforce::make_hazard_pointer</a></div><div class="ttdeci">hazard_pointer make_hazard_pointer(hazard_pointer_domain &amp;domain=hazard_pointer_domain::default_domain())</div><div class="ttdoc">创建险象指针的辅助函数</div><div class="ttdef"><b>定义</b> <a href="#l00507">hazard_ptr.hpp:507</a></div></div>
 <div class="ttc" id="agroup___iterator_operation_html_gaec610c752e80ab2196ab3377eb84e06b"><div class="ttname"><a href="group___iterator_operation.html#gaec610c752e80ab2196ab3377eb84e06b">neforce::next</a></div><div class="ttdeci">constexpr Iterator next(Iterator iter, iter_difference_t&lt; Iterator &gt; n=1)</div><div class="ttdoc">获取迭代器的后一个位置</div><div class="ttdef"><b>定义</b> <a href="iterator_8hpp_source.html#l00157">iterator.hpp:157</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_ga0ecbdbbd5ddbe9eda2820b9cea4826fc"><div class="ttname"><a href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">neforce::memory_order_release</a></div><div class="ttdeci">constexpr auto memory_order_release</div><div class="ttdoc">释放内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00179">memory_order.hpp:179</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_ga6367df7d3e137e9b30e17740435d1816"><div class="ttname"><a href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">neforce::memory_order_acquire</a></div><div class="ttdeci">constexpr auto memory_order_acquire</div><div class="ttdoc">获取内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00177">memory_order.hpp:177</a></div></div>
-<div class="ttc" id="agroup___memory_order_html_gaf2fa121cd3849278f261b2c04fdf90a8"><div class="ttname"><a href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">neforce::memory_order_relaxed</a></div><div class="ttdeci">constexpr auto memory_order_relaxed</div><div class="ttdoc">宽松内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00173">memory_order.hpp:173</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
-<div class="ttc" id="agroup___sort_algorithms_html_ga42f1e7fa192a7c284b6842bb47c5b264"><div class="ttname"><a href="group___sort_algorithms.html#ga42f1e7fa192a7c284b6842bb47c5b264">neforce::sort</a></div><div class="ttdeci">void sort(Iterator first, Iterator last, Compare comp)</div><div class="ttdoc">标准排序</div><div class="ttdef"><b>定义</b> <a href="sort_8hpp_source.html#l00789">sort.hpp:789</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga0ecbdbbd5ddbe9eda2820b9cea4826fc"><div class="ttname"><a href="group___memory_order.html#ga0ecbdbbd5ddbe9eda2820b9cea4826fc">neforce::memory_order_release</a></div><div class="ttdeci">constexpr auto memory_order_release</div><div class="ttdoc">释放内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00178">memory_order.hpp:178</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga6367df7d3e137e9b30e17740435d1816"><div class="ttname"><a href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">neforce::memory_order_acquire</a></div><div class="ttdeci">constexpr auto memory_order_acquire</div><div class="ttdoc">获取内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00176">memory_order.hpp:176</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_gaf2fa121cd3849278f261b2c04fdf90a8"><div class="ttname"><a href="group___memory_order.html#gaf2fa121cd3849278f261b2c04fdf90a8">neforce::memory_order_relaxed</a></div><div class="ttdeci">constexpr auto memory_order_relaxed</div><div class="ttdoc">宽松内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00172">memory_order.hpp:172</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___sort_algorithms_html_ga42f1e7fa192a7c284b6842bb47c5b264"><div class="ttname"><a href="group___sort_algorithms.html#ga42f1e7fa192a7c284b6842bb47c5b264">neforce::sort</a></div><div class="ttdeci">void sort(Iterator first, Iterator last, Compare comp)</div><div class="ttdoc">标准排序</div><div class="ttdef"><b>定义</b> <a href="sort_8hpp_source.html#l00790">sort.hpp:790</a></div></div>
 <div class="ttc" id="asort_8hpp_html"><div class="ttname"><a href="sort_8hpp.html">sort.hpp</a></div><div class="ttdoc">排序算法</div></div>
-<div class="ttc" id="astructneforce_1_1atomic_3_01bool_01_4_html_a2de95000bf32f847cd4fd0be4c180ab6"><div class="ttname"><a href="structneforce_1_1atomic_3_01bool_01_4.html#a2de95000bf32f847cd4fd0be4c180ab6">neforce::atomic&lt; bool &gt;::load</a></div><div class="ttdeci">bool load(const memory_order mo=memory_order_seq_cst) const noexcept</div><div class="ttdoc">原子加载操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00365">atomic.hpp:365</a></div></div>
 <div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
-<div class="ttc" id="astructneforce_1_1atomic_html_a42ff4a30975e48ba29fbef4889101ce0"><div class="ttname"><a href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">neforce::atomic::load</a></div><div class="ttdeci">T load(const memory_order mo=memory_order_seq_cst) const noexcept</div><div class="ttdoc">原子加载操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00131">atomic.hpp:131</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_a42ff4a30975e48ba29fbef4889101ce0"><div class="ttname"><a href="structneforce_1_1atomic.html#a42ff4a30975e48ba29fbef4889101ce0">neforce::atomic::load</a></div><div class="ttdeci">T load(const memory_order mo=memory_order_seq_cst) const noexcept</div><div class="ttdoc">原子加载操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00124">atomic.hpp:124</a></div></div>
+<div class="ttc" id="astructneforce_1_1atomic_html_aebadcc5a77c578cc5428a713118d52ec"><div class="ttname"><a href="structneforce_1_1atomic.html#aebadcc5a77c578cc5428a713118d52ec">neforce::atomic::store</a></div><div class="ttdeci">void store(T value, const memory_order mo=memory_order_seq_cst) noexcept</div><div class="ttdoc">原子存储操作</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00108">atomic.hpp:108</a></div></div>
 <div class="ttc" id="astructneforce_1_1hazard__pointer__record_html"><div class="ttname"><a href="structneforce_1_1hazard__pointer__record.html">neforce::hazard_pointer_record</a></div><div class="ttdoc">险象指针记录</div><div class="ttdef"><b>定义</b> <a href="#l00040">hazard_ptr.hpp:40</a></div></div>
 <div class="ttc" id="astructneforce_1_1hazard__pointer__record_html_a295354daab00a8a8e5cf211a6aecba9c"><div class="ttname"><a href="structneforce_1_1hazard__pointer__record.html#a295354daab00a8a8e5cf211a6aecba9c">neforce::hazard_pointer_record::try_acquire</a></div><div class="ttdeci">bool try_acquire()</div><div class="ttdoc">尝试获取记录的所有权</div><div class="ttdef"><b>定义</b> <a href="#l00051">hazard_ptr.hpp:51</a></div></div>
 <div class="ttc" id="astructneforce_1_1hazard__pointer__record_html_a41bec2b176b23d0af55dd08369f845b6"><div class="ttname"><a href="structneforce_1_1hazard__pointer__record.html#a41bec2b176b23d0af55dd08369f845b6">neforce::hazard_pointer_record::active</a></div><div class="ttdeci">atomic&lt; bool &gt; active</div><div class="ttdoc">记录是否活跃</div><div class="ttdef"><b>定义</b> <a href="#l00043">hazard_ptr.hpp:43</a></div></div>
@@ -586,8 +608,8 @@ $(function(){initNavTree('hazard__ptr_8hpp_source.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="hazard__ptr_8hpp.html">hazard_ptr.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><a href="hazard__ptr_8hpp.html">hazard_ptr.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

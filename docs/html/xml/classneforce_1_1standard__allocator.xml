@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1standard__allocator" kind="class" language="C++" prot="public">
     <compoundname>neforce::standard_allocator</compoundname>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; neforce::standard_allocator, size_t &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator&lt; T &gt;, neforce::shared_ptr&lt; traces_map &gt; &gt;</derivedcompoundref>
     <includes refid="standard__allocator_8hpp" local="no">standard_allocator.hpp</includes>
     <innerclass refid="structneforce_1_1standard__allocator_1_1rebind" prot="public">neforce::standard_allocator::rebind</innerclass>
     <templateparamlist>
@@ -24,7 +25,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="309" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="309" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="304" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="304" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" prot="public" static="no">
         <type>T *</type>
@@ -39,7 +40,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="310" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="310" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="305" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="305" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1standard__allocator_1a4c5e741b8da3b4962053213ade69cf49" prot="public" static="no">
         <type>inner::alloc_size_t</type>
@@ -54,26 +55,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="311" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="311" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="306" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="306" bodyend="-1"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1standard__allocator_1aad33b7c33f2758d3cf4aef3e36e6590c" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type>inner::alloc_size_t</type>
-        <definition>inner::alloc_size_t neforce::standard_allocator&lt; T &gt;::align_size</definition>
+      <memberdef kind="typedef" id="classneforce_1_1standard__allocator_1a3e41258fe82af2c471ca2bed1564c138" prot="public" static="no">
+        <type><ref refid="group___type_traits_utilities_1gae47fc6ae1d8cb18a3fcaadec249cb299" kindref="member">true_type</ref></type>
+        <definition>using neforce::standard_allocator&lt; T &gt;::is_always_equal = true_type</definition>
         <argsstring></argsstring>
-        <name>align_size</name>
-        <qualifiedname>neforce::standard_allocator::align_size</qualifiedname>
-        <initializer>= alignof(T) &gt; MEMORY_ALIGN_THRESHHOLD ? alignof(T)
-                                       : MEMORY_ALIGN_THRESHHOLD</initializer>
+        <name>is_always_equal</name>
+        <qualifiedname>neforce::standard_allocator::is_always_equal</qualifiedname>
         <briefdescription>
-<para>最终对齐大小：取类型对齐要求和阈值中的较大值 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="327" column="42" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="327" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="308" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="308" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -90,7 +86,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="331" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="323" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1a59b08a449539269cb7e6bfc1977e12da" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -123,7 +119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="338" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="338" bodyend="338"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="330" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="330" bodyend="330"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1aaacc41e88d8550309aa65bb552b888b6" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -138,7 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="340" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="332" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1ae6eaf7d4f447e956a5197b5b267cf4f0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1standard__allocator_1a0b9d92fa8de15ca7f2464d41387d2172" kindref="member">standard_allocator</ref> &amp;</type>
@@ -156,13 +152,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="342" column="34"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="334" column="34"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1standard__allocator_1af7576a28969dcf2237a466fd9727472f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1standard__allocator_1a0b9d92fa8de15ca7f2464d41387d2172" kindref="member">standard_allocator</ref></type>
+        <definition>standard_allocator neforce::standard_allocator&lt; T &gt;::select_on_container_copy_construction</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>select_on_container_copy_construction</name>
+        <qualifiedname>neforce::standard_allocator::select_on_container_copy_construction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="396" column="35" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="396" bodyend="398"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="classneforce_1_1standard__allocator_1a3459190c2a3dc9b76b49fbf420ecc5c0" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" kindref="member">pointer</ref></type>
-        <definition>static constexpr pointer neforce::standard_allocator&lt; T &gt;::allocate</definition>
+      <memberdef kind="function" id="classneforce_1_1standard__allocator_1afa26666636787d17ccaeb7348cc61140" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEFORCE_LEAK_NODISCARD static constexpr <ref refid="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" kindref="member">pointer</ref></type>
+        <definition>NEFORCE_LEAK_NODISCARD static constexpr pointer neforce::standard_allocator&lt; T &gt;::allocate</definition>
         <argsstring>(const size_type n)</argsstring>
         <name>allocate</name>
         <qualifiedname>neforce::standard_allocator::allocate</qualifiedname>
@@ -198,12 +208,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="352" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="352" bodyend="361"/>
-        <referencedby refid="classneforce_1_1standard__allocator_1af4fb33575a194833414d1bae8fbe213b" compoundref="standard__allocator_8hpp" startline="368" endline="370">neforce::standard_allocator&lt; U &gt;::allocate</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="344" column="53" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="344" bodyend="358"/>
+        <referencedby refid="classneforce_1_1standard__allocator_1a85ee55341dc05cb2254ba41c2f2a9ac7" compoundref="standard__allocator_8hpp" startline="365" endline="365">neforce::standard_allocator&lt; U &gt;::allocate</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1standard__allocator_1af4fb33575a194833414d1bae8fbe213b" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" kindref="member">pointer</ref></type>
-        <definition>static constexpr pointer neforce::standard_allocator&lt; T &gt;::allocate</definition>
+      <memberdef kind="function" id="classneforce_1_1standard__allocator_1a85ee55341dc05cb2254ba41c2f2a9ac7" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>NEFORCE_LEAK_NODISCARD static constexpr <ref refid="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" kindref="member">pointer</ref></type>
+        <definition>NEFORCE_LEAK_NODISCARD static constexpr pointer neforce::standard_allocator&lt; T &gt;::allocate</definition>
         <argsstring>()</argsstring>
         <name>allocate</name>
         <qualifiedname>neforce::standard_allocator::allocate</qualifiedname>
@@ -226,7 +236,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="368" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="368" bodyend="370"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="365" column="53" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="365" bodyend="365"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1a24ca6de0e11900866b4302e08cedaa05" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -263,14 +273,14 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="note"><para>p 必须为 nullptr 或先前由 <ref refid="classneforce_1_1standard__allocator_1af4fb33575a194833414d1bae8fbe213b" kindref="member">allocate()</ref> 返回的指针 </para>
+<simplesect kind="note"><para>p 必须为 nullptr 或先前由 <ref refid="classneforce_1_1standard__allocator_1a85ee55341dc05cb2254ba41c2f2a9ac7" kindref="member">allocate()</ref> 返回的指针 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="378" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="378" bodyend="381"/>
-        <referencedby refid="classneforce_1_1standard__allocator_1ab9e52495cbdc2fe6035d6cbc96102808" compoundref="standard__allocator_8hpp" startline="387" endline="387">neforce::standard_allocator&lt; U &gt;::deallocate</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="373" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="373" bodyend="380"/>
+        <referencedby refid="classneforce_1_1standard__allocator_1ab9e52495cbdc2fe6035d6cbc96102808" compoundref="standard__allocator_8hpp" startline="386" endline="386">neforce::standard_allocator&lt; U &gt;::deallocate</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1ab9e52495cbdc2fe6035d6cbc96102808" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -299,7 +309,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="387" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="387" bodyend="387"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="386" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="386" bodyend="386"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1standard__allocator_1aceb59e973a73938eb85b7826c5792d00" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1standard__allocator_1a4c5e741b8da3b4962053213ade69cf49" kindref="member">size_type</ref></type>
@@ -317,7 +327,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="393" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="393" bodyend="395"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="392" column="33" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="392" bodyend="394"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -336,6 +346,12 @@
 提供类型安全的内存分配和释放，支持对齐优化。 </para>
     </detaileddescription>
     <inheritancegraph>
+      <node id="3">
+        <label>neforce::compressed_pair&lt; allocator&lt; T &gt;, neforce::shared_ptr&lt; traces_map &gt; &gt;</label>
+        <link refid="structneforce_1_1compressed__pair"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="2">
         <label>neforce::compressed_pair&lt; neforce::standard_allocator, size_t &gt;</label>
         <link refid="structneforce_1_1compressed__pair"/>
@@ -347,16 +363,17 @@
         <link refid="classneforce_1_1standard__allocator"/>
       </node>
     </inheritancegraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="305" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="305" bodyend="396"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" line="302" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/standard_allocator.hpp" bodystart="302" bodyend="399"/>
     <listofallmembers>
-      <member refid="classneforce_1_1standard__allocator_1aad33b7c33f2758d3cf4aef3e36e6590c" prot="private" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>align_size</name></member>
-      <member refid="classneforce_1_1standard__allocator_1a3459190c2a3dc9b76b49fbf420ecc5c0" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>allocate</name></member>
-      <member refid="classneforce_1_1standard__allocator_1af4fb33575a194833414d1bae8fbe213b" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>allocate</name></member>
+      <member refid="classneforce_1_1standard__allocator_1afa26666636787d17ccaeb7348cc61140" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>allocate</name></member>
+      <member refid="classneforce_1_1standard__allocator_1a85ee55341dc05cb2254ba41c2f2a9ac7" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>allocate</name></member>
       <member refid="classneforce_1_1standard__allocator_1a24ca6de0e11900866b4302e08cedaa05" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>deallocate</name></member>
       <member refid="classneforce_1_1standard__allocator_1ab9e52495cbdc2fe6035d6cbc96102808" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>deallocate</name></member>
+      <member refid="classneforce_1_1standard__allocator_1a3e41258fe82af2c471ca2bed1564c138" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>is_always_equal</name></member>
       <member refid="classneforce_1_1standard__allocator_1aceb59e973a73938eb85b7826c5792d00" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>max_size</name></member>
       <member refid="classneforce_1_1standard__allocator_1ae6eaf7d4f447e956a5197b5b267cf4f0" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>operator=</name></member>
       <member refid="classneforce_1_1standard__allocator_1a05812add2d79e1cb9a3254294a7e10b0" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>pointer</name></member>
+      <member refid="classneforce_1_1standard__allocator_1af7576a28969dcf2237a466fd9727472f" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>select_on_container_copy_construction</name></member>
       <member refid="classneforce_1_1standard__allocator_1a4c5e741b8da3b4962053213ade69cf49" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>size_type</name></member>
       <member refid="classneforce_1_1standard__allocator_1a0b9d92fa8de15ca7f2464d41387d2172" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>standard_allocator</name></member>
       <member refid="classneforce_1_1standard__allocator_1a59b08a449539269cb7e6bfc1977e12da" prot="public" virt="non-virtual"><scope>neforce::standard_allocator</scope><name>standard_allocator</name></member>

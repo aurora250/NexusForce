@@ -2,7 +2,7 @@ var structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4 =
 [
     [ "difference_type", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a707e0d26031824cc7729f8b9db20cea7", null ],
     [ "value_type", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#ad1cf6b3469c6c1fe018309e30e67d776", null ],
-    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#ad5f47b47774a7731f3e7ced79248bd23", null ],
+    [ "atomic_ref_base", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a3b6db72099b62c559acbf8f5a851f126", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a362bdcdcea3ef5aadb7fe9de295c8ffa", null ],
     [ "compare_exchange_strong", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a7291175dee31d54e403a4228414ca384", null ],
     [ "compare_exchange_weak", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a00a5245bbc33eb7b22c7eefee8c3b2d2", null ],
@@ -10,7 +10,6 @@ var structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4 =
     [ "exchange", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a53fd01bb37a5f038e15b7f770a10c47d", null ],
     [ "fetch_add", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a3dbf9df22a5ff6e1fe395d3e35988594", null ],
     [ "fetch_sub", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#abe0d1d4c4d74bd67ece646d41bcb441e", null ],
-    [ "is_lock_free", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a85f1de179c8d185c1fbb12d061bfe938", null ],
     [ "load", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a64a10c800f589e8f1a078b892eb6e1c2", null ],
     [ "notify_all", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#a9ab9dc56248f271c3e6b6f107b38ca52", null ],
     [ "notify_one", "structneforce_1_1atomic__ref__base_3_01_t_01_5_00_01false_00_01false_01_4.html#ae7e55c0c937dbf36b8de5113d89341c7", null ],

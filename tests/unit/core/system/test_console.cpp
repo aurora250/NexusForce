@@ -340,7 +340,7 @@ TEST(SysConsoleOutputTest, StreamsUncoloredAndColoredText) {
     device.set_color(sample, false);
     device.set_background_color(sample, true);
     device.set_background_color(sample, false);
-    device.set_color(integer32{31});
+    device.set_color(31);
     device.reset_color();
     device.set_bold(true);
     device.set_bold(false);

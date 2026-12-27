@@ -20,7 +20,7 @@ TEST(TuiStatusIndicatorTest, InactiveRendersNothing) {
 TEST(TuiStatusIndicatorTest, AnimationAdvancesFrameAndElapsed) {
     status_indicator_option opt;
     opt.label = "thinking";
-    opt.frame_interval_ms = 100;
+    opt.frame_interval = 100;
 
     auto view = make_unique<status_indicator_view>(opt);
     status_indicator_view* status = view.get();
@@ -32,10 +32,10 @@ TEST(TuiStatusIndicatorTest, AnimationAdvancesFrameAndElapsed) {
     const string later = status->render().spans()[0].content;
 
     EXPECT_NE(first, later);
-    EXPECT_EQ(status->elapsed_ms(), 500);
+    EXPECT_EQ(status->elapsed().count(), 500);
 
     status->restart();
-    EXPECT_EQ(status->elapsed_ms(), 0);
+    EXPECT_EQ(status->elapsed().count(), 0);
 }
 
 TEST(TuiStatusIndicatorTest, RendersLabelAndElapsedTime) {
@@ -81,9 +81,9 @@ TEST(TuiStatusIndicatorTest, DefaultSettersAndVisibilityTransitions) {
     EXPECT_EQ(view.label(), "next");
 
     view.on_animation(100);
-    EXPECT_EQ(view.elapsed_ms(), 100);
+    EXPECT_EQ(view.elapsed().count(), 100);
     view.set_active(true);
-    EXPECT_EQ(view.elapsed_ms(), 100);
+    EXPECT_EQ(view.elapsed().count(), 100);
     view.set_active(false);
     EXPECT_FALSE(view.active());
     EXPECT_EQ(view.render().kind(), element::kind::empty);
@@ -91,40 +91,40 @@ TEST(TuiStatusIndicatorTest, DefaultSettersAndVisibilityTransitions) {
     EXPECT_EQ(view.render().kind(), element::kind::rich_text);
     view.set_active(true);
     EXPECT_TRUE(view.active());
-    EXPECT_EQ(view.elapsed_ms(), 0);
+    EXPECT_EQ(view.elapsed().count(), 0);
     view.set_active(false);
     view.on_animation(50);
-    EXPECT_EQ(view.elapsed_ms(), 0);
+    EXPECT_EQ(view.elapsed().count(), 0);
     EXPECT_EQ(view.render().kind(), element::kind::rich_text);
 }
 
 TEST(TuiStatusIndicatorTest, AnimationIgnoresNonPositiveDeltasAndClampsInterval) {
     status_indicator_option opt;
     opt.charset = 0;
-    opt.frame_interval_ms = 0;
+    opt.frame_interval = 0;
     status_indicator_view view(opt);
     const string initial = view.render().spans()[0].content;
     view.on_animation(0);
     view.on_animation(-25);
-    EXPECT_EQ(view.elapsed_ms(), 0);
+    EXPECT_EQ(view.elapsed().count(), 0);
     EXPECT_EQ(view.render().spans()[0].content, initial);
 
     view.on_animation(15);
-    EXPECT_EQ(view.elapsed_ms(), 15);
+    EXPECT_EQ(view.elapsed().count(), 15);
     EXPECT_EQ(view.render().spans()[0].content, initial);
     view.on_animation(1);
-    EXPECT_EQ(view.elapsed_ms(), 16);
+    EXPECT_EQ(view.elapsed().count(), 16);
     EXPECT_NE(view.render().spans()[0].content, initial);
 
     status_indicator_option slow;
     slow.charset = 0;
-    slow.frame_interval_ms = 100;
+    slow.frame_interval = 100;
     slow.show_elapsed = false;
     slow.label.clear();
     status_indicator_view slow_view(slow);
     const string slow_initial = slow_view.render().spans()[0].content;
     slow_view.on_animation(250);
-    EXPECT_EQ(slow_view.elapsed_ms(), 250);
+    EXPECT_EQ(slow_view.elapsed().count(), 250);
     const string after_big = slow_view.render().spans()[0].content;
     EXPECT_NE(after_big, slow_initial);
     slow_view.on_animation(40);

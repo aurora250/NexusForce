@@ -1639,6 +1639,14 @@ TEST(DatetimeTest, ToRFC1123) {
     EXPECT_NE(result.find("10:00:00 GMT"), string::npos);
 }
 
+TEST(DatetimeTest, ToRFC1123ConvertsTimezoneToGMT) {
+    const datetime behind(2022, 12, 21, 10, 0, 0, -28800);
+    EXPECT_EQ(behind.to_RFC1123(), "Wed, 21 Dec 2022 18:00:00 GMT");
+
+    const datetime ahead(2022, 12, 21, 10, 0, 0, 28800);
+    EXPECT_EQ(ahead.to_RFC1123(), "Wed, 21 Dec 2022 02:00:00 GMT");
+}
+
 TEST(DatetimeTest, ParseRFC1123) {
     datetime dt = datetime::parse_RFC1123("Wed, 21 Dec 2022 10:00:00 GMT");
     EXPECT_EQ(dt.year(), 2022);

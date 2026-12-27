@@ -1,0 +1,714 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1components_1_1tool__runner" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::tui::components::tool_runner</compoundname>
+    <basecompoundref refid="classneforce_1_1tui_1_1component__base" prot="public" virt="non-virtual">neforce::tui::component_base</basecompoundref>
+    <includes refid="tool__runner_8hpp" local="no">tool_runner.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1aa1db60368acc08cb2e18bc1f5b9c9ecf" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+        <definition>reactor&amp; neforce::tui::components::tool_runner::ctx_</definition>
+        <argsstring></argsstring>
+        <name>ctx_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::ctx_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="132" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a5eb2cc040b4cf672601d147db57e49e3" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1serial__executor" kindref="compound">serial_executor</ref> &amp;</type>
+        <definition>serial_executor&amp; neforce::tui::components::tool_runner::strand_</definition>
+        <argsstring></argsstring>
+        <name>strand_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::strand_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="133" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a0beee5d707c8b9dae98923959d6312bc" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1tui_1_1components_1_1tool__runner__option" kindref="compound">tool_runner_option</ref></type>
+        <definition>tool_runner_option neforce::tui::components::tool_runner::opt_</definition>
+        <argsstring></argsstring>
+        <name>opt_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::opt_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="134" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1af4c73fce7176079ef14ac0ad2d9f408d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1tui_1_1components_1_1tool__card" kindref="compound">tool_card</ref> *</type>
+        <definition>tool_card* neforce::tui::components::tool_runner::card_</definition>
+        <argsstring></argsstring>
+        <name>card_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::card_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="135" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1ac186ca0175cec2b21d59e1e1ee6eac71" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1process__watcher" kindref="compound">process_watcher</ref> &gt;</type>
+        <definition>unique_ptr&lt;process_watcher&gt; neforce::tui::components::tool_runner::watcher_</definition>
+        <argsstring></argsstring>
+        <name>watcher_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::watcher_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="136" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1acfec45f62e1271d9db8298d85936b27d" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::components::tool_runner::output_</definition>
+        <argsstring></argsstring>
+        <name>output_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::output_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="137" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a9c5ffa79a06dac2cf1ee6c0f701d3bb3" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::tui::components::tool_runner::pending_</definition>
+        <argsstring></argsstring>
+        <name>pending_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::pending_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="138" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a8c5b3bd44bcd63d8975ff12d697b3e99" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::dirty_output_</definition>
+        <argsstring></argsstring>
+        <name>dirty_output_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::dirty_output_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="139" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1ae1fbc9302b8dae5dd5d684fe0732f3f3" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::interrupted_</definition>
+        <argsstring></argsstring>
+        <name>interrupted_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::interrupted_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="140" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a4acf1071cdee714747b182b95d061441" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::tui::components::tool_runner::dropped_lines_</definition>
+        <argsstring></argsstring>
+        <name>dropped_lines_</name>
+        <qualifiedname>neforce::tui::components::tool_runner::dropped_lines_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="141" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="141" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1aeb8d2515245554a4e6c5cc5239aeee68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tui::components::tool_runner::tool_runner</definition>
+        <argsstring>(reactor &amp;ctx, serial_executor &amp;strand, tool_runner_option opt)</argsstring>
+        <name>tool_runner</name>
+        <qualifiedname>neforce::tui::components::tool_runner::tool_runner</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1serial__executor" kindref="compound">serial_executor</ref> &amp;</type>
+          <declname>strand</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1tui_1_1components_1_1tool__runner__option" kindref="compound">tool_runner_option</ref></type>
+          <declname>opt</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件循环上下文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>strand</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>串行执行器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>opt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="62" column="5"/>
+        <references refid="group___serial_executor_1ga8d5683678b15edb361f550349b120882" compoundref="serial__executor_8hpp" startline="139" endline="139">neforce::strand</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1add8903eb7b5851849bdd83b14024bf1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::start</definition>
+        <argsstring>(const string &amp;command_line)</argsstring>
+        <name>start</name>
+        <qualifiedname>neforce::tui::components::tool_runner::start</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>command_line</declname>
+        </param>
+        <briefdescription>
+<para>通过 shell 启动命令 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>command_line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>命令行 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否启动成功 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="69" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a4eef55136f8cfdb53ee7d78f492e7751" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::interrupt</definition>
+        <argsstring>()</argsstring>
+        <name>interrupt</name>
+        <qualifiedname>neforce::tui::components::tool_runner::interrupt</qualifiedname>
+        <briefdescription>
+<para>中断执行 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="74" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a641ac65aa18412c5d92aacaef8f92aff" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::running</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>running</name>
+        <qualifiedname>neforce::tui::components::tool_runner::running</qualifiedname>
+        <briefdescription>
+<para>是否仍在运行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否运行中 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="80" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a0f6fd906f52f43c233af419944311c66" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::tui::components::tool_runner::exit_code</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>exit_code</name>
+        <qualifiedname>neforce::tui::components::tool_runner::exit_code</qualifiedname>
+        <briefdescription>
+<para>退出码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>退出码，未退出时为 -1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="86" column="10"/>
+        <references refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a0f6fd906f52f43c233af419944311c66">exit_code</references>
+        <referencedby refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a0f6fd906f52f43c233af419944311c66">exit_code</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a18d50693bcef6841d2bb52bbd1430e68" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+        <definition>const string &amp; neforce::tui::components::tool_runner::output</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>output</name>
+        <qualifiedname>neforce::tui::components::tool_runner::output</qualifiedname>
+        <briefdescription>
+<para>累计输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已保留的输出文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="92" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="92" bodyend="92"/>
+        <references refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a18d50693bcef6841d2bb52bbd1430e68" compoundref="tool__runner_8hpp" startline="92" endline="92">output</references>
+        <referencedby refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a18d50693bcef6841d2bb52bbd1430e68" compoundref="tool__runner_8hpp" startline="92" endline="92">output</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a7c06abbc872b9e259aed4dc363de4271" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1tui_1_1components_1_1tool__card" kindref="compound">tool_card</ref> &amp;</type>
+        <definition>tool_card &amp; neforce::tui::components::tool_runner::card</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>card</name>
+        <qualifiedname>neforce::tui::components::tool_runner::card</qualifiedname>
+        <briefdescription>
+<para>内部卡片 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>卡片引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="98" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="98" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a3dd26d28c884463842500afc58bcba70" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1process__watcher" kindref="compound">process_watcher</ref> &amp;</type>
+        <definition>process_watcher &amp; neforce::tui::components::tool_runner::watcher</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>watcher</name>
+        <qualifiedname>neforce::tui::components::tool_runner::watcher</qualifiedname>
+        <briefdescription>
+<para>内部进程监视器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>监视器引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="104" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="104" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a9c9657b80e5b64fffe92248d001ca6a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::append_output</definition>
+        <argsstring>(string_view chunk)</argsstring>
+        <name>append_output</name>
+        <qualifiedname>neforce::tui::components::tool_runner::append_output</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>chunk</declname>
+        </param>
+        <briefdescription>
+<para>追加一段输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>chunk</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="110" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a97d4c86113b339206c088debb9d3d7da" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::setup</definition>
+        <argsstring>() override</argsstring>
+        <name>setup</name>
+        <qualifiedname>neforce::tui::components::tool_runner::setup</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a736db56c7d8740e70b2be1d8bfef8636">setup</reimplements>
+        <briefdescription>
+<para>挂载回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>在首次 <ref refid="classneforce_1_1tui_1_1components_1_1tool__runner_1acd09365154a72a6fba8fc45c5f77a7de" kindref="member">render()</ref> 之前调用。在此连接 signal、订阅事件、启动异步操作。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="112" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1acd09365154a72a6fba8fc45c5f77a7de" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classneforce_1_1tui_1_1element" kindref="compound">element</ref></type>
+        <definition>element neforce::tui::components::tool_runner::render</definition>
+        <argsstring>() override</argsstring>
+        <name>render</name>
+        <qualifiedname>neforce::tui::components::tool_runner::render</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a2041f66a3c35966be31037e991abd5fb">render</reimplements>
+        <briefdescription>
+<para>声明式渲染 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>虚拟元素树</para>
+</simplesect>
+Reconciler 每次 flush 时调用此方法获取最新 UI 描述。 实现必须是纯函数——仅构建 element 树，禁止终端 I/O。</para>
+<para><simplesect kind="note"><para>禁止在 <ref refid="classneforce_1_1tui_1_1components_1_1tool__runner_1acd09365154a72a6fba8fc45c5f77a7de" kindref="member">render()</ref> 中修改 State。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="114" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a1c3529dbb091c62aacf6e177be9d7c5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::on_key</definition>
+        <argsstring>(const key_event &amp;e) override</argsstring>
+        <name>on_key</name>
+        <qualifiedname>neforce::tui::components::tool_runner::on_key</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a0b25da364ce75e255497611c8cf02f92">on_key</reimplements>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1key__event" kindref="compound">key_event</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>键盘事件处理 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键盘事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示事件已消费，false 继续向父组件传递 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="116" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a659b304668a4f30736e4ff622fd08bbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::on_mouse</definition>
+        <argsstring>(const mouse_event &amp;e) override</argsstring>
+        <name>on_mouse</name>
+        <qualifiedname>neforce::tui::components::tool_runner::on_mouse</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1af4bfaddd53a497fb4e64367c01eecb63">on_mouse</reimplements>
+        <param>
+          <type>const <ref refid="structneforce_1_1tui_1_1mouse__event" kindref="compound">mouse_event</ref> &amp;</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>鼠标事件处理 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>鼠标事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 表示事件已消费 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="118" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a1636557c920c060ef06c4917caaa805a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::on_animation</definition>
+        <argsstring>(milliseconds delta) override</argsstring>
+        <name>on_animation</name>
+        <qualifiedname>neforce::tui::components::tool_runner::on_animation</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1ac36b54c79f4daebed59b48cdf12cbe78">on_animation</reimplements>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>动画帧回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>距上一帧的毫秒数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="120" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1aa449299100fba3fc617d1a9f1aeb5bbe" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::cleanup</definition>
+        <argsstring>() noexcept override</argsstring>
+        <name>cleanup</name>
+        <qualifiedname>neforce::tui::components::tool_runner::cleanup</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1ae75c976b0eec61ec50ae985cc8656aff">cleanup</reimplements>
+        <briefdescription>
+<para>卸载回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>结束仍在运行的子进程并注销事件循环句柄。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="127" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a55bd0d65c3ce6a8fb1d7c54481ade244" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::components::tool_runner::focusable</definition>
+        <argsstring>() const override</argsstring>
+        <name>focusable</name>
+        <qualifiedname>neforce::tui::components::tool_runner::focusable</qualifiedname>
+        <reimplements refid="classneforce_1_1tui_1_1component__base_1a80de146cd35df1c867722d78eb0fae4d">focusable</reimplements>
+        <briefdescription>
+<para>是否可获取焦点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true 表示该组件可接收键盘事件 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="129" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="129" bodyend="129"/>
+        <references refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a55bd0d65c3ce6a8fb1d7c54481ade244" compoundref="tool__runner_8hpp" startline="129" endline="129">focusable</references>
+        <referencedby refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a55bd0d65c3ce6a8fb1d7c54481ade244" compoundref="tool__runner_8hpp" startline="129" endline="129">focusable</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1acc318ccb035a13c5415510b1451c60e4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::flush_output</definition>
+        <argsstring>()</argsstring>
+        <name>flush_output</name>
+        <qualifiedname>neforce::tui::components::tool_runner::flush_output</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="143" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1components_1_1tool__runner_1a01c91e385a943802dceba3e65a579060" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::components::tool_runner::trim_output</definition>
+        <argsstring>()</argsstring>
+        <name>trim_output</name>
+        <qualifiedname>neforce::tui::components::tool_runner::trim_output</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="144" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>工具执行组件 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><programlisting><codeline><highlight class="normal">tool_runner_option<sp/>opt;</highlight></codeline>
+<codeline><highlight class="normal">opt.card.title<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;bash&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal">opt.card.summary<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;make<sp/>-j8&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classneforce_1_1tui_1_1components_1_1tool__runner_1aeb8d2515245554a4e6c5cc5239aeee68" kindref="member">tool_runner</ref><sp/>runner(ctx,<sp/><ref refid="group___serial_executor_1ga8d5683678b15edb361f550349b120882" kindref="member">strand</ref>,<sp/>opt);</highlight></codeline>
+<codeline><highlight class="normal">runner.start(</highlight><highlight class="stringliteral">&quot;make<sp/>-j8&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>中断：runner.interrupt();</highlight></codeline>
+</programlisting> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::tui::component_base</label>
+        <link refid="classneforce_1_1tui_1_1component__base"/>
+      </node>
+      <node id="1">
+        <label>neforce::tui::components::tool_runner</label>
+        <link refid="classneforce_1_1tui_1_1components_1_1tool__runner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
+      </node>
+      <node id="3">
+        <label>neforce::serial_executor</label>
+        <link refid="classneforce_1_1serial__executor"/>
+      </node>
+      <node id="2">
+        <label>neforce::tui::component_base</label>
+        <link refid="classneforce_1_1tui_1_1component__base"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>active_child_</edgelabel>
+          <edgelabel>parent_</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>strand_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>children_</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::tui::components::tool_runner</label>
+        <link refid="classneforce_1_1tui_1_1components_1_1tool__runner"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::vector&lt; neforce::unique_ptr&lt; neforce::tui::component_base &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" line="54" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/component/tool_runner.hpp" bodystart="54" bodyend="145"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1component__base_1ab646ef05fdc1339b1321401522792921" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>active</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a1417df6a96170278ccae50d47c86db57" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a40dd5704371529d5a3080807b2ff927d" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a80aebfa7eef650cacfe5d0e61af1a9f1" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>active_child_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a0226d7a0b3784f2cbff7e6ec8f87e4fe" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>add_child</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a9c9657b80e5b64fffe92248d001ca6a2" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>append_output</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a7c06abbc872b9e259aed4dc363de4271" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>card</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1af4c73fce7176079ef14ac0ad2d9f408d" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>card_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac2d0059d4d48b0522fd7c1ffde7b9b66" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>child_at</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac00c6d3259dceb08c4dc4e6aaa0a1ef0" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>child_count</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aefbcc973f77793bd823ec79c300dc5df" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>children_</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1aa449299100fba3fc617d1a9f1aeb5bbe" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>cleanup</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac7365dcb649e13b9c73fb383038ec946" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>clear_structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac56f8b15b78f43eec6da29e88fddd599" prot="protected" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>collect_focusable</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a9e470e8dfb4b42d81d6d6b33d4535c63" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a470f7bc1655fbd98a742e2c3dc32e5d7" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a7b558414f2f22bd6746707e2fe548809" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>component_base</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1abb6caddef954ff9b2998cd9562a85490" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>context</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5130decca8dcde9e602f036f7aad9705" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>create_state</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1aa1db60368acc08cb2e18bc1f5b9c9ecf" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acca399f5c1e6fe6c3135db87b8ae71c2" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>detach</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acc6779e6eb699d9287b3ab1d2275e289" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>detach_all_children</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a8c5b3bd44bcd63d8975ff12d697b3e99" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>dirty_output_</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a4acf1071cdee714747b182b95d061441" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>dropped_lines_</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a0f6fd906f52f43c233af419944311c66" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>exit_code</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1acc318ccb035a13c5415510b1451c60e4" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>flush_output</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a55bd0d65c3ce6a8fb1d7c54481ade244" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>focusable</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a963e0c1e213b62414651c6b3c3b3fc88" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>focused</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5a41bc0181e5ad936a1390c1ff2ffd03" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>has_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a876201a2059b279844047e8944bb5a61" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>has_focus_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5342dbc7ef88ce2d6de50086b0e5db6f" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>index</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a4eef55136f8cfdb53ee7d78f492e7751" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>interrupt</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1ae1fbc9302b8dae5dd5d684fe0732f3f3" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>interrupted_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa5c199482ce7ceb82a636bfe3eb4b4da" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>mark_structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a1636557c920c060ef06c4917caaa805a" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_animation</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa62ac613bfa44b34760d7fef8542aef6" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a1c3529dbb091c62aacf6e177be9d7c5b" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_key</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a659b304668a4f30736e4ff622fd08bbd" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_mouse</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a82ce416c23877065fa4c353f76c8b935" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_mouse_leave</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a610871551300448ac072a410c6e4948e" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_paste</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a2b26bc07bb0370bb9228d6f7c9becd17" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>on_terminal_resize</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1afad7a7646e55cb9f9c7d0717995c4968" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a448aa70babb1adaf0043596d88747bc8" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a0beee5d707c8b9dae98923959d6312bc" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>opt_</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a18d50693bcef6841d2bb52bbd1430e68" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>output</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1acfec45f62e1271d9db8298d85936b27d" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>output_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac948e4367be25aa197105e4972760922" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>parent</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a2ad426ec8797c7ab855840eda6991ae3" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>parent_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a296c0a23e06b886a60e78af7ea3aaf35" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>pass_through</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a676128402c69a9488e3f52193d70534d" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>pass_through_</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a9c5ffa79a06dac2cf1ee6c0f701d3bb3" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>pending_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a65b6e1b994be759757bdfebdd23d7203" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>preview_key</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a5e0cd2ed9e7c1ccb0a7360476f66f39a" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>provide_context</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ac6e84e0b79b30f50932633755a11d421" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>release_tree</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa99564aa3133a592d13e3e7751b229c7" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>remove_child</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1acd09365154a72a6fba8fc45c5f77a7de" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>render</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a8bc04bcf2ab0b29df8325ab013a4d0f9" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>request_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a641ac65aa18412c5d92aacaef8f92aff" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>running</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a8768fd357a3ebc8e3a113fa6168be502" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>schedule_render</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a1fc6ce924b5303ac76813806c1da6760" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>set_active_child</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1ad7e2f2c27c22aea35c6c57d8e5456588" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>set_has_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a44b29970061a6bb03ce1b0146fb16826" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>set_pass_through</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a97d4c86113b339206c088debb9d3d7da" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>setup</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1af5053f5d794fbe69c00b543050ab1130" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>should_update</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1add8903eb7b5851849bdd83b14024bf1f" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>start</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a5eb2cc040b4cf672601d147db57e49e3" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>strand_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1aa853e8e724e187f9efb8de0dfaad0017" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>structure_dirty</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1acbf4317178149d1214fbd19469b39b00" prot="protected" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>structure_dirty_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a22adbe654da678fcea385b372d3bcd97" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>take_focus</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1aeb8d2515245554a4e6c5cc5239aeee68" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>tool_runner</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a01c91e385a943802dceba3e65a579060" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>trim_output</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1a3dd26d28c884463842500afc58bcba70" prot="public" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>watcher</name></member>
+      <member refid="classneforce_1_1tui_1_1components_1_1tool__runner_1ac186ca0175cec2b21d59e1e1ee6eac71" prot="private" virt="non-virtual"><scope>neforce::tui::components::tool_runner</scope><name>watcher_</name></member>
+      <member refid="classneforce_1_1tui_1_1component__base_1a851f4ee044d518e42f197f3696a533c2" prot="public" virt="virtual"><scope>neforce::tui::components::tool_runner</scope><name>~component_base</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -44,6 +44,8 @@ var structneforce_1_1tui_1_1key__event =
       [ "printable", "structneforce_1_1tui_1_1key__event.html#ad09bcf031c0ca2f6907e96a114db54d8a2acb3c622363ea3ca6f5a0feeb3c642a", null ]
     ] ],
     [ "is_printable", "structneforce_1_1tui_1_1key__event.html#a990801dd75eea76cc5c9774a52e781e2", null ],
+    [ "action", "structneforce_1_1tui_1_1key__event.html#aac52ef54ec1a016915202a482f96895b", null ],
+    [ "base_cp", "structneforce_1_1tui_1_1key__event.html#a683828d292671b4291e85f0c9432f0e5", null ],
     [ "cp", "structneforce_1_1tui_1_1key__event.html#a3f798afc496f8dff296c6e7e5edd263a", null ],
     [ "key", "structneforce_1_1tui_1_1key__event.html#a56588379acfc56c8b55f27d783076cef", null ],
     [ "mods", "structneforce_1_1tui_1_1key__event.html#af554a7660e311167f9639de451e35eb3", null ]

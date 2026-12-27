@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1tui_1_1reconciler.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1tui_1_1reconciler.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,23 +116,49 @@ $(function(){initNavTree('classneforce_1_1tui_1_1reconciler.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a>,包括所有继承而来的类成员</p>
 <table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#aac38021be1cbe7186a50a0877e6f9154">active_instance</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#af63c321f50250321b5c05865cd0c2f12">clear_selection</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#af65c29ecb7dd724bc1e9c9bc75d42aa5">color_depth_mode</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#ac5d2739f11f4a2981696444c212ed251">copy_on_select</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#ac53828ca464e5b3c0bbeb1f19fd5c38b">copy_selection</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a67f339f4617e83d8a68a8f10d648ef6e">dispatch_focus</a>(const focus_event &amp;e)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">dispatch_key</a>(const key_event &amp;e)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">dispatch_mouse</a>(const mouse_event &amp;e)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">flush</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a0f556b5c5d1dc2cdee6cfdfe04c3458b">dispatch_paste</a>(const paste_event &amp;e)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">flush</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#aa797fa3b2d5ca8ce0cb217c6277e1e2e">focused</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a7813bd22ff6dd0e7129ab348688877a4">frame</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a8da45d00e3d4c7feb99b43ea28b45e49">frame_layout</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a9a96556e14a218b2b655a3d12cb1ccf6">frame_tree</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a07c11b1c1de86e3898f2d326a5acff37">invalidate</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">is_dirty</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">mark_dirty</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">mount</a>(component_base *root)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>(sys_console &amp;console, strand &amp;s, io_context &amp;ctx)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>(sys_console &amp;console, serial_executor &amp;s, reactor &amp;ctx)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">schedule_render_callback</a>()</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">schedule_update</a>(component_base *comp)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">set_theme</a>(const theme &amp;t)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a34f030a190689d723d3d093836750bbd">scroll_selection</a>(int delta_rows)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a8468aabf0c7f00196adf0c849e6df893">selection</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#ae609b30754ddcc9909945ec6e41ca0fb">selection_enabled</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a1f8baf28bd436a7305a3d98521c2657f">selection_text</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#abe60f14e00f96c9687161d32e6cb4bc7">set_clipboard_writer</a>(function&lt; void(string_view)&gt; writer)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a8457f97436a24e16c91ff7d31e35a541">set_color_depth</a>(color_depth depth)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#aee55e7298c2d4f6ed45dc75fa1397d7a">set_copy_on_select</a>(bool enable) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a42d32b9e596930d2813342493262f59c">set_output_sink</a>(function&lt; void(string_view)&gt; sink)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a8655805b22583a0d994f8b473dcb9add">set_selection_enabled</a>(bool enable) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a728f68383fb4894d40682c89872ad951">set_synchronized_output</a>(bool enable) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a5dee15631303c90118e461372829ea00">set_term_size</a>(int width, int height) noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">set_theme</a>(const theme &amp;t)</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a5a2e5e33e8452eda1b3b6f3df22e20d1">shortcuts</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a4c0b436fb86e1e58ab4089a214bb1901">shortcuts</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html#a605d6d93e19226f67395c21c3c71c8eb">synchronized_output</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1tui_1_1reconciler.html">neforce::tui::reconciler</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

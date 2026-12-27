@@ -1,0 +1,515 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: compose.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('compose_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">compose.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="compose_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_COROUTINE_COMPOSE_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_COROUTINE_COMPOSE_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="c_09_09config_8hpp.html">NeForce/core/config/c++config.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#    include &quot;<a class="code" href="cancellation_8hpp.html">NeForce/core/async/coroutine/cancellation.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#    include &quot;<a class="code" href="task_8hpp.html">NeForce/core/async/coroutine/task.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#    include &quot;<a class="code" href="timer_8hpp.html">NeForce/core/async/coroutine/timer.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#    include &quot;<a class="code" href="any__executor_8hpp.html">NeForce/core/async/execution/any_executor.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#    include &quot;<a class="code" href="errc_8hpp.html">NeForce/core/exception/errc.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#    include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#    include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/sync/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#    include &quot;<a class="code" href="tuple_8hpp.html">NeForce/core/utility/tuple.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>NEFORCE_BEGIN_INNER__</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">struct </span>when_all_value {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = T;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">template</span> &lt;&gt;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">struct </span>when_all_value&lt;void&gt; {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">using </span><a class="code hl_enumvalue" href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">type</a> = unit;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">using </span>when_all_value_t = <span class="keyword">typename</span> when_all_value&lt;T&gt;::type;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">struct </span>current_executor {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    any_executor executor_;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="group___coroutine.html#gad0a9ef033fedb1db4706d66a1f9dbb27">await_ready</a>() const noexcept { <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Promise&gt;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">bool</span> await_suspend(coroutine_handle&lt;Promise&gt; handle) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        executor_ = <a class="code hl_function" href="group___thread.html#gab48dfcd9fbacf6954f0263d088d8f43c">handle</a>.promise().get_executor();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    NEFORCE_NODISCARD any_executor <a class="code hl_function" href="group___coroutine.html#ga03706307dfd5935a70231db1d42be8f6">await_resume</a>() noexcept { <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(executor_); }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">struct </span>one_shot_event {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    mutex m_;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">bool</span> set_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    coroutine_handle&lt;&gt; waiter_;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> set() {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        coroutine_handle&lt;&gt; waiter{};</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keywordflow">if</span> (set_) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            set_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            waiter = waiter_;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            waiter_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">if</span> (waiter) {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            waiter.resume();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="group___coroutine.html#gad0a9ef033fedb1db4706d66a1f9dbb27">await_ready</a>() {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> set_;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">bool</span> await_suspend(coroutine_handle&lt;&gt; handle) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">if</span> (set_) {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        waiter_ = <a class="code hl_function" href="group___thread.html#gab48dfcd9fbacf6954f0263d088d8f43c">handle</a>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="group___coroutine.html#ga03706307dfd5935a70231db1d42be8f6">await_resume</a>() const noexcept {}</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>};</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="keyword">struct </span>when_all_state {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    mutex m_;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">bool</span> has_error_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    error_code error_;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    exception_ptr exception_;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    cancellation_source* source_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">void</span> record_error(<span class="keyword">const</span> error_code ec) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">if</span> (!has_error_) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            has_error_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            error_ = ec;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordtype">void</span> record_exception(<span class="keyword">const</span> exception_ptr&amp; e) {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">if</span> (!exception_) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            exception_ = e;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284">failed</a>() {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">return</span> has_error_ || exception_ != <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa10aec35353f9c4096a71c38654c3d402">cancel</a>() {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">if</span> (source_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            source_-&gt;cancel();</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>};</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> I, <span class="keyword">typename</span> Tuple, <span class="keyword">typename</span> V&gt;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>task&lt;void&gt; when_all_one(Tuple&amp; started, when_all_state&amp; state, when_all_value_t&lt;V&gt;* slot) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;V&gt;) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(_NEFORCE get&lt;I&gt;(started));</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            *slot = unit{};</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_result_v&lt;V&gt;) {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            V value = <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(_NEFORCE get&lt;I&gt;(started));</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordflow">if</span> (!value) {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                state.record_error(value.error());</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            *slot = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            *slot = <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(_NEFORCE get&lt;I&gt;(started));</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        state.record_exception(<a class="code hl_function" href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">current_exception</a>());</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>}</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keyword">template</span> &lt;<span class="keywordtype">size_t</span> I, <span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> Tuple, <span class="keyword">typename</span> Results&gt;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>task&lt;void&gt; when_all_seq(Tuple&amp; started, when_all_state&amp; state, Results&amp; results) {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (I &lt; N) {</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keyword">using </span>child_type = decay_t&lt;decltype(_NEFORCE get&lt;I&gt;(started))&gt;;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keyword">using </span>value_type = <span class="keyword">typename</span> child_type::promise_type::value_type;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keyword">co_await</span> when_all_one&lt;I, Tuple, value_type&gt;(started, state, &amp;_NEFORCE get&lt;I&gt;(results));</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordflow">if</span> (state.failed()) {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            state.cancel();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        }</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keyword">co_await</span> when_all_seq&lt;I + 1, N&gt;(started, state, results);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">co_return</span>;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>}</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="keyword">struct </span>when_any_state {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    atomic&lt;int&gt; winner_{-1};</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    one_shot_event event_;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    cancellation_source* source_{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordtype">void</span> arrive(<span class="keyword">const</span> <span class="keywordtype">int</span> index) {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordtype">int</span> expected = -1;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">if</span> (winner_.compare_exchange_strong(expected, index, memory_order_acq_rel)) {</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            <span class="keywordflow">if</span> (source_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                source_-&gt;cancel();</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            }</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            event_.set();</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        }</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>};</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>task&lt;void&gt; when_any_runner(task&lt;T&gt; child, shared_ptr&lt;when_any_state&gt; state, <span class="keywordtype">int</span> index) {</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        <span class="comment">// NOLINTNEXTLINE(bugprone-empty-catch)</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    state-&gt;arrive(index);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>}</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="keyword">struct </span>timeout_state {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    mutex m_;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    one_shot_event event_;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordtype">bool</span> done_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">bool</span> timed_out_{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    optional&lt;result&lt;T&gt;&gt; value_{};</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    exception_ptr exception_;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">void</span> <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1">complete</a>(optional&lt;result&lt;T&gt;&gt; value) {</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        {</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>            unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            <span class="keywordflow">if</span> (done_) {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            }</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            done_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            value_ = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        }</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        event_.set();</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    }</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordtype">void</span> complete_exception(<span class="keyword">const</span> exception_ptr&amp; e) {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">if</span> (done_) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            done_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>            exception_ = e;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        }</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        event_.set();</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordtype">void</span> expire(cancellation_source&amp; source) {</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            unique_lock&lt;mutex&gt; guard(m_);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">if</span> (done_) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            }</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            done_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            timed_out_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        source.cancel();</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        event_.set();</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>};</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>task&lt;void&gt; timeout_task_runner(task&lt;T&gt; child, shared_ptr&lt;timeout_state&lt;T&gt;&gt; state) {</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        optional&lt;result&lt;T&gt;&gt; value;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (is_void_v&lt;T&gt;) {</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            <span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child);</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            value.emplace(result&lt;void&gt;{});</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            value.emplace(result&lt;T&gt;{<span class="keyword">co_await</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(child)});</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        }</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        state-&gt;complete(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(value));</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    } <span class="keywordflow">catch</span> (...) {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        state-&gt;complete_exception(<a class="code hl_function" href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">current_exception</a>());</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    }</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>}</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>task&lt;void&gt; timeout_sleep_runner(milliseconds duration, shared_ptr&lt;timeout_state&lt;T&gt;&gt; state, cancellation_source source) {</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keyword">co_await</span> <a class="code hl_function" href="group___coroutine.html#ga5b502fbd006456122224f24861c3b4e3">sleep_for</a>(duration);</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    state-&gt;expire(source);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>}</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>NEFORCE_END_INNER__</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Tasks&gt;</div>
+<div class="foldopen" id="foldopen00284" data-start="{" data-end="}">
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno"><a class="line" href="group___coroutine.html#ga282c42c1a3a532adad7e40a4f50ff60e">  284</a></span><span class="keyword">auto</span> <a class="code hl_function" href="group___coroutine.html#ga282c42c1a3a532adad7e40a4f50ff60e">when_all</a>(Tasks... tasks)</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        -&gt; <a class="code hl_class" href="classneforce_1_1task.html">task&lt;tuple&lt;typename inner::when_all_value&lt;typename Tasks::promise_type::value_type&gt;::type</a>...&gt;&gt; {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">using </span>results_type = tuple&lt;typename inner::when_all_value&lt;typename Tasks::promise_type::value_type&gt;::type...&gt;;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keyword">auto</span> executor = <span class="keyword">co_await</span> inner::current_executor{};</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">if</span> (!executor) {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        executor = <a class="code hl_class" href="classneforce_1_1any__executor.html">any_executor</a>(<a class="code hl_function" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">make_inline_executor</a>());</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    }</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <a class="code hl_class" href="classneforce_1_1cancellation__source.html">cancellation_source</a> group;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    inner::when_all_state state;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    state.source_ = &amp;group;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keyword">auto</span> children = _NEFORCE <a class="code hl_function" href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">make_tuple</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(tasks)...);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keyword">auto</span> started = [&amp;]&lt;<span class="keywordtype">size_t</span>... Is&gt;(<a class="code hl_typedef" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">index_sequence</a>&lt;Is...&gt;) {</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        ((_NEFORCE <a class="code hl_function" href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">get&lt;Is&gt;</a>(children).set_cancellation_slot(group.<a class="code hl_function" href="classneforce_1_1cancellation__source.html#a4fc1d7fc6512e8a85ad61f8770fbb306">signal</a>().<a class="code hl_function" href="classneforce_1_1cancellation__signal.html#ac54e711c05a04e1f31867672ac5b3bf4">slot</a>())), ...);</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        <span class="keywordflow">return</span> _NEFORCE <a class="code hl_function" href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">make_tuple</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(executor, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(_NEFORCE <a class="code hl_function" href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">get&lt;Is&gt;</a>(children)))...);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    }(<a class="code hl_typedef" href="group___integer_sequence.html#ga6bd0f1597ccc9681f8e656794dee4fea">index_sequence_for</a>&lt;Tasks...&gt;{});</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    results_type results;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keyword">co_await</span> inner::when_all_seq&lt;0, <span class="keyword">sizeof</span>...(Tasks)&gt;(started, state, results);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keywordflow">if</span> (state.exception_) {</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <a class="code hl_function" href="group___exception_handling.html#ga09d5c2dc1625675845c99869cc8a916c">rethrow_exception</a>(state.exception_);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    }</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keyword">co_return</span> results;</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
+</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span>... Tasks&gt;</div>
+<div class="foldopen" id="foldopen00320" data-start="{" data-end="}">
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="group___coroutine.html#gad9733952c75ab4fe7c3580812c743c46">  320</a></span><a class="code hl_class" href="classneforce_1_1task.html">task&lt;size_t&gt;</a> <a class="code hl_function" href="group___coroutine.html#gad9733952c75ab4fe7c3580812c743c46">when_any</a>(Tasks... tasks) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>...(Tasks) &gt; 0, <span class="stringliteral">&quot;when_any requires at least one task&quot;</span>);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span> </div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <span class="keyword">auto</span> executor = <span class="keyword">co_await</span> inner::current_executor{};</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keywordflow">if</span> (!executor) {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        executor = <a class="code hl_class" href="classneforce_1_1any__executor.html">any_executor</a>(<a class="code hl_function" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">make_inline_executor</a>());</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    }</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span> </div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keyword">auto</span> state = <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;inner::when_any_state&gt;</a>();</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <a class="code hl_class" href="classneforce_1_1cancellation__source.html">cancellation_source</a> group;</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    state-&gt;source_ = &amp;group;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="keyword">auto</span> children = _NEFORCE <a class="code hl_function" href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">make_tuple</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(tasks)...);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    [&amp;]&lt;<span class="keywordtype">size_t</span>... Is&gt;(<a class="code hl_typedef" href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">index_sequence</a>&lt;Is...&gt;) {</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        ((_NEFORCE <a class="code hl_function" href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">get&lt;Is&gt;</a>(children).set_cancellation_slot(group.<a class="code hl_function" href="classneforce_1_1cancellation__source.html#a4fc1d7fc6512e8a85ad61f8770fbb306">signal</a>().<a class="code hl_function" href="classneforce_1_1cancellation__signal.html#ac54e711c05a04e1f31867672ac5b3bf4">slot</a>())), ...);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        (_NEFORCE <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(executor, inner::when_any_runner(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(_NEFORCE <a class="code hl_function" href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">get&lt;Is&gt;</a>(children)),</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>                                                                         state, <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(Is)))),</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>         ...);</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    }(<a class="code hl_typedef" href="group___integer_sequence.html#ga6bd0f1597ccc9681f8e656794dee4fea">index_sequence_for</a>&lt;Tasks...&gt;{});</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keyword">co_await</span> state-&gt;event_;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keyword">co_return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(state-&gt;winner_.load(<a class="code hl_variable" href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">memory_order_acquire</a>));</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>}</div>
+</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00355" data-start="{" data-end="}">
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno"><a class="line" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">  355</a></span><a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;T&gt;</a>&gt; <a class="code hl_function" href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">timeout</a>(<a class="code hl_class" href="classneforce_1_1task.html">task&lt;T&gt;</a> t, <span class="keyword">const</span> <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_class" href="structneforce_1_1duration.html">duration</a>) {</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keyword">auto</span> executor = <span class="keyword">co_await</span> inner::current_executor{};</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keywordflow">if</span> (!executor) {</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        executor = <a class="code hl_class" href="classneforce_1_1any__executor.html">any_executor</a>(<a class="code hl_function" href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">make_inline_executor</a>());</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    }</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">auto</span> state = <a class="code hl_function" href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">make_shared&lt;inner::timeout_state&lt;T&gt;</a>&gt;();</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <a class="code hl_class" href="classneforce_1_1cancellation__source.html">cancellation_source</a> source;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1cancellation__source.html">cancellation_source</a> sleeper_source;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">auto</span> runner = inner::timeout_task_runner(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(t), state);</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    runner.set_cancellation_slot(source.signal().slot());</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    _NEFORCE <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(executor, <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(runner)));</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    <span class="keyword">auto</span> sleeper = inner::timeout_sleep_runner&lt;T&gt;(<a class="code hl_class" href="structneforce_1_1duration.html">duration</a>, state, source);</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    sleeper.set_cancellation_slot(sleeper_source.<a class="code hl_function" href="classneforce_1_1cancellation__source.html#a4fc1d7fc6512e8a85ad61f8770fbb306">signal</a>().<a class="code hl_function" href="classneforce_1_1cancellation__signal.html#ac54e711c05a04e1f31867672ac5b3bf4">slot</a>());</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    _NEFORCE <a class="code hl_function" href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">detach</a>(_NEFORCE <a class="code hl_function" href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">spawn</a>(executor, _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(sleeper)));</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span> </div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    <span class="keyword">co_await</span> state-&gt;event_;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    sleeper_source.<a class="code hl_function" href="classneforce_1_1cancellation__source.html#ad3a85e4f5fb6add630d7ad9b53784181">cancel</a>();</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    <span class="keywordflow">if</span> (state-&gt;exception_) {</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <a class="code hl_function" href="group___exception_handling.html#ga09d5c2dc1625675845c99869cc8a916c">rethrow_exception</a>(state-&gt;exception_);</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    }</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    <span class="keywordflow">if</span> (state-&gt;timed_out_) {</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keyword">co_return</span> unexpected(<a class="code hl_function" href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">make_error_code</a>(<a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">errc::timed_out</a>));</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    }</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="keyword">co_return</span> _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(*state-&gt;value_);</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>}</div>
+</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span> <span class="comment">// Coroutine</span></div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> <span class="comment">// AsyncComponents</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span> </div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_COROUTINE_COMPOSE_HPP__</span></div>
+<div class="ttc" id="aany__executor_8hpp_html"><div class="ttname"><a href="any__executor_8hpp.html">any_executor.hpp</a></div><div class="ttdoc">类型擦除执行器</div></div>
+<div class="ttc" id="ac_09_09config_8hpp_html"><div class="ttname"><a href="c_09_09config_8hpp.html">c++config.hpp</a></div><div class="ttdoc">核心配置头文件</div></div>
+<div class="ttc" id="acancellation_8hpp_html"><div class="ttname"><a href="cancellation_8hpp.html">cancellation.hpp</a></div><div class="ttdoc">异步取消</div></div>
+<div class="ttc" id="aclassneforce_1_1any__executor_html"><div class="ttname"><a href="classneforce_1_1any__executor.html">neforce::any_executor</a></div><div class="ttdoc">类型擦除执行器</div><div class="ttdef"><b>定义</b> <a href="any__executor_8hpp_source.html#l00035">any_executor.hpp:35</a></div></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__signal_html_ac54e711c05a04e1f31867672ac5b3bf4"><div class="ttname"><a href="classneforce_1_1cancellation__signal.html#ac54e711c05a04e1f31867672ac5b3bf4">neforce::cancellation_signal::slot</a></div><div class="ttdeci">cancellation_slot slot() const</div><div class="ttdoc">创建一个取消槽</div></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__source_html"><div class="ttname"><a href="classneforce_1_1cancellation__source.html">neforce::cancellation_source</a></div><div class="ttdoc">取消源</div><div class="ttdef"><b>定义</b> <a href="cancellation_8hpp_source.html#l00241">cancellation.hpp:241</a></div></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__source_html_a4fc1d7fc6512e8a85ad61f8770fbb306"><div class="ttname"><a href="classneforce_1_1cancellation__source.html#a4fc1d7fc6512e8a85ad61f8770fbb306">neforce::cancellation_source::signal</a></div><div class="ttdeci">cancellation_signal signal() const</div><div class="ttdoc">创建一个取消信号</div></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__source_html_ad3a85e4f5fb6add630d7ad9b53784181"><div class="ttname"><a href="classneforce_1_1cancellation__source.html#ad3a85e4f5fb6add630d7ad9b53784181">neforce::cancellation_source::cancel</a></div><div class="ttdeci">void cancel(error_code reason=make_cancellation_error()) const</div><div class="ttdoc">请求取消</div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
+<div class="ttc" id="aerrc_8hpp_html"><div class="ttname"><a href="errc_8hpp.html">errc.hpp</a></div><div class="ttdoc">系统错误码枚举</div></div>
+<div class="ttc" id="agroup___async_html_ga62fae7780686a01cf8f94a914db3e161"><div class="ttname"><a href="group___async.html#ga62fae7780686a01cf8f94a914db3e161">neforce::get</a></div><div class="ttdeci">enable_if_t&lt; is_void_v&lt; T &gt;, future_result_t&lt; T &gt; &gt; get(future&lt; T &gt; &amp;f)</div><div class="ttdoc">通用future结果获取函数</div><div class="ttdef"><b>定义</b> <a href="future_8hpp_source.html#l01370">future.hpp:1370</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga03706307dfd5935a70231db1d42be8f6"><div class="ttname"><a href="group___coroutine.html#ga03706307dfd5935a70231db1d42be8f6">neforce::await_resume</a></div><div class="ttdeci">auto await_resume(Awaiter &amp;awaiter) -&gt; decltype(awaiter.await_resume())</div><div class="ttdoc">取等待器结果</div><div class="ttdef"><b>定义</b> <a href="await_8hpp_source.html#l00062">await.hpp:62</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga256f3211b785b1c332316414931818dd"><div class="ttname"><a href="group___coroutine.html#ga256f3211b785b1c332316414931818dd">neforce::make_error_code</a></div><div class="ttdeci">error_code make_error_code(const async_error e) noexcept</div><div class="ttdoc">构造异步错误码</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00080">task.hpp:80</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga282c42c1a3a532adad7e40a4f50ff60e"><div class="ttname"><a href="group___coroutine.html#ga282c42c1a3a532adad7e40a4f50ff60e">neforce::when_all</a></div><div class="ttdeci">auto when_all(Tasks... tasks) -&gt; task&lt; tuple&lt; typename inner::when_all_value&lt; typename Tasks::promise_type::value_type &gt;::type... &gt; &gt;</div><div class="ttdoc">并发等待全部任务</div><div class="ttdef"><b>定义</b> <a href="#l00284">compose.hpp:284</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga47e7537834b2416e95fd9d3777c30022"><div class="ttname"><a href="group___coroutine.html#ga47e7537834b2416e95fd9d3777c30022">neforce::timeout</a></div><div class="ttdeci">task&lt; result&lt; T &gt; &gt; timeout(task&lt; T &gt; t, const milliseconds duration)</div><div class="ttdoc">给任务加超时</div><div class="ttdef"><b>定义</b> <a href="#l00355">compose.hpp:355</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga5b502fbd006456122224f24861c3b4e3"><div class="ttname"><a href="group___coroutine.html#ga5b502fbd006456122224f24861c3b4e3">neforce::sleep_for</a></div><div class="ttdeci">sleep_awaiter sleep_for(const milliseconds duration)</div><div class="ttdoc">休眠指定时长</div><div class="ttdef"><b>定义</b> <a href="timer_8hpp_source.html#l00153">timer.hpp:153</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga5e16bb856839d91c7837a104c88b561c"><div class="ttname"><a href="group___coroutine.html#ga5e16bb856839d91c7837a104c88b561c">neforce::detach</a></div><div class="ttdeci">void detach(task&lt; T &gt; t)</div><div class="ttdoc">分离任务</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00432">fiber/task.hpp:432</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gabb184980d6d8c22ec269d4176698d908"><div class="ttname"><a href="group___coroutine.html#gabb184980d6d8c22ec269d4176698d908">neforce::spawn</a></div><div class="ttdeci">task&lt; T &gt; spawn(any_executor ex, task&lt; T &gt; t)</div><div class="ttdoc">启动任务</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00414">fiber/task.hpp:414</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gad0a9ef033fedb1db4706d66a1f9dbb27"><div class="ttname"><a href="group___coroutine.html#gad0a9ef033fedb1db4706d66a1f9dbb27">neforce::await_ready</a></div><div class="ttdeci">bool await_ready(Awaiter &amp;awaiter)</div><div class="ttdoc">判断等待器是否已完成</div><div class="ttdef"><b>定义</b> <a href="await_8hpp_source.html#l00051">await.hpp:51</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_gad9733952c75ab4fe7c3580812c743c46"><div class="ttname"><a href="group___coroutine.html#gad9733952c75ab4fe7c3580812c743c46">neforce::when_any</a></div><div class="ttdeci">task&lt; size_t &gt; when_any(Tasks... tasks)</div><div class="ttdoc">并发等待首个完成的任务</div><div class="ttdef"><b>定义</b> <a href="#l00320">compose.hpp:320</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4a26934eb377001f66e37289a5c93fe284">neforce::frame_status::failed</a></div><div class="ttdeci">@ failed</div><div class="ttdoc">因异常结束</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00040">frame.hpp:40</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">neforce::errc::timed_out</a></div><div class="ttdeci">@ timed_out</div><div class="ttdoc">超时</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00064">errc.hpp:64</a></div></div>
+<div class="ttc" id="agroup___exception_handling_html_ga09d5c2dc1625675845c99869cc8a916c"><div class="ttname"><a href="group___exception_handling.html#ga09d5c2dc1625675845c99869cc8a916c">neforce::rethrow_exception</a></div><div class="ttdeci">void rethrow_exception(const exception_ptr &amp;p)</div><div class="ttdoc">重新抛出异常</div></div>
+<div class="ttc" id="agroup___exception_handling_html_gaf0efe4ba1751e45e66d3311a3fd348c2"><div class="ttname"><a href="group___exception_handling.html#gaf0efe4ba1751e45e66d3311a3fd348c2">neforce::current_exception</a></div><div class="ttdeci">exception_ptr current_exception() noexcept</div><div class="ttdoc">获取当前异常</div></div>
+<div class="ttc" id="agroup___executor_html_ga593de793d8249b335a696ee93d9f2ae7"><div class="ttname"><a href="group___executor.html#ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</a></div><div class="ttdeci">inline_executor &amp; make_inline_executor() noexcept</div><div class="ttdoc">获取进程级内联执行器</div></div>
+<div class="ttc" id="agroup___h_t_t_p2_html_ggada225e3a5ddc9a71fc7af99daeaebfcfa10aec35353f9c4096a71c38654c3d402"><div class="ttname"><a href="group___h_t_t_p2.html#ggada225e3a5ddc9a71fc7af99daeaebfcfa10aec35353f9c4096a71c38654c3d402">neforce::http::http2_error::cancel</a></div><div class="ttdeci">@ cancel</div><div class="ttdoc">流取消</div><div class="ttdef"><b>定义</b> <a href="http2__protocol_8hpp_source.html#l00094">http2_protocol.hpp:94</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1"><div class="ttname"><a href="group___h_t_t_p.html#gga42efc0a69821d90b593633f04f6aa24aad9a22d7a8178d5b42a8750123cbfe5b1">neforce::http::http_stream_completion::complete</a></div><div class="ttdeci">@ complete</div><div class="ttdoc">正文和尾部字段已完整接收</div><div class="ttdef"><b>定义</b> <a href="http__client__message_8hpp_source.html#l00037">http_client_message.hpp:37</a></div></div>
+<div class="ttc" id="agroup___integer_sequence_html_ga05100867bd68ca47f2098124ceb69311"><div class="ttname"><a href="group___integer_sequence.html#ga05100867bd68ca47f2098124ceb69311">neforce::index_sequence</a></div><div class="ttdeci">integer_sequence&lt; size_t, Values... &gt; index_sequence</div><div class="ttdoc">索引序列</div><div class="ttdef"><b>定义</b> <a href="integer__sequence_8hpp_source.html#l00068">integer_sequence.hpp:68</a></div></div>
+<div class="ttc" id="agroup___integer_sequence_html_ga6bd0f1597ccc9681f8e656794dee4fea"><div class="ttname"><a href="group___integer_sequence.html#ga6bd0f1597ccc9681f8e656794dee4fea">neforce::index_sequence_for</a></div><div class="ttdeci">make_index_sequence&lt; sizeof...(Types)&gt; index_sequence_for</div><div class="ttdoc">根据类型参数包生成索引序列</div><div class="ttdef"><b>定义</b> <a href="integer__sequence_8hpp_source.html#l00088">integer_sequence.hpp:88</a></div></div>
+<div class="ttc" id="agroup___memory_order_html_ga6367df7d3e137e9b30e17740435d1816"><div class="ttname"><a href="group___memory_order.html#ga6367df7d3e137e9b30e17740435d1816">neforce::memory_order_acquire</a></div><div class="ttdeci">constexpr auto memory_order_acquire</div><div class="ttdoc">获取内存顺序常量</div><div class="ttdef"><b>定义</b> <a href="memory__order_8hpp_source.html#l00176">memory_order.hpp:176</a></div></div>
+<div class="ttc" id="agroup___shared_pointer_html_gacdaa04ead5936b6c9e0f024297dcf54f"><div class="ttname"><a href="group___shared_pointer.html#gacdaa04ead5936b6c9e0f024297dcf54f">neforce::make_shared</a></div><div class="ttdeci">enable_if_t&lt;!is_unbounded_array_v&lt; T &gt; &amp;&amp;is_constructible_v&lt; T, Args... &gt;, shared_ptr&lt; T &gt; &gt; make_shared(Args &amp;&amp;... args)</div><div class="ttdoc">融合分配创建共享指针</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00849">shared_ptr.hpp:849</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a"><div class="ttname"><a href="group___t_u_i.html#ggaf1b3400a7bf0cfa880ac729ec138d8a8a599dcce2998a6b40b1e38e8c6006cb0a">neforce::tui::syntax_class::type</a></div><div class="ttdeci">@ type</div><div class="ttdoc">类型/类名</div><div class="ttdef"><b>定义</b> <a href="highlight_8hpp_source.html#l00032">highlight.hpp:32</a></div></div>
+<div class="ttc" id="agroup___thread_html_gab48dfcd9fbacf6954f0263d088d8f43c"><div class="ttname"><a href="group___thread.html#gab48dfcd9fbacf6954f0263d088d8f43c">neforce::this_thread::handle</a></div><div class="ttdeci">thread::native_handle_type handle() noexcept</div><div class="ttdoc">获取当前线程句柄</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00434">thread.hpp:434</a></div></div>
+<div class="ttc" id="agroup___tuple_html_gac9c85283cadcb5ea85eb63f853f53f48"><div class="ttname"><a href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">neforce::make_tuple</a></div><div class="ttdeci">constexpr tuple&lt; unwrap_ref_decay_t&lt; Types &gt;... &gt; make_tuple(Types &amp;&amp;... args)</div><div class="ttdoc">从参数创建元组</div><div class="ttdef"><b>定义</b> <a href="tuple_8hpp_source.html#l00751">tuple.hpp:751</a></div></div>
+<div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="astructneforce_1_1duration_html"><div class="ttname"><a href="structneforce_1_1duration.html">neforce::duration</a></div><div class="ttdoc">持续时间类模板</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00176">duration.hpp:176</a></div></div>
+<div class="ttc" id="atask_8hpp_html"><div class="ttname"><a href="task_8hpp.html">task.hpp</a></div><div class="ttdoc">唯一异步任务类型</div></div>
+<div class="ttc" id="atimer_8hpp_html"><div class="ttname"><a href="timer_8hpp.html">timer.hpp</a></div><div class="ttdoc">协程定时与让出</div></div>
+<div class="ttc" id="atuple_8hpp_html"><div class="ttname"><a href="tuple_8hpp.html">tuple.hpp</a></div><div class="ttdoc">元组实现</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><b>coroutine</b></li><li class="navelem"><a href="compose_8hpp.html">compose.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

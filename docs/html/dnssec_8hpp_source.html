@@ -1,0 +1,323 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: dnssec.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dnssec_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">dnssec.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="dnssec_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_DNS_DNSSEC_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_DNS_DNSSEC_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;<a class="code" href="datetime_8hpp.html">NeForce/core/time/datetime.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &quot;<a class="code" href="dns__message_8hpp.html">NeForce/network/dns/dns_message.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>NEFORCE_BEGIN_DNS__</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html">   46</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dnssec__dnskey.html">dnssec_dnskey</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#aa2c3b2fe60aa70d302a3710f7865924d">   47</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#aa2c3b2fe60aa70d302a3710f7865924d">flags</a>{0};      </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#a7be02cc20674d130eae8a9a90cc630b2">   48</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#a7be02cc20674d130eae8a9a90cc630b2">protocol</a>{3};    </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#adb216ac3a38cdd01e953aa807fd2fb34">   49</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#adb216ac3a38cdd01e953aa807fd2fb34">algorithm</a>{0};   </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#aa302a25ef7261015f57a81a44307a224">   50</a></span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#aa302a25ef7261015f57a81a44307a224">public_key</a>; </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#afb452f6b2f65963af7fef0796851f7af">   51</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#afb452f6b2f65963af7fef0796851f7af">key_tag</a>{0};    </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#a4067bbd841dcf6d051e542dd18bcf096">   57</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1dnssec__dnskey.html#a4067bbd841dcf6d051e542dd18bcf096">zone_key</a>() const noexcept { <span class="keywordflow">return</span> (<a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#aa2c3b2fe60aa70d302a3710f7865924d">flags</a> &amp; 0x0100) != 0; }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__dnskey.html#ab6e825f67e95f6f0022fe617013c2e85">   63</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="structneforce_1_1dnssec__dnskey.html#ab6e825f67e95f6f0022fe617013c2e85">secure_entry_point</a>() const noexcept { <span class="keywordflow">return</span> (<a class="code hl_variable" href="structneforce_1_1dnssec__dnskey.html#aa2c3b2fe60aa70d302a3710f7865924d">flags</a> &amp; 0x0001) != 0; }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>};</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="};">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__ds.html">   70</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dnssec__ds.html">dnssec_ds</a> {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__ds.html#a5a09cf21f0ea35d3ba3f4505ab4c9fba">   71</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__ds.html#a5a09cf21f0ea35d3ba3f4505ab4c9fba">key_tag</a>{0};    </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__ds.html#a4238cccc63a04f7d923ede17928ccce5">   72</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__ds.html#a4238cccc63a04f7d923ede17928ccce5">algorithm</a>{0};   </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__ds.html#a08c2bd924a4a6ec0150bd53bb8935125">   73</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__ds.html#a08c2bd924a4a6ec0150bd53bb8935125">digest_type</a>{0}; </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__ds.html#a153f223a79f3c32aac044e5f9997f678">   74</a></span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1dnssec__ds.html#a153f223a79f3c32aac044e5f9997f678">digest</a>;     </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="foldopen" id="foldopen00081" data-start="{" data-end="};">
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html">   81</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dnssec__rrsig.html">dnssec_rrsig</a> {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#a4d8c9921975a1561365129f02bab130d">   82</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#a4d8c9921975a1561365129f02bab130d">type_covered</a>{0};  </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#af9e89116a832517b7c3d65d773505bed">   83</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#af9e89116a832517b7c3d65d773505bed">algorithm</a>{0};      </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#ae6f39e28d2426cb5815e89d9d937f452">   84</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#ae6f39e28d2426cb5815e89d9d937f452">labels</a>{0};         </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#a4d380bc582f70a012e690517ecaa139b">   85</a></span>    <a class="code hl_class" href="classneforce_1_1timestamp.html">timestamp</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#a4d380bc582f70a012e690517ecaa139b">original_ttl</a>{0}; </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#ab8483830d1b4d0ff89d822fa6d3511bd">   86</a></span>    <a class="code hl_class" href="classneforce_1_1timestamp.html">timestamp</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#ab8483830d1b4d0ff89d822fa6d3511bd">expiration</a>{0};   </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#a8288697e07ec6ec3c2335174c79e346b">   87</a></span>    <a class="code hl_class" href="classneforce_1_1timestamp.html">timestamp</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#a8288697e07ec6ec3c2335174c79e346b">inception</a>{0};    </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#aa53d98805e4663e3cc1274e36493726d">   88</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#aa53d98805e4663e3cc1274e36493726d">key_tag</a>{0};       </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#a9c3d1c15aafa076efcdc00dd1f07a562">   89</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#a9c3d1c15aafa076efcdc00dd1f07a562">signer</a>;             </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__rrsig.html#a19ffe910a21decd045333b8bcfb22826">   90</a></span>    <a class="code hl_typedef" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> <a class="code hl_variable" href="structneforce_1_1dnssec__rrsig.html#a19ffe910a21decd045333b8bcfb22826">signature</a>;     </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>};</div>
+</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="foldopen" id="foldopen00097" data-start="{" data-end="};">
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__validation.html">   97</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1dnssec__validation.html">dnssec_validation</a> {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__validation.html#adf7ff57bc01d2e88372023bcc48809ee">   98</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dnssec__validation.html#adf7ff57bc01d2e88372023bcc48809ee">secure</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__validation.html#ab9482b176ab817f6b613c7d07ff47ecf">   99</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1dnssec__validation.html#ab9482b176ab817f6b613c7d07ff47ecf">bogus</a>{<span class="keyword">false</span>};  </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="structneforce_1_1dnssec__validation.html#a9f72593bb2e4e2b5d4bff1c9cf59b85e">  100</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1dnssec__validation.html#a9f72593bb2e4e2b5d4bff1c9cf59b85e">reason</a>;      </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="};">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html">  110</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1dns__trust__anchor__store.html#aa34bf901c7a89114ab3a4df23863567b">dns_trust_anchor_store</a> {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="};">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3a">  116</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3a">anchor_state</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3aa4cec9a9b74d05916b2289aa29483f673">  117</a></span>        add_pending,    </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3aa9f7d0ee82b6a6ca7ddeae841f3253059">  118</a></span>        <a class="code hl_enumvalue" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">valid</a>,          </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3aab19ea19deb3cbbcaddaa8d73004e8e85">  119</a></span>        remove_pending, </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3aab07286ebbb5bc7aa91cc3eaa8bc19711">  120</a></span>        removed         </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    };</div>
+</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;impl&gt;</a> impl_;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_class" href="classneforce_1_1dns__trust__anchor__store.html">~dns_trust_anchor_store</a>();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#aa34bf901c7a89114ab3a4df23863567b">  135</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dns__trust__anchor__store.html#aa34bf901c7a89114ab3a4df23863567b">dns_trust_anchor_store</a>(<a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> holddown = <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>{30U * 24U * 60U * 60U}, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> anchors = {});</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    dns_trust_anchor_store(<span class="keyword">const</span> dns_trust_anchor_store&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    dns_trust_anchor_store&amp; operator=(<span class="keyword">const</span> dns_trust_anchor_store&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#ae3c5393107245d1acd4f1a32458bbb4c">  146</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_function" href="classneforce_1_1dns__trust__anchor__store.html#ae3c5393107245d1acd4f1a32458bbb4c">observe</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a>&amp; dnskey_rrset, <a class="code hl_typedef" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> now);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#aa32e6765660ad1b34bc032efbc0dc737">  152</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_function" href="classneforce_1_1dns__trust__anchor__store.html#aa32e6765660ad1b34bc032efbc0dc737">anchors</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classneforce_1_1dns__trust__anchor__store.html#a9f863c6293ec670e080fc71ed001f10a">  160</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3a">anchor_state</a> <a class="code hl_function" href="classneforce_1_1dns__trust__anchor__store.html#a9f863c6293ec670e080fc71ed001f10a">state_for</a>(<a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> key_tag, <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> algorithm) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>};</div>
+</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="group___d_n_s.html#gafbbaf9437973f74091ec26ff9ffffbda">  169</a></span><span class="keyword">using </span><a class="code hl_typedef" href="group___d_n_s.html#gafbbaf9437973f74091ec26ff9ffffbda">dnssec_fetch</a> = function&lt;<a class="code hl_struct" href="structneforce_1_1dns__query__result.html">dns_query_result</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>, <a class="code hl_enumeration" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a>)&gt;;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="foldopen" id="foldopen00179" data-start="{" data-end="};">
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html">  179</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a59062081c57a89249e45c31b21974d66">dnssec_validator</a> {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a59062081c57a89249e45c31b21974d66">  186</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a59062081c57a89249e45c31b21974d66">dnssec_validator</a>(<a class="code hl_typedef" href="group___d_n_s.html#gafbbaf9437973f74091ec26ff9ffffbda">dnssec_fetch</a> fetch, <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> trust_anchors = {});</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a76d7fddcfb8bf3512685e182b8218e28">  195</a></span>    NEFORCE_NODISCARD <a class="code hl_struct" href="structneforce_1_1dnssec__validation.html">dnssec_validation</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a76d7fddcfb8bf3512685e182b8218e28">validate</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__query__result.html">dns_query_result</a>&amp; <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> qname,</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                                                 <a class="code hl_enumeration" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> qtype) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a6ee850e732db03b81ee78792eae2e367">  203</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;dnssec_dnskey&gt;</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a6ee850e732db03b81ee78792eae2e367">parse_dnskey</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; record);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a191e504244717786dcf76ce52c935ded">  210</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;dnssec_ds&gt;</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a191e504244717786dcf76ce52c935ded">parse_ds</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; record);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a80b46d01522c8392fca89324fdc3cb4d">  217</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;dnssec_rrsig&gt;</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a80b46d01522c8392fca89324fdc3cb4d">parse_rrsig</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; record);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a6c9d7bf15c470d94dd5df18200acb806">  224</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a6c9d7bf15c470d94dd5df18200acb806">key_tag</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; dnskey);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a7ea4f6801130a84a5fe1274402141aee">  232</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a7ea4f6801130a84a5fe1274402141aee">verify_ds</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; ds, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; dnskey);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a91fc97e2930870140f82fca0c474a8a4">  243</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a91fc97e2930870140f82fca0c474a8a4">verify_rrsig</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a>&amp; rrset, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; rrsig,</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                                               <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1dns__record.html">dns_record</a>&amp; dnskey, <a class="code hl_typedef" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> now = 0, <span class="keywordtype">string</span>* error = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#a28299f30fc1d4c6a0804f510b4dc7266">  251</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#a28299f30fc1d4c6a0804f510b4dc7266">is_supported_algorithm</a>(<a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> algorithm) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="classneforce_1_1dnssec__validator.html#af3b6379148af2db4a79cd3bb7c79c171">  257</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;dns_record&gt;</a> <a class="code hl_function" href="classneforce_1_1dnssec__validator.html#af3b6379148af2db4a79cd3bb7c79c171">default_trust_anchors</a>();</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;impl&gt;</a> impl_;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>};</div>
+</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> <span class="comment">// DNS</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>NEFORCE_END_DNS__</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_DNS_DNSSEC_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html">neforce::dns_trust_anchor_store</a></div><div class="ttdoc">信任锚状态机</div><div class="ttdef"><b>定义</b> <a href="#l00110">dnssec.hpp:110</a></div></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html_a1421e189e37bcd5976cf2770df463e3a"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html#a1421e189e37bcd5976cf2770df463e3a">neforce::dns_trust_anchor_store::anchor_state</a></div><div class="ttdeci">anchor_state</div><div class="ttdoc">信任锚状态</div><div class="ttdef"><b>定义</b> <a href="#l00116">dnssec.hpp:116</a></div></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html_a9f863c6293ec670e080fc71ed001f10a"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html#a9f863c6293ec670e080fc71ed001f10a">neforce::dns_trust_anchor_store::state_for</a></div><div class="ttdeci">anchor_state state_for(uint16_t key_tag, uint8_t algorithm) const</div><div class="ttdoc">查询指定密钥的状态</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html_aa32e6765660ad1b34bc032efbc0dc737"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html#aa32e6765660ad1b34bc032efbc0dc737">neforce::dns_trust_anchor_store::anchors</a></div><div class="ttdeci">vector&lt; dns_record &gt; anchors() const</div><div class="ttdoc">获取当前有效锚</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html_aa34bf901c7a89114ab3a4df23863567b"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html#aa34bf901c7a89114ab3a4df23863567b">neforce::dns_trust_anchor_store::dns_trust_anchor_store</a></div><div class="ttdeci">dns_trust_anchor_store(seconds holddown=seconds{30U *24U *60U *60U}, vector&lt; dns_record &gt; anchors={})</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dns__trust__anchor__store_html_ae3c5393107245d1acd4f1a32458bbb4c"><div class="ttname"><a href="classneforce_1_1dns__trust__anchor__store.html#ae3c5393107245d1acd4f1a32458bbb4c">neforce::dns_trust_anchor_store::observe</a></div><div class="ttdeci">vector&lt; dns_record &gt; observe(const vector&lt; dns_record &gt; &amp;dnskey_rrset, uint32_t now)</div><div class="ttdoc">观察一次 DNSKEY RRset</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a191e504244717786dcf76ce52c935ded"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a191e504244717786dcf76ce52c935ded">neforce::dnssec_validator::parse_ds</a></div><div class="ttdeci">static optional&lt; dnssec_ds &gt; parse_ds(const dns_record &amp;record)</div><div class="ttdoc">解析 DS 记录</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a28299f30fc1d4c6a0804f510b4dc7266"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a28299f30fc1d4c6a0804f510b4dc7266">neforce::dnssec_validator::is_supported_algorithm</a></div><div class="ttdeci">static bool is_supported_algorithm(uint8_t algorithm) noexcept</div><div class="ttdoc">查询算法是否受支持</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a59062081c57a89249e45c31b21974d66"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a59062081c57a89249e45c31b21974d66">neforce::dnssec_validator::dnssec_validator</a></div><div class="ttdeci">dnssec_validator(dnssec_fetch fetch, vector&lt; dns_record &gt; trust_anchors={})</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a6c9d7bf15c470d94dd5df18200acb806"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a6c9d7bf15c470d94dd5df18200acb806">neforce::dnssec_validator::key_tag</a></div><div class="ttdeci">static uint16_t key_tag(const dns_record &amp;dnskey)</div><div class="ttdoc">计算 DNSKEY 的密钥标签</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a6ee850e732db03b81ee78792eae2e367"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a6ee850e732db03b81ee78792eae2e367">neforce::dnssec_validator::parse_dnskey</a></div><div class="ttdeci">static optional&lt; dnssec_dnskey &gt; parse_dnskey(const dns_record &amp;record)</div><div class="ttdoc">解析 DNSKEY 记录</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a76d7fddcfb8bf3512685e182b8218e28"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a76d7fddcfb8bf3512685e182b8218e28">neforce::dnssec_validator::validate</a></div><div class="ttdeci">dnssec_validation validate(const dns_query_result &amp;result, string_view qname, dns_record::raw qtype) const</div><div class="ttdoc">验证一次 DNS 应答</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a7ea4f6801130a84a5fe1274402141aee"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a7ea4f6801130a84a5fe1274402141aee">neforce::dnssec_validator::verify_ds</a></div><div class="ttdeci">static bool verify_ds(const dns_record &amp;ds, const dns_record &amp;dnskey)</div><div class="ttdoc">用 DNSKEY 校验 DS 摘要</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a80b46d01522c8392fca89324fdc3cb4d"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a80b46d01522c8392fca89324fdc3cb4d">neforce::dnssec_validator::parse_rrsig</a></div><div class="ttdeci">static optional&lt; dnssec_rrsig &gt; parse_rrsig(const dns_record &amp;record)</div><div class="ttdoc">解析 RRSIG 记录</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_a91fc97e2930870140f82fca0c474a8a4"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#a91fc97e2930870140f82fca0c474a8a4">neforce::dnssec_validator::verify_rrsig</a></div><div class="ttdeci">static bool verify_rrsig(const vector&lt; dns_record &gt; &amp;rrset, const dns_record &amp;rrsig, const dns_record &amp;dnskey, seconds now=0, string *error=nullptr)</div><div class="ttdoc">用 DNSKEY 校验 RRset 的 RRSIG</div></div>
+<div class="ttc" id="aclassneforce_1_1dnssec__validator_html_af3b6379148af2db4a79cd3bb7c79c171"><div class="ttname"><a href="classneforce_1_1dnssec__validator.html#af3b6379148af2db4a79cd3bb7c79c171">neforce::dnssec_validator::default_trust_anchors</a></div><div class="ttdeci">static vector&lt; dns_record &gt; default_trust_anchors()</div><div class="ttdoc">获取内置根区信任锚</div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1timestamp_html"><div class="ttname"><a href="classneforce_1_1timestamp.html">neforce::timestamp</a></div><div class="ttdoc">时间戳类</div><div class="ttdef"><b>定义</b> <a href="datetime_8hpp_source.html#l01479">datetime.hpp:1479</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="adatetime_8hpp_html"><div class="ttname"><a href="datetime_8hpp.html">datetime.hpp</a></div><div class="ttdoc">日期时间处理库</div></div>
+<div class="ttc" id="adns__message_8hpp_html"><div class="ttname"><a href="dns__message_8hpp.html">dns_message.hpp</a></div><div class="ttdoc">DNS协议消息定义</div></div>
+<div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
+<div class="ttc" id="agroup___container_html_ga334b1ea628395ee46f944d7eacc50543"><div class="ttname"><a href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">neforce::byte_vector</a></div><div class="ttdeci">vector&lt; byte_t &gt; byte_vector</div><div class="ttdoc">字节向量类型别名</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l01599">vector.hpp:1599</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga4d7d3599901e73c7d6bf65a66e80b534"><div class="ttname"><a href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">neforce::uint32_t</a></div><div class="ttdeci">unsigned int uint32_t</div><div class="ttdoc">32位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00141">typeinfo/types.hpp:141</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___d_n_s_html_gafbbaf9437973f74091ec26ff9ffffbda"><div class="ttname"><a href="group___d_n_s.html#gafbbaf9437973f74091ec26ff9ffffbda">neforce::dnssec_fetch</a></div><div class="ttdeci">function&lt; dns_query_result(string_view, dns_record::raw)&gt; dnssec_fetch</div><div class="ttdoc">DNSSEC 辅助查询回调</div><div class="ttdef"><b>定义</b> <a href="#l00169">dnssec.hpp:169</a></div></div>
+<div class="ttc" id="agroup___duration_html_ga8254730759b00eba24c4a01b0c8e10c3"><div class="ttname"><a href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">neforce::seconds</a></div><div class="ttdeci">duration&lt; int64_t &gt; seconds</div><div class="ttdoc">秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00158">duration.hpp:158</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059"><div class="ttname"><a href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">neforce::dane_status::valid</a></div><div class="ttdeci">@ valid</div><div class="ttdoc">至少一条 TLSA 记录与证书匹配</div><div class="ttdef"><b>定义</b> <a href="smtp__transport__policy_8hpp_source.html#l00278">smtp_transport_policy.hpp:278</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1dns__query__result_html"><div class="ttname"><a href="structneforce_1_1dns__query__result.html">neforce::dns_query_result</a></div><div class="ttdoc">DNS查询结果结构</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00558">dns_message.hpp:558</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__record_html"><div class="ttname"><a href="structneforce_1_1dns__record.html">neforce::dns_record</a></div><div class="ttdoc">DNS资源记录结构</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00316">dns_message.hpp:316</a></div></div>
+<div class="ttc" id="astructneforce_1_1dns__record_html_a03c1de9f39f60c8ee0e065f5d10fd435"><div class="ttname"><a href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">neforce::dns_record::raw</a></div><div class="ttdeci">raw</div><div class="ttdoc">DNS 记录类型枚举</div><div class="ttdef"><b>定义</b> <a href="dns__message_8hpp_source.html#l00321">dns_message.hpp:321</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html">neforce::dnssec_dnskey</a></div><div class="ttdoc">解析后的 DNSKEY 记录=</div><div class="ttdef"><b>定义</b> <a href="#l00046">dnssec.hpp:46</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_a4067bbd841dcf6d051e542dd18bcf096"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#a4067bbd841dcf6d051e542dd18bcf096">neforce::dnssec_dnskey::zone_key</a></div><div class="ttdeci">bool zone_key() const noexcept</div><div class="ttdoc">是否为区域密钥</div><div class="ttdef"><b>定义</b> <a href="#l00057">dnssec.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_a7be02cc20674d130eae8a9a90cc630b2"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#a7be02cc20674d130eae8a9a90cc630b2">neforce::dnssec_dnskey::protocol</a></div><div class="ttdeci">uint8_t protocol</div><div class="ttdoc">协议号，必须为 3</div><div class="ttdef"><b>定义</b> <a href="#l00048">dnssec.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_aa2c3b2fe60aa70d302a3710f7865924d"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#aa2c3b2fe60aa70d302a3710f7865924d">neforce::dnssec_dnskey::flags</a></div><div class="ttdeci">uint16_t flags</div><div class="ttdoc">标志位（bit 7 = ZONE，bit 15 = SEP）</div><div class="ttdef"><b>定义</b> <a href="#l00047">dnssec.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_aa302a25ef7261015f57a81a44307a224"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#aa302a25ef7261015f57a81a44307a224">neforce::dnssec_dnskey::public_key</a></div><div class="ttdeci">byte_vector public_key</div><div class="ttdoc">公钥字节</div><div class="ttdef"><b>定义</b> <a href="#l00050">dnssec.hpp:50</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_ab6e825f67e95f6f0022fe617013c2e85"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#ab6e825f67e95f6f0022fe617013c2e85">neforce::dnssec_dnskey::secure_entry_point</a></div><div class="ttdeci">bool secure_entry_point() const noexcept</div><div class="ttdoc">是否为安全入口点密钥</div><div class="ttdef"><b>定义</b> <a href="#l00063">dnssec.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_adb216ac3a38cdd01e953aa807fd2fb34"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#adb216ac3a38cdd01e953aa807fd2fb34">neforce::dnssec_dnskey::algorithm</a></div><div class="ttdeci">uint8_t algorithm</div><div class="ttdoc">签名算法</div><div class="ttdef"><b>定义</b> <a href="#l00049">dnssec.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__dnskey_html_afb452f6b2f65963af7fef0796851f7af"><div class="ttname"><a href="structneforce_1_1dnssec__dnskey.html#afb452f6b2f65963af7fef0796851f7af">neforce::dnssec_dnskey::key_tag</a></div><div class="ttdeci">uint16_t key_tag</div><div class="ttdoc">密钥标签</div><div class="ttdef"><b>定义</b> <a href="#l00051">dnssec.hpp:51</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__ds_html"><div class="ttname"><a href="structneforce_1_1dnssec__ds.html">neforce::dnssec_ds</a></div><div class="ttdoc">解析后的 DS 记录</div><div class="ttdef"><b>定义</b> <a href="#l00070">dnssec.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__ds_html_a08c2bd924a4a6ec0150bd53bb8935125"><div class="ttname"><a href="structneforce_1_1dnssec__ds.html#a08c2bd924a4a6ec0150bd53bb8935125">neforce::dnssec_ds::digest_type</a></div><div class="ttdeci">uint8_t digest_type</div><div class="ttdoc">摘要类型（1=SHA-1，2=SHA-256，4=SHA-384）</div><div class="ttdef"><b>定义</b> <a href="#l00073">dnssec.hpp:73</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__ds_html_a153f223a79f3c32aac044e5f9997f678"><div class="ttname"><a href="structneforce_1_1dnssec__ds.html#a153f223a79f3c32aac044e5f9997f678">neforce::dnssec_ds::digest</a></div><div class="ttdeci">byte_vector digest</div><div class="ttdoc">摘要字节</div><div class="ttdef"><b>定义</b> <a href="#l00074">dnssec.hpp:74</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__ds_html_a4238cccc63a04f7d923ede17928ccce5"><div class="ttname"><a href="structneforce_1_1dnssec__ds.html#a4238cccc63a04f7d923ede17928ccce5">neforce::dnssec_ds::algorithm</a></div><div class="ttdeci">uint8_t algorithm</div><div class="ttdoc">被引用 DNSKEY 的算法</div><div class="ttdef"><b>定义</b> <a href="#l00072">dnssec.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__ds_html_a5a09cf21f0ea35d3ba3f4505ab4c9fba"><div class="ttname"><a href="structneforce_1_1dnssec__ds.html#a5a09cf21f0ea35d3ba3f4505ab4c9fba">neforce::dnssec_ds::key_tag</a></div><div class="ttdeci">uint16_t key_tag</div><div class="ttdoc">被引用 DNSKEY 的密钥标签</div><div class="ttdef"><b>定义</b> <a href="#l00071">dnssec.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html">neforce::dnssec_rrsig</a></div><div class="ttdoc">解析后的 RRSIG 记录</div><div class="ttdef"><b>定义</b> <a href="#l00081">dnssec.hpp:81</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_a19ffe910a21decd045333b8bcfb22826"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#a19ffe910a21decd045333b8bcfb22826">neforce::dnssec_rrsig::signature</a></div><div class="ttdeci">byte_vector signature</div><div class="ttdoc">签名字节</div><div class="ttdef"><b>定义</b> <a href="#l00090">dnssec.hpp:90</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_a4d380bc582f70a012e690517ecaa139b"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#a4d380bc582f70a012e690517ecaa139b">neforce::dnssec_rrsig::original_ttl</a></div><div class="ttdeci">timestamp original_ttl</div><div class="ttdoc">原始 TTL</div><div class="ttdef"><b>定义</b> <a href="#l00085">dnssec.hpp:85</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_a4d8c9921975a1561365129f02bab130d"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#a4d8c9921975a1561365129f02bab130d">neforce::dnssec_rrsig::type_covered</a></div><div class="ttdeci">uint16_t type_covered</div><div class="ttdoc">覆盖的 RRset 类型</div><div class="ttdef"><b>定义</b> <a href="#l00082">dnssec.hpp:82</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_a8288697e07ec6ec3c2335174c79e346b"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#a8288697e07ec6ec3c2335174c79e346b">neforce::dnssec_rrsig::inception</a></div><div class="ttdeci">timestamp inception</div><div class="ttdoc">生效时间</div><div class="ttdef"><b>定义</b> <a href="#l00087">dnssec.hpp:87</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_a9c3d1c15aafa076efcdc00dd1f07a562"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#a9c3d1c15aafa076efcdc00dd1f07a562">neforce::dnssec_rrsig::signer</a></div><div class="ttdeci">string signer</div><div class="ttdoc">签名者区域名称</div><div class="ttdef"><b>定义</b> <a href="#l00089">dnssec.hpp:89</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_aa53d98805e4663e3cc1274e36493726d"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#aa53d98805e4663e3cc1274e36493726d">neforce::dnssec_rrsig::key_tag</a></div><div class="ttdeci">uint16_t key_tag</div><div class="ttdoc">签名密钥标签</div><div class="ttdef"><b>定义</b> <a href="#l00088">dnssec.hpp:88</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_ab8483830d1b4d0ff89d822fa6d3511bd"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#ab8483830d1b4d0ff89d822fa6d3511bd">neforce::dnssec_rrsig::expiration</a></div><div class="ttdeci">timestamp expiration</div><div class="ttdoc">过期时间</div><div class="ttdef"><b>定义</b> <a href="#l00086">dnssec.hpp:86</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_ae6f39e28d2426cb5815e89d9d937f452"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#ae6f39e28d2426cb5815e89d9d937f452">neforce::dnssec_rrsig::labels</a></div><div class="ttdeci">uint8_t labels</div><div class="ttdoc">原始所有者名称的标签数</div><div class="ttdef"><b>定义</b> <a href="#l00084">dnssec.hpp:84</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__rrsig_html_af9e89116a832517b7c3d65d773505bed"><div class="ttname"><a href="structneforce_1_1dnssec__rrsig.html#af9e89116a832517b7c3d65d773505bed">neforce::dnssec_rrsig::algorithm</a></div><div class="ttdeci">uint8_t algorithm</div><div class="ttdoc">签名算法</div><div class="ttdef"><b>定义</b> <a href="#l00083">dnssec.hpp:83</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__validation_html"><div class="ttname"><a href="structneforce_1_1dnssec__validation.html">neforce::dnssec_validation</a></div><div class="ttdoc">DNSSEC 验证结论</div><div class="ttdef"><b>定义</b> <a href="#l00097">dnssec.hpp:97</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__validation_html_a9f72593bb2e4e2b5d4bff1c9cf59b85e"><div class="ttname"><a href="structneforce_1_1dnssec__validation.html#a9f72593bb2e4e2b5d4bff1c9cf59b85e">neforce::dnssec_validation::reason</a></div><div class="ttdeci">string reason</div><div class="ttdoc">不安全或失败的原因</div><div class="ttdef"><b>定义</b> <a href="#l00100">dnssec.hpp:100</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__validation_html_ab9482b176ab817f6b613c7d07ff47ecf"><div class="ttname"><a href="structneforce_1_1dnssec__validation.html#ab9482b176ab817f6b613c7d07ff47ecf">neforce::dnssec_validation::bogus</a></div><div class="ttdeci">bool bogus</div><div class="ttdoc">是否存在可证明的签名/链失败</div><div class="ttdef"><b>定义</b> <a href="#l00099">dnssec.hpp:99</a></div></div>
+<div class="ttc" id="astructneforce_1_1dnssec__validation_html_adf7ff57bc01d2e88372023bcc48809ee"><div class="ttname"><a href="structneforce_1_1dnssec__validation.html#adf7ff57bc01d2e88372023bcc48809ee">neforce::dnssec_validation::secure</a></div><div class="ttdeci">bool secure</div><div class="ttdoc">是否已通过本地链验证</div><div class="ttdef"><b>定义</b> <a href="#l00098">dnssec.hpp:98</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>dns</b></li><li class="navelem"><a href="dnssec_8hpp.html">dnssec.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

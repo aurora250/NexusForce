@@ -1,9 +1,26 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ssl__server" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::ssl_server</compoundname>
     <basecompoundref refid="classneforce_1_1tcp__server__base" prot="public" virt="non-virtual">neforce::tcp_server_base</basecompoundref>
     <includes refid="tcp__server_8hpp" local="no">tcp_server.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1ssl__server_1a10d76913f8d6898bbaba7628f4737569" prot="public" static="no">
+        <type>function&lt; void(<ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>)&gt;</type>
+        <definition>using neforce::ssl_server::handshake_observer = function&lt;void(milliseconds)&gt;</definition>
+        <argsstring></argsstring>
+        <name>handshake_observer</name>
+        <qualifiedname>neforce::ssl_server::handshake_observer</qualifiedname>
+        <briefdescription>
+<para>TLS 握手耗时观察器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="217" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="217" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1ssl__server_1a55ee5e664a66fa79795d80a77cf37789" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref></type>
@@ -12,13 +29,43 @@
         <name>ssl_ctx_</name>
         <qualifiedname>neforce::ssl_server::ssl_ctx_</qualifiedname>
         <briefdescription>
-<para>SSL上下文 </para>
+<para>SSL 上下文 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="217" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="217" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="220" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="220" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__server_1a1046b08778d6a947611f24e8a881cb78" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classneforce_1_1sni__manager" kindref="compound">sni_manager</ref> *</type>
+        <definition>const sni_manager* neforce::ssl_server::sni_manager_</definition>
+        <argsstring></argsstring>
+        <name>sni_manager_</name>
+        <qualifiedname>neforce::ssl_server::sni_manager_</qualifiedname>
+        <briefdescription>
+<para>监听器使用的 SNI 证书表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="221" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="221" bodyend="221"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ssl__server_1a2d51ac66e86fd21acc78fe0a20e7391f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1ssl__server_1a10d76913f8d6898bbaba7628f4737569" kindref="member">handshake_observer</ref></type>
+        <definition>handshake_observer neforce::ssl_server::handshake_observer_</definition>
+        <argsstring></argsstring>
+        <name>handshake_observer_</name>
+        <qualifiedname>neforce::ssl_server::handshake_observer_</qualifiedname>
+        <briefdescription>
+<para>握手耗时观察器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="222" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="222" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -38,7 +85,7 @@
           <declname>backlog</declname>
         </param>
         <briefdescription>
-<para>创建并配置acceptor </para>
+<para>创建并配置 acceptor </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -54,15 +101,15 @@
 <parametername>backlog</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>连接队列大小</para>
+<para>连接队列大小 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-派生类实现具体的acceptor创建和配置。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="220" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="225" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__server_1ae6241e678c24fdc018928b8a19237e4c" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &gt; &gt;</type>
@@ -75,20 +122,67 @@
 <para>创建一个客户端连接 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>客户端socket，无连接返回none</para>
+<para><simplesect kind="return"><para>客户端 socket，无连接返回 none </para>
 </simplesect>
-派生类实现具体的连接接受逻辑。 支持阻塞和非阻塞模式。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="221" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="226" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1ab20ed450584ab37424909d8a7c268552" prot="private" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::ssl_server::prepare_client</definition>
+        <argsstring>(tcp_socket &amp;client) override</argsstring>
+        <name>prepare_client</name>
+        <qualifiedname>neforce::ssl_server::prepare_client</qualifiedname>
+        <reimplements refid="classneforce_1_1tcp__server__base_1a158d7d0015700e0f7904267cf62884bd">prepare_client</reimplements>
+        <param>
+          <type><ref refid="classneforce_1_1tcp__socket" kindref="compound">tcp_socket</ref> &amp;</type>
+          <declname>client</declname>
+        </param>
+        <briefdescription>
+<para>在工作线程中完成客户端协议准备 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>client</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已接受的 TCP 客户端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="227" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a91a297a68ac7ef7a3c93bcf717400baa" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::ssl_server::pending_handshake_limit</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>pending_handshake_limit</name>
+        <qualifiedname>neforce::ssl_server::pending_handshake_limit</qualifiedname>
+        <reimplements refid="classneforce_1_1tcp__server__base_1a34521f2abdadb6643c2027159ccea58b">pending_handshake_limit</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="228" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1ssl__server_1aa54cd3c629fcb5b136218dafcd6288bd" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::ssl_server::ssl_server</definition>
-        <argsstring>(ports port, io_context &amp;ctx, size_t worker_count=0)</argsstring>
+        <argsstring>(ports port, reactor &amp;ctx, size_t worker_count=0)</argsstring>
         <name>ssl_server</name>
         <qualifiedname>neforce::ssl_server::ssl_server</qualifiedname>
         <param>
@@ -96,11 +190,11 @@
           <declname>port</declname>
         </param>
         <param>
-          <type><ref refid="classneforce_1_1io__context" kindref="compound">io_context</ref> &amp;</type>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
           <declname>ctx</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>worker_count</declname>
           <defval>0</defval>
         </param>
@@ -137,21 +231,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="230" column="14"/>
-        <references refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" compoundref="tcp__server_8hpp" startline="156" endline="156">neforce::tcp_server_base::port</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="237" column="14"/>
+        <references refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66">neforce::tcp_server_base::port</references>
+        <references refid="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e">ssl_server</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e">ssl_server</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__server_1ad69ddf6c4d634fd45dbea0f4e94bd4fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a18097731893c49f6416e234ddb4d3874" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_server::load_certificate</definition>
-        <argsstring>(const string &amp;cert_file, const string &amp;key_file)</argsstring>
+        <argsstring>(const path &amp;cert_file, const path &amp;key_file)</argsstring>
         <name>load_certificate</name>
         <qualifiedname>neforce::ssl_server::load_certificate</qualifiedname>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
           <declname>cert_file</declname>
         </param>
         <param>
-          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1path" kindref="compound">path</ref> &amp;</type>
           <declname>key_file</declname>
         </param>
         <briefdescription>
@@ -175,13 +271,15 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>加载成功返回true </para>
+<simplesect kind="return"><para>加载成功返回 true </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="238" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="245" column="10"/>
+        <references refid="classneforce_1_1ssl__server_1a18097731893c49f6416e234ddb4d3874">load_certificate</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a18097731893c49f6416e234ddb4d3874">load_certificate</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ssl__server_1a73d13f4d76068b0a2eddbd0a55441339" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -194,7 +292,7 @@
           <declname>ctx</declname>
         </param>
         <briefdescription>
-<para>设置SSL上下文 </para>
+<para>设置 SSL 上下文 </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -202,7 +300,7 @@
 <parametername>ctx</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>SSL上下文 </para>
+<para>SSL 上下文 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -219,27 +317,32 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="245" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="252" column="10"/>
+        <references refid="classneforce_1_1ssl__server_1a73d13f4d76068b0a2eddbd0a55441339">set_ssl_context</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a73d13f4d76068b0a2eddbd0a55441339">set_ssl_context</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> &amp;</type>
         <definition>ssl_context &amp; neforce::ssl_server::get_ssl_context</definition>
         <argsstring>() noexcept</argsstring>
         <name>get_ssl_context</name>
         <qualifiedname>neforce::ssl_server::get_ssl_context</qualifiedname>
         <briefdescription>
-<para>获取SSL上下文 </para>
+<para>获取 SSL 上下文 </para>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>SSL上下文引用 </para>
+<para><simplesect kind="return"><para>SSL 上下文引用 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="251" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="251" bodyend="251"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="258" column="18"/>
+        <references refid="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103">get_ssl_context</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a4c886a39de7062cee495d6fa7dc7709e">get_ssl_context</referencedby>
+        <referencedby refid="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103">get_ssl_context</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__server_1a4c886a39de7062cee495d6fa7dc7709e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a4c886a39de7062cee495d6fa7dc7709e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const <ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> &amp;</type>
         <definition>const ssl_context &amp; neforce::ssl_server::get_ssl_context</definition>
         <argsstring>() const noexcept</argsstring>
@@ -255,19 +358,86 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="257" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="257" bodyend="257"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="264" column="24"/>
+        <references refid="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103">get_ssl_context</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ssl__server_1a01cff9e879e1ffdf723ba13abed29456" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1ad895bf5f450d0e392d1568f5b5617c04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_server::set_handshake_observer</definition>
+        <argsstring>(handshake_observer observer)</argsstring>
+        <name>set_handshake_observer</name>
+        <qualifiedname>neforce::ssl_server::set_handshake_observer</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1ssl__server_1a10d76913f8d6898bbaba7628f4737569" kindref="member">handshake_observer</ref></type>
+          <declname>observer</declname>
+        </param>
+        <briefdescription>
+<para>设置 TLS 握手耗时观察器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>observer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>握手成功后回调耗时，空函数表示关闭 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>观察器在服务器工作线程中调用，必须线程安全 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="271" column="10"/>
+        <references refid="classneforce_1_1ssl__server_1ad895bf5f450d0e392d1568f5b5617c04">set_handshake_observer</references>
+        <referencedby refid="classneforce_1_1ssl__server_1ad895bf5f450d0e392d1568f5b5617c04">set_handshake_observer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a92d28785536aad44038788b302e63195" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::ssl_server::set_sni_manager</definition>
+        <argsstring>(const sni_manager *manager) noexcept</argsstring>
+        <name>set_sni_manager</name>
+        <qualifiedname>neforce::ssl_server::set_sni_manager</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1sni__manager" kindref="compound">sni_manager</ref> *</type>
+          <declname>manager</declname>
+        </param>
+        <briefdescription>
+<para>为 TLS 监听器配置 SNI 证书表。 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>manager</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>在监听器停止之前保持有效的证书表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>仅可在服务器未运行时调用。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="278" column="10"/>
+        <references refid="classneforce_1_1ssl__server_1a92d28785536aad44038788b302e63195">set_sni_manager</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a92d28785536aad44038788b302e63195">set_sni_manager</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ssl__server_1a7f279c042b2a6c21e6a92f80606676ac" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="virtual">
         <type>bool</type>
         <definition>bool neforce::ssl_server::start</definition>
-        <argsstring>(int backlog=SOMAXCONN) noexcept override</argsstring>
+        <argsstring>(int backlog=socket_base::max_backlog) noexcept override</argsstring>
         <name>start</name>
         <qualifiedname>neforce::ssl_server::start</qualifiedname>
-        <reimplements refid="classneforce_1_1tcp__server__base_1a11f1f18ed71e77da01bd2f42adba94e4">start</reimplements>
+        <reimplements refid="classneforce_1_1tcp__server__base_1a85418f5e52ee8c8783378835266b1307">start</reimplements>
         <param>
           <type>int</type>
           <declname>backlog</declname>
-          <defval>SOMAXCONN</defval>
+          <defval><ref refid="classneforce_1_1socket__base_1aac239511f1efda7c70753fa254b391ea" kindref="member">socket_base::max_backlog</ref></defval>
         </param>
         <briefdescription>
 <para>启动SSL服务器 </para>
@@ -288,16 +458,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="266" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="287" column="10"/>
+        <references refid="classneforce_1_1ssl__server_1a7f279c042b2a6c21e6a92f80606676ac">start</references>
+        <referencedby refid="classneforce_1_1ssl__server_1a7f279c042b2a6c21e6a92f80606676ac">start</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>SSL/TLS服务器类 </para>
+<para>SSL/TLS 服务器类 </para>
     </briefdescription>
     <detaileddescription>
-<para>实现SSL/TLS加密的TCP服务器，使用ssl_acceptor接受连接。</para>
-<para>使用示例： <programlisting><codeline><highlight class="comment">//<sp/>创建SSL服务器</highlight><highlight class="normal"></highlight></codeline>
-<codeline><highlight class="normal"><ref refid="classneforce_1_1ssl__server_1aa54cd3c629fcb5b136218dafcd6288bd" kindref="member">ssl_server</ref><sp/>server(443,<sp/>10);</highlight></codeline>
+<para>使用示例： <programlisting><codeline><highlight class="comment">//<sp/>创建<sp/>SSL<sp/>服务器</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e" kindref="member">ssl_server</ref><sp/>server(443,<sp/>10);</highlight></codeline>
 <codeline><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>加载证书</highlight><highlight class="normal"></highlight></codeline>
 <codeline><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!server.load_certificate(</highlight><highlight class="stringliteral">&quot;server.crt&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;server.key&quot;</highlight><highlight class="normal">))<sp/>{</highlight></codeline>
@@ -331,27 +502,19 @@
         <label>neforce::atomic&lt; bool &gt;</label>
         <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
       </node>
-      <node id="15">
-        <label>neforce::function&lt; void(const exception &amp;)&gt;</label>
-        <link refid="classneforce_1_1function"/>
-      </node>
-      <node id="14">
-        <label>neforce::function&lt; void(unique_ptr&lt; tcp_socket &gt;)&gt;</label>
-        <link refid="classneforce_1_1function"/>
-      </node>
-      <node id="11">
-        <label>neforce::icollector&lt; T &gt;</label>
-        <link refid="structneforce_1_1icollector"/>
-        <childnode refid="12" relation="public-inheritance">
-        </childnode>
+      <node id="10">
+        <label>neforce::atomic&lt; size_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
       </node>
       <node id="12">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="13">
         <label>neforce::icomparable&lt; T &gt;</label>
         <link refid="structneforce_1_1icomparable"/>
-      </node>
-      <node id="4">
-        <label>neforce::io_context</label>
-        <link refid="classneforce_1_1io__context"/>
       </node>
       <node id="7">
         <label>neforce::iobject&lt; ports &gt;</label>
@@ -363,7 +526,7 @@
         <label>neforce::istringify&lt; ports &gt;</label>
         <link refid="structneforce_1_1istringify"/>
       </node>
-      <node id="16">
+      <node id="15">
         <label>neforce::mutex</label>
         <link refid="classneforce_1_1mutex"/>
       </node>
@@ -373,7 +536,11 @@
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
+      <node id="4">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
+      </node>
+      <node id="14">
         <label>neforce::shared_mutex</label>
         <link refid="classneforce_1_1shared__mutex"/>
       </node>
@@ -399,71 +566,83 @@
           <edgelabel>port_</edgelabel>
         </childnode>
         <childnode refid="9" relation="usage">
+          <edgelabel>accepting_</edgelabel>
           <edgelabel>running_</edgelabel>
         </childnode>
         <childnode refid="10" relation="usage">
+          <edgelabel>active_connections_</edgelabel>
+          <edgelabel>max_connections_</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
           <edgelabel>worker_threads_</edgelabel>
         </childnode>
-        <childnode refid="13" relation="usage">
+        <childnode refid="14" relation="usage">
           <edgelabel>handler_mutex_</edgelabel>
         </childnode>
-        <childnode refid="14" relation="usage">
-          <edgelabel>client_handler_</edgelabel>
-        </childnode>
         <childnode refid="15" relation="usage">
-          <edgelabel>exception_handler_</edgelabel>
-        </childnode>
-        <childnode refid="16" relation="usage">
           <edgelabel>acceptor_mutex_</edgelabel>
         </childnode>
       </node>
       <node id="5">
-        <label>neforce::unique_ptr&lt; neforce::io_context::work &gt;</label>
+        <label>neforce::unique_ptr&lt; neforce::reactor::work &gt;</label>
         <link refid="classneforce_1_1unique__ptr"/>
       </node>
       <node id="3">
         <label>neforce::unique_ptr&lt; neforce::tcp_acceptor &gt;</label>
         <link refid="classneforce_1_1unique__ptr"/>
       </node>
-      <node id="10">
+      <node id="11">
         <label>neforce::vector&lt; neforce::thread &gt;</label>
         <link refid="classneforce_1_1vector"/>
-        <childnode refid="11" relation="public-inheritance">
+        <childnode refid="12" relation="public-inheritance">
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="215" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="215" bodyend="267"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" line="215" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/tcp/tcp_server.hpp" bodystart="215" bodyend="288"/>
     <listofallmembers>
       <member refid="classneforce_1_1tcp__server__base_1a211fdf9694b267014a39c510b544f237" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>accept_loop</name></member>
       <member refid="classneforce_1_1ssl__server_1ae6241e678c24fdc018928b8a19237e4c" prot="private" virt="virtual"><scope>neforce::ssl_server</scope><name>accept_one</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a749458c80b499bf795ea0abb687326a9" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>accepting_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ac0f3ea69f0f8e798f03c58f3df5a29cd" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>acceptor_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ae4fd26d9aad681afaa6f840b454783e3" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>acceptor_mutex_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a0a1b5a8e8e6c38e15b69048561bd0bee" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>client_handler_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a10bc603a641b4a938eaca92c935e9738" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>client_handler_t</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1af06f67944751fb9abdc6c36a932c95d4" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>active_connection_count</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a9c688c9ea7f471a9207792ba64566024" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>active_connections_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a154abd3be19fff1cef454eb6b6828f37" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>begin_shutdown</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1af1c2d3e6ac272eb2c0782fcccaf94cc6" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>client_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a78af17af8295ef82b92405923b9c95e8" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>client_handler_</name></member>
       <member refid="classneforce_1_1ssl__server_1ac1bde60d52095fcc1562033301ec5262" prot="private" virt="virtual"><scope>neforce::ssl_server</scope><name>create_acceptor</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a3cf6cdce8da726945b22c97962a78d88" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ctx_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a746efd7fb63a04e63c7a74867ae6f657" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ctx_work_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a537f7efc2740b8160f887a8ce5453a7c" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>exception_handler_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a078aa172df59799167a6ef20994e8e65" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>exception_handler_t</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a11d7e45eca9c688e33c92ef82e2dbf18" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ctx_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a3acefc2f8180a646e280f0a8372be739" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ctx_work_</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a6708fe803e058b3e2b4b63ac4a37ce4f" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>exception_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a5f5c73a461a0d48214207d23241ef3d5" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>exception_handler_</name></member>
       <member refid="classneforce_1_1ssl__server_1ab1421b257cac07d47b86aa70e4947103" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>get_ssl_context</name></member>
       <member refid="classneforce_1_1ssl__server_1a4c886a39de7062cee495d6fa7dc7709e" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>get_ssl_context</name></member>
       <member refid="classneforce_1_1tcp__server__base_1af2e4ed0e72115606ebea395f5808b36e" prot="protected" virt="virtual"><scope>neforce::ssl_server</scope><name>handle_client</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a56937d48c48fc3e10a78f06dad0944dc" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>handler_mutex_</name></member>
+      <member refid="classneforce_1_1ssl__server_1a10d76913f8d6898bbaba7628f4737569" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>handshake_observer</name></member>
+      <member refid="classneforce_1_1ssl__server_1a2d51ac66e86fd21acc78fe0a20e7391f" prot="private" virt="non-virtual"><scope>neforce::ssl_server</scope><name>handshake_observer_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a4fb5ce5c8746e7bd2ab80f2fc53fdf50" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>is_running</name></member>
-      <member refid="classneforce_1_1ssl__server_1ad69ddf6c4d634fd45dbea0f4e94bd4fc" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>load_certificate</name></member>
+      <member refid="classneforce_1_1ssl__server_1a18097731893c49f6416e234ddb4d3874" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>load_certificate</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a716138a02ca20942675b1ebcfbd6b492" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>max_connections_</name></member>
       <member refid="classneforce_1_1tcp__server__base_1acc2b83b052dcb07f93b8fe5261c5e8de" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>operator=</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ad687457addad0afa2d520b914d5ff94f" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1ssl__server_1a91a297a68ac7ef7a3c93bcf717400baa" prot="private" virt="virtual"><scope>neforce::ssl_server</scope><name>pending_handshake_limit</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a7abdf6b40285f61f8d4e83e26dc25a66" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>port</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a47267e12bff4bafd32124499e1f94d71" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>port_</name></member>
+      <member refid="classneforce_1_1ssl__server_1ab20ed450584ab37424909d8a7c268552" prot="private" virt="virtual"><scope>neforce::ssl_server</scope><name>prepare_client</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a15b95a7e58d0477e6cea925173f18e5e" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>running_</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a9022e7a54a73d2c325fb35fda5c0406e" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_client_handler</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1a28c05522921c5e044c33cb08840d89aa" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_exception_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1aa2158d14d29919ff5cc2e440cd23e311" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_client_handler</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a1e016fe932c2cbecb32f6400d13460b0" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_exception_handler</name></member>
+      <member refid="classneforce_1_1ssl__server_1ad895bf5f450d0e392d1568f5b5617c04" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_handshake_observer</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a995be1bd04b5ee837563bf8294318de0" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_max_connections</name></member>
+      <member refid="classneforce_1_1ssl__server_1a92d28785536aad44038788b302e63195" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_sni_manager</name></member>
       <member refid="classneforce_1_1ssl__server_1a73d13f4d76068b0a2eddbd0a55441339" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>set_ssl_context</name></member>
+      <member refid="classneforce_1_1ssl__server_1a1046b08778d6a947611f24e8a881cb78" prot="private" virt="non-virtual"><scope>neforce::ssl_server</scope><name>sni_manager_</name></member>
       <member refid="classneforce_1_1ssl__server_1a55ee5e664a66fa79795d80a77cf37789" prot="private" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ssl_ctx_</name></member>
-      <member refid="classneforce_1_1ssl__server_1aa54cd3c629fcb5b136218dafcd6288bd" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ssl_server</name></member>
-      <member refid="classneforce_1_1ssl__server_1a01cff9e879e1ffdf723ba13abed29456" prot="public" virt="virtual"><scope>neforce::ssl_server</scope><name>start</name></member>
+      <member refid="classneforce_1_1ssl__server_1a5711c5de3f1b9082c0cfaa4172f30e4e" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>ssl_server</name></member>
+      <member refid="classneforce_1_1ssl__server_1a7f279c042b2a6c21e6a92f80606676ac" prot="public" virt="virtual"><scope>neforce::ssl_server</scope><name>start</name></member>
       <member refid="classneforce_1_1tcp__server__base_1aa40255225817e61f03cfc45236dab2cd" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>stop</name></member>
-      <member refid="classneforce_1_1tcp__server__base_1ae0f869456fc1bbba111fbe19e11c3568" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>tcp_server_base</name></member>
+      <member refid="classneforce_1_1tcp__server__base_1a46d9ff88327b4f002ecbe9ea562cdabe" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a6e675c22180a46ef545668e1970969e3" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1ac5157d23244eea24d0adf45f322784cd" prot="public" virt="non-virtual"><scope>neforce::ssl_server</scope><name>tcp_server_base</name></member>
       <member refid="classneforce_1_1tcp__server__base_1a7d71f14af552da9a95b620669861a662" prot="protected" virt="non-virtual"><scope>neforce::ssl_server</scope><name>worker_count_</name></member>

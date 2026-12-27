@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['整数序列_0',['整数序列',['../group___integer_sequence.html',1,'']]]
+  ['性能优化提示_0',['性能优化提示',['../group___performance_hints.html',1,'']]]
 ];

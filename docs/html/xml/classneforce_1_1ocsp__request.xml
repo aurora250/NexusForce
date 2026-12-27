@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ocsp__request" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ocsp_request</compoundname>
+    <includes refid="ocsp_8hpp" local="no">ocsp.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1ocsp__request_1aa7a4e84fdf4ad3d1ef542d25a128c3ad" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; impl &gt;</type>
+        <definition>shared_ptr&lt;impl&gt; neforce::ocsp_request::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::ocsp_request::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="165" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::ocsp_request::ocsp_request</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>ocsp_request</name>
+        <qualifiedname>neforce::ocsp_request::ocsp_request</qualifiedname>
+        <briefdescription>
+<para>构造空请求 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="103" column="5"/>
+        <referencedby refid="classneforce_1_1ocsp__request_1a4ff2781367c2b16ff6609d9c7f878ff9">create</referencedby>
+        <referencedby refid="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea">parse</referencedby>
+        <referencedby refid="classneforce_1_1ocsp__request_1a6d25628bae0a8475b8f31bbd5d204e60">parse_pem</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1aa72c34b9b404eeb557aa720f29d010e5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ocsp_request::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::ocsp_request::is_valid</qualifiedname>
+        <briefdescription>
+<para>判断请求是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="132" column="11"/>
+        <references refid="classneforce_1_1ocsp__request_1aa72c34b9b404eeb557aa720f29d010e5">is_valid</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1aa72c34b9b404eeb557aa720f29d010e5">is_valid</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::ocsp_request::der</definition>
+        <argsstring>() const</argsstring>
+        <name>der</name>
+        <qualifiedname>neforce::ocsp_request::der</qualifiedname>
+        <briefdescription>
+<para>导出 DER 编码 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>解析得到的请求在设置新 nonce 后会重新编码 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="138" column="18"/>
+        <references refid="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed">der</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed">der</referencedby>
+        <referencedby refid="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea">parse</referencedby>
+        <referencedby refid="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38">set_nonce</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a76b2ad70f4ee53c132dc9ca955784447" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1ocsp__cert__id" kindref="compound">ocsp_cert_id</ref> &gt;</type>
+        <definition>vector&lt; ocsp_cert_id &gt; neforce::ocsp_request::cert_ids</definition>
+        <argsstring>() const</argsstring>
+        <name>cert_ids</name>
+        <qualifiedname>neforce::ocsp_request::cert_ids</qualifiedname>
+        <briefdescription>
+<para>获取请求中的 CertID 列表 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="143" column="13"/>
+        <references refid="classneforce_1_1ocsp__request_1a76b2ad70f4ee53c132dc9ca955784447">cert_ids</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a76b2ad70f4ee53c132dc9ca955784447">cert_ids</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a263f76d86e8385f5fb53b2034d9740d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::ocsp_request::nonce</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>nonce</name>
+        <qualifiedname>neforce::ocsp_request::nonce</qualifiedname>
+        <briefdescription>
+<para>获取请求 nonce </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>nonce 字节；未携带时返回空视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="149" column="22"/>
+        <references refid="classneforce_1_1ocsp__request_1a263f76d86e8385f5fb53b2034d9740d0">nonce</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a263f76d86e8385f5fb53b2034d9740d0">nonce</referencedby>
+        <referencedby refid="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38">set_nonce</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1aa5df1fd61027f91832b972386e8bdc6b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ocsp_request::has_nonce</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_nonce</name>
+        <qualifiedname>neforce::ocsp_request::has_nonce</qualifiedname>
+        <briefdescription>
+<para>是否携带 nonce </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="154" column="11"/>
+        <references refid="classneforce_1_1ocsp__request_1aa5df1fd61027f91832b972386e8bdc6b">has_nonce</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1aa5df1fd61027f91832b972386e8bdc6b">has_nonce</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ocsp_request::set_nonce</definition>
+        <argsstring>(const_byte_view nonce)</argsstring>
+        <name>set_nonce</name>
+        <qualifiedname>neforce::ocsp_request::set_nonce</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>nonce</declname>
+        </param>
+        <briefdescription>
+<para>设置请求 nonce </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>nonce</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>nonce 字节，长度必须为 1 到 64 字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>设置成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="161" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed">der</references>
+        <references refid="classneforce_1_1ocsp__request_1a263f76d86e8385f5fb53b2034d9740d0">nonce</references>
+        <references refid="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38">set_nonce</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38">set_nonce</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a4ff2781367c2b16ff6609d9c7f878ff9" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e" kindref="member">ocsp_request</ref> &gt;</type>
+        <definition>static optional&lt; ocsp_request &gt; neforce::ocsp_request::create</definition>
+        <argsstring>(const x509_cert &amp;certificate, const x509_cert &amp;issuer, digest_algorithm hash=digest_algorithm::sha256)</argsstring>
+        <name>create</name>
+        <qualifiedname>neforce::ocsp_request::create</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>certificate</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1x509__cert" kindref="compound">x509_cert</ref> &amp;</type>
+          <declname>issuer</declname>
+        </param>
+        <param>
+          <type><ref refid="group___crypto_1ga8e4b306144bfd587f403b23b1c83df7d" kindref="member">digest_algorithm</ref></type>
+          <declname>hash</declname>
+          <defval><ref refid="group___crypto_1gga8e4b306144bfd587f403b23b1c83df7dad8d8a6d2e9e1fb99302b479a8fe540d4" kindref="member">digest_algorithm::sha256</ref></defval>
+        </param>
+        <briefdescription>
+<para>为一张证书构造 OCSP 请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被查询证书 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>issuer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>该证书的颁发者证书 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CertID 使用的摘要算法，默认 SHA-256 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>请求，证书或颁发者无效、或摘要算法不受支持时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="112" column="22"/>
+        <references refid="classneforce_1_1ocsp__request_1a4ff2781367c2b16ff6609d9c7f878ff9">create</references>
+        <references refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e">ocsp_request</references>
+        <references refid="group___s_h_a256_1ga543906a2a30b2d4d8748590fb83c5c64" compoundref="sha256_8hpp" startline="111" endline="113">neforce::sha256</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a4ff2781367c2b16ff6609d9c7f878ff9">create</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e" kindref="member">ocsp_request</ref> &gt;</type>
+        <definition>static optional&lt; ocsp_request &gt; neforce::ocsp_request::parse</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse</name>
+        <qualifiedname>neforce::ocsp_request::parse</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+<para>解析 DER 编码的 OCSPRequest </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>der</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>DER 数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>请求，结构非法、携带 optionalSignature 或尾随字节时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="120" column="22"/>
+        <references refid="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed">der</references>
+        <references refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e">ocsp_request</references>
+        <references refid="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea">parse</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea">parse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a6d25628bae0a8475b8f31bbd5d204e60" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e" kindref="member">ocsp_request</ref> &gt;</type>
+        <definition>static optional&lt; ocsp_request &gt; neforce::ocsp_request::parse_pem</definition>
+        <argsstring>(string_view pem)</argsstring>
+        <name>parse_pem</name>
+        <qualifiedname>neforce::ocsp_request::parse_pem</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>pem</declname>
+        </param>
+        <briefdescription>
+<para>解析 PEM 编码的 OCSP 请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>请求，分块标签不是 OCSP REQUEST 或内容非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="127" column="22"/>
+        <references refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e">ocsp_request</references>
+        <references refid="classneforce_1_1ocsp__request_1a6d25628bae0a8475b8f31bbd5d204e60">parse_pem</references>
+        <referencedby refid="classneforce_1_1ocsp__request_1a6d25628bae0a8475b8f31bbd5d204e60">parse_pem</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a73fc87e8e38306b34bbed32b596fd73f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>static unique_ptr&lt; impl &gt; neforce::ocsp_request::parse_request</definition>
+        <argsstring>(const_byte_view der)</argsstring>
+        <name>parse_request</name>
+        <qualifiedname>neforce::ocsp_request::parse_request</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>der</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="167" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ocsp__request_1a6d984e02f2e9ba78dc1d52aae339f158" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::ocsp_request::encode_request</definition>
+        <argsstring>(const impl &amp;data)</argsstring>
+        <name>encode_request</name>
+        <qualifiedname>neforce::ocsp_request::encode_request</qualifiedname>
+        <param>
+          <type>const impl &amp;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="168" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>不可变 OCSP 请求 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>支持构造携带 nonce 的单证书请求、解析 DER/PEM 请求并访问 CertID 与 nonce。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" line="98" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/ocsp.hpp" bodystart="98" bodyend="169"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1ocsp__request_1a76b2ad70f4ee53c132dc9ca955784447" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>cert_ids</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a4ff2781367c2b16ff6609d9c7f878ff9" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>create</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a61c14e08989408abd4bbbab4f9fd92ed" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>der</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a6d984e02f2e9ba78dc1d52aae339f158" prot="private" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>encode_request</name></member>
+      <member refid="classneforce_1_1ocsp__request_1aa5df1fd61027f91832b972386e8bdc6b" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>has_nonce</name></member>
+      <member refid="classneforce_1_1ocsp__request_1aa7a4e84fdf4ad3d1ef542d25a128c3ad" prot="private" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1ocsp__request_1aa72c34b9b404eeb557aa720f29d010e5" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a263f76d86e8385f5fb53b2034d9740d0" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>nonce</name></member>
+      <member refid="classneforce_1_1ocsp__request_1acf068325ce0da304d83c089f535ecf9e" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>ocsp_request</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a22a339dbe49ddedd58498001ef3582ea" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>parse</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a6d25628bae0a8475b8f31bbd5d204e60" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>parse_pem</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a73fc87e8e38306b34bbed32b596fd73f" prot="private" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>parse_request</name></member>
+      <member refid="classneforce_1_1ocsp__request_1a76862c0ecacb7ca0a7fa7b1271391c38" prot="public" virt="non-virtual"><scope>neforce::ocsp_request</scope><name>set_nonce</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

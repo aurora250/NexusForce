@@ -34,7 +34,8 @@ public:
      * @brief 获取集合大小
      * @return 集合中元素的数量
      */
-    NEFORCE_NODISCARD constexpr decltype(auto) size() const noexcept(noexcept(derived().size())) {
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr decltype(auto) size() const noexcept(noexcept(static_cast<const U&>(*this).size())) {
         return derived().size();
     }
 
@@ -42,7 +43,10 @@ public:
      * @brief 检查集合是否为空
      * @return 是否为空
      */
-    NEFORCE_NODISCARD constexpr bool empty() const noexcept(noexcept(derived().empty())) { return derived().empty(); }
+    template <typename U = T>
+    NEFORCE_NODISCARD constexpr bool empty() const noexcept(noexcept(static_cast<const U&>(*this).empty())) {
+        return derived().empty();
+    }
 };
 
 /** @} */ // CRTPInterfaces

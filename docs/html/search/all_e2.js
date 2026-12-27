@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['📝_20日志系统_20logging_0',['📝 日志系统 (Logging)',['../index.html#autotoc_md24',1,'']]],
-  ['📝_20更新日志_1',['📝 更新日志',['../index.html#autotoc_md43',1,'']]]
+  ['高性能终端ui框架_20tui_0',['🖥️ 高性能终端UI框架 (TUI)',['../index.html#autotoc_md35',1,'']]],
+  ['高性能网络库_20network_1',['🌐 高性能网络库 (Network)',['../index.html#autotoc_md27',1,'']]]
 ];

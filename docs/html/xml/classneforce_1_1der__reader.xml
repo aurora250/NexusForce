@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1der__reader" kind="class" language="C++" prot="public">
+    <compoundname>neforce::der_reader</compoundname>
+    <includes refid="asn1_8hpp" local="no">asn1.hpp</includes>
+    <innerclass refid="structneforce_1_1der__reader_1_1context" prot="private">neforce::der_reader::context</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1der__reader_1a44913295ed3c240e5a1929152b9e7660" prot="private" static="no" mutable="no">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::der_reader::data_</definition>
+        <argsstring></argsstring>
+        <name>data_</name>
+        <qualifiedname>neforce::der_reader::data_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="128" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1der__reader_1a33a66e753b98856dae31b5e940929fcb" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::der_reader::offset_</definition>
+        <argsstring></argsstring>
+        <name>offset_</name>
+        <qualifiedname>neforce::der_reader::offset_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="129" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1der__reader_1ac73c5d3d62b36ae3d4a8b57a82b7ec52" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; context &gt;</type>
+        <definition>vector&lt;context&gt; neforce::der_reader::stack_</definition>
+        <argsstring></argsstring>
+        <name>stack_</name>
+        <qualifiedname>neforce::der_reader::stack_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="130" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="130" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1der__reader_1a204ad52bbcb931609805b27f5f0f78ff" prot="public" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::der_reader::der_reader</definition>
+        <argsstring>(const_byte_view data) noexcept</argsstring>
+        <name>der_reader</name>
+        <qualifiedname>neforce::der_reader::der_reader</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>构造读取器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待解析的 DER 字节 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="88" column="14"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__reader_1aa97da6cefcb5196b1156952c52e63eb4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::der_reader::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::der_reader::empty</qualifiedname>
+        <briefdescription>
+<para>判断当前上下文是否已读完 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前上下文没有剩余字节时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="94" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__reader_1af41c4a178d0a4f1cc5724fcfa2b82ccf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::der_reader::remaining</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>remaining</name>
+        <qualifiedname>neforce::der_reader::remaining</qualifiedname>
+        <briefdescription>
+<para>获取当前上下文剩余的字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>剩余字节的非拥有视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="100" column="22"/>
+        <references refid="classneforce_1_1der__reader_1af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining</references>
+        <referencedby refid="classneforce_1_1der__reader_1af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__reader_1aca434338c421274f9917a9c4c5dea9cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::der_reader::next</definition>
+        <argsstring>(asn1_element &amp;element)</argsstring>
+        <name>next</name>
+        <qualifiedname>neforce::der_reader::next</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1asn1__element" kindref="compound">asn1_element</ref> &amp;</type>
+          <declname>element</declname>
+        </param>
+        <briefdescription>
+<para>读取下一个 TLV 元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>element</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出参数，成功时写入该元素的视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true，截断、非法长度、未知通用标签或已读完时返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="107" column="10"/>
+        <references refid="classneforce_1_1der__reader_1aca434338c421274f9917a9c4c5dea9cf">next</references>
+        <referencedby refid="classneforce_1_1der__reader_1aca434338c421274f9917a9c4c5dea9cf">next</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__reader_1ac95cb7ee6b2970c7ac2cde7d908cda4e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::der_reader::enter</definition>
+        <argsstring>(const asn1_element &amp;element)</argsstring>
+        <name>enter</name>
+        <qualifiedname>neforce::der_reader::enter</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1asn1__element" kindref="compound">asn1_element</ref> &amp;</type>
+          <declname>element</declname>
+        </param>
+        <briefdescription>
+<para>进入构造类型元素的内容 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>element</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已由 <ref refid="classneforce_1_1der__reader_1aca434338c421274f9917a9c4c5dea9cf" kindref="member">next()</ref> 读取且属于当前上下文的元素 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>元素为构造类型且嵌套未超过 64 层时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="114" column="10"/>
+        <references refid="classneforce_1_1der__reader_1ac95cb7ee6b2970c7ac2cde7d908cda4e">enter</references>
+        <referencedby refid="classneforce_1_1der__reader_1ac95cb7ee6b2970c7ac2cde7d908cda4e">enter</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1der__reader_1a03d42fdadebf4c6c6284c7b1afaf9ad9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::der_reader::leave</definition>
+        <argsstring>()</argsstring>
+        <name>leave</name>
+        <qualifiedname>neforce::der_reader::leave</qualifiedname>
+        <briefdescription>
+<para>退出当前构造类型元素，恢复父上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回 true，当前不在任何嵌套上下文中时返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="120" column="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1der__reader_1a03d42fdadebf4c6c6284c7b1afaf9ad9">leave</references>
+        <referencedby refid="classneforce_1_1der__reader_1a03d42fdadebf4c6c6284c7b1afaf9ad9">leave</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DER 顺序读取器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="warning"><para>读取器不拥有底层字节，使用期间底层缓冲区必须保持有效 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" line="82" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/asn1.hpp" bodystart="82" bodyend="131"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1der__reader_1a44913295ed3c240e5a1929152b9e7660" prot="private" virt="non-virtual"><scope>neforce::der_reader</scope><name>data_</name></member>
+      <member refid="classneforce_1_1der__reader_1a204ad52bbcb931609805b27f5f0f78ff" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>der_reader</name></member>
+      <member refid="classneforce_1_1der__reader_1aa97da6cefcb5196b1156952c52e63eb4" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>empty</name></member>
+      <member refid="classneforce_1_1der__reader_1ac95cb7ee6b2970c7ac2cde7d908cda4e" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>enter</name></member>
+      <member refid="classneforce_1_1der__reader_1a03d42fdadebf4c6c6284c7b1afaf9ad9" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>leave</name></member>
+      <member refid="classneforce_1_1der__reader_1aca434338c421274f9917a9c4c5dea9cf" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>next</name></member>
+      <member refid="classneforce_1_1der__reader_1a33a66e753b98856dae31b5e940929fcb" prot="private" virt="non-virtual"><scope>neforce::der_reader</scope><name>offset_</name></member>
+      <member refid="classneforce_1_1der__reader_1af41c4a178d0a4f1cc5724fcfa2b82ccf" prot="public" virt="non-virtual"><scope>neforce::der_reader</scope><name>remaining</name></member>
+      <member refid="classneforce_1_1der__reader_1ac73c5d3d62b36ae3d4a8b57a82b7ec52" prot="private" virt="non-virtual"><scope>neforce::der_reader</scope><name>stack_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

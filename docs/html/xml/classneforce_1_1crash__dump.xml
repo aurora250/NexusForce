@@ -1,0 +1,345 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1crash__dump" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::crash_dump</compoundname>
+    <includes refid="crash__dump_8hpp" local="no">crash_dump.hpp</includes>
+    <innerclass refid="structneforce_1_1crash__dump_1_1result" prot="public">neforce::crash_dump::result</innerclass>
+    <innerclass refid="structneforce_1_1crash__dump_1_1report" prot="public">neforce::crash_dump::report</innerclass>
+    <innerclass refid="structneforce_1_1crash__dump_1_1options" prot="public">neforce::crash_dump::options</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>format</name>
+        <qualifiedname>neforce::crash_dump::format</qualifiedname>
+        <enumvalue id="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785a2bd9c0ed00116be1258e0cc66617d7c8" prot="public">
+          <name>automatic</name>
+          <briefdescription>
+<para>由当前平台决定 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785a444b1b2d6a3467abee7f3ddbfc7abfbc" prot="public">
+          <name>minidump</name>
+          <briefdescription>
+<para>Windows 小型转储（&lt;tt&gt;.dmp，MDMP） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785a3d860bfe0b47b494382b124dc148fa82" prot="public">
+          <name>elf_core</name>
+          <briefdescription>
+<para>ELF core（&lt;tt&gt;.core，ET_CORE） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>转储文件格式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="44" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="44" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="enum" id="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253f" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <name>reason</name>
+        <qualifiedname>neforce::crash_dump::reason</qualifiedname>
+        <enumvalue id="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253fa3c78b35502b2693fefdfc51cba3a53a5" prot="public">
+          <name>manual</name>
+          <briefdescription>
+<para>调用 <ref refid="classneforce_1_1crash__dump_1a7beed98d19158fbbf0dd2325666de288" kindref="member">crash_dump::write()</ref> 主动写出 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253fab0efde43ec953bf7f5e1eb3587816770" prot="public">
+          <name>fatal_signal</name>
+          <briefdescription>
+<para>致命信号，例如 SIGSEGV、SIGABRT </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253fae86c1dfad3d696d2be508d7c6bf634f6" prot="public">
+          <name>unhandled_exception</name>
+          <briefdescription>
+<para>未捕获的 C++ 异常（terminate） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253fae295c4409e5cda17b72f7103e11fb628" prot="public">
+          <name>structured_exception</name>
+          <briefdescription>
+<para>Windows 上未处理的结构化异常 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>触发转储的原因 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="54" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="54" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1crash__dump_1a6851ce83b54c11f855ade3c4306dc6d4" prot="public" static="no">
+        <type><ref refid="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785" kindref="member">crash_dump::format</ref></type>
+        <definition>using neforce::crash_dump::crash_format = crash_dump::format</definition>
+        <argsstring></argsstring>
+        <name>crash_format</name>
+        <qualifiedname>neforce::crash_dump::crash_format</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="61" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1crash__dump_1ad61c3425756b156b606854f96b330a41" prot="public" static="no">
+        <type><ref refid="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253f" kindref="member">crash_dump::reason</ref></type>
+        <definition>using neforce::crash_dump::crash_reason = crash_dump::reason</definition>
+        <argsstring></argsstring>
+        <name>crash_reason</name>
+        <qualifiedname>neforce::crash_dump::crash_reason</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="62" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1crash__dump_1ad9000e39179c372e2acfa24c3efd796a" prot="public" static="no">
+        <type>void(*)(const <ref refid="structneforce_1_1crash__dump_1_1report" kindref="compound">crash_dump::report</ref> &amp;<ref refid="structneforce_1_1crash__dump_1_1report" kindref="compound">report</ref>, void *user_data) NEFORCE_NOEXCEPT17</type>
+        <definition>using neforce::crash_dump::callback = void (*)(const crash_dump::report&amp; report, void* user_data) NEFORCE_NOEXCEPT17</definition>
+        <argsstring></argsstring>
+        <name>callback</name>
+        <qualifiedname>neforce::crash_dump::callback</qualifiedname>
+        <briefdescription>
+<para>转储通知回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>必须是 noexcept 函数 </para>
+</simplesect>
+<simplesect kind="note"><para>回调在崩溃现场被调用，此时进程状态已不可信，不得长时间阻塞、不得分配大块内存，也不得再次触发崩溃转储 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="103" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1a9be0084d3f583256564cf64162b4b487" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::crash_dump::~crash_dump</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~crash_dump</name>
+        <qualifiedname>neforce::crash_dump::~crash_dump</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="38" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1a5e771cbecab0a59efb7799765b7f1af8" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785" kindref="member">crash_dump::format</ref></type>
+        <definition>static crash_dump::format neforce::crash_dump::native_format</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>native_format</name>
+        <qualifiedname>neforce::crash_dump::native_format</qualifiedname>
+        <briefdescription>
+<para>平台原生的转储格式 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Windows 返回 format::minidump，其余平台返回 <ref refid="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785a3d860bfe0b47b494382b124dc148fa82" kindref="member">format::elf_core</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="134" column="32"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1ac5d0e456e717e44e55fdfc8a586c315c" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::crash_dump::native_supported</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>native_supported</name>
+        <qualifiedname>neforce::crash_dump::native_supported</qualifiedname>
+        <briefdescription>
+<para>当前平台是否内置了转储写入器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>能否写出与原生格式对应的转储文件</para>
+</simplesect>
+Linux 与 FreeBSD 仅在 x86-64 与 AArch64 上内置 ELF core 写入器；其余架构返回 false， 此时仍可以安装处理器、取得崩溃摘要并退回内核 core 策略。</para>
+<para>等价于 NEFORCE_SUPPORT_NATIVE_DUMP。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="145" column="18"/>
+        <references refid="classneforce_1_1crash__dump_1ac5d0e456e717e44e55fdfc8a586c315c">native_supported</references>
+        <referencedby refid="classneforce_1_1crash__dump_1ac5d0e456e717e44e55fdfc8a586c315c">native_supported</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1a73377dd4abdcae7f94dc9909021548af" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::crash_dump::install_handlers</definition>
+        <argsstring>(const crash_dump::options &amp;options) noexcept</argsstring>
+        <name>install_handlers</name>
+        <qualifiedname>neforce::crash_dump::install_handlers</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1crash__dump_1_1options" kindref="compound">crash_dump::options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>安装崩溃处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>转储配置，内部会拷贝所需字段，之后修改 options 不影响已安装的处理器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否至少安装了一个处理器</para>
+</simplesect>
+安装 terminate 处理器与平台原生的崩溃处理器，崩溃时写出转储并调用回调。 重复调用会以新的配置覆盖旧配置并再次返回 true。</para>
+<para><simplesect kind="note"><para>POSIX 上崩溃后进程以 <computeroutput>128 + 信号</computeroutput> 退出； Windows 上未处理异常会交回系统默认处理，terminate 路径以退出码 3 结束 </para>
+</simplesect>
+<simplesect kind="warning"><para>应在创建业务线程之前调用；处理器安装期间不要与崩溃并发执行 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="159" column="17"/>
+        <references refid="classneforce_1_1crash__dump_1a73377dd4abdcae7f94dc9909021548af">install_handlers</references>
+        <referencedby refid="classneforce_1_1crash__dump_1a73377dd4abdcae7f94dc9909021548af">install_handlers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1aa1b24760ec9e6f6e1627fb0f308c93ed" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::crash_dump::uninstall_handlers</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>uninstall_handlers</name>
+        <qualifiedname>neforce::crash_dump::uninstall_handlers</qualifiedname>
+        <briefdescription>
+<para>卸载崩溃处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>恢复安装前的 terminate 处理器、信号动作与未处理异常过滤器。 未安装时调用无副作用。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="167" column="17"/>
+        <references refid="classneforce_1_1crash__dump_1aa1b24760ec9e6f6e1627fb0f308c93ed">uninstall_handlers</references>
+        <referencedby refid="classneforce_1_1crash__dump_1aa1b24760ec9e6f6e1627fb0f308c93ed">uninstall_handlers</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1a105437d7870f849f88e6b1b69dd78892" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::crash_dump::handlers_installed</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>handlers_installed</name>
+        <qualifiedname>neforce::crash_dump::handlers_installed</qualifiedname>
+        <briefdescription>
+<para>查询崩溃处理器是否已安装 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已安装返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="173" column="18"/>
+        <references refid="classneforce_1_1crash__dump_1a105437d7870f849f88e6b1b69dd78892">handlers_installed</references>
+        <referencedby refid="classneforce_1_1crash__dump_1a105437d7870f849f88e6b1b69dd78892">handlers_installed</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1crash__dump_1a7beed98d19158fbbf0dd2325666de288" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1crash__dump_1_1result" kindref="compound">crash_dump::result</ref></type>
+        <definition>static crash_dump::result neforce::crash_dump::write</definition>
+        <argsstring>(const crash_dump::options &amp;options) noexcept</argsstring>
+        <name>write</name>
+        <qualifiedname>neforce::crash_dump::write</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1crash__dump_1_1options" kindref="compound">crash_dump::options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>主动写出当前进程的转储 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>转储配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入结果</para>
+</simplesect>
+以手动方式（reason::manual）捕获当前线程上下文并写出转储。</para>
+<para><simplesect kind="note"><para>成功后同样会调用 options.callback，进程继续运行 </para>
+</simplesect>
+<simplesect kind="note"><para>该函数可在业务代码中用于诊断快照；不要求安装处理器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="185" column="32"/>
+        <references refid="classneforce_1_1crash__dump_1a7beed98d19158fbbf0dd2325666de288">write</references>
+        <referencedby refid="classneforce_1_1crash__dump_1a7beed98d19158fbbf0dd2325666de288">write</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>崩溃转储静态类 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>把未捕获的 C++ 异常、致命信号（POSIX）与未处理的结构化异常（Windows） 统一捕获为平台原生的转储文件，并允许在任意时刻主动写出当前进程的转储：</para>
+<para><itemizedlist>
+<listitem><para>Windows 写出 minidump（&lt;tt&gt;.dmp</para>
+</listitem></itemizedlist>
+），可直接由 WinDbg / Visual Studio 打开；<itemizedlist>
+<listitem><para>Linux 与 FreeBSD 的 x86-64 / AArch64 写出 ELF core（&lt;tt&gt;.core</para>
+</listitem></itemizedlist>
+），可直接由 gdb / lldb 打开；<itemizedlist>
+<listitem><para>其他平台仍会安装处理器，但不写出转储，只把摘要交给回调。</para>
+</listitem></itemizedlist>
+</para>
+<para>转储写入只使用系统调用与静态缓冲区，不分配堆内存，可以在信号处理函数中执行。 文件名形如 <computeroutput>&lt;前缀&gt;-&lt;YYYYMMDD&gt;-&lt;HHMMSS&gt;-&lt;pid&gt;.&lt;扩展名&gt;</computeroutput>，同一秒内重复崩溃时追加序号以保证唯一。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/exception/crash_dump.hpp" bodystart="36" bodyend="186"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1crash__dump_1ad9000e39179c372e2acfa24c3efd796a" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>callback</name></member>
+      <member refid="classneforce_1_1crash__dump_1a6851ce83b54c11f855ade3c4306dc6d4" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>crash_format</name></member>
+      <member refid="classneforce_1_1crash__dump_1ad61c3425756b156b606854f96b330a41" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>crash_reason</name></member>
+      <member refid="classneforce_1_1crash__dump_1a732186a2dc1de35d7c5f547467e04785" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>format</name></member>
+      <member refid="classneforce_1_1crash__dump_1a105437d7870f849f88e6b1b69dd78892" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>handlers_installed</name></member>
+      <member refid="classneforce_1_1crash__dump_1a73377dd4abdcae7f94dc9909021548af" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>install_handlers</name></member>
+      <member refid="classneforce_1_1crash__dump_1a5e771cbecab0a59efb7799765b7f1af8" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>native_format</name></member>
+      <member refid="classneforce_1_1crash__dump_1ac5d0e456e717e44e55fdfc8a586c315c" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>native_supported</name></member>
+      <member refid="classneforce_1_1crash__dump_1afee41b6b951c888ff17c79251e19253f" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>reason</name></member>
+      <member refid="classneforce_1_1crash__dump_1aa1b24760ec9e6f6e1627fb0f308c93ed" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>uninstall_handlers</name></member>
+      <member refid="classneforce_1_1crash__dump_1a7beed98d19158fbbf0dd2325666de288" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>write</name></member>
+      <member refid="classneforce_1_1crash__dump_1a9be0084d3f583256564cf64162b4b487" prot="public" virt="non-virtual"><scope>neforce::crash_dump</scope><name>~crash_dump</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

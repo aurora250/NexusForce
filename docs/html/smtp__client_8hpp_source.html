@@ -1,0 +1,327 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: smtp_client.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('smtp__client_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">smtp_client.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="smtp__client_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_SMTP_SMTP_CLIENT_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_SMTP_SMTP_CLIENT_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="map_8hpp.html">NeForce/core/container/map.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="dns__resolver_8hpp.html">NeForce/network/dns/dns_resolver.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="smtp__socket_8hpp.html">NeForce/network/smtp/smtp_socket.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_SMTP__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span>smtp_mime_message;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html">   57</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a662022d04abd6343139081e638997b5a">   58</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a662022d04abd6343139081e638997b5a">from</a>;                       </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#aca0713dbd62915c812b7edf02e807b89">   59</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#aca0713dbd62915c812b7edf02e807b89">to</a>;                 </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#aa390611c69443df4decec52afbc716b0">   60</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#aa390611c69443df4decec52afbc716b0">cc</a>;                 </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a7d92e8962227839da824acd4d21c7bf1">   61</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a7d92e8962227839da824acd4d21c7bf1">bcc</a>;                </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#afcc4492ca9e071133ecd865067a3fdf4">   62</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#afcc4492ca9e071133ecd865067a3fdf4">subject</a>;                    </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a6229ae7e82cc03922465e0ab6e39f951">   63</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a6229ae7e82cc03922465e0ab6e39f951">body</a>;                       </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a859902eaa4f28f12907ab7777b7c490e">   64</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a859902eaa4f28f12907ab7777b7c490e">raw_content</a>;                </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#aac244ac63409f470af7f87d6cbc3ffe1">   65</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#aac244ac63409f470af7f87d6cbc3ffe1">is_html</a> = <span class="keyword">false</span>;              </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a58c68fbd223b9c12b94a5e96175d168b">   66</a></span>    <a class="code hl_class" href="classneforce_1_1map.html">map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a58c68fbd223b9c12b94a5e96175d168b">extra_headers</a>; </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a2d7bf223c21c8064a0a9699f26283acb">   67</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a2d7bf223c21c8064a0a9699f26283acb">smtp_utf8</a> = <span class="keyword">false</span>;            </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a5be206014d51dcb42c4187257553dfc6">   68</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a5be206014d51dcb42c4187257553dfc6">dsn_return_full</a> = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#aa3f04c5350b8e950d4d5f3b16e3bad7c">   69</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#aa3f04c5350b8e950d4d5f3b16e3bad7c">dsn_return_headers</a> = <span class="keyword">false</span>;   </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a659541d591ef0b6493bac436041c242d">   70</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a659541d591ef0b6493bac436041c242d">dsn_envid</a>;                  </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a6163fce361f15807362152c0aa5b4383">   71</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a6163fce361f15807362152c0aa5b4383">dsn_notify</a>;                 </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1smtp__message.html#a29c9920ababcc6a17507e226e4e3ab7e">   72</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1smtp__message.html#a29c9920ababcc6a17507e226e4e3ab7e">dsn_orcpt</a>;                  </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>};</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="};">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#gab25e5c9846a257da45a85ef108a896b7">   79</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___s_m_t_p.html#gab25e5c9846a257da45a85ef108a896b7">auth_method</a> {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a334c4a4c42fdb79d7ebc3e73b517e6f8">   80</a></span>    <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>,         </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e">   81</a></span>    <a class="code hl_enumvalue" href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e">plain</a>,        </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da">   82</a></span>    <a class="code hl_enumvalue" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da">login</a>,        </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60">   83</a></span>    <a class="code hl_enumvalue" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60">scram_sha256</a>, </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3">   84</a></span>    <a class="code hl_enumvalue" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3">oauthbearer</a>,  </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae">   85</a></span>    <a class="code hl_enumvalue" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae">xoauth2</a>       </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>};</div>
+</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00092" data-start="{" data-end="};">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="group___s_m_t_p.html#ga372dfd509772e29c32860a2efa1c5ffa">   92</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">   93</a></span>    <a class="code hl_variable" href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">none</a>,     </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9">   94</a></span>    <a class="code hl_enumvalue" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9">implicit</a>, </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a">   95</a></span>    <a class="code hl_enumvalue" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a">starttls</a>  </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>};</div>
+</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="foldopen" id="foldopen00102" data-start="{" data-end="};">
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structneforce_1_1starttls__result.html">  102</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1starttls__result.html">starttls_result</a> {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="structneforce_1_1starttls__result.html#a6f4c4fcfd57746b9ded4f6967d1a1af0">  103</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1starttls__result.html#a6f4c4fcfd57746b9ded4f6967d1a1af0">upgraded</a> = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="structneforce_1_1starttls__result.html#a9a36451307cd73738e249c4ef01493d8">  104</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1starttls__result.html#a9a36451307cd73738e249c4ef01493d8">cipher_name</a>;         </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="structneforce_1_1starttls__result.html#a8cfafc9a3a444ddbf6d7a23c80678b4c">  105</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1starttls__result.html#a8cfafc9a3a444ddbf6d7a23c80678b4c">tls_version</a>;         </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="structneforce_1_1starttls__result.html#a6cbac0cc9bcf0539dcc147c1b1303424">  106</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1starttls__result.html#a6cbac0cc9bcf0539dcc147c1b1303424">peer_verified</a> = <span class="keyword">false</span>; </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>};</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="};">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html">  119</a></span><span class="keyword">class </span>NEFORCE_API smtp_client final : <span class="keyword">public</span> smtp_socket {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">string</span> server_domain_;              </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordtype">bool</span> connected_ = <span class="keyword">false</span>;            </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> tls_mode_{<a class="code hl_enumvalue" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">tls_mode::none</a>}; </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a> capabilities_;       </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <a class="code hl_struct" href="structsmtp__response.html">smtp_response</a> last_response_{};     </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordtype">void</span> do_ehlo(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; domain);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_struct" href="structsmtp__response.html">smtp_response</a> send_command(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; cmd);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_struct" href="structsmtp__response.html">smtp_response</a> read_tracked();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">void</span> expect_code(<span class="keywordtype">int</span> expected, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; cmd);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">void</span> read_expect(<span class="keywordtype">int</span> expected, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; command);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> build_mail_command(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; msg, <span class="keywordtype">size_t</span> <a class="code hl_enumvalue" href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ade5f4bc2f8a4690176e22e83196b9fd3">message_size</a>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> build_rcpt_command(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; msg, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; recipient) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordtype">void</span> validate_outgoing_message(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; msg) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordtype">void</span> send_content(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; envelope, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; content);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">void</span> send_bdat_content(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; envelope, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; content, <span class="keywordtype">size_t</span> chunk_size);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">void</span> do_scram_sha256(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; username, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; password);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordtype">void</span> do_oauthbearer(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; username, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; token);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordtype">void</span> do_xoauth2(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; username, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; token);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordtype">void</span> do_post_connect(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; domain, <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> mode, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>* ctx, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sni_hostname);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">void</span> open_and_connect(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; addr);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    smtp_client();</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    smtp_client(<span class="keyword">const</span> smtp_client&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    smtp_client&amp; operator=(<span class="keyword">const</span> smtp_client&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a39599041f79acf4714c533d3f5bd5922">  153</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a39599041f79acf4714c533d3f5bd5922">smtp_client</a>(<a class="code hl_typedef" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#ad3ad9201f7e131ce39fcc0c865133d3d">  164</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#ad3ad9201f7e131ce39fcc0c865133d3d">connect</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a>&amp; addr, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; domain = <span class="stringliteral">&quot;localhost&quot;</span>, <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> mode = <a class="code hl_enumvalue" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">tls_mode::none</a>,</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                 <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>* ctx = <span class="keyword">nullptr</span>, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sni_hostname = <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#aa8c6d1057d03ee3555ee8fe7965c3afd">  178</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#aa8c6d1057d03ee3555ee8fe7965c3afd">connect</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; hostname, <a class="code hl_struct" href="structneforce_1_1ports.html">ports</a> port, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; domain = <span class="stringliteral">&quot;localhost&quot;</span>, <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> mode = <a class="code hl_enumvalue" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">tls_mode::none</a>,</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>                 dns::dns_resolver* dns = <span class="keyword">nullptr</span>, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>* ctx = <span class="keyword">nullptr</span>, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sni_hostname = <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a3a9bea6673125f11418c78f440cf9479">  188</a></span>    <a class="code hl_struct" href="structneforce_1_1starttls__result.html">starttls_result</a> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a3a9bea6673125f11418c78f440cf9479">starttls</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; ctx, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; sni_hostname = <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a2cc2a649b976376ba5fcb9fa5270f2f8">  193</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a2cc2a649b976376ba5fcb9fa5270f2f8">disconnect</a>();</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#ae9c3eff0b3f6086825ce1aecf41a6e2a">  203</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#ae9c3eff0b3f6086825ce1aecf41a6e2a">authenticate</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; username, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; password, <a class="code hl_enumeration" href="group___s_m_t_p.html#gab25e5c9846a257da45a85ef108a896b7">auth_method</a> method = <a class="code hl_enumvalue" href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e">auth_method::plain</a>);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a41b5165fba87f397107ce9bfc07c8e37">  211</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a41b5165fba87f397107ce9bfc07c8e37">send</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; msg);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#af977f198d648526cadf44284af79a8f2">  220</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#af977f198d648526cadf44284af79a8f2">send</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1smtp__mime__message.html">smtp_mime_message</a>&amp; msg);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a4ea2d4e129669e5a3616cb92ea61b6a5">  229</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a4ea2d4e129669e5a3616cb92ea61b6a5">send_bdat</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1smtp__message.html">smtp_message</a>&amp; msg, <span class="keywordtype">size_t</span> chunk_size = 4096);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a04313dba2779803cf757bb4da1dc82e4">  238</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a04313dba2779803cf757bb4da1dc82e4">send_bdat</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1smtp__mime__message.html">smtp_mime_message</a>&amp; msg, <span class="keywordtype">size_t</span> chunk_size = 4096);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a2f3cc347fafe4cd6e957c7cd091362c3">  244</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;string&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1smtp__client.html#a2f3cc347fafe4cd6e957c7cd091362c3">capabilities</a>() const noexcept;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a4448067b6a250c3bb1d1382023570ae4">  251</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a4448067b6a250c3bb1d1382023570ae4">has_capability</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> name) const;</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#acec4d5d98cfccc99b6eb34aecffbf54d">  257</a></span>    NEFORCE_NODISCARD const <a class="code hl_struct" href="structsmtp__response.html">smtp_response</a>&amp; <a class="code hl_function" href="classneforce_1_1smtp__client.html#acec4d5d98cfccc99b6eb34aecffbf54d">last_response</a>() const noexcept;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a999deb91f7705e516aac840a39e4ddb2">  262</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#a999deb91f7705e516aac840a39e4ddb2">noop</a>();</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#afc8386d14474f888985138ab2fd182f7">  268</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1smtp__client.html#afc8386d14474f888985138ab2fd182f7">is_connected</a>() const noexcept;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="classneforce_1_1smtp__client.html#a8550ddeadd97f901ccc1ab1e29f7bdf1">  281</a></span>    <a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;void&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1smtp__client.html#a8550ddeadd97f901ccc1ab1e29f7bdf1">async_connect</a>(<a class="code hl_class" href="classneforce_1_1ip__address.html">ip_address</a> addr, <span class="keywordtype">string</span> domain, <a class="code hl_enumeration" href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">tls_mode</a> mode, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>* ssl_ctx,</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>                                     <span class="keywordtype">string</span> sni_hostname, <a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot = {});</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>};</div>
+</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> <span class="comment">// SMTP</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>NEFORCE_END_SMTP__</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_SMTP_SMTP_CLIENT_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__slot_html"><div class="ttname"><a href="classneforce_1_1cancellation__slot.html">neforce::cancellation_slot</a></div><div class="ttdoc">取消槽</div><div class="ttdef"><b>定义</b> <a href="cancellation_8hpp_source.html#l00065">cancellation.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ip__address_html"><div class="ttname"><a href="classneforce_1_1ip__address.html">neforce::ip_address</a></div><div class="ttdoc">IP地址封装类</div><div class="ttdef"><b>定义</b> <a href="ip__address_8hpp_source.html#l00054">ip_address.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1map_html"><div class="ttname"><a href="classneforce_1_1map.html">neforce::map</a></div><div class="ttdoc">映射容器</div><div class="ttdef"><b>定义</b> <a href="map_8hpp_source.html#l00037">map.hpp:37</a></div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a04313dba2779803cf757bb4da1dc82e4"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a04313dba2779803cf757bb4da1dc82e4">neforce::smtp_client::send_bdat</a></div><div class="ttdeci">void send_bdat(const smtp_mime_message &amp;msg, size_t chunk_size=4096)</div><div class="ttdoc">使用 CHUNKING/BDAT 发送 MIME 邮件</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a2cc2a649b976376ba5fcb9fa5270f2f8"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a2cc2a649b976376ba5fcb9fa5270f2f8">neforce::smtp_client::disconnect</a></div><div class="ttdeci">void disconnect()</div><div class="ttdoc">发送 QUIT 并关闭连接</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a2f3cc347fafe4cd6e957c7cd091362c3"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a2f3cc347fafe4cd6e957c7cd091362c3">neforce::smtp_client::capabilities</a></div><div class="ttdeci">const vector&lt; string &gt; &amp; capabilities() const noexcept</div><div class="ttdoc">EHLO 能力列表</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a39599041f79acf4714c533d3f5bd5922"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a39599041f79acf4714c533d3f5bd5922">neforce::smtp_client::smtp_client</a></div><div class="ttdeci">smtp_client(native_socket_type fd) noexcept</div><div class="ttdoc">从原生句柄构造</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a3a9bea6673125f11418c78f440cf9479"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a3a9bea6673125f11418c78f440cf9479">neforce::smtp_client::starttls</a></div><div class="ttdeci">starttls_result starttls(const ssl_context &amp;ctx, const string &amp;sni_hostname=&quot;&quot;)</div><div class="ttdoc">执行 STARTTLS 升级</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a41b5165fba87f397107ce9bfc07c8e37"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a41b5165fba87f397107ce9bfc07c8e37">neforce::smtp_client::send</a></div><div class="ttdeci">void send(const smtp_message &amp;msg)</div><div class="ttdoc">发送邮件</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a4448067b6a250c3bb1d1382023570ae4"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a4448067b6a250c3bb1d1382023570ae4">neforce::smtp_client::has_capability</a></div><div class="ttdeci">bool has_capability(string_view name) const</div><div class="ttdoc">服务器是否声明某能力</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a4ea2d4e129669e5a3616cb92ea61b6a5"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a4ea2d4e129669e5a3616cb92ea61b6a5">neforce::smtp_client::send_bdat</a></div><div class="ttdeci">void send_bdat(const smtp_message &amp;msg, size_t chunk_size=4096)</div><div class="ttdoc">使用 CHUNKING/BDAT 发送邮件</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a8550ddeadd97f901ccc1ab1e29f7bdf1"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a8550ddeadd97f901ccc1ab1e29f7bdf1">neforce::smtp_client::async_connect</a></div><div class="ttdeci">task&lt; result&lt; void &gt; &gt; async_connect(ip_address addr, string domain, tls_mode mode, const ssl_context *ssl_ctx, string sni_hostname, cancellation_slot slot={})</div><div class="ttdoc">异步连接 SMTP 服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_a999deb91f7705e516aac840a39e4ddb2"><div class="ttname"><a href="classneforce_1_1smtp__client.html#a999deb91f7705e516aac840a39e4ddb2">neforce::smtp_client::noop</a></div><div class="ttdeci">void noop()</div><div class="ttdoc">发送 NOOP</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_aa8c6d1057d03ee3555ee8fe7965c3afd"><div class="ttname"><a href="classneforce_1_1smtp__client.html#aa8c6d1057d03ee3555ee8fe7965c3afd">neforce::smtp_client::connect</a></div><div class="ttdeci">void connect(const string &amp;hostname, ports port, const string &amp;domain=&quot;localhost&quot;, tls_mode mode=tls_mode::none, dns::dns_resolver *dns=nullptr, const ssl_context *ctx=nullptr, const string &amp;sni_hostname=&quot;&quot;)</div><div class="ttdoc">按域名连接 SMTP 服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_acec4d5d98cfccc99b6eb34aecffbf54d"><div class="ttname"><a href="classneforce_1_1smtp__client.html#acec4d5d98cfccc99b6eb34aecffbf54d">neforce::smtp_client::last_response</a></div><div class="ttdeci">const smtp_response &amp; last_response() const noexcept</div><div class="ttdoc">最近一次同步命令收到的响应</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_ad3ad9201f7e131ce39fcc0c865133d3d"><div class="ttname"><a href="classneforce_1_1smtp__client.html#ad3ad9201f7e131ce39fcc0c865133d3d">neforce::smtp_client::connect</a></div><div class="ttdeci">void connect(const ip_address &amp;addr, const string &amp;domain=&quot;localhost&quot;, tls_mode mode=tls_mode::none, const ssl_context *ctx=nullptr, const string &amp;sni_hostname=&quot;&quot;)</div><div class="ttdoc">连接 SMTP 服务器</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_ae9c3eff0b3f6086825ce1aecf41a6e2a"><div class="ttname"><a href="classneforce_1_1smtp__client.html#ae9c3eff0b3f6086825ce1aecf41a6e2a">neforce::smtp_client::authenticate</a></div><div class="ttdeci">void authenticate(const string &amp;username, const string &amp;password, auth_method method=auth_method::plain)</div><div class="ttdoc">SMTP 认证</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_af977f198d648526cadf44284af79a8f2"><div class="ttname"><a href="classneforce_1_1smtp__client.html#af977f198d648526cadf44284af79a8f2">neforce::smtp_client::send</a></div><div class="ttdeci">void send(const smtp_mime_message &amp;msg)</div><div class="ttdoc">发送 MIME 邮件</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__client_html_afc8386d14474f888985138ab2fd182f7"><div class="ttname"><a href="classneforce_1_1smtp__client.html#afc8386d14474f888985138ab2fd182f7">neforce::smtp_client::is_connected</a></div><div class="ttdeci">bool is_connected() const noexcept</div><div class="ttdoc">是否已连接</div></div>
+<div class="ttc" id="aclassneforce_1_1smtp__mime__message_html"><div class="ttname"><a href="classneforce_1_1smtp__mime__message.html">neforce::smtp_mime_message</a></div><div class="ttdoc">RFC 5322/MIME 邮件消息</div><div class="ttdef"><b>定义</b> <a href="smtp__mime_8hpp_source.html#l00108">smtp_mime.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS 上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00103">ssl_context.hpp:103</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="adns__resolver_8hpp_html"><div class="ttname"><a href="dns__resolver_8hpp.html">dns_resolver.hpp</a></div><div class="ttdoc">DNS客户端实现</div></div>
+<div class="ttc" id="aftp__constants_8hpp_html_a372dfd509772e29c32860a2efa1c5ffa"><div class="ttname"><a href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffa">neforce::tls_mode</a></div><div class="ttdeci">tls_mode</div><div class="ttdoc">FTPS 控制连接 TLS 模式</div><div class="ttdef"><b>定义</b> <a href="ftp__constants_8hpp_source.html#l00211">ftp_constants.hpp:211</a></div></div>
+<div class="ttc" id="aftp__constants_8hpp_html_a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::tls_mode::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">明文</div><div class="ttdef"><b>定义</b> <a href="ftp__constants_8hpp_source.html#l00212">ftp_constants.hpp:212</a></div></div>
+<div class="ttc" id="aftp__constants_8hpp_html_a372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a"><div class="ttname"><a href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaa637dd61b00a5ae25ea8d50639f100e7a">neforce::tls_mode::starttls</a></div><div class="ttdeci">@ starttls</div><div class="ttdoc">STARTTLS</div><div class="ttdef"><b>定义</b> <a href="#l00095">smtp_client.hpp:95</a></div></div>
+<div class="ttc" id="aftp__constants_8hpp_html_a372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9"><div class="ttname"><a href="ftp__constants_8hpp.html#a372dfd509772e29c32860a2efa1c5ffaacd1fed5e3277af3a9210b25059d86ff9">neforce::tls_mode::implicit</a></div><div class="ttdeci">@ implicit</div><div class="ttdoc">隐式 TLS</div><div class="ttdef"><b>定义</b> <a href="ftp__constants_8hpp_source.html#l00213">ftp_constants.hpp:213</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga0bba73620340c4784419a6cad108552b"><div class="ttname"><a href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">neforce::native_socket_type</a></div><div class="ttdeci">uintptr_t native_socket_type</div><div class="ttdoc">系统套接字类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00068">typeinfo/types.hpp:68</a></div></div>
+<div class="ttc" id="agroup___error_code_html_gga38f004367057c8366c3e941dd4070681ade5f4bc2f8a4690176e22e83196b9fd3"><div class="ttname"><a href="group___error_code.html#gga38f004367057c8366c3e941dd4070681ade5f4bc2f8a4690176e22e83196b9fd3">neforce::errc::message_size</a></div><div class="ttdeci">@ message_size</div><div class="ttdoc">消息大小错误</div><div class="ttdef"><b>定义</b> <a href="errc_8hpp_source.html#l00052">errc.hpp:52</a></div></div>
+<div class="ttc" id="agroup___mermaid_html_gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e"><div class="ttname"><a href="group___mermaid.html#gga6c0e45957647c2eb16136d0214fe5748aac7938d40cfc2307e2bf325d28e7884e">neforce::mermaid_role::plain</a></div><div class="ttdeci">@ plain</div><div class="ttdoc">无样式</div><div class="ttdef"><b>定义</b> <a href="mermaid_8hpp_source.html#l00027">mermaid.hpp:27</a></div></div>
+<div class="ttc" id="agroup___none_html_gae83f5d6b9256e35bb2781ebb286996d3"><div class="ttname"><a href="group___none.html#gae83f5d6b9256e35bb2781ebb286996d3">neforce::none</a></div><div class="ttdeci">constexpr none_t none</div><div class="ttdoc">默认空表示</div><div class="ttdef"><b>定义</b> <a href="none_8hpp_source.html#l00074">none.hpp:74</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_gab25e5c9846a257da45a85ef108a896b7"><div class="ttname"><a href="group___s_m_t_p.html#gab25e5c9846a257da45a85ef108a896b7">neforce::auth_method</a></div><div class="ttdeci">auth_method</div><div class="ttdoc">SMTP 认证方式</div><div class="ttdef"><b>定义</b> <a href="#l00079">smtp_client.hpp:79</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60"><div class="ttname"><a href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a0e6377abfd55d6ca1bd2b599fc6ffa60">neforce::auth_method::scram_sha256</a></div><div class="ttdeci">@ scram_sha256</div><div class="ttdoc">SCRAM-SHA-256 认证，password 为明文口令</div><div class="ttdef"><b>定义</b> <a href="#l00083">smtp_client.hpp:83</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3"><div class="ttname"><a href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a7e17dd23f910e0fdd7d650e4b3c8f1e3">neforce::auth_method::oauthbearer</a></div><div class="ttdeci">@ oauthbearer</div><div class="ttdoc">OAUTHBEARER 认证，password 为 bearer token</div><div class="ttdef"><b>定义</b> <a href="#l00084">smtp_client.hpp:84</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae"><div class="ttname"><a href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7a94564733fec7007f6bb7404209117cae">neforce::auth_method::xoauth2</a></div><div class="ttdeci">@ xoauth2</div><div class="ttdoc">XOAUTH2 认证，password 为 bearer token</div><div class="ttdef"><b>定义</b> <a href="#l00085">smtp_client.hpp:85</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e"><div class="ttname"><a href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7aac7938d40cfc2307e2bf325d28e7884e">neforce::auth_method::plain</a></div><div class="ttdeci">@ plain</div><div class="ttdoc">SASL PLAIN 认证</div><div class="ttdef"><b>定义</b> <a href="#l00081">smtp_client.hpp:81</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da"><div class="ttname"><a href="group___s_m_t_p.html#ggab25e5c9846a257da45a85ef108a896b7ad56b699830e77ba53855679cb1d252da">neforce::auth_method::login</a></div><div class="ttdeci">@ login</div><div class="ttdoc">SASL LOGIN 认证</div><div class="ttdef"><b>定义</b> <a href="#l00082">smtp_client.hpp:82</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="amap_8hpp_html"><div class="ttname"><a href="map_8hpp.html">map.hpp</a></div><div class="ttdoc">映射容器</div></div>
+<div class="ttc" id="asmtp__socket_8hpp_html"><div class="ttname"><a href="smtp__socket_8hpp.html">smtp_socket.hpp</a></div><div class="ttdoc">SMTP 传输基类</div></div>
+<div class="ttc" id="astructneforce_1_1ports_html"><div class="ttname"><a href="structneforce_1_1ports.html">neforce::ports</a></div><div class="ttdoc">网络端口封装类</div><div class="ttdef"><b>定义</b> <a href="ports_8hpp_source.html#l00125">ports.hpp:125</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html"><div class="ttname"><a href="structneforce_1_1smtp__message.html">neforce::smtp_message</a></div><div class="ttdoc">SMTP邮件消息结构</div><div class="ttdef"><b>定义</b> <a href="#l00057">smtp_client.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a29c9920ababcc6a17507e226e4e3ab7e"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a29c9920ababcc6a17507e226e4e3ab7e">neforce::smtp_message::dsn_orcpt</a></div><div class="ttdeci">string dsn_orcpt</div><div class="ttdoc">DSN ORCPT，格式为 &quot;rfc822;addr&quot;</div><div class="ttdef"><b>定义</b> <a href="#l00072">smtp_client.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a2d7bf223c21c8064a0a9699f26283acb"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a2d7bf223c21c8064a0a9699f26283acb">neforce::smtp_message::smtp_utf8</a></div><div class="ttdeci">bool smtp_utf8</div><div class="ttdoc">使用 SMTPUTF8</div><div class="ttdef"><b>定义</b> <a href="#l00067">smtp_client.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a58c68fbd223b9c12b94a5e96175d168b"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a58c68fbd223b9c12b94a5e96175d168b">neforce::smtp_message::extra_headers</a></div><div class="ttdeci">map&lt; string, string &gt; extra_headers</div><div class="ttdoc">额外邮件头</div><div class="ttdef"><b>定义</b> <a href="#l00066">smtp_client.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a5be206014d51dcb42c4187257553dfc6"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a5be206014d51dcb42c4187257553dfc6">neforce::smtp_message::dsn_return_full</a></div><div class="ttdeci">bool dsn_return_full</div><div class="ttdoc">DSN RET=FULL</div><div class="ttdef"><b>定义</b> <a href="#l00068">smtp_client.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a6163fce361f15807362152c0aa5b4383"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a6163fce361f15807362152c0aa5b4383">neforce::smtp_message::dsn_notify</a></div><div class="ttdeci">string dsn_notify</div><div class="ttdoc">DSN NOTIFY</div><div class="ttdef"><b>定义</b> <a href="#l00071">smtp_client.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a6229ae7e82cc03922465e0ab6e39f951"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a6229ae7e82cc03922465e0ab6e39f951">neforce::smtp_message::body</a></div><div class="ttdeci">string body</div><div class="ttdoc">邮件正文</div><div class="ttdef"><b>定义</b> <a href="#l00063">smtp_client.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a659541d591ef0b6493bac436041c242d"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a659541d591ef0b6493bac436041c242d">neforce::smtp_message::dsn_envid</a></div><div class="ttdeci">string dsn_envid</div><div class="ttdoc">DSN ENVID</div><div class="ttdef"><b>定义</b> <a href="#l00070">smtp_client.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a662022d04abd6343139081e638997b5a"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a662022d04abd6343139081e638997b5a">neforce::smtp_message::from</a></div><div class="ttdeci">string from</div><div class="ttdoc">发件人地址</div><div class="ttdef"><b>定义</b> <a href="#l00058">smtp_client.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a7d92e8962227839da824acd4d21c7bf1"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a7d92e8962227839da824acd4d21c7bf1">neforce::smtp_message::bcc</a></div><div class="ttdeci">vector&lt; string &gt; bcc</div><div class="ttdoc">密送地址列表</div><div class="ttdef"><b>定义</b> <a href="#l00061">smtp_client.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_a859902eaa4f28f12907ab7777b7c490e"><div class="ttname"><a href="structneforce_1_1smtp__message.html#a859902eaa4f28f12907ab7777b7c490e">neforce::smtp_message::raw_content</a></div><div class="ttdeci">string raw_content</div><div class="ttdoc">RFC 5322 消息，非空时客户端原样发送并保留 MIME 结构</div><div class="ttdef"><b>定义</b> <a href="#l00064">smtp_client.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_aa390611c69443df4decec52afbc716b0"><div class="ttname"><a href="structneforce_1_1smtp__message.html#aa390611c69443df4decec52afbc716b0">neforce::smtp_message::cc</a></div><div class="ttdeci">vector&lt; string &gt; cc</div><div class="ttdoc">抄送地址列表</div><div class="ttdef"><b>定义</b> <a href="#l00060">smtp_client.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_aa3f04c5350b8e950d4d5f3b16e3bad7c"><div class="ttname"><a href="structneforce_1_1smtp__message.html#aa3f04c5350b8e950d4d5f3b16e3bad7c">neforce::smtp_message::dsn_return_headers</a></div><div class="ttdeci">bool dsn_return_headers</div><div class="ttdoc">DSN RET=HDRS</div><div class="ttdef"><b>定义</b> <a href="#l00069">smtp_client.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_aac244ac63409f470af7f87d6cbc3ffe1"><div class="ttname"><a href="structneforce_1_1smtp__message.html#aac244ac63409f470af7f87d6cbc3ffe1">neforce::smtp_message::is_html</a></div><div class="ttdeci">bool is_html</div><div class="ttdoc">是否为 HTML 格式</div><div class="ttdef"><b>定义</b> <a href="#l00065">smtp_client.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_aca0713dbd62915c812b7edf02e807b89"><div class="ttname"><a href="structneforce_1_1smtp__message.html#aca0713dbd62915c812b7edf02e807b89">neforce::smtp_message::to</a></div><div class="ttdeci">vector&lt; string &gt; to</div><div class="ttdoc">收件人地址列表</div><div class="ttdef"><b>定义</b> <a href="#l00059">smtp_client.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1smtp__message_html_afcc4492ca9e071133ecd865067a3fdf4"><div class="ttname"><a href="structneforce_1_1smtp__message.html#afcc4492ca9e071133ecd865067a3fdf4">neforce::smtp_message::subject</a></div><div class="ttdeci">string subject</div><div class="ttdoc">邮件主题</div><div class="ttdef"><b>定义</b> <a href="#l00062">smtp_client.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1starttls__result_html"><div class="ttname"><a href="structneforce_1_1starttls__result.html">neforce::starttls_result</a></div><div class="ttdoc">STARTTLS 升级结果</div><div class="ttdef"><b>定义</b> <a href="#l00102">smtp_client.hpp:102</a></div></div>
+<div class="ttc" id="astructneforce_1_1starttls__result_html_a6cbac0cc9bcf0539dcc147c1b1303424"><div class="ttname"><a href="structneforce_1_1starttls__result.html#a6cbac0cc9bcf0539dcc147c1b1303424">neforce::starttls_result::peer_verified</a></div><div class="ttdeci">bool peer_verified</div><div class="ttdoc">对等方证书是否已验证</div><div class="ttdef"><b>定义</b> <a href="#l00106">smtp_client.hpp:106</a></div></div>
+<div class="ttc" id="astructneforce_1_1starttls__result_html_a6f4c4fcfd57746b9ded4f6967d1a1af0"><div class="ttname"><a href="structneforce_1_1starttls__result.html#a6f4c4fcfd57746b9ded4f6967d1a1af0">neforce::starttls_result::upgraded</a></div><div class="ttdeci">bool upgraded</div><div class="ttdoc">是否成功升级</div><div class="ttdef"><b>定义</b> <a href="#l00103">smtp_client.hpp:103</a></div></div>
+<div class="ttc" id="astructneforce_1_1starttls__result_html_a8cfafc9a3a444ddbf6d7a23c80678b4c"><div class="ttname"><a href="structneforce_1_1starttls__result.html#a8cfafc9a3a444ddbf6d7a23c80678b4c">neforce::starttls_result::tls_version</a></div><div class="ttdeci">string tls_version</div><div class="ttdoc">TLS 版本</div><div class="ttdef"><b>定义</b> <a href="#l00105">smtp_client.hpp:105</a></div></div>
+<div class="ttc" id="astructneforce_1_1starttls__result_html_a9a36451307cd73738e249c4ef01493d8"><div class="ttname"><a href="structneforce_1_1starttls__result.html#a9a36451307cd73738e249c4ef01493d8">neforce::starttls_result::cipher_name</a></div><div class="ttdeci">string cipher_name</div><div class="ttdoc">当前密码套件</div><div class="ttdef"><b>定义</b> <a href="#l00104">smtp_client.hpp:104</a></div></div>
+<div class="ttc" id="astructsmtp__response_html"><div class="ttname"><a href="structsmtp__response.html">smtp_response</a></div><div class="ttdoc">SMTP 响应</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>smtp</b></li><li class="navelem"><a href="smtp__client_8hpp.html">smtp_client.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

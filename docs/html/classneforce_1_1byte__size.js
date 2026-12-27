@@ -15,8 +15,9 @@ var classneforce_1_1byte__size =
     [ "byte_size", "classneforce_1_1byte__size.html#aa3364ed2dc6ff8333f4ae059ab570b0f", null ],
     [ "as", "classneforce_1_1byte__size.html#a4862a407bbd4071e2a4df50451270bb6", null ],
     [ "bytes", "classneforce_1_1byte__size.html#af61f37909bdcfeea23fd02f72ba804f3", null ],
+    [ "bytes32", "classneforce_1_1byte__size.html#adabb262990fbf8f36673daef6ce8a256", null ],
     [ "is_zero", "classneforce_1_1byte__size.html#ac69e22ec3cfff082e978f53569e8af9c", null ],
     [ "to_hash", "classneforce_1_1byte__size.html#ab19ffdf45bb86389c9b7042bf53e90c6", null ],
-    [ "to_string", "classneforce_1_1byte__size.html#ad52edab629f2b4ec575cbe9823bc8137", null ],
-    [ "to_string", "classneforce_1_1byte__size.html#a878462cc1bcee44d20f318c87925d307", null ]
+    [ "to_string", "classneforce_1_1byte__size.html#a082a468a5c9f2e4a3389f0849e1f71b9", null ],
+    [ "to_string", "classneforce_1_1byte__size.html#a3e502f508812fcab705b498fbc3bd2b6", null ]
 ];

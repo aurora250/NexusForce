@@ -1,0 +1,507 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="arch_2x86_2arithmetic_8hpp" kind="file" language="C++">
+    <compoundname>arch/x86/arithmetic.hpp</compoundname>
+    <includes refid="scalar_2arithmetic_8hpp" local="yes">NeForce/core/simd/scalar/arithmetic.hpp</includes>
+    <includedby refid="arithmetic_8hpp" local="yes">arithmetic.hpp</includedby>
+    <incdepgraph>
+      <node id="6">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>arithmetic.hpp</label>
+        <link refid="arch_2x86_2arithmetic_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NeForce/core/simd/scalar/arithmetic.hpp</label>
+        <link refid="scalar_2arithmetic_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cassert</label>
+      </node>
+      <node id="9">
+        <label>immintrin.h</label>
+      </node>
+      <node id="10">
+        <label>intrin.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>block.hpp</label>
+        <link refid="arch_2arm_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>block.hpp</label>
+        <link refid="arch_2loongarch_2block_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>block.hpp</label>
+        <link refid="arch_2riscv_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>arithmetic.hpp</label>
+        <link refid="arch_2x86_2arithmetic_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>block.hpp</label>
+        <link refid="arch_2x86_2block_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>arithmetic.hpp</label>
+        <link refid="arithmetic_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>block.hpp</label>
+        <link refid="block_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;NeForce/core/simd/scalar/arithmetic.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_SIMD_BRANCH_X86</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">NEFORCE_BEGIN_SIMD__</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga89cfcc2456ed349aee390bb7d31c5780" kindref="member">add_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_add_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::add_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga3c0a5bf84f38f155b2b850cc56261206" kindref="member">add_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_add_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::add_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6180d860bc858f6aa60b9bade00ba426" kindref="member">add_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_add_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::add_i32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6993d141e2225f4543629221279635eb" kindref="member">add_i64</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_add_epi64(a,<sp/>b);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::add_i64(a,<sp/>b);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga4cec9f71f41e74c2a3844a0fe9b7e71f" kindref="member">sub_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_sub_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::sub_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaa7ae5ff46d89c64cd9fb185fadd6707e" kindref="member">sub_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_sub_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::sub_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga2f15941c4c56c55549a0bf0b59cd049a" kindref="member">sub_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_sub_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::sub_i32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga713e9a71d1dd6b8cc72cb6c297e5c361" kindref="member">sub_i64</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_sub_epi64(a,<sp/>b);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::sub_i64(a,<sp/>b);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gacd8ce308070c5b537b2a9168955cccf2" kindref="member">mullo_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_mullo_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::mullo_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga52ac80076b5ece58b0f69065e2dce387" kindref="member">mullo_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_mullo_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>prod_even<sp/>=<sp/>::_mm_mul_epu32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>prod_odd<sp/>=<sp/>::_mm_mul_epu32(::_mm_srli_epi64(a,<sp/>32),<sp/>::_mm_srli_epi64(b,<sp/>32));</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>shuf_even<sp/>=<sp/>_mm_shuffle_epi32(prod_even,<sp/>_MM_SHUFFLE(2,<sp/>0,<sp/>2,<sp/>0));</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>shuf_odd<sp/>=<sp/>_mm_shuffle_epi32(prod_odd,<sp/>_MM_SHUFFLE(2,<sp/>0,<sp/>2,<sp/>0));</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_unpacklo_epi32(shuf_even,<sp/>shuf_odd);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::mullo_i32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga83ac5912883d3173127ee1985243fb6d" kindref="member">mulhi_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_mulhi_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::mulhi_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gabb634ab097481f913842cf662fc7497a" kindref="member">madds_i8x16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>zero<sp/>=<sp/>::_mm_setzero_si128();</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>sign_a<sp/>=<sp/>::_mm_cmpgt_epi8(zero,<sp/>a);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>sign_b<sp/>=<sp/>::_mm_cmpgt_epi8(zero,<sp/>b);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>a_lo<sp/>=<sp/>::_mm_unpacklo_epi8(a,<sp/>sign_a);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>a_hi<sp/>=<sp/>::_mm_unpackhi_epi8(a,<sp/>sign_a);</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>b_lo<sp/>=<sp/>::_mm_unpacklo_epi8(b,<sp/>sign_b);</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>b_hi<sp/>=<sp/>::_mm_unpackhi_epi8(b,<sp/>sign_b);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>p_lo<sp/>=<sp/>::_mm_mullo_epi16(a_lo,<sp/>b_lo);</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>p_hi<sp/>=<sp/>::_mm_mullo_epi16(a_hi,<sp/>b_hi);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_hadd_epi16(p_lo,<sp/>p_hi);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>sa<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="group___core_types_1gaf78d727d795c78f04880103b6258af39" kindref="member">int8_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(&amp;a);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>sb<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="group___core_types_1gaf78d727d795c78f04880103b6258af39" kindref="member">int8_t</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(&amp;b);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">alignas</highlight><highlight class="normal">(16)<sp/>int16_t<sp/>result[8];</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>8;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>[i]<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(sa[</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ptrdiff_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(2<sp/>*<sp/>i)])<sp/>*</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(sb[</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ptrdiff_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(2<sp/>*<sp/>i)])<sp/>+</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(sa[</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ptrdiff_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(2<sp/>*<sp/>i<sp/>+<sp/>1)])<sp/>*</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(sb[</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">ptrdiff_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(2<sp/>*<sp/>i<sp/>+<sp/>1)]));</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_load_si128(</highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal">::__m128i*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(result));</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::madds_i8x16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gad6ad5407e312ccb38a614ebc22c61525" kindref="member">saturated_add_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_adds_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_add_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga17068866f5287612d03c059b66b54318" kindref="member">saturated_add_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_adds_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_add_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga88ae859c176e6d331f7c0e44b1ac0e96" kindref="member">saturated_add_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_adds_epu8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_add_u8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaf59aabcf67d0bc83c8d806c02bc97d90" kindref="member">saturated_add_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_adds_epu16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1ga17cbf58ee93644556b5b3f0b293e8ed3" kindref="member">sum</ref><sp/>=<sp/>::_mm_add_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000));</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>overflow<sp/>=<sp/>::_mm_cmpgt_epi16(::_mm_xor_si128(a,<sp/>sign),<sp/>::_mm_xor_si128(sum,<sp/>sign));</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(overflow,<sp/>sum);</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_add_u16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="266"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga31a6ff50c74a245a42bcb499a5c60e07" kindref="member">saturated_sub_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_subs_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_sub_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="280"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"></highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga9d933373a985705eff8f19e636670558" kindref="member">saturated_sub_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_subs_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_sub_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga80eea13b35cfaa1de3c261925fe50c2a" kindref="member">saturated_sub_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_subs_epu8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_sub_u8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"></highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1f916c9e59a3c7654f408df593e59c82" kindref="member">saturated_sub_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_subs_epu16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>sub<sp/>=<sp/>::_mm_sub_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000));</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>underflow<sp/>=<sp/>::_mm_cmpgt_epi16(::_mm_xor_si128(b,<sp/>sign),<sp/>::_mm_xor_si128(a,<sp/>sign));</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_andnot_si128(underflow,<sp/>sub);</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::saturated_sub_u16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="327"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga3e870070c653541bce9811f211fa0747" kindref="member">abs_i8</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_abs_epi8(v);</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="339"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi8(::_mm_setzero_si128(),<sp/>v);</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>::_mm_sub_epi8(::_mm_setzero_si128(),<sp/>v)),<sp/>::_mm_andnot_si128(mask,<sp/>v));</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::abs_i8(v);</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="344"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"></highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1fe17fbdc722c3dff990048b620a3708" kindref="member">abs_i16</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_abs_epi16(v);</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi16(::_mm_setzero_si128(),<sp/>v);</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>neg<sp/>=<sp/>::_mm_sub_epi16(::_mm_setzero_si128(),<sp/>v);</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>neg),<sp/>::_mm_andnot_si128(mask,<sp/>v));</highlight></codeline>
+<codeline lineno="359"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::abs_i16(v);</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="362"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"></highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga970714cc52be05ccf4af48ea827d17c5" kindref="member">abs_i32</ref>(vec128_t<sp/>v)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_abs_epi32(v);</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_srai_epi32(v,<sp/>31);</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>flipped<sp/>=<sp/>::_mm_xor_si128(v,<sp/>mask);</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_sub_epi32(flipped,<sp/>mask);</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::abs_i32(v);</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="380"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"></highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga332ea79acd6d9b88d51f6cb8c5e3e9f4" kindref="member">min_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x80));</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>flipped_a<sp/>=<sp/>::_mm_xor_si128(a,<sp/>sign);</highlight></codeline>
+<codeline lineno="394"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>flipped_b<sp/>=<sp/>::_mm_xor_si128(b,<sp/>sign);</highlight></codeline>
+<codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_xor_si128(::_mm_min_epu8(flipped_a,<sp/>flipped_b),<sp/>sign);</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="398"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="399"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="400"><highlight class="normal"></highlight></codeline>
+<codeline lineno="407"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaabe83b3f932924004f9f7ec4f6f9de18" kindref="member">min_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="408"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="409"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="410"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="411"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="412"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="413"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="414"><highlight class="normal"></highlight></codeline>
+<codeline lineno="421"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga57ee3bc77180d6715b15fcb286a9cf80" kindref="member">min_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="423"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="425"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi32(b,<sp/>a);</highlight></codeline>
+<codeline lineno="426"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>a),<sp/>::_mm_andnot_si128(mask,<sp/>b));</highlight></codeline>
+<codeline lineno="427"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="428"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_i32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="429"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="430"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="431"><highlight class="normal"></highlight></codeline>
+<codeline lineno="438"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gadab1659d902a097d55a116d0109e050d" kindref="member">min_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="439"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="440"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epu8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="441"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_u8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="443"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="444"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="445"><highlight class="normal"></highlight></codeline>
+<codeline lineno="452"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga6d0222f41c3b909735b568a6030e3244" kindref="member">min_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="453"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="454"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epu16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="455"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="456"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>offset<sp/>=<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000));</highlight></codeline>
+<codeline lineno="457"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi16(::_mm_sub_epi16(b,<sp/>offset),<sp/>::_mm_sub_epi16(a,<sp/>offset));</highlight></codeline>
+<codeline lineno="458"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>a),<sp/>::_mm_andnot_si128(mask,<sp/>b));</highlight></codeline>
+<codeline lineno="459"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="460"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_u16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="461"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="462"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="463"><highlight class="normal"></highlight></codeline>
+<codeline lineno="470"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga0160ace1049fe46f09765ea367301151" kindref="member">min_u32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="471"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="472"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_min_epu32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="473"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="474"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi32(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x80000000));</highlight></codeline>
+<codeline lineno="475"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi32(::_mm_xor_si128(b,<sp/>sign),<sp/>::_mm_xor_si128(a,<sp/>sign));</highlight></codeline>
+<codeline lineno="476"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>a),<sp/>::_mm_andnot_si128(mask,<sp/>b));</highlight></codeline>
+<codeline lineno="477"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="478"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::min_u32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="479"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="480"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="481"><highlight class="normal"></highlight></codeline>
+<codeline lineno="488"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gafec1eb0ad094d87c84740c60f07dd8a6" kindref="member">max_i8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="489"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="490"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epi8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="491"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="492"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi8(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">char</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x80));</highlight></codeline>
+<codeline lineno="493"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_xor_si128(::_mm_max_epu8(::_mm_xor_si128(a,<sp/>sign),<sp/>::_mm_xor_si128(b,<sp/>sign)),<sp/>sign);</highlight></codeline>
+<codeline lineno="494"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="495"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_i8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="496"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="497"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="498"><highlight class="normal"></highlight></codeline>
+<codeline lineno="505"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga8ba90725353f92453f514640b7764106" kindref="member">max_i16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="506"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_i16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="511"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"></highlight></codeline>
+<codeline lineno="519"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga5f3780daec4cd689df66cc4cc1b99dd5" kindref="member">max_i32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="520"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="521"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="522"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="523"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="524"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>a),<sp/>::_mm_andnot_si128(mask,<sp/>b));</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="526"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_i32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="527"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="528"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="529"><highlight class="normal"></highlight></codeline>
+<codeline lineno="536"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gaece1b503aec979ea5a0586dd2d2b51d7" kindref="member">max_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="537"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="538"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epu8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="539"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_u8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="541"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="542"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="543"><highlight class="normal"></highlight></codeline>
+<codeline lineno="550"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gabb8dccd24223ef7afe2d6e2accc5be1a" kindref="member">max_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="551"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="552"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epu16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="553"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="554"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="555"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>overflow<sp/>=<sp/>::_mm_cmpgt_epi16(::_mm_xor_si128(a,<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000))),</highlight></codeline>
+<codeline lineno="556"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>::_mm_xor_si128(b,<sp/>::_mm_set1_epi16(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">short</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000))));</highlight></codeline>
+<codeline lineno="557"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(overflow,<sp/>a),<sp/>::_mm_andnot_si128(overflow,<sp/>b));</highlight></codeline>
+<codeline lineno="558"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="559"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_u16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="560"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="561"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="562"><highlight class="normal"></highlight></codeline>
+<codeline lineno="569"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1ga1bcc180f5f38c767bd8490c647d6cb52" kindref="member">max_u32</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="570"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_AVX2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="571"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_max_epu32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="572"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>elif<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="573"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/><ref refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" kindref="member">sign</ref><sp/>=<sp/>::_mm_set1_epi32(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x80000000));</highlight></codeline>
+<codeline lineno="574"><highlight class="normal"><sp/><sp/><sp/><sp/>const<sp/>::__m128i<sp/>mask<sp/>=<sp/>::_mm_cmpgt_epi32(::_mm_xor_si128(a,<sp/>sign),<sp/>::_mm_xor_si128(b,<sp/>sign));</highlight></codeline>
+<codeline lineno="575"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_or_si128(::_mm_and_si128(mask,<sp/>a),<sp/>::_mm_andnot_si128(mask,<sp/>b));</highlight></codeline>
+<codeline lineno="576"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="577"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::max_u32(a,<sp/>b);</highlight></codeline>
+<codeline lineno="578"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="579"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="580"><highlight class="normal"></highlight></codeline>
+<codeline lineno="587"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gac40f349a044e30cab62a63b9915a2dae" kindref="member">avg_u8</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="588"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="589"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_avg_epu8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="590"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="591"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::avg_u8(a,<sp/>b);</highlight></codeline>
+<codeline lineno="592"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="593"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="594"><highlight class="normal"></highlight></codeline>
+<codeline lineno="601"><highlight class="normal"><ref refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" kindref="member">NEFORCE_ALWAYS_INLINE_INLINE</ref><sp/><ref refid="group___s_i_m_d_1ga0ebf766978a7e2e91cd299bad0fd8c18" kindref="member">vec128_t</ref><sp/><ref refid="group___s_i_m_d_1gae08218f6db72b4ab824079f02a6b1f35" kindref="member">avg_u16</ref>(vec128_t<sp/>a,<sp/>vec128_t<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="602"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>if<sp/>defined(NEFORCE_SIMD_SSE2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="603"><highlight class="normal"><sp/><sp/><sp/><sp/>return<sp/>::_mm_avg_epu16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="604"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="605"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>scalar::avg_u16(a,<sp/>b);</highlight></codeline>
+<codeline lineno="606"><highlight class="normal"></highlight><highlight class="preprocessor">#<sp/><sp/><sp/><sp/>endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="607"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="608"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>SIMD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="610"><highlight class="normal"></highlight></codeline>
+<codeline lineno="611"><highlight class="normal">NEFORCE_END_SIMD__</highlight></codeline>
+<codeline lineno="612"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="613"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="614"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/simd/arch/x86/arithmetic.hpp"/>
+  </compounddef>
+</doxygen>

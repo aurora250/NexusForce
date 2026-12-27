@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__metrics" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_metrics</compoundname>
+    <includes refid="http__metrics_8hpp" local="no">http_metrics.hpp</includes>
+    <innerclass refid="structneforce_1_1http_1_1http__metrics_1_1histogram" prot="private">neforce::http::http_metrics::histogram</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1http__metrics_1_1series" prot="private">neforce::http::http_metrics::series</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__metrics_1aeee987974361bcaf0625cabaca3fe59a" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::http_metrics::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::http::http_metrics::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="101" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__metrics_1a0b106b2a76f386c25bed96922e228cd4" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, series &gt;</type>
+        <definition>flat_unordered_map&lt;string, series&gt; neforce::http::http_metrics::series_</definition>
+        <argsstring></argsstring>
+        <name>series_</name>
+        <qualifiedname>neforce::http::http_metrics::series_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="102" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__metrics_1acb0d107d605ac20e145539eab84d354e" prot="private" static="no" mutable="no">
+        <type>series</type>
+        <definition>series neforce::http::http_metrics::overflow_series_</definition>
+        <argsstring></argsstring>
+        <name>overflow_series_</name>
+        <qualifiedname>neforce::http::http_metrics::overflow_series_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="103" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1afb024b9ddfe43470bf3aa17a75a42371" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__metrics" kindref="compound">http_metrics</ref> &amp;</type>
+        <definition>static http_metrics &amp; neforce::http::http_metrics::instance</definition>
+        <argsstring>()</argsstring>
+        <name>instance</name>
+        <qualifiedname>neforce::http::http_metrics::instance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="40" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1a1f267e468d00256ecf12cdbe2784f463" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_metrics::increment</definition>
+        <argsstring>(const string &amp;name, const http_metric_labels &amp;labels={}, uint64_t delta=1)</argsstring>
+        <name>increment</name>
+        <qualifiedname>neforce::http::http_metrics::increment</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__metric__labels" kindref="compound">http_metric_labels</ref> &amp;</type>
+          <declname>labels</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>delta</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>增加计数器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指标名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>labels</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>增量 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="48" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1acb9de03377e10ad50f6dee00c61d90f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_metrics::gauge</definition>
+        <argsstring>(const string &amp;name, const http_metric_labels &amp;labels, int64_t value)</argsstring>
+        <name>gauge</name>
+        <qualifiedname>neforce::http::http_metrics::gauge</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__metric__labels" kindref="compound">http_metric_labels</ref> &amp;</type>
+          <declname>labels</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>设置 gauge </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指标名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>labels</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="56" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1adbbb97e906332d3317d7835207d70473" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_metrics::observe</definition>
+        <argsstring>(const string &amp;name, const http_metric_labels &amp;labels, double value)</argsstring>
+        <name>observe</name>
+        <qualifiedname>neforce::http::http_metrics::observe</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__metric__labels" kindref="compound">http_metric_labels</ref> &amp;</type>
+          <declname>labels</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>记录直方图观测值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指标名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>labels</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>毫秒观测值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="64" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1a320fc93332f0280efc228092fb1e47bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double neforce::http::http_metrics::percentile</definition>
+        <argsstring>(const string &amp;name, const http_metric_labels &amp;labels, double quantile) const</argsstring>
+        <name>percentile</name>
+        <qualifiedname>neforce::http::http_metrics::percentile</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__metric__labels" kindref="compound">http_metric_labels</ref> &amp;</type>
+          <declname>labels</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>quantile</declname>
+        </param>
+        <briefdescription>
+<para>估算指定分位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指标名 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>labels</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>quantile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分位数，取值 (0, 1] </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>毫秒估算值，指标不存在返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="73" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1a4c65ccde1e804d04c7c09b4063f09e4c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::http_metrics::prometheus</definition>
+        <argsstring>() const</argsstring>
+        <name>prometheus</name>
+        <qualifiedname>neforce::http::http_metrics::prometheus</qualifiedname>
+        <briefdescription>
+<para>渲染 Prometheus 文本格式 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Prometheus exposition </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="79" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1a5132dfc600beb1802962e3f64fadfe3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_metrics::reset</definition>
+        <argsstring>()</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::http::http_metrics::reset</qualifiedname>
+        <briefdescription>
+<para>清空所有指标 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="84" column="10"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___math_functions_1ga17cbf58ee93644556b5b3f0b293e8ed3" compoundref="math_8hpp" startline="221" endline="223">neforce::sum</references>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__metrics_1aed52f8885c101efd03f860005130c281" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>series &amp;</type>
+        <definition>series &amp; neforce::http::http_metrics::series_for</definition>
+        <argsstring>(const string &amp;name, const http_metric_labels &amp;labels, bool gauge, bool histogram)</argsstring>
+        <name>series_for</name>
+        <qualifiedname>neforce::http::http_metrics::series_for</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__metric__labels" kindref="compound">http_metric_labels</ref> &amp;</type>
+          <declname>labels</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>gauge</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>histogram</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="105" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>进程内 HTTP 指标注册表 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" line="38" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_metrics.hpp" bodystart="38" bodyend="106"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__metrics_1acb9de03377e10ad50f6dee00c61d90f6" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>gauge</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1a1f267e468d00256ecf12cdbe2784f463" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>increment</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1afb024b9ddfe43470bf3aa17a75a42371" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>instance</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1aeee987974361bcaf0625cabaca3fe59a" prot="private" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1adbbb97e906332d3317d7835207d70473" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>observe</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1acb0d107d605ac20e145539eab84d354e" prot="private" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>overflow_series_</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1a320fc93332f0280efc228092fb1e47bb" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>percentile</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1a4c65ccde1e804d04c7c09b4063f09e4c" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>prometheus</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1a5132dfc600beb1802962e3f64fadfe3d" prot="public" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>reset</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1a0b106b2a76f386c25bed96922e228cd4" prot="private" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>series_</name></member>
+      <member refid="classneforce_1_1http_1_1http__metrics_1aed52f8885c101efd03f860005130c281" prot="private" virt="non-virtual"><scope>neforce::http::http_metrics</scope><name>series_for</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

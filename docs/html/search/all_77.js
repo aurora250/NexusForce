@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['指令集检测_0',['SIMD 指令集检测',['../group___simd_detection.html',1,'']]],
-  ['指针萃取_1',['指针萃取',['../group___pointer_traits.html',1,'']]]
+  ['性能与精度说明_0',['性能与精度说明',['../group___math_functions.html#performance_notes',1,'']]],
+  ['性能优化提示_1',['性能优化提示',['../group___performance_hints.html',1,'']]]
 ];

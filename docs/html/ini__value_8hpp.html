@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ini_value.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ini__value_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ini__value_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,35 +114,54 @@ $(function(){initNavTree('ini__value_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>INI配置变量  
+<p>INI 值、视图与文档  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="unordered__map_8hpp_source.html">NeForce/core/container/unordered_map.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="unique__ptr_8hpp_source.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="bump__arena_8hpp_source.html">NeForce/core/memory/bump_arena.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 ini_value.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ini__value_8hpp__incl.svg" width="2243" height="1488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="ini__value_8hpp__incl.svg" width="2196" height="1488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="ini__value_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Aini_5Fexception" id="r_neforce_3A_3Aini_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ini__exception.html">neforce::ini_exception</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI格式操作失败  <a href="structneforce_1_1ini__exception.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fsection_5Fdata" id="r_neforce_3A_3Aini_5Fsection_5Fdata"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ini__section__data.html">neforce::ini_section_data</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">节的共享载荷  <a href="structneforce_1_1ini__section__data.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aini_5Fvalue" id="r_neforce_3A_3Aini_5Fvalue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__value.html">neforce::ini_value</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI值抽象基类  <a href="classneforce_1_1ini__value.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI DOM 值  <a href="classneforce_1_1ini__value.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform" id="r_neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ini__value_1_1storage__form_1_1extended__form.html">neforce::ini_value::storage_form::extended_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">统一形态  <a href="structneforce_1_1ini__value_1_1storage__form_1_1extended__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform_3A_3Apayload" id="r_neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Aextended_5Fform_3A_3Apayload"><td class="memItemLeft">union &#160;</td><td class="memItemRight"><a class="el" href="unionneforce_1_1ini__value_1_1storage__form_1_1extended__form_1_1payload.html">neforce::ini_value::storage_form::extended_form::payload</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载荷  <a href="unionneforce_1_1ini__value_1_1storage__form_1_1extended__form_1_1payload.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Ainline_5Fform" id="r_neforce_3A_3Aini_5Fvalue_3A_3Astorage_5Fform_3A_3Ainline_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ini__value_1_1storage__form_1_1inline__form.html">neforce::ini_value::storage_form::inline_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">内联属性形态  <a href="structneforce_1_1ini__value_1_1storage__form_1_1inline__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fmember" id="r_neforce_3A_3Aini_5Fmember"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ini__member.html">neforce::ini_member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI 节的一个成员  <a href="structneforce_1_1ini__member.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aini_5Fproperty" id="r_neforce_3A_3Aini_5Fproperty"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__property.html">neforce::ini_property</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI属性类  <a href="classneforce_1_1ini__property.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">属性只读视图  <a href="classneforce_1_1ini__property.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aini_5Fsection" id="r_neforce_3A_3Aini_5Fsection"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__section.html">neforce::ini_section</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI节类  <a href="classneforce_1_1ini__section.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">节只读视图  <a href="classneforce_1_1ini__section.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fsection_5Fmut" id="r_neforce_3A_3Aini_5Fsection_5Fmut"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__section__mut.html">neforce::ini_section_mut</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">节可变视图，用于构建 DOM  <a href="classneforce_1_1ini__section__mut.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fsection_5Fiterator" id="r_neforce_3A_3Aini_5Fsection_5Fiterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__section__iterator.html">neforce::ini_section_iterator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">节列表迭代器  <a href="classneforce_1_1ini__section__iterator.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Aini_5Fsections" id="r_neforce_3A_3Aini_5Fsections"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__sections.html">neforce::ini_sections</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">文档节列表只读视图  <a href="classneforce_1_1ini__sections.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aini_5Fdocument" id="r_neforce_3A_3Aini_5Fdocument"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ini__document.html">neforce::ini_document</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI文档类  <a href="classneforce_1_1ini__document.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">拥有 DOM 内存的 INI 文档，可移动不可拷贝  <a href="classneforce_1_1ini__document.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gafa09fef35b407fdfd6ddea9b03715205" id="r_gafa09fef35b407fdfd6ddea9b03715205"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___ini_config.html#gafa09fef35b407fdfd6ddea9b03715205">neforce::ini_kind</a> : uint8_t { <a class="el" href="group___ini_config.html#ggafa09fef35b407fdfd6ddea9b03715205a1a8db4c996d8ed8289da5f957879ab94">ini_kind::property</a>
+, <a class="el" href="group___ini_config.html#ggafa09fef35b407fdfd6ddea9b03715205a73d5342eba070f636ac3246f319bf77f">ini_kind::section</a>
+ }</td></tr>
+<tr class="memdesc:gafa09fef35b407fdfd6ddea9b03715205"><td class="mdescLeft">&#160;</td><td class="mdescRight">INI 值类型  <a href="group___ini_config.html#gafa09fef35b407fdfd6ddea9b03715205">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>INI配置变量 </p>
-<p>此文件提供了INI配置格式的抽象基类和具体实现类。 </p>
+<div class="textblock"><p>INI 值、视图与文档 </p>
 
 <p class="definition">在文件 <a class="el" href="ini__value_8hpp_source.html">ini_value.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -138,7 +178,7 @@ ini_value.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><b>ini</b></li><li class="navelem"><a href="ini__value_8hpp.html">ini_value.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

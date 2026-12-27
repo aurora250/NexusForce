@@ -500,20 +500,20 @@ namespace {
         optional<milliseconds> saved_;
     };
 
-    bool wait_socket_readable(const socket_base& socket, const int timeout_ms) noexcept {
+    bool wait_socket_readable(const socket_base& socket, const milliseconds timeout) noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(socket.native_handle(), &read_set);
         ::timeval wait_time{};
-        wait_time.tv_sec = timeout_ms / 1000;
-        wait_time.tv_usec = static_cast<long>((timeout_ms % 1000) * 1000);
+        wait_time.tv_sec = static_cast<int>(timeout.count()) / 1000;
+        wait_time.tv_usec = static_cast<long>((static_cast<int>(timeout.count()) % 1000) * 1000);
         return ::select(0, &read_set, nullptr, nullptr, &wait_time) > 0;
 #else
         ::pollfd descriptor{};
         descriptor.fd = socket.native_handle();
         descriptor.events = POLLIN;
-        return ::poll(&descriptor, 1, timeout_ms) > 0;
+        return ::poll(&descriptor, 1, static_cast<int>(timeout.count())) > 0;
 #endif
     }
 
@@ -1948,16 +1948,25 @@ http_client_response http_client::stream_once(const http_client_request& request
     const uint64_t max_size = config_.max_response_size.bytes();
 
     const auto receive_chunk = [&](char* data, const size_t size) -> ssize_t {
+        const auto idle_expired = [&]() {
+            if (idle_limit <= milliseconds(0)) {
+                return false;
+            }
+            if (secure != nullptr && secure->get_ssl_stream().last_error().contains("timeout")) {
+                return true;
+            }
+            return steady_clock::now() - last_data_at + milliseconds(1) >= idle_limit;
+        };
         for (;;) {
             if (aborted_by_caller()) {
                 return -1;
             }
-            if (idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit) {
+            if (idle_expired()) {
                 timed_out = true;
                 return -2;
             }
             try {
-                if (plain_transport && !wait_socket_readable(client_.socket(), 50)) {
+                if (plain_transport && !wait_socket_readable(client_.socket(), milliseconds{50})) {
                     continue;
                 }
                 if (secure != nullptr && idle_limit > milliseconds(0)) {
@@ -1977,10 +1986,10 @@ http_client_response http_client::stream_once(const http_client_request& request
                     if (plain_transport) {
                         continue;
                     }
-                    timed_out = idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit;
+                    timed_out = idle_expired();
                     return -2;
                 }
-                if (n == 0 && idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit) {
+                if (n == 0 && idle_expired()) {
                     // TLS reads may only observe a peer close/error after the idle deadline has passed;
                     // classify by elapsed idle time so an idle timeout is not reported as a plain failure.
                     timed_out = true;
@@ -1991,7 +2000,7 @@ http_client_response http_client::stream_once(const http_client_request& request
                     return -1;
                 }
                 // TLS io deadlines surface as exceptions; mark the idle timeout explicitly.
-                timed_out = idle_limit > milliseconds(0) && steady_clock::now() - last_data_at >= idle_limit;
+                timed_out = idle_expired();
                 return -2;
             }
         }

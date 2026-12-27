@@ -1,0 +1,502 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::ranges::zip_view&lt; V1, V2 &gt; 模板类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1ranges_1_1zip__view.html','','classneforce_1_1ranges_1_1zip__view-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::ranges::zip_view&lt; V1, V2 &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___range_views.html">范围视图</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>逐元素配对两个范围的视图  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a>&gt;</code></p>
+<div class="dynheader">
+类 neforce::ranges::zip_view&lt; V1, V2 &gt; 继承关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classneforce_1_1ranges_1_1zip__view__inherit__graph.svg" width="163" height="160"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:aa3aae8c6fe9889893d64998784512775" id="r_aa3aae8c6fe9889893d64998784512775"><td class="memItemLeft"><a id="aa3aae8c6fe9889893d64998784512775" name="aa3aae8c6fe9889893d64998784512775"></a>
+using&#160;</td><td class="memItemRight"><b>base_iterator1</b></td></tr>
+<tr class="memdesc:aa3aae8c6fe9889893d64998784512775"><td class="mdescLeft">&#160;</td><td class="mdescRight">第一个底层迭代器类型 <br /></td></tr>
+<tr class="memitem:a25dae0a9ef357cea073fcf043e75de15" id="r_a25dae0a9ef357cea073fcf043e75de15"><td class="memItemLeft"><a id="a25dae0a9ef357cea073fcf043e75de15" name="a25dae0a9ef357cea073fcf043e75de15"></a>
+using&#160;</td><td class="memItemRight"><b>base_sentinel1</b></td></tr>
+<tr class="memdesc:a25dae0a9ef357cea073fcf043e75de15"><td class="mdescLeft">&#160;</td><td class="mdescRight">第一个底层哨兵类型 <br /></td></tr>
+<tr class="memitem:a5dec20465a3d8d910bd5bb7640476ead" id="r_a5dec20465a3d8d910bd5bb7640476ead"><td class="memItemLeft"><a id="a5dec20465a3d8d910bd5bb7640476ead" name="a5dec20465a3d8d910bd5bb7640476ead"></a>
+using&#160;</td><td class="memItemRight"><b>base_iterator2</b></td></tr>
+<tr class="memdesc:a5dec20465a3d8d910bd5bb7640476ead"><td class="mdescLeft">&#160;</td><td class="mdescRight">第二个底层迭代器类型 <br /></td></tr>
+<tr class="memitem:a07283dbca20476e63353d3458e4c5614" id="r_a07283dbca20476e63353d3458e4c5614"><td class="memItemLeft"><a id="a07283dbca20476e63353d3458e4c5614" name="a07283dbca20476e63353d3458e4c5614"></a>
+using&#160;</td><td class="memItemRight"><b>base_sentinel2</b></td></tr>
+<tr class="memdesc:a07283dbca20476e63353d3458e4c5614"><td class="mdescLeft">&#160;</td><td class="mdescRight">第二个底层哨兵类型 <br /></td></tr>
+<tr class="memitem:aeafbc02c16317369d3e3c4f6126460fb" id="r_aeafbc02c16317369d3e3c4f6126460fb"><td class="memItemLeft"><a id="aeafbc02c16317369d3e3c4f6126460fb" name="aeafbc02c16317369d3e3c4f6126460fb"></a>
+using&#160;</td><td class="memItemRight"><b>const_base_iterator1</b></td></tr>
+<tr class="memdesc:aeafbc02c16317369d3e3c4f6126460fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">第一个底层常量迭代器类型 <br /></td></tr>
+<tr class="memitem:a383bc2f07db9cbef0da8bb02a11085f9" id="r_a383bc2f07db9cbef0da8bb02a11085f9"><td class="memItemLeft"><a id="a383bc2f07db9cbef0da8bb02a11085f9" name="a383bc2f07db9cbef0da8bb02a11085f9"></a>
+using&#160;</td><td class="memItemRight"><b>const_base_sentinel1</b></td></tr>
+<tr class="memdesc:a383bc2f07db9cbef0da8bb02a11085f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">第一个底层常量哨兵类型 <br /></td></tr>
+<tr class="memitem:acd259b1c81a443b27c2b5138678d70ba" id="r_acd259b1c81a443b27c2b5138678d70ba"><td class="memItemLeft"><a id="acd259b1c81a443b27c2b5138678d70ba" name="acd259b1c81a443b27c2b5138678d70ba"></a>
+using&#160;</td><td class="memItemRight"><b>const_base_iterator2</b></td></tr>
+<tr class="memdesc:acd259b1c81a443b27c2b5138678d70ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">第二个底层常量迭代器类型 <br /></td></tr>
+<tr class="memitem:a760a3559025aeff71c0f3cb8213b0dc8" id="r_a760a3559025aeff71c0f3cb8213b0dc8"><td class="memItemLeft"><a id="a760a3559025aeff71c0f3cb8213b0dc8" name="a760a3559025aeff71c0f3cb8213b0dc8"></a>
+using&#160;</td><td class="memItemRight"><b>const_base_sentinel2</b></td></tr>
+<tr class="memdesc:a760a3559025aeff71c0f3cb8213b0dc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">第二个底层常量哨兵类型 <br /></td></tr>
+<tr class="memitem:a8039f76a73a5e01623b372e9806500aa" id="r_a8039f76a73a5e01623b372e9806500aa"><td class="memItemLeft"><a id="a8039f76a73a5e01623b372e9806500aa" name="a8039f76a73a5e01623b372e9806500aa"></a>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
+<tr class="memdesc:a8039f76a73a5e01623b372e9806500aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">迭代器类型 <br /></td></tr>
+<tr class="memitem:aac30ae34abe0c82076a1b85e4638f2b8" id="r_aac30ae34abe0c82076a1b85e4638f2b8"><td class="memItemLeft"><a id="aac30ae34abe0c82076a1b85e4638f2b8" name="aac30ae34abe0c82076a1b85e4638f2b8"></a>
+using&#160;</td><td class="memItemRight"><b>const_iterator</b></td></tr>
+<tr class="memdesc:aac30ae34abe0c82076a1b85e4638f2b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量迭代器类型 <br /></td></tr>
+<tr class="memitem:a88b20fe939486cb22e08e4d50f6866eb" id="r_a88b20fe939486cb22e08e4d50f6866eb"><td class="memItemLeft"><a id="a88b20fe939486cb22e08e4d50f6866eb" name="a88b20fe939486cb22e08e4d50f6866eb"></a>
+using&#160;</td><td class="memItemRight"><b>sentinel</b></td></tr>
+<tr class="memdesc:a88b20fe939486cb22e08e4d50f6866eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">哨兵类型 <br /></td></tr>
+<tr class="memitem:a14896a6c07546dfb1efac9ad5bf15c67" id="r_a14896a6c07546dfb1efac9ad5bf15c67"><td class="memItemLeft"><a id="a14896a6c07546dfb1efac9ad5bf15c67" name="a14896a6c07546dfb1efac9ad5bf15c67"></a>
+using&#160;</td><td class="memItemRight"><b>const_sentinel</b></td></tr>
+<tr class="memdesc:a14896a6c07546dfb1efac9ad5bf15c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量哨兵类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a6265d20cfcc902661fafa778a4cbec38" id="r_a6265d20cfcc902661fafa778a4cbec38"><td class="memItemLeft"><a id="a6265d20cfcc902661fafa778a4cbec38" name="a6265d20cfcc902661fafa778a4cbec38"></a>
+constexpr&#160;</td><td class="memItemRight"><b>zip_view</b> ()=default</td></tr>
+<tr class="memdesc:a6265d20cfcc902661fafa778a4cbec38"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a8f360b68e87d92f6bb2432c03a4da856" id="r_a8f360b68e87d92f6bb2432c03a4da856"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8f360b68e87d92f6bb2432c03a4da856">zip_view</a> (V1 base1, V2 base2)</td></tr>
+<tr class="memdesc:a8f360b68e87d92f6bb2432c03a4da856"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造配对视图  <br /></td></tr>
+<tr class="memitem:a887c3fb7f2fd2a0182d768258483af1b" id="r_a887c3fb7f2fd2a0182d768258483af1b"><td class="memItemLeft"><a class="el" href="#a8039f76a73a5e01623b372e9806500aa">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a887c3fb7f2fd2a0182d768258483af1b">begin</a> ()</td></tr>
+<tr class="memdesc:a887c3fb7f2fd2a0182d768258483af1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取起始迭代器  <br /></td></tr>
+<tr class="memitem:ade4a16b3945fd09860b1675f764fa14f" id="r_ade4a16b3945fd09860b1675f764fa14f"><td class="memItemLeft"><a class="el" href="#a88b20fe939486cb22e08e4d50f6866eb">sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade4a16b3945fd09860b1675f764fa14f">end</a> ()</td></tr>
+<tr class="memdesc:ade4a16b3945fd09860b1675f764fa14f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取结束哨兵  <br /></td></tr>
+<tr class="memitem:a7f3dbce2bf0e94c5084cbdcf76765973" id="r_a7f3dbce2bf0e94c5084cbdcf76765973"><td class="memItemLeft"><a class="el" href="#aac30ae34abe0c82076a1b85e4638f2b8">const_iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f3dbce2bf0e94c5084cbdcf76765973">begin</a> () const</td></tr>
+<tr class="memdesc:a7f3dbce2bf0e94c5084cbdcf76765973"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取起始常量迭代器  <br /></td></tr>
+<tr class="memitem:a8d366f00f2dca735a8e6c835e2733bd6" id="r_a8d366f00f2dca735a8e6c835e2733bd6"><td class="memItemLeft"><a class="el" href="#a14896a6c07546dfb1efac9ad5bf15c67">const_sentinel</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8d366f00f2dca735a8e6c835e2733bd6">end</a> () const</td></tr>
+<tr class="memdesc:a8d366f00f2dca735a8e6c835e2733bd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取结束常量哨兵  <br /></td></tr>
+<tr class="memitem:aa5490c902d3f912ccc1ba11c804a87c0" id="r_aa5490c902d3f912ccc1ba11c804a87c0"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#aa5490c902d3f912ccc1ba11c804a87c0">size</a> () const</td></tr>
+<tr class="memdesc:aa5490c902d3f912ccc1ba11c804a87c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取元素个数  <br /></td></tr>
+<tr class="memitem:a62491df6546905338246d80ce9907487" id="r_a62491df6546905338246d80ce9907487"><td class="memItemLeft">constexpr V1&#160;</td><td class="memItemRight"><a class="el" href="#a62491df6546905338246d80ce9907487">base1</a> () const &amp;</td></tr>
+<tr class="memdesc:a62491df6546905338246d80ce9907487"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取第一个底层视图  <br /></td></tr>
+<tr class="memitem:ad35a9d0007f547093c3c7a2407979d8f" id="r_ad35a9d0007f547093c3c7a2407979d8f"><td class="memItemLeft">constexpr V2&#160;</td><td class="memItemRight"><a class="el" href="#ad35a9d0007f547093c3c7a2407979d8f">base2</a> () const &amp;</td></tr>
+<tr class="memdesc:ad35a9d0007f547093c3c7a2407979d8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取第二个底层视图  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1ranges_1_1view__base"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1ranges_1_1view__base.html">neforce::ranges::view_base&lt; zip_view&lt; V1, V2 &gt; &gt;</a></td></tr>
+<tr class="memitem:a3e433d231bdc003d9e6fe65acdfb0e52 pub_methods_structneforce_1_1ranges_1_1view__base" id="r_a3e433d231bdc003d9e6fe65acdfb0e52"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1view__base.html#a3e433d231bdc003d9e6fe65acdfb0e52">begin</a> () const</td></tr>
+<tr class="memdesc:a3e433d231bdc003d9e6fe65acdfb0e52 pub_methods_structneforce_1_1ranges_1_1view__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取范围的起始const迭代器  <br /></td></tr>
+<tr class="memitem:a6761c435741a1e429465ebd8a02a90b3 pub_methods_structneforce_1_1ranges_1_1view__base" id="r_a6761c435741a1e429465ebd8a02a90b3"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ranges_1_1view__base.html#a6761c435741a1e429465ebd8a02a90b3">end</a> () const</td></tr>
+<tr class="memdesc:a6761c435741a1e429465ebd8a02a90b3 pub_methods_structneforce_1_1ranges_1_1view__base"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取范围的结束const迭代器  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;View V1, View V2&gt;<br />
+class neforce::ranges::zip_view&lt; V1, V2 &gt;</div><p>逐元素配对两个范围的视图 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">V1</td><td>第一个底层视图类型 </td></tr>
+    <tr><td class="paramname">V2</td><td>第二个底层视图类型</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>把两个范围按位置配成 pair 依次产出，长度取两者较短者。 </p>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00121">121</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a8f360b68e87d92f6bb2432c03a4da856" name="a8f360b68e87d92f6bb2432c03a4da856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f360b68e87d92f6bb2432c03a4da856">&#9670;&#160;</a></span>zip_view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::zip_view </td>
+          <td>(</td>
+          <td class="paramtype">V1</td>          <td class="paramname"><span class="paramname"><em>base1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">V2</td>          <td class="paramname"><span class="paramname"><em>base2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造配对视图 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">base1</td><td>第一个底层视图 </td></tr>
+    <tr><td class="paramname">base2</td><td>第二个底层视图 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00155">155</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="zip__view_8hpp_source.html#l00208">base1()</a>, <a class="el" href="zip__view_8hpp_source.html#l00218">base2()</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a62491df6546905338246d80ce9907487" name="a62491df6546905338246d80ce9907487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62491df6546905338246d80ce9907487">&#9670;&#160;</a></span>base1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">V1 <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::base1 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取第一个底层视图 </p>
+<dl class="section return"><dt>返回</dt><dd>第一个底层视图的副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00208">208</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="zip__view_8hpp_source.html#l00155">zip_view()</a>.</p>
+
+</div>
+</div>
+<a id="ad35a9d0007f547093c3c7a2407979d8f" name="ad35a9d0007f547093c3c7a2407979d8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad35a9d0007f547093c3c7a2407979d8f">&#9670;&#160;</a></span>base2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">V2 <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::base2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取第二个底层视图 </p>
+<dl class="section return"><dt>返回</dt><dd>第二个底层视图的副本 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00218">218</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="zip__view_8hpp_source.html#l00155">zip_view()</a>.</p>
+
+</div>
+</div>
+<a id="a887c3fb7f2fd2a0182d768258483af1b" name="a887c3fb7f2fd2a0182d768258483af1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a887c3fb7f2fd2a0182d768258483af1b">&#9670;&#160;</a></span>begin() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a8039f76a73a5e01623b372e9806500aa">iterator</a> <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::begin </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取起始迭代器 </p>
+<dl class="section return"><dt>返回</dt><dd>起始迭代器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00163">163</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a7f3dbce2bf0e94c5084cbdcf76765973" name="a7f3dbce2bf0e94c5084cbdcf76765973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f3dbce2bf0e94c5084cbdcf76765973">&#9670;&#160;</a></span>begin() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aac30ae34abe0c82076a1b85e4638f2b8">const_iterator</a> <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::begin </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取起始常量迭代器 </p>
+<dl class="section return"><dt>返回</dt><dd>起始常量迭代器 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00175">175</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ade4a16b3945fd09860b1675f764fa14f" name="ade4a16b3945fd09860b1675f764fa14f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade4a16b3945fd09860b1675f764fa14f">&#9670;&#160;</a></span>end() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a88b20fe939486cb22e08e4d50f6866eb">sentinel</a> <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取结束哨兵 </p>
+<dl class="section return"><dt>返回</dt><dd>结束哨兵 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8d366f00f2dca735a8e6c835e2733bd6" name="a8d366f00f2dca735a8e6c835e2733bd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d366f00f2dca735a8e6c835e2733bd6">&#9670;&#160;</a></span>end() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a14896a6c07546dfb1efac9ad5bf15c67">const_sentinel</a> <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取结束常量哨兵 </p>
+<dl class="section return"><dt>返回</dt><dd>结束常量哨兵 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00185">185</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa5490c902d3f912ccc1ba11c804a87c0" name="aa5490c902d3f912ccc1ba11c804a87c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5490c902d3f912ccc1ba11c804a87c0">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;View V1, View V2&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classneforce_1_1ranges_1_1zip__view.html">neforce::ranges::zip_view</a>&lt; V1, V2 &gt;::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取元素个数 </p>
+<dl class="section return"><dt>返回</dt><dd>两个底层范围长度的较小者 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅当两个底层都可精确计数时可用。 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a> 第 <a class="el" href="zip__view_8hpp_source.html#l00196">196</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="zip__view_8hpp_source.html">zip_view.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="classneforce_1_1ranges_1_1zip__view.html">zip_view</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

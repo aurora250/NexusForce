@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1iota__sentinel" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::iota_sentinel</compoundname>
+    <includes refid="iota__view_8hpp" local="no">iota_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename T</type>
@@ -14,17 +15,16 @@
         <argsstring></argsstring>
         <name>has_bound_</name>
         <qualifiedname>neforce::ranges::iota_sentinel::has_bound_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1101" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1101" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="110" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="110" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ranges_1_1iota__sentinel_1adb16de9670a8dff7ec0c2e6a451be71e" prot="private" static="no" mutable="no">
-        <type>iota_iterator&lt; T &gt;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; T &gt;</type>
         <definition>iota_iterator&lt;T&gt; neforce::ranges::iota_sentinel&lt; T &gt;::bound_iter_</definition>
         <argsstring></argsstring>
         <name>bound_iter_</name>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1102" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1102" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="111" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="111" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -46,12 +46,18 @@
         <name>iota_sentinel</name>
         <qualifiedname>neforce::ranges::iota_sentinel::iota_sentinel</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1105" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="117" column="15"/>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__sentinel_1a78c2779fb211d40b00ab714090635280" compoundref="iota__view_8hpp" startline="122" endline="124">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__sentinel_1a595ede1720b21c8fbf4afe0ee964bc51" compoundref="iota__view_8hpp" startline="142" endline="142">neforce::ranges::iota_sentinel&lt; T &gt;::operator!=</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__sentinel_1ad26ab5a1bdfa31a58cb087ae13e252ba" compoundref="iota__view_8hpp" startline="156" endline="156">neforce::ranges::iota_sentinel&lt; T &gt;::operator!=</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__sentinel_1a3ff2c2a978e77a0ac72cacb721ed054f" compoundref="iota__view_8hpp" startline="132" endline="134">neforce::ranges::iota_sentinel&lt; T &gt;::operator==</referencedby>
+        <referencedby refid="classneforce_1_1ranges_1_1iota__sentinel_1aa6be6f0d661077c8a51fee9c3626385f" compoundref="iota__view_8hpp" startline="149" endline="149">neforce::ranges::iota_sentinel&lt; T &gt;::operator==</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1iota__sentinel_1a78c2779fb211d40b00ab714090635280" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -64,12 +70,24 @@
           <declname>bound</declname>
         </param>
         <briefdescription>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列的边界值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1106" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1106" bodyend="1108"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="122" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="122" bodyend="124"/>
+        <references refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</references>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -80,20 +98,42 @@
         <name>operator==</name>
         <qualifiedname>neforce::ranges::iota_sentinel::operator==</qualifiedname>
         <param>
-          <type>const iota_iterator&lt; T &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; T &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <param>
-          <type>const iota_sentinel &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0" kindref="member">iota_sentinel</ref> &amp;</type>
           <declname>s</declname>
         </param>
         <briefdescription>
+<para>迭代器与哨兵的相等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列哨兵 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>哨兵有界且迭代器值等于边界值时返回 true；无界哨兵始终返回 false </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1110" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1110" bodyend="1112"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="132" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="132" bodyend="134"/>
+        <references refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</references>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1iota__sentinel_1a595ede1720b21c8fbf4afe0ee964bc51" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -102,20 +142,44 @@
         <name>operator!=</name>
         <qualifiedname>neforce::ranges::iota_sentinel::operator!=</qualifiedname>
         <param>
-          <type>const iota_iterator&lt; T &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; T &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <param>
-          <type>const iota_sentinel &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0" kindref="member">iota_sentinel</ref> &amp;</type>
           <declname>s</declname>
         </param>
         <briefdescription>
+<para>迭代器与哨兵的不等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列哨兵 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否尚未到达边界 </para>
+</simplesect>
+<simplesect kind="note"><para>无界哨兵始终返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1113" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1113" bodyend="1113"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="142" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="142" bodyend="142"/>
+        <references refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</references>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1iota__sentinel_1aa6be6f0d661077c8a51fee9c3626385f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -124,20 +188,42 @@
         <name>operator==</name>
         <qualifiedname>neforce::ranges::iota_sentinel::operator==</qualifiedname>
         <param>
-          <type>const iota_sentinel &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0" kindref="member">iota_sentinel</ref> &amp;</type>
           <declname>s</declname>
         </param>
         <param>
-          <type>const iota_iterator&lt; T &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; T &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>哨兵与迭代器的相等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列哨兵 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>与 it == s 结果相同 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1114" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1114" bodyend="1114"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="149" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="149" bodyend="149"/>
+        <references refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</references>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1iota__sentinel_1ad26ab5a1bdfa31a58cb087ae13e252ba" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -146,27 +232,60 @@
         <name>operator!=</name>
         <qualifiedname>neforce::ranges::iota_sentinel::operator!=</qualifiedname>
         <param>
-          <type>const iota_sentinel &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0" kindref="member">iota_sentinel</ref> &amp;</type>
           <declname>s</declname>
         </param>
         <param>
-          <type>const iota_iterator&lt; T &gt; &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; T &gt; &amp;</type>
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>哨兵与迭代器的不等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列哨兵 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>递增序列迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>与 it != s 结果相同 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1115" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1115" bodyend="1115"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="156" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="156" bodyend="156"/>
+        <references refid="classneforce_1_1ranges_1_1iota__sentinel_1a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel&lt; T &gt;::iota_sentinel</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>递增序列的哨兵类型 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列的值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1099" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1099" bodyend="1116"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" line="108" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/iota_view.hpp" bodystart="108" bodyend="157"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1iota__sentinel_1adb16de9670a8dff7ec0c2e6a451be71e" prot="private" virt="non-virtual"><scope>neforce::ranges::iota_sentinel</scope><name>bound_iter_</name></member>
       <member refid="classneforce_1_1ranges_1_1iota__sentinel_1a6b1e1c5fa013d6baab515da47c8e1fcb" prot="private" virt="non-virtual"><scope>neforce::ranges::iota_sentinel</scope><name>has_bound_</name></member>

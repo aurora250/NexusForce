@@ -1,0 +1,443 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1ranges_1_1zip__iterator" kind="class" language="C++" prot="public">
+    <compoundname>neforce::ranges::zip_iterator</compoundname>
+    <includes refid="zip__view_8hpp" local="no">zip_view.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>input_iterator</type>
+        <declname>Iter1</declname>
+        <defname>Iter1</defname>
+      </param>
+      <param>
+        <type>sentinel_for&lt; Iter1 &gt;</type>
+        <declname>Sentinel1</declname>
+        <defname>Sentinel1</defname>
+      </param>
+      <param>
+        <type>input_iterator</type>
+        <declname>Iter2</declname>
+        <defname>Iter2</defname>
+      </param>
+      <param>
+        <type>sentinel_for&lt; Iter2 &gt;</type>
+        <declname>Sentinel2</declname>
+        <defname>Sentinel2</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1zip__iterator_1a2aa72e93681366acc396743025db5618" prot="public" static="no">
+        <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; <ref refid="group___base_type_qualifier_check_1gaf587c525b5f808c49df5c82b74e7400c" kindref="member">is_base_of_v</ref>&lt; <ref refid="structneforce_1_1forward__iterator__tag" kindref="compound">forward_iterator_tag</ref>, <ref refid="group___iterator_traits_1ga23a03c97995f2a5578d74a2d3fce4df1" kindref="member">iter_category_t</ref>&lt; Iter1 &gt; &gt; &amp;&amp; <ref refid="group___base_type_qualifier_check_1gaf587c525b5f808c49df5c82b74e7400c" kindref="member">is_base_of_v</ref>&lt; <ref refid="structneforce_1_1forward__iterator__tag" kindref="compound">forward_iterator_tag</ref>, <ref refid="group___iterator_traits_1ga23a03c97995f2a5578d74a2d3fce4df1" kindref="member">iter_category_t</ref>&lt; Iter2 &gt; &gt;, <ref refid="structneforce_1_1forward__iterator__tag" kindref="compound">forward_iterator_tag</ref>, <ref refid="structneforce_1_1input__iterator__tag" kindref="compound">input_iterator_tag</ref> &gt;</type>
+        <definition>using neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::iterator_category = conditional_t&lt;is_base_of_v&lt;forward_iterator_tag, iter_category_t&lt;Iter1&gt;&gt; &amp;&amp;
+                                                   is_base_of_v&lt;forward_iterator_tag, iter_category_t&lt;Iter2&gt;&gt;,
+                                           forward_iterator_tag, input_iterator_tag&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator_category</name>
+        <qualifiedname>neforce::ranges::zip_iterator::iterator_category</qualifiedname>
+        <briefdescription>
+<para>迭代器类别 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1zip__iterator_1adc062d13c145e0a7bda39fa8676a5f25" prot="public" static="no">
+        <type><ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___iterator_traits_1gadebbdd6357946ad5a66768c738e48cd2" kindref="member">iter_value_t</ref>&lt; Iter1 &gt;, <ref refid="group___iterator_traits_1gadebbdd6357946ad5a66768c738e48cd2" kindref="member">iter_value_t</ref>&lt; Iter2 &gt; &gt;</type>
+        <definition>using neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::value_type = pair&lt;iter_value_t&lt;Iter1&gt;, iter_value_t&lt;Iter2&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>neforce::ranges::zip_iterator::value_type</qualifiedname>
+        <briefdescription>
+<para>元素类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="36" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1zip__iterator_1afae86aa156920886af917280209845aa" prot="public" static="no">
+        <type><ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt; Iter1 &gt;, <ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt; Iter2 &gt; &gt;</type>
+        <definition>using neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::reference = pair&lt;iter_reference_t&lt;Iter1&gt;, iter_reference_t&lt;Iter2&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>reference</name>
+        <qualifiedname>neforce::ranges::zip_iterator::reference</qualifiedname>
+        <briefdescription>
+<para>元素引用类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="37" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1zip__iterator_1aa931dacaf49a84fc8cdc2a994a90f30d" prot="public" static="no">
+        <type><ref refid="group___type_attribute_operations_1gadd302feb38cdc0a2f632b46b2b10e981" kindref="member">common_type_t</ref>&lt; <ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; Iter1 &gt;, <ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; Iter2 &gt; &gt;</type>
+        <definition>using neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::difference_type = common_type_t&lt;iter_difference_t&lt;Iter1&gt;, iter_difference_t&lt;Iter2&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>neforce::ranges::zip_iterator::difference_type</qualifiedname>
+        <briefdescription>
+<para>迭代器距离类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="38" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1zip__iterator_1a520f6ff883a913c54f633ad418711e0a" prot="public" static="no">
+        <type>void</type>
+        <definition>using neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::pointer = void</definition>
+        <argsstring></argsstring>
+        <name>pointer</name>
+        <qualifiedname>neforce::ranges::zip_iterator::pointer</qualifiedname>
+        <briefdescription>
+<para>元素指针类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="39" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1zip__iterator_1a60951d46609cb4ca7a88d52bc0f41089" prot="private" static="no" mutable="no">
+        <type>Iter1</type>
+        <definition>Iter1 neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::current1_</definition>
+        <argsstring></argsstring>
+        <name>current1_</name>
+        <qualifiedname>neforce::ranges::zip_iterator::current1_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="105" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="105" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1zip__iterator_1aaf6641a9ed217113b7c9baee77b8b355" prot="private" static="no" mutable="no">
+        <type>Sentinel1</type>
+        <definition>Sentinel1 neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::end1_</definition>
+        <argsstring></argsstring>
+        <name>end1_</name>
+        <qualifiedname>neforce::ranges::zip_iterator::end1_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="106" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="106" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1zip__iterator_1a406bea9b1535a9739e201708dbab30a4" prot="private" static="no" mutable="no">
+        <type>Iter2</type>
+        <definition>Iter2 neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::current2_</definition>
+        <argsstring></argsstring>
+        <name>current2_</name>
+        <qualifiedname>neforce::ranges::zip_iterator::current2_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="107" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1ranges_1_1zip__iterator_1ac138b74a22eae961e14a88e92d3df441" prot="private" static="no" mutable="no">
+        <type>Sentinel2</type>
+        <definition>Sentinel2 neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::end2_</definition>
+        <argsstring></argsstring>
+        <name>end2_</name>
+        <qualifiedname>neforce::ranges::zip_iterator::end2_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="108" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="108" bodyend="108"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1a3e345c1337ece28112c5abebf00c6042" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::zip_iterator</definition>
+        <argsstring>()=default</argsstring>
+        <name>zip_iterator</name>
+        <qualifiedname>neforce::ranges::zip_iterator::zip_iterator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="41" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1ac736fb1f8e9cbfe5f102fed5f4e73ac0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::zip_iterator</definition>
+        <argsstring>(Iter1 current1, Sentinel1 end1, Iter2 current2, Sentinel2 end2)</argsstring>
+        <name>zip_iterator</name>
+        <qualifiedname>neforce::ranges::zip_iterator::zip_iterator</qualifiedname>
+        <param>
+          <type>Iter1</type>
+          <declname>current1</declname>
+        </param>
+        <param>
+          <type>Sentinel1</type>
+          <declname>end1</declname>
+        </param>
+        <param>
+          <type>Iter2</type>
+          <declname>current2</declname>
+        </param>
+        <param>
+          <type>Sentinel2</type>
+          <declname>end2</declname>
+        </param>
+        <briefdescription>
+<para>构造配对迭代器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>current1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个范围的当前迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个范围的哨兵 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>current2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个范围的当前迭代器 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>end2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个范围的哨兵 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="50" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="50" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1af5f419b047d7483be0d0657689a17e7c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1zip__iterator_1afae86aa156920886af917280209845aa" kindref="member">reference</ref></type>
+        <definition>reference neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::operator*</definition>
+        <argsstring>() const</argsstring>
+        <name>operator*</name>
+        <qualifiedname>neforce::ranges::zip_iterator::operator*</qualifiedname>
+        <briefdescription>
+<para>解引用迭代器，得到当前元素的 pair </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>两个当前元素组成的 pair </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="60" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1af84b01380e97b26a58f70a1e18df6968" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>zip_iterator &amp;</type>
+        <definition>zip_iterator &amp; neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::operator++</definition>
+        <argsstring>()</argsstring>
+        <name>operator++</name>
+        <qualifiedname>neforce::ranges::zip_iterator::operator++</qualifiedname>
+        <briefdescription>
+<para>前置递增，同时推进两个底层迭代器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>递增后的迭代器引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="66" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="66" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1a9e4f7357824d9441f7a0159776206094" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>zip_iterator</type>
+        <definition>zip_iterator neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::operator++</definition>
+        <argsstring>(int)</argsstring>
+        <name>operator++</name>
+        <qualifiedname>neforce::ranges::zip_iterator::operator++</qualifiedname>
+        <param>
+          <type>int</type>
+        </param>
+        <briefdescription>
+<para>后置递增 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>递增前的迭代器副本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="76" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="76" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1affb7d794d21716f0a00533cd5d7186c3" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::operator==</definition>
+        <argsstring>(const zip_iterator &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::ranges::zip_iterator::operator==</qualifiedname>
+        <param>
+          <type>const zip_iterator &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>相等比较，任一底层范围耗尽即视为相等 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否相等 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="87" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="87" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1af62540a49cf0a06539a62e6fcabd7c1c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::operator!=</definition>
+        <argsstring>(const zip_iterator &amp;other) const</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::ranges::zip_iterator::operator!=</qualifiedname>
+        <param>
+          <type>const zip_iterator &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>不等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否不相等 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="96" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="96" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1zip__iterator_1adb7e46314404d11507d9b0111e9d2e4f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::ranges::zip_iterator&lt; Iter1, Sentinel1, Iter2, Sentinel2 &gt;::exhausted</definition>
+        <argsstring>() const</argsstring>
+        <name>exhausted</name>
+        <qualifiedname>neforce::ranges::zip_iterator::exhausted</qualifiedname>
+        <briefdescription>
+<para>判断两个底层范围是否都已耗尽 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否已到末尾 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="102" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="102" bodyend="102"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>配对视图的迭代器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Iter1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个底层迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sentinel1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个底层哨兵类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Iter2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个底层迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sentinel2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个底层哨兵类型</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+同时推进两个底层迭代器，任一底层范围耗尽即结束，产出的元素为两个元素的 pair。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" line="31" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/zip_view.hpp" bodystart="31" bodyend="109"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a60951d46609cb4ca7a88d52bc0f41089" prot="private" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>current1_</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a406bea9b1535a9739e201708dbab30a4" prot="private" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>current2_</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1aa931dacaf49a84fc8cdc2a994a90f30d" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>difference_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1aaf6641a9ed217113b7c9baee77b8b355" prot="private" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>end1_</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1ac138b74a22eae961e14a88e92d3df441" prot="private" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>end2_</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1adb7e46314404d11507d9b0111e9d2e4f" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>exhausted</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a2aa72e93681366acc396743025db5618" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>iterator_category</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1af62540a49cf0a06539a62e6fcabd7c1c" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1af5f419b047d7483be0d0657689a17e7c" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>operator*</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1af84b01380e97b26a58f70a1e18df6968" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>operator++</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a9e4f7357824d9441f7a0159776206094" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>operator++</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1affb7d794d21716f0a00533cd5d7186c3" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a520f6ff883a913c54f633ad418711e0a" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>pointer</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1afae86aa156920886af917280209845aa" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>reference</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1adc062d13c145e0a7bda39fa8676a5f25" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>value_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1a3e345c1337ece28112c5abebf00c6042" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>zip_iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1zip__iterator_1ac736fb1f8e9cbfe5f102fed5f4e73ac0" prot="public" virt="non-virtual"><scope>neforce::ranges::zip_iterator</scope><name>zip_iterator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

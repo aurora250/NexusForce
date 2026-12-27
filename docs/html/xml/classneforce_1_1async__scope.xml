@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1async__scope" kind="class" language="C++" prot="public">
+    <compoundname>neforce::async_scope</compoundname>
+    <includes refid="async__scope_8hpp" local="no">async_scope.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1async__scope_1af8cd81bb66e5db9d8ddd7a0857d956f7" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+        <definition>any_executor neforce::async_scope::executor_</definition>
+        <argsstring></argsstring>
+        <name>executor_</name>
+        <qualifiedname>neforce::async_scope::executor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="43" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1async__scope_1a0655834fccca9f4b3ae23b794f8fd652" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1cancellation__source" kindref="compound">cancellation_source</ref></type>
+        <definition>cancellation_source neforce::async_scope::source_</definition>
+        <argsstring></argsstring>
+        <name>source_</name>
+        <qualifiedname>neforce::async_scope::source_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="44" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1async__scope_1aa4e8e8fb8fc2ccfcfcf38da4d8d89f3a" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt;</type>
+        <definition>shared_ptr&lt;scope_state&gt; neforce::async_scope::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::async_scope::state_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="45" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1async__scope_1a33f484ed101e97b458d97ff7c32b4858" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; void &gt;</type>
+        <definition>static task&lt; void &gt; neforce::async_scope::scope_run</definition>
+        <argsstring>(task&lt; T &gt; child, shared_ptr&lt; scope_state &gt; state)</argsstring>
+        <name>scope_run</name>
+        <qualifiedname>neforce::async_scope::scope_run</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; T &gt;</type>
+          <declname>child</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="48" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="48" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1ad04584363a7791bd8631766021fc4b55" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::async_scope::start_one</definition>
+        <argsstring>(const shared_ptr&lt; scope_state &gt; &amp;state)</argsstring>
+        <name>start_one</name>
+        <qualifiedname>neforce::async_scope::start_one</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="64" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1a8c818fbeed58cde9bbb5f5f804ec37d5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::async_scope::complete</definition>
+        <argsstring>(const shared_ptr&lt; scope_state &gt; &amp;state)</argsstring>
+        <name>complete</name>
+        <qualifiedname>neforce::async_scope::complete</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="65" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1ae91c680b3a2b4866d56240e378ef064d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::async_scope::record_current</definition>
+        <argsstring>(const shared_ptr&lt; scope_state &gt; &amp;state)</argsstring>
+        <name>record_current</name>
+        <qualifiedname>neforce::async_scope::record_current</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="66" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1acfe289a35ab0703df36eb6272c7dadfa" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::async_scope::record_error</definition>
+        <argsstring>(const shared_ptr&lt; scope_state &gt; &amp;state, error_code ec)</argsstring>
+        <name>record_error</name>
+        <qualifiedname>neforce::async_scope::record_error</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; scope_state &gt; &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+          <declname>ec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="67" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::async_scope::async_scope</definition>
+        <argsstring>(any_executor executor)</argsstring>
+        <name>async_scope</name>
+        <qualifiedname>neforce::async_scope::async_scope</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1any__executor" kindref="compound">any_executor</ref></type>
+          <declname>executor</declname>
+        </param>
+        <briefdescription>
+<para>构造作用域 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>executor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>子任务执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="74" column="14"/>
+        <references refid="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce">async_scope</references>
+        <referencedby refid="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce">async_scope</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1a4bcf3783d8616fa7ddb4edff39b06996" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::async_scope::async_scope</definition>
+        <argsstring>(const async_scope &amp;)=delete</argsstring>
+        <name>async_scope</name>
+        <qualifiedname>neforce::async_scope::async_scope</qualifiedname>
+        <param>
+          <type>const async_scope &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="76" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1a5aaa24c42e31e3493d2f78af582b9a97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce" kindref="member">async_scope</ref> &amp;</type>
+        <definition>async_scope &amp; neforce::async_scope::operator=</definition>
+        <argsstring>(const async_scope &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::async_scope::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce" kindref="member">async_scope</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="77" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1aa10254bf6b74ef8010fa172e8a314f1e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::async_scope::spawn</definition>
+        <argsstring>(task&lt; T &gt; t)</argsstring>
+        <name>spawn</name>
+        <qualifiedname>neforce::async_scope::spawn</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; T &gt;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>启动并托管一个子任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>子任务结果类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>t</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>子任务 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="85" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="85" bodyend="92"/>
+        <references refid="group___coroutine_1ga5e16bb856839d91c7837a104c88b561c" compoundref="fiber_2task_8hpp" startline="432" endline="439">neforce::detach</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="classneforce_1_1task_1ab1a922ea1a97821c4fe38270a35a1cac" compoundref="fiber_2task_8hpp" startline="166" endline="170">neforce::task&lt; T &gt;::set_cancellation_slot</references>
+        <references refid="classneforce_1_1async__scope_1aa10254bf6b74ef8010fa172e8a314f1e" compoundref="async__scope_8hpp" startline="85" endline="92">spawn</references>
+        <references refid="classneforce_1_1task_1a9ea22156fcf91193f897dcf7ffb770a6" compoundref="fiber_2task_8hpp" startline="126" endline="126">neforce::task&lt; T &gt;::valid</references>
+        <referencedby refid="classneforce_1_1async__scope_1aa10254bf6b74ef8010fa172e8a314f1e" compoundref="async__scope_8hpp" startline="85" endline="92">spawn</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1a0df02582910c402ff04bb6958d6e5dec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; void &gt; &gt;</type>
+        <definition>task&lt; result&lt; void &gt; &gt; neforce::async_scope::join</definition>
+        <argsstring>()</argsstring>
+        <name>join</name>
+        <qualifiedname>neforce::async_scope::join</qualifiedname>
+        <briefdescription>
+<para>等待全部子任务退出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>首个错误或空结果 </para>
+</simplesect>
+<simplesect kind="note"><para>取消 join 会先取消全部子任务再等待退出 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1abd96de0c706303b5781367db257d7081" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::async_scope::cancel</definition>
+        <argsstring>(error_code reason=make_cancellation_error())</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::async_scope::cancel</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1error__code" kindref="compound">error_code</ref></type>
+          <declname>reason</declname>
+          <defval><ref refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" kindref="member">make_cancellation_error</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>取消全部子任务 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>reason</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消原因 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="105" column="10"/>
+        <references refid="group___cancellation_1gabfca613ed73016e36b7047d1dcbe12c7" compoundref="cancellation_8hpp" startline="42" endline="44">neforce::make_cancellation_error</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1async__scope_1ac436b078907f11774a9e7078bc9bc21b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::async_scope::~async_scope</definition>
+        <argsstring>()</argsstring>
+        <name>~async_scope</name>
+        <qualifiedname>neforce::async_scope::~async_scope</qualifiedname>
+        <briefdescription>
+<para>取消并等待全部子任务 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="110" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>任务作用域 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>析构会取消并阻塞等待全部子任务，不得在子任务所在的执行器线程上析构 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" line="38" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/async_scope.hpp" bodystart="38" bodyend="111"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1async__scope_1abefb7e55efcd2eeab4615ca1b7b2bcce" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>async_scope</name></member>
+      <member refid="classneforce_1_1async__scope_1a4bcf3783d8616fa7ddb4edff39b06996" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>async_scope</name></member>
+      <member refid="classneforce_1_1async__scope_1abd96de0c706303b5781367db257d7081" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>cancel</name></member>
+      <member refid="classneforce_1_1async__scope_1a8c818fbeed58cde9bbb5f5f804ec37d5" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>complete</name></member>
+      <member refid="classneforce_1_1async__scope_1af8cd81bb66e5db9d8ddd7a0857d956f7" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>executor_</name></member>
+      <member refid="classneforce_1_1async__scope_1a0df02582910c402ff04bb6958d6e5dec" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>join</name></member>
+      <member refid="classneforce_1_1async__scope_1a5aaa24c42e31e3493d2f78af582b9a97" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1async__scope_1ae91c680b3a2b4866d56240e378ef064d" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>record_current</name></member>
+      <member refid="classneforce_1_1async__scope_1acfe289a35ab0703df36eb6272c7dadfa" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>record_error</name></member>
+      <member refid="classneforce_1_1async__scope_1a33f484ed101e97b458d97ff7c32b4858" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>scope_run</name></member>
+      <member refid="classneforce_1_1async__scope_1a0655834fccca9f4b3ae23b794f8fd652" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>source_</name></member>
+      <member refid="classneforce_1_1async__scope_1aa10254bf6b74ef8010fa172e8a314f1e" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>spawn</name></member>
+      <member refid="classneforce_1_1async__scope_1ad04584363a7791bd8631766021fc4b55" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>start_one</name></member>
+      <member refid="classneforce_1_1async__scope_1aa4e8e8fb8fc2ccfcfcf38da4d8d89f3a" prot="private" virt="non-virtual"><scope>neforce::async_scope</scope><name>state_</name></member>
+      <member refid="classneforce_1_1async__scope_1ac436b078907f11774a9e7078bc9bc21b" prot="public" virt="non-virtual"><scope>neforce::async_scope</scope><name>~async_scope</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

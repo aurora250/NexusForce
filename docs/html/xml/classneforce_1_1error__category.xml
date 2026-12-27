@@ -1,11 +1,15 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1error__category" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::error_category</compoundname>
     <basecompoundref refid="structneforce_1_1icomparable" prot="public" virt="non-virtual">neforce::icomparable&lt; error_category &gt;</basecompoundref>
+    <derivedcompoundref refid="classneforce_1_1async__error__category" prot="public" virt="non-virtual">neforce::async_error_category</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1generic__error__category" prot="public" virt="non-virtual">neforce::generic_error_category</derivedcompoundref>
+    <derivedcompoundref refid="classneforce_1_1http__error__category" prot="public" virt="non-virtual">neforce::http_error_category</derivedcompoundref>
+    <derivedcompoundref refid="classneforce_1_1network__error__category" prot="public" virt="non-virtual">neforce::network_error_category</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1ssl__error__category" prot="public" virt="non-virtual">neforce::ssl_error_category</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1system__error__category" prot="public" virt="non-virtual">neforce::system_error_category</derivedcompoundref>
+    <derivedcompoundref refid="classneforce_1_1tls__error__category" prot="public" virt="non-virtual">neforce::tls_error_category</derivedcompoundref>
     <includes refid="error__category_8hpp" local="no">error_category.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="classneforce_1_1error__category_1a4f916908d82332e527051c3b8a8c117c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -76,9 +80,13 @@
         <argsstring>() const noexcept=0</argsstring>
         <name>name</name>
         <qualifiedname>neforce::error_category::name</qualifiedname>
+        <reimplementedby refid="classneforce_1_1async__error__category_1a84bd0de1065251d7149d780578b178ce">name</reimplementedby>
         <reimplementedby refid="classneforce_1_1generic__error__category_1ae7a631f6a1027dcbbd7a47cfc28211e8">name</reimplementedby>
+        <reimplementedby refid="classneforce_1_1http__error__category_1adb7490161989b5b771c0cec7566c8741">name</reimplementedby>
+        <reimplementedby refid="classneforce_1_1network__error__category_1a88862140813fbfe69988d515060618f6">name</reimplementedby>
         <reimplementedby refid="classneforce_1_1ssl__error__category_1a367f15f3cbd122f85cdb53d659b51625">name</reimplementedby>
         <reimplementedby refid="classneforce_1_1system__error__category_1a89f9ac43a22456ec1dccf8044a65db90">name</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tls__error__category_1aaf5061aad64b28ff4205eea1a5b3ecf1">name</reimplementedby>
         <briefdescription>
 <para>获取错误类别名称 </para>
         </briefdescription>
@@ -97,9 +105,13 @@
         <argsstring>(int32_t ev) const =0</argsstring>
         <name>message</name>
         <qualifiedname>neforce::error_category::message</qualifiedname>
+        <reimplementedby refid="classneforce_1_1async__error__category_1a3d98e98f0ad06c13d102db33cf139cb6">message</reimplementedby>
         <reimplementedby refid="classneforce_1_1generic__error__category_1a6dfe2675a7661fc0bb7f70c02a054803">message</reimplementedby>
+        <reimplementedby refid="classneforce_1_1http__error__category_1a6e9f91258b7f699a217ff2d3f94406fb">message</reimplementedby>
+        <reimplementedby refid="classneforce_1_1network__error__category_1ad42bbd59af4aa8a8930a05feb51aefe7">message</reimplementedby>
         <reimplementedby refid="classneforce_1_1ssl__error__category_1aa5b8458c511fa469b8bc800e4e2d6cd9">message</reimplementedby>
         <reimplementedby refid="classneforce_1_1system__error__category_1a396ff0b5a13f067c2b21307c9712eb37">message</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tls__error__category_1a552adb80de793ae727d7654706422ec5">message</reimplementedby>
         <param>
           <type><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref></type>
           <declname>ev</declname>
@@ -308,15 +320,27 @@
 </para>
     </detaileddescription>
     <inheritancegraph>
+      <node id="3">
+        <label>neforce::async_error_category</label>
+        <link refid="classneforce_1_1async__error__category"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="1">
         <label>neforce::error_category</label>
         <link refid="classneforce_1_1error__category"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>neforce::generic_error_category</label>
         <link refid="classneforce_1_1generic__error__category"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::http_error_category</label>
+        <link refid="classneforce_1_1http__error__category"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
@@ -324,15 +348,27 @@
         <label>neforce::icomparable&lt; error_category &gt;</label>
         <link refid="structneforce_1_1icomparable"/>
       </node>
-      <node id="4">
+      <node id="6">
+        <label>neforce::network_error_category</label>
+        <link refid="classneforce_1_1network__error__category"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
         <label>neforce::ssl_error_category</label>
         <link refid="classneforce_1_1ssl__error__category"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="8">
         <label>neforce::system_error_category</label>
         <link refid="classneforce_1_1system__error__category"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>neforce::tls_error_category</label>
+        <link refid="classneforce_1_1tls__error__category"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>

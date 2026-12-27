@@ -1,0 +1,498 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::http2_priority_tree类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http2__priority__tree.html','','classneforce_1_1http_1_1http2__priority__tree-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::http2_priority_tree类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>HTTP/2 流优先级依赖树  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aa4058f138171b9716428b85dcc288a4f" id="r_aa4058f138171b9716428b85dcc288a4f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa4058f138171b9716428b85dcc288a4f">update</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id, const <a class="el" href="structneforce_1_1http_1_1http2__priority.html">http2_priority</a> &amp;priority)</td></tr>
+<tr class="memdesc:aa4058f138171b9716428b85dcc288a4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入或更新流的优先级  <br /></td></tr>
+<tr class="memitem:aae16737a2e196faa0bd83da207949f6d" id="r_aae16737a2e196faa0bd83da207949f6d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aae16737a2e196faa0bd83da207949f6d">remove</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id)</td></tr>
+<tr class="memdesc:aae16737a2e196faa0bd83da207949f6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除流，并把其子流改为依赖其父流  <br /></td></tr>
+<tr class="memitem:a86e5cc0d330691f5e7fa1796013ecf3e" id="r_a86e5cc0d330691f5e7fa1796013ecf3e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a86e5cc0d330691f5e7fa1796013ecf3e">contains</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const noexcept</td></tr>
+<tr class="memdesc:a86e5cc0d330691f5e7fa1796013ecf3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查流是否已登记  <br /></td></tr>
+<tr class="memitem:a320ed20e3da6d639b0ce03e7db87ae13" id="r_a320ed20e3da6d639b0ce03e7db87ae13"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a320ed20e3da6d639b0ce03e7db87ae13">parent</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const noexcept</td></tr>
+<tr class="memdesc:a320ed20e3da6d639b0ce03e7db87ae13"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流的父流 ID  <br /></td></tr>
+<tr class="memitem:acdbbae22da13a1fc4333055b7ff61d52" id="r_acdbbae22da13a1fc4333055b7ff61d52"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#acdbbae22da13a1fc4333055b7ff61d52">weight</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const noexcept</td></tr>
+<tr class="memdesc:acdbbae22da13a1fc4333055b7ff61d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流的线上编码权重  <br /></td></tr>
+<tr class="memitem:a3bb0ed94e8b0b6813b35bbf303a126df" id="r_a3bb0ed94e8b0b6813b35bbf303a126df"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3bb0ed94e8b0b6813b35bbf303a126df">effective_weight</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const noexcept</td></tr>
+<tr class="memdesc:a3bb0ed94e8b0b6813b35bbf303a126df"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流的实际权重  <br /></td></tr>
+<tr class="memitem:a8b67605c02089c9666a450362c59bbf6" id="r_a8b67605c02089c9666a450362c59bbf6"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8b67605c02089c9666a450362c59bbf6">children</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const</td></tr>
+<tr class="memdesc:a8b67605c02089c9666a450362c59bbf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流的直接子流列表  <br /></td></tr>
+<tr class="memitem:af5ae1121b9e05d60aeddeee65c7de644" id="r_af5ae1121b9e05d60aeddeee65c7de644"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af5ae1121b9e05d60aeddeee65c7de644">is_descendant</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> ancestor) const noexcept</td></tr>
+<tr class="memdesc:af5ae1121b9e05d60aeddeee65c7de644"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查一个流是否位于另一个流的子树中  <br /></td></tr>
+<tr class="memitem:a4229f41d447f3dbf3eb4231294fef355" id="r_a4229f41d447f3dbf3eb4231294fef355"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4229f41d447f3dbf3eb4231294fef355">priority_order</a> () const</td></tr>
+<tr class="memdesc:a4229f41d447f3dbf3eb4231294fef355"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算整棵树的优先级遍历顺序  <br /></td></tr>
+<tr class="memitem:a8a6c6c1c3a11b70324aefc0b545805dd" id="r_a8a6c6c1c3a11b70324aefc0b545805dd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8a6c6c1c3a11b70324aefc0b545805dd">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a8a6c6c1c3a11b70324aefc0b545805dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取树中根以外的已登记的流数量  <br /></td></tr>
+<tr class="memitem:aa78fef98af400715f179d723da8c79ef" id="r_aa78fef98af400715f179d723da8c79ef"><td class="memItemLeft"><a id="aa78fef98af400715f179d723da8c79ef" name="aa78fef98af400715f179d723da8c79ef"></a>
+void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
+<tr class="memdesc:aa78fef98af400715f179d723da8c79ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空所有流并重建空树 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>HTTP/2 流优先级依赖树 </p>
+<p>维护流之间的依赖关系、权重与独占标记。 树根固定为流 0，未在树中登记的流按默认优先级处理（依赖流 0、权重 16）。 PRIORITY 帧可为尚未打开的空闲流建立占位节点，HEADERS 帧携带的优先级也在同一棵树中更新。</p>
+<dl class="section warning"><dt>警告</dt><dd>本类不是线程安全的 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00245">245</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a8b67605c02089c9666a450362c59bbf6" name="a8b67605c02089c9666a450362c59bbf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b67605c02089c9666a450362c59bbf6">&#9670;&#160;</a></span>children()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::http::http2_priority_tree::children </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流的直接子流列表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>子流 ID 列表 </dd></dl>
+
+</div>
+</div>
+<a id="a86e5cc0d330691f5e7fa1796013ecf3e" name="a86e5cc0d330691f5e7fa1796013ecf3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86e5cc0d330691f5e7fa1796013ecf3e">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_priority_tree::contains </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查流是否已登记 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已登记返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a3bb0ed94e8b0b6813b35bbf303a126df" name="a3bb0ed94e8b0b6813b35bbf303a126df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bb0ed94e8b0b6813b35bbf303a126df">&#9670;&#160;</a></span>effective_weight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_priority_tree::effective_weight </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流的实际权重 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>1 到 256 的实际权重，流未登记时返回默认值 16 </dd></dl>
+
+</div>
+</div>
+<a id="af5ae1121b9e05d60aeddeee65c7de644" name="af5ae1121b9e05d60aeddeee65c7de644"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5ae1121b9e05d60aeddeee65c7de644">&#9670;&#160;</a></span>is_descendant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_priority_tree::is_descendant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>ancestor</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查一个流是否位于另一个流的子树中 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>待检查的流 ID </td></tr>
+    <tr><td class="paramname">ancestor</td><td>可能的祖先流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>stream_id 等于 ancestor 或位于其子树中返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a320ed20e3da6d639b0ce03e7db87ae13" name="a320ed20e3da6d639b0ce03e7db87ae13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a320ed20e3da6d639b0ce03e7db87ae13">&#9670;&#160;</a></span>parent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::http::http2_priority_tree::parent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流的父流 ID </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>父流 ID，流未登记时返回 0 </dd></dl>
+
+</div>
+</div>
+<a id="a4229f41d447f3dbf3eb4231294fef355" name="a4229f41d447f3dbf3eb4231294fef355"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4229f41d447f3dbf3eb4231294fef355">&#9670;&#160;</a></span>priority_order()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> &gt; neforce::http::http2_priority_tree::priority_order </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算整棵树的优先级遍历顺序 </p>
+<dl class="section return"><dt>返回</dt><dd>从根开始的深度优先顺序，同一父节点的子流按有效权重降序排列，权重相同时按流 ID 升序排列 </dd></dl>
+
+</div>
+</div>
+<a id="aae16737a2e196faa0bd83da207949f6d" name="aae16737a2e196faa0bd83da207949f6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae16737a2e196faa0bd83da207949f6d">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_priority_tree::remove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>移除流，并把其子流改为依赖其父流 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>流存在且移除成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a8a6c6c1c3a11b70324aefc0b545805dd" name="a8a6c6c1c3a11b70324aefc0b545805dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a6c6c1c3a11b70324aefc0b545805dd">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::http::http2_priority_tree::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取树中根以外的已登记的流数量 </p>
+<dl class="section return"><dt>返回</dt><dd>流数量 </dd></dl>
+
+</div>
+</div>
+<a id="aa4058f138171b9716428b85dcc288a4f" name="aa4058f138171b9716428b85dcc288a4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4058f138171b9716428b85dcc288a4f">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_priority_tree::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1http2__priority.html">http2_priority</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>priority</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>插入或更新流的优先级 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID，必须非 0 </td></tr>
+    <tr><td class="paramname">priority</td><td>优先级信息，weight 为线上编码值（0 表示权重 1，255 表示权重 256） </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>更新成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="acdbbae22da13a1fc4333055b7ff61d52" name="acdbbae22da13a1fc4333055b7ff61d52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdbbae22da13a1fc4333055b7ff61d52">&#9670;&#160;</a></span>weight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> neforce::http::http2_priority_tree::weight </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流的线上编码权重 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>0 到 255 的编码权重，流未登记时返回默认值 15 </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http2__priority__tree.html">http2_priority_tree</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

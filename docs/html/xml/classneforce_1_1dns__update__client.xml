@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dns__update__client" kind="class" language="C++" prot="public">
+    <compoundname>neforce::dns_update_client</compoundname>
+    <includes refid="dns__update_8hpp" local="no">dns_update.hpp</includes>
+    <innerclass refid="structneforce_1_1dns__update__client_1_1config" prot="public">neforce::dns_update_client::config</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dns__update__client_1abaa418ac1554be71a0fb8f3257ce8b13" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dns__update__client_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::dns_update_client::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::dns_update_client::config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" line="138" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dns__update__client_1a6a89c3c8646a52873616815590000c54" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dns_update_client::dns_update_client</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>dns_update_client</name>
+        <qualifiedname>neforce::dns_update_client::dns_update_client</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1dns__update__client_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" line="146" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__update__client_1ad882b1cb96f7b9be96b6aff19b19b623" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dns__update__result" kindref="compound">dns_update_result</ref></type>
+        <definition>dns_update_result neforce::dns_update_client::send</definition>
+        <argsstring>(const dns_update &amp;update)</argsstring>
+        <name>send</name>
+        <qualifiedname>neforce::dns_update_client::send</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1dns__update" kindref="compound">dns_update</ref> &amp;</type>
+          <declname>update</declname>
+        </param>
+        <briefdescription>
+<para>发送动态更新 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>update</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>更新请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>响应结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>网络、超时、报文格式或 ID 不匹配时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" line="154" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dns__update__client_1a7def39145f5f668fdd4dc0d68dd240cf" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1dns__update__result" kindref="compound">dns_update_result</ref></type>
+        <definition>dns_update_result neforce::dns_update_client::notify</definition>
+        <argsstring>(string_view zone, uint32_t serial=0)</argsstring>
+        <name>notify</name>
+        <qualifiedname>neforce::dns_update_client::notify</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>zone</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>serial</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>发送 NOTIFY </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>zone</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>区域 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>serial</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>可选的新 SOA 序列号，0 表示不携带 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>响应结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" line="162" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>RFC 2136 UPDATE / RFC 1996 NOTIFY 传输客户端 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" line="124" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_update.hpp" bodystart="124" bodyend="163"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dns__update__client_1abaa418ac1554be71a0fb8f3257ce8b13" prot="private" virt="non-virtual"><scope>neforce::dns_update_client</scope><name>config_</name></member>
+      <member refid="classneforce_1_1dns__update__client_1a6a89c3c8646a52873616815590000c54" prot="public" virt="non-virtual"><scope>neforce::dns_update_client</scope><name>dns_update_client</name></member>
+      <member refid="classneforce_1_1dns__update__client_1a7def39145f5f668fdd4dc0d68dd240cf" prot="public" virt="non-virtual"><scope>neforce::dns_update_client</scope><name>notify</name></member>
+      <member refid="classneforce_1_1dns__update__client_1ad882b1cb96f7b9be96b6aff19b19b623" prot="public" virt="non-virtual"><scope>neforce::dns_update_client</scope><name>send</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

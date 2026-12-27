@@ -1,0 +1,397 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::bump_arena类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1bump__arena.html','','classneforce_1_1bump__arena-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::bump_arena类 参考<div class="ingroups"><a class="el" href="group___bump_arena.html">分块线性分配器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>按块分配、整块释放的线性分配器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a0ee042cffad47fc9a917fa1a8f06ef03" id="r_a0ee042cffad47fc9a917fa1a8f06ef03"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0ee042cffad47fc9a917fa1a8f06ef03">bump_arena</a> (bump_arena &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a0ee042cffad47fc9a917fa1a8f06ef03"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造  <br /></td></tr>
+<tr class="memitem:a270750c177d62776193657d0f1e5e6cb" id="r_a270750c177d62776193657d0f1e5e6cb"><td class="memItemLeft">bump_arena &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a270750c177d62776193657d0f1e5e6cb">operator=</a> (bump_arena &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a270750c177d62776193657d0f1e5e6cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值  <br /></td></tr>
+<tr class="memitem:aea3ffda5b58d8713aa1f060cf06e42aa" id="r_aea3ffda5b58d8713aa1f060cf06e42aa"><td class="memItemLeft">void *&#160;</td><td class="memItemRight"><a class="el" href="#aea3ffda5b58d8713aa1f060cf06e42aa">allocate</a> (const size_t count, const size_t size, const size_t alignment=<a class="el" href="#a8f01e84af2a025721a9e2bafdf6df59a">default_alignment</a>)</td></tr>
+<tr class="memdesc:aea3ffda5b58d8713aa1f060cf06e42aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">分配未初始化的连续内存  <br /></td></tr>
+<tr class="memitem:acc7c5f0a0f274c9bafe457fe6b699204" id="r_acc7c5f0a0f274c9bafe457fe6b699204"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acc7c5f0a0f274c9bafe457fe6b699204">reserve</a> (const size_t bytes, const size_t alignment=<a class="el" href="#a6de597a4bedc7745a789eeaf92c346ce">natural_alignment</a>)</td></tr>
+<tr class="memdesc:acc7c5f0a0f274c9bafe457fe6b699204"><td class="mdescLeft">&#160;</td><td class="mdescRight">预留首块容量  <br /></td></tr>
+<tr class="memitem:a7f9303b409494cc7bf33c1182b52f611" id="r_a7f9303b409494cc7bf33c1182b52f611"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7f9303b409494cc7bf33c1182b52f611">try_extend</a> (const void *pointer, const size_t old_bytes, const size_t new_bytes) noexcept</td></tr>
+<tr class="memdesc:a7f9303b409494cc7bf33c1182b52f611"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试把最近一次分配原地扩容  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:a8f01e84af2a025721a9e2bafdf6df59a" id="r_a8f01e84af2a025721a9e2bafdf6df59a"><td class="memItemLeft"><a id="a8f01e84af2a025721a9e2bafdf6df59a" name="a8f01e84af2a025721a9e2bafdf6df59a"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>default_alignment</b></td></tr>
+<tr class="memdesc:a8f01e84af2a025721a9e2bafdf6df59a"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认对齐要求 <br /></td></tr>
+<tr class="memitem:a6de597a4bedc7745a789eeaf92c346ce" id="r_a6de597a4bedc7745a789eeaf92c346ce"><td class="memItemLeft"><a id="a6de597a4bedc7745a789eeaf92c346ce" name="a6de597a4bedc7745a789eeaf92c346ce"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>natural_alignment</b></td></tr>
+<tr class="memdesc:a6de597a4bedc7745a789eeaf92c346ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">平台自然对齐要求 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>按块分配、整块释放的线性分配器 </p>
+<p>所有对象都从按块申请的缓冲区中切分，析构时只释放整块。 </p>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00023">23</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a0ee042cffad47fc9a917fa1a8f06ef03" name="a0ee042cffad47fc9a917fa1a8f06ef03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ee042cffad47fc9a917fa1a8f06ef03">&#9670;&#160;</a></span>bump_arena()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::bump_arena::bump_arena </td>
+          <td>(</td>
+          <td class="paramtype">bump_arena &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00038">38</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aea3ffda5b58d8713aa1f060cf06e42aa" name="aea3ffda5b58d8713aa1f060cf06e42aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea3ffda5b58d8713aa1f060cf06e42aa">&#9670;&#160;</a></span>allocate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * neforce::bump_arena::allocate </td>
+          <td>(</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>alignment</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a8f01e84af2a025721a9e2bafdf6df59a">default_alignment</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>分配未初始化的连续内存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>元素个数 </td></tr>
+    <tr><td class="paramname">size</td><td>单元素字节数 </td></tr>
+    <tr><td class="paramname">alignment</td><td>对齐要求，必须是 2 的幂 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>内存起始地址 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1allocate__exception.html" title="内存分配异常">allocate_exception</a></td><td>分配失败、参数非法或对齐要求无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00077">77</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">neforce::count()</a>, <a class="el" href="bump__arena_8hpp_source.html#l00025">default_alignment</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="markdown__value_8hpp_source.html#l00427">neforce::md_block::make_code()</a> , 以及 <a class="el" href="markdown__value_8hpp_source.html#l00439">neforce::md_block::make_table()</a>.</p>
+
+</div>
+</div>
+<a id="a270750c177d62776193657d0f1e5e6cb" name="a270750c177d62776193657d0f1e5e6cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a270750c177d62776193657d0f1e5e6cb">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bump_arena &amp; neforce::bump_arena::operator= </td>
+          <td>(</td>
+          <td class="paramtype">bump_arena &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动赋值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00054">54</a> 行定义.</p>
+
+</div>
+</div>
+<a id="acc7c5f0a0f274c9bafe457fe6b699204" name="acc7c5f0a0f274c9bafe457fe6b699204"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc7c5f0a0f274c9bafe457fe6b699204">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::bump_arena::reserve </td>
+          <td>(</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>alignment</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a6de597a4bedc7745a789eeaf92c346ce">natural_alignment</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>预留首块容量 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>期望的首块可用字节数 </td></tr>
+    <tr><td class="paramname">alignment</td><td>首块数据的对齐要求，必须是 2 的幂 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1allocate__exception.html" title="内存分配异常">allocate_exception</a></td><td>分配失败、对齐要求无效或块大小无法表示时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>只在尚未分配任何块时生效 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00113">113</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="bump__arena_8hpp_source.html#l00026">natural_alignment</a>.</p>
+
+</div>
+</div>
+<a id="a7f9303b409494cc7bf33c1182b52f611" name="a7f9303b409494cc7bf33c1182b52f611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f9303b409494cc7bf33c1182b52f611">&#9670;&#160;</a></span>try_extend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::bump_arena::try_extend </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>pointer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>old_bytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>new_bytes</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试把最近一次分配原地扩容 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pointer</td><td>原分配地址 </td></tr>
+    <tr><td class="paramname">old_bytes</td><td>原字节数 </td></tr>
+    <tr><td class="paramname">new_bytes</td><td>新字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>扩容成功返回 true，地址不变；否则返回 false，调用方需重新分配并拷贝 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>仅当该分配是当前块的最后一次分配且块内余量足够时成功 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a> 第 <a class="el" href="bump__arena_8hpp_source.html#l00131">131</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="bump__arena_8hpp_source.html">bump_arena.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1bump__arena.html">bump_arena</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

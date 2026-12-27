@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1redis__transport" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::http::redis_transport</compoundname>
+    <includes refid="session__store__redis_8hpp" local="no">session_store_redis.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1a4fef9083cb9c55f62d603d54a0d5116a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::http::redis_transport::~redis_transport</definition>
+        <argsstring>()=default</argsstring>
+        <name>~redis_transport</name>
+        <qualifiedname>neforce::http::redis_transport::~redis_transport</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="146" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1adb3a811afa5d289a747a9e67a8f37df4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1redis__endpoint" kindref="compound">redis_endpoint</ref> &amp;</type>
+        <definition>virtual const redis_endpoint &amp; neforce::http::redis_transport::endpoint</definition>
+        <argsstring>() const noexcept=0</argsstring>
+        <name>endpoint</name>
+        <qualifiedname>neforce::http::redis_transport::endpoint</qualifiedname>
+        <briefdescription>
+<para>获取目标地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="151" column="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1ace0c609c1719298d4bc92b408604cf93" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::http::redis_transport::connect</definition>
+        <argsstring>(string &amp;error)=0</argsstring>
+        <name>connect</name>
+        <qualifiedname>neforce::http::redis_transport::connect</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+<para>建立连接 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>失败原因 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="158" column="18"/>
+        <references refid="classneforce_1_1http_1_1redis__transport_1ace0c609c1719298d4bc92b408604cf93">connect</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__transport_1ace0c609c1719298d4bc92b408604cf93">connect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1a74acf5f38ef6898259b3df25a0e2df81" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void neforce::http::redis_transport::disconnect</definition>
+        <argsstring>() noexcept=0</argsstring>
+        <name>disconnect</name>
+        <qualifiedname>neforce::http::redis_transport::disconnect</qualifiedname>
+        <briefdescription>
+<para>断开连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="163" column="18"/>
+        <references refid="classneforce_1_1http_1_1redis__transport_1a74acf5f38ef6898259b3df25a0e2df81">disconnect</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__transport_1a74acf5f38ef6898259b3df25a0e2df81">disconnect</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1a314b1df764d4f6de1c088fd4039a258e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="pure-virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::http::redis_transport::connected</definition>
+        <argsstring>() const noexcept=0</argsstring>
+        <name>connected</name>
+        <qualifiedname>neforce::http::redis_transport::connected</qualifiedname>
+        <briefdescription>
+<para>连接是否可用 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="168" column="19"/>
+        <references refid="classneforce_1_1http_1_1redis__transport_1a314b1df764d4f6de1c088fd4039a258e">connected</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__transport_1a314b1df764d4f6de1c088fd4039a258e">connected</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1redis__transport_1a15bba7b17f4b6757a9237409c79324b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structneforce_1_1http_1_1redis__reply" kindref="compound">redis_reply</ref></type>
+        <definition>virtual redis_reply neforce::http::redis_transport::execute</definition>
+        <argsstring>(const vector&lt; string &gt; &amp;args)=0</argsstring>
+        <name>execute</name>
+        <qualifiedname>neforce::http::redis_transport::execute</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &amp;</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>执行命令 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>参数列表，<computeroutput>args[0]</computeroutput> 为命令名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>最小响应对象，返回 <computeroutput>nil</computeroutput> 表示连接/传输失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="175" column="25"/>
+        <references refid="classneforce_1_1http_1_1redis__transport_1a15bba7b17f4b6757a9237409c79324b3">execute</references>
+        <referencedby refid="classneforce_1_1http_1_1redis__transport_1a15bba7b17f4b6757a9237409c79324b3">execute</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Redis 连接传输接口 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" line="144" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/session_store_redis.hpp" bodystart="144" bodyend="176"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1redis__transport_1ace0c609c1719298d4bc92b408604cf93" prot="public" virt="pure-virtual"><scope>neforce::http::redis_transport</scope><name>connect</name></member>
+      <member refid="classneforce_1_1http_1_1redis__transport_1a314b1df764d4f6de1c088fd4039a258e" prot="public" virt="pure-virtual"><scope>neforce::http::redis_transport</scope><name>connected</name></member>
+      <member refid="classneforce_1_1http_1_1redis__transport_1a74acf5f38ef6898259b3df25a0e2df81" prot="public" virt="pure-virtual"><scope>neforce::http::redis_transport</scope><name>disconnect</name></member>
+      <member refid="classneforce_1_1http_1_1redis__transport_1adb3a811afa5d289a747a9e67a8f37df4" prot="public" virt="pure-virtual"><scope>neforce::http::redis_transport</scope><name>endpoint</name></member>
+      <member refid="classneforce_1_1http_1_1redis__transport_1a15bba7b17f4b6757a9237409c79324b3" prot="public" virt="pure-virtual"><scope>neforce::http::redis_transport</scope><name>execute</name></member>
+      <member refid="classneforce_1_1http_1_1redis__transport_1a4fef9083cb9c55f62d603d54a0d5116a" prot="public" virt="virtual"><scope>neforce::http::redis_transport</scope><name>~redis_transport</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

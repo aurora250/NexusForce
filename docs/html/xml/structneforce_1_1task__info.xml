@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1task__info" kind="struct" language="C++" prot="public">
     <compoundname>neforce::task_info</compoundname>
     <includes refid="thread__pool_8hpp" local="no">thread_pool.hpp</includes>
@@ -40,6 +40,14 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a38881e0a24039dc2621e1d6f86cb71f7" prot="public">
+          <name>cancelled</name>
+          <briefdescription>
+<para>已取消或取消请求已生效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
 <para>任务状态枚举 </para>
         </briefdescription>
@@ -47,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="233" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="233" bodyend="238"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="280" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="280" bodyend="286"/>
       </memberdef>
       <memberdef kind="enum" id="structneforce_1_1task__info_1a9d4630f7ed8d94e4f9a480b5abcb40f2" prot="public" static="no" strong="yes">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -59,12 +67,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="240" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="240" bodyend="241"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="288" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="288" bodyend="289"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="structneforce_1_1task__info_1a1e0bc366a6b58a1d4fe5153cc9ea5ee0" prot="public" static="no" mutable="no">
-        <type>const <ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+        <type>const <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
         <definition>const uint64_t neforce::task_info::id</definition>
         <argsstring></argsstring>
         <name>id</name>
@@ -76,8 +84,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="243" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="243" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1task__info_1ab8d64205adfdd3bd3cb0a0d90aeed659" compoundref="thread__pool_8hpp" startline="257" endline="259">task_info</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="291" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="291" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1task__info_1ab8d64205adfdd3bd3cb0a0d90aeed659" compoundref="thread__pool_8hpp" startline="306" endline="308">task_info</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1a98846c6af409a6a042a4aa79674cbe35" prot="public" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2" kindref="member">status</ref> &gt;</type>
@@ -85,7 +93,6 @@
         <argsstring></argsstring>
         <name>status</name>
         <qualifiedname>neforce::task_info::status</qualifiedname>
-        <initializer>{<ref refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a7c6c2e5d48ab37a007cbf70d3ea25fa4" kindref="member">status::pending</ref>}</initializer>
         <briefdescription>
 <para>任务状态 </para>
         </briefdescription>
@@ -93,7 +100,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="244" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="244" bodyend="244"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="292" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="292" bodyend="292"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1task__info_1a11f4947cd01ca082178c7fdbf0178438" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::task_info::cancel_requested</definition>
+        <argsstring></argsstring>
+        <name>cancel_requested</name>
+        <qualifiedname>neforce::task_info::cancel_requested</qualifiedname>
+        <briefdescription>
+<para>是否请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="293" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="293" bodyend="293"/>
+        <referencedby refid="structneforce_1_1task__info_1ae165e0ab76a3852b24b59d12ea1544c0" compoundref="thread__pool_8hpp" startline="322" endline="322">cancel</referencedby>
+        <referencedby refid="structneforce_1_1task__info_1a5e1b950cd6cf9aeb0cdd785be4e8f725" compoundref="thread__pool_8hpp" startline="327" endline="327">cancelled</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1a6f2508e2e628dc66d2719dcd74b5500f" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
@@ -101,7 +125,6 @@
         <argsstring></argsstring>
         <name>submit_time</name>
         <qualifiedname>neforce::task_info::submit_time</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1timestamp_1ad85cc1e3d02a50caabc4d5d430ff465c" kindref="member">timestamp::now</ref>()}</initializer>
         <briefdescription>
 <para>提交时间 </para>
         </briefdescription>
@@ -109,7 +132,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="245" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="245" bodyend="245"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="294" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="294" bodyend="294"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1a8c240dbc2046fa7accc1319cd18d5871" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
@@ -117,7 +140,6 @@
         <argsstring></argsstring>
         <name>start_time</name>
         <qualifiedname>neforce::task_info::start_time</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>开始执行时间 </para>
         </briefdescription>
@@ -125,8 +147,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="246" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="246" bodyend="246"/>
-        <referencedby refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" compoundref="thread__pool_8hpp" startline="274" endline="279">exec_time</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="295" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="295" bodyend="295"/>
+        <referencedby refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" compoundref="thread__pool_8hpp" startline="333" endline="338">exec_time</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1a86cbdce998b8471ce83ead8c5a6ba5d5" prot="public" static="no" mutable="no">
         <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
@@ -134,7 +156,6 @@
         <argsstring></argsstring>
         <name>finish_time</name>
         <qualifiedname>neforce::task_info::finish_time</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>完成时间 </para>
         </briefdescription>
@@ -142,8 +163,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="247" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="247" bodyend="247"/>
-        <referencedby refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" compoundref="thread__pool_8hpp" startline="274" endline="279">exec_time</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="296" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="296" bodyend="296"/>
+        <referencedby refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" compoundref="thread__pool_8hpp" startline="333" endline="338">exec_time</referencedby>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1a4d92921f0a6472c3932f19f0ec0884b5" prot="public" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -151,7 +172,6 @@
         <argsstring></argsstring>
         <name>worker_thread_id</name>
         <qualifiedname>neforce::task_info::worker_thread_id</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>执行任务的线程ID </para>
         </briefdescription>
@@ -159,7 +179,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="248" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="248" bodyend="248"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="297" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="297" bodyend="297"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1adafe15e5eb9f2d57102bd7a0c63b2083" prot="public" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -174,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="249" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="249" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="298" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="298" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1task__info_1ab54a828fe0c3d7bc2e908243ebb556fc" prot="public" static="no" mutable="no">
         <type>priority_type</type>
@@ -189,8 +209,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="250" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="250" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1task__info_1ab8d64205adfdd3bd3cb0a0d90aeed659" compoundref="thread__pool_8hpp" startline="257" endline="259">task_info</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="299" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="299" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1task__info_1ab8d64205adfdd3bd3cb0a0d90aeed659" compoundref="thread__pool_8hpp" startline="306" endline="308">task_info</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -201,7 +221,7 @@
         <name>task_info</name>
         <qualifiedname>neforce::task_info::task_info</qualifiedname>
         <param>
-          <type>const <ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
+          <type>const <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
           <declname>task_id</declname>
         </param>
         <param>
@@ -233,9 +253,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="257" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="257" bodyend="259"/>
-        <references refid="structneforce_1_1task__info_1a1e0bc366a6b58a1d4fe5153cc9ea5ee0" compoundref="thread__pool_8hpp" startline="243">id</references>
-        <references refid="structneforce_1_1task__info_1ab54a828fe0c3d7bc2e908243ebb556fc" compoundref="thread__pool_8hpp" startline="250">priority</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="306" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="306" bodyend="308"/>
+        <references refid="structneforce_1_1task__info_1a1e0bc366a6b58a1d4fe5153cc9ea5ee0" compoundref="thread__pool_8hpp" startline="291">id</references>
+        <references refid="structneforce_1_1task__info_1ab54a828fe0c3d7bc2e908243ebb556fc" compoundref="thread__pool_8hpp" startline="299">priority</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1task__info_1a21b7a2acd7f1401a05471b1a7bcd5773" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -253,13 +273,50 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="265" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="265" bodyend="268"/>
-        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2aaa8fb77e57d1ca18d593e909729871fe" compoundref="thread__pool_8hpp" startline="236">completed</references>
-        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a26934eb377001f66e37289a5c93fe284" compoundref="thread__pool_8hpp" startline="237">failed</references>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="314" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="314" bodyend="317"/>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a38881e0a24039dc2621e1d6f86cb71f7" compoundref="thread__pool_8hpp" startline="285">cancelled</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2aaa8fb77e57d1ca18d593e909729871fe" compoundref="thread__pool_8hpp" startline="283">completed</references>
+        <references refid="structneforce_1_1task__info_1a366b385df6445c824720c8d74869d0d2a26934eb377001f66e37289a5c93fe284" compoundref="thread__pool_8hpp" startline="284">failed</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task__info_1ae165e0ab76a3852b24b59d12ea1544c0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::task_info::cancel</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::task_info::cancel</qualifiedname>
+        <briefdescription>
+<para>请求取消任务 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="322" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="322" bodyend="322"/>
+        <references refid="structneforce_1_1task__info_1a11f4947cd01ca082178c7fdbf0178438" compoundref="thread__pool_8hpp" startline="293" endline="293">cancel_requested</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="structneforce_1_1atomic_1aebadcc5a77c578cc5428a713118d52ec" compoundref="atomic_8hpp" startline="108" endline="110">neforce::atomic&lt; T &gt;::store</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1task__info_1a5e1b950cd6cf9aeb0cdd785be4e8f725" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::task_info::cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cancelled</name>
+        <qualifiedname>neforce::task_info::cancelled</qualifiedname>
+        <briefdescription>
+<para>是否已请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="327" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="327" bodyend="327"/>
+        <references refid="structneforce_1_1task__info_1a11f4947cd01ca082178c7fdbf0178438" compoundref="thread__pool_8hpp" startline="293" endline="293">cancel_requested</references>
+        <references refid="structneforce_1_1atomic_1a42ff4a30975e48ba29fbef4889101ce0" compoundref="atomic_8hpp" startline="124" endline="126">neforce::atomic&lt; T &gt;::load</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+        <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
         <definition>int64_t neforce::task_info::exec_time</definition>
         <argsstring>() const noexcept</argsstring>
         <name>exec_time</name>
@@ -274,9 +331,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="274" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="274" bodyend="279"/>
-        <references refid="structneforce_1_1task__info_1a86cbdce998b8471ce83ead8c5a6ba5d5" compoundref="thread__pool_8hpp" startline="247" endline="247">finish_time</references>
-        <references refid="structneforce_1_1task__info_1a8c240dbc2046fa7accc1319cd18d5871" compoundref="thread__pool_8hpp" startline="246" endline="246">start_time</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="333" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="333" bodyend="338"/>
+        <references refid="structneforce_1_1task__info_1a86cbdce998b8471ce83ead8c5a6ba5d5" compoundref="thread__pool_8hpp" startline="296" endline="296">finish_time</references>
+        <references refid="structneforce_1_1task__info_1a8c240dbc2046fa7accc1319cd18d5871" compoundref="thread__pool_8hpp" startline="295" endline="295">start_time</references>
+        <references refid="structneforce_1_1ipackage_1ada39825f8477a3477689e82e869c24b1" compoundref="ipackage_8hpp" startline="92" endline="92">neforce::ipackage&lt; T, PackageT &gt;::value</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -286,73 +344,77 @@
 <para>存储任务的元数据，包括状态、时间戳、错误信息等。 </para>
     </detaileddescription>
     <collaborationgraph>
+      <node id="3">
+        <label>neforce::atomic&lt; bool &gt;</label>
+        <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
+      </node>
       <node id="2">
         <label>neforce::atomic&lt; status &gt;</label>
         <link refid="structneforce_1_1atomic"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>neforce::basic_string&lt; char &gt;</label>
         <link refid="classneforce_1_1basic__string"/>
-        <childnode refid="13" relation="public-inheritance">
+        <childnode refid="14" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="11">
         <label>neforce::iarithmetic&lt; timestamp &gt;</label>
         <link refid="structneforce_1_1iarithmetic"/>
       </node>
-      <node id="11">
+      <node id="12">
         <label>neforce::ibinary&lt; timestamp &gt;</label>
         <link refid="structneforce_1_1ibinary"/>
       </node>
-      <node id="13">
+      <node id="14">
         <label>neforce::icommon&lt; T &gt;</label>
         <link refid="structneforce_1_1icommon"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
         <childnode refid="15" relation="public-inheritance">
         </childnode>
-      </node>
-      <node id="7">
-        <label>neforce::icommon&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icommon"/>
-        <childnode refid="8" relation="public-inheritance">
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="14">
-        <label>neforce::icomparable&lt; T &gt;</label>
-        <link refid="structneforce_1_1icomparable"/>
       </node>
       <node id="8">
-        <label>neforce::icomparable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icomparable"/>
-      </node>
-      <node id="15">
-        <label>neforce::ihashable&lt; T &gt;</label>
-        <link refid="structneforce_1_1ihashable"/>
-      </node>
-      <node id="9">
-        <label>neforce::ihashable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1ihashable"/>
-      </node>
-      <node id="4">
-        <label>neforce::iobject&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1iobject"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="6">
-        <label>neforce::ipackage&lt; timestamp, int64_t &gt;</label>
-        <link refid="structneforce_1_1ipackage"/>
-        <childnode refid="7" relation="public-inheritance">
+        <label>neforce::icommon&lt; timestamp &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="9" relation="public-inheritance">
         </childnode>
         <childnode refid="10" relation="public-inheritance">
         </childnode>
-        <childnode refid="11" relation="public-inheritance">
-        </childnode>
+      </node>
+      <node id="15">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="9">
+        <label>neforce::icomparable&lt; timestamp &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="16">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="10">
+        <label>neforce::ihashable&lt; timestamp &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
       </node>
       <node id="5">
+        <label>neforce::iobject&lt; timestamp &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::ipackage&lt; timestamp, int64_t &gt;</label>
+        <link refid="structneforce_1_1ipackage"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
         <label>neforce::istringify&lt; timestamp &gt;</label>
         <link refid="structneforce_1_1istringify"/>
       </node>
@@ -363,25 +425,31 @@
           <edgelabel>status</edgelabel>
         </childnode>
         <childnode refid="3" relation="usage">
+          <edgelabel>cancel_requested</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
           <edgelabel>finish_time</edgelabel>
           <edgelabel>start_time</edgelabel>
           <edgelabel>submit_time</edgelabel>
         </childnode>
-        <childnode refid="12" relation="usage">
+        <childnode refid="13" relation="usage">
           <edgelabel>error</edgelabel>
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>neforce::timestamp</label>
         <link refid="classneforce_1_1timestamp"/>
-        <childnode refid="4" relation="public-inheritance">
+        <childnode refid="5" relation="public-inheritance">
         </childnode>
-        <childnode refid="6" relation="public-inheritance">
+        <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" line="228" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread_pool.hpp" bodystart="228" bodyend="280"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="275" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="275" bodyend="339"/>
     <listofallmembers>
+      <member refid="structneforce_1_1task__info_1ae165e0ab76a3852b24b59d12ea1544c0" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>cancel</name></member>
+      <member refid="structneforce_1_1task__info_1a11f4947cd01ca082178c7fdbf0178438" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>cancel_requested</name></member>
+      <member refid="structneforce_1_1task__info_1a5e1b950cd6cf9aeb0cdd785be4e8f725" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>cancelled</name></member>
       <member refid="structneforce_1_1task__info_1adafe15e5eb9f2d57102bd7a0c63b2083" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>error</name></member>
       <member refid="structneforce_1_1task__info_1a4b191fd6901af3b1f5b41a808ff30f24" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>exec_time</name></member>
       <member refid="structneforce_1_1task__info_1a86cbdce998b8471ce83ead8c5a6ba5d5" prot="public" virt="non-virtual"><scope>neforce::task_info</scope><name>finish_time</name></member>

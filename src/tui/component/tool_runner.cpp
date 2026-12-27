@@ -161,7 +161,7 @@ bool tool_runner::on_mouse(const mouse_event& e) {
     return card_->on_mouse(e);
 }
 
-void tool_runner::on_animation(const int64_t delta) {
+void tool_runner::on_animation(const milliseconds delta) {
     if (card_ != nullptr) {
         card_->on_animation(delta);
     }

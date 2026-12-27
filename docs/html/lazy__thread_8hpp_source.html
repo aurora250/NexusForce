@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: lazy_thread.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('lazy__thread_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -92,12 +113,12 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
   <div class="headertitle"><div class="title">lazy_thread.hpp</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="lazy__thread_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ASYNC_LAZY_THREAD_HPP__</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ASYNC_LAZY_THREAD_HPP__</span></div>
+<a href="lazy__thread_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_THREAD_LAZY_THREAD_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_THREAD_LAZY_THREAD_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="thread_8hpp.html">NeForce/core/async/thread.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="thread_8hpp.html">NeForce/core/thread/thread.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
@@ -106,10 +127,10 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1lazy__thread.html">   40</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1lazy__thread.html#af5bf26c61a198870da91b0c8b2368cf9">lazy_thread</a> {</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classneforce_1_1lazy__thread.html#a0eff890ce92abd4fbd9dbd90c03ed6cc">   42</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1lazy__thread.html#a0eff890ce92abd4fbd9dbd90c03ed6cc">id</a> = <a class="code hl_struct" href="structneforce_1_1thread_1_1id.html">thread::id</a>;                                 </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classneforce_1_1lazy__thread.html#a93a8c6b5d0b94e1319317ba449ca0eff">   43</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1lazy__thread.html#a93a8c6b5d0b94e1319317ba449ca0eff">native_handle_type</a> = <a class="code hl_typedef" href="classneforce_1_1thread.html#a4ba82f3bf519dd09aa63143b91ffbbec">thread::native_handle_type</a>; </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classneforce_1_1lazy__thread.html#a93a8c6b5d0b94e1319317ba449ca0eff">   43</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1lazy__thread.html#a93a8c6b5d0b94e1319317ba449ca0eff">native_handle_type</a> = <a class="code hl_typedef" href="classneforce_1_1thread.html#a3a29978d839c54c27d46c6d4e03aaa47">thread::native_handle_type</a>; </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void()&gt; func_; </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    function&lt;void()&gt; func_; </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_class" href="classneforce_1_1thread.html">thread</a> thread_;         </div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">public</span>:</div>
@@ -118,8 +139,8 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    template &lt;typename F, typename... Args&gt;</div>
 <div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1lazy__thread.html#a1026de0a0e8c0a552affd0e57c314b72">   65</a></span>    explicit <a class="code hl_function" href="classneforce_1_1lazy__thread.html#af5bf26c61a198870da91b0c8b2368cf9">lazy_thread</a>(F&amp;&amp; f, Args&amp;&amp;... args) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        func_ = [func = _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;F&gt;</a>(f), args = _NEFORCE <a class="code hl_function" href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">make_tuple</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...)]() <span class="keyword">mutable</span> {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            _NEFORCE <a class="code hl_function" href="group___tuple.html#ga9bdada483ccc40dfa86524d0a621734e">apply</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(func), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(args));</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        func_ = [<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a> = _NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;F&gt;</a>(f), args = _NEFORCE <a class="code hl_function" href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">make_tuple</a>(_NEFORCE <a class="code hl_function" href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">forward&lt;Args&gt;</a>(args)...)]() <span class="keyword">mutable</span> {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            _NEFORCE <a class="code hl_function" href="group___tuple.html#ga9bdada483ccc40dfa86524d0a621734e">apply</a>(_NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">func</a>), _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(args));</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        };</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
 </div>
@@ -155,8 +176,7 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> <span class="comment">// AsyncComponents</span></div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ASYNC_LAZY_THREAD_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_THREAD_LAZY_THREAD_HPP__</span></div>
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html"><div class="ttname"><a href="classneforce_1_1lazy__thread.html">neforce::lazy_thread</a></div><div class="ttdoc">延迟启动线程类</div><div class="ttdef"><b>定义</b> <a href="#l00040">lazy_thread.hpp:40</a></div></div>
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html_a0eff890ce92abd4fbd9dbd90c03ed6cc"><div class="ttname"><a href="classneforce_1_1lazy__thread.html#a0eff890ce92abd4fbd9dbd90c03ed6cc">neforce::lazy_thread::id</a></div><div class="ttdeci">thread::id id</div><div class="ttdoc">线程ID类型</div><div class="ttdef"><b>定义</b> <a href="#l00042">lazy_thread.hpp:42</a></div></div>
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html_a170a5fa087b09b06833ab0e5b0b68306"><div class="ttname"><a href="classneforce_1_1lazy__thread.html#a170a5fa087b09b06833ab0e5b0b68306">neforce::lazy_thread::start</a></div><div class="ttdeci">void start()</div><div class="ttdoc">启动线程</div></div>
@@ -170,14 +190,15 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html_af0068238498e4e91841b2199de64da86"><div class="ttname"><a href="classneforce_1_1lazy__thread.html#af0068238498e4e91841b2199de64da86">neforce::lazy_thread::joinable</a></div><div class="ttdeci">bool joinable() const noexcept</div><div class="ttdoc">检查线程是否可被等待</div><div class="ttdef"><b>定义</b> <a href="#l00111">lazy_thread.hpp:111</a></div></div>
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html_af5bf26c61a198870da91b0c8b2368cf9"><div class="ttname"><a href="classneforce_1_1lazy__thread.html#af5bf26c61a198870da91b0c8b2368cf9">neforce::lazy_thread::lazy_thread</a></div><div class="ttdeci">lazy_thread() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
 <div class="ttc" id="aclassneforce_1_1lazy__thread_html_afe5cf6f19b8a8499c00af57a9cd6e0d3"><div class="ttname"><a href="classneforce_1_1lazy__thread.html#afe5cf6f19b8a8499c00af57a9cd6e0d3">neforce::lazy_thread::~lazy_thread</a></div><div class="ttdeci">~lazy_thread()</div><div class="ttdoc">析构函数</div></div>
-<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00064">thread.hpp:64</a></div></div>
-<div class="ttc" id="aclassneforce_1_1thread_html_a4ba82f3bf519dd09aa63143b91ffbbec"><div class="ttname"><a href="classneforce_1_1thread.html#a4ba82f3bf519dd09aa63143b91ffbbec">neforce::thread::native_handle_type</a></div><div class="ttdeci">::HANDLE native_handle_type</div><div class="ttdoc">系统线程句柄类型</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00255">thread.hpp:255</a></div></div>
+<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00041">thread.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1thread_html_a3a29978d839c54c27d46c6d4e03aaa47"><div class="ttname"><a href="classneforce_1_1thread.html#a3a29978d839c54c27d46c6d4e03aaa47">neforce::thread::native_handle_type</a></div><div class="ttdeci">void * native_handle_type</div><div class="ttdoc">系统线程句柄类型</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00228">thread.hpp:228</a></div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
 <div class="ttc" id="agroup___args_forward_functions_html_gaae3d0159afe42df987e129188261b635"><div class="ttname"><a href="group___args_forward_functions.html#gaae3d0159afe42df987e129188261b635">neforce::forward</a></div><div class="ttdeci">constexpr T &amp;&amp; forward(remove_reference_t&lt; T &gt; &amp;x) noexcept</div><div class="ttdoc">完美转发左值</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l03028">type_traits.hpp:3028</a></div></div>
-<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00312">shift.hpp:312</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754">neforce::log_placeholder_kind::func</a></div><div class="ttdeci">@ func</div><div class="ttdoc">函数名</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00033">log_formatter.hpp:33</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
 <div class="ttc" id="agroup___tuple_html_ga9bdada483ccc40dfa86524d0a621734e"><div class="ttname"><a href="group___tuple.html#ga9bdada483ccc40dfa86524d0a621734e">neforce::apply</a></div><div class="ttdeci">constexpr decltype(auto) apply(Func &amp;&amp;f, Tuple &amp;&amp;t) noexcept(inner::__apply_unpack_tuple&lt; _NEFORCE is_nothrow_invocable, Func, Tuple &gt;::value)</div><div class="ttdoc">将元组元素解包作为参数调用函数</div><div class="ttdef"><b>定义</b> <a href="apply_8hpp_source.html#l00063">apply.hpp:63</a></div></div>
-<div class="ttc" id="agroup___tuple_html_gac9c85283cadcb5ea85eb63f853f53f48"><div class="ttname"><a href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">neforce::make_tuple</a></div><div class="ttdeci">constexpr tuple&lt; unwrap_ref_decay_t&lt; Types &gt;... &gt; make_tuple(Types &amp;&amp;... args)</div><div class="ttdoc">从参数创建元组</div><div class="ttdef"><b>定义</b> <a href="tuple_8hpp_source.html#l00750">tuple.hpp:750</a></div></div>
-<div class="ttc" id="astructneforce_1_1thread_1_1id_html"><div class="ttname"><a href="structneforce_1_1thread_1_1id.html">neforce::thread::id</a></div><div class="ttdoc">线程唯一标识符类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00072">thread.hpp:72</a></div></div>
+<div class="ttc" id="agroup___tuple_html_gac9c85283cadcb5ea85eb63f853f53f48"><div class="ttname"><a href="group___tuple.html#gac9c85283cadcb5ea85eb63f853f53f48">neforce::make_tuple</a></div><div class="ttdeci">constexpr tuple&lt; unwrap_ref_decay_t&lt; Types &gt;... &gt; make_tuple(Types &amp;&amp;... args)</div><div class="ttdoc">从参数创建元组</div><div class="ttdef"><b>定义</b> <a href="tuple_8hpp_source.html#l00751">tuple.hpp:751</a></div></div>
+<div class="ttc" id="astructneforce_1_1thread_1_1id_html"><div class="ttname"><a href="structneforce_1_1thread_1_1id.html">neforce::thread::id</a></div><div class="ttdoc">线程唯一标识符类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00049">thread.hpp:49</a></div></div>
 <div class="ttc" id="athread_8hpp_html"><div class="ttname"><a href="thread_8hpp.html">thread.hpp</a></div><div class="ttdoc">线程管理类</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -185,8 +206,8 @@ $(function(){initNavTree('lazy__thread_8hpp_source.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>async</b></li><li class="navelem"><a href="lazy__thread_8hpp.html">lazy_thread.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>thread</b></li><li class="navelem"><a href="lazy__thread_8hpp.html">lazy_thread.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

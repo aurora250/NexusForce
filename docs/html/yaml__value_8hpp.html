@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: yaml_value.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('yaml__value_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('yaml__value_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,47 +114,56 @@ $(function(){initNavTree('yaml__value_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>YAML配置格式变量  
+<p>YAML配置格式值类型  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="unordered__map_8hpp_source.html">NeForce/core/container/unordered_map.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="vector_8hpp_source.html">NeForce/core/container/vector.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="istringify_8hpp_source.html">NeForce/core/interface/istringify.hpp</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="shared__ptr_8hpp_source.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="bump__arena_8hpp_source.html">NeForce/core/memory/bump_arena.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="datetime_8hpp_source.html">NeForce/core/time/datetime.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 yaml_value.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="yaml__value_8hpp__incl.svg" width="3219" height="2123"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="yaml__value_8hpp__incl.svg" width="2904" height="2454"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="yaml__value_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:neforce_3A_3Ayaml_5Fexception" id="r_neforce_3A_3Ayaml_5Fexception"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__exception.html">neforce::yaml_exception</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML格式操作失败  <a href="structneforce_1_1yaml__exception.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fmeta" id="r_neforce_3A_3Ayaml_5Fmeta"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__meta.html">neforce::yaml_meta</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">锚点与标签元数据  <a href="structneforce_1_1yaml__meta.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fcontainer" id="r_neforce_3A_3Ayaml_5Fcontainer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__container.html">neforce::yaml_container</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列或映射的载荷  <a href="structneforce_1_1yaml__container.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fvalue" id="r_neforce_3A_3Ayaml_5Fvalue"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__value.html">neforce::yaml_value</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML值的抽象基类  <a href="classneforce_1_1yaml__value.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">扁平化 YAML 值  <a href="classneforce_1_1yaml__value.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fvalue_3A_3Ainline_5Fform" id="r_neforce_3A_3Ayaml_5Fvalue_3A_3Ainline_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__value_1_1inline__form.html">neforce::yaml_value::inline_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">短字符串内联形式  <a href="structneforce_1_1yaml__value_1_1inline__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fvalue_3A_3Aextended_5Fform" id="r_neforce_3A_3Ayaml_5Fvalue_3A_3Aextended_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__value_1_1extended__form.html">neforce::yaml_value::extended_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">非内联形式  <a href="structneforce_1_1yaml__value_1_1extended__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fvalue_3A_3Astorage_5Fform" id="r_neforce_3A_3Ayaml_5Fvalue_3A_3Astorage_5Fform"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="unionneforce_1_1yaml__value_1_1storage__form.html">neforce::yaml_value::storage_form</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">存储联合体  <a href="unionneforce_1_1yaml__value_1_1storage__form.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fmember" id="r_neforce_3A_3Ayaml_5Fmember"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1yaml__member.html">neforce::yaml_member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射成员  <a href="structneforce_1_1yaml__member.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fnull" id="r_neforce_3A_3Ayaml_5Fnull"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__null.html">neforce::yaml_null</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML空值类型  <a href="classneforce_1_1yaml__null.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">空值视图  <a href="classneforce_1_1yaml__null.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fboolean" id="r_neforce_3A_3Ayaml_5Fboolean"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__boolean.html">neforce::yaml_boolean</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML布尔值类型  <a href="classneforce_1_1yaml__boolean.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">布尔值视图  <a href="classneforce_1_1yaml__boolean.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Finteger" id="r_neforce_3A_3Ayaml_5Finteger"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__integer.html">neforce::yaml_integer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML整数值类型  <a href="classneforce_1_1yaml__integer.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数值视图  <a href="classneforce_1_1yaml__integer.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Ffloat" id="r_neforce_3A_3Ayaml_5Ffloat"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__float.html">neforce::yaml_float</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML浮点数值类型  <a href="classneforce_1_1yaml__float.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">浮点数值视图  <a href="classneforce_1_1yaml__float.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fstring" id="r_neforce_3A_3Ayaml_5Fstring"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__string.html">neforce::yaml_string</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML字符串值类型  <a href="classneforce_1_1yaml__string.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串视图  <a href="classneforce_1_1yaml__string.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Ftimestamp" id="r_neforce_3A_3Ayaml_5Ftimestamp"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__timestamp.html">neforce::yaml_timestamp</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML时间戳值类型  <a href="classneforce_1_1yaml__timestamp.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间戳视图  <a href="classneforce_1_1yaml__timestamp.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fsequence" id="r_neforce_3A_3Ayaml_5Fsequence"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__sequence.html">neforce::yaml_sequence</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML序列值类型（数组）  <a href="classneforce_1_1yaml__sequence.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">序列视图  <a href="classneforce_1_1yaml__sequence.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ayaml_5Fmapping" id="r_neforce_3A_3Ayaml_5Fmapping"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__mapping.html">neforce::yaml_mapping</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML映射值类型（字典/对象）  <a href="classneforce_1_1yaml__mapping.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">映射视图  <a href="classneforce_1_1yaml__mapping.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ayaml_5Fdocument" id="r_neforce_3A_3Ayaml_5Fdocument"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1yaml__document.html">neforce::yaml_document</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">YAML 文档  <a href="classneforce_1_1yaml__document.html#details">更多...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>YAML配置格式变量 </p>
-<p>此文件提供了YAML（YAML Ain't Markup Language）配置格式的抽象基类和具体实现类。 YAML是一种人类可读的数据序列化语言，常用于配置文件、数据交换和持久化存储。 </p>
+<div class="textblock"><p>YAML配置格式值类型 </p>
+<p>此文件提供了 YAML 1.2 配置格式的扁平化值表示、视图以及文档容器。 </p>
 
 <p class="definition">在文件 <a class="el" href="yaml__value_8hpp_source.html">yaml_value.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -150,7 +180,7 @@ yaml_value.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><b>yaml</b></li><li class="navelem"><a href="yaml__value_8hpp.html">yaml_value.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

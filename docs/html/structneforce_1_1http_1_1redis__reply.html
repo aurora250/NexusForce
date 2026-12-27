@@ -1,0 +1,434 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::redis_reply结构体 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1http_1_1redis__reply.html','','structneforce_1_1http_1_1redis__reply-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::redis_reply结构体 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p_session.html">Session</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>与传输层解耦的最小 Redis 响应  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="session__store__redis_8hpp_source.html">session_store_redis.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a706167e222afec580b525609189f7c07" id="r_a706167e222afec580b525609189f7c07"><td class="memItemLeft"><a id="a706167e222afec580b525609189f7c07" name="a706167e222afec580b525609189f7c07"></a>
+size_t&#160;</td><td class="memItemRight"><b>element_count</b> () const noexcept</td></tr>
+<tr class="memdesc:a706167e222afec580b525609189f7c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组元素数量 <br /></td></tr>
+<tr class="memitem:a351b2c5d8544f0877dc34e1bbe610e05" id="r_a351b2c5d8544f0877dc34e1bbe610e05"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a351b2c5d8544f0877dc34e1bbe610e05">element</a> (size_t index) const noexcept</td></tr>
+<tr class="memdesc:a351b2c5d8544f0877dc34e1bbe610e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数组元素  <br /></td></tr>
+<tr class="memitem:a7b7a73848c9e3c98d10fe3be905ad6de" id="r_a7b7a73848c9e3c98d10fe3be905ad6de"><td class="memItemLeft"><a id="a7b7a73848c9e3c98d10fe3be905ad6de" name="a7b7a73848c9e3c98d10fe3be905ad6de"></a>
+bool&#160;</td><td class="memItemRight"><b>is_error</b> () const noexcept</td></tr>
+<tr class="memdesc:a7b7a73848c9e3c98d10fe3be905ad6de"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为错误响应 <br /></td></tr>
+<tr class="memitem:a13c13735247464201e46e99e7fa4eaf8" id="r_a13c13735247464201e46e99e7fa4eaf8"><td class="memItemLeft"><a id="a13c13735247464201e46e99e7fa4eaf8" name="a13c13735247464201e46e99e7fa4eaf8"></a>
+bool&#160;</td><td class="memItemRight"><b>is_transport_failure</b> () const noexcept</td></tr>
+<tr class="memdesc:a13c13735247464201e46e99e7fa4eaf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为传输失败（nil） <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a889f843ad02722a91cd23a98cb6aacae" id="r_a889f843ad02722a91cd23a98cb6aacae"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#a889f843ad02722a91cd23a98cb6aacae">make_status</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:a889f843ad02722a91cd23a98cb6aacae"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造状态响应  <br /></td></tr>
+<tr class="memitem:af0d8bdacc87727b64a0e25f36170ab3c" id="r_af0d8bdacc87727b64a0e25f36170ab3c"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#af0d8bdacc87727b64a0e25f36170ab3c">make_error</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:af0d8bdacc87727b64a0e25f36170ab3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造错误响应  <br /></td></tr>
+<tr class="memitem:a4feddcb067bd61c4ea431d039c38e0c2" id="r_a4feddcb067bd61c4ea431d039c38e0c2"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4feddcb067bd61c4ea431d039c38e0c2">make_transport_failure</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:a4feddcb067bd61c4ea431d039c38e0c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造传输失败响应  <br /></td></tr>
+<tr class="memitem:a1c87d91c28df31a3563099145bb40996" id="r_a1c87d91c28df31a3563099145bb40996"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1c87d91c28df31a3563099145bb40996">make_integer</a> (<a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> value)</td></tr>
+<tr class="memdesc:a1c87d91c28df31a3563099145bb40996"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造整数响应  <br /></td></tr>
+<tr class="memitem:a30f93d2dd31f03cd27a665044fd1a1d4" id="r_a30f93d2dd31f03cd27a665044fd1a1d4"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#a30f93d2dd31f03cd27a665044fd1a1d4">make_string</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:a30f93d2dd31f03cd27a665044fd1a1d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造字符串响应  <br /></td></tr>
+<tr class="memitem:a03bf8e351eb2dc9defcb2b53d5b8dab5" id="r_a03bf8e351eb2dc9defcb2b53d5b8dab5"><td class="memItemLeft">static <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a>&#160;</td><td class="memItemRight"><a class="el" href="#a03bf8e351eb2dc9defcb2b53d5b8dab5">make_array</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> &gt; value)</td></tr>
+<tr class="memdesc:a03bf8e351eb2dc9defcb2b53d5b8dab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造数组响应  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a6cce4636502ce4f36fccdf4a02c0621c" id="r_a6cce4636502ce4f36fccdf4a02c0621c"><td class="memItemLeft"><a id="a6cce4636502ce4f36fccdf4a02c0621c" name="a6cce4636502ce4f36fccdf4a02c0621c"></a>
+<a class="el" href="group___h_t_t_p_session.html#ga31fe9509dd15a46a416dc7e41a4b5df2">redis_reply_type</a>&#160;</td><td class="memItemRight"><b>type</b></td></tr>
+<tr class="memdesc:a6cce4636502ce4f36fccdf4a02c0621c"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应类型 <br /></td></tr>
+<tr class="memitem:abfd80255cfbee17b104ef07c418e2ed5" id="r_abfd80255cfbee17b104ef07c418e2ed5"><td class="memItemLeft"><a id="abfd80255cfbee17b104ef07c418e2ed5" name="abfd80255cfbee17b104ef07c418e2ed5"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>text</b></td></tr>
+<tr class="memdesc:abfd80255cfbee17b104ef07c418e2ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">状态/错误/字符串内容 <br /></td></tr>
+<tr class="memitem:add417c95d5bfb0e07ac6315886540be9" id="r_add417c95d5bfb0e07ac6315886540be9"><td class="memItemLeft"><a id="add417c95d5bfb0e07ac6315886540be9" name="add417c95d5bfb0e07ac6315886540be9"></a>
+<a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><b>number</b></td></tr>
+<tr class="memdesc:add417c95d5bfb0e07ac6315886540be9"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数 <br /></td></tr>
+<tr class="memitem:aeb0a0fea6e61f593615aebac77a63e92" id="r_aeb0a0fea6e61f593615aebac77a63e92"><td class="memItemLeft"><a id="aeb0a0fea6e61f593615aebac77a63e92" name="aeb0a0fea6e61f593615aebac77a63e92"></a>
+<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>elements</b></td></tr>
+<tr class="memdesc:aeb0a0fea6e61f593615aebac77a63e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">数组元素 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>与传输层解耦的最小 Redis 响应 </p>
+
+<p class="definition">在文件 <a class="el" href="session__store__redis_8hpp_source.html">session_store_redis.hpp</a> 第 <a class="el" href="session__store__redis_8hpp_source.html#l00068">68</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a351b2c5d8544f0877dc34e1bbe610e05" name="a351b2c5d8544f0877dc34e1bbe610e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a351b2c5d8544f0877dc34e1bbe610e05">&#9670;&#160;</a></span>element()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> &amp; neforce::http::redis_reply::element </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取数组元素 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>下标 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>元素引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a351b2c5d8544f0877dc34e1bbe610e05">element()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a351b2c5d8544f0877dc34e1bbe610e05">element()</a>.</p>
+
+</div>
+</div>
+<a id="a03bf8e351eb2dc9defcb2b53d5b8dab5" name="a03bf8e351eb2dc9defcb2b53d5b8dab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03bf8e351eb2dc9defcb2b53d5b8dab5">&#9670;&#160;</a></span>make_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_array </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造数组响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>数组元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<a id="af0d8bdacc87727b64a0e25f36170ab3c" name="af0d8bdacc87727b64a0e25f36170ab3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0d8bdacc87727b64a0e25f36170ab3c">&#9670;&#160;</a></span>make_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_error </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造错误响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>错误字符串 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<a id="a1c87d91c28df31a3563099145bb40996" name="a1c87d91c28df31a3563099145bb40996"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c87d91c28df31a3563099145bb40996">&#9670;&#160;</a></span>make_integer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_integer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造整数响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>整数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<a id="a889f843ad02722a91cd23a98cb6aacae" name="a889f843ad02722a91cd23a98cb6aacae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a889f843ad02722a91cd23a98cb6aacae">&#9670;&#160;</a></span>make_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_status </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造状态响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>状态字符串 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<a id="a30f93d2dd31f03cd27a665044fd1a1d4" name="a30f93d2dd31f03cd27a665044fd1a1d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30f93d2dd31f03cd27a665044fd1a1d4">&#9670;&#160;</a></span>make_string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_string </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造字符串响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>字符串值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<a id="a4feddcb067bd61c4ea431d039c38e0c2" name="a4feddcb067bd61c4ea431d039c38e0c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4feddcb067bd61c4ea431d039c38e0c2">&#9670;&#160;</a></span>make_transport_failure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a> neforce::http::redis_reply::make_transport_failure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造传输失败响应 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>错误字符串 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>响应对象 </dd></dl>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li><a class="el" href="session__store__redis_8hpp_source.html">session_store_redis.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="structneforce_1_1http_1_1redis__reply.html">redis_reply</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

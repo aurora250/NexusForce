@@ -1,0 +1,737 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___hash_fast" kind="group">
+    <compoundname>HashFast</compoundname>
+    <title>非加密哈希</title>
+    <innerclass refid="structneforce_1_1murmur__hash" prot="public">neforce::murmur_hash</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___hash_fast_1ga389cf9300b3eddfe51d334119871d8b9" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::city_hash64</definition>
+        <argsstring>(const void *key, size_t len) noexcept</argsstring>
+        <name>city_hash64</name>
+        <qualifiedname>neforce::city_hash64</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>CityHash64 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 位哈希值</para>
+</simplesect>
+Google CityHash 是一种非加密哈希算法，专为字符串哈希优化。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/city_hash.hpp" line="25" column="9" declfile="D:/Workspace/NexusForce/include/NeForce/core/hash/city_hash.hpp" declline="25" declcolumn="9"/>
+        <references refid="group___hash_fast_1ga389cf9300b3eddfe51d334119871d8b9">neforce::city_hash64</references>
+        <referencedby refid="group___hash_fast_1ga389cf9300b3eddfe51d334119871d8b9">neforce::city_hash64</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1gae074a95c95df505bfe3cdaeaf794bebe" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::DJB2_hash</definition>
+        <argsstring>(const char *str, const size_t len) noexcept</argsstring>
+        <name>DJB2_hash</name>
+        <qualifiedname>neforce::DJB2_hash</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>DJB2哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>计算出的哈希值</para>
+</simplesect>
+DJB2是一种非加密哈希算法，具有以下特点：<orderedlist>
+<listitem><para>实现简单</para>
+</listitem><listitem><para>速度快</para>
+</listitem><listitem><para>分布均匀</para>
+</listitem></orderedlist>
+</para>
+<para>但在某些特殊情况下仍可能出现哈希冲突。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/djb2.hpp" line="30" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/djb2.hpp" bodystart="30" bodyend="36"/>
+        <references refid="group___hash_fast_1gae074a95c95df505bfe3cdaeaf794bebe" compoundref="djb2_8hpp" startline="30" endline="36">neforce::DJB2_hash</references>
+        <referencedby refid="group___hash_fast_1gae074a95c95df505bfe3cdaeaf794bebe" compoundref="djb2_8hpp" startline="30" endline="36">neforce::DJB2_hash</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga130c17e0f92f94cbde4e4e7b1dee2d14" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::fnv_hash64</definition>
+        <argsstring>(const byte_t *first, const size_t count) noexcept</argsstring>
+        <name>fnv_hash64</name>
+        <qualifiedname>neforce::fnv_hash64</qualifiedname>
+        <param>
+          <type>const byte_t *</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>FNV-1a 64位 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据的起始字节指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>计算出的哈希值</para>
+</simplesect>
+FNV（Fowler-Noll-Vo）是一种非加密哈希算法，具有：<orderedlist>
+<listitem><para>良好的雪崩效应（avalanche effect）</para>
+</listitem><listitem><para>较低的碰撞率</para>
+</listitem><listitem><para>实现简单高效 </para>
+</listitem></orderedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" line="28" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" bodystart="28" bodyend="35"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___hash_fast_1ga130c17e0f92f94cbde4e4e7b1dee2d14" compoundref="fnv_8hpp" startline="28" endline="35">neforce::fnv_hash64</references>
+        <references refid="group___math_constants_1gacfd581122c9d7969d69126170e2140bd" compoundref="constants_8hpp" startline="238">neforce::constants::fnv_offset_basis64</references>
+        <references refid="group___math_constants_1gadbb6292bf58712622f60fb2f779454aa" compoundref="constants_8hpp" startline="243">neforce::constants::fnv_prime64</references>
+        <referencedby refid="group___hash_fast_1ga130c17e0f92f94cbde4e4e7b1dee2d14" compoundref="fnv_8hpp" startline="28" endline="35">neforce::fnv_hash64</referencedby>
+        <referencedby refid="structneforce_1_1thread_1_1id_1ac8c58fb5166f4ab695f3099e65dc14a8" compoundref="thread_8hpp" startline="93" endline="95">neforce::thread::id::to_hash</referencedby>
+        <referencedby refid="classneforce_1_1uuid_1acbbfea5c00c6327c2919e1fc9094eb00">neforce::uuid::v7</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga86c2dac8262244c2e460c4be22077689" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::fnv_hash32</definition>
+        <argsstring>(const byte_t *first, const size_t count) noexcept</argsstring>
+        <name>fnv_hash32</name>
+        <qualifiedname>neforce::fnv_hash32</qualifiedname>
+        <param>
+          <type>const byte_t *</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>FNV-1a 32位 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据的起始字节指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>计算出的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" line="43" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" bodystart="43" bodyend="50"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___hash_fast_1ga86c2dac8262244c2e460c4be22077689" compoundref="fnv_8hpp" startline="43" endline="50">neforce::fnv_hash32</references>
+        <references refid="group___math_constants_1gaec2204ad3dfe4c3b601107b71331acae" compoundref="constants_8hpp" startline="248">neforce::constants::fnv_offset_basis32</references>
+        <references refid="group___math_constants_1gae7794c404d1cb336c61c2f35b9e4260e" compoundref="constants_8hpp" startline="253">neforce::constants::fnv_prime32</references>
+        <referencedby refid="group___hash_fast_1ga86c2dac8262244c2e460c4be22077689" compoundref="fnv_8hpp" startline="43" endline="50">neforce::fnv_hash32</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1gab7bbdae862950c3859245e1ef9082efa" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::fnv_hash_integer</definition>
+        <argsstring>(const T value) noexcept</argsstring>
+        <name>fnv_hash_integer</name>
+        <qualifiedname>neforce::fnv_hash_integer</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>整数类型的FNV哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>整数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要哈希的整数值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>整数的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" line="59" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" bodystart="59" bodyend="69"/>
+        <references refid="group___hash_fast_1gab7bbdae862950c3859245e1ef9082efa" compoundref="fnv_8hpp" startline="59" endline="69">neforce::fnv_hash_integer</references>
+        <references refid="group___math_constants_1gacfd581122c9d7969d69126170e2140bd" compoundref="constants_8hpp" startline="238">neforce::constants::fnv_offset_basis64</references>
+        <references refid="group___math_constants_1gadbb6292bf58712622f60fb2f779454aa" compoundref="constants_8hpp" startline="243">neforce::constants::fnv_prime64</references>
+        <references refid="structneforce_1_1integral__constant_1a5fb6f7e2680d2dcc85a47a2cf067dbad" compoundref="type__traits_8hpp" startline="37">neforce::integral_constant&lt; bool, Value &gt;::value</references>
+        <referencedby refid="group___hash_fast_1gab7bbdae862950c3859245e1ef9082efa" compoundref="fnv_8hpp" startline="59" endline="69">neforce::fnv_hash_integer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga0e6bd4376af69c690f6418cea6d00913" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename CharT</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::fnv_hash_string64</definition>
+        <argsstring>(const CharT *str, const size_t len) noexcept</argsstring>
+        <name>fnv_hash_string64</name>
+        <qualifiedname>neforce::fnv_hash_string64</qualifiedname>
+        <param>
+          <type>const CharT *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>字符串类型的 FNV 64位 哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>CharT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字符串的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" line="79" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" bodystart="79" bodyend="88"/>
+        <references refid="group___hash_fast_1ga0e6bd4376af69c690f6418cea6d00913" compoundref="fnv_8hpp" startline="79" endline="88">neforce::fnv_hash_string64</references>
+        <references refid="group___math_constants_1gacfd581122c9d7969d69126170e2140bd" compoundref="constants_8hpp" startline="238">neforce::constants::fnv_offset_basis64</references>
+        <references refid="group___math_constants_1gadbb6292bf58712622f60fb2f779454aa" compoundref="constants_8hpp" startline="243">neforce::constants::fnv_prime64</references>
+        <references refid="structneforce_1_1integral__constant_1a5fb6f7e2680d2dcc85a47a2cf067dbad" compoundref="type__traits_8hpp" startline="37">neforce::integral_constant&lt; bool, Value &gt;::value</references>
+        <referencedby refid="group___hash_fast_1ga0e6bd4376af69c690f6418cea6d00913" compoundref="fnv_8hpp" startline="79" endline="88">neforce::fnv_hash_string64</referencedby>
+        <referencedby refid="group___reflection_1ga44db0edaa0dbe2c60cb04e815b0a498e" compoundref="reflect_2any_8hpp" startline="61" endline="71">neforce::reflect::type_id_for</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1gadf8aeaf96dd864a1af5d079167050e83" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename CharT</type>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::fnv_hash_string32</definition>
+        <argsstring>(const CharT *str, const size_t len) noexcept</argsstring>
+        <name>fnv_hash_string32</name>
+        <qualifiedname>neforce::fnv_hash_string32</qualifiedname>
+        <param>
+          <type>const CharT *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>const size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>字符串类型的 FNV 32位 哈希 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>CharT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字符串的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" line="98" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/fnv.hpp" bodystart="98" bodyend="107"/>
+        <references refid="group___hash_fast_1gadf8aeaf96dd864a1af5d079167050e83" compoundref="fnv_8hpp" startline="98" endline="107">neforce::fnv_hash_string32</references>
+        <references refid="group___math_constants_1gaec2204ad3dfe4c3b601107b71331acae" compoundref="constants_8hpp" startline="248">neforce::constants::fnv_offset_basis32</references>
+        <references refid="group___math_constants_1gae7794c404d1cb336c61c2f35b9e4260e" compoundref="constants_8hpp" startline="253">neforce::constants::fnv_prime32</references>
+        <references refid="structneforce_1_1integral__constant_1a5fb6f7e2680d2dcc85a47a2cf067dbad" compoundref="type__traits_8hpp" startline="37">neforce::integral_constant&lt; bool, Value &gt;::value</references>
+        <referencedby refid="group___hash_fast_1gadf8aeaf96dd864a1af5d079167050e83" compoundref="fnv_8hpp" startline="98" endline="107">neforce::fnv_hash_string32</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga5e4acc54f98ff804f234bf2051f4f4de" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>murmur_hash</type>
+        <definition>murmur_hash neforce::murmur_hash64</definition>
+        <argsstring>(const void *key, size_t len, uint32_t seed) noexcept</argsstring>
+        <name>murmur_hash64</name>
+        <qualifiedname>neforce::murmur_hash64</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>MurmurHash3_x64_128算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要哈希的数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哈希种子 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>128位哈希结果</para>
+</simplesect>
+MurmurHash是一种非加密哈希算法，具有：<orderedlist>
+<listitem><para>速度快</para>
+</listitem><listitem><para>碰撞率低</para>
+</listitem><listitem><para>可自定义种子</para>
+</listitem></orderedlist>
+</para>
+<para>MurmurHash3 的 64 位版本，产生 128 位哈希值。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="56" column="14" declfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" declline="56" declcolumn="14"/>
+        <references refid="group___hash_fast_1ga5e4acc54f98ff804f234bf2051f4f4de">neforce::murmur_hash64</references>
+        <referencedby refid="group___hash_fast_1ga5e4acc54f98ff804f234bf2051f4f4de">neforce::murmur_hash64</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga59ff6b12908ad9f7638c7714cd9507a3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t neforce::murmur_hash32</definition>
+        <argsstring>(const void *key, size_t len, uint32_t seed) noexcept</argsstring>
+        <name>murmur_hash32</name>
+        <qualifiedname>neforce::murmur_hash32</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>MurmurHash3_x86_32算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要哈希的数据 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哈希种子 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32位哈希结果</para>
+</simplesect>
+MurmurHash3 的 32 位版本，产生 32 位哈希值。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" line="69" column="11" declfile="D:/Workspace/NexusForce/include/NeForce/core/hash/murmur.hpp" declline="69" declcolumn="11"/>
+        <references refid="group___hash_fast_1ga59ff6b12908ad9f7638c7714cd9507a3">neforce::murmur_hash32</references>
+        <referencedby refid="group___hash_fast_1ga59ff6b12908ad9f7638c7714cd9507a3">neforce::murmur_hash32</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga8520304aa6d2212625d2f80bf3c83fc7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::wyhash</definition>
+        <argsstring>(const void *key, size_t len, uint64_t seed) noexcept</argsstring>
+        <name>wyhash</name>
+        <qualifiedname>neforce::wyhash</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>seed</declname>
+        </param>
+        <briefdescription>
+<para>wyhash 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 位哈希值</para>
+</simplesect>
+wyhash（Wang Yi&apos;s hash）是一种现代非加密哈希算法， 在 SMHasher 测试套件中表现优异，适合哈希表等场景。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/wyhash.hpp" line="29" column="11" declfile="D:/Workspace/NexusForce/include/NeForce/core/hash/wyhash.hpp" declline="29" declcolumn="11"/>
+        <references refid="group___hash_fast_1ga8520304aa6d2212625d2f80bf3c83fc7">neforce::wyhash</references>
+        <referencedby refid="group___hash_fast_1ga8520304aa6d2212625d2f80bf3c83fc7">neforce::wyhash</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga654eebd13fac3d583c859c20f79cac1c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t neforce::XXH32</definition>
+        <argsstring>(const void *input, size_t len, uint32_t seed=0) noexcept</argsstring>
+        <name>XXH32</name>
+        <qualifiedname>neforce::XXH32</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>seed</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>XXH32 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子值，默认为 0 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32 位哈希值</para>
+</simplesect>
+xxHash 是一种极速非加密哈希算法，XXH32 是其 32 位版本。 适用于哈希表、数据校验等非安全场景。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" line="34" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" bodystart="34" bodyend="82"/>
+        <references refid="structneforce_1_1endian_1a6f47f08acca23efd32c3d6c454f80b27" compoundref="endian_8hpp" startline="259" endline="262">neforce::endian::read_le32</references>
+        <references refid="group___bit_manipulation_1ga55811835c3923cc960cdbe67444f9746" compoundref="bit_8hpp" startline="340" endline="343">neforce::rotate_l32</references>
+        <references refid="group___hash_fast_1ga654eebd13fac3d583c859c20f79cac1c" compoundref="xxhash_8hpp" startline="34" endline="82">neforce::XXH32</references>
+        <referencedby refid="classneforce_1_1basic__string_1a12e922432c8b15c3a9702d93df44467e" compoundref="basic__string_8hpp" startline="2825" endline="2832">neforce::basic_string&lt; char &gt;::to_hash</referencedby>
+        <referencedby refid="classneforce_1_1basic__string__view_1a33a70f2c9b7c44979ed383551a0e7b4d" compoundref="basic__string__view_8hpp" startline="1131" endline="1138">neforce::basic_string_view&lt; typename Traits::char_type, Traits &gt;::to_hash</referencedby>
+        <referencedby refid="group___hash_fast_1ga654eebd13fac3d583c859c20f79cac1c" compoundref="xxhash_8hpp" startline="34" endline="82">neforce::XXH32</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1ga78fcbfa4542424810750fc62137a3579" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::XXH64</definition>
+        <argsstring>(const void *input, size_t len, uint64_t seed=0) noexcept</argsstring>
+        <name>XXH64</name>
+        <qualifiedname>neforce::XXH64</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint64_t</type>
+          <declname>seed</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>XXH64 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子值，默认为 0 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 位哈希值</para>
+</simplesect>
+xxHash 的 64 位版本，适合中等到大型数据的哈希。 在 64 位平台上速度极快。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" line="96" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" bodystart="96" bodyend="161"/>
+        <references refid="structneforce_1_1endian_1a6f47f08acca23efd32c3d6c454f80b27" compoundref="endian_8hpp" startline="259" endline="262">neforce::endian::read_le32</references>
+        <references refid="structneforce_1_1endian_1ad1a2570c272b9276d906f5a349dc4638" compoundref="endian_8hpp" startline="269" endline="274">neforce::endian::read_le64</references>
+        <references refid="group___bit_manipulation_1ga801b9709bdb7fe95fb94af00cd12e01e" compoundref="bit_8hpp" startline="359" endline="362">neforce::rotate_l64</references>
+        <references refid="group___hash_fast_1ga78fcbfa4542424810750fc62137a3579" compoundref="xxhash_8hpp" startline="96" endline="161">neforce::XXH64</references>
+        <referencedby refid="classneforce_1_1basic__string_1a12e922432c8b15c3a9702d93df44467e" compoundref="basic__string_8hpp" startline="2825" endline="2832">neforce::basic_string&lt; char &gt;::to_hash</referencedby>
+        <referencedby refid="classneforce_1_1basic__string__view_1a33a70f2c9b7c44979ed383551a0e7b4d" compoundref="basic__string__view_8hpp" startline="1131" endline="1138">neforce::basic_string_view&lt; typename Traits::char_type, Traits &gt;::to_hash</referencedby>
+        <referencedby refid="group___hash_fast_1ga78fcbfa4542424810750fc62137a3579" compoundref="xxhash_8hpp" startline="96" endline="161">neforce::XXH64</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_fast_1gadea5654d5b5c346a1c3169534a62941f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t neforce::XXH3_64</definition>
+        <argsstring>(const void *data, size_t len) noexcept</argsstring>
+        <name>XXH3_64</name>
+        <qualifiedname>neforce::XXH3_64</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>XXH3_64bits 哈希算法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>64 位哈希值</para>
+</simplesect>
+XXH3 是 xxHash 系列的最新版本，在 64 位平台上速度极快，适合大数据量哈希。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" line="177" column="11" declfile="D:/Workspace/NexusForce/include/NeForce/core/hash/xxhash.hpp" declline="177" declcolumn="11"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hash_fast_1gadea5654d5b5c346a1c3169534a62941f">neforce::XXH3_64</references>
+        <referencedby refid="group___hash_fast_1gadea5654d5b5c346a1c3169534a62941f">neforce::XXH3_64</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>面向哈希表、布隆过滤器与数据校验的快速非加密哈希算法。 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

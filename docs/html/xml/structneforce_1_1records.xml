@@ -1,0 +1,286 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1records" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::records</compoundname>
+    <includes refid="dns__message_8hpp" local="no">dns_message.hpp</includes>
+    <innerclass refid="structneforce_1_1records_1_1hinfo" prot="public">neforce::records::hinfo</innerclass>
+    <innerclass refid="structneforce_1_1records_1_1sshfp" prot="public">neforce::records::sshfp</innerclass>
+    <innerclass refid="structneforce_1_1records_1_1uri" prot="public">neforce::records::uri</innerclass>
+    <innerclass refid="structneforce_1_1records_1_1nsec3" prot="public">neforce::records::nsec3</innerclass>
+    <innerclass refid="structneforce_1_1records_1_1nsec3param" prot="public">neforce::records::nsec3param</innerclass>
+    <innerclass refid="structneforce_1_1records_1_1sig" prot="public">neforce::records::sig</innerclass>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1records_1afc19322b96f88b4901018d41b18de9b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::records::~records</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~records</name>
+        <qualifiedname>neforce::records::~records</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="433" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structneforce_1_1records_1afeb9377f9f64c704b9ee567171ef3edf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1hinfo" kindref="compound">hinfo</ref></type>
+        <definition>static hinfo neforce::records::parse_hinfo</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_hinfo</name>
+        <qualifiedname>neforce::records::parse_hinfo</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 HINFO 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>HINFO 内容 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RDATA 不是两个合法字符字符串时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="450" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1records_1ac65efcc86434c235a8db38eca9e2c10e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1sshfp" kindref="compound">sshfp</ref></type>
+        <definition>static sshfp neforce::records::parse_sshfp</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_sshfp</name>
+        <qualifiedname>neforce::records::parse_sshfp</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 SSHFP 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>SSHFP 内容 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RDATA 长度不足时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="468" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1records_1a2a14677f0e678f0680cb4f5e3ace5be9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1uri" kindref="compound">uri</ref></type>
+        <definition>static uri neforce::records::parse_uri</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_uri</name>
+        <qualifiedname>neforce::records::parse_uri</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 URI 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>URI 内容 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RDATA 长度不足时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="486" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1records_1a9d9c98de58a99fa76ceb767dac957082" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1nsec3" kindref="compound">nsec3</ref></type>
+        <definition>static nsec3 neforce::records::parse_nsec3</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_nsec3</name>
+        <qualifiedname>neforce::records::parse_nsec3</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 NSEC3 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>NSEC3 内容 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>盐值、下一哈希或长度字段越界时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="507" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1records_1ad90697f3d54df433c6db86911a654a39" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1nsec3param" kindref="compound">nsec3param</ref></type>
+        <definition>static nsec3param neforce::records::parse_nsec3param</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_nsec3param</name>
+        <qualifiedname>neforce::records::parse_nsec3param</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 NSEC3PARAM 记录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>NSEC3PARAM 内容 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>长度字段越界或存在多余字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="526" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1records_1a19ec04ff7e09a4abc171d1e6ef9e5d21" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1records_1_1sig" kindref="compound">sig</ref></type>
+        <definition>static sig neforce::records::parse_sig</definition>
+        <argsstring>(const dns_record &amp;record)</argsstring>
+        <name>parse_sig</name>
+        <qualifiedname>neforce::records::parse_sig</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1dns__record" kindref="compound">dns_record</ref> &amp;</type>
+          <declname>record</declname>
+        </param>
+        <briefdescription>
+<para>解析 SIG 或 RRSIG 记录的基本字段 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>record</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>记录对象，类型应为 <ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a33b6c34a8625daba60c02bcc869ca028" kindref="member">dns_record::SIG</ref> 或 <ref refid="structneforce_1_1dns__record_1a03c1de9f39f60c8ee0e065f5d10fd435a4ab156fb32e6a52cc2356e5cf87c0ad6" kindref="member">dns_record::RRSIG</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>签名基本字段 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="classneforce_1_1dns__exception" kindref="compound">dns_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>RDATA 过短、签名者名称非法或截断时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="550" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>常见资源记录 RDATA 的强类型解析 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" line="432" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_message.hpp" bodystart="432" bodyend="551"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1records_1afeb9377f9f64c704b9ee567171ef3edf" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_hinfo</name></member>
+      <member refid="structneforce_1_1records_1a9d9c98de58a99fa76ceb767dac957082" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_nsec3</name></member>
+      <member refid="structneforce_1_1records_1ad90697f3d54df433c6db86911a654a39" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_nsec3param</name></member>
+      <member refid="structneforce_1_1records_1a19ec04ff7e09a4abc171d1e6ef9e5d21" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_sig</name></member>
+      <member refid="structneforce_1_1records_1ac65efcc86434c235a8db38eca9e2c10e" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_sshfp</name></member>
+      <member refid="structneforce_1_1records_1a2a14677f0e678f0680cb4f5e3ace5be9" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>parse_uri</name></member>
+      <member refid="structneforce_1_1records_1afc19322b96f88b4901018d41b18de9b6" prot="public" virt="non-virtual"><scope>neforce::records</scope><name>~records</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

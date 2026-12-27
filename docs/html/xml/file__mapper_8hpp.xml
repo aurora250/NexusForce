@@ -1,51 +1,39 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="file__mapper_8hpp" kind="file" language="C++">
     <compoundname>file_mapper.hpp</compoundname>
-    <includes refid="mutex_8hpp" local="yes">NeForce/core/async/mutex.hpp</includes>
     <includes refid="file__constants_8hpp" local="yes">NeForce/core/file/file_constants.hpp</includes>
+    <includes refid="mutex_8hpp" local="yes">NeForce/core/sync/mutex.hpp</includes>
     <includedby refid="file_8hpp" local="yes">file.hpp</includedby>
     <incdepgraph>
+      <node id="4">
+        <label>NeForce/core/config/c++config.hpp</label>
+        <link refid="c_09_09config_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>NeForce/core/config/version.hpp</label>
+        <link refid="version_8hpp_source"/>
+      </node>
+      <node id="3">
+        <label>NeForce/core/config/windef.hpp</label>
+        <link refid="windef_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
       <node id="2">
-        <label>NeForce/core/async/mutex.hpp</label>
-        <link refid="mutex_8hpp"/>
+        <label>NeForce/core/file/file_constants.hpp</label>
+        <link refid="file__constants_8hpp"/>
         <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>NeForce/core/config/c++config.hpp</label>
-        <link refid="c_09_09config_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>NeForce/core/config/version.hpp</label>
-        <link refid="version_8hpp_source"/>
-      </node>
-      <node id="8">
-        <label>NeForce/core/config/windef.hpp</label>
-        <link refid="windef_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="11">
-        <label>NeForce/core/file/file_constants.hpp</label>
-        <link refid="file__constants_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -53,37 +41,41 @@
         <link refid="file__mapper_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
       </node>
-      <node id="3">
+      <node id="10">
+        <label>NeForce/core/sync/mutex.hpp</label>
+        <link refid="mutex_8hpp"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
         <label>NeForce/core/typeinfo/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>NeForce/core/typeinfo/types.hpp</label>
+        <link refid="typeinfo_2types_8hpp"/>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="4">
-        <label>NeForce/core/typeinfo/types.hpp</label>
-        <link refid="typeinfo_2types_8hpp"/>
-        <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="13">
+      <node id="9">
         <label>WinBase.h</label>
       </node>
-      <node id="6">
+      <node id="5">
         <label>cassert</label>
       </node>
-      <node id="14">
-        <label>fcntl.h</label>
-      </node>
-      <node id="10">
-        <label>pthread.h</label>
-      </node>
-      <node id="9">
+      <node id="12">
         <label>synchapi.h</label>
       </node>
-      <node id="12">
+      <node id="8">
         <label>windef.h</label>
       </node>
     </incdepgraph>
@@ -93,7 +85,7 @@
         <link refid="file_8hpp"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -102,17 +94,23 @@
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="4">
+      <node id="3">
+        <label>rotating_file.hpp</label>
+        <link refid="rotating__file_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
         <label>temp_file.hpp</label>
         <link refid="temp__file_8hpp"/>
       </node>
-      <node id="3">
+      <node id="4">
         <label>file_sink.hpp</label>
         <link refid="file__sink_8hpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="classneforce_1_1file__mapper" prot="public">neforce::file_mapper</innerclass>
-    <innerclass refid="structneforce_1_1file__mapper_1_1map__info" prot="public">neforce::file_mapper::map_info</innerclass>
+    <innerclass refid="structneforce_1_1file__mapper_1_1snapshot" prot="public">neforce::file_mapper::snapshot</innerclass>
     <innernamespace refid="namespaceneforce">neforce</innernamespace>
     <briefdescription>
 <para>内存映射文件管理 </para>
@@ -125,80 +123,79 @@
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NEFORCE_CORE_FILE_FILE_MAPPER_HPP__</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="mutex_8hpp" kindref="compound">NeForce/core/async/mutex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="file__constants_8hpp" kindref="compound">NeForce/core/file/file_constants.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="file__constants_8hpp" kindref="compound">NeForce/core/file/file_constants.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="mutex_8hpp" kindref="compound">NeForce/core/sync/mutex.hpp</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="14"><highlight class="normal">NEFORCE_BEGIN_NAMESPACE__</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45" refid="classneforce_1_1file__mapper" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref><sp/>{</highlight></codeline>
+<codeline lineno="45" refid="classneforce_1_1file__mapper" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">NEFORCE_API<sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref><sp/>{</highlight></codeline>
 <codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_PLATFORM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="48" refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>=<sp/>::DWORD;<sp/></highlight></codeline>
-<codeline lineno="49"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>=<sp/><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>;<sp/></highlight></codeline>
-<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="52"><highlight class="normal"></highlight></codeline>
-<codeline lineno="53" refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref>;<sp/></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61" refid="structneforce_1_1file__mapper_1_1map__info" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1file__mapper_1_1map__info" kindref="compound">map_info</ref><sp/>{</highlight></codeline>
-<codeline lineno="62" refid="structneforce_1_1file__mapper_1_1map__info_1a3604fdc65b54b8dddef1dfb239dd74a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structneforce_1_1file__mapper_1_1map__info_1a3604fdc65b54b8dddef1dfb239dd74a3" kindref="member">address</ref><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="63" refid="structneforce_1_1file__mapper_1_1map__info_1ad7191bbbc7727a1cf38a15a4789955df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1map__info_1ad7191bbbc7727a1cf38a15a4789955df" kindref="member">size</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="64" refid="structneforce_1_1file__mapper_1_1map__info_1a91ddd840e52223a48b2ebca655388e50" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1map__info_1a91ddd840e52223a48b2ebca655388e50" kindref="member">offset</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="65" refid="structneforce_1_1file__mapper_1_1map__info_1a35d3e3ec3414aad4e2ddaf3d17246927" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1map__info_1a35d3e3ec3414aad4e2ddaf3d17246927" kindref="member">access</ref><sp/>=<sp/><ref refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" kindref="member">file_access::READ</ref>;<sp/></highlight></codeline>
-<codeline lineno="66" refid="structneforce_1_1file__mapper_1_1map__info_1a7bc4f3e769b733fb62fe9de7302530e1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1file__mapper_1_1map__info_1a7bc4f3e769b733fb62fe9de7302530e1" kindref="member">is_mapped</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="69"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>file_handle_;</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ptr_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>size_<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>offset_<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref><sp/>access_<sp/>=<sp/><ref refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" kindref="member">file_access::READ</ref>;</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref><sp/>mutex_;</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="77"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>NEFORCE_PLATFORM_WINDOWS</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>mapping_handle_<sp/>=<sp/>INVALID_HANDLE_VALUE;<sp/></highlight></codeline>
-<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="80"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="89" refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>(<ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>file_handle);</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="96" refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104" kindref="member">~file_mapper</ref>();</highlight></codeline>
-<codeline lineno="97"><highlight class="normal"></highlight></codeline>
-<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="100"><highlight class="normal"></highlight></codeline>
-<codeline lineno="105" refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" kindref="member">file_mapper</ref>(<ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="106"><highlight class="normal"></highlight></codeline>
-<codeline lineno="112" refid="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;<sp/><ref refid="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911" kindref="member">operator=</ref>(<ref refid="classneforce_1_1file__mapper_1a03ae3986546ade3ce21c9ab5f6488f64" kindref="member">file_mapper</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="113"><highlight class="normal"></highlight></codeline>
-<codeline lineno="129" refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1aca470eec36db5c36b4ba0a183fd5fabd" kindref="member">map</ref>(<ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" kindref="member">offset</ref><sp/>=<sp/>0,<sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" kindref="member">size</ref><sp/>=<sp/>0,<sp/><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref><sp/><ref refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" kindref="member">access</ref><sp/>=<sp/><ref refid="group___file_1ggaf69b29599e7335c104e563f1e2c7057fa3466fab4975481651940ed328aa990e4" kindref="member">file_access::READ</ref>,</highlight></codeline>
-<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga99194a9bdc017af4c8530be2975b4693" kindref="member">file_map_hint</ref><sp/>hint<sp/>=<sp/><ref refid="group___file_1gga99194a9bdc017af4c8530be2975b4693a39403cd282d944abcd4f14996cb71bcb" kindref="member">file_map_hint::SEQUENTIAL</ref>);</highlight></codeline>
-<codeline lineno="131"><highlight class="normal"></highlight></codeline>
-<codeline lineno="137" refid="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" kindref="member">unmap</ref>()<sp/>noexcept;</highlight></codeline>
-<codeline lineno="138"><highlight class="normal"></highlight></codeline>
-<codeline lineno="148" refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" kindref="member">remap</ref>(<ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>new_offset,<sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/>new_size);</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"></highlight></codeline>
-<codeline lineno="158" refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd" kindref="member">flush</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___async_1ga3b100cc284ba1351140d99912b389764" kindref="member">async</ref><sp/>=<sp/>false)<sp/>noexcept;</highlight></codeline>
-<codeline lineno="159"><highlight class="normal"></highlight></codeline>
-<codeline lineno="171" refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f" kindref="member">lock_pages</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>lock_in_memory)<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"></highlight></codeline>
-<codeline lineno="176" refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" kindref="member">data</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr_;<sp/>}</highlight></codeline>
-<codeline lineno="177"><highlight class="normal"></highlight></codeline>
-<codeline lineno="181" refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>size_;<sp/>}</highlight></codeline>
-<codeline lineno="182"><highlight class="normal"></highlight></codeline>
-<codeline lineno="186" refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1file__mapper_1a0be1f02324599c25be068742c80fd7c0" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" kindref="member">offset</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>offset_;<sp/>}</highlight></codeline>
-<codeline lineno="187"><highlight class="normal"></highlight></codeline>
-<codeline lineno="191" refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___file_1gaf69b29599e7335c104e563f1e2c7057f" kindref="member">file_access</ref><sp/><ref refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" kindref="member">access</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>access_;<sp/>}</highlight></codeline>
-<codeline lineno="192"><highlight class="normal"></highlight></codeline>
-<codeline lineno="196" refid="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" kindref="member">is_mapped</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr_<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
-<codeline lineno="197"><highlight class="normal"></highlight></codeline>
-<codeline lineno="201" refid="classneforce_1_1file__mapper_1ab8c474de3376c5aa22f9113af746b188" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1file__mapper_1_1map__info" kindref="compound">map_info</ref><sp/><ref refid="classneforce_1_1file__mapper_1ab8c474de3376c5aa22f9113af746b188" kindref="member">info</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
-<codeline lineno="202"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="203"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>File</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="205"><highlight class="normal"></highlight></codeline>
-<codeline lineno="206"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
-<codeline lineno="207"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_FILE_FILE_MAPPER_HPP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/>=<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>long;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="48" refid="classneforce_1_1file__mapper_1a277537f2fea816a4524037845757643d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1a277537f2fea816a4524037845757643d" kindref="member">difference_type</ref><sp/>=<sp/><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="49" refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref>;<sp/></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="structneforce_1_1file__mapper_1_1snapshot" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structneforce_1_1file__mapper_1_1snapshot" kindref="compound">snapshot</ref><sp/>{</highlight></codeline>
+<codeline lineno="56" refid="structneforce_1_1file__mapper_1_1snapshot_1ace1fecfe51c7986c0bf837349cd8b71a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot_1ace1fecfe51c7986c0bf837349cd8b71a" kindref="member">address</ref><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="57" refid="structneforce_1_1file__mapper_1_1snapshot_1a70a2464328c349e0dcef27789250351b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot_1a70a2464328c349e0dcef27789250351b" kindref="member">size</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="58" refid="structneforce_1_1file__mapper_1_1snapshot_1a25313c6ec789add9986a047d7c21825b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot_1a25313c6ec789add9986a047d7c21825b" kindref="member">offset</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="59" refid="structneforce_1_1file__mapper_1_1snapshot_1a6189cf0307d1bccc7a20c46d2fe37478" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref><sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot_1a6189cf0307d1bccc7a20c46d2fe37478" kindref="member">access</ref><sp/>=<sp/><ref refid="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" kindref="member">file_access::read</ref>;<sp/></highlight></codeline>
+<codeline lineno="60" refid="structneforce_1_1file__mapper_1_1snapshot_1a5fea7108ca3867c3565eff929b8c9f32" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot_1a5fea7108ca3867c3565eff929b8c9f32" kindref="member">is_mapped</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67" refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" kindref="member">hint</ref><sp/>{</highlight></codeline>
+<codeline lineno="68" refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434afea087517c26fadd409bd4b9dc642555" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___random_generators_1ga8023589606de5276d38a7c03cb1f2020" kindref="member">normal</ref><sp/>=<sp/>0,<sp/></highlight></codeline>
+<codeline lineno="69" refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sequential,<sp/></highlight></codeline>
+<codeline lineno="70" refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a7ddf32e17a6ac5ce04a8ecbf782ca509" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>random<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref><sp/>file_handle_;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>ptr_<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>size_type<sp/>size_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>size_type<sp/>offset_<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref><sp/>access_<sp/>=<sp/><ref refid="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" kindref="member">file_access::read</ref>;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref><sp/>mutex_;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1gaae6b483f5dbd1f5318336f6349ff6a6a" kindref="member">native_handle_type</ref><sp/>mapping_handle_;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="90" refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>(<ref refid="classneforce_1_1file__mapper_1ad0cc72b48e4f83d991d4e93df7b3725b" kindref="member">native_handle_type</ref><sp/>file_handle)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97" refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1ae773c76c0a97fa0fcb4c2b3b8eff5104" kindref="member">~file_mapper</ref>();</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;<sp/>operator=(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106" refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a58de08db8828d70258bef898e5b25826" kindref="member">file_mapper</ref>(<ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113" refid="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;<sp/><ref refid="classneforce_1_1file__mapper_1afc6b9e0c3d5397116650c79f3f741911" kindref="member">operator=</ref>(<ref refid="classneforce_1_1file__mapper_1a4644dee594ab15e14d490ec6e22fe6ac" kindref="member">file_mapper</ref>&amp;&amp;<sp/>other)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130" refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a0865d4f81354e1510cf400166ac32c2a" kindref="member">map</ref>(<ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" kindref="member">offset</ref><sp/>=<sp/>0,<sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" kindref="member">size</ref><sp/>=<sp/>0,<sp/><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref><sp/><ref refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" kindref="member">access</ref><sp/>=<sp/><ref refid="group___file_1gga4f9516d10d4618b3ceab734ced941b93aecae13117d6f0584c25a9da6c8f8415e" kindref="member">file_access::read</ref>,</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" kindref="member">file_mapper::hint</ref><sp/><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434" kindref="member">hint</ref><sp/>=<sp/><ref refid="classneforce_1_1file__mapper_1a0723335d3b8736940f4ebbc1c35db434a6ec7489017b25b5fff20d353b6d2162e" kindref="member">file_mapper::hint::sequential</ref>);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1aa05938b8db00bcc2ff84f33bcd70f65b" kindref="member">unmap</ref>()<sp/>noexcept;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1accb15b1990c3c4d7c8b21a7d16a21c68" kindref="member">remap</ref>(<ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/>new_offset,<sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/>new_size);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159" refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1aec636fb0486d7b064e3740a799c6c2dd" kindref="member">flush</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="group___async_1ga3b100cc284ba1351140d99912b389764" kindref="member">async</ref><sp/>=<sp/>false)<sp/>noexcept;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172" refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a3f64abc9527fc4f64281cacf4dc0eb2f" kindref="member">lock_pages</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>lock_in_memory)<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177" refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="classneforce_1_1file__mapper_1a5c6de48829293f032de17f2bd0a7edb3" kindref="member">data</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr_;<sp/>}</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182" refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1adf4a65d81b7410d341656a23a7e893d6" kindref="member">size</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>size_;<sp/>}</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187" refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="classneforce_1_1file__mapper_1ad98daba65ac5774a35e0ddcbccc75646" kindref="member">size_type</ref><sp/><ref refid="classneforce_1_1file__mapper_1a5d302a5461c5776f3f5174692f16d6a0" kindref="member">offset</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>offset_;<sp/>}</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192" refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="group___file_1ga4f9516d10d4618b3ceab734ced941b93" kindref="member">file_access</ref><sp/><ref refid="classneforce_1_1file__mapper_1a49e83861dd83df4881398a46f075c4e2" kindref="member">access</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>access_;<sp/>}</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197" refid="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1file__mapper_1a9ce718714ec729afc612e75b1b04fa89" kindref="member">is_mapped</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr_<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202" refid="classneforce_1_1file__mapper_1a126e867af7bfdc81d726d8ef413e2050" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/><ref refid="structneforce_1_1file__mapper_1_1snapshot" kindref="compound">snapshot</ref><sp/><ref refid="classneforce_1_1file__mapper_1a126e867af7bfdc81d726d8ef413e2050" kindref="member">get_snapshot</ref>()<sp/>const<sp/>noexcept;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>File</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal">NEFORCE_END_NAMESPACE__</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>NEFORCE_CORE_FILE_FILE_MAPPER_HPP__</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="D:/Workspace/NexusForce/include/NeForce/core/file/file_mapper.hpp"/>
   </compounddef>

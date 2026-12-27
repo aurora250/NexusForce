@@ -1191,7 +1191,7 @@ TEST_F(ShareMemoryTest, Open_OpenOrCreate_ReadOnlyEmptyObject_FailsAndRemovesObj
 
 TEST_F(ShareMemoryTest, Open_OpenOrCreate_InvalidLongName_ThrowsException) {
     string long_name = "/";
-    for (int index = 0; index < 300; ++index) {
+    for (int index = 0; index < 2000; ++index) {
         long_name.push_back('a');
     }
     share_memory shm;

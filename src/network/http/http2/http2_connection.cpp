@@ -205,7 +205,7 @@ void http2_connection::on_writable(native_socket_type /*fd*/, epoll_event /*even
 void http2_connection::process_input(const byte_t* data, size_t len) {
     constexpr size_t MAX_READ_BUFFER_SIZE = 65536; // 64 KB
 
-    lock<recursive_mutex> lk(stream_mutex_);
+    unique_lock<recursive_mutex> lk(stream_mutex_, lock_quiet);
     if (closed_ || data == nullptr || len == 0) {
         return;
     }
@@ -245,6 +245,18 @@ void http2_connection::process_input(const byte_t* data, size_t len) {
     }
     if (closed_) {
         return;
+    }
+    if (preface_received_ && initial_settings_received_ && client_preface_handler_) {
+        auto handler = move(client_preface_handler_);
+        // Run application preface work outside the connection lock: the h2c upgrade handler sends the
+        // first response and may join the plaintext writer thread; holding stream_mutex_ here stalls
+        // or deadlocks with concurrent frame processing and connection teardown.
+        lk.unlock_quiet();
+        handler();
+        lk.lock_quiet();
+        if (closed_) {
+            return;
+        }
     }
     flush_writes();
     maybe_close_after_goaway();
@@ -1565,7 +1577,7 @@ void http2_connection::start_graceful_shutdown(const milliseconds timeout) {
     flush_writes();
     maybe_close_after_goaway();
     if (!closed_) {
-        drain_timer_ = ctx_->schedule_timer(static_cast<uint64_t>(timeout.count()), [weak_self] {
+        drain_timer_ = ctx_->schedule_timer(timeout, [weak_self] {
             if (const auto self = weak_self.lock()) {
                 lock<recursive_mutex> guard(self->stream_mutex_);
                 self->drain_timer_.reset();
@@ -1911,6 +1923,11 @@ void http2_connection::unregister_io() {
         io_registered_ = false;
         ctx_->remove_fd(socket_->native_handle());
     }
+}
+
+void http2_connection::set_client_preface_handler(function<void()> handler) {
+    lock<recursive_mutex> lk(stream_mutex_);
+    client_preface_handler_ = move(handler);
 }
 
 void http2_connection::close_connection(http2_error error) {

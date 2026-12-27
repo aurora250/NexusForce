@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['🔤_20字符串处理_20string_0',['🔤 字符串处理 (String)',['../index.html#autotoc_md25',1,'']]],
-  ['🔤_20字符编码与国际化_1',['🔤 字符编码与国际化',['../index.html#autotoc_md12',1,'']]]
+  ['📐_20数据结构与算法_0',['📐 数据结构与算法',['../index.html#autotoc_md15',1,'']]],
+  ['📐_20算法库_20algorithm_1',['📐 算法库 (Algorithm)',['../index.html#autotoc_md42',1,'']]]
 ];

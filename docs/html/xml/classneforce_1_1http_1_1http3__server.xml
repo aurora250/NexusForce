@@ -1,0 +1,559 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http3__server" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http3_server</compoundname>
+    <includes refid="http3__server_8hpp" local="no">http3_server.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1http_1_1http3__server_1ae6264ad5da940472e6e378649ebdb1df" prot="public" static="no">
+        <type>function&lt; void(const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;)&gt;</type>
+        <definition>using neforce::http::http3_server::error_handler = function&lt;void(const string&amp;)&gt;</definition>
+        <argsstring></argsstring>
+        <name>error_handler</name>
+        <qualifiedname>neforce::http::http3_server::error_handler</qualifiedname>
+        <briefdescription>
+<para>错误回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="46" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1http_1_1http3__server_1ae6814c89fb061338b10f248393468435" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class http_server</definition>
+        <argsstring></argsstring>
+        <name>http_server</name>
+        <qualifiedname>neforce::http::http3_server::http_server</qualifiedname>
+        <param>
+          <type>http_server</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="43" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a3e6919534dc51222e28b93138aad30d1" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http3__transport" kindref="compound">http3_transport</ref> &amp;</type>
+        <definition>http3_transport&amp; neforce::http::http3_server::transport_</definition>
+        <argsstring></argsstring>
+        <name>transport_</name>
+        <qualifiedname>neforce::http::http3_server::transport_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="49" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1af066272384a7513422bcce9a0357e748" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref> &amp;</type>
+        <definition>http_router&amp; neforce::http::http3_server::router_</definition>
+        <argsstring></argsstring>
+        <name>router_</name>
+        <qualifiedname>neforce::http::http3_server::router_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="50" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a9a11b847ffbc9ca603b17d7da79b67d2" prot="private" static="no" mutable="no">
+        <type>http_server *</type>
+        <definition>http_server* neforce::http::http3_server::application_</definition>
+        <argsstring></argsstring>
+        <name>application_</name>
+        <qualifiedname>neforce::http::http3_server::application_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="51" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a1b24e94b7c231a7bda1097706072e817" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http3__session" kindref="compound">http3_session</ref></type>
+        <definition>http3_session neforce::http::http3_server::session_</definition>
+        <argsstring></argsstring>
+        <name>session_</name>
+        <qualifiedname>neforce::http::http3_server::session_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="52" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a456658af503ea1fa6a8d56e6db158ee6" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; response_queue &gt;</type>
+        <definition>unique_ptr&lt;response_queue&gt; neforce::http::http3_server::responses_</definition>
+        <argsstring></argsstring>
+        <name>responses_</name>
+        <qualifiedname>neforce::http::http3_server::responses_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="54" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a9a43c2db4f8e7843111cbcbf6b9b6506" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1http_1_1http3__server_1ae6264ad5da940472e6e378649ebdb1df" kindref="member">error_handler</ref></type>
+        <definition>error_handler neforce::http::http3_server::error_handler_</definition>
+        <argsstring></argsstring>
+        <name>error_handler_</name>
+        <qualifiedname>neforce::http::http3_server::error_handler_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="55" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http3__server_1a783287a1253a7a3ac206bf965dc08f6c" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::http::http3_server::control_stream_</definition>
+        <argsstring></argsstring>
+        <name>control_stream_</name>
+        <qualifiedname>neforce::http::http3_server::control_stream_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="56" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a19d3b1283158f7e92f7fd0dd21672207" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::handle_stream</definition>
+        <argsstring>(uint64_t stream_id, bool unidirectional, const byte_t *data, size_t len, bool fin)</argsstring>
+        <name>handle_stream</name>
+        <qualifiedname>neforce::http::http3_server::handle_stream</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>unidirectional</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>fin</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="58" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a6dccef100df43c4abca582ae80f6f07b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::handle_request</definition>
+        <argsstring>(uint64_t stream_id, const http3_request_head &amp;head, string_view body, const atomic&lt; bool &gt; &amp;cancelled)</argsstring>
+        <name>handle_request</name>
+        <qualifiedname>neforce::http::http3_server::handle_request</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>stream_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http3__request__head" kindref="compound">http3_request_head</ref> &amp;</type>
+          <declname>head</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>body</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt; &amp;</type>
+          <declname>cancelled</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a9de021fae6e5145f6e51a4af800d258e" prot="private" static="no" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::report_error</definition>
+        <argsstring>(const string &amp;message) const noexcept</argsstring>
+        <name>report_error</name>
+        <qualifiedname>neforce::http::http3_server::report_error</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="61" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a07bb7f2307d9b9aef4c4b90723bdf745" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http3_server::http3_server</definition>
+        <argsstring>(http3_transport &amp;transport, http_router &amp;router)</argsstring>
+        <name>http3_server</name>
+        <qualifiedname>neforce::http::http3_server::http3_server</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http3__transport" kindref="compound">http3_transport</ref> &amp;</type>
+          <declname>transport</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref> &amp;</type>
+          <declname>router</declname>
+        </param>
+        <briefdescription>
+<para>构造服务端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transport</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>QUIC 传输 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>router</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>路由 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="69" column="5"/>
+        <referencedby refid="classneforce_1_1http_1_1http3__server_1a184fdfec185c8a9f466858cf57223b7d">~http3_server</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1ab7dfd4e3f4dcdc47b1b41d421de7cbf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http3_server::http3_server</definition>
+        <argsstring>(http3_transport &amp;transport, http_router &amp;router, const http3_server_options &amp;options)</argsstring>
+        <name>http3_server</name>
+        <qualifiedname>neforce::http::http3_server::http3_server</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http3__transport" kindref="compound">http3_transport</ref> &amp;</type>
+          <declname>transport</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__router" kindref="compound">http_router</ref> &amp;</type>
+          <declname>router</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http3__server__options" kindref="compound">http3_server_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>使用指定的响应调度配置构造服务端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>transport</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>QUIC 传输 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>router</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>路由 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应调度配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任一限制为零时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="78" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a184fdfec185c8a9f466858cf57223b7d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http3_server::~http3_server</definition>
+        <argsstring>()</argsstring>
+        <name>~http3_server</name>
+        <qualifiedname>neforce::http::http3_server::~http3_server</qualifiedname>
+        <briefdescription>
+<para>停止接收并等待当前回调退出 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="83" column="5"/>
+        <references refid="classneforce_1_1http_1_1http3__server_1a07bb7f2307d9b9aef4c4b90723bdf745">http3_server</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1adcd50bcf90d98f7c2f4836a4136192c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http3_server::http3_server</definition>
+        <argsstring>(const http3_server &amp;)=delete</argsstring>
+        <name>http3_server</name>
+        <qualifiedname>neforce::http::http3_server::http3_server</qualifiedname>
+        <param>
+          <type>const http3_server &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="85" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a10eaa3dc1f661089c549aaee9312038e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http3__server_1a07bb7f2307d9b9aef4c4b90723bdf745" kindref="member">http3_server</ref> &amp;</type>
+        <definition>http3_server &amp; neforce::http::http3_server::operator=</definition>
+        <argsstring>(const http3_server &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http3_server::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1http3__server_1a07bb7f2307d9b9aef4c4b90723bdf745" kindref="member">http3_server</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="86" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1ae34cf0735ebd1d221a853887c032cca1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::start</definition>
+        <argsstring>()</argsstring>
+        <name>start</name>
+        <qualifiedname>neforce::http::http3_server::start</qualifiedname>
+        <briefdescription>
+<para>启动服务端控制流并注册接收回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="91" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a2aa0894c713962ffbba6eee1161394aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_server::start_graceful_shutdown</definition>
+        <argsstring>()</argsstring>
+        <name>start_graceful_shutdown</name>
+        <qualifiedname>neforce::http::http3_server::start_graceful_shutdown</qualifiedname>
+        <briefdescription>
+<para>发送 GOAWAY 并停止接纳新请求，保留已接纳的请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>GOAWAY 已被传输接管时返回 true，失败时可重试 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="97" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1ad505efe9966e08966b55a1f5dd232683" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_server::drain</definition>
+        <argsstring>(milliseconds timeout)</argsstring>
+        <name>drain</name>
+        <qualifiedname>neforce::http::http3_server::drain</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>等待已接纳的响应任务退出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最长等待时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已停止接纳且任务全部退出时返回 true；不保证 QUIC 已确认写入 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="104" column="10"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a39b7068985e222db7a0623684ca8fbba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::stop</definition>
+        <argsstring>()</argsstring>
+        <name>stop</name>
+        <qualifiedname>neforce::http::http3_server::stop</qualifiedname>
+        <briefdescription>
+<para>停止接收新流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>等待工作线程退出，不得从本服务端的路由、正文生成器或错误回调调用。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="111" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1aa5a1a212f395d29a65d591dd71257636" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http3_server::set_error_handler</definition>
+        <argsstring>(error_handler handler)</argsstring>
+        <name>set_error_handler</name>
+        <qualifiedname>neforce::http::http3_server::set_error_handler</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http3__server_1ae6264ad5da940472e6e378649ebdb1df" kindref="member">error_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>设置错误回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>错误处理 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="117" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1a2edaf69ed98ea0295096aaefd5969217" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::http3_server::started</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>started</name>
+        <qualifiedname>neforce::http::http3_server::started</qualifiedname>
+        <briefdescription>
+<para>查询是否已启动 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="122" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http3__server_1aec0c208641eabc5590a5ee6d758f638c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::http::http3_server::control_stream</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>control_stream</name>
+        <qualifiedname>neforce::http::http3_server::control_stream</qualifiedname>
+        <briefdescription>
+<para>获取本端控制流 ID </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="127" column="15"/>
+        <references refid="classneforce_1_1http_1_1http3__server_1aec0c208641eabc5590a5ee6d758f638c">control_stream</references>
+        <referencedby refid="classneforce_1_1http_1_1http3__server_1aec0c208641eabc5590a5ee6d758f638c">control_stream</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP/3 服务端 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>正文写入器只能在生成器调用期间同步使用，返回 false 后应停止生成 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" line="42" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/http3_server.hpp" bodystart="42" bodyend="128"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http3__server_1a9a11b847ffbc9ca603b17d7da79b67d2" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>application_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1aec0c208641eabc5590a5ee6d758f638c" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>control_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a783287a1253a7a3ac206bf965dc08f6c" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>control_stream_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1ad505efe9966e08966b55a1f5dd232683" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>drain</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1ae6264ad5da940472e6e378649ebdb1df" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>error_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a9a43c2db4f8e7843111cbcbf6b9b6506" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>error_handler_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a6dccef100df43c4abca582ae80f6f07b" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>handle_request</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a19d3b1283158f7e92f7fd0dd21672207" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>handle_stream</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a07bb7f2307d9b9aef4c4b90723bdf745" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>http3_server</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1ab7dfd4e3f4dcdc47b1b41d421de7cbf1" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>http3_server</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1adcd50bcf90d98f7c2f4836a4136192c0" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>http3_server</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a10eaa3dc1f661089c549aaee9312038e" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a9de021fae6e5145f6e51a4af800d258e" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>report_error</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a456658af503ea1fa6a8d56e6db158ee6" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>responses_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1af066272384a7513422bcce9a0357e748" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>router_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a1b24e94b7c231a7bda1097706072e817" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>session_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1aa5a1a212f395d29a65d591dd71257636" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>set_error_handler</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1ae34cf0735ebd1d221a853887c032cca1" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>start</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a2aa0894c713962ffbba6eee1161394aa" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>start_graceful_shutdown</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a2edaf69ed98ea0295096aaefd5969217" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>started</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a39b7068985e222db7a0623684ca8fbba" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>stop</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a3e6919534dc51222e28b93138aad30d1" prot="private" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>transport_</name></member>
+      <member refid="classneforce_1_1http_1_1http3__server_1a184fdfec185c8a9f466858cf57223b7d" prot="public" virt="non-virtual"><scope>neforce::http::http3_server</scope><name>~http3_server</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

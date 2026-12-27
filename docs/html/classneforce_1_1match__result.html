@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::match_result类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1match__result.html','','classneforce_1_1match__result-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1match__result.html','','classneforce_1_1match__result-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,7 +122,7 @@ $(function(){initNavTree('classneforce_1_1match__result.html','','classneforce_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:afb9a52d3106bb6168c6d9537176a9ccf" id="r_afb9a52d3106bb6168c6d9537176a9ccf"><td class="memItemLeft"><a id="afb9a52d3106bb6168c6d9537176a9ccf" name="afb9a52d3106bb6168c6d9537176a9ccf"></a>
-using&#160;</td><td class="memItemRight"><b>iterator</b> = <a class="el" href="classneforce_1_1vector.html">vector</a>&lt;<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&gt;<a class="el" href="classneforce_1_1vector.html">::const_iterator</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>iterator</b></td></tr>
 <tr class="memdesc:afb9a52d3106bb6168c6d9537176a9ccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">捕获组迭代器类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -109,39 +130,131 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:aecb893ee83cefaca0bc1a88dcaeb830e" id="r_aecb893ee83cefaca0bc1a88dcaeb830e"><td class="memItemLeft"><a id="aecb893ee83cefaca0bc1a88dcaeb830e" name="aecb893ee83cefaca0bc1a88dcaeb830e"></a>
 &#160;</td><td class="memItemRight"><b>match_result</b> ()=default</td></tr>
 <tr class="memdesc:aecb893ee83cefaca0bc1a88dcaeb830e"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
-<tr class="memitem:a12e36c1b8ef4d6e08e8d65f0e90b61b2" id="r_a12e36c1b8ef4d6e08e8d65f0e90b61b2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a12e36c1b8ef4d6e08e8d65f0e90b61b2">match_result</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> subject, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> pos, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> len, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;groups, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &gt; &gt; group_positions)</td></tr>
-<tr class="memdesc:a12e36c1b8ef4d6e08e8d65f0e90b61b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a00d1a73f6cd35018fbe93eac03525852" id="r_a00d1a73f6cd35018fbe93eac03525852"><td class="memItemLeft"><a id="a00d1a73f6cd35018fbe93eac03525852" name="a00d1a73f6cd35018fbe93eac03525852"></a>
+&#160;</td><td class="memItemRight"><b>~match_result</b> ()</td></tr>
+<tr class="memdesc:a00d1a73f6cd35018fbe93eac03525852"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构函数 <br /></td></tr>
+<tr class="memitem:a74e815cfffb5b8a25e99f5630b374126" id="r_a74e815cfffb5b8a25e99f5630b374126"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a74e815cfffb5b8a25e99f5630b374126">match_result</a> (const match_result &amp;other)</td></tr>
+<tr class="memdesc:a74e815cfffb5b8a25e99f5630b374126"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝构造函数  <br /></td></tr>
+<tr class="memitem:ab73e66cd6165ad030c1aad822b84e0f8" id="r_ab73e66cd6165ad030c1aad822b84e0f8"><td class="memItemLeft"><a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab73e66cd6165ad030c1aad822b84e0f8">operator=</a> (const <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;other)</td></tr>
+<tr class="memdesc:ab73e66cd6165ad030c1aad822b84e0f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">拷贝赋值运算符  <br /></td></tr>
+<tr class="memitem:a1fdd6f850faf8d669e1b157a5bf6b8ba" id="r_a1fdd6f850faf8d669e1b157a5bf6b8ba"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1fdd6f850faf8d669e1b157a5bf6b8ba">match_result</a> (match_result &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a1fdd6f850faf8d669e1b157a5bf6b8ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
+<tr class="memitem:a766b93d660111a6baf70c20e40d182e6" id="r_a766b93d660111a6baf70c20e40d182e6"><td class="memItemLeft"><a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a766b93d660111a6baf70c20e40d182e6">operator=</a> (<a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a766b93d660111a6baf70c20e40d182e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
+<tr class="memitem:a9596c1810e313c09344ed843b9e5d724" id="r_a9596c1810e313c09344ed843b9e5d724"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9596c1810e313c09344ed843b9e5d724">match_result</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;subject, size_t pos, size_t len, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; groups, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt; group_positions)</td></tr>
+<tr class="memdesc:a9596c1810e313c09344ed843b9e5d724"><td class="mdescLeft">&#160;</td><td class="mdescRight">原始字符串构造函数  <br /></td></tr>
+<tr class="memitem:a6189e644a055bce68842e83301cbf8cb" id="r_a6189e644a055bce68842e83301cbf8cb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6189e644a055bce68842e83301cbf8cb">match_result</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> subject, size_t pos, size_t len, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; groups, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt; group_positions)</td></tr>
+<tr class="memdesc:a6189e644a055bce68842e83301cbf8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串视图构造函数  <br /></td></tr>
+<tr class="memitem:a8d57ad1e502e868661389a7382166522" id="r_a8d57ad1e502e868661389a7382166522"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8d57ad1e502e868661389a7382166522">match_result</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> subject, size_t pos, size_t len, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt; group_positions)</td></tr>
+<tr class="memdesc:a8d57ad1e502e868661389a7382166522"><td class="mdescLeft">&#160;</td><td class="mdescRight">仅位置信息的构造函数  <br /></td></tr>
+<tr class="memitem:ae2168cdeffaf53b09f5a74e717759434" id="r_ae2168cdeffaf53b09f5a74e717759434"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae2168cdeffaf53b09f5a74e717759434">match_result</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> subject, size_t pos, size_t len) noexcept</td></tr>
+<tr class="memdesc:ae2168cdeffaf53b09f5a74e717759434"><td class="mdescLeft">&#160;</td><td class="mdescRight">无捕获组的位置构造函数  <br /></td></tr>
 <tr class="memitem:a7d045ad4422aa3c89ed2b7168bc9d30d" id="r_a7d045ad4422aa3c89ed2b7168bc9d30d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7d045ad4422aa3c89ed2b7168bc9d30d">matched</a> () const noexcept</td></tr>
 <tr class="memdesc:a7d045ad4422aa3c89ed2b7168bc9d30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否匹配成功  <br /></td></tr>
-<tr class="memitem:aefd7bc5bdd40ab98ad3476501832c4d4" id="r_aefd7bc5bdd40ab98ad3476501832c4d4"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aefd7bc5bdd40ab98ad3476501832c4d4">position</a> () const noexcept</td></tr>
+<tr class="memitem:aefd7bc5bdd40ab98ad3476501832c4d4" id="r_aefd7bc5bdd40ab98ad3476501832c4d4"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aefd7bc5bdd40ab98ad3476501832c4d4">position</a> () const noexcept</td></tr>
 <tr class="memdesc:aefd7bc5bdd40ab98ad3476501832c4d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取匹配起始位置  <br /></td></tr>
-<tr class="memitem:a914ba272c95c0a6299a7fb6149b43cdd" id="r_a914ba272c95c0a6299a7fb6149b43cdd"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a914ba272c95c0a6299a7fb6149b43cdd">length</a> () const noexcept</td></tr>
+<tr class="memitem:a914ba272c95c0a6299a7fb6149b43cdd" id="r_a914ba272c95c0a6299a7fb6149b43cdd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a914ba272c95c0a6299a7fb6149b43cdd">length</a> () const noexcept</td></tr>
 <tr class="memdesc:a914ba272c95c0a6299a7fb6149b43cdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取匹配长度  <br /></td></tr>
 <tr class="memitem:a5125a7ccea007c6b3ec7f46e04d72d3b" id="r_a5125a7ccea007c6b3ec7f46e04d72d3b"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5125a7ccea007c6b3ec7f46e04d72d3b">data</a> () const noexcept</td></tr>
 <tr class="memdesc:a5125a7ccea007c6b3ec7f46e04d72d3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取完整匹配的文本  <br /></td></tr>
-<tr class="memitem:abceb017da5b1e485fcde1c0c01d67210" id="r_abceb017da5b1e485fcde1c0c01d67210"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#abceb017da5b1e485fcde1c0c01d67210">size</a> () const noexcept</td></tr>
+<tr class="memitem:abceb017da5b1e485fcde1c0c01d67210" id="r_abceb017da5b1e485fcde1c0c01d67210"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#abceb017da5b1e485fcde1c0c01d67210">size</a> () const noexcept</td></tr>
 <tr class="memdesc:abceb017da5b1e485fcde1c0c01d67210"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取捕获组数量  <br /></td></tr>
-<tr class="memitem:a9f206da84ee7243f29e161375c222235" id="r_a9f206da84ee7243f29e161375c222235"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9f206da84ee7243f29e161375c222235">operator[]</a> (const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> idx) const noexcept</td></tr>
+<tr class="memitem:a9f206da84ee7243f29e161375c222235" id="r_a9f206da84ee7243f29e161375c222235"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9f206da84ee7243f29e161375c222235">operator[]</a> (const size_t idx) const noexcept</td></tr>
 <tr class="memdesc:a9f206da84ee7243f29e161375c222235"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取指定捕获组  <br /></td></tr>
-<tr class="memitem:a4fb3b17691c19a5a01875e0fa93e1578" id="r_a4fb3b17691c19a5a01875e0fa93e1578"><td class="memItemLeft"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4fb3b17691c19a5a01875e0fa93e1578">position</a> (const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> idx) const noexcept</td></tr>
+<tr class="memitem:a4fb3b17691c19a5a01875e0fa93e1578" id="r_a4fb3b17691c19a5a01875e0fa93e1578"><td class="memItemLeft"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4fb3b17691c19a5a01875e0fa93e1578">position</a> (const size_t idx) const noexcept</td></tr>
 <tr class="memdesc:a4fb3b17691c19a5a01875e0fa93e1578"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取指定捕获组的位置信息  <br /></td></tr>
 <tr class="memitem:adf8079f194ea6f21dc20cfe0f4083d17" id="r_adf8079f194ea6f21dc20cfe0f4083d17"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#adf8079f194ea6f21dc20cfe0f4083d17">prefix</a> () const noexcept</td></tr>
 <tr class="memdesc:adf8079f194ea6f21dc20cfe0f4083d17"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取匹配前的前缀  <br /></td></tr>
 <tr class="memitem:a8b2176623dc68074a2cc5adf90ee1943" id="r_a8b2176623dc68074a2cc5adf90ee1943"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8b2176623dc68074a2cc5adf90ee1943">suffix</a> () const noexcept</td></tr>
 <tr class="memdesc:a8b2176623dc68074a2cc5adf90ee1943"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取匹配后的后缀  <br /></td></tr>
-<tr class="memitem:a03c121fe71a5574c4db40ac0d697f3f1" id="r_a03c121fe71a5574c4db40ac0d697f3f1"><td class="memItemLeft"><a class="el" href="#afb9a52d3106bb6168c6d9537176a9ccf">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a03c121fe71a5574c4db40ac0d697f3f1">begin</a> () const noexcept</td></tr>
-<tr class="memdesc:a03c121fe71a5574c4db40ac0d697f3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化替换结果  <br /></td></tr>
-<tr class="memitem:a447d5058b9d1e3247804b8f05468f022" id="r_a447d5058b9d1e3247804b8f05468f022"><td class="memItemLeft"><a class="el" href="#afb9a52d3106bb6168c6d9537176a9ccf">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a447d5058b9d1e3247804b8f05468f022">end</a> () const noexcept</td></tr>
-<tr class="memdesc:a447d5058b9d1e3247804b8f05468f022"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取捕获组迭代器结束位置  <br /></td></tr>
+<tr class="memitem:a86bccc9e8d0782ea1a9f7565cc3f0acc" id="r_a86bccc9e8d0782ea1a9f7565cc3f0acc"><td class="memItemLeft"><a class="el" href="#afb9a52d3106bb6168c6d9537176a9ccf">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a86bccc9e8d0782ea1a9f7565cc3f0acc">begin</a> () const</td></tr>
+<tr class="memdesc:a86bccc9e8d0782ea1a9f7565cc3f0acc"><td class="mdescLeft">&#160;</td><td class="mdescRight">格式化替换结果  <br /></td></tr>
+<tr class="memitem:a810b30d9dbf7fd502a69a1dcbc412e2a" id="r_a810b30d9dbf7fd502a69a1dcbc412e2a"><td class="memItemLeft"><a class="el" href="#afb9a52d3106bb6168c6d9537176a9ccf">iterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a810b30d9dbf7fd502a69a1dcbc412e2a">end</a> () const</td></tr>
+<tr class="memdesc:a810b30d9dbf7fd502a69a1dcbc412e2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取捕获组迭代器结束位置  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>正则表达式匹配结果类 </p>
-<p>存储一次正则表达式匹配的结果，包括匹配到的文本、捕获组、 匹配位置等信息。支持格式化输出和迭代器访问。 </p>
+<p>存储一次正则表达式匹配的结果，包括匹配到的文本、捕获组、 匹配位置等信息。支持格式化输出和迭代器访问。</p>
+<dl class="section warning"><dt>警告</dt><dd>调用方必须保证该字符串在结果使用期间保持存活且未被修改。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00057">57</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00180">180</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
-<a id="a12e36c1b8ef4d6e08e8d65f0e90b61b2" name="a12e36c1b8ef4d6e08e8d65f0e90b61b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12e36c1b8ef4d6e08e8d65f0e90b61b2">&#9670;&#160;</a></span>match_result()</h2>
+<a id="a74e815cfffb5b8a25e99f5630b374126" name="a74e815cfffb5b8a25e99f5630b374126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74e815cfffb5b8a25e99f5630b374126">&#9670;&#160;</a></span>match_result() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::match_result::match_result </td>
+          <td>(</td>
+          <td class="paramtype">const match_result &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00216">216</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result()</a>.</p>
+
+</div>
+</div>
+<a id="a1fdd6f850faf8d669e1b157a5bf6b8ba" name="a1fdd6f850faf8d669e1b157a5bf6b8ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fdd6f850faf8d669e1b157a5bf6b8ba">&#9670;&#160;</a></span>match_result() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::match_result::match_result </td>
+          <td>(</td>
+          <td class="paramtype">match_result &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象，构造后被置空 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00247">247</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
+
+</div>
+</div>
+<a id="a9596c1810e313c09344ed843b9e5d724" name="a9596c1810e313c09344ed843b9e5d724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9596c1810e313c09344ed843b9e5d724">&#9670;&#160;</a></span>match_result() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -149,32 +262,32 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname">neforce::match_result::match_result </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>subject</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>subject</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>groups</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>groups</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>group_positions</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>group_positions</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>构造函数 </p>
+<p>原始字符串构造函数 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">subject</td><td>原始字符串 </td></tr>
@@ -188,9 +301,145 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
+<a id="a6189e644a055bce68842e83301cbf8cb" name="a6189e644a055bce68842e83301cbf8cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6189e644a055bce68842e83301cbf8cb">&#9670;&#160;</a></span>match_result() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::match_result::match_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>subject</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>groups</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>group_positions</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>字符串视图构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subject</td><td>字符串视图 </td></tr>
+    <tr><td class="paramname">pos</td><td>匹配起始位置 </td></tr>
+    <tr><td class="paramname">len</td><td>匹配长度 </td></tr>
+    <tr><td class="paramname">groups</td><td>捕获组文本列表 </td></tr>
+    <tr><td class="paramname">group_positions</td><td>捕获组位置列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8d57ad1e502e868661389a7382166522" name="a8d57ad1e502e868661389a7382166522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d57ad1e502e868661389a7382166522">&#9670;&#160;</a></span>match_result() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::match_result::match_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>subject</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>group_positions</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>仅位置信息的构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subject</td><td>字符串视图 </td></tr>
+    <tr><td class="paramname">pos</td><td>匹配起始位置 </td></tr>
+    <tr><td class="paramname">len</td><td>匹配长度 </td></tr>
+    <tr><td class="paramname">group_positions</td><td>捕获组位置列表（为空表示只有第 0 组） </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae2168cdeffaf53b09f5a74e717759434" name="ae2168cdeffaf53b09f5a74e717759434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2168cdeffaf53b09f5a74e717759434">&#9670;&#160;</a></span>match_result() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::match_result::match_result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>subject</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>无捕获组的位置构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subject</td><td>字符串视图 </td></tr>
+    <tr><td class="paramname">pos</td><td>匹配起始位置 </td></tr>
+    <tr><td class="paramname">len</td><td>匹配长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00320">320</a> 行定义.</p>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="a03c121fe71a5574c4db40ac0d697f3f1" name="a03c121fe71a5574c4db40ac0d697f3f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a03c121fe71a5574c4db40ac0d697f3f1">&#9670;&#160;</a></span>begin()</h2>
+<a id="a86bccc9e8d0782ea1a9f7565cc3f0acc" name="a86bccc9e8d0782ea1a9f7565cc3f0acc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86bccc9e8d0782ea1a9f7565cc3f0acc">&#9670;&#160;</a></span>begin()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,7 +456,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -231,7 +480,9 @@ Public 成员函数</h2></td></tr>
 <p>/**</p>
 <p>获取捕获组迭代器起始位置 </p><dl class="section return"><dt>返回</dt><dd>捕获组迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00166">166</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00427">427</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="vector_8hpp_source.html#l00864">neforce::vector&lt; T, Alloc &gt;::begin()</a>.</p>
 
 </div>
 </div>
@@ -261,14 +512,16 @@ Public 成员函数</h2></td></tr>
 <p>获取完整匹配的文本 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配到的完整字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00107">107</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00347">347</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00089">matched()</a>.</p>
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00329">matched()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00447">neforce::basic_string_view&lt; CharT, Traits &gt;::view()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="regex_8hpp_source.html#l00365">operator[]()</a>.</p>
 
 </div>
 </div>
-<a id="a447d5058b9d1e3247804b8f05468f022" name="a447d5058b9d1e3247804b8f05468f022"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a447d5058b9d1e3247804b8f05468f022">&#9670;&#160;</a></span>end()</h2>
+<a id="a810b30d9dbf7fd502a69a1dcbc412e2a" name="a810b30d9dbf7fd502a69a1dcbc412e2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a810b30d9dbf7fd502a69a1dcbc412e2a">&#9670;&#160;</a></span>end()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -285,7 +538,7 @@ Public 成员函数</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -293,7 +546,9 @@ Public 成员函数</h2></td></tr>
 <p>获取捕获组迭代器结束位置 </p>
 <dl class="section return"><dt>返回</dt><dd>捕获组迭代器 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00172">172</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00437">437</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="vector_8hpp_source.html#l00870">neforce::vector&lt; T, Alloc &gt;::end()</a>.</p>
 
 </div>
 </div>
@@ -307,7 +562,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::match_result::length </td>
+          <td class="memname">size_t neforce::match_result::length </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -323,7 +578,7 @@ Public 成员函数</h2></td></tr>
 <p>获取匹配长度 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配的字符长度 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00101">101</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00341">341</a> 行定义.</p>
 
 </div>
 </div>
@@ -353,11 +608,87 @@ Public 成员函数</h2></td></tr>
 <p>检查是否匹配成功 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配成功返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00089">89</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00329">329</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="regex_8hpp_source.html#l00107">data()</a>, <a class="el" href="regex_8hpp_source.html#l00137">prefix()</a> , 以及 <a class="el" href="regex_8hpp_source.html#l00143">suffix()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="regex_8hpp_source.html#l00347">data()</a>, <a class="el" href="regex_8hpp_source.html#l00365">operator[]()</a>, <a class="el" href="regex_8hpp_source.html#l00383">position()</a>, <a class="el" href="regex_8hpp_source.html#l00398">prefix()</a>, <a class="el" href="regex_8hpp_source.html#l00353">size()</a> , 以及 <a class="el" href="regex_8hpp_source.html#l00404">suffix()</a>.</p>
+
+</div>
+</div>
+<a id="ab73e66cd6165ad030c1aad822b84e0f8" name="ab73e66cd6165ad030c1aad822b84e0f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab73e66cd6165ad030c1aad822b84e0f8">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp; neforce::match_result::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>拷贝赋值运算符 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00228">228</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="log__event_8hpp_source.html#l00111">block</a> , 以及 <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result()</a>.</p>
+
+</div>
+</div>
+<a id="a766b93d660111a6baf70c20e40d182e6" name="a766b93d660111a6baf70c20e40d182e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a766b93d660111a6baf70c20e40d182e6">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp; neforce::match_result::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动赋值运算符 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象，赋值后被置空 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00264">264</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="#aecb893ee83cefaca0bc1a88dcaeb830e">match_result()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
 
 </div>
 </div>
@@ -373,7 +704,7 @@ Public 成员函数</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::match_result::operator[] </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -393,7 +724,9 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>捕获组文本，越界返回空字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00120">120</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00365">365</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00347">data()</a>, <a class="el" href="regex_8hpp_source.html#l00329">matched()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
 
 </div>
 </div>
@@ -407,7 +740,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::match_result::position </td>
+          <td class="memname">size_t neforce::match_result::position </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -423,7 +756,7 @@ Public 成员函数</h2></td></tr>
 <p>获取匹配起始位置 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配在字符串中的起始索引 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00095">95</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00335">335</a> 行定义.</p>
 
 </div>
 </div>
@@ -437,9 +770,9 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> &gt; neforce::match_result::position </td>
+          <td class="memname"><a class="el" href="structneforce_1_1pair.html">pair</a>&lt; size_t, size_t &gt; neforce::match_result::position </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>idx</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -459,9 +792,9 @@ Public 成员函数</h2></td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>包含起始位置和长度的pair </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00129">129</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00383">383</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00329">matched()</a> , 以及 <a class="el" href="basic__string_8hpp_source.html#l00198">neforce::basic_string&lt; char &gt;::npos</a>.</p>
 
 </div>
 </div>
@@ -491,9 +824,9 @@ Public 成员函数</h2></td></tr>
 <p>获取匹配前的前缀 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配位置之前的字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00137">137</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00398">398</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00089">matched()</a>.</p>
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00329">matched()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00447">neforce::basic_string_view&lt; CharT, Traits &gt;::view()</a>.</p>
 
 </div>
 </div>
@@ -507,7 +840,7 @@ Public 成员函数</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::match_result::size </td>
+          <td class="memname">size_t neforce::match_result::size </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -523,7 +856,9 @@ Public 成员函数</h2></td></tr>
 <p>获取捕获组数量 </p>
 <dl class="section return"><dt>返回</dt><dd>捕获组总数（包括第0组完整匹配） </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00113">113</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00353">353</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00329">matched()</a>.</p>
 
 </div>
 </div>
@@ -553,9 +888,9 @@ Public 成员函数</h2></td></tr>
 <p>获取匹配后的后缀 </p>
 <dl class="section return"><dt>返回</dt><dd>匹配位置之后的字符串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00143">143</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="regex_8hpp_source.html">regex.hpp</a> 第 <a class="el" href="regex_8hpp_source.html#l00404">404</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00089">matched()</a>.</p>
+<p class="reference">引用了 <a class="el" href="regex_8hpp_source.html#l00329">matched()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00447">neforce::basic_string_view&lt; CharT, Traits &gt;::view()</a>.</p>
 
 </div>
 </div>
@@ -576,7 +911,7 @@ Public 成员函数</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1match__result.html">match_result</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

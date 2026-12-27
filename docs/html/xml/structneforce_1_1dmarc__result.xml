@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dmarc__result" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::dmarc_result</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1aa4e415e8762912dba919869479cf4032" prot="public" static="no" mutable="no">
+        <type><ref refid="group___s_m_t_p_1gaaef8dc7570cb70e53f8abbe774685d62" kindref="member">dmarc_policy</ref></type>
+        <definition>dmarc_policy neforce::dmarc_result::policy</definition>
+        <argsstring></argsstring>
+        <name>policy</name>
+        <qualifiedname>neforce::dmarc_result::policy</qualifiedname>
+        <briefdescription>
+<para>抽样后实际生效的策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="384" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="384" bodyend="384"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1aca1db0a02f6c6ddc42341e26b1abe0ee" prot="public" static="no" mutable="no">
+        <type><ref refid="group___s_m_t_p_1gaaef8dc7570cb70e53f8abbe774685d62" kindref="member">dmarc_policy</ref></type>
+        <definition>dmarc_policy neforce::dmarc_result::published_policy</definition>
+        <argsstring></argsstring>
+        <name>published_policy</name>
+        <qualifiedname>neforce::dmarc_result::published_policy</qualifiedname>
+        <briefdescription>
+<para>记录中 p=/sp= 原始策略 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="385" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="385" bodyend="385"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1aa17f5dde61b5adca4ea765470320107f" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::dmarc_result::aligned</definition>
+        <argsstring></argsstring>
+        <name>aligned</name>
+        <qualifiedname>neforce::dmarc_result::aligned</qualifiedname>
+        <briefdescription>
+<para>SPF 或 DKIM 是否对齐 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="387" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="387" bodyend="387"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1ac4996ddf6ea40efd995507a176723d35" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::dmarc_result::spf_aligned</definition>
+        <argsstring></argsstring>
+        <name>spf_aligned</name>
+        <qualifiedname>neforce::dmarc_result::spf_aligned</qualifiedname>
+        <briefdescription>
+<para>SPF 是否对齐 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="388" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="388" bodyend="388"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a6f77e186e8ca8e990babfb9ccb07b59d" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::dmarc_result::dkim_aligned</definition>
+        <argsstring></argsstring>
+        <name>dkim_aligned</name>
+        <qualifiedname>neforce::dmarc_result::dkim_aligned</qualifiedname>
+        <briefdescription>
+<para>DKIM 是否对齐 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="389" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="389" bodyend="389"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a8e657248241f2432c11081d7d4e2df7c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::dmarc_result::pct_sampled</definition>
+        <argsstring></argsstring>
+        <name>pct_sampled</name>
+        <qualifiedname>neforce::dmarc_result::pct_sampled</qualifiedname>
+        <briefdescription>
+<para>是否落入 pct= 抽样的生效范围 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="390" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="390" bodyend="390"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a0f3aab9d5f65f940ebd95be8c200823e" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dmarc_result::pct</definition>
+        <argsstring></argsstring>
+        <name>pct</name>
+        <qualifiedname>neforce::dmarc_result::pct</qualifiedname>
+        <briefdescription>
+<para>pct= 百分比，缺省为 100 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="391" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="391" bodyend="391"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1ab222ab8b1b8c6fa4f83466d597fff2fa" prot="public" static="no" mutable="no">
+        <type><ref refid="group___s_m_t_p_1ga35513e1a8c38b825c0aaa2a6e305c74e" kindref="member">dmarc_alignment_mode</ref></type>
+        <definition>dmarc_alignment_mode neforce::dmarc_result::dkim_alignment</definition>
+        <argsstring></argsstring>
+        <name>dkim_alignment</name>
+        <qualifiedname>neforce::dmarc_result::dkim_alignment</qualifiedname>
+        <briefdescription>
+<para>adkim= 对齐模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="393" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="393" bodyend="393"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1afc6a4fb7240f36bf6844854cb089eb4f" prot="public" static="no" mutable="no">
+        <type><ref refid="group___s_m_t_p_1ga35513e1a8c38b825c0aaa2a6e305c74e" kindref="member">dmarc_alignment_mode</ref></type>
+        <definition>dmarc_alignment_mode neforce::dmarc_result::spf_alignment</definition>
+        <argsstring></argsstring>
+        <name>spf_alignment</name>
+        <qualifiedname>neforce::dmarc_result::spf_alignment</qualifiedname>
+        <briefdescription>
+<para>aspf= 对齐模式 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="394" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="394" bodyend="394"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a62252e5ee912d6a5eb455225bfa71d10" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dmarc__fo__options" kindref="compound">dmarc_fo_options</ref></type>
+        <definition>dmarc_fo_options neforce::dmarc_result::fo</definition>
+        <argsstring></argsstring>
+        <name>fo</name>
+        <qualifiedname>neforce::dmarc_result::fo</qualifiedname>
+        <briefdescription>
+<para>fo= 失败报告选项 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="396" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="396" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1ae9d6348f38956e8fecb2bba426dc3c15" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::dmarc_result::rf</definition>
+        <argsstring></argsstring>
+        <name>rf</name>
+        <qualifiedname>neforce::dmarc_result::rf</qualifiedname>
+        <briefdescription>
+<para>rf= 报告格式列表，缺省为 &quot;afrf&quot; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="397" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="397" bodyend="397"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a480d895c479b746143d20a83bdf485d9" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::dmarc_result::ri</definition>
+        <argsstring></argsstring>
+        <name>ri</name>
+        <qualifiedname>neforce::dmarc_result::ri</qualifiedname>
+        <briefdescription>
+<para>ri= 聚合报告间隔 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="398" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="398" bodyend="398"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a758b7c749cee4ff971e6880de2374ac5" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::dmarc_result::rua</definition>
+        <argsstring></argsstring>
+        <name>rua</name>
+        <qualifiedname>neforce::dmarc_result::rua</qualifiedname>
+        <briefdescription>
+<para>rua= 聚合报告接收地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="399" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="399" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a1988b47a9c99148ac5ed6f95c451680c" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt;string&gt; neforce::dmarc_result::ruf</definition>
+        <argsstring></argsstring>
+        <name>ruf</name>
+        <qualifiedname>neforce::dmarc_result::ruf</qualifiedname>
+        <briefdescription>
+<para>ruf= 失败报告接收地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="400" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="400" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a3a7e3f6e4830d0103e537aa630a07018" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dmarc_result::from_domain</definition>
+        <argsstring></argsstring>
+        <name>from_domain</name>
+        <qualifiedname>neforce::dmarc_result::from_domain</qualifiedname>
+        <briefdescription>
+<para>RFC 5322 From 头中的域 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="401" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="401" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a6bdc9b3b15d906a4aaea4cadaf56a041" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dmarc_result::organizational_domain</definition>
+        <argsstring></argsstring>
+        <name>organizational_domain</name>
+        <qualifiedname>neforce::dmarc_result::organizational_domain</qualifiedname>
+        <briefdescription>
+<para>From 域的组织域 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="402" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="402" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a332e2d066a5376d5a625f17e668530a5" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dmarc_result::domain</definition>
+        <argsstring></argsstring>
+        <name>domain</name>
+        <qualifiedname>neforce::dmarc_result::domain</qualifiedname>
+        <briefdescription>
+<para>发布 DMARC 记录的域 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="403" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="403" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dmarc__result_1a4b0ce95d056573fd1c02f5acba3008d8" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dmarc_result::reason</definition>
+        <argsstring></argsstring>
+        <name>reason</name>
+        <qualifiedname>neforce::dmarc_result::reason</qualifiedname>
+        <briefdescription>
+<para>人类可读的说明 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="404" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="404" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DMARC 评估结果 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="5">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::dmarc_fo_options</label>
+        <link refid="structneforce_1_1dmarc__fo__options"/>
+      </node>
+      <node id="1">
+        <label>neforce::dmarc_result</label>
+        <link refid="structneforce_1_1dmarc__result"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>fo</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>rf</edgelabel>
+          <edgelabel>rua</edgelabel>
+          <edgelabel>ruf</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>ri</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>domain</edgelabel>
+          <edgelabel>from_domain</edgelabel>
+          <edgelabel>organizational_domain</edgelabel>
+          <edgelabel>reason</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::duration&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="6">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="8">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="3">
+        <label>neforce::vector&lt; neforce::basic_string&lt; char &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="383" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="383" bodyend="405"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dmarc__result_1aa17f5dde61b5adca4ea765470320107f" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>aligned</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a6f77e186e8ca8e990babfb9ccb07b59d" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>dkim_aligned</name></member>
+      <member refid="structneforce_1_1dmarc__result_1ab222ab8b1b8c6fa4f83466d597fff2fa" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>dkim_alignment</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a332e2d066a5376d5a625f17e668530a5" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>domain</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a62252e5ee912d6a5eb455225bfa71d10" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>fo</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a3a7e3f6e4830d0103e537aa630a07018" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>from_domain</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a6bdc9b3b15d906a4aaea4cadaf56a041" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>organizational_domain</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a0f3aab9d5f65f940ebd95be8c200823e" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>pct</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a8e657248241f2432c11081d7d4e2df7c" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>pct_sampled</name></member>
+      <member refid="structneforce_1_1dmarc__result_1aa4e415e8762912dba919869479cf4032" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>policy</name></member>
+      <member refid="structneforce_1_1dmarc__result_1aca1db0a02f6c6ddc42341e26b1abe0ee" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>published_policy</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a4b0ce95d056573fd1c02f5acba3008d8" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>reason</name></member>
+      <member refid="structneforce_1_1dmarc__result_1ae9d6348f38956e8fecb2bba426dc3c15" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>rf</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a480d895c479b746143d20a83bdf485d9" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>ri</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a758b7c749cee4ff971e6880de2374ac5" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>rua</name></member>
+      <member refid="structneforce_1_1dmarc__result_1a1988b47a9c99148ac5ed6f95c451680c" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>ruf</name></member>
+      <member refid="structneforce_1_1dmarc__result_1ac4996ddf6ea40efd995507a176723d35" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>spf_aligned</name></member>
+      <member refid="structneforce_1_1dmarc__result_1afc6a4fb7240f36bf6844854cb089eb4f" prot="public" virt="non-virtual"><scope>neforce::dmarc_result</scope><name>spf_alignment</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

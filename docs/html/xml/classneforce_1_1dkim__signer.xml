@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1dkim__signer" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::dkim_signer</compoundname>
+    <includes refid="smtp__security_8hpp" local="no">smtp_security.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1dkim__signer_1a89ca79ace3d48fca73e82d7e08f0c688" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::dkim_signer::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::dkim_signer::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="319" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="319" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_signer::dkim_signer</definition>
+        <argsstring>(string_view private_key_pem)</argsstring>
+        <name>dkim_signer</name>
+        <qualifiedname>neforce::dkim_signer::dkim_signer</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>private_key_pem</declname>
+        </param>
+        <briefdescription>
+<para>从 PEM 私钥构造签名器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>private_key_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PEM 编码的 RSA 或 Ed25519 私钥 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>私钥为空、无法解析或算法不支持时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="277" column="14"/>
+        <references refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a">dkim_signer</references>
+        <referencedby refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a">dkim_signer</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1ac18e8b65a2368e8129f3b645a90ae19c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_signer::~dkim_signer</definition>
+        <argsstring>()</argsstring>
+        <name>~dkim_signer</name>
+        <qualifiedname>neforce::dkim_signer::~dkim_signer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="279" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a5310c1c3ab3cdad44047fc833655f993" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_signer::dkim_signer</definition>
+        <argsstring>(dkim_signer &amp;&amp;other) noexcept</argsstring>
+        <name>dkim_signer</name>
+        <qualifiedname>neforce::dkim_signer::dkim_signer</qualifiedname>
+        <param>
+          <type>dkim_signer &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="281" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a8e2403ace1ff92b7b03ebe5e759ca9de" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" kindref="member">dkim_signer</ref> &amp;</type>
+        <definition>dkim_signer &amp; neforce::dkim_signer::operator=</definition>
+        <argsstring>(dkim_signer &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::dkim_signer::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" kindref="member">dkim_signer</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="282" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a7b8cdb6054edabd60376a934b397a729" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::dkim_signer::dkim_signer</definition>
+        <argsstring>(const dkim_signer &amp;)=delete</argsstring>
+        <name>dkim_signer</name>
+        <qualifiedname>neforce::dkim_signer::dkim_signer</qualifiedname>
+        <param>
+          <type>const dkim_signer &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="284" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1abd2959eeaeae7cdc3819eeeee67b2aab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" kindref="member">dkim_signer</ref> &amp;</type>
+        <definition>dkim_signer &amp; neforce::dkim_signer::operator=</definition>
+        <argsstring>(const dkim_signer &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::dkim_signer::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" kindref="member">dkim_signer</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="285" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a1860869d5d056d58cda01c91c9f232ce" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::dkim_signer::valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>valid</name>
+        <qualifiedname>neforce::dkim_signer::valid</qualifiedname>
+        <briefdescription>
+<para>判断签名器是否持有可用私钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>持有可用私钥返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="291" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1a0efd56094c2eab465ed20227f28288c3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dkim_signer::algorithm</definition>
+        <argsstring>() const</argsstring>
+        <name>algorithm</name>
+        <qualifiedname>neforce::dkim_signer::algorithm</qualifiedname>
+        <briefdescription>
+<para>获取签名算法名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>&quot;rsa-sha256&quot; 或 &quot;ed25519-sha256&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="297" column="13"/>
+        <references refid="classneforce_1_1dkim__signer_1a0efd56094c2eab465ed20227f28288c3">algorithm</references>
+        <referencedby refid="classneforce_1_1dkim__signer_1a0efd56094c2eab465ed20227f28288c3">algorithm</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1aad4ada162438a5a8d9c60490387049cf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dkim_signer::sign_header</definition>
+        <argsstring>(string_view raw_message, const dkim_signing_options &amp;options) const</argsstring>
+        <name>sign_header</name>
+        <qualifiedname>neforce::dkim_signer::sign_header</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>raw_message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dkim__signing__options" kindref="compound">dkim_signing_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>为邮件生成 DKIM-Signature 头 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>raw_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不含 CRLF 的完整 &quot;DKIM-Signature: ...&quot; 头 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>d=/s= 缺失、h= 不含 From、正文长度 l= 非法或签名失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="306" column="13"/>
+        <references refid="classneforce_1_1dkim__signer_1aad4ada162438a5a8d9c60490387049cf">sign_header</references>
+        <referencedby refid="classneforce_1_1dkim__signer_1aad4ada162438a5a8d9c60490387049cf">sign_header</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1dkim__signer_1add4f64100ea7e9c45b437411357fb9a2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dkim_signer::sign</definition>
+        <argsstring>(string_view raw_message, const dkim_signing_options &amp;options) const</argsstring>
+        <name>sign</name>
+        <qualifiedname>neforce::dkim_signer::sign</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>raw_message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1dkim__signing__options" kindref="compound">dkim_signing_options</ref> &amp;</type>
+          <declname>options</declname>
+        </param>
+        <briefdescription>
+<para>为邮件签名并返回带签名邮件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>raw_message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原始邮件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>options</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>签名选项 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>在邮件头部插入 DKIM-Signature 后的完整邮件 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>d=/s= 缺失、h= 不含 From、正文长度 l= 非法或签名失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="315" column="13"/>
+        <references refid="classneforce_1_1dkim__signer_1add4f64100ea7e9c45b437411357fb9a2">sign</references>
+        <referencedby refid="classneforce_1_1dkim__signer_1add4f64100ea7e9c45b437411357fb9a2">sign</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DKIM 签名器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>从 PEM 私钥加载 RSA 或 Ed25519 密钥，生成 rsa-sha256 或 ed25519-sha256 的 DKIM-Signature。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" line="270" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_security.hpp" bodystart="270" bodyend="320"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1dkim__signer_1a0efd56094c2eab465ed20227f28288c3" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>algorithm</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a63d1442592d24cedf01d8bfff84d5a0a" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>dkim_signer</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a5310c1c3ab3cdad44047fc833655f993" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>dkim_signer</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a7b8cdb6054edabd60376a934b397a729" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>dkim_signer</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a89ca79ace3d48fca73e82d7e08f0c688" prot="private" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a8e2403ace1ff92b7b03ebe5e759ca9de" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1dkim__signer_1abd2959eeaeae7cdc3819eeeee67b2aab" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1dkim__signer_1add4f64100ea7e9c45b437411357fb9a2" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>sign</name></member>
+      <member refid="classneforce_1_1dkim__signer_1aad4ada162438a5a8d9c60490387049cf" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>sign_header</name></member>
+      <member refid="classneforce_1_1dkim__signer_1a1860869d5d056d58cda01c91c9f232ce" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>valid</name></member>
+      <member refid="classneforce_1_1dkim__signer_1ac18e8b65a2368e8129f3b645a90ae19c" prot="public" virt="non-virtual"><scope>neforce::dkim_signer</scope><name>~dkim_signer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

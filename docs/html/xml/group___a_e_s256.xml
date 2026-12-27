@@ -1,9 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___a_e_s256" kind="group">
     <compoundname>AES256</compoundname>
     <title>AES-256</title>
     <innerclass refid="structneforce_1_1_a_e_s256" prot="public">neforce::AES256</innerclass>
+    <innerclass refid="classneforce_1_1_a_e_s256__gcm__context" prot="public">neforce::AES256_gcm_context</innerclass>
     <sectiondef kind="func">
       <memberdef kind="function" id="group___a_e_s256_1ga1c0c02e05d359462086612ad627bff65" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>string</type>
@@ -46,11 +47,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" line="206" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" bodystart="206" bodyend="208"/>
-        <references refid="group___a_e_s256_1ga1c0c02e05d359462086612ad627bff65" compoundref="aes256_8hpp" startline="206" endline="208">neforce::aes256_encrypt</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" line="288" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" bodystart="288" bodyend="290"/>
+        <references refid="group___a_e_s256_1ga1c0c02e05d359462086612ad627bff65" compoundref="aes256_8hpp" startline="288" endline="290">neforce::aes256_encrypt</references>
         <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
         <references refid="structneforce_1_1_a_e_s256_1ab4861a3a7f3260c565b17fa48129a1a4">neforce::AES256::encrypt_ecb_hex</references>
-        <referencedby refid="group___a_e_s256_1ga1c0c02e05d359462086612ad627bff65" compoundref="aes256_8hpp" startline="206" endline="208">neforce::aes256_encrypt</referencedby>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___a_e_s256_1ga1c0c02e05d359462086612ad627bff65" compoundref="aes256_8hpp" startline="288" endline="290">neforce::aes256_encrypt</referencedby>
       </memberdef>
       <memberdef kind="function" id="group___a_e_s256_1gac6a85d68fa3d824b2301df77a6006c2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>string</type>
@@ -93,17 +95,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" line="216" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" bodystart="216" bodyend="218"/>
-        <references refid="group___a_e_s256_1gac6a85d68fa3d824b2301df77a6006c2a" compoundref="aes256_8hpp" startline="216" endline="218">neforce::aes256_decrypt</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" line="298" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/aes256.hpp" bodystart="298" bodyend="300"/>
+        <references refid="group___a_e_s256_1gac6a85d68fa3d824b2301df77a6006c2a" compoundref="aes256_8hpp" startline="298" endline="300">neforce::aes256_decrypt</references>
         <references refid="structneforce_1_1_a_e_s256_1a494ec37533a666915d3a233af875e835">neforce::AES256::decrypt_ecb_hex</references>
-        <referencedby refid="group___a_e_s256_1gac6a85d68fa3d824b2301df77a6006c2a" compoundref="aes256_8hpp" startline="216" endline="218">neforce::aes256_decrypt</referencedby>
+        <references refid="group___performance_hints_1ga844fe12cff03022a86002ef10fdc86b2" compoundref="c_09_09config_8hpp" startline="809">NEFORCE_ALWAYS_INLINE_INLINE</references>
+        <referencedby refid="group___a_e_s256_1gac6a85d68fa3d824b2301df77a6006c2a" compoundref="aes256_8hpp" startline="298" endline="300">neforce::aes256_decrypt</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>AES-256对称加密算法实现 </para>
     </briefdescription>
     <detaileddescription>
-<sect1 id="group___s_m_t_p_1standards">
+<sect1 id="group___a_e_s128_1standards">
 <title>遵循的国际标准</title><para>本实现严格遵循以下密码学与信息安全相关标准规范：</para>
 <para><bold>AES 算法标准：</bold><itemizedlist>
 <listitem><para>**NIST FIPS PUB 197:2001**：高级加密标准 (AES) <ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf</ulink></para>
@@ -122,7 +125,7 @@
 </listitem></itemizedlist>
 </para>
 </sect1>
-<sect1 id="group___h_t_t_p_1implementation_details">
+<sect1 id="group___a_e_s128_1implementation_details">
 <title>实现细节</title><para><table rows="10" cols="2"><row>
 <entry thead="yes"><para>特性  </para>
 </entry><entry thead="yes"><para>规范参数  </para>

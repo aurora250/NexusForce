@@ -1,0 +1,515 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___hexadecimal" kind="group">
+    <compoundname>Hexadecimal</compoundname>
+    <title>十六进制</title>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___hexadecimal_1ga4c23db8d6179415899ee28dc0e6605fd" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>hex_case</name>
+        <qualifiedname>neforce::hex_case</qualifiedname>
+        <enumvalue id="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" prot="public">
+          <name>lower</name>
+          <briefdescription>
+<para>小写 a-f </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a" prot="public">
+          <name>upper</name>
+          <briefdescription>
+<para>大写 A-F </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>十六进制字符输出大小写 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="311" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" bodystart="311" bodyend="314"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___hexadecimal_1ga7744025d565957717da867f6d7811696" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>char</type>
+        <definition>char neforce::hex_char</definition>
+        <argsstring>(const uint8_t value, const hex_case letter_case=hex_case::lower) noexcept</argsstring>
+        <name>hex_char</name>
+        <qualifiedname>neforce::hex_char</qualifiedname>
+        <param>
+          <type>const uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将半字节转换为十六进制字符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>半字节值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>对应的十六进制字符 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="322" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" bodystart="322" bodyend="328"/>
+        <references refid="group___hexadecimal_1ga7744025d565957717da867f6d7811696" compoundref="hexadecimal_8hpp" startline="322" endline="328">neforce::hex_char</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda0122b4c2c01ee1c698ecc309d2b8eb5a" compoundref="hexadecimal_8hpp" startline="313">upper</references>
+        <referencedby refid="group___hexadecimal_1ga7744025d565957717da867f6d7811696" compoundref="hexadecimal_8hpp" startline="322" endline="328">neforce::hex_char</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1ga88ffdb715f37727b2be0e9b216c4c286" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::to_hex</definition>
+        <argsstring>(const_byte_view data, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>to_hex</name>
+        <qualifiedname>neforce::to_hex</qualifiedname>
+        <param>
+          <type>const_byte_view</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将字节序列编码为十六进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节序列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不含分隔符的十六进制字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="336" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="336" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___hexadecimal_1ga88ffdb715f37727b2be0e9b216c4c286">neforce::to_hex</references>
+        <referencedby refid="group___hexadecimal_1ga730138cf075eb5f8d19fb84f4e162e9e">neforce::to_hex</referencedby>
+        <referencedby refid="group___hexadecimal_1ga4bca1599af9656de4c56e0704cc051b0">neforce::to_hex</referencedby>
+        <referencedby refid="group___hexadecimal_1ga88ffdb715f37727b2be0e9b216c4c286">neforce::to_hex</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1ga4bca1599af9656de4c56e0704cc051b0" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::to_hex</definition>
+        <argsstring>(const byte_vector &amp;data, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>to_hex</name>
+        <qualifiedname>neforce::to_hex</qualifiedname>
+        <param>
+          <type>const byte_vector &amp;</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将字节向量编码为十六进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节向量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不含分隔符的十六进制字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="344" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="344" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___hexadecimal_1ga88ffdb715f37727b2be0e9b216c4c286">neforce::to_hex</references>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1ga730138cf075eb5f8d19fb84f4e162e9e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::to_hex</definition>
+        <argsstring>(const byte_t *data, size_t size, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>to_hex</name>
+        <qualifiedname>neforce::to_hex</qualifiedname>
+        <param>
+          <type>const byte_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将原始字节缓冲区编码为十六进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节缓冲区起始地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不含分隔符的十六进制字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="353" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="353" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+        <references refid="group___hexadecimal_1ga88ffdb715f37727b2be0e9b216c4c286">neforce::to_hex</references>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1gadbd3dbf2ecaeac00c89657ef96aa15da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::append_hex</definition>
+        <argsstring>(string &amp;out, const_byte_view data, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>append_hex</name>
+        <qualifiedname>neforce::append_hex</qualifiedname>
+        <param>
+          <type>string &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const_byte_view</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将字节序列以十六进制追加到字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节序列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="361" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="361" declcolumn="7"/>
+        <references refid="group___hexadecimal_1gadbd3dbf2ecaeac00c89657ef96aa15da">neforce::append_hex</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <referencedby refid="group___hexadecimal_1gae05231613ac4b6016bbcf52d8189aff6">neforce::append_hex</referencedby>
+        <referencedby refid="group___hexadecimal_1gadb88c608ee0aeeb9eafc6ead717645cf">neforce::append_hex</referencedby>
+        <referencedby refid="group___hexadecimal_1gadbd3dbf2ecaeac00c89657ef96aa15da">neforce::append_hex</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1gadb88c608ee0aeeb9eafc6ead717645cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::append_hex</definition>
+        <argsstring>(string &amp;out, const byte_vector &amp;data, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>append_hex</name>
+        <qualifiedname>neforce::append_hex</qualifiedname>
+        <param>
+          <type>string &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const byte_vector &amp;</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将字节向量以十六进制追加到字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节向量 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="369" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="369" declcolumn="7"/>
+        <references refid="group___hexadecimal_1gadbd3dbf2ecaeac00c89657ef96aa15da">neforce::append_hex</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1gae05231613ac4b6016bbcf52d8189aff6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::append_hex</definition>
+        <argsstring>(string &amp;out, const byte_t *data, size_t size, hex_case letter_case=hex_case::lower)</argsstring>
+        <name>append_hex</name>
+        <qualifiedname>neforce::append_hex</qualifiedname>
+        <param>
+          <type>string &amp;</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>const byte_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>hex_case</type>
+          <declname>letter_case</declname>
+          <defval>hex_case::lower</defval>
+        </param>
+        <briefdescription>
+<para>将原始字节缓冲区以十六进制追加到字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节缓冲区起始地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>letter_case</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字母大小写 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="378" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="378" declcolumn="7"/>
+        <references refid="group___hexadecimal_1gadbd3dbf2ecaeac00c89657ef96aa15da">neforce::append_hex</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___hexadecimal_1gga4c23db8d6179415899ee28dc0e6605fda81e073b428b50247daba38531dcf412a" compoundref="hexadecimal_8hpp" startline="312">lower</references>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1ga4b4c630a2868adca0a2ede385111516b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; byte_vector &gt;</type>
+        <definition>optional&lt; byte_vector &gt; neforce::from_hex</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>from_hex</name>
+        <qualifiedname>neforce::from_hex</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>解码十六进制字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不含分隔符的十六进制字符串，允许大小写混合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码后的字节向量，长度为奇数或包含非十六进制字符时返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="385" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="385" declcolumn="12"/>
+        <references refid="group___hexadecimal_1ga4b4c630a2868adca0a2ede385111516b">neforce::from_hex</references>
+        <referencedby refid="group___hexadecimal_1ga4b4c630a2868adca0a2ede385111516b">neforce::from_hex</referencedby>
+        <referencedby refid="group___hexadecimal_1ga677ef45dd24e275908771c93bb690726">neforce::from_hex</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hexadecimal_1ga677ef45dd24e275908771c93bb690726" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::from_hex</definition>
+        <argsstring>(string_view text, byte_vector &amp;out)</argsstring>
+        <name>from_hex</name>
+        <qualifiedname>neforce::from_hex</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>byte_vector &amp;</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+<para>解码十六进制字符串到字节向量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不含分隔符的十六进制字符串，允许大小写混合 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>out</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出字节向量，失败时保持不变 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>解码成功返回 true，长度为奇数或包含非十六进制字符时返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" line="393" column="7" declfile="D:/Workspace/NexusForce/include/NeForce/core/utility/hexadecimal.hpp" declline="393" declcolumn="7"/>
+        <references refid="group___hexadecimal_1ga4b4c630a2868adca0a2ede385111516b">neforce::from_hex</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>十六进制字符与字节序列编解码 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

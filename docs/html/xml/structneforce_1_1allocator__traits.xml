@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1allocator__traits" kind="struct" language="C++" prot="public">
     <compoundname>neforce::allocator_traits</compoundname>
     <basecompoundref prot="public" virt="non-virtual">inner::__allocator_traits_base</basecompoundref>
@@ -10,6 +10,8 @@
     <innerclass refid="structneforce_1_1allocator__traits_1_1real__diff_3_01_alloc_u_00_01_ptr_00_01void__t_3_01typenamd2f4bf97c2779618f08b2fdaf9e705e0" prot="private">neforce::allocator_traits::real_diff&lt; AllocU, Ptr, void_t&lt; typename AllocU::difference_type &gt; &gt;</innerclass>
     <innerclass refid="structneforce_1_1allocator__traits_1_1real__size" prot="private">neforce::allocator_traits::real_size</innerclass>
     <innerclass refid="structneforce_1_1allocator__traits_1_1real__size_3_01_alloc_u_00_01_diff_00_01void__t_3_01typenad39f34a0b7d2cfcfbeb669073358c442" prot="private">neforce::allocator_traits::real_size&lt; AllocU, Diff, void_t&lt; typename AllocU::size_type &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1allocator__traits_1_1has__member__so_c_c_c" prot="private">neforce::allocator_traits::has_member_soCCC</innerclass>
+    <innerclass refid="structneforce_1_1allocator__traits_1_1has__member__so_c_c_c_3_01_alloc_u_00_01void__t_3_01decltye749b3f52e9591704b0132eaadedc9b2" prot="private">neforce::allocator_traits::has_member_soCCC&lt; AllocU, void_t&lt; decltype(declval&lt; const AllocU &amp; &gt;().select_on_container_copy_construction())&gt; &gt;</innerclass>
     <templateparamlist>
       <param>
         <type>typename Alloc</type>
@@ -28,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="83" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="83" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="105" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="105" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a37ab88a04e01d8423e80226b4050541d" prot="public" static="no">
         <type>typename Alloc::value_type</type>
@@ -42,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="84" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="84" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="106" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="106" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a9433fb8a674fbfc9601b5d4ab9b28857" prot="public" static="no">
         <type><ref refid="group___type_attribute_operations_1ga0c33d60739005f536e10c266ceb794cf" kindref="member">detected_or_t</ref>&lt; value_type *, __pointer, Alloc &gt;</type>
@@ -56,7 +58,63 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="85" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="85" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="107" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a7801e3fb517fc838a5714d8719ec15f0" prot="public" static="no">
+        <type>typename __pocca&lt; Alloc &gt;::type</type>
+        <definition>using neforce::allocator_traits&lt; Alloc &gt;::propagate_on_container_copy_assignment = typename __pocca&lt;Alloc&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>propagate_on_container_copy_assignment</name>
+        <qualifiedname>neforce::allocator_traits::propagate_on_container_copy_assignment</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="109" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a4e2c9239bdba9b72b7bbf8c52fd49409" prot="public" static="no">
+        <type>typename __pocma&lt; Alloc &gt;::type</type>
+        <definition>using neforce::allocator_traits&lt; Alloc &gt;::propagate_on_container_move_assignment = typename __pocma&lt;Alloc&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>propagate_on_container_move_assignment</name>
+        <qualifiedname>neforce::allocator_traits::propagate_on_container_move_assignment</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="110" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="110" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1aba6d0cefd8d4fa26133e7ba0d6499acd" prot="public" static="no">
+        <type>typename __pocs&lt; Alloc &gt;::type</type>
+        <definition>using neforce::allocator_traits&lt; Alloc &gt;::propagate_on_container_swap = typename __pocs&lt;Alloc&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>propagate_on_container_swap</name>
+        <qualifiedname>neforce::allocator_traits::propagate_on_container_swap</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="111" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a9a51d1921237fceee3f04b117ccb39e6" prot="public" static="no">
+        <type>typename __is_always_equal&lt; Alloc &gt;::type</type>
+        <definition>using neforce::allocator_traits&lt; Alloc &gt;::is_always_equal = typename __is_always_equal&lt;Alloc&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>is_always_equal</name>
+        <qualifiedname>neforce::allocator_traits::is_always_equal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="112" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="112" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a119daef4767936302989a42a75929801" prot="public" static="no">
         <type>typename real_ptr&lt; __c_pointer, const value_type &gt;::type</type>
@@ -71,7 +129,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="117" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="117" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="151" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="151" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a1d48783a8c06900b76c49a6ec27eb0f2" prot="public" static="no">
         <type>typename real_diff&lt; Alloc, pointer &gt;::type</type>
@@ -86,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="118" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="118" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="152" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="152" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1ae1e091594e5e156e2893ef10d50b9e5a" prot="public" static="no">
         <type>typename real_size&lt; Alloc, <ref refid="structneforce_1_1allocator__traits_1a1d48783a8c06900b76c49a6ec27eb0f2" kindref="member">difference_type</ref> &gt;::type</type>
@@ -101,16 +159,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="119" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="119" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="153" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="153" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1af9364bfb159e3d099d6e86afec1fb842" prot="public" static="no">
+      <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1afffff347f51cfcc25b8a69e24176663b" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>typename T</type>
           </param>
         </templateparamlist>
-        <type>alloc_rebind&lt; Alloc, T &gt;</type>
-        <definition>using neforce::allocator_traits&lt; Alloc &gt;::rebind_alloc = alloc_rebind&lt;Alloc, T&gt;</definition>
+        <type>typename alloc_rebind&lt; Alloc, T &gt;::type</type>
+        <definition>using neforce::allocator_traits&lt; Alloc &gt;::rebind_alloc = typename alloc_rebind&lt;Alloc, T&gt;::type</definition>
         <argsstring></argsstring>
         <name>rebind_alloc</name>
         <qualifiedname>neforce::allocator_traits::rebind_alloc</qualifiedname>
@@ -131,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="126" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="126" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="160" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="160" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structneforce_1_1allocator__traits_1a0b969fab4c742437bf629212fb521066" prot="public" static="no">
         <templateparamlist>
@@ -139,7 +197,7 @@
             <type>typename T</type>
           </param>
         </templateparamlist>
-        <type><ref refid="structneforce_1_1allocator__traits" kindref="compound">allocator_traits</ref>&lt; <ref refid="structneforce_1_1allocator__traits_1af9364bfb159e3d099d6e86afec1fb842" kindref="member">rebind_alloc</ref>&lt; T &gt; &gt;</type>
+        <type><ref refid="structneforce_1_1allocator__traits" kindref="compound">allocator_traits</ref>&lt; <ref refid="structneforce_1_1allocator__traits_1afffff347f51cfcc25b8a69e24176663b" kindref="member">rebind_alloc</ref>&lt; T &gt; &gt;</type>
         <definition>using neforce::allocator_traits&lt; Alloc &gt;::rebind_traits = allocator_traits&lt;rebind_alloc&lt;T&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>rebind_traits</name>
@@ -161,7 +219,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="133" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="133" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="167" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="167" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -199,7 +257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="138" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="138" bodyend="141"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="172" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="172" bodyend="175"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1a491114748093c44f45aee61f05f79697" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="_NEFORCE is_nothrow_constructible&lt; T, Args... &gt;::value" virt="non-virtual">
         <templateparamlist>
@@ -234,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="146" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="146" bodyend="149"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="180" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="180" bodyend="183"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1a2389d15dc83834ab52c536e1b8b86b64" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(alloc.destroy(ptr))" virt="non-virtual">
         <templateparamlist>
@@ -267,7 +325,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="152" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="152" bodyend="155"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="186" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="186" bodyend="189"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1af14e02f6b9a2e40e842da1e78d9f5176" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_destructible_v&lt; T &gt;" virt="non-virtual">
         <templateparamlist>
@@ -299,7 +357,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="158" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="158" bodyend="160"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="192" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="192" bodyend="194"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1a43894e3c9c35c2fb41bbad3b18b72a79" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(alloc.max_size())" virt="non-virtual">
         <templateparamlist>
@@ -325,7 +383,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="163" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="163" bodyend="166"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="197" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="197" bodyend="200"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1a122a9cf4849bd61a00f3031dfaecb062" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
@@ -350,7 +408,59 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="169" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="169" bodyend="171"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="203" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="203" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1allocator__traits_1a843c2ebae3e386d8187b900bf5fa648b" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(alloc.select_on_container_copy_construction())" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Alloc2</type>
+          </param>
+        </templateparamlist>
+        <type>allocator_type</type>
+        <definition>static constexpr allocator_type neforce::allocator_traits&lt; Alloc &gt;::__soCCC</definition>
+        <argsstring>(Alloc2 &amp;alloc, true_type)</argsstring>
+        <name>__soCCC</name>
+        <qualifiedname>neforce::allocator_traits::__soCCC</qualifiedname>
+        <param>
+          <type>Alloc2 &amp;</type>
+          <declname>alloc</declname>
+        </param>
+        <param>
+          <type><ref refid="group___type_traits_utilities_1gae47fc6ae1d8cb18a3fcaadec249cb299" kindref="member">true_type</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="209" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="209" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1allocator__traits_1af5369c6df1a66d922762748386cf4200" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="is_nothrow_copy_constructible_v&lt; Alloc2 &gt;" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Alloc2</type>
+          </param>
+        </templateparamlist>
+        <type>allocator_type</type>
+        <definition>static constexpr allocator_type neforce::allocator_traits&lt; Alloc &gt;::__soCCC</definition>
+        <argsstring>(Alloc2 &amp;alloc, false_type)</argsstring>
+        <name>__soCCC</name>
+        <qualifiedname>neforce::allocator_traits::__soCCC</qualifiedname>
+        <param>
+          <type>Alloc2 &amp;</type>
+          <declname>alloc</declname>
+        </param>
+        <param>
+          <type><ref refid="group___type_traits_utilities_1gabe23a8513afb2a33b34d814dea498c1f" kindref="member">false_type</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="215" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="215" bodyend="217"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -395,7 +505,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="180" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="180" bodyend="182"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="226" column="31" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="226" bodyend="228"/>
         <referencedby refid="group___allocated_ptr_1gaf1ab66e7851515f3cf1196166cd0e727" compoundref="allocated__ptr_8hpp" startline="111" endline="113">neforce::allocate_guarded</referencedby>
         <referencedby refid="group___shared_pointer_1gac6f725779c1020a14ca9faf6f99223cc" compoundref="shared__ptr_8hpp" startline="913" endline="953">neforce::allocate_shared</referencedby>
       </memberdef>
@@ -450,7 +560,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="190" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="190" bodyend="190"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="236" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="236" bodyend="236"/>
         <referencedby refid="group___shared_pointer_1gac6f725779c1020a14ca9faf6f99223cc" compoundref="shared__ptr_8hpp" startline="913" endline="953">neforce::allocate_shared</referencedby>
         <referencedby refid="structneforce_1_1allocated__ptr_1a7201c69301823d76827816cb0f8a36f6" compoundref="allocated__ptr_8hpp" startline="75" endline="79">neforce::allocated_ptr&lt; Alloc &gt;::~allocated_ptr</referencedby>
       </memberdef>
@@ -532,7 +642,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="201" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="201" bodyend="204"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="247" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="247" bodyend="250"/>
         <referencedby refid="group___shared_pointer_1gac6f725779c1020a14ca9faf6f99223cc" compoundref="shared__ptr_8hpp" startline="913" endline="953">neforce::allocate_shared</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1ad1d99575c2d5728ae8668d640e373b38" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(allocator_traits::__destroy_aux(alloc, ptr, 0))" virt="non-virtual">
@@ -588,7 +698,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="213" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="213" bodyend="216"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="259" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="259" bodyend="262"/>
         <referencedby refid="group___shared_pointer_1gac6f725779c1020a14ca9faf6f99223cc" compoundref="shared__ptr_8hpp" startline="913" endline="953">neforce::allocate_shared</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1allocator__traits_1a807b7f873da63bea403d2d02f7cc5f8b" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(allocator_traits::__max_size_aux(alloc, 0))" virt="non-virtual">
@@ -620,7 +730,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="224" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="224" bodyend="226"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="270" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="270" bodyend="272"/>
+        <referencedby refid="classneforce_1_1trace__allocator_1a8d11aa51e00bb96ee5fe9ca5e64f6245" compoundref="trace__memory_8hpp" startline="214" endline="214">neforce::trace_allocator&lt; U, typename allocator_traits&lt; Alloc &gt;::template rebind_alloc&lt; U &gt; &gt;::max_size</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1allocator__traits_1aed2a5af50e18e462f75a55a8e17befb4" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(allocator_traits::__soCCC(alloc, has_member_soCCC&lt; Alloc &gt;{}))" virt="non-virtual">
+        <type>Alloc</type>
+        <definition>static constexpr Alloc neforce::allocator_traits&lt; Alloc &gt;::select_on_container_copy_construction</definition>
+        <argsstring>(const Alloc &amp;alloc)</argsstring>
+        <name>select_on_container_copy_construction</name>
+        <qualifiedname>neforce::allocator_traits::select_on_container_copy_construction</qualifiedname>
+        <param>
+          <type>const Alloc &amp;</type>
+          <declname>alloc</declname>
+        </param>
+        <briefdescription>
+<para>选择拷贝构造时使用的分配器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>alloc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源容器持有的分配器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>新容器应使用的分配器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="279" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="279" bodyend="282"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -645,7 +787,7 @@
 </listitem></orderedlist>
 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="82" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="82" bodyend="227"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" line="104" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/allocator_traits.hpp" bodystart="104" bodyend="283"/>
     <listofallmembers>
       <member refid="structneforce_1_1allocator__traits_1a492205367a3ace46d4083270d2ef349e" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__construct_aux</name></member>
       <member refid="structneforce_1_1allocator__traits_1a491114748093c44f45aee61f05f79697" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__construct_aux</name></member>
@@ -653,6 +795,8 @@
       <member refid="structneforce_1_1allocator__traits_1af14e02f6b9a2e40e842da1e78d9f5176" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__destroy_aux</name></member>
       <member refid="structneforce_1_1allocator__traits_1a43894e3c9c35c2fb41bbad3b18b72a79" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__max_size_aux</name></member>
       <member refid="structneforce_1_1allocator__traits_1a122a9cf4849bd61a00f3031dfaecb062" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__max_size_aux</name></member>
+      <member refid="structneforce_1_1allocator__traits_1a843c2ebae3e386d8187b900bf5fa648b" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__soCCC</name></member>
+      <member refid="structneforce_1_1allocator__traits_1af5369c6df1a66d922762748386cf4200" prot="private" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>__soCCC</name></member>
       <member refid="structneforce_1_1allocator__traits_1af241d4ed428767cf658cff5b45dcbe25" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>allocate</name></member>
       <member refid="structneforce_1_1allocator__traits_1a750682034a217ccb978b97896f2f7dd4" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>allocator_type</name></member>
       <member refid="structneforce_1_1allocator__traits_1a119daef4767936302989a42a75929801" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>const_pointer</name></member>
@@ -660,10 +804,15 @@
       <member refid="structneforce_1_1allocator__traits_1aaad6e0f5cb08164ec4689215385b050d" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>deallocate</name></member>
       <member refid="structneforce_1_1allocator__traits_1ad1d99575c2d5728ae8668d640e373b38" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>destroy</name></member>
       <member refid="structneforce_1_1allocator__traits_1a1d48783a8c06900b76c49a6ec27eb0f2" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>difference_type</name></member>
+      <member refid="structneforce_1_1allocator__traits_1a9a51d1921237fceee3f04b117ccb39e6" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>is_always_equal</name></member>
       <member refid="structneforce_1_1allocator__traits_1a807b7f873da63bea403d2d02f7cc5f8b" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>max_size</name></member>
       <member refid="structneforce_1_1allocator__traits_1a9433fb8a674fbfc9601b5d4ab9b28857" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>pointer</name></member>
-      <member refid="structneforce_1_1allocator__traits_1af9364bfb159e3d099d6e86afec1fb842" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>rebind_alloc</name></member>
+      <member refid="structneforce_1_1allocator__traits_1a7801e3fb517fc838a5714d8719ec15f0" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>propagate_on_container_copy_assignment</name></member>
+      <member refid="structneforce_1_1allocator__traits_1a4e2c9239bdba9b72b7bbf8c52fd49409" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>propagate_on_container_move_assignment</name></member>
+      <member refid="structneforce_1_1allocator__traits_1aba6d0cefd8d4fa26133e7ba0d6499acd" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>propagate_on_container_swap</name></member>
+      <member refid="structneforce_1_1allocator__traits_1afffff347f51cfcc25b8a69e24176663b" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>rebind_alloc</name></member>
       <member refid="structneforce_1_1allocator__traits_1a0b969fab4c742437bf629212fb521066" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>rebind_traits</name></member>
+      <member refid="structneforce_1_1allocator__traits_1aed2a5af50e18e462f75a55a8e17befb4" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>select_on_container_copy_construction</name></member>
       <member refid="structneforce_1_1allocator__traits_1ae1e091594e5e156e2893ef10d50b9e5a" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>size_type</name></member>
       <member refid="structneforce_1_1allocator__traits_1a37ab88a04e01d8423e80226b4050541d" prot="public" virt="non-virtual"><scope>neforce::allocator_traits</scope><name>value_type</name></member>
     </listofallmembers>

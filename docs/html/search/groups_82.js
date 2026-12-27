@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['静态字符数字操作_0',['静态字符数字操作',['../group___static_char_digit.html',1,'']]],
-  ['静态算术运算_1',['静态算术运算',['../group___static_arithmetic.html',1,'']]]
+  ['过滤器_0',['HTTP 过滤器',['../group___h_t_t_p_filter.html',1,'']]]
 ];

@@ -1,0 +1,329 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1stream" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>neforce::stream</compoundname>
+    <derivedcompoundref refid="classneforce_1_1ssl__stream" prot="public" virt="non-virtual">neforce::ssl_stream</derivedcompoundref>
+    <derivedcompoundref refid="classneforce_1_1tcp__socket" prot="public" virt="non-virtual">neforce::tcp_socket</derivedcompoundref>
+    <includes refid="stream_8hpp" local="no">stream.hpp</includes>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classneforce_1_1stream_1a97d884f6b26279f1e5ee3bb172629e65" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> *</type>
+        <definition>reactor* neforce::stream::reactor_</definition>
+        <argsstring></argsstring>
+        <name>reactor_</name>
+        <qualifiedname>neforce::stream::reactor_</qualifiedname>
+        <briefdescription>
+<para>所属事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="92" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="92" bodyend="92"/>
+        <referencedby refid="classneforce_1_1stream_1afcdd767ffc3cfda52723b70bb6ad8e6a" compoundref="stream_8hpp" startline="83" endline="83">bind_reactor</referencedby>
+        <referencedby refid="classneforce_1_1stream_1aba1e2fac2fe4894e12ae8a6739ffff54" compoundref="stream_8hpp" startline="89" endline="89">get_reactor</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1stream_1a6cc45e24dbad80418d3b5bc9e28b6477" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual neforce::stream::~stream</definition>
+        <argsstring>()=default</argsstring>
+        <name>~stream</name>
+        <qualifiedname>neforce::stream::~stream</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="43" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1aa9b03fc4c37d90077ad53c516dd03856" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type><ref refid="group___async_stream_1ga2f4c95ac77d32c43b4d14bc4844ecc9f" kindref="member">io_model</ref></type>
+        <definition>virtual io_model neforce::stream::model</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>model</name>
+        <qualifiedname>neforce::stream::model</qualifiedname>
+        <reimplementedby refid="classneforce_1_1ssl__socket_1a2f7a2cf0a683e7ae344576a3e7f9c54c">model</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tcp__socket_1a4f0f56fffa9f3d5b0eb2903d175284f1">model</reimplementedby>
+        <briefdescription>
+<para>获取完成模型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>完成模型 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="50" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="50" bodyend="50"/>
+        <references refid="group___async_stream_1gga2f4c95ac77d32c43b4d14bc4844ecc9facee059a84dc4bd66b41dbec1a7047a2f" compoundref="stream_8hpp" startline="32">readiness</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1a4d24e7f4ee7179a02f7cb2b76c48dce7" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>virtual task&lt; result&lt; size_t &gt; &gt; neforce::stream::async_read_some</definition>
+        <argsstring>(memory_view&lt; char &gt; buffer, cancellation_slot slot)=0</argsstring>
+        <name>async_read_some</name>
+        <qualifiedname>neforce::stream::async_read_some</qualifiedname>
+        <reimplementedby refid="classneforce_1_1ssl__socket_1a029a467c374894aa373d148d6347d4c4">async_read_some</reimplementedby>
+        <reimplementedby refid="classneforce_1_1ssl__stream_1a81cb6899f95db60b42c3db403f116bb3">async_read_some</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tcp__socket_1a2016307bf6867ab95240e9bdb3850412">async_read_some</reimplementedby>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>异步读取一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>接收缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数或错误；返回 0 表示对端已关闭 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="58" column="18"/>
+        <referencedby refid="classneforce_1_1stream_1af5ca91e4d5cb76efe2185a7ea1e4f313" compoundref="stream_8hpp" startline="74" endline="76">read_into</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1adbaf5253e30887b2fa8dc616c29b896b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>virtual task&lt; result&lt; size_t &gt; &gt; neforce::stream::async_write_some</definition>
+        <argsstring>(memory_view&lt; const char &gt; buffer, cancellation_slot slot)=0</argsstring>
+        <name>async_write_some</name>
+        <qualifiedname>neforce::stream::async_write_some</qualifiedname>
+        <reimplementedby refid="classneforce_1_1ssl__socket_1a04ae8d57a028c81ed94e873f3abcbbb1">async_write_some</reimplementedby>
+        <reimplementedby refid="classneforce_1_1ssl__stream_1a6567fefc8ceadbd802673b63acba50c9">async_write_some</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tcp__socket_1aa89b3653c02a64db4924831f6b8dbabf">async_write_some</reimplementedby>
+        <param>
+          <type><ref refid="classneforce_1_1memory__view" kindref="compound">memory_view</ref>&lt; const char &gt;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>异步写入一次 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>写入字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="66" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1af5ca91e4d5cb76efe2185a7ea1e4f313" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classneforce_1_1task" kindref="compound">task</ref>&lt; <ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>&lt; size_t &gt; &gt;</type>
+        <definition>virtual task&lt; result&lt; size_t &gt; &gt; neforce::stream::read_into</definition>
+        <argsstring>(registered_buffer &amp;buffer, cancellation_slot slot)</argsstring>
+        <name>read_into</name>
+        <qualifiedname>neforce::stream::read_into</qualifiedname>
+        <reimplementedby refid="classneforce_1_1ssl__socket_1a6eb0ade33625f1020f886e8695523e3e">read_into</reimplementedby>
+        <reimplementedby refid="classneforce_1_1tcp__socket_1a41d37299d8132b045e38fade2c6d3971">read_into</reimplementedby>
+        <param>
+          <type><ref refid="classneforce_1_1registered__buffer" kindref="compound">registered_buffer</ref> &amp;</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+          <declname>slot</declname>
+        </param>
+        <briefdescription>
+<para>零拷贝读入注册缓冲 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>注册缓冲区 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>slot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>取消槽 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>读取字节数或错误 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="74" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="74" bodyend="76"/>
+        <references refid="classneforce_1_1stream_1a4d24e7f4ee7179a02f7cb2b76c48dce7">async_read_some</references>
+        <references refid="classneforce_1_1registered__buffer_1a039cf49e9a8da43d7564108698b507e8" compoundref="registered__buffer_8hpp" startline="81" endline="81">neforce::registered_buffer::bytes</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1afcdd767ffc3cfda52723b70bb6ad8e6a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::stream::bind_reactor</definition>
+        <argsstring>(reactor &amp;ctx) noexcept</argsstring>
+        <name>bind_reactor</name>
+        <qualifiedname>neforce::stream::bind_reactor</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+<para>绑定所属 reactor </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件循环 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="83" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="83" bodyend="83"/>
+        <references refid="classneforce_1_1stream_1a97d884f6b26279f1e5ee3bb172629e65" compoundref="stream_8hpp" startline="92" endline="92">reactor_</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1stream_1aba1e2fac2fe4894e12ae8a6739ffff54" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> *</type>
+        <definition>reactor * neforce::stream::get_reactor</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_reactor</name>
+        <qualifiedname>neforce::stream::get_reactor</qualifiedname>
+        <briefdescription>
+<para>获取所属 reactor </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>事件循环指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="89" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="89" bodyend="89"/>
+        <references refid="classneforce_1_1stream_1a97d884f6b26279f1e5ee3bb172629e65" compoundref="stream_8hpp" startline="92" endline="92">reactor_</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>异步流完成契约 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>未显式传入取消槽时使用等待方协程自己的取消槽 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="5">
+        <label>neforce::ftp_client</label>
+        <link refid="classneforce_1_1ftp__client"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>neforce::ftp_session</label>
+        <link refid="classneforce_1_1ftp__session"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::ftp_socket</label>
+        <link refid="classneforce_1_1ftp__socket"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>neforce::ssl_socket</label>
+        <link refid="classneforce_1_1ssl__socket"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::ssl_stream</label>
+        <link refid="classneforce_1_1ssl__stream"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::stream</label>
+        <link refid="classneforce_1_1stream"/>
+      </node>
+      <node id="3">
+        <label>neforce::tcp_socket</label>
+        <link refid="classneforce_1_1tcp__socket"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::reactor</label>
+        <link refid="classneforce_1_1reactor"/>
+      </node>
+      <node id="1">
+        <label>neforce::stream</label>
+        <link refid="classneforce_1_1stream"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>reactor_</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/io/stream.hpp" bodystart="41" bodyend="93"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1stream_1a4d24e7f4ee7179a02f7cb2b76c48dce7" prot="public" virt="pure-virtual"><scope>neforce::stream</scope><name>async_read_some</name></member>
+      <member refid="classneforce_1_1stream_1adbaf5253e30887b2fa8dc616c29b896b" prot="public" virt="pure-virtual"><scope>neforce::stream</scope><name>async_write_some</name></member>
+      <member refid="classneforce_1_1stream_1afcdd767ffc3cfda52723b70bb6ad8e6a" prot="public" virt="non-virtual"><scope>neforce::stream</scope><name>bind_reactor</name></member>
+      <member refid="classneforce_1_1stream_1aba1e2fac2fe4894e12ae8a6739ffff54" prot="public" virt="non-virtual"><scope>neforce::stream</scope><name>get_reactor</name></member>
+      <member refid="classneforce_1_1stream_1aa9b03fc4c37d90077ad53c516dd03856" prot="public" virt="virtual"><scope>neforce::stream</scope><name>model</name></member>
+      <member refid="classneforce_1_1stream_1a97d884f6b26279f1e5ee3bb172629e65" prot="protected" virt="non-virtual"><scope>neforce::stream</scope><name>reactor_</name></member>
+      <member refid="classneforce_1_1stream_1af5ca91e4d5cb76efe2185a7ea1e4f313" prot="public" virt="virtual"><scope>neforce::stream</scope><name>read_into</name></member>
+      <member refid="classneforce_1_1stream_1a6cc45e24dbad80418d3b5bc9e28b6477" prot="public" virt="virtual"><scope>neforce::stream</scope><name>~stream</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

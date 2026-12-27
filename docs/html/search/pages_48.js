@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['常见问题_0',['❓ 常见问题',['../index.html#autotoc_md39',1,'']]]
+  ['布隆过滤器原理_0',['布隆过滤器原理',['../group___bloom_filter.html#bloom_filter_principles',1,'']]]
 ];

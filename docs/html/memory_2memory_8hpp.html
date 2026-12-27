@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: memory.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('memory_2memory_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('memory_2memory_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,43 +116,47 @@ $(function(){initNavTree('memory_2memory_8hpp.html','',''); });
 
 <p>内存操作函数  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="type__traits_8hpp_source.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="debug_8hpp_source.html">NeForce/core/exception/debug.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="simd_2memory_8hpp_source.html">NeForce/core/simd/memory.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="type__traits_8hpp_source.html">NeForce/core/typeinfo/type_traits.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 memory/memory.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="memory_2memory_8hpp__incl.svg" width="238" height="400"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="memory_2memory_8hpp__incl.svg" width="1554" height="1078"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="memory_2memory_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:ga5e08d60da165a1ac99e892d9efa6626f" id="r_ga5e08d60da165a1ac99e892d9efa6626f"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a> (void *__restrict dest, const void *__restrict src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga5e08d60da165a1ac99e892d9efa6626f" id="r_ga5e08d60da165a1ac99e892d9efa6626f"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga5e08d60da165a1ac99e892d9efa6626f">neforce::memory_copy</a> (void *__restrict dest, const void *__restrict src, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga5e08d60da165a1ac99e892d9efa6626f"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存  <br /></td></tr>
 <tr class="memitem:ga55209f5d75dd1fa831aeb6c946840c77" id="r_ga55209f5d75dd1fa831aeb6c946840c77"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga55209f5d75dd1fa831aeb6c946840c77 template"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga55209f5d75dd1fa831aeb6c946840c77">neforce::memory_copy</a> (T *__restrict dest, const T *__restrict src) noexcept</td></tr>
 <tr class="memdesc:ga55209f5d75dd1fa831aeb6c946840c77"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存  <br /></td></tr>
-<tr class="memitem:ga23f3f1e1c8c0e5a34459525fccdfac03" id="r_ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga23f3f1e1c8c0e5a34459525fccdfac03">neforce::memory_copy_offset</a> (void *__restrict dest, const void *__restrict src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga23f3f1e1c8c0e5a34459525fccdfac03" id="r_ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga23f3f1e1c8c0e5a34459525fccdfac03">neforce::memory_copy_offset</a> (void *__restrict dest, const void *__restrict src, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga23f3f1e1c8c0e5a34459525fccdfac03"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存并返回复制结束位置  <br /></td></tr>
-<tr class="memitem:ga15652324e3f09255d2052bd4eacf40f9" id="r_ga15652324e3f09255d2052bd4eacf40f9"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga15652324e3f09255d2052bd4eacf40f9">neforce::memory_copy_until</a> (void *dest, const void *src, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga15652324e3f09255d2052bd4eacf40f9" id="r_ga15652324e3f09255d2052bd4eacf40f9"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga15652324e3f09255d2052bd4eacf40f9">neforce::memory_copy_until</a> (void *dest, const void *src, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga15652324e3f09255d2052bd4eacf40f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存复制到目标内存，直到遇到特定字节  <br /></td></tr>
-<tr class="memitem:ga8211a331e086472eec2629de2ea7f163" id="r_ga8211a331e086472eec2629de2ea7f163"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga8211a331e086472eec2629de2ea7f163">neforce::memory_compare</a> (const void *lhs, const void *rhs, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga8211a331e086472eec2629de2ea7f163" id="r_ga8211a331e086472eec2629de2ea7f163"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga8211a331e086472eec2629de2ea7f163">neforce::memory_compare</a> (const void *lhs, const void *rhs, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga8211a331e086472eec2629de2ea7f163"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个内存区域的内容  <br /></td></tr>
 <tr class="memitem:ga32b854ce6d0ab3d6efa934fa79e683bf" id="r_ga32b854ce6d0ab3d6efa934fa79e683bf"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga32b854ce6d0ab3d6efa934fa79e683bf template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga32b854ce6d0ab3d6efa934fa79e683bf">neforce::memory_compare</a> (const T &amp;lhs, const T &amp;rhs) noexcept</td></tr>
 <tr class="memdesc:ga32b854ce6d0ab3d6efa934fa79e683bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个内存区域的内容  <br /></td></tr>
-<tr class="memitem:gaff8a4e50848006da9520683f2cdfc2b2" id="r_gaff8a4e50848006da9520683f2cdfc2b2"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gaff8a4e50848006da9520683f2cdfc2b2">neforce::memory_move</a> (void *dest, const void *src, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga52ddbed325ff2c2527f0b094850413ce" id="r_ga52ddbed325ff2c2527f0b094850413ce"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga52ddbed325ff2c2527f0b094850413ce">neforce::constant_time_equal</a> (const void *lhs, const void *rhs, size_t count) noexcept</td></tr>
+<tr class="memdesc:ga52ddbed325ff2c2527f0b094850413ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">恒定时间比较两个内存区域  <br /></td></tr>
+<tr class="memitem:gaff8a4e50848006da9520683f2cdfc2b2" id="r_gaff8a4e50848006da9520683f2cdfc2b2"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gaff8a4e50848006da9520683f2cdfc2b2">neforce::memory_move</a> (void *dest, const void *src, size_t count) noexcept</td></tr>
 <tr class="memdesc:gaff8a4e50848006da9520683f2cdfc2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">从源内存移动数据到目标内存  <br /></td></tr>
-<tr class="memitem:gab5ff3054f92c4812dc7271397c900065" id="r_gab5ff3054f92c4812dc7271397c900065"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gab5ff3054f92c4812dc7271397c900065">neforce::memory_set</a> (void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gab5ff3054f92c4812dc7271397c900065" id="r_gab5ff3054f92c4812dc7271397c900065"><td class="memItemLeft">constexpr void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gab5ff3054f92c4812dc7271397c900065">neforce::memory_set</a> (void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:gab5ff3054f92c4812dc7271397c900065"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定字节填充内存区域  <br /></td></tr>
-<tr class="memitem:gac83273a48377e6a3b08b0fc155778229" id="r_gac83273a48377e6a3b08b0fc155778229"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gac83273a48377e6a3b08b0fc155778229">neforce::memory_zero</a> (void *dest, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gac83273a48377e6a3b08b0fc155778229" id="r_gac83273a48377e6a3b08b0fc155778229"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gac83273a48377e6a3b08b0fc155778229">neforce::memory_zero</a> (void *dest, const size_t count) noexcept</td></tr>
 <tr class="memdesc:gac83273a48377e6a3b08b0fc155778229"><td class="mdescLeft">&#160;</td><td class="mdescRight">将内存区域清零  <br /></td></tr>
 <tr class="memitem:ga2a1b5b55c287398506cc55d2f65e854c" id="r_ga2a1b5b55c287398506cc55d2f65e854c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:ga2a1b5b55c287398506cc55d2f65e854c template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga2a1b5b55c287398506cc55d2f65e854c">neforce::memory_zero</a> (T *dest) noexcept</td></tr>
 <tr class="memdesc:ga2a1b5b55c287398506cc55d2f65e854c"><td class="mdescLeft">&#160;</td><td class="mdescRight">将内存区域清零  <br /></td></tr>
-<tr class="memitem:ga435d7aa3f981d443f484d01019e34163" id="r_ga435d7aa3f981d443f484d01019e34163"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga435d7aa3f981d443f484d01019e34163">neforce::memory_find</a> (const void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga435d7aa3f981d443f484d01019e34163" id="r_ga435d7aa3f981d443f484d01019e34163"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga435d7aa3f981d443f484d01019e34163">neforce::memory_find</a> (const void *dest, const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> value, size_t count) noexcept</td></tr>
 <tr class="memdesc:ga435d7aa3f981d443f484d01019e34163"><td class="mdescLeft">&#160;</td><td class="mdescRight">在内存中搜索特定字节  <br /></td></tr>
-<tr class="memitem:gaeb5007eb063ac03dcc5d0605d58e80c3" id="r_gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gaeb5007eb063ac03dcc5d0605d58e80c3">neforce::memory_find_pattern</a> (const void *<a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> data_len, const void *pattern, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> pattern_len) noexcept</td></tr>
+<tr class="memitem:gaeb5007eb063ac03dcc5d0605d58e80c3" id="r_gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="memItemLeft">constexpr const void *&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#gaeb5007eb063ac03dcc5d0605d58e80c3">neforce::memory_find_pattern</a> (const void *data, const size_t data_len, const void *pattern, const size_t pattern_len) noexcept</td></tr>
 <tr class="memdesc:gaeb5007eb063ac03dcc5d0605d58e80c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">在内存中搜索子模式  <br /></td></tr>
 <tr class="memitem:ga00796bd51f127d25f5291c15f35a8946" id="r_ga00796bd51f127d25f5291c15f35a8946"><td class="memTemplParams" colspan="2">template&lt;typename To, typename From&gt; </td></tr>
 <tr class="memitem:ga00796bd51f127d25f5291c15f35a8946 template"><td class="memItemLeft">constexpr To&#160;</td><td class="memItemRight"><a class="el" href="group___memory_functions.html#ga00796bd51f127d25f5291c15f35a8946">neforce::memory_cast</a> (const From &amp;value) noexcept</td></tr>
@@ -146,37 +171,37 @@ memory/memory.hpp 的引用(Include)关系图:</div>
 <tr class="memitem:gab1870ce94fc88b6a4c9ef4f177e8998d template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gab1870ce94fc88b6a4c9ef4f177e8998d">neforce::string_copy</a> (CharT *__restrict dest, const CharT *__restrict src) noexcept</td></tr>
 <tr class="memdesc:gab1870ce94fc88b6a4c9ef4f177e8998d"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制字符串  <br /></td></tr>
 <tr class="memitem:ga48e5640be4ef3d7f9b76e5d1ea49e408" id="r_ga48e5640be4ef3d7f9b76e5d1ea49e408"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga48e5640be4ef3d7f9b76e5d1ea49e408 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga48e5640be4ef3d7f9b76e5d1ea49e408">neforce::string_copy</a> (CharT *__restrict dest, const CharT *__restrict src, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga48e5640be4ef3d7f9b76e5d1ea49e408 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga48e5640be4ef3d7f9b76e5d1ea49e408">neforce::string_copy</a> (CharT *__restrict dest, const CharT *__restrict src, const size_t count) noexcept</td></tr>
 <tr class="memdesc:ga48e5640be4ef3d7f9b76e5d1ea49e408"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制指定长度的字符串  <br /></td></tr>
 <tr class="memitem:ga641f532bd55f1b1e0c5891a6e20d5216" id="r_ga641f532bd55f1b1e0c5891a6e20d5216"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:ga641f532bd55f1b1e0c5891a6e20d5216 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga641f532bd55f1b1e0c5891a6e20d5216">neforce::string_copy_offset</a> (CharT *__restrict dest, const CharT *__restrict src) noexcept</td></tr>
 <tr class="memdesc:ga641f532bd55f1b1e0c5891a6e20d5216"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制字符串并返回指向结尾的指针  <br /></td></tr>
 <tr class="memitem:ga55ff92f94c637c5412328c42ae89b41d" id="r_ga55ff92f94c637c5412328c42ae89b41d"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga55ff92f94c637c5412328c42ae89b41d template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga55ff92f94c637c5412328c42ae89b41d">neforce::string_copy_offset</a> (CharT *__restrict dest, const CharT *__restrict src, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga55ff92f94c637c5412328c42ae89b41d template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga55ff92f94c637c5412328c42ae89b41d">neforce::string_copy_offset</a> (CharT *__restrict dest, const CharT *__restrict src, const size_t count) noexcept</td></tr>
 <tr class="memdesc:ga55ff92f94c637c5412328c42ae89b41d"><td class="mdescLeft">&#160;</td><td class="mdescRight">复制指定长度的字符串并返回指向结尾的指针  <br /></td></tr>
 <tr class="memitem:ga26365e76cb9f3308439fb0405bd8a85d" id="r_ga26365e76cb9f3308439fb0405bd8a85d"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:ga26365e76cb9f3308439fb0405bd8a85d template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga26365e76cb9f3308439fb0405bd8a85d">neforce::string_compare</a> (const CharT *dest, const CharT *src) noexcept</td></tr>
 <tr class="memdesc:ga26365e76cb9f3308439fb0405bd8a85d"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个字符串  <br /></td></tr>
 <tr class="memitem:ga078b7a2e97b8bfcdbfced7b206f3014b" id="r_ga078b7a2e97b8bfcdbfced7b206f3014b"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga078b7a2e97b8bfcdbfced7b206f3014b template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga078b7a2e97b8bfcdbfced7b206f3014b">neforce::string_compare</a> (const CharT *dest, const CharT *src, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga078b7a2e97b8bfcdbfced7b206f3014b template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga078b7a2e97b8bfcdbfced7b206f3014b">neforce::string_compare</a> (const CharT *dest, const CharT *src, const size_t count) noexcept</td></tr>
 <tr class="memdesc:ga078b7a2e97b8bfcdbfced7b206f3014b"><td class="mdescLeft">&#160;</td><td class="mdescRight">比较两个字符串的前n个字符  <br /></td></tr>
 <tr class="memitem:gae4a9728a592b3178b625a2a0f2813573" id="r_gae4a9728a592b3178b625a2a0f2813573"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:gae4a9728a592b3178b625a2a0f2813573 template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gae4a9728a592b3178b625a2a0f2813573">neforce::string_compare_ignore_case</a> (const CharT *s1, const CharT *s2) noexcept</td></tr>
 <tr class="memdesc:gae4a9728a592b3178b625a2a0f2813573"><td class="mdescLeft">&#160;</td><td class="mdescRight">忽略大小写比较两个字符串  <br /></td></tr>
 <tr class="memitem:gac952f41b16017599691113bb2ba6c4ea" id="r_gac952f41b16017599691113bb2ba6c4ea"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:gac952f41b16017599691113bb2ba6c4ea template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gac952f41b16017599691113bb2ba6c4ea">neforce::string_compare_ignore_case</a> (const CharT *s1, const CharT *s2, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gac952f41b16017599691113bb2ba6c4ea template"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gac952f41b16017599691113bb2ba6c4ea">neforce::string_compare_ignore_case</a> (const CharT *s1, const CharT *s2, const size_t count) noexcept</td></tr>
 <tr class="memdesc:gac952f41b16017599691113bb2ba6c4ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">忽略大小写比较两个字符串的前n个字符  <br /></td></tr>
 <tr class="memitem:gaf9eef56646ba053a75f4175b18c854bd" id="r_gaf9eef56646ba053a75f4175b18c854bd"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:gaf9eef56646ba053a75f4175b18c854bd template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gaf9eef56646ba053a75f4175b18c854bd">neforce::string_length</a> (const CharT *str) noexcept</td></tr>
+<tr class="memitem:gaf9eef56646ba053a75f4175b18c854bd template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gaf9eef56646ba053a75f4175b18c854bd">neforce::string_length</a> (const CharT *str) noexcept</td></tr>
 <tr class="memdesc:gaf9eef56646ba053a75f4175b18c854bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算字符串长度  <br /></td></tr>
 <tr class="memitem:ga7ff6d6aba38174bc13be33473deb7b28" id="r_ga7ff6d6aba38174bc13be33473deb7b28"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga7ff6d6aba38174bc13be33473deb7b28 template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga7ff6d6aba38174bc13be33473deb7b28">neforce::string_length</a> (const CharT *str, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> max_len) noexcept</td></tr>
+<tr class="memitem:ga7ff6d6aba38174bc13be33473deb7b28 template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga7ff6d6aba38174bc13be33473deb7b28">neforce::string_length</a> (const CharT *str, const size_t max_len) noexcept</td></tr>
 <tr class="memdesc:ga7ff6d6aba38174bc13be33473deb7b28"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算字符串的最大长度  <br /></td></tr>
 <tr class="memitem:ga22dba016e920c04cf89f44069d45de07" id="r_ga22dba016e920c04cf89f44069d45de07"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:ga22dba016e920c04cf89f44069d45de07 template"><td class="memItemLeft">constexpr const CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga22dba016e920c04cf89f44069d45de07">neforce::string_find</a> (const CharT *str, const CharT chr) noexcept</td></tr>
 <tr class="memdesc:ga22dba016e920c04cf89f44069d45de07"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找字符在字符串中首次出现的位置  <br /></td></tr>
 <tr class="memitem:gabee07fc5f742f9c9633804830a11fd69" id="r_gabee07fc5f742f9c9633804830a11fd69"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:gabee07fc5f742f9c9633804830a11fd69 template"><td class="memItemLeft">constexpr const CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gabee07fc5f742f9c9633804830a11fd69">neforce::string_find</a> (const CharT *str, const CharT chr, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gabee07fc5f742f9c9633804830a11fd69 template"><td class="memItemLeft">constexpr const CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gabee07fc5f742f9c9633804830a11fd69">neforce::string_find</a> (const CharT *str, const CharT chr, const size_t count) noexcept</td></tr>
 <tr class="memdesc:gabee07fc5f742f9c9633804830a11fd69"><td class="mdescLeft">&#160;</td><td class="mdescRight">在前n个字符中查找字符首次出现的位置  <br /></td></tr>
 <tr class="memitem:ga297165a3b92ea802a3295a772c0c74f6" id="r_ga297165a3b92ea802a3295a772c0c74f6"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:ga297165a3b92ea802a3295a772c0c74f6 template"><td class="memItemLeft">constexpr const CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga297165a3b92ea802a3295a772c0c74f6">neforce::string_find_last</a> (const CharT *str, const CharT chr) noexcept</td></tr>
@@ -191,16 +216,16 @@ memory/memory.hpp 的引用(Include)关系图:</div>
 <tr class="memitem:ga2603341a03d82eac67624b168e72a628 template"><td class="memItemLeft">constexpr const CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga2603341a03d82eac67624b168e72a628">neforce::string_find_pattern_ignored_case</a> (const CharT *dest, const CharT *src) noexcept</td></tr>
 <tr class="memdesc:ga2603341a03d82eac67624b168e72a628"><td class="mdescLeft">&#160;</td><td class="mdescRight">忽略大小写查找子字符串在字符串中首次出现的位置  <br /></td></tr>
 <tr class="memitem:gab6f2dd8e2be31463bcbbd34c070aae2b" id="r_gab6f2dd8e2be31463bcbbd34c070aae2b"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:gab6f2dd8e2be31463bcbbd34c070aae2b template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gab6f2dd8e2be31463bcbbd34c070aae2b">neforce::string_span_in</a> (const CharT *str, const CharT *accept) noexcept</td></tr>
+<tr class="memitem:gab6f2dd8e2be31463bcbbd34c070aae2b template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gab6f2dd8e2be31463bcbbd34c070aae2b">neforce::string_span_in</a> (const CharT *str, const CharT *accept) noexcept</td></tr>
 <tr class="memdesc:gab6f2dd8e2be31463bcbbd34c070aae2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算字符串开头包含在指定字符集中的字符数  <br /></td></tr>
 <tr class="memitem:ga6d33e1a3dd16003e5be69ef724c43aeb" id="r_ga6d33e1a3dd16003e5be69ef724c43aeb"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga6d33e1a3dd16003e5be69ef724c43aeb template"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga6d33e1a3dd16003e5be69ef724c43aeb">neforce::string_span_not_in</a> (const CharT *str, const CharT *reject) noexcept</td></tr>
+<tr class="memitem:ga6d33e1a3dd16003e5be69ef724c43aeb template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga6d33e1a3dd16003e5be69ef724c43aeb">neforce::string_span_not_in</a> (const CharT *str, const CharT *reject) noexcept</td></tr>
 <tr class="memdesc:ga6d33e1a3dd16003e5be69ef724c43aeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算字符串开头不包含在指定字符集中的字符数  <br /></td></tr>
 <tr class="memitem:gae3c67d66fd0669bbaa1db109eb695089" id="r_gae3c67d66fd0669bbaa1db109eb695089"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:gae3c67d66fd0669bbaa1db109eb695089 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gae3c67d66fd0669bbaa1db109eb695089">neforce::string_set</a> (CharT *str, const CharT value) noexcept</td></tr>
 <tr class="memdesc:gae3c67d66fd0669bbaa1db109eb695089"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串中的所有字符设置为指定值  <br /></td></tr>
 <tr class="memitem:ga0b18137032cddd22685159ab8394d7a5" id="r_ga0b18137032cddd22685159ab8394d7a5"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:ga0b18137032cddd22685159ab8394d7a5 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga0b18137032cddd22685159ab8394d7a5">neforce::string_set</a> (CharT *str, const CharT value, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:ga0b18137032cddd22685159ab8394d7a5 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga0b18137032cddd22685159ab8394d7a5">neforce::string_set</a> (CharT *str, const CharT value, const size_t count) noexcept</td></tr>
 <tr class="memdesc:ga0b18137032cddd22685159ab8394d7a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">将字符串中的前n个字符设置为指定值  <br /></td></tr>
 <tr class="memitem:ga37a1e9f0dd807f251683fee32a2c4579" id="r_ga37a1e9f0dd807f251683fee32a2c4579"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
 <tr class="memitem:ga37a1e9f0dd807f251683fee32a2c4579 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#ga37a1e9f0dd807f251683fee32a2c4579">neforce::string_reverse</a> (CharT *str) noexcept</td></tr>
@@ -209,7 +234,7 @@ memory/memory.hpp 的引用(Include)关系图:</div>
 <tr class="memitem:gabf2f455603cc427e7490d02fbed22d92 template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gabf2f455603cc427e7490d02fbed22d92">neforce::string_concatenate</a> (CharT *__restrict dest, const CharT *__restrict src) noexcept</td></tr>
 <tr class="memdesc:gabf2f455603cc427e7490d02fbed22d92"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接两个字符串  <br /></td></tr>
 <tr class="memitem:gacb41c973201f31bd36f9bb38ca00325e" id="r_gacb41c973201f31bd36f9bb38ca00325e"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
-<tr class="memitem:gacb41c973201f31bd36f9bb38ca00325e template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gacb41c973201f31bd36f9bb38ca00325e">neforce::string_concatenate</a> (CharT *__restrict dest, const CharT *__restrict src, const <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a>) noexcept</td></tr>
+<tr class="memitem:gacb41c973201f31bd36f9bb38ca00325e template"><td class="memItemLeft">constexpr CharT *&#160;</td><td class="memItemRight"><a class="el" href="group___string_operations.html#gacb41c973201f31bd36f9bb38ca00325e">neforce::string_concatenate</a> (CharT *__restrict dest, const CharT *__restrict src, const size_t count) noexcept</td></tr>
 <tr class="memdesc:gacb41c973201f31bd36f9bb38ca00325e"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接源字符串的前n个字符到目标字符串  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -231,7 +256,7 @@ memory/memory.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>memory</b></li><li class="navelem"><a href="memory_2memory_8hpp.html">memory.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

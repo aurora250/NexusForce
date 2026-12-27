@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1notification" kind="class" language="C++" prot="public">
+    <compoundname>neforce::notification</compoundname>
+    <includes refid="notification_8hpp" local="no">notification.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1notification_1ae58b583d211b6508dcf1fd946ace315f" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::notification::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::notification::mutex_</qualifiedname>
+        <briefdescription>
+<para>保护条件变量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="35" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1notification_1a3192681ffdd78210a134db598caefb80" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
+        <definition>condition_variable neforce::notification::cv_</definition>
+        <argsstring></argsstring>
+        <name>cv_</name>
+        <qualifiedname>neforce::notification::cv_</qualifiedname>
+        <briefdescription>
+<para>等待通知 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="36" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1notification_1a9e20e3e5eea04837b3df2ef330f82bf2" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::notification::notified_yet_</definition>
+        <argsstring></argsstring>
+        <name>notified_yet_</name>
+        <qualifiedname>neforce::notification::notified_yet_</qualifiedname>
+        <briefdescription>
+<para>是否已发出通知 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="37" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="37" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1notification_1a189aa4dc503d8680da0f7a6aa12293ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::notification::notification</definition>
+        <argsstring>()=default</argsstring>
+        <name>notification</name>
+        <qualifiedname>neforce::notification::notification</qualifiedname>
+        <briefdescription>
+<para>默认构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="43" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a1c0fc4e47bd3a565d37a96602cf34c58" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::notification::notification</definition>
+        <argsstring>(bool prenotify)</argsstring>
+        <name>notification</name>
+        <qualifiedname>neforce::notification::notification</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>prenotify</declname>
+        </param>
+        <briefdescription>
+<para>带初始通知状态的构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prenotify</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>已通知状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="49" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="49" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a652e55e3c560763b62e64dad286cdbce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::notification::notification</definition>
+        <argsstring>(const notification &amp;)=delete</argsstring>
+        <name>notification</name>
+        <qualifiedname>neforce::notification::notification</qualifiedname>
+        <param>
+          <type>const notification &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="52" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a11c70367ca966e6e5828161390058579" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1notification_1a189aa4dc503d8680da0f7a6aa12293ad" kindref="member">notification</ref> &amp;</type>
+        <definition>notification &amp; neforce::notification::operator=</definition>
+        <argsstring>(const notification &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::notification::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1notification_1a189aa4dc503d8680da0f7a6aa12293ad" kindref="member">notification</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="53" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1ae9ab5a6cd811a824ce26af6929c4abef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::notification::~notification</definition>
+        <argsstring>()=default</argsstring>
+        <name>~notification</name>
+        <qualifiedname>neforce::notification::~notification</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="55" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a848a3799e1e3e2eea5abc26b92f47745" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::notification::notified</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>notified</name>
+        <qualifiedname>neforce::notification::notified</qualifiedname>
+        <briefdescription>
+<para>查询是否已通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否已通知 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="61" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="61" bodyend="61"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1afc323f0db8147c4b1aa27c6916076632" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::notification::wait</definition>
+        <argsstring>() const</argsstring>
+        <name>wait</name>
+        <qualifiedname>neforce::notification::wait</qualifiedname>
+        <briefdescription>
+<para>阻塞等待通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para>若尚未通知，则阻塞当前线程直到 <ref refid="classneforce_1_1notification_1a9723509d988201d760f4ff7a521cb442" kindref="member">notify()</ref> 被调用。 若在调用前已通知，则立即返回。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="69" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1ab707e3155cf6627809391763bd639ec7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::notification::wait_for</definition>
+        <argsstring>(milliseconds rest) const</argsstring>
+        <name>wait_for</name>
+        <qualifiedname>neforce::notification::wait_for</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>rest</declname>
+        </param>
+        <briefdescription>
+<para>限时等待通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rest</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大等待时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>若在超时前收到通知返回 true，否则返回 false。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="76" column="10"/>
+        <referencedby refid="classneforce_1_1notification_1a5e3b768ab88d94013dad5d3d43f73ae9" compoundref="notification_8hpp" startline="101" endline="103">wait</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a0a60416fa7274bbb00dcc3953a20ca8a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::notification::wait_until</definition>
+        <argsstring>(system_clock::time_point util) const</argsstring>
+        <name>wait_until</name>
+        <qualifiedname>neforce::notification::wait_until</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>util</declname>
+        </param>
+        <briefdescription>
+<para>等待直到指定时间点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>util</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绝对时间点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>若在时间点前收到通知返回 true，否则返回 false。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="83" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a9723509d988201d760f4ff7a521cb442" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::notification::notify</definition>
+        <argsstring>()</argsstring>
+        <name>notify</name>
+        <qualifiedname>neforce::notification::notify</qualifiedname>
+        <briefdescription>
+<para>发出通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1exception" kindref="compound">exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当重复调用通知时抛出</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+设置通知标志为 true，并唤醒所有正在等待的线程。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="91" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1notification_1a5e3b768ab88d94013dad5d3d43f73ae9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Rep</type>
+          </param>
+          <param>
+            <type>typename Period</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::notification::wait</definition>
+        <argsstring>(const duration&lt; Rep, Period &gt; &amp;timeout) const</argsstring>
+        <name>wait</name>
+        <qualifiedname>neforce::notification::wait</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1duration" kindref="compound">duration</ref>&lt; Rep, Period &gt; &amp;</type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>模板化的限时等待 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Rep</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>时间单位的数值类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Period</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>时间单位的周期类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>最大等待时长 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>若在超时前收到通知返回 true，否则返回 false。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="101" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="101" bodyend="103"/>
+        <references refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</references>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <references refid="classneforce_1_1notification_1ab707e3155cf6627809391763bd639ec7">wait_for</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>一次性通知类 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>提供轻量级的一次性事件通知机制。 通知状态不可复位，因此适用于一次性同步场景。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/notification.hpp" bodystart="33" bodyend="104"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1notification_1a3192681ffdd78210a134db598caefb80" prot="private" virt="non-virtual"><scope>neforce::notification</scope><name>cv_</name></member>
+      <member refid="classneforce_1_1notification_1ae58b583d211b6508dcf1fd946ace315f" prot="private" virt="non-virtual"><scope>neforce::notification</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1notification_1a189aa4dc503d8680da0f7a6aa12293ad" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>notification</name></member>
+      <member refid="classneforce_1_1notification_1a1c0fc4e47bd3a565d37a96602cf34c58" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>notification</name></member>
+      <member refid="classneforce_1_1notification_1a652e55e3c560763b62e64dad286cdbce" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>notification</name></member>
+      <member refid="classneforce_1_1notification_1a848a3799e1e3e2eea5abc26b92f47745" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>notified</name></member>
+      <member refid="classneforce_1_1notification_1a9e20e3e5eea04837b3df2ef330f82bf2" prot="private" virt="non-virtual"><scope>neforce::notification</scope><name>notified_yet_</name></member>
+      <member refid="classneforce_1_1notification_1a9723509d988201d760f4ff7a521cb442" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>notify</name></member>
+      <member refid="classneforce_1_1notification_1a11c70367ca966e6e5828161390058579" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1notification_1afc323f0db8147c4b1aa27c6916076632" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>wait</name></member>
+      <member refid="classneforce_1_1notification_1a5e3b768ab88d94013dad5d3d43f73ae9" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>wait</name></member>
+      <member refid="classneforce_1_1notification_1ab707e3155cf6627809391763bd639ec7" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>wait_for</name></member>
+      <member refid="classneforce_1_1notification_1a0a60416fa7274bbb00dcc3953a20ca8a" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>wait_until</name></member>
+      <member refid="classneforce_1_1notification_1ae9ab5a6cd811a824ce26af6929c4abef" prot="public" virt="non-virtual"><scope>neforce::notification</scope><name>~notification</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

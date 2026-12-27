@@ -1,10 +1,36 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___executor" kind="group">
     <compoundname>Executor</compoundname>
     <title>执行器</title>
-    <innerclass refid="classneforce_1_1executor" prot="public">neforce::executor</innerclass>
+    <innerclass refid="classneforce_1_1any__executor" prot="public">neforce::any_executor</innerclass>
+    <innerclass refid="classneforce_1_1inline__executor" prot="public">neforce::inline_executor</innerclass>
+    <innerclass refid="structneforce_1_1is__executor" prot="public">neforce::is_executor</innerclass>
     <innerclass refid="structneforce_1_1thread__pool__executor" prot="public">neforce::thread_pool_executor</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group___executor_1ga2d95a9d4660af60181d06584dfbaea55" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::is_executor_v</definition>
+        <argsstring></argsstring>
+        <name>is_executor_v</name>
+        <qualifiedname>neforce::is_executor_v</qualifiedname>
+        <briefdescription>
+<para>is_executor的便捷变量模板 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="109" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="109" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1any__executor_1a9a764141cd2a6f1b8d6b4957b2848041">neforce::any_executor::any_executor</referencedby>
+        <referencedby refid="structneforce_1_1signal_1a26798c5f7fa3e651d7cc1aa4525b0591" compoundref="signals_8hpp" startline="591" endline="606">neforce::signal&lt; T &gt;::emit_executor</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="func">
       <memberdef kind="function" id="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -31,7 +57,7 @@
         <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>Executor</parametername>
+<parametername><ref refid="group___executor" kindref="compound">执行器</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>执行器类型 </para>
@@ -59,10 +85,72 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/executor.hpp" line="112" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/executor.hpp" bodystart="112" bodyend="114"/>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
-        <references refid="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" compoundref="executor_8hpp" startline="112" endline="114">neforce::post</references>
-        <referencedby refid="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" compoundref="executor_8hpp" startline="112" endline="114">neforce::post</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="36" column="6" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" bodystart="36" bodyend="38"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" compoundref="executor_8hpp" startline="36" endline="38">neforce::post</references>
+        <referencedby refid="group___executor_1gaeed212374a5b8ed0d2cdda90e7bbb4f9" compoundref="executor_8hpp" startline="36" endline="38">neforce::post</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___executor_1ga593de793d8249b335a696ee93d9f2ae7" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>inline_executor &amp;</type>
+        <definition>inline_executor &amp; neforce::make_inline_executor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>make_inline_executor</name>
+        <qualifiedname>neforce::make_inline_executor</qualifiedname>
+        <briefdescription>
+<para>获取进程级内联执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>内联执行器引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" line="84" column="18" declfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/executor.hpp" declline="84" declcolumn="18"/>
+        <references refid="group___executor_1ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</references>
+        <referencedby refid="classneforce_1_1yield__awaiter_1a7a920ce6a0c7a56df5529c1e708b6dfd" compoundref="timer_8hpp" startline="200" endline="206">neforce::yield_awaiter::await_suspend</referencedby>
+        <referencedby refid="group___executor_1ga593de793d8249b335a696ee93d9f2ae7">neforce::make_inline_executor</referencedby>
+        <referencedby refid="classneforce_1_1task_1a6a6e88cad8255a85853df5a93e7e0878" compoundref="fiber_2task_8hpp" startline="448" endline="470">neforce::task&lt; T &gt;::sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1task_1ace2718f767b39bb32c0eb7ed6bb1dd44" compoundref="task_8hpp" startline="993" endline="1013">neforce::task&lt; T &gt;::sync_wait</referencedby>
+        <referencedby refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="group___coroutine_1ga282c42c1a3a532adad7e40a4f50ff60e" compoundref="compose_8hpp" startline="284" endline="308">neforce::when_all</referencedby>
+        <referencedby refid="group___coroutine_1gad9733952c75ab4fe7c3580812c743c46" compoundref="compose_8hpp" startline="320" endline="342">neforce::when_any</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>thread_pool_executor</type>
+        <definition>thread_pool_executor neforce::thread_pool::get_executor</definition>
+        <argsstring>(priority_type priority=priority_type{}) noexcept</argsstring>
+        <name>get_executor</name>
+        <qualifiedname>neforce::thread_pool::get_executor</qualifiedname>
+        <param>
+          <type>priority_type</type>
+          <declname>priority</declname>
+          <defval>priority_type{}</defval>
+        </param>
+        <briefdescription>
+<para>获取指定优先级的执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>priority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>任务优先级 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>执行器适配器 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" line="762" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/thread_pool.hpp" bodystart="1244" bodyend="1246"/>
+        <references refid="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" compoundref="thread__pool_8hpp" startline="1244" endline="1246">neforce::thread_pool::get_executor</references>
+        <referencedby refid="group___executor_1gaa9726d3678c12da27df1a2453fc09c2f" compoundref="thread__pool_8hpp" startline="1244" endline="1246">neforce::thread_pool::get_executor</referencedby>
+        <referencedby refid="classneforce_1_1thread__pool_1aedb99ec1bd6102eb4d6a3588e053b431">neforce::thread_pool::start</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

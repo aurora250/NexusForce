@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['旧式仿函数基类_0',['旧式仿函数基类',['../group___legacy_function_adapters.html',1,'']]]
+  ['文件系统_20file_0',['📁 文件系统 (File)',['../index.html#autotoc_md26',1,'']]],
+  ['文件_1',['文件',['../group___file.html',1,'']]]
 ];

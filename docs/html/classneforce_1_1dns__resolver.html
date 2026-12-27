@@ -1,0 +1,2347 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::dns_resolver类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1dns__resolver.html','','classneforce_1_1dns__resolver-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::dns_resolver类 参考<div class="ingroups"><a class="el" href="group___d_n_s.html">DNS</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DNS 解析器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dns__resolver_8hpp_source.html">dns_resolver.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dns__resolver_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DNS客户端配置  <a href="structneforce_1_1dns__resolver_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:abeaa545a872dc456a1cead2983464462" id="r_abeaa545a872dc456a1cead2983464462"><td class="memItemLeft"><a id="abeaa545a872dc456a1cead2983464462" name="abeaa545a872dc456a1cead2983464462"></a>
+&#160;</td><td class="memItemRight"><b>dns_resolver</b> ()</td></tr>
+<tr class="memdesc:abeaa545a872dc456a1cead2983464462"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a162ea164b0a872b08e33e7c6d4871228" id="r_a162ea164b0a872b08e33e7c6d4871228"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a162ea164b0a872b08e33e7c6d4871228">dns_resolver</a> (<a class="el" href="structneforce_1_1dns__resolver_1_1config.html">config</a> cfg, <a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx, bool use_tcp=false)</td></tr>
+<tr class="memdesc:a162ea164b0a872b08e33e7c6d4871228"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a260e8ce9a77ef91b96b1f603bb83fd12" id="r_a260e8ce9a77ef91b96b1f603bb83fd12"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a260e8ce9a77ef91b96b1f603bb83fd12">set_config</a> (<a class="el" href="structneforce_1_1dns__resolver_1_1config.html">config</a> cfg)</td></tr>
+<tr class="memdesc:a260e8ce9a77ef91b96b1f603bb83fd12"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端配置  <br /></td></tr>
+<tr class="memitem:a2145c1329021494a98cb5238f0037233" id="r_a2145c1329021494a98cb5238f0037233"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2145c1329021494a98cb5238f0037233">set_timeout</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout) noexcept</td></tr>
+<tr class="memdesc:a2145c1329021494a98cb5238f0037233"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置超时时间  <br /></td></tr>
+<tr class="memitem:a654a18f0beb85dd829b8184ca35b1499" id="r_a654a18f0beb85dd829b8184ca35b1499"><td class="memItemLeft"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><a class="el" href="#a654a18f0beb85dd829b8184ca35b1499">timeout</a> () const noexcept</td></tr>
+<tr class="memdesc:a654a18f0beb85dd829b8184ca35b1499"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取单轮查询超时时间  <br /></td></tr>
+<tr class="memitem:a9b9150c1cbd1acfa4d5bf485f4cfa70b" id="r_a9b9150c1cbd1acfa4d5bf485f4cfa70b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9b9150c1cbd1acfa4d5bf485f4cfa70b">set_use_tcp</a> (bool use_tcp) noexcept</td></tr>
+<tr class="memdesc:a9b9150c1cbd1acfa4d5bf485f4cfa70b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否使用 TCP  <br /></td></tr>
+<tr class="memitem:a93dfbbd57a541550b08a3cdd63acc1d5" id="r_a93dfbbd57a541550b08a3cdd63acc1d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a93dfbbd57a541550b08a3cdd63acc1d5">set_cache_ttl</a> (<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> ttl) noexcept</td></tr>
+<tr class="memdesc:a93dfbbd57a541550b08a3cdd63acc1d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置缓存 TTL 上限  <br /></td></tr>
+<tr class="memitem:a69b93cd4f7eb679889e49557e3bcbf99" id="r_a69b93cd4f7eb679889e49557e3bcbf99"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a69b93cd4f7eb679889e49557e3bcbf99">set_recursion_desired</a> (bool rd)</td></tr>
+<tr class="memdesc:a69b93cd4f7eb679889e49557e3bcbf99"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否期望递归查询  <br /></td></tr>
+<tr class="memitem:a41853944d1f2ccce6d688e8f82329b58" id="r_a41853944d1f2ccce6d688e8f82329b58"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a41853944d1f2ccce6d688e8f82329b58">set_iterative</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a41853944d1f2ccce6d688e8f82329b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">启用或禁用递归迭代解析  <br /></td></tr>
+<tr class="memitem:af7eb89f13ccf6d89be7aaa9db91f51b4" id="r_af7eb89f13ccf6d89be7aaa9db91f51b4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af7eb89f13ccf6d89be7aaa9db91f51b4">iterative</a> () const noexcept</td></tr>
+<tr class="memdesc:af7eb89f13ccf6d89be7aaa9db91f51b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用递归迭代解析  <br /></td></tr>
+<tr class="memitem:a0a7cf25de69d7f719a7b17d94c97578a" id="r_a0a7cf25de69d7f719a7b17d94c97578a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0a7cf25de69d7f719a7b17d94c97578a">set_edns_udp_payload</a> (<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> payload_size) noexcept</td></tr>
+<tr class="memdesc:a0a7cf25de69d7f719a7b17d94c97578a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 EDNS0 UDP 载荷大小  <br /></td></tr>
+<tr class="memitem:a57d55be6e72bd8bfdfbbb3f2bd39fdc4" id="r_a57d55be6e72bd8bfdfbbb3f2bd39fdc4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a57d55be6e72bd8bfdfbbb3f2bd39fdc4">set_edns_options</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt; options) noexcept</td></tr>
+<tr class="memdesc:a57d55be6e72bd8bfdfbbb3f2bd39fdc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置每个查询附加的 EDNS0 选项  <br /></td></tr>
+<tr class="memitem:a30fb4c406742d5aedc083c9d56e6eed3" id="r_a30fb4c406742d5aedc083c9d56e6eed3"><td class="memItemLeft">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a30fb4c406742d5aedc083c9d56e6eed3">edns_options</a> () const noexcept</td></tr>
+<tr class="memdesc:a30fb4c406742d5aedc083c9d56e6eed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前 EDNS0 选项  <br /></td></tr>
+<tr class="memitem:a62711e6026c81010fbdafe1ae7db0512" id="r_a62711e6026c81010fbdafe1ae7db0512"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a62711e6026c81010fbdafe1ae7db0512">set_cookies</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:a62711e6026c81010fbdafe1ae7db0512"><td class="mdescLeft">&#160;</td><td class="mdescRight">启用或禁用自动 DNS Cookie 协商  <br /></td></tr>
+<tr class="memitem:adab83efa21fff7a258b60783e6df03b0" id="r_adab83efa21fff7a258b60783e6df03b0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adab83efa21fff7a258b60783e6df03b0">cookies</a> () const noexcept</td></tr>
+<tr class="memdesc:adab83efa21fff7a258b60783e6df03b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用自动 DNS Cookie 协商  <br /></td></tr>
+<tr class="memitem:a2f96485124a656e59a38fa667f4a6b32" id="r_a2f96485124a656e59a38fa667f4a6b32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2f96485124a656e59a38fa667f4a6b32">set_dnssec_ok</a> (bool ok) noexcept</td></tr>
+<tr class="memdesc:a2f96485124a656e59a38fa667f4a6b32"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置是否请求 DNSSEC  <br /></td></tr>
+<tr class="memitem:aa3390f529d9b46192ec69c6eccfd0b9a" id="r_aa3390f529d9b46192ec69c6eccfd0b9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa3390f529d9b46192ec69c6eccfd0b9a">set_require_dnssec</a> (bool require) noexcept</td></tr>
+<tr class="memdesc:aa3390f529d9b46192ec69c6eccfd0b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">要求使用已通过 DNSSEC 验证的上游应答  <br /></td></tr>
+<tr class="memitem:ae9a3ef71c5a5b6546aa0fc16e2e10878" id="r_ae9a3ef71c5a5b6546aa0fc16e2e10878"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae9a3ef71c5a5b6546aa0fc16e2e10878">require_dnssec</a> () const noexcept</td></tr>
+<tr class="memdesc:ae9a3ef71c5a5b6546aa0fc16e2e10878"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否要求上游 DNSSEC 认证  <br /></td></tr>
+<tr class="memitem:a2a6a98ece6d43c2da350bdf2f19785df" id="r_a2a6a98ece6d43c2da350bdf2f19785df"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2a6a98ece6d43c2da350bdf2f19785df">set_validate_dnssec</a> (bool enable)</td></tr>
+<tr class="memdesc:a2a6a98ece6d43c2da350bdf2f19785df"><td class="mdescLeft">&#160;</td><td class="mdescRight">启用本地 DNSSEC 链验证  <br /></td></tr>
+<tr class="memitem:a1f40c184defcdc64ce810217f038e7e8" id="r_a1f40c184defcdc64ce810217f038e7e8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1f40c184defcdc64ce810217f038e7e8">validate_dnssec</a> () const noexcept</td></tr>
+<tr class="memdesc:a1f40c184defcdc64ce810217f038e7e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否启用本地 DNSSEC 链验证  <br /></td></tr>
+<tr class="memitem:a4b1514ffd4787bc41b43cb74e32e4316" id="r_a4b1514ffd4787bc41b43cb74e32e4316"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b1514ffd4787bc41b43cb74e32e4316">set_max_udp_retries</a> (<a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> retries) noexcept</td></tr>
+<tr class="memdesc:a4b1514ffd4787bc41b43cb74e32e4316"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 UDP 最大重试次数  <br /></td></tr>
+<tr class="memitem:ace07c0457a76736ba260e10bde656e0a" id="r_ace07c0457a76736ba260e10bde656e0a"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ace07c0457a76736ba260e10bde656e0a">max_udp_retries</a> () const noexcept</td></tr>
+<tr class="memdesc:ace07c0457a76736ba260e10bde656e0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 UDP 最大重试次数  <br /></td></tr>
+<tr class="memitem:ac5b526830ac06e3b40b5b196e8ba2bd0" id="r_ac5b526830ac06e3b40b5b196e8ba2bd0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac5b526830ac06e3b40b5b196e8ba2bd0">set_randomize_case</a> (bool enable) noexcept</td></tr>
+<tr class="memdesc:ac5b526830ac06e3b40b5b196e8ba2bd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 0x20 随机大小写编码开关  <br /></td></tr>
+<tr class="memitem:a947081e686ac40abefeb7ad44738a7b2" id="r_a947081e686ac40abefeb7ad44738a7b2"><td class="memItemLeft"><a id="a947081e686ac40abefeb7ad44738a7b2" name="a947081e686ac40abefeb7ad44738a7b2"></a>
+void&#160;</td><td class="memItemRight"><b>clear_cache</b> () noexcept</td></tr>
+<tr class="memdesc:a947081e686ac40abefeb7ad44738a7b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空缓存 <br /></td></tr>
+<tr class="memitem:a67f143f26c97b3ef7a698f8b3f7fc71a" id="r_a67f143f26c97b3ef7a698f8b3f7fc71a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67f143f26c97b3ef7a698f8b3f7fc71a">set_cache_capacity</a> (<a class="el" href="classneforce_1_1byte__size.html">byte_size</a> capacity)</td></tr>
+<tr class="memdesc:a67f143f26c97b3ef7a698f8b3f7fc71a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置缓存容量  <br /></td></tr>
+<tr class="memitem:ab981674a693e30ea8132dea89b7c2b2c" id="r_ab981674a693e30ea8132dea89b7c2b2c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab981674a693e30ea8132dea89b7c2b2c">set_serve_stale</a> (<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> window)</td></tr>
+<tr class="memdesc:ab981674a693e30ea8132dea89b7c2b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置陈旧缓存窗口  <br /></td></tr>
+<tr class="memitem:a3a09f1e789b5a5eaf60040c080273235" id="r_a3a09f1e789b5a5eaf60040c080273235"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3a09f1e789b5a5eaf60040c080273235">set_prefetch_threshold</a> (<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> threshold)</td></tr>
+<tr class="memdesc:a3a09f1e789b5a5eaf60040c080273235"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置预取阈值  <br /></td></tr>
+<tr class="memitem:a9398f6788e4896e87da8f05a16df76b9" id="r_a9398f6788e4896e87da8f05a16df76b9"><td class="memItemLeft"><a class="el" href="structneforce_1_1dns__cache__stats.html">dns_cache_stats</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9398f6788e4896e87da8f05a16df76b9">cache_stats</a> () const</td></tr>
+<tr class="memdesc:a9398f6788e4896e87da8f05a16df76b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取缓存统计  <br /></td></tr>
+<tr class="memitem:ad6cddb206a253d2886c9a4a8a453345c" id="r_ad6cddb206a253d2886c9a4a8a453345c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad6cddb206a253d2886c9a4a8a453345c">set_context</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx) noexcept</td></tr>
+<tr class="memdesc:ad6cddb206a253d2886c9a4a8a453345c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置异步 I/O 上下文  <br /></td></tr>
+<tr class="memitem:a74058de914f24f45895d4192412b06a3" id="r_a74058de914f24f45895d4192412b06a3"><td class="memItemLeft"><a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a74058de914f24f45895d4192412b06a3">context</a> () const noexcept</td></tr>
+<tr class="memdesc:a74058de914f24f45895d4192412b06a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取异步 I/O 上下文  <br /></td></tr>
+<tr class="memitem:ae73ae9441418f723de663cac775555b6" id="r_ae73ae9441418f723de663cac775555b6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae73ae9441418f723de663cac775555b6">poll</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0))</td></tr>
+<tr class="memdesc:ae73ae9441418f723de663cac775555b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">驱动一次异步 I/O 事件循环  <br /></td></tr>
+<tr class="memitem:ae0fa2917bce85b5d858113090e35beb0" id="r_ae0fa2917bce85b5d858113090e35beb0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0fa2917bce85b5d858113090e35beb0">post</a> (function&lt; void()&gt; handler)</td></tr>
+<tr class="memdesc:ae0fa2917bce85b5d858113090e35beb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">向异步 I/O 上下文投递任务  <br /></td></tr>
+<tr class="memitem:a3acdada37a8babdde2169698292ed9a6" id="r_a3acdada37a8babdde2169698292ed9a6"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3acdada37a8babdde2169698292ed9a6">prefetch_keys</a> () const</td></tr>
+<tr class="memdesc:a3acdada37a8babdde2169698292ed9a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前需要预取的缓存键  <br /></td></tr>
+<tr class="memitem:aae21f7050e7a9ac9d25163d807acac25" id="r_aae21f7050e7a9ac9d25163d807acac25"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aae21f7050e7a9ac9d25163d807acac25">prefetch</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain, <a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type, <a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> qclass=<a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>)</td></tr>
+<tr class="memdesc:aae21f7050e7a9ac9d25163d807acac25"><td class="mdescLeft">&#160;</td><td class="mdescRight">主动刷新指定名称的缓存  <br /></td></tr>
+<tr class="memitem:a55499305a52b9cc42ae23febc3d98521" id="r_a55499305a52b9cc42ae23febc3d98521"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a55499305a52b9cc42ae23febc3d98521">load_system_config</a> ()</td></tr>
+<tr class="memdesc:a55499305a52b9cc42ae23febc3d98521"><td class="mdescLeft">&#160;</td><td class="mdescRight">从系统配置加载名称服务器、搜索域、ndots、超时与 rotate  <br /></td></tr>
+<tr class="memitem:a8d85e2ad6f9b280769d9c6608b622fba" id="r_a8d85e2ad6f9b280769d9c6608b622fba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d85e2ad6f9b280769d9c6608b622fba">set_system_config</a> (<a class="el" href="classneforce_1_1dns__system__config.html">dns_system_config</a> system_config)</td></tr>
+<tr class="memdesc:a8d85e2ad6f9b280769d9c6608b622fba"><td class="mdescLeft">&#160;</td><td class="mdescRight">应用显式系统配置  <br /></td></tr>
+<tr class="memitem:a1aedf6a7f608f3e79927e81f1538dea2" id="r_a1aedf6a7f608f3e79927e81f1538dea2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1aedf6a7f608f3e79927e81f1538dea2">reload_system_config</a> ()</td></tr>
+<tr class="memdesc:a1aedf6a7f608f3e79927e81f1538dea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">系统配置变化时重新加载  <br /></td></tr>
+<tr class="memitem:aa709a8aa2b9fd11e0651f5be0e70aa78" id="r_aa709a8aa2b9fd11e0651f5be0e70aa78"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__server.html">dns_server</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa709a8aa2b9fd11e0651f5be0e70aa78">server_health</a> () const</td></tr>
+<tr class="memdesc:aa709a8aa2b9fd11e0651f5be0e70aa78"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取上游健康状态快照  <br /></td></tr>
+<tr class="memitem:a3023d8e6f30d855e194bd07fcdd650bb" id="r_a3023d8e6f30d855e194bd07fcdd650bb"><td class="memItemLeft"><a id="a3023d8e6f30d855e194bd07fcdd650bb" name="a3023d8e6f30d855e194bd07fcdd650bb"></a>
+void&#160;</td><td class="memItemRight"><b>reset_server_health</b> ()</td></tr>
+<tr class="memdesc:a3023d8e6f30d855e194bd07fcdd650bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置上游健康状态 <br /></td></tr>
+<tr class="memitem:a72dd196320e418557304cc0e3baadea4" id="r_a72dd196320e418557304cc0e3baadea4"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a72dd196320e418557304cc0e3baadea4">resolve_host</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> host, <a class="el" href="structneforce_1_1ports.html">ports</a> port=<a class="el" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3">ports::undef</a>, bool prefer_ipv6=false)</td></tr>
+<tr class="memdesc:a72dd196320e418557304cc0e3baadea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析主机的 A/AAAA 地址  <br /></td></tr>
+<tr class="memitem:a86e81669079875d1c44c7536743579cb" id="r_a86e81669079875d1c44c7536743579cb"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__endpoint.html">dns_endpoint</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a86e81669079875d1c44c7536743579cb">resolve_endpoints</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> host, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> service, bool prefer_ipv6=false)</td></tr>
+<tr class="memdesc:a86e81669079875d1c44c7536743579cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析主机与服务的端点列表  <br /></td></tr>
+<tr class="memitem:a353f07df01e0f3a8a8a29dc014f7549b" id="r_a353f07df01e0f3a8a8a29dc014f7549b"><td class="memItemLeft"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a353f07df01e0f3a8a8a29dc014f7549b">connect_host</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> host, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> service, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000), bool prefer_ipv6=false)</td></tr>
+<tr class="memdesc:a353f07df01e0f3a8a8a29dc014f7549b"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析主机并执行 Happy Eyeballs 竞速连接  <br /></td></tr>
+<tr class="memitem:a2ef72a88e25f384c80cb61fa2e5e7c6e" id="r_a2ef72a88e25f384c80cb61fa2e5e7c6e"><td class="memItemLeft"><a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2ef72a88e25f384c80cb61fa2e5e7c6e">query</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain, <a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type=<a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a>, <a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> qclass=<a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>)</td></tr>
+<tr class="memdesc:a2ef72a88e25f384c80cb61fa2e5e7c6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行DNS查询  <br /></td></tr>
+<tr class="memitem:a5e3f6102bb5bb27d510c9923db8f45d7" id="r_a5e3f6102bb5bb27d510c9923db8f45d7"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5e3f6102bb5bb27d510c9923db8f45d7">async_query</a> (<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> domain, <a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type=<a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a>, <a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> qclass=<a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot={})</td></tr>
+<tr class="memdesc:a5e3f6102bb5bb27d510c9923db8f45d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">异步DNS查询  <br /></td></tr>
+<tr class="memitem:a1fc8b4331d9813f80c29d177a2f4786c" id="r_a1fc8b4331d9813f80c29d177a2f4786c"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1fc8b4331d9813f80c29d177a2f4786c">resolve_a</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a1fc8b4331d9813f80c29d177a2f4786c"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 A 记录  <br /></td></tr>
+<tr class="memitem:a76dc93a9dd952993699111fb44d23c05" id="r_a76dc93a9dd952993699111fb44d23c05"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a76dc93a9dd952993699111fb44d23c05">resolve_aaaa</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a76dc93a9dd952993699111fb44d23c05"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 AAAA 记录  <br /></td></tr>
+<tr class="memitem:a4f162426f659adeb744c254d2f819b1e" id="r_a4f162426f659adeb744c254d2f819b1e"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4f162426f659adeb744c254d2f819b1e">resolve_cname</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a4f162426f659adeb744c254d2f819b1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 CNAME 记录  <br /></td></tr>
+<tr class="memitem:af86773aae8b2d63a8b77ad7e51ec2bc6" id="r_af86773aae8b2d63a8b77ad7e51ec2bc6"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af86773aae8b2d63a8b77ad7e51ec2bc6">resolve_mx</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:af86773aae8b2d63a8b77ad7e51ec2bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 MX 记录  <br /></td></tr>
+<tr class="memitem:a6328cfca79921e5fa274bd5f592ebc66" id="r_a6328cfca79921e5fa274bd5f592ebc66"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6328cfca79921e5fa274bd5f592ebc66">resolve_txt</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:a6328cfca79921e5fa274bd5f592ebc66"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 TXT 记录  <br /></td></tr>
+<tr class="memitem:ab3889458ad12251e44d92d1c773e6ab4" id="r_ab3889458ad12251e44d92d1c773e6ab4"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab3889458ad12251e44d92d1c773e6ab4">resolve_srv</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:ab3889458ad12251e44d92d1c773e6ab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 SRV 记录  <br /></td></tr>
+<tr class="memitem:afa182d59fb891321530e3f4d7749f347" id="r_afa182d59fb891321530e3f4d7749f347"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afa182d59fb891321530e3f4d7749f347">resolve_srv_ordered</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:afa182d59fb891321530e3f4d7749f347"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 RFC 2782 优先级与权重排序 SRV 记录  <br /></td></tr>
+<tr class="memitem:aa2660fdc1c8fa6ef0ffb01b8ff30228e" id="r_aa2660fdc1c8fa6ef0ffb01b8ff30228e"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa2660fdc1c8fa6ef0ffb01b8ff30228e">select_srv</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:aa2660fdc1c8fa6ef0ffb01b8ff30228e"><td class="mdescLeft">&#160;</td><td class="mdescRight">选择一条 SRV 目标  <br /></td></tr>
+<tr class="memitem:addb3c8e3036e05ff4180f3061a9ce955" id="r_addb3c8e3036e05ff4180f3061a9ce955"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__soa__record.html">dns_soa_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#addb3c8e3036e05ff4180f3061a9ce955">resolve_soa</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain)</td></tr>
+<tr class="memdesc:addb3c8e3036e05ff4180f3061a9ce955"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 SOA 记录  <br /></td></tr>
+<tr class="memitem:a7dd3085d044b656a56e54b656e231cd0" id="r_a7dd3085d044b656a56e54b656e231cd0"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7dd3085d044b656a56e54b656e231cd0">reverse_query</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> ip)</td></tr>
+<tr class="memdesc:a7dd3085d044b656a56e54b656e231cd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">反向查询  <br /></td></tr>
+<tr class="memitem:a045a3663e32fc414d52d3400f3f4e6a1" id="r_a045a3663e32fc414d52d3400f3f4e6a1"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a045a3663e32fc414d52d3400f3f4e6a1">batch_query</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;domains, <a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type=<a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a>)</td></tr>
+<tr class="memdesc:a045a3663e32fc414d52d3400f3f4e6a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量查询  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ab03675489615a014fbba8cea747f03d5" id="r_ab03675489615a014fbba8cea747f03d5"><td class="memItemLeft">static <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab03675489615a014fbba8cea747f03d5">effective_cache_ttl</a> (const <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &amp;result<a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>, <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> cap)</td></tr>
+<tr class="memdesc:ab03675489615a014fbba8cea747f03d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算缓存生效TTL  <br /></td></tr>
+<tr class="memitem:a586574ca22f0d83c1b6d5e35c6c5a1d6" id="r_a586574ca22f0d83c1b6d5e35c6c5a1d6"><td class="memItemLeft">static <a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a586574ca22f0d83c1b6d5e35c6c5a1d6">connect_endpoints</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt; &amp;endpoints, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout, <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> attempt_delay=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(250))</td></tr>
+<tr class="memdesc:a586574ca22f0d83c1b6d5e35c6c5a1d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 Happy Eyeballs 竞速连接多个端点  <br /></td></tr>
+<tr class="memitem:a12a4fda111228ee51814e6f71688914b" id="r_a12a4fda111228ee51814e6f71688914b"><td class="memItemLeft">static <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a12a4fda111228ee51814e6f71688914b">order_srv_records</a> (<a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt; records)</td></tr>
+<tr class="memdesc:a12a4fda111228ee51814e6f71688914b"><td class="mdescLeft">&#160;</td><td class="mdescRight">对已获得的 SRV 记录按 RFC 2782 排序  <br /></td></tr>
+<tr class="memitem:a45b1b7feefee06fdb2b032e6c0fd8d05" id="r_a45b1b7feefee06fdb2b032e6c0fd8d05"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a45b1b7feefee06fdb2b032e6c0fd8d05">reverse_name</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> ip)</td></tr>
+<tr class="memdesc:a45b1b7feefee06fdb2b032e6c0fd8d05"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造反向查询域名  <br /></td></tr>
+<tr class="memitem:a751eee4c29d84274d13568ed412eafe0" id="r_a751eee4c29d84274d13568ed412eafe0"><td class="memItemLeft">static <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#a751eee4c29d84274d13568ed412eafe0">build_query</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> domain, <a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a> type=<a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a>, <a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a> qclass=<a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a>, bool rd=true, bool edns_enable=true, bool dnssec_ok=false, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> edns_payload=<a class="el" href="dns__message_8hpp.html#a66c7c93f12407c556aa6c570ade6c4e1">edns::default_udp_payload</a>, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> case_pattern={}, const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt; &amp;edns_options={})</td></tr>
+<tr class="memdesc:a751eee4c29d84274d13568ed412eafe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建 DNS 查询消息  <br /></td></tr>
+<tr class="memitem:a141628df5f53ca0520c6904e475c7ee8" id="r_a141628df5f53ca0520c6904e475c7ee8"><td class="memItemLeft">static <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a141628df5f53ca0520c6904e475c7ee8">parse_response</a> (const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;response, <a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> expected_id=0, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> expected_question={})</td></tr>
+<tr class="memdesc:a141628df5f53ca0520c6904e475c7ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 DNS 响应消息  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>DNS 解析器 </p>
+<p>支持存根（stub）与迭代（iterative）两种模式。 存根模式向配置的递归上游查询，迭代模式从根提示开始逐级跟随委派并使用 RD=0 直接查询权威服务器。</p>
+<p>提供缓存、超时/重试、EDNS0、TCP fallback、同步/异步 DoT/DoH、 搜索域/hosts、上游故障切换与可选的本地 DNSSEC 链验证。</p>
+<p>主要功能：</p><ul>
+<li>DNS查询</li>
+<li>DNS缓存</li>
+<li>同步/异步查询</li>
+<li>批量查询</li>
+<li>IPv4 / IPv6 反向查询</li>
+<li>TCP/UDP协议自动切换</li>
+<li>UDP超时自动重试</li>
+<li>0x20 随机大小写编码与响应校验</li>
+<li>源端口定期轮换</li>
+<li>根提示迭代解析、委派/glue/bailiwick 校验</li>
+<li>DNSSEC RRSIG/DNSKEY/DS 链验证与 NSEC/NSEC3 否定证明 </li>
+</ul>
+
+<p class="definition">在文件 <a class="el" href="dns__resolver_8hpp_source.html">dns_resolver.hpp</a> 第 <a class="el" href="dns__resolver_8hpp_source.html#l00077">77</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a162ea164b0a872b08e33e7c6d4871228" name="a162ea164b0a872b08e33e7c6d4871228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a162ea164b0a872b08e33e7c6d4871228">&#9670;&#160;</a></span>dns_resolver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::dns_resolver::dns_resolver </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__resolver_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>use_tcp</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>客户端配置 </td></tr>
+    <tr><td class="paramname">ctx</td><td>异步 I/O 执行上下文 </td></tr>
+    <tr><td class="paramname">use_tcp</td><td>是否强制使用 TCP </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classneforce_1_1dns__exception.html" title="DNS异常类">dns_exception</a></td><td>配置无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#abeaa545a872dc456a1cead2983464462">dns_resolver()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a5e3f6102bb5bb27d510c9923db8f45d7" name="a5e3f6102bb5bb27d510c9923db8f45d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e3f6102bb5bb27d510c9923db8f45d7">&#9670;&#160;</a></span>async_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt; &gt; neforce::dns_resolver::async_query </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a></td>          <td class="paramname"><span class="paramname"><em>qclass</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>异步DNS查询 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+    <tr><td class="paramname">qclass</td><td>查询类 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>查询结果或错误码 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="dns__message_8hpp_source.html#l00323">neforce::dns_record::A</a> , 以及 <a class="el" href="dns__message_8hpp_source.html#l00292">internet</a>.</p>
+
+</div>
+</div>
+<a id="a045a3663e32fc414d52d3400f3f4e6a1" name="a045a3663e32fc414d52d3400f3f4e6a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a045a3663e32fc414d52d3400f3f4e6a1">&#9670;&#160;</a></span>batch_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &gt; neforce::dns_resolver::batch_query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>domains</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>批量查询 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domains</td><td>域名列表 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>查询结果列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="dns__message_8hpp_source.html#l00323">neforce::dns_record::A</a>.</p>
+
+</div>
+</div>
+<a id="a751eee4c29d84274d13568ed412eafe0" name="a751eee4c29d84274d13568ed412eafe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a751eee4c29d84274d13568ed412eafe0">&#9670;&#160;</a></span>build_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::dns_resolver::build_query </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a></td>          <td class="paramname"><span class="paramname"><em>qclass</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>rd</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>edns_enable</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>dnssec_ok</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>edns_payload</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="dns__message_8hpp.html#a66c7c93f12407c556aa6c570ade6c4e1">edns::default_udp_payload</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>case_pattern</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>edns_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构建 DNS 查询消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+    <tr><td class="paramname">qclass</td><td>查询类 </td></tr>
+    <tr><td class="paramname">rd</td><td>是否期望递归 </td></tr>
+    <tr><td class="paramname">edns_enable</td><td>是否启用 EDNS0 </td></tr>
+    <tr><td class="paramname">dnssec_ok</td><td>是否请求 DNSSEC </td></tr>
+    <tr><td class="paramname">edns_payload</td><td>EDNS0 UDP 载荷大小 </td></tr>
+    <tr><td class="paramname">case_pattern</td><td>0x20 大小写模式 </td></tr>
+    <tr><td class="paramname">edns_options</td><td>EDNS0 选项列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>编码后的 DNS 查询消息 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="dns__message_8hpp_source.html#l00323">neforce::dns_record::A</a> , 以及 <a class="el" href="dns__message_8hpp_source.html#l00292">internet</a>.</p>
+
+</div>
+</div>
+<a id="a9398f6788e4896e87da8f05a16df76b9" name="a9398f6788e4896e87da8f05a16df76b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9398f6788e4896e87da8f05a16df76b9">&#9670;&#160;</a></span>cache_stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1dns__cache__stats.html">dns_cache_stats</a> neforce::dns_resolver::cache_stats </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取缓存统计 </p>
+<dl class="section return"><dt>返回</dt><dd>统计计数快照 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a9398f6788e4896e87da8f05a16df76b9">cache_stats()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9398f6788e4896e87da8f05a16df76b9">cache_stats()</a>.</p>
+
+</div>
+</div>
+<a id="a586574ca22f0d83c1b6d5e35c6c5a1d6" name="a586574ca22f0d83c1b6d5e35c6c5a1d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a586574ca22f0d83c1b6d5e35c6c5a1d6">&#9670;&#160;</a></span>connect_endpoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt; neforce::dns_resolver::connect_endpoints </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>endpoints</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>attempt_delay</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(250)</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 Happy Eyeballs 竞速连接多个端点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">endpoints</td><td>候选端点，按优先级排列 </td></tr>
+    <tr><td class="paramname">timeout</td><td>总连接超时 </td></tr>
+    <tr><td class="paramname">attempt_delay</td><td>相邻候选启动间隔，默认 250ms </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>首个连接成功的 socket，全部失败返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a586574ca22f0d83c1b6d5e35c6c5a1d6">connect_endpoints()</a> , 以及 <a class="el" href="#a654a18f0beb85dd829b8184ca35b1499">timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a586574ca22f0d83c1b6d5e35c6c5a1d6">connect_endpoints()</a>.</p>
+
+</div>
+</div>
+<a id="a353f07df01e0f3a8a8a29dc014f7549b" name="a353f07df01e0f3a8a8a29dc014f7549b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a353f07df01e0f3a8a8a29dc014f7549b">&#9670;&#160;</a></span>connect_host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1unique__ptr.html">unique_ptr</a>&lt; <a class="el" href="classneforce_1_1tcp__socket.html">tcp_socket</a> &gt; neforce::dns_resolver::connect_host </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000)</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>prefer_ipv6</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析主机并执行 Happy Eyeballs 竞速连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>主机名 </td></tr>
+    <tr><td class="paramname">service</td><td>服务名或数字端口 </td></tr>
+    <tr><td class="paramname">timeout</td><td>总连接超时 </td></tr>
+    <tr><td class="paramname">prefer_ipv6</td><td>是否优先 IPv6 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>首个连接成功的 socket，全部失败返回空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a353f07df01e0f3a8a8a29dc014f7549b">connect_host()</a> , 以及 <a class="el" href="#a654a18f0beb85dd829b8184ca35b1499">timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a353f07df01e0f3a8a8a29dc014f7549b">connect_host()</a>.</p>
+
+</div>
+</div>
+<a id="a74058de914f24f45895d4192412b06a3" name="a74058de914f24f45895d4192412b06a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74058de914f24f45895d4192412b06a3">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1reactor.html">reactor</a> * neforce::dns_resolver::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取异步 I/O 上下文 </p>
+<dl class="section return"><dt>返回</dt><dd>上下文指针，未设置时为空 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a74058de914f24f45895d4192412b06a3">context()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a74058de914f24f45895d4192412b06a3">context()</a>.</p>
+
+</div>
+</div>
+<a id="adab83efa21fff7a258b60783e6df03b0" name="adab83efa21fff7a258b60783e6df03b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adab83efa21fff7a258b60783e6df03b0">&#9670;&#160;</a></span>cookies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::cookies </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用自动 DNS Cookie 协商 </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#adab83efa21fff7a258b60783e6df03b0">cookies()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#adab83efa21fff7a258b60783e6df03b0">cookies()</a>.</p>
+
+</div>
+</div>
+<a id="a30fb4c406742d5aedc083c9d56e6eed3" name="a30fb4c406742d5aedc083c9d56e6eed3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30fb4c406742d5aedc083c9d56e6eed3">&#9670;&#160;</a></span>edns_options()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt; &amp; neforce::dns_resolver::edns_options </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前 EDNS0 选项 </p>
+<dl class="section return"><dt>返回</dt><dd>选项列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a30fb4c406742d5aedc083c9d56e6eed3">edns_options()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a30fb4c406742d5aedc083c9d56e6eed3">edns_options()</a>.</p>
+
+</div>
+</div>
+<a id="ab03675489615a014fbba8cea747f03d5" name="ab03675489615a014fbba8cea747f03d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab03675489615a014fbba8cea747f03d5">&#9670;&#160;</a></span>effective_cache_ttl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> neforce::dns_resolver::effective_cache_ttl </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>cap</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>计算缓存生效TTL </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>查询结果 </td></tr>
+    <tr><td class="paramname">cap</td><td>TTL上限 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>生效TTL </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>失败结果固定使用否定缓存 TTL </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ab03675489615a014fbba8cea747f03d5">effective_cache_ttl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab03675489615a014fbba8cea747f03d5">effective_cache_ttl()</a>.</p>
+
+</div>
+</div>
+<a id="af7eb89f13ccf6d89be7aaa9db91f51b4" name="af7eb89f13ccf6d89be7aaa9db91f51b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7eb89f13ccf6d89be7aaa9db91f51b4">&#9670;&#160;</a></span>iterative()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::iterative </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用递归迭代解析 </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#af7eb89f13ccf6d89be7aaa9db91f51b4">iterative()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af7eb89f13ccf6d89be7aaa9db91f51b4">iterative()</a>.</p>
+
+</div>
+</div>
+<a id="a55499305a52b9cc42ae23febc3d98521" name="a55499305a52b9cc42ae23febc3d98521"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55499305a52b9cc42ae23febc3d98521">&#9670;&#160;</a></span>load_system_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::load_system_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>从系统配置加载名称服务器、搜索域、ndots、超时与 rotate </p>
+<dl class="section return"><dt>返回</dt><dd>成功加载返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a55499305a52b9cc42ae23febc3d98521">load_system_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a55499305a52b9cc42ae23febc3d98521">load_system_config()</a>.</p>
+
+</div>
+</div>
+<a id="ace07c0457a76736ba260e10bde656e0a" name="ace07c0457a76736ba260e10bde656e0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace07c0457a76736ba260e10bde656e0a">&#9670;&#160;</a></span>max_udp_retries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> neforce::dns_resolver::max_udp_retries </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取 UDP 最大重试次数 </p>
+<dl class="section return"><dt>返回</dt><dd>当前重试次数上限 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ace07c0457a76736ba260e10bde656e0a">max_udp_retries()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ace07c0457a76736ba260e10bde656e0a">max_udp_retries()</a>.</p>
+
+</div>
+</div>
+<a id="a12a4fda111228ee51814e6f71688914b" name="a12a4fda111228ee51814e6f71688914b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a4fda111228ee51814e6f71688914b">&#9670;&#160;</a></span>order_srv_records()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt; neforce::dns_resolver::order_srv_records </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>records</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>对已获得的 SRV 记录按 RFC 2782 排序 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">records</td><td>输入记录 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>最低 priority 组在前，组内按权重随机排列 </dd></dl>
+
+</div>
+</div>
+<a id="a141628df5f53ca0520c6904e475c7ee8" name="a141628df5f53ca0520c6904e475c7ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a141628df5f53ca0520c6904e475c7ee8">&#9670;&#160;</a></span>parse_response()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> neforce::dns_resolver::parse_response </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>expected_id</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>expected_question</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析 DNS 响应消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">response</td><td>原始响应数据 </td></tr>
+    <tr><td class="paramname">expected_id</td><td>期望的查询 ID，0表示不校验 </td></tr>
+    <tr><td class="paramname">expected_question</td><td>期望的 QNAME </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>解析后的查询结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classneforce_1_1dns__exception.html" title="DNS异常类">dns_exception</a></td><td>解析或校验失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae73ae9441418f723de663cac775555b6" name="ae73ae9441418f723de663cac775555b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae73ae9441418f723de663cac775555b6">&#9670;&#160;</a></span>poll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::poll </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(0)</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>驱动一次异步 I/O 事件循环 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>最长等待时间，0 表示只轮询不等待 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ae73ae9441418f723de663cac775555b6">poll()</a> , 以及 <a class="el" href="#a654a18f0beb85dd829b8184ca35b1499">timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae73ae9441418f723de663cac775555b6">poll()</a>.</p>
+
+</div>
+</div>
+<a id="ae0fa2917bce85b5d858113090e35beb0" name="ae0fa2917bce85b5d858113090e35beb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0fa2917bce85b5d858113090e35beb0">&#9670;&#160;</a></span>post()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::post </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>向异步 I/O 上下文投递任务 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>任务 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ae0fa2917bce85b5d858113090e35beb0">post()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae0fa2917bce85b5d858113090e35beb0">post()</a>.</p>
+
+</div>
+</div>
+<a id="aae21f7050e7a9ac9d25163d807acac25" name="aae21f7050e7a9ac9d25163d807acac25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae21f7050e7a9ac9d25163d807acac25">&#9670;&#160;</a></span>prefetch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::prefetch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a></td>          <td class="paramname"><span class="paramname"><em>qclass</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>主动刷新指定名称的缓存 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+    <tr><td class="paramname">qclass</td><td>查询类 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#aae21f7050e7a9ac9d25163d807acac25">prefetch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aae21f7050e7a9ac9d25163d807acac25">prefetch()</a>.</p>
+
+</div>
+</div>
+<a id="a3acdada37a8babdde2169698292ed9a6" name="a3acdada37a8babdde2169698292ed9a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3acdada37a8babdde2169698292ed9a6">&#9670;&#160;</a></span>prefetch_keys()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::prefetch_keys </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回当前需要预取的缓存键 </p>
+<dl class="section return"><dt>返回</dt><dd>缓存键列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a3acdada37a8babdde2169698292ed9a6">prefetch_keys()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3acdada37a8babdde2169698292ed9a6">prefetch_keys()</a>.</p>
+
+</div>
+</div>
+<a id="a2ef72a88e25f384c80cb61fa2e5e7c6e" name="a2ef72a88e25f384c80cb61fa2e5e7c6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ef72a88e25f384c80cb61fa2e5e7c6e">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1dns__query__result.html">dns_query_result</a> neforce::dns_resolver::query </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435">dns_record::raw</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee">dns_record::A</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___d_n_s.html#gacf25e2c681fec01ffd7aa44f4fc73b06">dns_class</a></td>          <td class="paramname"><span class="paramname"><em>qclass</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___d_n_s.html#ggacf25e2c681fec01ffd7aa44f4fc73b06ac3581516868fb3b71746931cac66390e">dns_class::internet</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>执行DNS查询 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+    <tr><td class="paramname">type</td><td>记录类型 </td></tr>
+    <tr><td class="paramname">qclass</td><td>查询类 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>查询结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classneforce_1_1dns__exception.html" title="DNS异常类">dns_exception</a></td><td>查询失败时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a2ef72a88e25f384c80cb61fa2e5e7c6e">query()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2ef72a88e25f384c80cb61fa2e5e7c6e">query()</a>.</p>
+
+</div>
+</div>
+<a id="a1aedf6a7f608f3e79927e81f1538dea2" name="a1aedf6a7f608f3e79927e81f1538dea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1aedf6a7f608f3e79927e81f1538dea2">&#9670;&#160;</a></span>reload_system_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::reload_system_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>系统配置变化时重新加载 </p>
+<dl class="section return"><dt>返回</dt><dd>变化并应用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a1aedf6a7f608f3e79927e81f1538dea2">reload_system_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1aedf6a7f608f3e79927e81f1538dea2">reload_system_config()</a>.</p>
+
+</div>
+</div>
+<a id="ae9a3ef71c5a5b6546aa0fc16e2e10878" name="ae9a3ef71c5a5b6546aa0fc16e2e10878"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9a3ef71c5a5b6546aa0fc16e2e10878">&#9670;&#160;</a></span>require_dnssec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::require_dnssec </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否要求上游 DNSSEC 认证 </p>
+<dl class="section return"><dt>返回</dt><dd>要求返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae9a3ef71c5a5b6546aa0fc16e2e10878">require_dnssec()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae9a3ef71c5a5b6546aa0fc16e2e10878">require_dnssec()</a>.</p>
+
+</div>
+</div>
+<a id="a1fc8b4331d9813f80c29d177a2f4786c" name="a1fc8b4331d9813f80c29d177a2f4786c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fc8b4331d9813f80c29d177a2f4786c">&#9670;&#160;</a></span>resolve_a()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::resolve_a </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 A 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>IPv4 地址列表 </dd></dl>
+
+</div>
+</div>
+<a id="a76dc93a9dd952993699111fb44d23c05" name="a76dc93a9dd952993699111fb44d23c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76dc93a9dd952993699111fb44d23c05">&#9670;&#160;</a></span>resolve_aaaa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::resolve_aaaa </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 AAAA 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>IPv6 地址列表 </dd></dl>
+
+</div>
+</div>
+<a id="a4f162426f659adeb744c254d2f819b1e" name="a4f162426f659adeb744c254d2f819b1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f162426f659adeb744c254d2f819b1e">&#9670;&#160;</a></span>resolve_cname()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::resolve_cname </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 CNAME 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>CNAME 别名列表 </dd></dl>
+
+</div>
+</div>
+<a id="a86e81669079875d1c44c7536743579cb" name="a86e81669079875d1c44c7536743579cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86e81669079875d1c44c7536743579cb">&#9670;&#160;</a></span>resolve_endpoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__endpoint.html">dns_endpoint</a> &gt; neforce::dns_resolver::resolve_endpoints </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>prefer_ipv6</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析主机与服务的端点列表 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>主机名 </td></tr>
+    <tr><td class="paramname">service</td><td>服务名或数字端口 </td></tr>
+    <tr><td class="paramname">prefer_ipv6</td><td>是否优先 IPv6 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>端点列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a86e81669079875d1c44c7536743579cb">resolve_endpoints()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a86e81669079875d1c44c7536743579cb">resolve_endpoints()</a>.</p>
+
+</div>
+</div>
+<a id="a72dd196320e418557304cc0e3baadea4" name="a72dd196320e418557304cc0e3baadea4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72dd196320e418557304cc0e3baadea4">&#9670;&#160;</a></span>resolve_host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="classneforce_1_1ip__address.html">ip_address</a> &gt; neforce::dns_resolver::resolve_host </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1ports.html">ports</a></td>          <td class="paramname"><span class="paramname"><em>port</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="structneforce_1_1ports.html#a3815e4ed24921f9f5ada8aa1e068a1eaaa74af46522d15729549599cadc53c5c3">ports::undef</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>prefer_ipv6</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>解析主机的 A/AAAA 地址 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">host</td><td>主机名 </td></tr>
+    <tr><td class="paramname">port</td><td>端口，默认 0 </td></tr>
+    <tr><td class="paramname">prefer_ipv6</td><td>是否优先 IPv6 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Happy Eyeballs 顺序的地址列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a72dd196320e418557304cc0e3baadea4">resolve_host()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a72dd196320e418557304cc0e3baadea4">resolve_host()</a>.</p>
+
+</div>
+</div>
+<a id="af86773aae8b2d63a8b77ad7e51ec2bc6" name="af86773aae8b2d63a8b77ad7e51ec2bc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af86773aae8b2d63a8b77ad7e51ec2bc6">&#9670;&#160;</a></span>resolve_mx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::resolve_mx </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 MX 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>MX 记录列表，格式"优先级 域名" </dd></dl>
+
+</div>
+</div>
+<a id="addb3c8e3036e05ff4180f3061a9ce955" name="addb3c8e3036e05ff4180f3061a9ce955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addb3c8e3036e05ff4180f3061a9ce955">&#9670;&#160;</a></span>resolve_soa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__soa__record.html">dns_soa_record</a> &gt; neforce::dns_resolver::resolve_soa </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 SOA 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>SOA 记录 </dd></dl>
+
+</div>
+</div>
+<a id="ab3889458ad12251e44d92d1c773e6ab4" name="ab3889458ad12251e44d92d1c773e6ab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3889458ad12251e44d92d1c773e6ab4">&#9670;&#160;</a></span>resolve_srv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt; neforce::dns_resolver::resolve_srv </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 SRV 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>SRV 记录列表 </dd></dl>
+
+</div>
+</div>
+<a id="afa182d59fb891321530e3f4d7749f347" name="afa182d59fb891321530e3f4d7749f347"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa182d59fb891321530e3f4d7749f347">&#9670;&#160;</a></span>resolve_srv_ordered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt; neforce::dns_resolver::resolve_srv_ordered </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>按 RFC 2782 优先级与权重排序 SRV 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>排序后的记录，最低 priority 组在前，组内按权重随机排列 </dd></dl>
+
+</div>
+</div>
+<a id="a6328cfca79921e5fa274bd5f592ebc66" name="a6328cfca79921e5fa274bd5f592ebc66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6328cfca79921e5fa274bd5f592ebc66">&#9670;&#160;</a></span>resolve_txt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; neforce::dns_resolver::resolve_txt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 TXT 记录 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>TXT 记录列表 </dd></dl>
+
+</div>
+</div>
+<a id="a45b1b7feefee06fdb2b032e6c0fd8d05" name="a45b1b7feefee06fdb2b032e6c0fd8d05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45b1b7feefee06fdb2b032e6c0fd8d05">&#9670;&#160;</a></span>reverse_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dns_resolver::reverse_name </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>ip</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造反向查询域名 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ip</td><td>IPv4 或 IPv6 地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>域名 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classneforce_1_1dns__exception.html" title="DNS异常类">dns_exception</a></td><td>地址格式无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7dd3085d044b656a56e54b656e231cd0" name="a7dd3085d044b656a56e54b656e231cd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dd3085d044b656a56e54b656e231cd0">&#9670;&#160;</a></span>reverse_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::dns_resolver::reverse_query </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>ip</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>反向查询 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ip</td><td>IPv4 或 IPv6 地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>域名，失败返回空字符串 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classneforce_1_1dns__exception.html" title="DNS异常类">dns_exception</a></td><td>IP 地址无效时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa2660fdc1c8fa6ef0ffb01b8ff30228e" name="aa2660fdc1c8fa6ef0ffb01b8ff30228e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2660fdc1c8fa6ef0ffb01b8ff30228e">&#9670;&#160;</a></span>select_srv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1dns__srv__record.html">dns_srv_record</a> &gt; neforce::dns_resolver::select_srv </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>domain</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>选择一条 SRV 目标 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>域名 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>首选记录；无记录时为空 </dd></dl>
+
+</div>
+</div>
+<a id="aa709a8aa2b9fd11e0651f5be0e70aa78" name="aa709a8aa2b9fd11e0651f5be0e70aa78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa709a8aa2b9fd11e0651f5be0e70aa78">&#9670;&#160;</a></span>server_health()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__server.html">dns_server</a> &gt; neforce::dns_resolver::server_health </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取上游健康状态快照 </p>
+<dl class="section return"><dt>返回</dt><dd>服务器状态列表 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa709a8aa2b9fd11e0651f5be0e70aa78">server_health()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa709a8aa2b9fd11e0651f5be0e70aa78">server_health()</a>.</p>
+
+</div>
+</div>
+<a id="a67f143f26c97b3ef7a698f8b3f7fc71a" name="a67f143f26c97b3ef7a698f8b3f7fc71a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67f143f26c97b3ef7a698f8b3f7fc71a">&#9670;&#160;</a></span>set_cache_capacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_cache_capacity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>capacity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置缓存容量 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">capacity</td><td>最大条目数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>容量变化会重建缓存并清空现有条目 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a67f143f26c97b3ef7a698f8b3f7fc71a">set_cache_capacity()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a67f143f26c97b3ef7a698f8b3f7fc71a">set_cache_capacity()</a>.</p>
+
+</div>
+</div>
+<a id="a93dfbbd57a541550b08a3cdd63acc1d5" name="a93dfbbd57a541550b08a3cdd63acc1d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93dfbbd57a541550b08a3cdd63acc1d5">&#9670;&#160;</a></span>set_cache_ttl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_cache_ttl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>ttl</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置缓存 TTL 上限 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ttl</td><td>缓存生存时间上限 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a93dfbbd57a541550b08a3cdd63acc1d5">set_cache_ttl()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a93dfbbd57a541550b08a3cdd63acc1d5">set_cache_ttl()</a>.</p>
+
+</div>
+</div>
+<a id="a260e8ce9a77ef91b96b1f603bb83fd12" name="a260e8ce9a77ef91b96b1f603bb83fd12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a260e8ce9a77ef91b96b1f603bb83fd12">&#9670;&#160;</a></span>set_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1dns__resolver_1_1config.html">config</a></td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置客户端配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>新配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad6cddb206a253d2886c9a4a8a453345c" name="ad6cddb206a253d2886c9a4a8a453345c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6cddb206a253d2886c9a4a8a453345c">&#9670;&#160;</a></span>set_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_context </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置异步 I/O 上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>reactor 引用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ad6cddb206a253d2886c9a4a8a453345c">set_context()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ad6cddb206a253d2886c9a4a8a453345c">set_context()</a>.</p>
+
+</div>
+</div>
+<a id="a62711e6026c81010fbdafe1ae7db0512" name="a62711e6026c81010fbdafe1ae7db0512"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62711e6026c81010fbdafe1ae7db0512">&#9670;&#160;</a></span>set_cookies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_cookies </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启用或禁用自动 DNS Cookie 协商 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true 时为每个上游生成并持久化客户端 Cookie，保存服务端 Cookie </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>若 <span class="tt"><a class="el" href="#a57d55be6e72bd8bfdfbbb3f2bd39fdc4" title="设置每个查询附加的 EDNS0 选项">set_edns_options()</a></span> 中已包含 COOKIE 选项，则手动选项优先 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a62711e6026c81010fbdafe1ae7db0512">set_cookies()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a62711e6026c81010fbdafe1ae7db0512">set_cookies()</a>.</p>
+
+</div>
+</div>
+<a id="a2f96485124a656e59a38fa667f4a6b32" name="a2f96485124a656e59a38fa667f4a6b32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f96485124a656e59a38fa667f4a6b32">&#9670;&#160;</a></span>set_dnssec_ok()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_dnssec_ok </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>ok</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置是否请求 DNSSEC </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ok</td><td>是否启用 DNSSEC </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a2f96485124a656e59a38fa667f4a6b32">set_dnssec_ok()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2f96485124a656e59a38fa667f4a6b32">set_dnssec_ok()</a>.</p>
+
+</div>
+</div>
+<a id="a57d55be6e72bd8bfdfbbb3f2bd39fdc4" name="a57d55be6e72bd8bfdfbbb3f2bd39fdc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57d55be6e72bd8bfdfbbb3f2bd39fdc4">&#9670;&#160;</a></span>set_edns_options()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_edns_options </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__edns__option.html">dns_edns_option</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>options</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置每个查询附加的 EDNS0 选项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">options</td><td>选项列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a57d55be6e72bd8bfdfbbb3f2bd39fdc4">set_edns_options()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a57d55be6e72bd8bfdfbbb3f2bd39fdc4">set_edns_options()</a>.</p>
+
+</div>
+</div>
+<a id="a0a7cf25de69d7f719a7b17d94c97578a" name="a0a7cf25de69d7f719a7b17d94c97578a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a7cf25de69d7f719a7b17d94c97578a">&#9670;&#160;</a></span>set_edns_udp_payload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_edns_udp_payload </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>payload_size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置 EDNS0 UDP 载荷大小 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">payload_size</td><td>UDP 载荷大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a0a7cf25de69d7f719a7b17d94c97578a">set_edns_udp_payload()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0a7cf25de69d7f719a7b17d94c97578a">set_edns_udp_payload()</a>.</p>
+
+</div>
+</div>
+<a id="a41853944d1f2ccce6d688e8f82329b58" name="a41853944d1f2ccce6d688e8f82329b58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41853944d1f2ccce6d688e8f82329b58">&#9670;&#160;</a></span>set_iterative()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_iterative </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>启用或禁用递归迭代解析 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true 时从根提示开始逐级跟随委派 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>迭代解析要求能直接访问根服务器与各权威服务器，启用后忽略 <span class="tt">server</span>/<span class="tt">servers</span> 的递归上游配置 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a41853944d1f2ccce6d688e8f82329b58">set_iterative()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a41853944d1f2ccce6d688e8f82329b58">set_iterative()</a>.</p>
+
+</div>
+</div>
+<a id="a4b1514ffd4787bc41b43cb74e32e4316" name="a4b1514ffd4787bc41b43cb74e32e4316"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b1514ffd4787bc41b43cb74e32e4316">&#9670;&#160;</a></span>set_max_udp_retries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_max_udp_retries </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>retries</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置 UDP 最大重试次数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">retries</td><td>重试次数上限 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a4b1514ffd4787bc41b43cb74e32e4316">set_max_udp_retries()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4b1514ffd4787bc41b43cb74e32e4316">set_max_udp_retries()</a>.</p>
+
+</div>
+</div>
+<a id="a3a09f1e789b5a5eaf60040c080273235" name="a3a09f1e789b5a5eaf60040c080273235"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a09f1e789b5a5eaf60040c080273235">&#9670;&#160;</a></span>set_prefetch_threshold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_prefetch_threshold </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>threshold</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置预取阈值 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">threshold</td><td>剩余 TTL 低于该值时标记预取，0 表示禁用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a3a09f1e789b5a5eaf60040c080273235">set_prefetch_threshold()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3a09f1e789b5a5eaf60040c080273235">set_prefetch_threshold()</a>.</p>
+
+</div>
+</div>
+<a id="ac5b526830ac06e3b40b5b196e8ba2bd0" name="ac5b526830ac06e3b40b5b196e8ba2bd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5b526830ac06e3b40b5b196e8ba2bd0">&#9670;&#160;</a></span>set_randomize_case()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_randomize_case </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置 0x20 随机大小写编码开关 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>是否启用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ac5b526830ac06e3b40b5b196e8ba2bd0">set_randomize_case()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac5b526830ac06e3b40b5b196e8ba2bd0">set_randomize_case()</a>.</p>
+
+</div>
+</div>
+<a id="a69b93cd4f7eb679889e49557e3bcbf99" name="a69b93cd4f7eb679889e49557e3bcbf99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69b93cd4f7eb679889e49557e3bcbf99">&#9670;&#160;</a></span>set_recursion_desired()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_recursion_desired </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>rd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置是否期望递归查询 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rd</td><td>是否期望递归 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a69b93cd4f7eb679889e49557e3bcbf99">set_recursion_desired()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a69b93cd4f7eb679889e49557e3bcbf99">set_recursion_desired()</a>.</p>
+
+</div>
+</div>
+<a id="aa3390f529d9b46192ec69c6eccfd0b9a" name="aa3390f529d9b46192ec69c6eccfd0b9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3390f529d9b46192ec69c6eccfd0b9a">&#9670;&#160;</a></span>set_require_dnssec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_require_dnssec </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>require</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>要求使用已通过 DNSSEC 验证的上游应答 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">require</td><td>true 时拒绝 AD=0 的应答 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>注解</dt><dd>本库不执行本地 RRSIG/DS 链验证 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa3390f529d9b46192ec69c6eccfd0b9a">set_require_dnssec()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa3390f529d9b46192ec69c6eccfd0b9a">set_require_dnssec()</a>.</p>
+
+</div>
+</div>
+<a id="ab981674a693e30ea8132dea89b7c2b2c" name="ab981674a693e30ea8132dea89b7c2b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab981674a693e30ea8132dea89b7c2b2c">&#9670;&#160;</a></span>set_serve_stale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_serve_stale </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>window</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置陈旧缓存窗口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">window</td><td>过期后仍可返回的时长，0 表示禁用 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ab981674a693e30ea8132dea89b7c2b2c">set_serve_stale()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab981674a693e30ea8132dea89b7c2b2c">set_serve_stale()</a>.</p>
+
+</div>
+</div>
+<a id="a8d85e2ad6f9b280769d9c6608b622fba" name="a8d85e2ad6f9b280769d9c6608b622fba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d85e2ad6f9b280769d9c6608b622fba">&#9670;&#160;</a></span>set_system_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_system_config </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1dns__system__config.html">dns_system_config</a></td>          <td class="paramname"><span class="paramname"><em>system_config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>应用显式系统配置 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">system_config</td><td>系统配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a8d85e2ad6f9b280769d9c6608b622fba">set_system_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8d85e2ad6f9b280769d9c6608b622fba">set_system_config()</a>.</p>
+
+</div>
+</div>
+<a id="a2145c1329021494a98cb5238f0037233" name="a2145c1329021494a98cb5238f0037233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2145c1329021494a98cb5238f0037233">&#9670;&#160;</a></span>set_timeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_timeout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置超时时间 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>超时时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a654a18f0beb85dd829b8184ca35b1499">timeout()</a>.</p>
+
+</div>
+</div>
+<a id="a9b9150c1cbd1acfa4d5bf485f4cfa70b" name="a9b9150c1cbd1acfa4d5bf485f4cfa70b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b9150c1cbd1acfa4d5bf485f4cfa70b">&#9670;&#160;</a></span>set_use_tcp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_use_tcp </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>use_tcp</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置是否使用 TCP </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">use_tcp</td><td>是否使用 TCP </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9b9150c1cbd1acfa4d5bf485f4cfa70b">set_use_tcp()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9b9150c1cbd1acfa4d5bf485f4cfa70b">set_use_tcp()</a>.</p>
+
+</div>
+</div>
+<a id="a2a6a98ece6d43c2da350bdf2f19785df" name="a2a6a98ece6d43c2da350bdf2f19785df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a6a98ece6d43c2da350bdf2f19785df">&#9670;&#160;</a></span>set_validate_dnssec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::dns_resolver::set_validate_dnssec </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启用本地 DNSSEC 链验证 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true 时对同步查询结果执行本地签名与 DS 链验证 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>警告</dt><dd>不要与 <span class="tt">set_require_dnssec(true)</span> 同时启用，会拒绝本地链验证所需的原始 DNSKEY/DS 应答 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a2a6a98ece6d43c2da350bdf2f19785df">set_validate_dnssec()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a2a6a98ece6d43c2da350bdf2f19785df">set_validate_dnssec()</a>.</p>
+
+</div>
+</div>
+<a id="a654a18f0beb85dd829b8184ca35b1499" name="a654a18f0beb85dd829b8184ca35b1499"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a654a18f0beb85dd829b8184ca35b1499">&#9670;&#160;</a></span>timeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> neforce::dns_resolver::timeout </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取单轮查询超时时间 </p>
+<dl class="section return"><dt>返回</dt><dd>当前单轮查询超时 </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a586574ca22f0d83c1b6d5e35c6c5a1d6">connect_endpoints()</a>, <a class="el" href="#a353f07df01e0f3a8a8a29dc014f7549b">connect_host()</a>, <a class="el" href="#ae73ae9441418f723de663cac775555b6">poll()</a> , 以及 <a class="el" href="#a2145c1329021494a98cb5238f0037233">set_timeout()</a>.</p>
+
+</div>
+</div>
+<a id="a1f40c184defcdc64ce810217f038e7e8" name="a1f40c184defcdc64ce810217f038e7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f40c184defcdc64ce810217f038e7e8">&#9670;&#160;</a></span>validate_dnssec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::dns_resolver::validate_dnssec </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否启用本地 DNSSEC 链验证 </p>
+<dl class="section return"><dt>返回</dt><dd>启用返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a1f40c184defcdc64ce810217f038e7e8">validate_dnssec()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a1f40c184defcdc64ce810217f038e7e8">validate_dnssec()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="dns__resolver_8hpp_source.html">dns_resolver.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1dns__resolver.html">dns_resolver</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

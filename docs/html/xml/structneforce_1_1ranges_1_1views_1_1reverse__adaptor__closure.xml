@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::reverse_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; reverse_adaptor_closure &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; reverse_adaptor_closure &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a92ad47a6a1787911ad9e6ed76c68317d" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -16,9 +17,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2034" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="447" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a753bc94e636d273ae1a4458e5ef52647" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a6bddf92820525a1880e2403bb9163851" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>Range</type>
@@ -35,22 +36,62 @@
           <type>R &amp;&amp;</type>
           <declname>range</declname>
         </param>
+    <requiresclause>bidirectional_iterator&lt;decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt;R&gt;().<ref refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" kindref="member">begin</ref>())&gt; &amp;&amp; common_range&lt;R&gt;    </requiresclause>
         <briefdescription>
+<para>反向遍历范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>逆序结果的 <ref refid="classneforce_1_1ranges_1_1reverse__view" kindref="compound">reverse_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2038" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2038" bodyend="2040"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="456" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="456" bodyend="458"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>reverse 适配器闭包，无参数 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2032" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2032" bodyend="2041"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; reverse_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::reverse_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; reverse_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::reverse_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="445" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="445" bodyend="459"/>
     <listofallmembers>
-      <member refid="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a753bc94e636d273ae1a4458e5ef52647" prot="public" virt="non-virtual"><scope>neforce::ranges::views::reverse_adaptor_closure</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a6bddf92820525a1880e2403bb9163851" prot="public" virt="non-virtual"><scope>neforce::ranges::views::reverse_adaptor_closure</scope><name>operator()</name></member>
       <member refid="structneforce_1_1ranges_1_1range__adaptor__closure_1a9f05abb95e3b1f7948665febc9932098" prot="protected" virt="non-virtual"><scope>neforce::ranges::views::reverse_adaptor_closure</scope><name>range_adaptor_closure</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1reverse__adaptor__closure_1a92ad47a6a1787911ad9e6ed76c68317d" prot="public" virt="non-virtual"><scope>neforce::ranges::views::reverse_adaptor_closure</scope><name>reverse_adaptor_closure</name></member>
     </listofallmembers>

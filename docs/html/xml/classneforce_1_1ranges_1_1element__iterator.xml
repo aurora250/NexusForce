@@ -1,10 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1element__iterator" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::element_iterator</compoundname>
+    <includes refid="element__view_8hpp" local="no">element_view.hpp</includes>
     <templateparamlist>
       <param>
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <declname>N</declname>
         <defname>N</defname>
       </param>
@@ -20,26 +21,28 @@
         <name>base_reference</name>
         <qualifiedname>neforce::ranges::element_iterator::base_reference</qualifiedname>
         <briefdescription>
+<para>底层迭代器的引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1359" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1359" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="29" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1ad1891480ec4d3af2f2ac256be83ed130" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" kindref="member">get</ref>&lt; N &gt;(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; base_reference &gt;()))</type>
-        <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::element_type = decltype(_NEFORCE get&lt;N&gt;(_NEFORCE declval&lt;base_reference&gt;()))</definition>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" prot="public" static="no">
+        <type>decltype(<ref refid="group___async_1ga62fae7780686a01cf8f94a914db3e161" kindref="member">get</ref>&lt; N &gt;(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="classneforce_1_1ranges_1_1element__iterator_1a7a6be4a9b4b80b8deee530a55f4b3596" kindref="member">base_reference</ref> &gt;()))</type>
+        <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::element_type = decltype(get&lt;N&gt;(_NEFORCE declval&lt;base_reference&gt;()))</definition>
         <argsstring></argsstring>
         <name>element_type</name>
         <qualifiedname>neforce::ranges::element_iterator::element_type</qualifiedname>
         <briefdescription>
+<para>第 N 个元素的类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1360" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1360" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="31" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1add462c4ff744e647c227f951e8842113" prot="public" static="no">
         <type><ref refid="structneforce_1_1forward__iterator__tag" kindref="compound">forward_iterator_tag</ref></type>
@@ -48,26 +51,28 @@
         <name>iterator_category</name>
         <qualifiedname>neforce::ranges::element_iterator::iterator_category</qualifiedname>
         <briefdescription>
+<para>迭代器类别 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1361" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1361" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1ab8bae30843f135cd6a4025be0fe360ff" prot="public" static="no">
-        <type><ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt; element_type &gt;</type>
+        <type><ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt; <ref refid="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" kindref="member">element_type</ref> &gt;</type>
         <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::value_type = remove_cvref_t&lt;element_type&gt;</definition>
         <argsstring></argsstring>
         <name>value_type</name>
         <qualifiedname>neforce::ranges::element_iterator::value_type</qualifiedname>
         <briefdescription>
+<para>值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1362" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1362" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="35" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1a139625436cc625c91f4489ef2d5379d1" prot="public" static="no">
         <type><ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; BaseIter &gt;</type>
@@ -76,40 +81,43 @@
         <name>difference_type</name>
         <qualifiedname>neforce::ranges::element_iterator::difference_type</qualifiedname>
         <briefdescription>
+<para>差值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1363" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1363" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="37" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1a1eeb55fd62d6cf68edd9be0edde4cd75" prot="public" static="no">
-        <type><ref refid="group___add_qualifiers_1gab4d2cbd7cac0f4a80793735d015674f5" kindref="member">add_pointer_t</ref>&lt; element_type &gt;</type>
+        <type><ref refid="group___add_qualifiers_1gab4d2cbd7cac0f4a80793735d015674f5" kindref="member">add_pointer_t</ref>&lt; <ref refid="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" kindref="member">element_type</ref> &gt;</type>
         <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::pointer = add_pointer_t&lt;element_type&gt;</definition>
         <argsstring></argsstring>
         <name>pointer</name>
         <qualifiedname>neforce::ranges::element_iterator::pointer</qualifiedname>
         <briefdescription>
+<para>指针类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1364" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1364" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="39" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="39" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1a591362f655740446434465ed4e9e3e63" prot="public" static="no">
-        <type>element_type</type>
-        <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::reference = element_type</definition>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1element__iterator_1ac3829e48c9c23a70f5c99dd015cf957a" prot="public" static="no">
+        <type><ref refid="group___type_traits_utilities_1gaa9ea3c80d957cac4f923264b29fddb54" kindref="member">conditional_t</ref>&lt; <ref refid="group___base_type_qualifier_check_1ga92107c82e4b9a366be94415c6ac66fe4" kindref="member">is_lvalue_reference_v</ref>&lt; <ref refid="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" kindref="member">element_type</ref> &gt;, <ref refid="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" kindref="member">element_type</ref>, <ref refid="classneforce_1_1ranges_1_1element__iterator_1ab8bae30843f135cd6a4025be0fe360ff" kindref="member">value_type</ref> &gt;</type>
+        <definition>using neforce::ranges::element_iterator&lt; N, BaseIter &gt;::reference = conditional_t&lt;is_lvalue_reference_v&lt;element_type&gt;, element_type, value_type&gt;</definition>
         <argsstring></argsstring>
         <name>reference</name>
         <qualifiedname>neforce::ranges::element_iterator::reference</qualifiedname>
         <briefdescription>
+<para>引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1365" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1365" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="41" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="41" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -119,14 +127,13 @@
         <argsstring></argsstring>
         <name>current_</name>
         <qualifiedname>neforce::ranges::element_iterator::current_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1401" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1401" bodyend="1401"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="127" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="127" bodyend="127"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -137,12 +144,13 @@
         <name>element_iterator</name>
         <qualifiedname>neforce::ranges::element_iterator::element_iterator</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1367" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="46" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a7dc2b665ada0396a25ca77eef357e55a" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -155,57 +163,83 @@
           <declname>current</declname>
         </param>
         <briefdescription>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>current</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1368" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1368" bodyend="1369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="51" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="51" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a5277bb148e08e1f1248d9f8fbd0a00ee" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>reference</type>
+        <type><ref refid="classneforce_1_1ranges_1_1element__iterator_1ac3829e48c9c23a70f5c99dd015cf957a" kindref="member">reference</ref></type>
         <definition>reference neforce::ranges::element_iterator&lt; N, BaseIter &gt;::operator*</definition>
         <argsstring>() const</argsstring>
         <name>operator*</name>
         <qualifiedname>neforce::ranges::element_iterator::operator*</qualifiedname>
         <briefdescription>
+<para>解引用 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>当前元素的第 N 个元素 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1371" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1371" bodyend="1371"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="58" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="58" bodyend="58"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a0bb808b441b751e75b07ba6257b95f58" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>pointer</type>
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a7f7e6712c09708ff4a2c7e8c2cd43bee" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1ranges_1_1element__iterator_1a1eeb55fd62d6cf68edd9be0edde4cd75" kindref="member">pointer</ref></type>
         <definition>pointer neforce::ranges::element_iterator&lt; N, BaseIter &gt;::operator-&gt;</definition>
         <argsstring>() const</argsstring>
         <name>operator-&gt;</name>
         <qualifiedname>neforce::ranges::element_iterator::operator-&gt;</qualifiedname>
+    <requiresclause><ref refid="group___base_type_qualifier_check_1ga92107c82e4b9a366be94415c6ac66fe4" kindref="member">is_lvalue_reference_v</ref>&lt;<ref refid="classneforce_1_1ranges_1_1element__iterator_1ac3829e48c9c23a70f5c99dd015cf957a" kindref="member">reference</ref>&gt;    </requiresclause>
         <briefdescription>
+<para>成员访问 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>指向当前元素第 N 个元素的指针 </para>
+</simplesect>
+<simplesect kind="warning"><para>若 get&lt;N&gt; 返回值而非引用，返回的指针将指向临时对象，立即悬垂。 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1373" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1373" bodyend="1373"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="65" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="65" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1ae4a5db5cb2ad40bc97e5c2d0e69bd675" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>element_iterator &amp;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref> &amp;</type>
         <definition>element_iterator &amp; neforce::ranges::element_iterator&lt; N, BaseIter &gt;::operator++</definition>
         <argsstring>()</argsstring>
         <name>operator++</name>
         <qualifiedname>neforce::ranges::element_iterator::operator++</qualifiedname>
         <briefdescription>
+<para>前置递增 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增后的迭代器引用 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1375" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1375" bodyend="1378"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="75" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="75" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a9a77199ae18e91c4786d80a32987f3c4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>element_iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref></type>
         <definition>element_iterator neforce::ranges::element_iterator&lt; N, BaseIter &gt;::operator++</definition>
         <argsstring>(int)</argsstring>
         <name>operator++</name>
@@ -214,12 +248,16 @@
           <type>int</type>
         </param>
         <briefdescription>
+<para>后置递增 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增前的迭代器副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1380" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1380" bodyend="1384"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="84" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="84" bodyend="88"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a7c7093bd229a490cf12b56450c5d48b4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -228,16 +266,29 @@
         <name>operator==</name>
         <qualifiedname>neforce::ranges::element_iterator::operator==</qualifiedname>
         <param>
-          <type>const element_iterator &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>相等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>底层迭代器是否相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1386" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1386" bodyend="1386"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="95" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="95" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a6efd3d5abe3d771d281a4645e5671f59" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -246,18 +297,31 @@
         <name>operator!=</name>
         <qualifiedname>neforce::ranges::element_iterator::operator!=</qualifiedname>
         <param>
-          <type>const element_iterator &amp;</type>
+          <type>const <ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref> &amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>不等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>底层迭代器是否不相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1387" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1387" bodyend="1387"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="101" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="101" bodyend="101"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a16061184143340ce9bd51a600b96f659" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a9f52378dee1a96f09e3589d55f56f0dc" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename S</type>
@@ -272,15 +336,38 @@
           <type>const S &amp;</type>
           <declname>s</declname>
         </param>
+    <requiresclause>(!same_as&lt;S, <ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref>&gt;) &amp;&amp; sentinel_for&lt;S, BaseIter&gt;    </requiresclause>
         <briefdescription>
+<para>与 sentinel 相等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>sentinel 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧 sentinel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>底层迭代器是否与 sentinel 相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1391" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1391" bodyend="1393"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="111" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="111" bodyend="113"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1a88ef6300d44cfa31bc95bd996516a07f" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1element__iterator_1adca4a55e6586436da006a072ee7f6c1c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename S</type>
@@ -295,38 +382,80 @@
           <type>const S &amp;</type>
           <declname>s</declname>
         </param>
+    <requiresclause>(!same_as&lt;S, <ref refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" kindref="member">element_iterator</ref>&gt;) &amp;&amp; sentinel_for&lt;S, BaseIter&gt;    </requiresclause>
         <briefdescription>
+<para>与 sentinel 不等比较 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>sentinel 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右侧 sentinel </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>底层迭代器是否与 sentinel 不相等 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1396" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1396" bodyend="1398"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="122" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="122" bodyend="124"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>提取元素迭代器 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要提取的元素下标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>BaseIter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1357" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1357" bodyend="1402"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/element_view.hpp" bodystart="26" bodyend="128"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a7a6be4a9b4b80b8deee530a55f4b3596" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>base_reference</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a60106f57cc3dc9f87df9cac536a50eb1" prot="private" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>current_</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a139625436cc625c91f4489ef2d5379d1" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>difference_type</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a3289e0a30f7c179e38de25f8e41e5f73" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>element_iterator</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a7dc2b665ada0396a25ca77eef357e55a" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>element_iterator</name></member>
-      <member refid="classneforce_1_1ranges_1_1element__iterator_1ad1891480ec4d3af2f2ac256be83ed130" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>element_type</name></member>
+      <member refid="classneforce_1_1ranges_1_1element__iterator_1aeca937d89521bd5f005944c2a81814cd" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>element_type</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1add462c4ff744e647c227f951e8842113" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>iterator_category</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a6efd3d5abe3d771d281a4645e5671f59" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator!=</name></member>
-      <member refid="classneforce_1_1ranges_1_1element__iterator_1a88ef6300d44cfa31bc95bd996516a07f" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1ranges_1_1element__iterator_1adca4a55e6586436da006a072ee7f6c1c" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator!=</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a5277bb148e08e1f1248d9f8fbd0a00ee" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator*</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1ae4a5db5cb2ad40bc97e5c2d0e69bd675" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator++</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a9a77199ae18e91c4786d80a32987f3c4" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator++</name></member>
-      <member refid="classneforce_1_1ranges_1_1element__iterator_1a0bb808b441b751e75b07ba6257b95f58" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1ranges_1_1element__iterator_1a7f7e6712c09708ff4a2c7e8c2cd43bee" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator-&gt;</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a7c7093bd229a490cf12b56450c5d48b4" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator==</name></member>
-      <member refid="classneforce_1_1ranges_1_1element__iterator_1a16061184143340ce9bd51a600b96f659" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1ranges_1_1element__iterator_1a9f52378dee1a96f09e3589d55f56f0dc" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>operator==</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1a1eeb55fd62d6cf68edd9be0edde4cd75" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>pointer</name></member>
-      <member refid="classneforce_1_1ranges_1_1element__iterator_1a591362f655740446434465ed4e9e3e63" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>reference</name></member>
+      <member refid="classneforce_1_1ranges_1_1element__iterator_1ac3829e48c9c23a70f5c99dd015cf957a" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>reference</name></member>
       <member refid="classneforce_1_1ranges_1_1element__iterator_1ab8bae30843f135cd6a4025be0fe360ff" prot="public" virt="non-virtual"><scope>neforce::ranges::element_iterator</scope><name>value_type</name></member>
     </listofallmembers>
   </compounddef>

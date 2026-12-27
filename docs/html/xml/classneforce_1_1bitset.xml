@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1bitset" kind="class" language="C++" prot="public">
     <compoundname>neforce::bitset</compoundname>
     <basecompoundref refid="structneforce_1_1icomparable" prot="public" virt="non-virtual">neforce::icomparable&lt; bitset&lt; N &gt; &gt;</basecompoundref>
@@ -9,14 +9,14 @@
     <innerclass refid="classneforce_1_1bitset_1_1reference" prot="public">neforce::bitset::reference</innerclass>
     <templateparamlist>
       <param>
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <declname>N</declname>
         <defname>N</defname>
       </param>
     </templateparamlist>
     <sectiondef kind="private-type">
       <memberdef kind="typedef" id="classneforce_1_1bitset_1aa244782070b442dbb9acc477e1beb756" prot="private" static="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>using neforce::bitset&lt; N &gt;::block_type = size_t</definition>
         <argsstring></argsstring>
         <name>block_type</name>
@@ -33,12 +33,11 @@
     </sectiondef>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classneforce_1_1bitset_1a0ccc099090753e8678dba89107f21eb3" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::bits_per_block</definition>
         <argsstring></argsstring>
         <name>bits_per_block</name>
         <qualifiedname>neforce::bitset::bits_per_block</qualifiedname>
-        <initializer>= sizeof(block_type) * 8</initializer>
         <briefdescription>
 <para>每个存储单元的位数 </para>
         </briefdescription>
@@ -49,12 +48,11 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="93" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1bitset_1aad9d66bafd2e1ed10383a4fc87ee0e2d" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::block_count</definition>
         <argsstring></argsstring>
         <name>block_count</name>
         <qualifiedname>neforce::bitset::block_count</qualifiedname>
-        <initializer>= (N + bits_per_block - 1) / bits_per_block</initializer>
         <briefdescription>
 <para>所需存储单元数量 </para>
         </briefdescription>
@@ -72,7 +70,6 @@
         <argsstring></argsstring>
         <name>blocks</name>
         <qualifiedname>neforce::bitset::blocks</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
 <para>存储单元的数组 </para>
         </briefdescription>
@@ -107,7 +104,7 @@
         <name>check_range</name>
         <qualifiedname>neforce::bitset::check_range</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -119,13 +116,13 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="110" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="110" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a85a88b373af16579ad02a846ef18a0a4" prot="private" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::block_index</definition>
         <argsstring>(const size_t pos) const noexcept</argsstring>
         <name>block_index</name>
         <qualifiedname>neforce::bitset::block_index</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -137,13 +134,13 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="114" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="114" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a1686cdc3a32156c91fc2e1552328f9c5" prot="private" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::bit_index</definition>
         <argsstring>(const size_t pos) const noexcept</argsstring>
         <name>bit_index</name>
         <qualifiedname>neforce::bitset::bit_index</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -425,7 +422,7 @@
         <name>set</name>
         <qualifiedname>neforce::bitset::set</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <param>
@@ -492,7 +489,7 @@
         <name>reset</name>
         <qualifiedname>neforce::bitset::reset</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -544,7 +541,7 @@
         <name>flip</name>
         <qualifiedname>neforce::bitset::flip</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -576,7 +573,7 @@
         <name>operator[]</name>
         <qualifiedname>neforce::bitset::operator[]</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -608,7 +605,7 @@
         <name>operator[]</name>
         <qualifiedname>neforce::bitset::operator[]</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>pos</declname>
         </param>
         <briefdescription>
@@ -633,7 +630,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="287" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="287" bodyend="290"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a8e00bb78cc1ac49fd6040d87869ef952" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::size</definition>
         <argsstring>() const noexcept</argsstring>
         <name>size</name>
@@ -649,6 +646,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="296" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="296" bodyend="296"/>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a8cddbc267b838a9f29112754eb6797c9" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -667,6 +665,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="302" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="302" bodyend="302"/>
+        <references refid="group___performance_hints_1gaadb356601f82fbef50459825de7f5ebf" compoundref="c_09_09config_8hpp" startline="797">NEFORCE_ALWAYS_INLINE</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a4edb2702c759428568228a4d4a898687" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -675,7 +674,7 @@
         <name>test</name>
         <qualifiedname>neforce::bitset::test</qualifiedname>
         <param>
-          <type>const <ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>const size_t</type>
           <declname>position</declname>
         </param>
         <briefdescription>
@@ -884,7 +883,7 @@
         <references refid="classneforce_1_1bitset_1a0177ea9c1496dad27b5c587013773017" compoundref="bitset_8hpp" startline="232" endline="235">neforce::bitset&lt; N &gt;::reset</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a1bc5c807d9ca27beccc292d64339a945" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::bitset&lt; N &gt;::count</definition>
         <argsstring>() const noexcept</argsstring>
         <name>count</name>
@@ -900,7 +899,7 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="429" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="429" bodyend="435"/>
-        <references refid="group___bit_manipulation_1gae38dca71a3d35075f662e402ef744625" compoundref="bit_8hpp" startline="123" endline="129">neforce::popcount</references>
+        <references refid="group___bit_manipulation_1gae38dca71a3d35075f662e402ef744625" compoundref="bit_8hpp" startline="140" endline="146">neforce::popcount</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1bitset_1a09ca943137c65f7bace8b697b8afeefa" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1118,8 +1117,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" line="564" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/container/bitset.hpp" bodystart="564" bodyend="571"/>
-        <references refid="classneforce_1_1basic__string_1a413f7580699d8fbfe1b139411a554b51" compoundref="basic__string_8hpp" startline="1545" endline="1545">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::push_back</references>
-        <references refid="classneforce_1_1basic__string_1af873e19bd5a4fa9f7c5353251f83ba48" compoundref="basic__string_8hpp" startline="1275" endline="1302">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::reserve</references>
         <references refid="classneforce_1_1bitset_1a4edb2702c759428568228a4d4a898687" compoundref="bitset_8hpp" startline="309" endline="314">neforce::bitset&lt; N &gt;::test</references>
         <referencedby refid="classneforce_1_1bitset_1a8070c80d861c84947ef6887400754a81" compoundref="bitset_8hpp" startline="577" endline="577">neforce::bitset&lt; N &gt;::to_string</referencedby>
       </memberdef>

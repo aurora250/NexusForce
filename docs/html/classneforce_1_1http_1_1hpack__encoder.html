@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::hpack_encoder类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1hpack__encoder.html','','classneforce_1_1http_1_1hpack__encoder-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1hpack__encoder.html','','classneforce_1_1http_1_1hpack__encoder-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1hpack__encoder.html','','class
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::http::hpack_encoder类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::http::hpack_encoder类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -97,12 +118,82 @@ $(function(){initNavTree('classneforce_1_1http_1_1hpack__encoder.html','','class
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ad58c711a5a0f13a3426bf6110e3d9cd5" id="r_ad58c711a5a0f13a3426bf6110e3d9cd5"><td class="memItemLeft"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad58c711a5a0f13a3426bf6110e3d9cd5">encode</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1hpack__header__field.html">hpack_header_field</a> &gt; &amp;headers)</td></tr>
+<tr class="memdesc:ad58c711a5a0f13a3426bf6110e3d9cd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">编码一组头部字段  <br /></td></tr>
+<tr class="memitem:a4051a5b61266202c31980340d44fb642" id="r_a4051a5b61266202c31980340d44fb642"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4051a5b61266202c31980340d44fb642">set_max_table_size</a> (<a class="el" href="classneforce_1_1byte__size.html">byte_size</a> size)</td></tr>
+<tr class="memdesc:a4051a5b61266202c31980340d44fb642"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置动态表最大大小，对端 SETTINGS_HEADER_TABLE_SIZE  <br /></td></tr>
+<tr class="memitem:a9e8bf56bdc528107cb46d9e75b1cd821" id="r_a9e8bf56bdc528107cb46d9e75b1cd821"><td class="memItemLeft"><a id="a9e8bf56bdc528107cb46d9e75b1cd821" name="a9e8bf56bdc528107cb46d9e75b1cd821"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_table_size</b> () const noexcept</td></tr>
+<tr class="memdesc:a9e8bf56bdc528107cb46d9e75b1cd821"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前动态表最大大小 <br /></td></tr>
+<tr class="memitem:a37ef601636ca0b86bd873381d794542c" id="r_a37ef601636ca0b86bd873381d794542c"><td class="memItemLeft"><a id="a37ef601636ca0b86bd873381d794542c" name="a37ef601636ca0b86bd873381d794542c"></a>
+size_t&#160;</td><td class="memItemRight"><b>table_size</b> () const noexcept</td></tr>
+<tr class="memdesc:a37ef601636ca0b86bd873381d794542c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前动态表条目数 <br /></td></tr>
+<tr class="memitem:a2a56359ae8744e804bd4594f65dacea5" id="r_a2a56359ae8744e804bd4594f65dacea5"><td class="memItemLeft"><a id="a2a56359ae8744e804bd4594f65dacea5" name="a2a56359ae8744e804bd4594f65dacea5"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>current_table_size</b> () const noexcept</td></tr>
+<tr class="memdesc:a2a56359ae8744e804bd4594f65dacea5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前动态表占用字节数 <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HPACK 头部编码器（RFC 7541） </p>
-<p>将 HTTP/2 头部字段列表编码为 HPACK 格式的字节块， 支持静态表和动态表的索引优化。 </p>
 
-<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00263">263</a> 行定义.</p>
-</div><hr/>该类的文档由以下文件生成:<ul>
+<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00478">478</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ad58c711a5a0f13a3426bf6110e3d9cd5" name="ad58c711a5a0f13a3426bf6110e3d9cd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad58c711a5a0f13a3426bf6110e3d9cd5">&#9670;&#160;</a></span>encode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___container.html#ga334b1ea628395ee46f944d7eacc50543">byte_vector</a> neforce::http::hpack_encoder::encode </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1hpack__header__field.html">hpack_header_field</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>headers</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>编码一组头部字段 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">headers</td><td>头部字段列表 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>HPACK 编码后的头部块 </dd></dl>
+
+</div>
+</div>
+<a id="a4051a5b61266202c31980340d44fb642" name="a4051a5b61266202c31980340d44fb642"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4051a5b61266202c31980340d44fb642">&#9670;&#160;</a></span>set_max_table_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::hpack_encoder::set_max_table_size </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置动态表最大大小，对端 SETTINGS_HEADER_TABLE_SIZE </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>新的最大大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
 <li><a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -119,7 +210,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1hpack__encoder.html','','class
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1hpack__encoder.html">hpack_encoder</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

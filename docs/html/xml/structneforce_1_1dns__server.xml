@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dns__server" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::dns_server</compoundname>
+    <includes refid="dns__server__pool_8hpp" local="no">dns_server_pool.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1af0e511210e47f2899700ad7deb09eb91" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dns_server::address</definition>
+        <argsstring></argsstring>
+        <name>address</name>
+        <qualifiedname>neforce::dns_server::address</qualifiedname>
+        <briefdescription>
+<para>上游地址 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="46" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1a1cfcff6ba6f76475d5bc3987fa652004" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+        <definition>ports neforce::dns_server::port</definition>
+        <argsstring></argsstring>
+        <name>port</name>
+        <qualifiedname>neforce::dns_server::port</qualifiedname>
+        <briefdescription>
+<para>上游端口 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="47" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1afc9151ffe53a342902d2c14c65b0189d" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::dns_server::consecutive_failures</definition>
+        <argsstring></argsstring>
+        <name>consecutive_failures</name>
+        <qualifiedname>neforce::dns_server::consecutive_failures</qualifiedname>
+        <briefdescription>
+<para>连续失败次数，成功时清零 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="48" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1a425840385ec048c8c8f1b1e29b6b7a5f" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::dns_server::successes</definition>
+        <argsstring></argsstring>
+        <name>successes</name>
+        <qualifiedname>neforce::dns_server::successes</qualifiedname>
+        <briefdescription>
+<para>成功次数，同时表示 RTT 样本数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="49" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1a821e287b9664af9b7e8e310bd5fc93ec" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::dns_server::rtt_ema</definition>
+        <argsstring></argsstring>
+        <name>rtt_ema</name>
+        <qualifiedname>neforce::dns_server::rtt_ema</qualifiedname>
+        <briefdescription>
+<para>RTT 指数移动平均，无样本时为 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="50" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1a594b636a82cbb59b78b92aeb71ceb028" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::dns_server::isolation_until</definition>
+        <argsstring></argsstring>
+        <name>isolation_until</name>
+        <qualifiedname>neforce::dns_server::isolation_until</qualifiedname>
+        <briefdescription>
+<para>隔离截止时间，默认值表示未隔离 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="51" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__server_1a3694c03d76a56a26e06f8457dbdb431c" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::dns_server::last_used</definition>
+        <argsstring></argsstring>
+        <name>last_used</name>
+        <qualifiedname>neforce::dns_server::last_used</qualifiedname>
+        <briefdescription>
+<para>最后一次进入候选列表的时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="52" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>DNS 上游服务器及其健康状态 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::dns_server</label>
+        <link refid="structneforce_1_1dns__server"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>address</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>port</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>rtt_ema</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>isolation_until</edgelabel>
+          <edgelabel>last_used</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="3">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="5">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="7">
+        <label>neforce::iobject&lt; ports &gt;</label>
+        <link refid="structneforce_1_1iobject"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>neforce::istringify&lt; ports &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="6">
+        <label>neforce::ports</label>
+        <link refid="structneforce_1_1ports"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" line="45" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_server_pool.hpp" bodystart="45" bodyend="53"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dns__server_1af0e511210e47f2899700ad7deb09eb91" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>address</name></member>
+      <member refid="structneforce_1_1dns__server_1afc9151ffe53a342902d2c14c65b0189d" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>consecutive_failures</name></member>
+      <member refid="structneforce_1_1dns__server_1a594b636a82cbb59b78b92aeb71ceb028" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>isolation_until</name></member>
+      <member refid="structneforce_1_1dns__server_1a3694c03d76a56a26e06f8457dbdb431c" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>last_used</name></member>
+      <member refid="structneforce_1_1dns__server_1a1cfcff6ba6f76475d5bc3987fa652004" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>port</name></member>
+      <member refid="structneforce_1_1dns__server_1a821e287b9664af9b7e8e310bd5fc93ec" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>rtt_ema</name></member>
+      <member refid="structneforce_1_1dns__server_1a425840385ec048c8c8f1b1e29b6b7a5f" prot="public" virt="non-virtual"><scope>neforce::dns_server</scope><name>successes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1551,6 +1551,49 @@ TEST_F(SysinfoTest, NumaInfo_CoreMaskConsistentWithCoreList) {
 
 TEST_F(SysinfoTest, NumaInfo_CoresWithinValidRange) {
     sysinfo& inst = sysinfo::instance();
+#ifdef NEFORCE_PLATFORM_LINUX
+    uint32_t max_cpu_id = 0;
+    bool has_possible = false;
+    file possible(path("/sys/devices/system/cpu/possible"), false, file_access::read);
+    if (possible.is_opened()) {
+        const string content = possible.read().trim_right();
+        size_t position = 0;
+        string_view token;
+        while (getline(content.view(), position, token, [](char c) { return c == ','; })) {
+            if (token.empty()) {
+                continue;
+            }
+            const auto dash = token.find('-');
+            uint32_t end_cpu = 0;
+            if (dash != string::npos) {
+                static_cast<void>(to_uint32(token.substr(0, dash)));
+                end_cpu = to_uint32(token.substr(dash + 1));
+            } else {
+                end_cpu = to_uint32(token);
+            }
+            if (!has_possible || end_cpu > max_cpu_id) {
+                max_cpu_id = end_cpu;
+            }
+            has_possible = true;
+        }
+    }
+    if (!has_possible) {
+        const uint32_t max_cores = inst.get_cpu_info().logical_processors;
+        for (const auto& node: inst.get_numa_info()) {
+            for (uint32_t core: node.core_list) {
+                EXPECT_LT(core, max_cores);
+            }
+        }
+        return;
+    }
+
+    const auto& nodes = inst.get_numa_info();
+    for (const auto& node: nodes) {
+        for (uint32_t core: node.core_list) {
+            EXPECT_LE(core, max_cpu_id);
+        }
+    }
+#else
     const auto& cpu_info = inst.get_cpu_info();
     const uint32_t max_cores = cpu_info.logical_processors;
     const auto& nodes = inst.get_numa_info();
@@ -1559,6 +1602,7 @@ TEST_F(SysinfoTest, NumaInfo_CoresWithinValidRange) {
             EXPECT_LT(core, max_cores);
         }
     }
+#endif
 }
 
 TEST_F(SysinfoTest, NumaInfo_TotalCoresLessOrEqualLogicalProcessors) {

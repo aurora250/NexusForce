@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: ssl_acceptor.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('ssl__acceptor_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('ssl__acceptor_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,46 +117,70 @@ $(function(){initNavTree('ssl__acceptor_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_SSL_SSL_ACCEPTOR_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="ssl__socket_8hpp.html">NeForce/network/ssl/ssl_socket.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="tcp__acceptor_8hpp.html">NeForce/network/tcp/tcp_acceptor.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="};">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html">   77</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a010e1642ecd0c94df0f00b7644aa5fc3">ssl_acceptor</a> final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tcp__acceptor.html#a5fdb5d31b3b0feeaffb3f245f0eab04e">tcp_acceptor</a> {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx_; </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a010e1642ecd0c94df0f00b7644aa5fc3">   85</a></span>    <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a010e1642ecd0c94df0f00b7644aa5fc3">ssl_acceptor</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">set_ssl_context</a>(<a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">  101</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">context</a>() noexcept { <span class="keywordflow">return</span> ctx_; }</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a785f8bb0254d722e2f9a93612df1be4b">  107</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a785f8bb0254d722e2f9a93612df1be4b">context</a>() const noexcept { <span class="keywordflow">return</span> ctx_; }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">  116</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1ssl__socket.html">ssl_socket</a> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">accept_ssl</a>();</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">  128</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;ssl_socket&gt;</a> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">accept_ssl_nonblock</a>();</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>};</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="sni__manager_8hpp.html">NeForce/network/ssl/sni_manager.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="ssl__socket_8hpp.html">NeForce/network/ssl/ssl_socket.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="tcp__acceptor_8hpp.html">NeForce/network/tcp/tcp_acceptor.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="};">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html">   75</a></span><span class="keyword">class </span>NEFORCE_API ssl_acceptor final : <span class="keyword">public</span> <a class="code hl_function" href="classneforce_1_1tcp__acceptor.html#a5fdb5d31b3b0feeaffb3f245f0eab04e">tcp_acceptor</a> {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx_;                     </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;sni_manager&gt;</a> sni_manager_; </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; select_ssl_context(<a class="code hl_typedef" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    ssl_acceptor();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">   90</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">set_ssl_context</a>(<a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">   96</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">context</a>() noexcept;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a785f8bb0254d722e2f9a93612df1be4b">  102</a></span>    NEFORCE_NODISCARD const <a class="code hl_class" href="classneforce_1_1ssl__context.html">ssl_context</a>&amp; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">context</a>() const noexcept;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a00761ad9b3421438488a93e30e868ccd">  108</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a00761ad9b3421438488a93e30e868ccd">set_sni_manager</a>(<a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt;<a class="code hl_class" href="classneforce_1_1sni__manager.html">sni_manager</a>&gt; manager);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#ace31140c615d475cd4c3cf1713fed46b">  113</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#ace31140c615d475cd4c3cf1713fed46b">clear_sni_manager</a>() noexcept;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a14d2a4308e686065499227378c12f04e">  119</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a14d2a4308e686065499227378c12f04e">has_sni_manager</a>() const noexcept;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">  128</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1ssl__socket.html">ssl_socket</a> <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">accept_ssl</a>();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">  136</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1optional.html">optional</a>&lt;<a class="code hl_class" href="classneforce_1_1ssl__socket.html">ssl_socket</a>&gt; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">accept_ssl_nonblock</a>();</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classneforce_1_1ssl__acceptor.html#a70bfc1b26c4506cef809fe8aed523429">  145</a></span>    <a class="code hl_class" href="classneforce_1_1task.html">task&lt;result&lt;ssl_socket&gt;</a>&gt; <a class="code hl_function" href="classneforce_1_1ssl__acceptor.html#a70bfc1b26c4506cef809fe8aed523429">async_accept</a>(<a class="code hl_class" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot = {});</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>};</div>
 </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> <span class="comment">// SSL/TLS</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_SSL_SSL_ACCEPTOR_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00071">optional.hpp:71</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a010e1642ecd0c94df0f00b7644aa5fc3"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a010e1642ecd0c94df0f00b7644aa5fc3">neforce::ssl_acceptor::ssl_acceptor</a></div><div class="ttdeci">ssl_acceptor()=default</div><div class="ttdoc">默认构造函数</div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a17b2acad20bc5e0e4896e2109085c08b"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">neforce::ssl_acceptor::set_ssl_context</a></div><div class="ttdeci">void set_ssl_context(ssl_context ctx)</div><div class="ttdoc">设置SSL上下文</div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a665255cdb9d13983964f4f29b029b8e6"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">neforce::ssl_acceptor::accept_ssl_nonblock</a></div><div class="ttdeci">optional&lt; ssl_socket &gt; accept_ssl_nonblock()</div><div class="ttdoc">非阻塞接受TLS客户端连接</div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a785f8bb0254d722e2f9a93612df1be4b"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a785f8bb0254d722e2f9a93612df1be4b">neforce::ssl_acceptor::context</a></div><div class="ttdeci">const ssl_context &amp; context() const noexcept</div><div class="ttdoc">获取SSL上下文常量引用</div><div class="ttdef"><b>定义</b> <a href="#l00107">ssl_acceptor.hpp:107</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a8da22b6c562dc76682f1e8d373931bf6"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">neforce::ssl_acceptor::context</a></div><div class="ttdeci">ssl_context &amp; context() noexcept</div><div class="ttdoc">获取SSL上下文引用</div><div class="ttdef"><b>定义</b> <a href="#l00101">ssl_acceptor.hpp:101</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a9360129e9efa4c20d68575250c739ee5"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">neforce::ssl_acceptor::accept_ssl</a></div><div class="ttdeci">ssl_socket accept_ssl()</div><div class="ttdoc">接受TLS客户端连接</div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00054">ssl_context.hpp:54</a></div></div>
-<div class="ttc" id="aclassneforce_1_1ssl__socket_html"><div class="ttname"><a href="classneforce_1_1ssl__socket.html">neforce::ssl_socket</a></div><div class="ttdoc">SSL/TLS安全Socket类</div><div class="ttdef"><b>定义</b> <a href="ssl__socket_8hpp_source.html#l00074">ssl_socket.hpp:74</a></div></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> <span class="comment">// SSL/TLS</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_NETWORK_SSL_SSL_ACCEPTOR_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1cancellation__slot_html"><div class="ttname"><a href="classneforce_1_1cancellation__slot.html">neforce::cancellation_slot</a></div><div class="ttdoc">取消槽</div><div class="ttdef"><b>定义</b> <a href="cancellation_8hpp_source.html#l00065">cancellation.hpp:65</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1sni__manager_html"><div class="ttname"><a href="classneforce_1_1sni__manager.html">neforce::sni_manager</a></div><div class="ttdoc">SNI (Server Name Indication) 证书管理器</div><div class="ttdef"><b>定义</b> <a href="sni__manager_8hpp_source.html#l00040">sni_manager.hpp:40</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a00761ad9b3421438488a93e30e868ccd"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a00761ad9b3421438488a93e30e868ccd">neforce::ssl_acceptor::set_sni_manager</a></div><div class="ttdeci">void set_sni_manager(shared_ptr&lt; sni_manager &gt; manager)</div><div class="ttdoc">设置 SNI 证书管理器</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a14d2a4308e686065499227378c12f04e"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a14d2a4308e686065499227378c12f04e">neforce::ssl_acceptor::has_sni_manager</a></div><div class="ttdeci">bool has_sni_manager() const noexcept</div><div class="ttdoc">是否已设置 SNI 证书管理器</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a17b2acad20bc5e0e4896e2109085c08b"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a17b2acad20bc5e0e4896e2109085c08b">neforce::ssl_acceptor::set_ssl_context</a></div><div class="ttdeci">void set_ssl_context(ssl_context ctx)</div><div class="ttdoc">设置 SSL 上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a665255cdb9d13983964f4f29b029b8e6"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a665255cdb9d13983964f4f29b029b8e6">neforce::ssl_acceptor::accept_ssl_nonblock</a></div><div class="ttdeci">optional&lt; ssl_socket &gt; accept_ssl_nonblock()</div><div class="ttdoc">非阻塞接受 TLS 客户端连接</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a70bfc1b26c4506cef809fe8aed523429"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a70bfc1b26c4506cef809fe8aed523429">neforce::ssl_acceptor::async_accept</a></div><div class="ttdeci">task&lt; result&lt; ssl_socket &gt; &gt; async_accept(cancellation_slot slot={})</div><div class="ttdoc">异步接受 TLS 客户端连接</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a8da22b6c562dc76682f1e8d373931bf6"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a8da22b6c562dc76682f1e8d373931bf6">neforce::ssl_acceptor::context</a></div><div class="ttdeci">ssl_context &amp; context() noexcept</div><div class="ttdoc">获取 SSL 上下文引用</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_a9360129e9efa4c20d68575250c739ee5"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#a9360129e9efa4c20d68575250c739ee5">neforce::ssl_acceptor::accept_ssl</a></div><div class="ttdeci">ssl_socket accept_ssl()</div><div class="ttdoc">接受 TLS 客户端连接</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__acceptor_html_ace31140c615d475cd4c3cf1713fed46b"><div class="ttname"><a href="classneforce_1_1ssl__acceptor.html#ace31140c615d475cd4c3cf1713fed46b">neforce::ssl_acceptor::clear_sni_manager</a></div><div class="ttdeci">void clear_sni_manager() noexcept</div><div class="ttdoc">移除 SNI 证书管理器并恢复为固定上下文</div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__context_html"><div class="ttname"><a href="classneforce_1_1ssl__context.html">neforce::ssl_context</a></div><div class="ttdoc">SSL/TLS 上下文管理类</div><div class="ttdef"><b>定义</b> <a href="ssl__context_8hpp_source.html#l00103">ssl_context.hpp:103</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ssl__socket_html"><div class="ttname"><a href="classneforce_1_1ssl__socket.html">neforce::ssl_socket</a></div><div class="ttdoc">SSL/TLS 安全 Socket 类</div><div class="ttdef"><b>定义</b> <a href="ssl__socket_8hpp_source.html#l00071">ssl_socket.hpp:71</a></div></div>
+<div class="ttc" id="aclassneforce_1_1task_html"><div class="ttname"><a href="classneforce_1_1task.html">neforce::task</a></div><div class="ttdoc">有栈协程任务</div><div class="ttdef"><b>定义</b> <a href="task_8hpp_source.html#l00298">task.hpp:298</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tcp__acceptor_html_a5fdb5d31b3b0feeaffb3f245f0eab04e"><div class="ttname"><a href="classneforce_1_1tcp__acceptor.html#a5fdb5d31b3b0feeaffb3f245f0eab04e">neforce::tcp_acceptor::tcp_acceptor</a></div><div class="ttdeci">tcp_acceptor()=default</div><div class="ttdoc">默认构造函数</div></div>
-<div class="ttc" id="assl__socket_8hpp_html"><div class="ttname"><a href="ssl__socket_8hpp.html">ssl_socket.hpp</a></div><div class="ttdoc">SSL/TLS安全Socket实现</div></div>
-<div class="ttc" id="atcp__acceptor_8hpp_html"><div class="ttname"><a href="tcp__acceptor_8hpp.html">tcp_acceptor.hpp</a></div><div class="ttdoc">TCP Acceptor实现</div></div>
+<div class="ttc" id="agroup___core_types_html_ga0bba73620340c4784419a6cad108552b"><div class="ttname"><a href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">neforce::native_socket_type</a></div><div class="ttdeci">uintptr_t native_socket_type</div><div class="ttdoc">系统套接字类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00068">typeinfo/types.hpp:68</a></div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="asni__manager_8hpp_html"><div class="ttname"><a href="sni__manager_8hpp.html">sni_manager.hpp</a></div><div class="ttdoc">SNI 证书管理器</div></div>
+<div class="ttc" id="assl__socket_8hpp_html"><div class="ttname"><a href="ssl__socket_8hpp.html">ssl_socket.hpp</a></div><div class="ttdoc">SSL/TLS 安全 Socket 实现</div></div>
+<div class="ttc" id="atcp__acceptor_8hpp_html"><div class="ttname"><a href="tcp__acceptor_8hpp.html">tcp_acceptor.hpp</a></div><div class="ttdoc">TCP Acceptor 实现</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -143,7 +188,7 @@ $(function(){initNavTree('ssl__acceptor_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>ssl</b></li><li class="navelem"><a href="ssl__acceptor_8hpp.html">ssl_acceptor.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

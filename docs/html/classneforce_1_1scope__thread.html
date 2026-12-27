@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::scope_thread类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1scope__thread.html','','classneforce_1_1scope__thread-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1scope__thread.html','','classneforce_1_1scope__thread-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,10 +122,10 @@ $(function(){initNavTree('classneforce_1_1scope__thread.html','','classneforce_1
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:a3634cdb6d4eb343f5aa725e66f0083c1" id="r_a3634cdb6d4eb343f5aa725e66f0083c1"><td class="memItemLeft"><a id="a3634cdb6d4eb343f5aa725e66f0083c1" name="a3634cdb6d4eb343f5aa725e66f0083c1"></a>
-using&#160;</td><td class="memItemRight"><b>id</b> = <a class="el" href="structneforce_1_1thread_1_1id.html">thread::id</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>id</b></td></tr>
 <tr class="memdesc:a3634cdb6d4eb343f5aa725e66f0083c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程ID类型 <br /></td></tr>
 <tr class="memitem:a629f0709032a952fb7cc018a542b3d4a" id="r_a629f0709032a952fb7cc018a542b3d4a"><td class="memItemLeft"><a id="a629f0709032a952fb7cc018a542b3d4a" name="a629f0709032a952fb7cc018a542b3d4a"></a>
-using&#160;</td><td class="memItemRight"><b>native_handle_type</b> = <a class="el" href="classneforce_1_1thread.html#a4ba82f3bf519dd09aa63143b91ffbbec">thread::native_handle_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>native_handle_type</b></td></tr>
 <tr class="memdesc:a629f0709032a952fb7cc018a542b3d4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">原生句柄类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -138,19 +159,20 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a0e16b85e778efdbdea669ae5e551e086"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取线程ID  <br /></td></tr>
 <tr class="memitem:a1f8807ebf8ff0ac84a560eb2b50e4f91" id="r_a1f8807ebf8ff0ac84a560eb2b50e4f91"><td class="memItemLeft"><a class="el" href="#a629f0709032a952fb7cc018a542b3d4a">native_handle_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1f8807ebf8ff0ac84a560eb2b50e4f91">native_handle</a> () const</td></tr>
 <tr class="memdesc:a1f8807ebf8ff0ac84a560eb2b50e4f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生线程句柄  <br /></td></tr>
-<tr class="memitem:aaef77654bbc35a563e730f331da8dab1" id="r_aaef77654bbc35a563e730f331da8dab1"><td class="memItemLeft"><a class="el" href="classneforce_1_1stop__source.html">stop_source</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaef77654bbc35a563e730f331da8dab1">get_stop_source</a> () noexcept</td></tr>
-<tr class="memdesc:aaef77654bbc35a563e730f331da8dab1"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取停止源  <br /></td></tr>
-<tr class="memitem:a30279dbc49aeb20321049ea02c79ca73" id="r_a30279dbc49aeb20321049ea02c79ca73"><td class="memItemLeft"><a class="el" href="classneforce_1_1stop__token.html">stop_token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a30279dbc49aeb20321049ea02c79ca73">get_stop_token</a> () const noexcept</td></tr>
-<tr class="memdesc:a30279dbc49aeb20321049ea02c79ca73"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取停止令牌  <br /></td></tr>
-<tr class="memitem:a32243f0ce161059e405800a2b9bde998" id="r_a32243f0ce161059e405800a2b9bde998"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a32243f0ce161059e405800a2b9bde998">request_stop</a> () noexcept</td></tr>
-<tr class="memdesc:a32243f0ce161059e405800a2b9bde998"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求线程停止  <br /></td></tr>
+<tr class="memitem:abccdbdf26d6e229ac1d59f3321d4963e" id="r_abccdbdf26d6e229ac1d59f3321d4963e"><td class="memItemLeft"><a class="el" href="classneforce_1_1cancellation__source.html">cancellation_source</a>&#160;</td><td class="memItemRight"><a class="el" href="#abccdbdf26d6e229ac1d59f3321d4963e">get_cancellation_source</a> () const noexcept</td></tr>
+<tr class="memdesc:abccdbdf26d6e229ac1d59f3321d4963e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取取消源  <br /></td></tr>
+<tr class="memitem:aae8f10c58144c9c9d68582171e144921" id="r_aae8f10c58144c9c9d68582171e144921"><td class="memItemLeft"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a>&#160;</td><td class="memItemRight"><a class="el" href="#aae8f10c58144c9c9d68582171e144921">get_cancellation_slot</a> () const</td></tr>
+<tr class="memdesc:aae8f10c58144c9c9d68582171e144921"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个取消槽  <br /></td></tr>
+<tr class="memitem:a884bb448dbcd9c658053b75da639ac3c" id="r_a884bb448dbcd9c658053b75da639ac3c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a884bb448dbcd9c658053b75da639ac3c">cancel</a> () noexcept</td></tr>
+<tr class="memdesc:a884bb448dbcd9c658053b75da639ac3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求线程取消  <br /></td></tr>
+<tr class="memitem:a556b0ce8359a77432b161886a856c3d2" id="r_a556b0ce8359a77432b161886a856c3d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a556b0ce8359a77432b161886a856c3d2">is_cancelled</a> () const noexcept</td></tr>
+<tr class="memdesc:a556b0ce8359a77432b161886a856c3d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已请求取消  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>作用域线程类 </p>
-<p>提供自动停止和清理功能，在析构时会自动请求停止并等待线程结束，避免资源泄漏。</p>
-<dl class="section note"><dt>注解</dt><dd>支持stop_token参数自动传递 </dd></dl>
+<p>提供自动取消和清理功能，在析构时会自动请求取消并等待线程结束，避免资源泄漏。 </p>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00034">34</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00033">33</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a4ce654bc68b9f731c6d6c853e2c07f69" name="a4ce654bc68b9f731c6d6c853e2c07f69"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4ce654bc68b9f731c6d6c853e2c07f69">&#9670;&#160;</a></span>scope_thread() <span class="overload">[1/3]</span></h2>
@@ -180,7 +202,7 @@ Public 成员函数</h2></td></tr>
 
 <p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l00188">neforce::is_same_v</a> , 以及 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#acc93f151d7a9bc6f2fffd883d8cf03dd">operator=()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00108">operator=()</a>, <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00091">scope_thread()</a>, <a class="el" href="#a6d5e1124b2f532ef8f17cfed9be0c542">scope_thread()</a>, <a class="el" href="#ae9e770548bc9b434c2eb971120366959">scope_thread()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00129">swap()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#acc93f151d7a9bc6f2fffd883d8cf03dd">operator=()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00107">operator=()</a>, <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00090">scope_thread()</a>, <a class="el" href="#a6d5e1124b2f532ef8f17cfed9be0c542">scope_thread()</a>, <a class="el" href="#ae9e770548bc9b434c2eb971120366959">scope_thread()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00128">swap()</a>.</p>
 
 </div>
 </div>
@@ -228,11 +250,11 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
   </table>
   </dd>
 </dl>
-<p>创建新线程并开始执行。如果函数接受stop_token参数，会自动传递。 </p>
+<p>创建新线程并开始执行。如果函数接受 <a class="el" href="classneforce_1_1cancellation__slot.html" title="取消槽">cancellation_slot</a> 参数，会自动传递。 </p>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00091">91</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00090">90</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a> , 以及 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__traits_8hpp_source.html#l03028">neforce::forward()</a>, <a class="el" href="log__formatter_8hpp_source.html#l00033">func</a> , 以及 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>.</p>
 
 </div>
 </div>
@@ -295,15 +317,47 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 </div><div class="memdoc">
 
 <p>析构函数 </p>
-<p>如果线程可被等待结束，自动请求停止并等待线程结束。 </p>
+<p>如果线程可被等待结束，自动请求取消并等待线程结束。 </p>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00118">118</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00117">117</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="scope__thread_8hpp_source.html#l00145">join()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00138">joinable()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00185">request_stop()</a>.</p>
+<p class="reference">引用了 <a class="el" href="scope__thread_8hpp_source.html#l00183">cancel()</a>, <a class="el" href="scope__thread_8hpp_source.html#l00144">join()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00137">joinable()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a884bb448dbcd9c658053b75da639ac3c" name="a884bb448dbcd9c658053b75da639ac3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a884bb448dbcd9c658053b75da639ac3c">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::scope_thread::cancel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>请求线程取消 </p>
+<p>线程可以通过检查传入的取消槽来响应取消请求。 </p>
+
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00183">183</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00117">~scope_thread()</a>.</p>
+
+</div>
+</div>
 <a id="a44b5f3b53971c818c62d912dce6d43a0" name="a44b5f3b53971c818c62d912dce6d43a0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a44b5f3b53971c818c62d912dce6d43a0">&#9670;&#160;</a></span>detach()</h2>
 
@@ -330,7 +384,67 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <p>分离线程 </p>
 <p>允许线程独立执行，不再与其关联。 分离后不能再加入或请求停止。 </p>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00153">153</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00152">152</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aae8f10c58144c9c9d68582171e144921" name="aae8f10c58144c9c9d68582171e144921"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae8f10c58144c9c9d68582171e144921">&#9670;&#160;</a></span>get_cancellation_slot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> neforce::scope_thread::get_cancellation_slot </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>创建一个取消槽 </p>
+<dl class="section return"><dt>返回</dt><dd>关联到本线程取消源的新槽 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00176">176</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abccdbdf26d6e229ac1d59f3321d4963e" name="abccdbdf26d6e229ac1d59f3321d4963e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abccdbdf26d6e229ac1d59f3321d4963e">&#9670;&#160;</a></span>get_cancellation_source()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1cancellation__source.html">cancellation_source</a> neforce::scope_thread::get_cancellation_source </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取取消源 </p>
+<dl class="section return"><dt>返回</dt><dd>关联的取消源 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00170">170</a> 行定义.</p>
 
 </div>
 </div>
@@ -360,12 +474,12 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <p>获取线程ID </p>
 <dl class="section return"><dt>返回</dt><dd>线程ID </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00159">159</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00158">158</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aaef77654bbc35a563e730f331da8dab1" name="aaef77654bbc35a563e730f331da8dab1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaef77654bbc35a563e730f331da8dab1">&#9670;&#160;</a></span>get_stop_source()</h2>
+<a id="a556b0ce8359a77432b161886a856c3d2" name="a556b0ce8359a77432b161886a856c3d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a556b0ce8359a77432b161886a856c3d2">&#9670;&#160;</a></span>is_cancelled()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -374,37 +488,7 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1stop__source.html">stop_source</a> neforce::scope_thread::get_stop_source </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>获取停止源 </p>
-<dl class="section return"><dt>返回</dt><dd>关联的stop_source </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00171">171</a> 行定义.</p>
-
-</div>
-</div>
-<a id="a30279dbc49aeb20321049ea02c79ca73" name="a30279dbc49aeb20321049ea02c79ca73"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30279dbc49aeb20321049ea02c79ca73">&#9670;&#160;</a></span>get_stop_token()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1stop__token.html">stop_token</a> neforce::scope_thread::get_stop_token </td>
+          <td class="memname">bool neforce::scope_thread::is_cancelled </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -417,10 +501,10 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 </table>
 </div><div class="memdoc">
 
-<p>获取停止令牌 </p>
-<dl class="section return"><dt>返回</dt><dd>关联的stop_token </dd></dl>
+<p>检查是否已请求取消 </p>
+<dl class="section return"><dt>返回</dt><dd>已取消返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00177">177</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00189">189</a> 行定义.</p>
 
 </div>
 </div>
@@ -450,9 +534,9 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <p>等待线程结束 </p>
 <p>阻塞当前线程，直到目标线程执行完成。 </p>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00145">145</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00144">144</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00118">~scope_thread()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00117">~scope_thread()</a>.</p>
 
 </div>
 </div>
@@ -482,9 +566,9 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <p>检查线程是否可被等待 </p>
 <dl class="section return"><dt>返回</dt><dd>是否可被等待 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00138">138</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00137">137</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00118">~scope_thread()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00117">~scope_thread()</a>.</p>
 
 </div>
 </div>
@@ -514,7 +598,7 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <p>获取原生线程句柄 </p>
 <dl class="section return"><dt>返回</dt><dd>原生线程句柄 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00165">165</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00164">164</a> 行定义.</p>
 
 </div>
 </div>
@@ -550,42 +634,9 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 </dl>
 <dl class="section return"><dt>返回</dt><dd>当前对象的引用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00108">108</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00107">107</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a> , 以及 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>.</p>
-
-</div>
-</div>
-<a id="a32243f0ce161059e405800a2b9bde998" name="a32243f0ce161059e405800a2b9bde998"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32243f0ce161059e405800a2b9bde998">&#9670;&#160;</a></span>request_stop()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool neforce::scope_thread::request_stop </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>请求线程停止 </p>
-<dl class="section return"><dt>返回</dt><dd>是否成功请求停止</dd></dl>
-<p>设置停止标志，线程可以通过检查stop_token来响应停止请求。 </p>
-
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00185">185</a> 行定义.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00118">~scope_thread()</a>.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a>.</p>
 
 </div>
 </div>
@@ -620,11 +671,11 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00129">129</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="scope__thread_8hpp_source.html">scope_thread.hpp</a> 第 <a class="el" href="scope__thread_8hpp_source.html#l00128">128</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00129">swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a4ce654bc68b9f731c6d6c853e2c07f69">scope_thread()</a> , 以及 <a class="el" href="scope__thread_8hpp_source.html#l00128">swap()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00129">swap()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="scope__thread_8hpp_source.html#l00128">swap()</a>.</p>
 
 </div>
 </div>
@@ -645,7 +696,7 @@ template&lt;typename Callable, typename... Args, typename = enable_if_t&lt;!is_s
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1scope__thread.html">scope_thread</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

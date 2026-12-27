@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['集合算法_0',['集合算法',['../group___set_algorithms.html',1,'']]]
+  ['边界查找算法_0',['边界查找算法',['../group___bound_algorithms.html',1,'']]]
 ];

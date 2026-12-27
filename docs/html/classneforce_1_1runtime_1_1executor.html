@@ -1,0 +1,442 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::runtime::executor类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1runtime_1_1executor.html','','classneforce_1_1runtime_1_1executor-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::runtime::executor类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>运行时执行器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="runtime_8hpp_source.html">runtime.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aff19dcbfeb2b22587e0a5d935cd3b684" id="r_aff19dcbfeb2b22587e0a5d935cd3b684"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff19dcbfeb2b22587e0a5d935cd3b684">executor</a> (runtime &amp;owner) noexcept</td></tr>
+<tr class="memdesc:aff19dcbfeb2b22587e0a5d935cd3b684"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造执行器  <br /></td></tr>
+<tr class="memitem:a92644e9caa570ce528bd7a49af3957ee" id="r_a92644e9caa570ce528bd7a49af3957ee"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a92644e9caa570ce528bd7a49af3957ee">execute</a> (function&lt; void()&gt; handler) const</td></tr>
+<tr class="memdesc:a92644e9caa570ce528bd7a49af3957ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">投递 handler 到工作线程  <br /></td></tr>
+<tr class="memitem:a588f21c7bdb3ae72b1c451257930a50f" id="r_a588f21c7bdb3ae72b1c451257930a50f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a588f21c7bdb3ae72b1c451257930a50f">schedule_at</a> (<a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt; when, function&lt; void()&gt; handler) const</td></tr>
+<tr class="memdesc:a588f21c7bdb3ae72b1c451257930a50f"><td class="mdescLeft">&#160;</td><td class="mdescRight">在指定时间点投递 handler  <br /></td></tr>
+<tr class="memitem:a3bdd265a15f882d3e991f9e392e2156d" id="r_a3bdd265a15f882d3e991f9e392e2156d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3bdd265a15f882d3e991f9e392e2156d">running_in_this_thread</a> () const noexcept</td></tr>
+<tr class="memdesc:a3bdd265a15f882d3e991f9e392e2156d"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查当前线程是否为运行时工作线程  <br /></td></tr>
+<tr class="memitem:adf0c1cd0e49f5e857186d73d384414a0" id="r_adf0c1cd0e49f5e857186d73d384414a0"><td class="memItemLeft"><a class="el" href="classneforce_1_1reactor.html">reactor</a> *&#160;</td><td class="memItemRight"><a class="el" href="#adf0c1cd0e49f5e857186d73d384414a0">context</a> () const noexcept</td></tr>
+<tr class="memdesc:adf0c1cd0e49f5e857186d73d384414a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取关联的事件循环  <br /></td></tr>
+<tr class="memitem:a85273b7b29e657c9019c6ba1ded37a82" id="r_a85273b7b29e657c9019c6ba1ded37a82"><td class="memItemLeft"><a class="el" href="classneforce_1_1work__handle.html">work_handle</a>&#160;</td><td class="memItemRight"><a class="el" href="#a85273b7b29e657c9019c6ba1ded37a82">acquire_work</a> () const</td></tr>
+<tr class="memdesc:a85273b7b29e657c9019c6ba1ded37a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取存活计数句柄  <br /></td></tr>
+<tr class="memitem:ae54d53e019d786f4b6c1a5783fecb9a2" id="r_ae54d53e019d786f4b6c1a5783fecb9a2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae54d53e019d786f4b6c1a5783fecb9a2">operator==</a> (const <a class="el" href="#aff19dcbfeb2b22587e0a5d935cd3b684">executor</a> &amp;other) const noexcept</td></tr>
+<tr class="memdesc:ae54d53e019d786f4b6c1a5783fecb9a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较  <br /></td></tr>
+<tr class="memitem:a6bccf462262df14ba9c1fee32d393f95" id="r_a6bccf462262df14ba9c1fee32d393f95"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6bccf462262df14ba9c1fee32d393f95">operator!=</a> (const <a class="el" href="#aff19dcbfeb2b22587e0a5d935cd3b684">executor</a> &amp;other) const noexcept</td></tr>
+<tr class="memdesc:a6bccf462262df14ba9c1fee32d393f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>运行时执行器 </p>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00050">50</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="aff19dcbfeb2b22587e0a5d935cd3b684" name="aff19dcbfeb2b22587e0a5d935cd3b684"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff19dcbfeb2b22587e0a5d935cd3b684">&#9670;&#160;</a></span>executor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::runtime::executor::executor </td>
+          <td>(</td>
+          <td class="paramtype">runtime &amp;</td>          <td class="paramname"><span class="paramname"><em>owner</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造执行器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">owner</td><td>运行时 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00056">56</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="runtime_8hpp_source.html#l00109">operator!=()</a> , 以及 <a class="el" href="runtime_8hpp_source.html#l00102">operator==()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a85273b7b29e657c9019c6ba1ded37a82" name="a85273b7b29e657c9019c6ba1ded37a82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85273b7b29e657c9019c6ba1ded37a82">&#9670;&#160;</a></span>acquire_work()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1work__handle.html">work_handle</a> neforce::runtime::executor::acquire_work </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取存活计数句柄 </p>
+<dl class="section return"><dt>返回</dt><dd>RAII 句柄 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00095">95</a> 行定义.</p>
+
+</div>
+</div>
+<a id="adf0c1cd0e49f5e857186d73d384414a0" name="adf0c1cd0e49f5e857186d73d384414a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf0c1cd0e49f5e857186d73d384414a0">&#9670;&#160;</a></span>context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1reactor.html">reactor</a> * neforce::runtime::executor::context </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取关联的事件循环 </p>
+<dl class="section return"><dt>返回</dt><dd>事件循环指针 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00089">89</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a92644e9caa570ce528bd7a49af3957ee" name="a92644e9caa570ce528bd7a49af3957ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92644e9caa570ce528bd7a49af3957ee">&#9670;&#160;</a></span>execute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::runtime::executor::execute </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>投递 handler 到工作线程 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>要执行的回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>接受返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00065">65</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a6bccf462262df14ba9c1fee32d393f95" name="a6bccf462262df14ba9c1fee32d393f95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bccf462262df14ba9c1fee32d393f95">&#9670;&#160;</a></span>operator!=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::runtime::executor::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#aff19dcbfeb2b22587e0a5d935cd3b684">executor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>不等比较 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>另一执行器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>不相等返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00109">109</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="runtime_8hpp_source.html#l00056">executor()</a>.</p>
+
+</div>
+</div>
+<a id="ae54d53e019d786f4b6c1a5783fecb9a2" name="ae54d53e019d786f4b6c1a5783fecb9a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae54d53e019d786f4b6c1a5783fecb9a2">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::runtime::executor::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#aff19dcbfeb2b22587e0a5d935cd3b684">executor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>相等比较 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>另一执行器 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>同一运行时返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00102">102</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="runtime_8hpp_source.html#l00056">executor()</a>.</p>
+
+</div>
+</div>
+<a id="a3bdd265a15f882d3e991f9e392e2156d" name="a3bdd265a15f882d3e991f9e392e2156d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bdd265a15f882d3e991f9e392e2156d">&#9670;&#160;</a></span>running_in_this_thread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::runtime::executor::running_in_this_thread </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查当前线程是否为运行时工作线程 </p>
+<dl class="section return"><dt>返回</dt><dd>是返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="runtime_8hpp_source.html">runtime.hpp</a> 第 <a class="el" href="runtime_8hpp_source.html#l00083">83</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="group___thread.html#ga2656590bd84d79d876899536ede35501">neforce::get_worker_context()</a>.</p>
+
+</div>
+</div>
+<a id="a588f21c7bdb3ae72b1c451257930a50f" name="a588f21c7bdb3ae72b1c451257930a50f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a588f21c7bdb3ae72b1c451257930a50f">&#9670;&#160;</a></span>schedule_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::runtime::executor::schedule_at </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1time__point.html">time_point</a>&lt; <a class="el" href="structneforce_1_1steady__clock.html">steady_clock</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>when</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>在指定时间点投递 handler </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">when</td><td>绝对时间点 </td></tr>
+    <tr><td class="paramname">handler</td><td>要执行的回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>接受返回 true </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="runtime_8hpp_source.html">runtime.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1runtime.html">runtime</a></li><li class="navelem"><a href="classneforce_1_1runtime_1_1executor.html">executor</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

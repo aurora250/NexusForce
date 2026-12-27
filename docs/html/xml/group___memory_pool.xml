@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___memory_pool" kind="group">
+    <compoundname>MemoryPool</compoundname>
+    <title>内存池</title>
+    <innerclass refid="classneforce_1_1memory__pool" prot="public">neforce::memory_pool</innerclass>
+    <innerclass refid="classneforce_1_1pool__allocator" prot="public">neforce::pool_allocator</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___memory_pool_1ga8829a4de1efaf8036357f76dff366ae4" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>memory_pool &amp;</type>
+        <definition>memory_pool &amp; neforce::system_memory_pool</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>system_memory_pool</name>
+        <qualifiedname>neforce::system_memory_pool</qualifiedname>
+        <briefdescription>
+<para>获取进程级系统内存池 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>系统内存池引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="467" column="15" declfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" declline="467" declcolumn="15"/>
+        <references refid="group___memory_pool_1ga8829a4de1efaf8036357f76dff366ae4">neforce::system_memory_pool</references>
+        <referencedby refid="group___memory_pool_1ga8829a4de1efaf8036357f76dff366ae4">neforce::system_memory_pool</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___memory_pool_1ga9525c1cfe13629bc94d30c9b33877def" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::operator==</definition>
+        <argsstring>(const pool_allocator&lt; T &gt; &amp;lhs, const pool_allocator&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::operator==</qualifiedname>
+        <param>
+          <type>const pool_allocator&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const pool_allocator&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>比较两个分配器是否相等 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个分配器元素类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个分配器元素类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>绑定同一内存池时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="586" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="586" bodyend="588"/>
+      </memberdef>
+      <memberdef kind="function" id="group___memory_pool_1gaa48056cc372c09afc61b0cf0ef33b8ee" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::operator!=</definition>
+        <argsstring>(const pool_allocator&lt; T &gt; &amp;lhs, const pool_allocator&lt; U &gt; &amp;rhs) noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::operator!=</qualifiedname>
+        <param>
+          <type>const pool_allocator&lt; T &gt; &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const pool_allocator&lt; U &gt; &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>比较两个分配器是否不等 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第一个分配器元素类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>第二个分配器元素类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>绑定不同内存池时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" line="599" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/memory_pool.hpp" bodystart="599" bodyend="601"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>高性能内存分配器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

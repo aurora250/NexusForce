@@ -1,0 +1,312 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::thread_pool::timer_scheduler类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1thread__pool_1_1timer__scheduler.html','','classneforce_1_1thread__pool_1_1timer__scheduler-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::thread_pool::timer_scheduler类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>线程池内的定时调度服务  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a102088761c675afd804f3975bc5736fc" id="r_a102088761c675afd804f3975bc5736fc"><td class="memItemLeft"><a id="a102088761c675afd804f3975bc5736fc" name="a102088761c675afd804f3975bc5736fc"></a>
+using&#160;</td><td class="memItemRight"><b>clock_type</b></td></tr>
+<tr class="memdesc:a102088761c675afd804f3975bc5736fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">时钟类型 <br /></td></tr>
+<tr class="memitem:aaebf606d65bbefbf36b1eb29699ae016" id="r_aaebf606d65bbefbf36b1eb29699ae016"><td class="memItemLeft"><a id="aaebf606d65bbefbf36b1eb29699ae016" name="aaebf606d65bbefbf36b1eb29699ae016"></a>
+using&#160;</td><td class="memItemRight"><b>time_point</b></td></tr>
+<tr class="memdesc:aaebf606d65bbefbf36b1eb29699ae016"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间点类型 <br /></td></tr>
+<tr class="memitem:af9b25c80b760040adeea6ebdaefbc03b" id="r_af9b25c80b760040adeea6ebdaefbc03b"><td class="memItemLeft"><a id="af9b25c80b760040adeea6ebdaefbc03b" name="af9b25c80b760040adeea6ebdaefbc03b"></a>
+using&#160;</td><td class="memItemRight"><b>duration</b></td></tr>
+<tr class="memdesc:af9b25c80b760040adeea6ebdaefbc03b"><td class="mdescLeft">&#160;</td><td class="mdescRight">时长类型 <br /></td></tr>
+<tr class="memitem:a739be4cfefd1cd966ee42e622c826034" id="r_a739be4cfefd1cd966ee42e622c826034"><td class="memItemLeft"><a id="a739be4cfefd1cd966ee42e622c826034" name="a739be4cfefd1cd966ee42e622c826034"></a>
+using&#160;</td><td class="memItemRight"><b>token</b></td></tr>
+<tr class="memdesc:a739be4cfefd1cd966ee42e622c826034"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务标识符类型 <br /></td></tr>
+<tr class="memitem:a58cdbb43caaeaf20b3b0aacaaf847490" id="r_a58cdbb43caaeaf20b3b0aacaaf847490"><td class="memItemLeft"><a id="a58cdbb43caaeaf20b3b0aacaaf847490" name="a58cdbb43caaeaf20b3b0aacaaf847490"></a>
+using&#160;</td><td class="memItemRight"><b>handler_type</b></td></tr>
+<tr class="memdesc:a58cdbb43caaeaf20b3b0aacaaf847490"><td class="mdescLeft">&#160;</td><td class="mdescRight">回调函数类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a154a9148219391c5446b2adf9acf64f7" id="r_a154a9148219391c5446b2adf9acf64f7"><td class="memItemLeft"><a id="a154a9148219391c5446b2adf9acf64f7" name="a154a9148219391c5446b2adf9acf64f7"></a>
+void&#160;</td><td class="memItemRight"><b>stop</b> ()</td></tr>
+<tr class="memdesc:a154a9148219391c5446b2adf9acf64f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止调度线程并等待其结束 <br /></td></tr>
+<tr class="memitem:abc313f6cde1becd367f452d57e2d0667" id="r_abc313f6cde1becd367f452d57e2d0667"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc313f6cde1becd367f452d57e2d0667">set_spin_window</a> (<a class="el" href="#af9b25c80b760040adeea6ebdaefbc03b">duration</a> window) noexcept</td></tr>
+<tr class="memdesc:abc313f6cde1becd367f452d57e2d0667"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置到期前自旋守时窗口  <br /></td></tr>
+<tr class="memitem:aab4909f3b14e736e643254ea95b9a91c" id="r_aab4909f3b14e736e643254ea95b9a91c"><td class="memItemLeft"><a class="el" href="#af9b25c80b760040adeea6ebdaefbc03b">duration</a>&#160;</td><td class="memItemRight"><a class="el" href="#aab4909f3b14e736e643254ea95b9a91c">spin_window</a> () const noexcept</td></tr>
+<tr class="memdesc:aab4909f3b14e736e643254ea95b9a91c"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询到期前自旋守时窗口  <br /></td></tr>
+<tr class="memitem:a6bf4c44770e703dcdac5bf53be919890" id="r_a6bf4c44770e703dcdac5bf53be919890"><td class="memItemLeft"><a class="el" href="#a739be4cfefd1cd966ee42e622c826034">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6bf4c44770e703dcdac5bf53be919890">add_task</a> (<a class="el" href="#aaebf606d65bbefbf36b1eb29699ae016">time_point</a> expire, <a class="el" href="#a58cdbb43caaeaf20b3b0aacaaf847490">handler_type</a> &amp;&amp;handler)</td></tr>
+<tr class="memdesc:a6bf4c44770e703dcdac5bf53be919890"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加定时任务  <br /></td></tr>
+<tr class="memitem:a733f763bec258ba6be3ec6a473efe467" id="r_a733f763bec258ba6be3ec6a473efe467"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a733f763bec258ba6be3ec6a473efe467">cancel</a> (<a class="el" href="#a739be4cfefd1cd966ee42e622c826034">token</a> id)</td></tr>
+<tr class="memdesc:a733f763bec258ba6be3ec6a473efe467"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消定时任务  <br /></td></tr>
+<tr class="memitem:a8191020dafbf0d73683bce0786f3e70b" id="r_a8191020dafbf0d73683bce0786f3e70b"><td class="memItemLeft"><a id="a8191020dafbf0d73683bce0786f3e70b" name="a8191020dafbf0d73683bce0786f3e70b"></a>
+void&#160;</td><td class="memItemRight"><b>cancel_all</b> ()</td></tr>
+<tr class="memdesc:a8191020dafbf0d73683bce0786f3e70b"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消所有定时任务 <br /></td></tr>
+<tr class="memitem:aaf1e153c7f3dc5d8ba950ab0932251df" id="r_aaf1e153c7f3dc5d8ba950ab0932251df"><td class="memItemLeft"><a id="aaf1e153c7f3dc5d8ba950ab0932251df" name="aaf1e153c7f3dc5d8ba950ab0932251df"></a>
+size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
+<tr class="memdesc:aaf1e153c7f3dc5d8ba950ab0932251df"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前待处理的任务数量 <br /></td></tr>
+<tr class="memitem:a3998ff4408871ed8e729e05b6f8eafec" id="r_a3998ff4408871ed8e729e05b6f8eafec"><td class="memItemLeft"><a id="a3998ff4408871ed8e729e05b6f8eafec" name="a3998ff4408871ed8e729e05b6f8eafec"></a>
+bool&#160;</td><td class="memItemRight"><b>is_pending</b> (<a class="el" href="#a739be4cfefd1cd966ee42e622c826034">token</a> id) const</td></tr>
+<tr class="memdesc:a3998ff4408871ed8e729e05b6f8eafec"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查任务是否仍在等待执行 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>线程池内的定时调度服务 </p>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00384">384</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a6bf4c44770e703dcdac5bf53be919890" name="a6bf4c44770e703dcdac5bf53be919890"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bf4c44770e703dcdac5bf53be919890">&#9670;&#160;</a></span>add_task()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a739be4cfefd1cd966ee42e622c826034">token</a> neforce::thread_pool::timer_scheduler::add_task </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aaebf606d65bbefbf36b1eb29699ae016">time_point</a></td>          <td class="paramname"><span class="paramname"><em>expire</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a58cdbb43caaeaf20b3b0aacaaf847490">handler_type</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>添加定时任务 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">expire</td><td>任务到期时间点 </td></tr>
+    <tr><td class="paramname">handler</td><td>任务回调函数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>任务标识符，可用于取消任务 </dd></dl>
+
+</div>
+</div>
+<a id="a733f763bec258ba6be3ec6a473efe467" name="a733f763bec258ba6be3ec6a473efe467"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a733f763bec258ba6be3ec6a473efe467">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::thread_pool::timer_scheduler::cancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a739be4cfefd1cd966ee42e622c826034">token</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取消定时任务 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>任务标识符 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功标记取消返回 true </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>若任务已到期并正在执行，会等待该回调结束 </dd></dl>
+
+</div>
+</div>
+<a id="abc313f6cde1becd367f452d57e2d0667" name="abc313f6cde1becd367f452d57e2d0667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc313f6cde1becd367f452d57e2d0667">&#9670;&#160;</a></span>set_spin_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::thread_pool::timer_scheduler::set_spin_window </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#af9b25c80b760040adeea6ebdaefbc03b">duration</a></td>          <td class="paramname"><span class="paramname"><em>window</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置到期前自旋守时窗口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">window</td><td>窗口长度，设为 0 表示关闭 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00409">409</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aab4909f3b14e736e643254ea95b9a91c" name="aab4909f3b14e736e643254ea95b9a91c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab4909f3b14e736e643254ea95b9a91c">&#9670;&#160;</a></span>spin_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#af9b25c80b760040adeea6ebdaefbc03b">duration</a> neforce::thread_pool::timer_scheduler::spin_window </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询到期前自旋守时窗口 </p>
+<dl class="section return"><dt>返回</dt><dd>当前窗口长度 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a> 第 <a class="el" href="thread__pool_8hpp_source.html#l00415">415</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="thread__pool_8hpp_source.html">thread_pool.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1thread__pool.html">thread_pool</a></li><li class="navelem"><a href="classneforce_1_1thread__pool_1_1timer__scheduler.html">timer_scheduler</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

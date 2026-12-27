@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['静态字符数字操作_0',['静态字符数字操作',['../group___static_char_digit.html',1,'']]],
-  ['静态算术运算_1',['静态算术运算',['../group___static_arithmetic.html',1,'']]]
+  ['配置文件格式_0',['📁 配置文件格式',['../index.html#autotoc_md12',1,'']]],
+  ['配置格式操作_1',['配置格式操作',['../group___config_format.html',1,'']]]
 ];

@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1http__client_1_1retry__policy" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::http_client::retry_policy</compoundname>
+    <includes refid="http__client_8hpp" local="no">http_client.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a29bf9a45c97baefc7e56b5bda5d34947" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::http::http_client::retry_policy::max_attempts</definition>
+        <argsstring></argsstring>
+        <name>max_attempts</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::max_attempts</qualifiedname>
+        <briefdescription>
+<para>总尝试次数，1 表示不重试 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="158" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a25491fdb5bc7dda7daa568b490fb551a" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::http_client::retry_policy::initial_backoff</definition>
+        <argsstring></argsstring>
+        <name>initial_backoff</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::initial_backoff</qualifiedname>
+        <briefdescription>
+<para>首次退避时长 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="159" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="159" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1aafb1207413c82ff1ed144d575bfcf8d0" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::http_client::retry_policy::max_backoff</definition>
+        <argsstring></argsstring>
+        <name>max_backoff</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::max_backoff</qualifiedname>
+        <briefdescription>
+<para>单次退避时长上限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="160" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="160" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a41648c47711714e23d9518e6cb37abc3" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::http::http_client::retry_policy::backoff_multiplier</definition>
+        <argsstring></argsstring>
+        <name>backoff_multiplier</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::backoff_multiplier</qualifiedname>
+        <briefdescription>
+<para>退避倍数，每次失败后乘该值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="161" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1ad46c27524a2dfc7b466c1cfa3f875527" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_client::retry_policy::honor_retry_after</definition>
+        <argsstring></argsstring>
+        <name>honor_retry_after</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::honor_retry_after</qualifiedname>
+        <briefdescription>
+<para>是否优先采用响应的 <computeroutput>Retry-After</computeroutput> 头作为退避时长 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="162" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a8604a16907c24fb8312ea50348338a71" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_client::retry_policy::retry_on_transport_error</definition>
+        <argsstring></argsstring>
+        <name>retry_on_transport_error</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::retry_on_transport_error</qualifiedname>
+        <briefdescription>
+<para>传输层失败时是否重试 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="163" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a37025c164d2f6f3a6150863f20520e3e" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::http_client::retry_policy::retry_on_status_code</definition>
+        <argsstring></argsstring>
+        <name>retry_on_status_code</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::retry_on_status_code</qualifiedname>
+        <briefdescription>
+<para>可重试状态码是否重试 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="164" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1http_1_1http__client_1_1retry__policy_1a147bd98c38cf792be298165823c50727" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::http_client::retry_policy::total_timeout</definition>
+        <argsstring></argsstring>
+        <name>total_timeout</name>
+        <qualifiedname>neforce::http::http_client::retry_policy::total_timeout</qualifiedname>
+        <briefdescription>
+<para>整条逻辑请求的总时长上限，0 表示不限 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="165" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="165" bodyend="165"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>重试策略 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>仅在请求确定未处理或请求幂等时重试，不重放流式上传或已交付给观察者的响应 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::http_client::retry_policy</label>
+        <link refid="structneforce_1_1http_1_1http__client_1_1retry__policy"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>initial_backoff</edgelabel>
+          <edgelabel>max_backoff</edgelabel>
+          <edgelabel>total_timeout</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" line="157" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client.hpp" bodystart="157" bodyend="166"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a41648c47711714e23d9518e6cb37abc3" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>backoff_multiplier</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1ad46c27524a2dfc7b466c1cfa3f875527" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>honor_retry_after</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a25491fdb5bc7dda7daa568b490fb551a" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>initial_backoff</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a29bf9a45c97baefc7e56b5bda5d34947" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>max_attempts</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1aafb1207413c82ff1ed144d575bfcf8d0" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>max_backoff</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a37025c164d2f6f3a6150863f20520e3e" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>retry_on_status_code</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a8604a16907c24fb8312ea50348338a71" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>retry_on_transport_error</name></member>
+      <member refid="structneforce_1_1http_1_1http__client_1_1retry__policy_1a147bd98c38cf792be298165823c50727" prot="public" virt="non-virtual"><scope>neforce::http::http_client::retry_policy</scope><name>total_timeout</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

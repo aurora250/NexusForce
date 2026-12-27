@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1set.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1set.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -122,53 +143,62 @@ $(function(){initNavTree('classneforce_1_1set.html','',''); });
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a27b1f420e96fb9d71a122113eb381740">erase</a>(iterator first, iterator last) noexcept(noexcept(tree_.erase(first, last)))</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ad63896e35a7c3688236f8c1bc681eb2f">find</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ae173649f167b758027b5ca9c230b808a">find</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#aa82c79908ea35d3cb985dd230fd941dd">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a7cc471ce58702e14b11c457ee155ecad">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a5c5d02e10bd57aedda10293e59e69179">insert</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ae30a0b81e3f5d01623ecf81d68349194">insert</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a1c1c6d64655525b083482d44626979b1">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a56ff39b904f2d89c4735e5fe1a4a6cf9">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#aa1095078d9a191aee6316d42b2b71af5">key_comp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a2a46d648c79c792a24cb31816b6587ba">key_compare</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a6dbc830dd3393f1d4d98460e58da7d56">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#acd8091560dafdd3563a4f1e6ed28dffa">less_than</a>(const set &amp;rhs) const noexcept(noexcept(tree_&lt; rhs.tree_))</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a2838554067477d0b283324d0f962a9f7">lower_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#adce20bd3cf72197b418163c2a59a96ef">lower_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ae45d207f3efbb0c2cc2a08e447e170bd">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8306f7212ad493b6af0c59b61eea1f2c">operator=</a>(const set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#aef95b7884425c9d775d4fb943cbc553f">operator=</a>(set &amp;&amp;other) noexcept(is_nothrow_swappable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#aaef46122a2eaf0890f1e6872c32414ea">operator=</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ab1172d2cfe80ed40ed58e7ae24606f50">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a05d6d60f5420801a6088b791a0a9ba10">rbegin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a1f551f12f354e8971783906a5c4a17e8">rbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a57278b2e956d14ea36c95370f564c45d">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a54177e17562d07ecf848c22e7f12759c">rend</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ace89b3c619ec5a038eec5062d3b816f4">rend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a88764ecb0d0f18c445343ffcde75e25e">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a135b9af82cd238a882a940ed734ebb0f">set</a>()</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a627a7781388cbbde04e378fe878e65aa">set</a>(const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a35750b645a5d950bd65a217c1e9ac1fc">set</a>(const set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a095d01e03b276dc7c470099c0357ec4d">set</a>(set &amp;&amp;other) noexcept(is_nothrow_move_constructible_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a259ef058261528fb37fb4e527fb6fb57">set</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8b330a21e7aeeaae1c79aca6d1c11bdc">set</a>(Iterator first, Iterator last, const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a069fef03612d84935c95ba1db6eeca4e">set</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a7899233c771709a1c380c4793b7d70ea">set</a>(std::initializer_list&lt; value_type &gt; ilist, const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a30a4acf92e263392bb9af9fc4af9dfcb">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ade30d90c98a601ab7c2fbbcd548b94de">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ac430fadcca1a863010488b3a39ae6db3">swap</a>(set &amp;other) noexcept(noexcept(tree_.swap(other.tree_)))</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a3bacd3991e87ab5d57a69c5d1ff93381">upper_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ac8941eecfcd51c54150d19848827692e">upper_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#af859ce9d8af72072b15728a1026d0520">value_comp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a762b5a4403f7f20dbcee3f1b60acdc74">value_compare</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8682843de78c9cbd0dca457ad806dd8e">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a0c7f92dfcb32065808d720c7402a44ac">~set</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#aaaac648344911d3cc35494923bb124d1">get_allocator</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#aa82c79908ea35d3cb985dd230fd941dd">insert</a>(const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a7cc471ce58702e14b11c457ee155ecad">insert</a>(value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a5c5d02e10bd57aedda10293e59e69179">insert</a>(iterator position, const value_type &amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ae30a0b81e3f5d01623ecf81d68349194">insert</a>(iterator position, value_type &amp;&amp;value)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a1c1c6d64655525b083482d44626979b1">insert</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a56ff39b904f2d89c4735e5fe1a4a6cf9">iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#aa1095078d9a191aee6316d42b2b71af5">key_comp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a2a46d648c79c792a24cb31816b6587ba">key_compare</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a6dbc830dd3393f1d4d98460e58da7d56">key_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#acd8091560dafdd3563a4f1e6ed28dffa">less_than</a>(const set &amp;rhs) const noexcept(noexcept(tree_&lt; rhs.tree_))</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a2838554067477d0b283324d0f962a9f7">lower_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#adce20bd3cf72197b418163c2a59a96ef">lower_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ae45d207f3efbb0c2cc2a08e447e170bd">max_size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8306f7212ad493b6af0c59b61eea1f2c">operator=</a>(const set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ad6e9f9b5d5c940d88096634d87c5f1dc">operator=</a>(set &amp;&amp;other) noexcept(is_nothrow_move_assignable_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#aaef46122a2eaf0890f1e6872c32414ea">operator=</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ab1172d2cfe80ed40ed58e7ae24606f50">pointer</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a05d6d60f5420801a6088b791a0a9ba10">rbegin</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a1f551f12f354e8971783906a5c4a17e8">rbegin</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a57278b2e956d14ea36c95370f564c45d">reference</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a54177e17562d07ecf848c22e7f12759c">rend</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ace89b3c619ec5a038eec5062d3b816f4">rend</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a88764ecb0d0f18c445343ffcde75e25e">reverse_iterator</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a135b9af82cd238a882a940ed734ebb0f">set</a>()</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a627a7781388cbbde04e378fe878e65aa">set</a>(const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a35750b645a5d950bd65a217c1e9ac1fc">set</a>(const set &amp;other)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a095d01e03b276dc7c470099c0357ec4d">set</a>(set &amp;&amp;other) noexcept(is_nothrow_move_constructible_v&lt; base_type &gt;)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a259ef058261528fb37fb4e527fb6fb57">set</a>(Iterator first, Iterator last)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8b330a21e7aeeaae1c79aca6d1c11bdc">set</a>(Iterator first, Iterator last, const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a069fef03612d84935c95ba1db6eeca4e">set</a>(std::initializer_list&lt; value_type &gt; ilist)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a7899233c771709a1c380c4793b7d70ea">set</a>(std::initializer_list&lt; value_type &gt; ilist, const key_compare &amp;comp)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a4ae30902fb06fcc96be28c949b15ea7e">set</a>(const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ad6dca49bfa4cb713d0bb84d25da002d2">set</a>(const key_compare &amp;comp, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a3d5afd8f35b239d579e1bc726a158338">set</a>(const set &amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a1c3d7d5f2235ab5fcbc79e68f7bd5a74">set</a>(set &amp;&amp;other, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ac98437b87301cb5942bc7c767fbf470e">set</a>(Iterator first, Iterator last, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a037eada7b923955c58c065cab7cf0bb6">set</a>(Iterator first, Iterator last, const key_compare &amp;comp, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a2dbb54e2b1e8a96f598b462c41224be2">set</a>(std::initializer_list&lt; value_type &gt; ilist, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a4c6569840ef60a504b40a07c2d47791f">set</a>(std::initializer_list&lt; value_type &gt; ilist, const key_compare &amp;comp, const allocator_type &amp;alloc)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a30a4acf92e263392bb9af9fc4af9dfcb">size</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#ade30d90c98a601ab7c2fbbcd548b94de">size_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ac430fadcca1a863010488b3a39ae6db3">swap</a>(set &amp;other) noexcept(noexcept(tree_.swap(other.tree_)))</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a3bacd3991e87ab5d57a69c5d1ff93381">upper_bound</a>(const key_type &amp;key)</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#ac8941eecfcd51c54150d19848827692e">upper_bound</a>(const key_type &amp;key) const</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#af859ce9d8af72072b15728a1026d0520">value_comp</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a762b5a4403f7f20dbcee3f1b60acdc74">value_compare</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1set.html#a8682843de78c9cbd0dca457ad806dd8e">value_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1set.html#a0c7f92dfcb32065808d720c7402a44ac">~set</a>()=default</td><td class="entry"><a class="el" href="classneforce_1_1set.html">neforce::set&lt; Key, Compare, Alloc &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

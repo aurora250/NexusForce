@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['logging_0',['📝 日志系统 (Logging)',['../index.html#autotoc_md24',1,'']]]
+  ['kdf_0',['🔑 密钥派生 (KDF)',['../index.html#autotoc_md24',1,'']]]
 ];

@@ -274,7 +274,11 @@ NEFORCE_ALWAYS_INLINE_INLINE vec128_t load_stream(const void* ptr) noexcept { re
  */
 NEFORCE_ALWAYS_INLINE_INLINE void prefetch_read(const void* ptr) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
+#        if defined(NEFORCE_COMPILER_MSVC)
+    __prefetch(ptr);
+#        else
     __builtin_prefetch(ptr, 0, 3);
+#        endif
 #    endif
 }
 
@@ -284,7 +288,11 @@ NEFORCE_ALWAYS_INLINE_INLINE void prefetch_read(const void* ptr) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE void prefetch_write(const void* ptr) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
+#        if defined(NEFORCE_COMPILER_MSVC)
+    __prefetch(ptr);
+#        else
     __builtin_prefetch(ptr, 1, 3);
+#        endif
 #    endif
 }
 
@@ -294,7 +302,11 @@ NEFORCE_ALWAYS_INLINE_INLINE void prefetch_write(const void* ptr) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE void prefetch_l1(const void* ptr) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
+#        if defined(NEFORCE_COMPILER_MSVC)
+    __prefetch(ptr);
+#        else
     __builtin_prefetch(ptr, 0, 3);
+#        endif
 #    else
     return scalar::prefetch_l1(ptr);
 #    endif
@@ -306,7 +318,11 @@ NEFORCE_ALWAYS_INLINE_INLINE void prefetch_l1(const void* ptr) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE void prefetch_l2(const void* ptr) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
+#        if defined(NEFORCE_COMPILER_MSVC)
+    __prefetch(ptr);
+#        else
     __builtin_prefetch(ptr, 0, 2);
+#        endif
 #    else
     return scalar::prefetch_l2(ptr);
 #    endif
@@ -319,7 +335,11 @@ NEFORCE_ALWAYS_INLINE_INLINE void prefetch_l2(const void* ptr) noexcept {
  */
 NEFORCE_ALWAYS_INLINE_INLINE void prefetch_nta(const void* ptr) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
+#        if defined(NEFORCE_COMPILER_MSVC)
+    __prefetch(ptr);
+#        else
     __builtin_prefetch(ptr, 0, 0);
+#        endif
 #    else
     return scalar::prefetch_nta(ptr);
 #    endif

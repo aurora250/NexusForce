@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1unique__lock" kind="class" language="C++" prot="public">
     <compoundname>neforce::unique_lock</compoundname>
     <includes refid="mutex_8hpp" local="no">mutex.hpp</includes>
@@ -22,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="267" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="267" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="267" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="267" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -32,7 +32,6 @@
         <argsstring></argsstring>
         <name>mutex_</name>
         <qualifiedname>neforce::unique_lock::mutex_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>指向互斥锁的指针 </para>
         </briefdescription>
@@ -40,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="270" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="270" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="270" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="270" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1unique__lock_1a030d6cbf219c830cebda73797a9ced20" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -48,7 +47,6 @@
         <argsstring></argsstring>
         <name>owns_lock_</name>
         <qualifiedname>neforce::unique_lock::owns_lock_</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>是否拥有锁的所有权 </para>
         </briefdescription>
@@ -56,14 +54,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="271" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="271" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="271" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="271" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::unique_lock&lt; Mutex &gt;::unique_lock</definition>
-        <argsstring>()=default</argsstring>
+        <argsstring>() noexcept=default</argsstring>
         <name>unique_lock</name>
         <qualifiedname>neforce::unique_lock::unique_lock</qualifiedname>
         <briefdescription>
@@ -74,14 +72,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="279" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="279" column="5"/>
         <referencedby refid="classneforce_1_1unique__lock_1a10a98ccc0be09fddb1067d003b00d458" compoundref="mutex_8hpp" startline="337" endline="349">neforce::unique_lock&lt; Mutex &gt;::operator=</referencedby>
+        <referencedby refid="classneforce_1_1unique__lock_1a3f7579a6f93ed7f36ae6c3136d51c514" compoundref="mutex_8hpp" startline="287" endline="291">neforce::unique_lock&lt; Mutex &gt;::unique_lock</referencedby>
         <referencedby refid="classneforce_1_1unique__lock_1a72fd1ae0b3ef5f37e49a4bdcb554f682" compoundref="mutex_8hpp" startline="323" endline="328">neforce::unique_lock&lt; Mutex &gt;::unique_lock</referencedby>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1unique__lock_1a5430d5bb23b6b2247d5ef3c403226eed" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1unique__lock_1a3f7579a6f93ed7f36ae6c3136d51c514" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
         <definition>neforce::unique_lock&lt; Mutex &gt;::unique_lock</definition>
-        <argsstring>(mutex_type &amp;m)</argsstring>
+        <argsstring>(mutex_type &amp;m) noexcept</argsstring>
         <name>unique_lock</name>
         <qualifiedname>neforce::unique_lock::unique_lock</qualifiedname>
         <param>
@@ -105,7 +104,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="287" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="287" bodyend="291"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="287" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="287" bodyend="291"/>
+        <references refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51">neforce::unique_lock&lt; Mutex &gt;::unique_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a796d9f866bc0c6363fdd9c49a69eccbd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -146,7 +146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="300" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="300" bodyend="301"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="300" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="300" bodyend="301"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1ac6b2fcdd0ea06b157483f9eb5700d4ca" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -187,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="310" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="310" bodyend="312"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="310" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="310" bodyend="312"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a93c44826ff6f491cff9bb1bb1bb0fd95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -204,16 +204,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="314" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="314" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a76b147ad9a3a6dc9c79e8e992862d2eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" kindref="member">unique_lock</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" kindref="member">unique_lock</ref> &amp;</type>
         <definition>unique_lock &amp; neforce::unique_lock&lt; Mutex &gt;::operator=</definition>
         <argsstring>(const unique_lock &amp;)=delete</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::unique_lock::operator=</qualifiedname>
         <param>
-          <type>const <ref refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" kindref="member">unique_lock</ref> &amp;</type>
+          <type>const <ref refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" kindref="member">unique_lock</ref> &amp;</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -221,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="315" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="315" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a72fd1ae0b3ef5f37e49a4bdcb554f682" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -250,17 +250,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="323" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="323" bodyend="328"/>
-        <references refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8">neforce::unique_lock&lt; Mutex &gt;::unique_lock</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="323" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="323" bodyend="328"/>
+        <references refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51">neforce::unique_lock&lt; Mutex &gt;::unique_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a10a98ccc0be09fddb1067d003b00d458" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" kindref="member">unique_lock</ref> &amp;</type>
+        <type><ref refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" kindref="member">unique_lock</ref> &amp;</type>
         <definition>unique_lock &amp; neforce::unique_lock&lt; Mutex &gt;::operator=</definition>
         <argsstring>(unique_lock &amp;&amp;other) noexcept</argsstring>
         <name>operator=</name>
         <qualifiedname>neforce::unique_lock::operator=</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" kindref="member">unique_lock</ref> &amp;&amp;</type>
+          <type><ref refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" kindref="member">unique_lock</ref> &amp;&amp;</type>
           <declname>other</declname>
         </param>
         <briefdescription>
@@ -282,9 +282,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="337" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="337" bodyend="349"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="337" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="337" bodyend="349"/>
         <references refid="group___args_forward_functions_1ga57a2cf85645286e20c82caae70cd13dc" compoundref="type__traits_8hpp" startline="3084" endline="3086">neforce::addressof</references>
-        <references refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8">neforce::unique_lock&lt; Mutex &gt;::unique_lock</references>
+        <references refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51">neforce::unique_lock&lt; Mutex &gt;::unique_lock</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1aace82de8d5740cb13b7e00e9817c4a73" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -300,7 +300,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="356" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="356" bodyend="360"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="356" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="356" bodyend="360"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a2b6dbf1615a2803792ccf4f458bb41ce" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -318,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="366" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="366" bodyend="366"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="366" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="366" bodyend="366"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1adc0ee6daa916d5ff4b84da852d5fb79f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -336,7 +336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="372" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="372" bodyend="372"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="372" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="372" bodyend="372"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a1a5c30cf31268b2a63c26dcb7c80eec0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1unique__lock_1a348dcbf3587739a340544bcd4f615820" kindref="member">mutex_type</ref> *</type>
@@ -354,12 +354,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="378" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="378" bodyend="378"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="378" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="378" bodyend="378"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1unique__lock_1af26dec5240957f812288dd1d015627d4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1unique__lock_1a4ab5cd6cc7c462a2e863bc1f36b0118a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::unique_lock&lt; Mutex &gt;::lock_quiet</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>lock_quiet</name>
         <qualifiedname>neforce::unique_lock::lock_quiet</qualifiedname>
         <briefdescription>
@@ -370,12 +370,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="385" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="385" bodyend="394"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="385" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="385" bodyend="394"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1unique__lock_1a90fc8a57f1b9cc437a7f0e6cf6909bc3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1unique__lock_1aaa1d98ea9196adea0786c1ac58b47cbb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::unique_lock&lt; Mutex &gt;::unlock_quiet</definition>
-        <argsstring>()</argsstring>
+        <argsstring>() noexcept</argsstring>
         <name>unlock_quiet</name>
         <qualifiedname>neforce::unique_lock::unlock_quiet</qualifiedname>
         <briefdescription>
@@ -386,8 +386,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="401" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="401" bodyend="410"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="401" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="401" bodyend="410"/>
         <referencedby refid="classneforce_1_1ttl__cache_1a4a4e595316da3f80cae9ca244e64e198" compoundref="ttl__cache_8hpp" startline="110" endline="126">neforce::ttl_cache&lt; Key, Value &gt;::enable_cleanup</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1aeb1e3574dca111350d951369a518521a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -405,7 +406,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="418" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="418" bodyend="427"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="418" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="418" bodyend="427"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1unique__lock_1a53632a3de0af94dd97a171d73d85686d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1unique__lock_1a348dcbf3587739a340544bcd4f615820" kindref="member">mutex_type</ref> *</type>
@@ -423,7 +424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="435" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="435" bodyend="440"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="435" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="435" bodyend="440"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -432,7 +433,7 @@
     <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>Mutex</parametername>
+<parametername><ref refid="group___mutex" kindref="compound">互斥锁</ref></parametername>
 </parameternamelist>
 <parameterdescription>
 <para>互斥锁类型</para>
@@ -441,9 +442,9 @@
 </parameterlist>
 独占锁，支持延迟锁定、尝试锁定、转移所有权等特性。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" line="263" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/mutex.hpp" bodystart="263" bodyend="441"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" line="263" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/sync/mutex.hpp" bodystart="263" bodyend="441"/>
     <listofallmembers>
-      <member refid="classneforce_1_1unique__lock_1af26dec5240957f812288dd1d015627d4" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>lock_quiet</name></member>
+      <member refid="classneforce_1_1unique__lock_1a4ab5cd6cc7c462a2e863bc1f36b0118a" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>lock_quiet</name></member>
       <member refid="classneforce_1_1unique__lock_1a1a5c30cf31268b2a63c26dcb7c80eec0" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>mutex</name></member>
       <member refid="classneforce_1_1unique__lock_1a6915767ff7f40902b872649804f786da" prot="private" virt="non-virtual"><scope>neforce::unique_lock</scope><name>mutex_</name></member>
       <member refid="classneforce_1_1unique__lock_1a348dcbf3587739a340544bcd4f615820" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>mutex_type</name></member>
@@ -454,13 +455,13 @@
       <member refid="classneforce_1_1unique__lock_1a030d6cbf219c830cebda73797a9ced20" prot="private" virt="non-virtual"><scope>neforce::unique_lock</scope><name>owns_lock_</name></member>
       <member refid="classneforce_1_1unique__lock_1a53632a3de0af94dd97a171d73d85686d" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>release</name></member>
       <member refid="classneforce_1_1unique__lock_1aeb1e3574dca111350d951369a518521a" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>try_lock</name></member>
-      <member refid="classneforce_1_1unique__lock_1a5c25d9f490017c745f6a7322daed8eb8" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
-      <member refid="classneforce_1_1unique__lock_1a5430d5bb23b6b2247d5ef3c403226eed" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
+      <member refid="classneforce_1_1unique__lock_1a40901c57b140b94a72340baffe687b51" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
+      <member refid="classneforce_1_1unique__lock_1a3f7579a6f93ed7f36ae6c3136d51c514" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
       <member refid="classneforce_1_1unique__lock_1a796d9f866bc0c6363fdd9c49a69eccbd" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
       <member refid="classneforce_1_1unique__lock_1ac6b2fcdd0ea06b157483f9eb5700d4ca" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
       <member refid="classneforce_1_1unique__lock_1a93c44826ff6f491cff9bb1bb1bb0fd95" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
       <member refid="classneforce_1_1unique__lock_1a72fd1ae0b3ef5f37e49a4bdcb554f682" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unique_lock</name></member>
-      <member refid="classneforce_1_1unique__lock_1a90fc8a57f1b9cc437a7f0e6cf6909bc3" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unlock_quiet</name></member>
+      <member refid="classneforce_1_1unique__lock_1aaa1d98ea9196adea0786c1ac58b47cbb" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>unlock_quiet</name></member>
       <member refid="classneforce_1_1unique__lock_1aace82de8d5740cb13b7e00e9817c4a73" prot="public" virt="non-virtual"><scope>neforce::unique_lock</scope><name>~unique_lock</name></member>
     </listofallmembers>
   </compounddef>

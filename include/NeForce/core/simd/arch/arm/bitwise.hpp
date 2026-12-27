@@ -224,7 +224,8 @@ NEFORCE_ALWAYS_INLINE_INLINE int popcount(vec128_t v) noexcept {
 #    if defined(NEFORCE_SIMD_NEON)
     const ::uint8x16_t low_nibble = vandq_u8(v, vdupq_n_u8(0x0F));
     const ::uint8x16_t high_nibble = vshrq_n_u8(v, 4);
-    const ::uint8x16_t lookup = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
+    alignas(16) static constexpr byte_t nibble_popcount[16] = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
+    const ::uint8x16_t lookup = vld1q_u8(nibble_popcount);
     ::uint8x16_t pop = vaddq_u8(vqtbl1q_u8(lookup, low_nibble), vqtbl1q_u8(lookup, high_nibble));
 #        ifdef NEFORCE_ARCH_ARM
     return static_cast<int>(vaddvq_u8(pop));

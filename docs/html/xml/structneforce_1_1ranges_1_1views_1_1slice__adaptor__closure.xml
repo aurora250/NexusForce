@@ -1,11 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::slice_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; slice_adaptor_closure &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; slice_adaptor_closure &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1a465b3a594e66d7320e43c95265853806" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+        <type>ptrdiff_t</type>
         <definition>ptrdiff_t neforce::ranges::views::slice_adaptor_closure::start_</definition>
         <argsstring></argsstring>
         <name>start_</name>
@@ -16,10 +17,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2250" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2250" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="874" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="874" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1af349f46e3ff5b2da95e3bdab3d94c494" prot="private" static="no" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+        <type>ptrdiff_t</type>
         <definition>ptrdiff_t neforce::ranges::views::slice_adaptor_closure::end_</definition>
         <argsstring></argsstring>
         <name>end_</name>
@@ -30,7 +31,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2251" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2251" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="875" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="875" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -46,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2254" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="878" column="5"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1ae4c0e8ddef3fcfc80033dbe702d466a0" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -55,20 +56,39 @@
         <name>slice_adaptor_closure</name>
         <qualifiedname>neforce::ranges::views::slice_adaptor_closure::slice_adaptor_closure</qualifiedname>
         <param>
-          <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+          <type>ptrdiff_t</type>
           <declname>s</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1gab2c4bc5144496796ce8a7feed7b8ad58" kindref="member">ptrdiff_t</ref></type>
+          <type>ptrdiff_t</type>
           <declname>e</declname>
         </param>
         <briefdescription>
+<para>构造闭包并保存下标区间 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>起始下标 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>e</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结束下标（不含） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2256" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2256" bodyend="2258"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="885" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="885" bodyend="887"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1a02489c0f9f2e021f0024cf3d87ca8975" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -88,19 +108,58 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>按下标区间截取范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>[start_, end_) 区间内元素构成的 <ref refid="classneforce_1_1ranges_1_1slice__view" kindref="compound">slice_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2261" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2261" bodyend="2263"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="895" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="895" bodyend="897"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>slice 适配器闭包，持有下标区间 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2248" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2248" bodyend="2264"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; slice_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::slice_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; slice_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::slice_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="872" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="872" bodyend="898"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1af349f46e3ff5b2da95e3bdab3d94c494" prot="private" virt="non-virtual"><scope>neforce::ranges::views::slice_adaptor_closure</scope><name>end_</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1slice__adaptor__closure_1a02489c0f9f2e021f0024cf3d87ca8975" prot="public" virt="non-virtual"><scope>neforce::ranges::views::slice_adaptor_closure</scope><name>operator()</name></member>

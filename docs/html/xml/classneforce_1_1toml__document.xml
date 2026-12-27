@@ -1,0 +1,996 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1toml__document" kind="class" language="C++" prot="public">
+    <compoundname>neforce::toml_document</compoundname>
+    <includes refid="toml__value_8hpp" local="no">toml_value.hpp</includes>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1toml__document_1a22a398aae61e7bfb713bad2223731191" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class toml_parser</definition>
+        <argsstring></argsstring>
+        <name>toml_parser</name>
+        <qualifiedname>neforce::toml_document::toml_parser</qualifiedname>
+        <param>
+          <type>toml_parser</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1132" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1toml__document_1a010881ea5b4dfbfa22c147e2ac04064a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class toml_builder</definition>
+        <argsstring></argsstring>
+        <name>toml_builder</name>
+        <qualifiedname>neforce::toml_document::toml_builder</qualifiedname>
+        <param>
+          <type>toml_builder</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1133" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1toml__document_1a3945db40dd4851bdfb2b502262a633b8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class toml_table_mut</definition>
+        <argsstring></argsstring>
+        <name>toml_table_mut</name>
+        <qualifiedname>neforce::toml_document::toml_table_mut</qualifiedname>
+        <param>
+          <type>toml_table_mut</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1134" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classneforce_1_1toml__document_1a141e031033d16802fd06c1f00c50eaca" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class toml_array_mut</definition>
+        <argsstring></argsstring>
+        <name>toml_array_mut</name>
+        <qualifiedname>neforce::toml_document::toml_array_mut</qualifiedname>
+        <param>
+          <type>toml_array_mut</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1135" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1toml__document_1a8b5ea07a9ee413398e05f2a06d07ba22" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1bump__arena" kindref="compound">bump_arena</ref></type>
+        <definition>bump_arena neforce::toml_document::arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>neforce::toml_document::arena_</qualifiedname>
+        <briefdescription>
+<para>文档内存池 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1137" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1toml__document_1ab6b14088409bb1feba19a7dcb559f824" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref></type>
+        <definition>toml_value neforce::toml_document::root_</definition>
+        <argsstring></argsstring>
+        <name>root_</name>
+        <qualifiedname>neforce::toml_document::root_</qualifiedname>
+        <briefdescription>
+<para>根值 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1138" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1138" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ae55e016c6390badfe09938ef7befa1e3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::toml_document::toml_document</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>toml_document</name>
+        <qualifiedname>neforce::toml_document::toml_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="966" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1afb7a79142e4f00aa82e00a639f014d59" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::toml_document::~toml_document</definition>
+        <argsstring>()=default</argsstring>
+        <name>~toml_document</name>
+        <qualifiedname>neforce::toml_document::~toml_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="967" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a090024cccd7f93ee5be5d5ff6b9bfa97" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::toml_document::toml_document</definition>
+        <argsstring>(toml_document &amp;&amp;) noexcept=default</argsstring>
+        <name>toml_document</name>
+        <qualifiedname>neforce::toml_document::toml_document</qualifiedname>
+        <param>
+          <type>toml_document &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="969" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a2f9ac702a0443822d3cd20bd017da822" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>toml_document &amp;</type>
+        <definition>toml_document &amp; neforce::toml_document::operator=</definition>
+        <argsstring>(toml_document &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::toml_document::operator=</qualifiedname>
+        <param>
+          <type>toml_document &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="970" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a0ee61c8576e67e694f09da044b72ac52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::toml_document::toml_document</definition>
+        <argsstring>(const toml_document &amp;)=delete</argsstring>
+        <name>toml_document</name>
+        <qualifiedname>neforce::toml_document::toml_document</qualifiedname>
+        <param>
+          <type>const toml_document &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="972" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1add0711a277b6a2aecd043bff956f24fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>toml_document &amp;</type>
+        <definition>toml_document &amp; neforce::toml_document::operator=</definition>
+        <argsstring>(const toml_document &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::toml_document::operator=</qualifiedname>
+        <param>
+          <type>const toml_document &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="973" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a3ffc348faf1d8faaa38ee7860cd4e935" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+        <definition>toml_value &amp; neforce::toml_document::root</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>root</name>
+        <qualifiedname>neforce::toml_document::root</qualifiedname>
+        <briefdescription>
+<para>根值访问 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="979" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="979" bodyend="979"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1aba5ce491289af6978dc794b901d9d71c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+        <definition>const toml_value &amp; neforce::toml_document::root</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>root</name>
+        <qualifiedname>neforce::toml_document::root</qualifiedname>
+        <briefdescription>
+<para>根值访问 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="985" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="985" bodyend="985"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a49357742ee72b406ec8652fc2f143094" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> *</type>
+        <definition>const toml_value * neforce::toml_document::operator-&gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::toml_document::operator-&gt;</qualifiedname>
+        <briefdescription>
+<para>兼容旧写法的成员访问运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="991" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="991" bodyend="991"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ac9f70e31836b1427a9edbb9a08a2f039" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> *</type>
+        <definition>toml_value * neforce::toml_document::operator-&gt;</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>operator-&gt;</name>
+        <qualifiedname>neforce::toml_document::operator-&gt;</qualifiedname>
+        <briefdescription>
+<para>兼容旧写法的成员访问运算符 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="997" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="997" bodyend="997"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a7a2b38c172f52e5f68bad9c86eb1b318" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::toml_document::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::toml_document::empty</qualifiedname>
+        <briefdescription>
+<para>是否为空文档 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值是否为空表格 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1003" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1003" bodyend="1005"/>
+        <references refid="group___toml_config_1gga71f7690414b1f399ee9d52f2d9c21a4caaab9e1de16f38176f86d7a92ba337a8d" compoundref="toml__value_8hpp" startline="175">table</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a9c8baaa8ebd15a15af81ccf7e3a1a780" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> *</type>
+        <definition>const toml_value * neforce::toml_document::get</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>neforce::toml_document::get</qualifiedname>
+        <briefdescription>
+<para>获取根值指针 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1011" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1011" bodyend="1011"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a1bb48773627cfc9f5d093977acd9abfe" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> *</type>
+        <definition>toml_value * neforce::toml_document::get</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>neforce::toml_document::get</qualifiedname>
+        <briefdescription>
+<para>获取根值指针 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1017" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1017" bodyend="1017"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a616d9664c741453a848a982bbc25cbee" prot="public" static="no" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::toml_document::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>neforce::toml_document::operator bool</qualifiedname>
+        <briefdescription>
+<para>转换到布尔值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>根值是否为表格 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1023" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1023" bodyend="1023"/>
+        <references refid="classneforce_1_1toml__value_1a7ee903aae38bb30478e487d2a536c7a5" compoundref="toml__value_8hpp" startline="335" endline="335">neforce::toml_value::is_table</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ad81f54ad5a7b570e0e1aa0b809e888e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>toml_table_mut</type>
+        <definition>toml_table_mut neforce::toml_document::make_table</definition>
+        <argsstring>(bool is_inline=false)</argsstring>
+        <name>make_table</name>
+        <qualifiedname>neforce::toml_document::make_table</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>is_inline</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>把根值构造为空表格 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>is_inline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为内联表格 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>表格可变视图 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1031" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a00aa3684837d9fb3da9c2b73904c2f54" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>toml_array_mut</type>
+        <definition>toml_array_mut neforce::toml_document::make_array</definition>
+        <argsstring>()</argsstring>
+        <name>make_array</name>
+        <qualifiedname>neforce::toml_document::make_array</qualifiedname>
+        <briefdescription>
+<para>把根值构造为空数组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数组可变视图 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1038" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ab09af68bec2653826b42fce59e0f0f75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>toml_table_mut</type>
+        <definition>toml_table_mut neforce::toml_document::new_table</definition>
+        <argsstring>(bool is_inline=false)</argsstring>
+        <name>new_table</name>
+        <qualifiedname>neforce::toml_document::new_table</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>is_inline</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>新建一个空表格值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>is_inline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否为内联表格 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>表格可变视图 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1046" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ad0f7ba666578a3b0922f6801bed53023" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>toml_array_mut</type>
+        <definition>toml_array_mut neforce::toml_document::new_array</definition>
+        <argsstring>()</argsstring>
+        <name>new_array</name>
+        <qualifiedname>neforce::toml_document::new_array</qualifiedname>
+        <briefdescription>
+<para>新建一个空数组值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数组可变视图 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1053" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ae656c59119b11676f621090d9c5d9906" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> *</type>
+        <definition>toml_value * neforce::toml_document::new_container</definition>
+        <argsstring>(bool is_table, bool is_inline=false, size_t reserve=0)</argsstring>
+        <name>new_container</name>
+        <qualifiedname>neforce::toml_document::new_container</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>is_table</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_inline</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>reserve</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>在 arena 中新建空容器节点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>is_table</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true 新建表格，false 新建数组 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>is_inline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新建表格时是否为内联表格 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reserve</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>预分配的元素/成员个数，0 表示按默认规则分配 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>节点指针 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1063" column="16"/>
+        <references refid="classneforce_1_1toml__document_1ae4874e741e11efc155aa8bf722912df5" compoundref="toml__value_8hpp" startline="1129" endline="1129">reserve</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a2c5f3d4afb0441f9c85b0b104e64dbbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::toml_document::table_append</definition>
+        <argsstring>(toml_value &amp;node, string_view key, toml_value value, bool copy_key=true)</argsstring>
+        <name>table_append</name>
+        <qualifiedname>neforce::toml_document::table_append</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>copy_key</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>向表格节点追加成员 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>表格节点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>成员值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>copy_key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>键是否需要复制进 arena </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1073" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a4afec9cbc6d862fda8cb91d3cab95f15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::toml_document::array_append</definition>
+        <argsstring>(toml_value &amp;node, toml_value value)</argsstring>
+        <name>array_append</name>
+        <qualifiedname>neforce::toml_document::array_append</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>向数组节点追加元素 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数组节点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1081" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1aaed02b1456ac0fc1fe001953e4679fb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::toml_document::table_reserve</definition>
+        <argsstring>(toml_value &amp;node, size_t count)</argsstring>
+        <name>table_reserve</name>
+        <qualifiedname>neforce::toml_document::table_reserve</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>一次性预分配表格的成员数组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>表格节点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>预期成员个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1089" column="10"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1adb1a55dc62cd95d72c80bbf09e5d7595" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::toml_document::array_reserve</definition>
+        <argsstring>(toml_value &amp;node, size_t count)</argsstring>
+        <name>array_reserve</name>
+        <qualifiedname>neforce::toml_document::array_reserve</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>一次性预分配数组的元素数组 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>node</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数组节点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>预期元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1097" column="10"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a8354d5b95bba75de591b3332615a6389" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref></type>
+        <definition>toml_value neforce::toml_document::make_string_value</definition>
+        <argsstring>(string_view text, toml_string_type type=toml_basic_string)</argsstring>
+        <name>make_string_value</name>
+        <qualifiedname>neforce::toml_document::make_string_value</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type><ref refid="group___toml_config_1ga5668770820a7701042a9615002bdca58" kindref="member">toml_string_type</ref></type>
+          <declname>type</declname>
+          <defval><ref refid="group___toml_config_1gga5668770820a7701042a9615002bdca58adcd83dde91e5988e9a2a3152b78816f5" kindref="member">toml_basic_string</ref></defval>
+        </param>
+        <briefdescription>
+<para>构造字符串值，长内容复制进文档 arena </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字符串视图 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>引号类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字符串值 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1106" column="17"/>
+        <references refid="group___toml_config_1gga5668770820a7701042a9615002bdca58adcd83dde91e5988e9a2a3152b78816f5" compoundref="toml__value_8hpp" startline="183">neforce::toml_basic_string</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ac4de9ce6bd0d8f16a13e5feed35663b1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1toml__value" kindref="compound">toml_value</ref></type>
+        <definition>toml_value neforce::toml_document::make_datetime_value</definition>
+        <argsstring>(string_view text, toml_datetime_type type) noexcept</argsstring>
+        <name>make_datetime_value</name>
+        <qualifiedname>neforce::toml_document::make_datetime_value</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type><ref refid="group___toml_config_1ga5b6719894ad0c45a54beebefd99ef967" kindref="member">toml_datetime_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>从文本解析并构造日期时间值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>日期时间文本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>日期时间类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>日期时间值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1114" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1a89f259162ea79e4efc2499f5d5779328" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::toml_document::store_string</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>store_string</name>
+        <qualifiedname>neforce::toml_document::store_string</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>在文档 arena 中分配一段字符存储并拷贝 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字符串视图 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1122" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1toml__document_1ae4874e741e11efc155aa8bf722912df5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::toml_document::reserve</definition>
+        <argsstring>(const size_t bytes)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>neforce::toml_document::reserve</qualifiedname>
+        <param>
+          <type>const size_t</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+<para>预留文档内存块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>期望的可用字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1memory__exception" kindref="compound">memory_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>分配失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="1129" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="1129" bodyend="1129"/>
+        <referencedby refid="classneforce_1_1toml__document_1ae656c59119b11676f621090d9c5d9906">new_container</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>拥有 DOM 内存的 TOML 文档，可移动不可拷贝 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" line="964" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/toml/toml_value.hpp" bodystart="964" bodyend="1139"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1toml__document_1a8b5ea07a9ee413398e05f2a06d07ba22" prot="private" virt="non-virtual"><scope>neforce::toml_document</scope><name>arena_</name></member>
+      <member refid="classneforce_1_1toml__document_1a4afec9cbc6d862fda8cb91d3cab95f15" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>array_append</name></member>
+      <member refid="classneforce_1_1toml__document_1adb1a55dc62cd95d72c80bbf09e5d7595" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>array_reserve</name></member>
+      <member refid="classneforce_1_1toml__document_1a7a2b38c172f52e5f68bad9c86eb1b318" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>empty</name></member>
+      <member refid="classneforce_1_1toml__document_1a9c8baaa8ebd15a15af81ccf7e3a1a780" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>get</name></member>
+      <member refid="classneforce_1_1toml__document_1a1bb48773627cfc9f5d093977acd9abfe" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>get</name></member>
+      <member refid="classneforce_1_1toml__document_1a00aa3684837d9fb3da9c2b73904c2f54" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>make_array</name></member>
+      <member refid="classneforce_1_1toml__document_1ac4de9ce6bd0d8f16a13e5feed35663b1" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>make_datetime_value</name></member>
+      <member refid="classneforce_1_1toml__document_1a8354d5b95bba75de591b3332615a6389" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>make_string_value</name></member>
+      <member refid="classneforce_1_1toml__document_1ad81f54ad5a7b570e0e1aa0b809e888e3" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>make_table</name></member>
+      <member refid="classneforce_1_1toml__document_1ad0f7ba666578a3b0922f6801bed53023" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>new_array</name></member>
+      <member refid="classneforce_1_1toml__document_1ae656c59119b11676f621090d9c5d9906" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>new_container</name></member>
+      <member refid="classneforce_1_1toml__document_1ab09af68bec2653826b42fce59e0f0f75" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>new_table</name></member>
+      <member refid="classneforce_1_1toml__document_1a616d9664c741453a848a982bbc25cbee" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>operator bool</name></member>
+      <member refid="classneforce_1_1toml__document_1a49357742ee72b406ec8652fc2f143094" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1toml__document_1ac9f70e31836b1427a9edbb9a08a2f039" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>operator-&gt;</name></member>
+      <member refid="classneforce_1_1toml__document_1a2f9ac702a0443822d3cd20bd017da822" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1toml__document_1add0711a277b6a2aecd043bff956f24fe" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1toml__document_1ae4874e741e11efc155aa8bf722912df5" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>reserve</name></member>
+      <member refid="classneforce_1_1toml__document_1a3ffc348faf1d8faaa38ee7860cd4e935" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>root</name></member>
+      <member refid="classneforce_1_1toml__document_1aba5ce491289af6978dc794b901d9d71c" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>root</name></member>
+      <member refid="classneforce_1_1toml__document_1ab6b14088409bb1feba19a7dcb559f824" prot="private" virt="non-virtual"><scope>neforce::toml_document</scope><name>root_</name></member>
+      <member refid="classneforce_1_1toml__document_1a89f259162ea79e4efc2499f5d5779328" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>store_string</name></member>
+      <member refid="classneforce_1_1toml__document_1a2c5f3d4afb0441f9c85b0b104e64dbbc" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>table_append</name></member>
+      <member refid="classneforce_1_1toml__document_1aaed02b1456ac0fc1fe001953e4679fb3" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>table_reserve</name></member>
+      <member refid="classneforce_1_1toml__document_1ae55e016c6390badfe09938ef7befa1e3" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>toml_document</name></member>
+      <member refid="classneforce_1_1toml__document_1a090024cccd7f93ee5be5d5ff6b9bfa97" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>toml_document</name></member>
+      <member refid="classneforce_1_1toml__document_1a0ee61c8576e67e694f09da044b72ac52" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>toml_document</name></member>
+      <member refid="classneforce_1_1toml__document_1afb7a79142e4f00aa82e00a639f014d59" prot="public" virt="non-virtual"><scope>neforce::toml_document</scope><name>~toml_document</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

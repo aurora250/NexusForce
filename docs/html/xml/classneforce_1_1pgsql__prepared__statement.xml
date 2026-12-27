@@ -1,18 +1,17 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1pgsql__prepared__statement" kind="class" language="C++" prot="public" final="yes">
     <compoundname>neforce::pgsql_prepared_statement</compoundname>
     <basecompoundref refid="structneforce_1_1idb__prepared__statement" prot="public" virt="non-virtual">neforce::idb_prepared_statement</basecompoundref>
     <includes refid="pgsql__prepared__statement_8hpp" local="no">pgsql_prepared_statement.hpp</includes>
     <innerclass refid="structneforce_1_1pgsql__prepared__statement_1_1pstmt__data" prot="private">neforce::pgsql_prepared_statement::pstmt_data</innerclass>
     <sectiondef kind="private-attrib">
-      <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1af77ce96d651229ba1988e558babca5eb" prot="private" static="no" mutable="no">
-        <type>::PGconn *</type>
-        <definition>::PGconn* neforce::pgsql_prepared_statement::conn_</definition>
+      <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1a523340eab93cf170b9430b724eb63bac" prot="private" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::pgsql_prepared_statement::conn_</definition>
         <argsstring></argsstring>
         <name>conn_</name>
         <qualifiedname>neforce::pgsql_prepared_statement::conn_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
 <para>PostgreSQL连接句柄 </para>
         </briefdescription>
@@ -20,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="53" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="53" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="52" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1ad63d8d3f728ba1fef094ac971d154dc0" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -35,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="54" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="54" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="53" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1ae5c519e078499710f78a5c621675c68d" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -50,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="55" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="55" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="54" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1a44b338a44d05185960544c5910d77ea2" prot="private" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -58,7 +57,6 @@
         <argsstring></argsstring>
         <name>param_count_</name>
         <qualifiedname>neforce::pgsql_prepared_statement::param_count_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>参数数量 </para>
         </briefdescription>
@@ -66,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="56" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="56" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="55" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1a095f05382aa21c83a89091a3eda082bb" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; pstmt_data &gt;</type>
@@ -74,7 +72,6 @@
         <argsstring></argsstring>
         <name>data_</name>
         <qualifiedname>neforce::pgsql_prepared_statement::data_</qualifiedname>
-        <initializer>= <ref refid="group___unique_pointer_1ga86ab9db93326b3badc11a15d1c0e3007" kindref="member">make_unique</ref>&lt;pstmt_data&gt;()</initializer>
         <briefdescription>
 <para>执行数据 </para>
         </briefdescription>
@@ -82,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="57" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="57" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="56" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1a453b51328503bad45297c88758b7a216" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; char &gt; &gt;</type>
@@ -97,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="58" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="58" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="57" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1ac1140b07ac6215c6396c6694cc939884" prot="private" static="no" mutable="no">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -112,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="59" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="59" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="58" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1pgsql__prepared__statement_1a7feb681adb4f8d4b56251d85747f5cda" prot="private" static="no" mutable="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -120,7 +117,6 @@
         <argsstring></argsstring>
         <name>last_errno_</name>
         <qualifiedname>neforce::pgsql_prepared_statement::last_errno_</qualifiedname>
-        <initializer>= 0</initializer>
         <briefdescription>
 <para>最后错误码 </para>
         </briefdescription>
@@ -128,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="60" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="60" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="59" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -153,18 +149,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="62" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="61" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a21d2e9e20054a2ce51c83a15ee69b397" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a1d5d70ca74f6627a192ac2dda085eb90" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>neforce::pgsql_prepared_statement::pgsql_prepared_statement</definition>
-        <argsstring>(PGconn *conn, string sql)</argsstring>
+        <argsstring>(void *conn, string sql)</argsstring>
         <name>pgsql_prepared_statement</name>
         <qualifiedname>neforce::pgsql_prepared_statement::pgsql_prepared_statement</qualifiedname>
         <param>
-          <type>PGconn *</type>
+          <type>void *</type>
           <declname>conn</declname>
         </param>
         <param>
@@ -196,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="73" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="72" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a3f2a0d1e5d5e9d52eaea5289e74b7495" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -212,7 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="80" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="79" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a0d0c8ba19bd6e4446063752fd82b043b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -231,7 +227,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="86" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="86" bodyend="86"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="85" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="85" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -275,10 +271,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="94" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="94" bodyend="94"/>
-        <references refid="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" compoundref="pgsql__prepared__statement_8hpp" startline="94" endline="94">bind_param</references>
-        <references refid="classneforce_1_1basic__string_1a0049fbf44e36f4c7f57ebc85a2b0a376" compoundref="basic__string_8hpp" startline="2147" endline="2147">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::view</references>
-        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" compoundref="pgsql__prepared__statement_8hpp" startline="94" endline="94">bind_param</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="93" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="93" bodyend="93"/>
+        <references refid="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" compoundref="pgsql__prepared__statement_8hpp" startline="93" endline="93">bind_param</references>
+        <references refid="classneforce_1_1basic__string_1a0049fbf44e36f4c7f57ebc85a2b0a376" compoundref="basic__string_8hpp" startline="1886" endline="1886">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::view</references>
+        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" compoundref="pgsql__prepared__statement_8hpp" startline="93" endline="93">bind_param</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1ac0932fc52f7f3b6e9d25f348be38ac2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -322,7 +318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="102" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="101" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1ad4b8c928f1b78d8aca06fde4c70dd6d8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>bool</type>
@@ -366,9 +362,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="110" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="110" bodyend="110"/>
-        <references refid="classneforce_1_1pgsql__prepared__statement_1ad4b8c928f1b78d8aca06fde4c70dd6d8" compoundref="pgsql__prepared__statement_8hpp" startline="110" endline="110">bind_param</references>
-        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1ad4b8c928f1b78d8aca06fde4c70dd6d8" compoundref="pgsql__prepared__statement_8hpp" startline="110" endline="110">bind_param</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="109" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="109" bodyend="109"/>
+        <references refid="classneforce_1_1pgsql__prepared__statement_1ad4b8c928f1b78d8aca06fde4c70dd6d8" compoundref="pgsql__prepared__statement_8hpp" startline="109" endline="109">bind_param</references>
+        <referencedby refid="classneforce_1_1pgsql__prepared__statement_1ad4b8c928f1b78d8aca06fde4c70dd6d8" compoundref="pgsql__prepared__statement_8hpp" startline="109" endline="109">bind_param</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1aa73bb8d9f3fb70bfe4764363fa86c5dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -412,7 +408,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="118" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="117" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a700bc652a781a6334674609e85842a2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -426,7 +422,7 @@
           <declname>index</declname>
         </param>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -456,7 +452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="126" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="125" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1af332a948784078f1662444b1636fbeeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -500,21 +496,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="134" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="133" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a03f70542f44dce8f1eb81dc934cb7ee4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1ab98031723038b4a4df194b448dcae37b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
         <definition>bool neforce::pgsql_prepared_statement::bind_param</definition>
-        <argsstring>(uint32_t index, cbyte_view value) override</argsstring>
+        <argsstring>(uint32_t index, const_byte_view value) override</argsstring>
         <name>bind_param</name>
         <qualifiedname>neforce::pgsql_prepared_statement::bind_param</qualifiedname>
-        <reimplements refid="structneforce_1_1idb__prepared__statement_1ad874d16b23d0ab9bd5d4641c10b109ee">bind_param</reimplements>
+        <reimplements refid="structneforce_1_1idb__prepared__statement_1a587c0ee0fe98756ab8752ba5287e020f">bind_param</reimplements>
         <param>
           <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
           <declname>index</declname>
         </param>
         <param>
-          <type><ref refid="group___memory_view_1ga533a464153c7fc34d3fa5d92854c8613" kindref="member">cbyte_view</ref></type>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
           <declname>value</declname>
         </param>
         <briefdescription>
@@ -538,13 +534,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>绑定成功返回true</para>
+<simplesect kind="return"><para>绑定成功返回true </para>
 </simplesect>
-二进制参数使用格式1（二进制）传输，适用于BYTEA类型。 </para>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="144" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="141" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a794d85cbc197775683c18743adb48004" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -563,7 +559,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="152" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="149" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1ac58e89bb4e2065f2465baba1a8555800" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="structneforce_1_1idb__tb__result" kindref="compound">idb_tb_result</ref> &gt;</type>
@@ -582,7 +578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="160" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="157" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1a38981fbbe74afae367295210c3eebe0f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
@@ -601,8 +597,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="166" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="166" bodyend="166"/>
-        <references refid="classneforce_1_1basic__string__view_1ad205f7743694338ba96590ee420cf19a" compoundref="basic__string__view_8hpp" startline="444" endline="446">neforce::basic_string_view&lt; CharT, Traits &gt;::view</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="163" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="163" bodyend="163"/>
+        <references refid="classneforce_1_1basic__string__view_1a408e3901f938826935ae66d0617e1f6a" compoundref="basic__string__view_8hpp" startline="447" endline="450">neforce::basic_string_view&lt; CharT, Traits &gt;::view</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1pgsql__prepared__statement_1afcb274ad27cfb4fadbf60b59915ece42" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
@@ -621,7 +617,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="172" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="172" bodyend="172"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="169" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="169" bodyend="169"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -666,7 +662,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="44" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="44" bodyend="173"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" line="43" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/db/pgsql/pgsql_prepared_statement.hpp" bodystart="43" bodyend="170"/>
     <listofallmembers>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a612e480cd6afc4f02f86bb93df08c91d" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1ac0932fc52f7f3b6e9d25f348be38ac2a" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
@@ -674,8 +670,8 @@
       <member refid="classneforce_1_1pgsql__prepared__statement_1aa73bb8d9f3fb70bfe4764363fa86c5dc" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a700bc652a781a6334674609e85842a2b" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1af332a948784078f1662444b1636fbeeb" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
-      <member refid="classneforce_1_1pgsql__prepared__statement_1a03f70542f44dce8f1eb81dc934cb7ee4" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
-      <member refid="classneforce_1_1pgsql__prepared__statement_1af77ce96d651229ba1988e558babca5eb" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>conn_</name></member>
+      <member refid="classneforce_1_1pgsql__prepared__statement_1ab98031723038b4a4df194b448dcae37b" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>bind_param</name></member>
+      <member refid="classneforce_1_1pgsql__prepared__statement_1a523340eab93cf170b9430b724eb63bac" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>conn_</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a095f05382aa21c83a89091a3eda082bb" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>data_</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a794d85cbc197775683c18743adb48004" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>execute</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1ac58e89bb4e2065f2465baba1a8555800" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>execute_query</name></member>
@@ -686,7 +682,7 @@
       <member refid="classneforce_1_1pgsql__prepared__statement_1a453b51328503bad45297c88758b7a216" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>param_buffers_</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a0d0c8ba19bd6e4446063752fd82b043b" prot="public" virt="virtual"><scope>neforce::pgsql_prepared_statement</scope><name>param_count</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a44b338a44d05185960544c5910d77ea2" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>param_count_</name></member>
-      <member refid="classneforce_1_1pgsql__prepared__statement_1a21d2e9e20054a2ce51c83a15ee69b397" prot="public" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>pgsql_prepared_statement</name></member>
+      <member refid="classneforce_1_1pgsql__prepared__statement_1a1d5d70ca74f6627a192ac2dda085eb90" prot="public" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>pgsql_prepared_statement</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1a4cea93835b3c686e6914ab64dc7371ac" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>set_error</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1ae5c519e078499710f78a5c621675c68d" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>sql_</name></member>
       <member refid="classneforce_1_1pgsql__prepared__statement_1ad63d8d3f728ba1fef094ac971d154dc0" prot="private" virt="non-virtual"><scope>neforce::pgsql_prepared_statement</scope><name>stmt_name_</name></member>

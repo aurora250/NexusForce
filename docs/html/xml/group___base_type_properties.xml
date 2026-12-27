@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___base_type_properties" kind="group">
     <compoundname>BaseTypeProperties</compoundname>
     <title>类型基本属性查询</title>
@@ -90,7 +90,6 @@
         <argsstring></argsstring>
         <name>is_void_v</name>
         <qualifiedname>neforce::is_void_v</qualifiedname>
-        <initializer>= is_void&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_void的便捷变量模板 </para>
         </briefdescription>
@@ -99,6 +98,11 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="728" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="728" bodyend="-1"/>
+        <referencedby refid="group___future_adapters_1gaaf247c295f73a659933afed1dd8a63aa" compoundref="adapters_8hpp" startline="205" endline="212">neforce::from_future</referencedby>
+        <referencedby refid="group___coroutine_1gad79b78c8d19f13d9c5198428d9b9705b" compoundref="task_8hpp" startline="1107" endline="1116">neforce::make_task</referencedby>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1task_1a6bee1b75ae064d4a92b1fb80d12ad59a" compoundref="task_8hpp" startline="1016" endline="1027">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
+        <referencedby refid="classneforce_1_1task_1ac0629d40b563023161b25d7a3ebfe4f0" compoundref="task_8hpp" startline="1030" endline="1070">neforce::task&lt; T &gt;::try_sync_wait</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1gabda05f85eb9f49982d40dae64b1af1d8" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -111,7 +115,6 @@
         <argsstring></argsstring>
         <name>is_packaged_v</name>
         <qualifiedname>neforce::is_packaged_v</qualifiedname>
-        <initializer>= is_packaged&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_packaged的便捷变量模板 </para>
         </briefdescription>
@@ -132,7 +135,6 @@
         <argsstring></argsstring>
         <name>is_unpackaged_v</name>
         <qualifiedname>neforce::is_unpackaged_v</qualifiedname>
-        <initializer>= is_unpackaged&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_unpackaged的便捷变量模板 </para>
         </briefdescription>
@@ -153,7 +155,6 @@
         <argsstring></argsstring>
         <name>is_character_v</name>
         <qualifiedname>neforce::is_character_v</qualifiedname>
-        <initializer>= is_character&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_character的便捷变量模板 </para>
         </briefdescription>
@@ -162,16 +163,16 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="829" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="829" bodyend="-1"/>
-        <referencedby refid="group___char_type_checking_1ga3f1c425b9db4717c192dc42a120f1692" compoundref="char__types_8hpp" startline="233" endline="240">neforce::is_alpha</referencedby>
-        <referencedby refid="group___char_type_checking_1ga4cdc531870c46e3d55719403e5a2e319" compoundref="char__types_8hpp" startline="203" endline="207">neforce::is_ascii</referencedby>
-        <referencedby refid="group___char_type_checking_1ga8dd58df52dc4f67cc69ad918fd255b41" compoundref="char__types_8hpp" startline="175" endline="179">neforce::is_blank</referencedby>
-        <referencedby refid="group___char_type_checking_1ga02c82954f5817c3735a098178f7a49ca" compoundref="char__types_8hpp" startline="115" endline="126">neforce::is_ctype</referencedby>
-        <referencedby refid="group___char_type_checking_1ga3a878d37403ab95f02a8ea85d09ac183" compoundref="char__types_8hpp" startline="251" endline="258">neforce::is_digit</referencedby>
-        <referencedby refid="group___char_type_checking_1gadb31007c1370f42708e3df86f99427c9" compoundref="char__types_8hpp" startline="218" endline="222">neforce::is_space</referencedby>
-        <referencedby refid="group___char_type_checking_1gaca259f68678a1e62bca949379a252180" compoundref="char__types_8hpp" startline="269" endline="279">neforce::is_xdigit</referencedby>
-        <referencedby refid="group___string_operations_1gaf9eef56646ba053a75f4175b18c854bd" compoundref="memory_2memory_8hpp" startline="660" endline="670">neforce::string_length</referencedby>
-        <referencedby refid="group___char_case_conversion_1ga0dd2c6080624be33a9160b84f6f1c0e5" compoundref="memory_2memory_8hpp" startline="343" endline="351">neforce::to_lowercase</referencedby>
-        <referencedby refid="group___char_case_conversion_1gae737571fd3de79857498ef5b8c261142" compoundref="memory_2memory_8hpp" startline="362" endline="370">neforce::to_uppercase</referencedby>
+        <referencedby refid="group___char_type_checking_1ga3f1c425b9db4717c192dc42a120f1692" compoundref="char__types_8hpp" startline="227" endline="234">neforce::is_alpha</referencedby>
+        <referencedby refid="group___char_type_checking_1ga4cdc531870c46e3d55719403e5a2e319" compoundref="char__types_8hpp" startline="197" endline="201">neforce::is_ascii</referencedby>
+        <referencedby refid="group___char_type_checking_1ga8dd58df52dc4f67cc69ad918fd255b41" compoundref="char__types_8hpp" startline="169" endline="173">neforce::is_blank</referencedby>
+        <referencedby refid="group___char_type_checking_1ga02c82954f5817c3735a098178f7a49ca" compoundref="char__types_8hpp" startline="109" endline="120">neforce::is_ctype</referencedby>
+        <referencedby refid="group___char_type_checking_1ga3a878d37403ab95f02a8ea85d09ac183" compoundref="char__types_8hpp" startline="245" endline="252">neforce::is_digit</referencedby>
+        <referencedby refid="group___char_type_checking_1gadb31007c1370f42708e3df86f99427c9" compoundref="char__types_8hpp" startline="212" endline="216">neforce::is_space</referencedby>
+        <referencedby refid="group___char_type_checking_1gaca259f68678a1e62bca949379a252180" compoundref="char__types_8hpp" startline="263" endline="273">neforce::is_xdigit</referencedby>
+        <referencedby refid="group___string_operations_1gaf9eef56646ba053a75f4175b18c854bd" compoundref="memory_2memory_8hpp" startline="799" endline="812">neforce::string_length</referencedby>
+        <referencedby refid="group___char_case_conversion_1ga0dd2c6080624be33a9160b84f6f1c0e5" compoundref="memory_2memory_8hpp" startline="475" endline="483">neforce::to_lowercase</referencedby>
+        <referencedby refid="group___char_case_conversion_1gae737571fd3de79857498ef5b8c261142" compoundref="memory_2memory_8hpp" startline="494" endline="502">neforce::to_uppercase</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1ga4a955f32b13c291a622f6c4d6d15971e" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -184,7 +185,6 @@
         <argsstring></argsstring>
         <name>is_boolean_v</name>
         <qualifiedname>neforce::is_boolean_v</qualifiedname>
-        <initializer>= is_boolean&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_boolean的便捷变量模板 </para>
         </briefdescription>
@@ -193,8 +193,8 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="847" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="847" bodyend="-1"/>
-        <referencedby refid="structneforce_1_1signal_1aa790770adf6f55f3df2217419cc84d9f" compoundref="signals_8hpp" startline="664" endline="676">neforce::signal&lt; T &gt;::connect_if</referencedby>
-        <referencedby refid="structneforce_1_1signal_1afa161f49d5716ee826f4e08d6719cfcf" compoundref="signals_8hpp" startline="692" endline="707">neforce::signal&lt; T &gt;::connect_if</referencedby>
+        <referencedby refid="structneforce_1_1signal_1aa790770adf6f55f3df2217419cc84d9f" compoundref="signals_8hpp" startline="672" endline="685">neforce::signal&lt; T &gt;::connect_if</referencedby>
+        <referencedby refid="structneforce_1_1signal_1afa161f49d5716ee826f4e08d6719cfcf" compoundref="signals_8hpp" startline="701" endline="716">neforce::signal&lt; T &gt;::connect_if</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1gad7c29b9d49e3c8e8daef52395ab402fd" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -207,7 +207,6 @@
         <argsstring></argsstring>
         <name>is_standard_integral_v</name>
         <qualifiedname>neforce::is_standard_integral_v</qualifiedname>
-        <initializer>= is_standard_integral&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_standard_integral的便捷变量模板 </para>
         </briefdescription>
@@ -228,7 +227,6 @@
         <argsstring></argsstring>
         <name>is_integral_v</name>
         <qualifiedname>neforce::is_integral_v</qualifiedname>
-        <initializer>= is_integral&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_integral的便捷变量模板 </para>
         </briefdescription>
@@ -237,34 +235,35 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="889" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="889" bodyend="-1"/>
-        <referencedby refid="group___atomic_operations_1gad5b52adb397a640d5c1ea3d7265ee276" compoundref="atomic__base_8hpp" startline="849" endline="857">neforce::atomic_add_fetch</referencedby>
-        <referencedby refid="group___atomic_operations_1ga3da624c7f6c3e64ff59e03d98dea419c" compoundref="atomic__base_8hpp" startline="889" endline="897">neforce::atomic_and_fetch</referencedby>
-        <referencedby refid="group___atomic_operations_1ga220f1c58eb3de4b40cd0f564b668d722" compoundref="atomic__base_8hpp" startline="698" endline="721">neforce::atomic_cmpexch_strong</referencedby>
-        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="557" endline="683">neforce::atomic_cmpexch_weak</referencedby>
-        <referencedby refid="group___atomic_operations_1gac4c722ee7b31e06003e12f2cbce47a2b" compoundref="atomic__base_8hpp" startline="530" endline="542">neforce::atomic_exchange</referencedby>
-        <referencedby refid="group___atomic_operations_1gaccabd3150a80669efa7545bbf7f0cc92" compoundref="atomic__base_8hpp" startline="733" endline="745">neforce::atomic_fetch_add</referencedby>
-        <referencedby refid="group___atomic_operations_1ga25687c70fb46f42b3edce052a266e15f" compoundref="atomic__base_8hpp" startline="777" endline="789">neforce::atomic_fetch_and</referencedby>
-        <referencedby refid="group___atomic_operations_1ga5bef9fbc65069566766b0687a6f90ad7" compoundref="atomic__base_8hpp" startline="801" endline="813">neforce::atomic_fetch_or</referencedby>
-        <referencedby refid="group___atomic_operations_1ga62f2fffce08ba508062c408e45c584ad" compoundref="atomic__base_8hpp" startline="757" endline="765">neforce::atomic_fetch_sub</referencedby>
-        <referencedby refid="group___atomic_operations_1ga34b95bb9e3b30ea638e41093581f18d1" compoundref="atomic__base_8hpp" startline="825" endline="837">neforce::atomic_fetch_xor</referencedby>
-        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="507" endline="518">neforce::atomic_load</referencedby>
-        <referencedby refid="group___atomic_operations_1ga012dd9ee8be64644d1fb760c16c66307" compoundref="atomic__base_8hpp" startline="909" endline="917">neforce::atomic_or_fetch</referencedby>
-        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="485" endline="496">neforce::atomic_store</referencedby>
-        <referencedby refid="group___atomic_operations_1gae8d1759cac37bdedeeba1b8742bf94e5" compoundref="atomic__base_8hpp" startline="869" endline="877">neforce::atomic_sub_fetch</referencedby>
-        <referencedby refid="group___atomic_operations_1gacf382af0fb0a7aeb175c145c23936711" compoundref="atomic__base_8hpp" startline="929" endline="937">neforce::atomic_xor_fetch</referencedby>
+        <referencedby refid="group___atomic_operations_1gad5b52adb397a640d5c1ea3d7265ee276" compoundref="atomic__base_8hpp" startline="871" endline="879">neforce::atomic_add_fetch</referencedby>
+        <referencedby refid="group___atomic_operations_1ga3da624c7f6c3e64ff59e03d98dea419c" compoundref="atomic__base_8hpp" startline="911" endline="919">neforce::atomic_and_fetch</referencedby>
+        <referencedby refid="group___atomic_operations_1ga220f1c58eb3de4b40cd0f564b668d722" compoundref="atomic__base_8hpp" startline="720" endline="743">neforce::atomic_cmpexch_strong</referencedby>
+        <referencedby refid="group___atomic_operations_1ga675158fb0b26507d61701769f2140def" compoundref="atomic__base_8hpp" startline="579" endline="705">neforce::atomic_cmpexch_weak</referencedby>
+        <referencedby refid="group___atomic_operations_1gac4c722ee7b31e06003e12f2cbce47a2b" compoundref="atomic__base_8hpp" startline="552" endline="564">neforce::atomic_exchange</referencedby>
+        <referencedby refid="group___atomic_operations_1gaccabd3150a80669efa7545bbf7f0cc92" compoundref="atomic__base_8hpp" startline="755" endline="767">neforce::atomic_fetch_add</referencedby>
+        <referencedby refid="group___atomic_operations_1ga25687c70fb46f42b3edce052a266e15f" compoundref="atomic__base_8hpp" startline="799" endline="811">neforce::atomic_fetch_and</referencedby>
+        <referencedby refid="group___atomic_operations_1ga5bef9fbc65069566766b0687a6f90ad7" compoundref="atomic__base_8hpp" startline="823" endline="835">neforce::atomic_fetch_or</referencedby>
+        <referencedby refid="group___atomic_operations_1ga62f2fffce08ba508062c408e45c584ad" compoundref="atomic__base_8hpp" startline="779" endline="787">neforce::atomic_fetch_sub</referencedby>
+        <referencedby refid="group___atomic_operations_1ga34b95bb9e3b30ea638e41093581f18d1" compoundref="atomic__base_8hpp" startline="847" endline="859">neforce::atomic_fetch_xor</referencedby>
+        <referencedby refid="group___atomic_operations_1gae9de058c5e8b4c3eeeba88b55b655abd" compoundref="atomic__base_8hpp" startline="524" endline="535">neforce::atomic_load</referencedby>
+        <referencedby refid="group___atomic_operations_1ga012dd9ee8be64644d1fb760c16c66307" compoundref="atomic__base_8hpp" startline="931" endline="939">neforce::atomic_or_fetch</referencedby>
+        <referencedby refid="group___atomic_operations_1ga15f6f4dee6e5d0076f3eaa85799bc279" compoundref="atomic__base_8hpp" startline="496" endline="507">neforce::atomic_store</referencedby>
+        <referencedby refid="group___atomic_operations_1gae8d1759cac37bdedeeba1b8742bf94e5" compoundref="atomic__base_8hpp" startline="891" endline="899">neforce::atomic_sub_fetch</referencedby>
+        <referencedby refid="group___atomic_operations_1gacf382af0fb0a7aeb175c145c23936711" compoundref="atomic__base_8hpp" startline="951" endline="959">neforce::atomic_xor_fetch</referencedby>
         <referencedby refid="structneforce_1_1endian_1ab6475f24751a7143aa1873729806cf61" compoundref="endian_8hpp" startline="216" endline="219">neforce::endian::be_to_host</referencedby>
+        <referencedby refid="classneforce_1_1bit__generator_1a2077b504e25c5c481afd4ba9db911b3c" compoundref="bit__generator_8hpp" startline="70" endline="73">neforce::bit_generator&lt; Engine, W, UIntType &gt;::bit_generator</referencedby>
         <referencedby refid="structneforce_1_1endian_1a9d4d222a595b1973ad2ebd04f28b1124" compoundref="endian_8hpp" startline="202" endline="205">neforce::endian::host_to_be</referencedby>
         <referencedby refid="structneforce_1_1endian_1aba9d8fda87a2bb833a802c6ab3c3bf46" compoundref="endian_8hpp" startline="174" endline="177">neforce::endian::host_to_le</referencedby>
         <referencedby refid="structneforce_1_1endian_1ad3048b1a7482f9935460122227f2ce45" compoundref="endian_8hpp" startline="146" endline="149">neforce::endian::host_to_network</referencedby>
         <referencedby refid="structneforce_1_1endian_1a6c652d6ae23a659d2f9be866c94d6a2a" compoundref="endian_8hpp" startline="188" endline="191">neforce::endian::le_to_host</referencedby>
         <referencedby refid="structneforce_1_1endian_1af43bc06a213655d4f211f72af418d442" compoundref="endian_8hpp" startline="160" endline="163">neforce::endian::network_to_host</referencedby>
-        <referencedby refid="classneforce_1_1random__lcd_1ac5ddb3caa68b2b6a8cfaf0bc93825ab6" compoundref="random_8hpp" startline="166" endline="169">neforce::random_lcd::next_int</referencedby>
-        <referencedby refid="classneforce_1_1random__lcd_1a2d1c4295fc24a61f629ea4baedf65685" compoundref="random_8hpp" startline="135" endline="143">neforce::random_lcd::next_int</referencedby>
-        <referencedby refid="classneforce_1_1random__mt_1a0ddd93af785fdf5dda0195c02d6f182f" compoundref="random_8hpp" startline="320" endline="323">neforce::random_mt::next_int</referencedby>
-        <referencedby refid="classneforce_1_1random__mt_1a87cefb8f20899f54ce68e361df7ea75e" compoundref="random_8hpp" startline="289" endline="297">neforce::random_mt::next_int</referencedby>
-        <referencedby refid="classneforce_1_1secret_1a1e7d05c92a8872a7ce9828b49345659d" compoundref="random_8hpp" startline="452" endline="455">neforce::secret::next_int</referencedby>
-        <referencedby refid="classneforce_1_1secret_1a07933bad4ee3de386fbc93c122960c8f" compoundref="random_8hpp" startline="418" endline="429">neforce::secret::next_int</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a86153bbd920601ab8ed5d48452a5b2b1" compoundref="engine_8hpp" startline="233" endline="236">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" compoundref="engine_8hpp" startline="202" endline="210">neforce::random_engine&lt; Derived &gt;::next_int</referencedby>
+        <referencedby refid="classneforce_1_1secret_1a1e7d05c92a8872a7ce9828b49345659d" compoundref="secret_8hpp" startline="89" endline="92">neforce::secret::next_int</referencedby>
+        <referencedby refid="classneforce_1_1secret_1a07933bad4ee3de386fbc93c122960c8f" compoundref="secret_8hpp" startline="55" endline="66">neforce::secret::next_int</referencedby>
+        <referencedby refid="classneforce_1_1bit__generator_1a640fd9e05fed610d725133b717265629" compoundref="bit__generator_8hpp" startline="83" endline="88">neforce::bit_generator&lt; Engine, W, UIntType &gt;::set_seed</referencedby>
         <referencedby refid="structneforce_1_1endian_1a0f02ae6b160f14cca9a8cfd6969ce00a" compoundref="endian_8hpp" startline="230" endline="233">neforce::endian::swap_endian</referencedby>
+        <referencedby refid="group___random_generators_1ga83ac88ea9032e8f7cf275800ac76e188" compoundref="distribution_8hpp" startline="83" endline="94">neforce::uniform_int</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1ga8b5cedfb6bc5a8e7a388a8cbdab82573" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -277,7 +276,6 @@
         <argsstring></argsstring>
         <name>is_floating_point_v</name>
         <qualifiedname>neforce::is_floating_point_v</qualifiedname>
-        <initializer>= is_floating_point&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_floating_point的便捷变量模板 </para>
         </briefdescription>
@@ -286,15 +284,47 @@
         <inbodydescription>
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="907" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="907" bodyend="-1"/>
+        <referencedby refid="group___math_functions_1ga7d4f128a01bc3e58a699d67b85ccfe58" compoundref="math_8hpp" startline="175" endline="178">neforce::angular2radian</referencedby>
+        <referencedby refid="group___math_functions_1gac7cbd5e5a1e64a27ddcb610c5aca30a7" compoundref="math_8hpp" startline="1351" endline="1366">neforce::arccosine</referencedby>
+        <referencedby refid="group___math_functions_1ga7261e4d94cadc130351eed03f29cbe91" compoundref="math_8hpp" startline="1327" endline="1342">neforce::arcsine</referencedby>
+        <referencedby refid="group___math_functions_1ga14e2c8d10ac831ca6801637a0d0b4faa" compoundref="math_8hpp" startline="1279" endline="1318">neforce::arctangent</referencedby>
+        <referencedby refid="group___math_functions_1ga159fb60b2ea905b8b1b6e3298ab7f815" compoundref="math_8hpp" startline="1000" endline="1008">neforce::around_multiple</referencedby>
+        <referencedby refid="group___math_functions_1ga8d73cc7b23ca931b30a98fd44d4eebb7" compoundref="math_8hpp" startline="821" endline="846">neforce::ceil</referencedby>
+        <referencedby refid="group___math_functions_1gad2478d2ea2e45168755abc649bc2ed5e" compoundref="math_8hpp" startline="856" endline="860">neforce::ceil</referencedby>
+        <referencedby refid="group___math_functions_1ga2d08f3f68e4c6122b7526ad82ccf8612" compoundref="math_8hpp" startline="915" endline="919">neforce::ceil_bit</referencedby>
+        <referencedby refid="group___math_functions_1gab6058bfc16fa35005e6d6732e1761a4e" compoundref="math_8hpp" startline="1179" endline="1204">neforce::cosine</referencedby>
+        <referencedby refid="group___math_functions_1ga0248f9db2070dbff68e970162e149a25" compoundref="math_8hpp" startline="688" endline="722">neforce::cube_root</referencedby>
+        <referencedby refid="group___math_functions_1gaa30aab8a8db1ccd519d511f39c47ff41" compoundref="math_8hpp" startline="369" endline="372">neforce::exponential</referencedby>
+        <referencedby refid="group___math_functions_1ga8fc078baf08c02af008156fd5195606d" compoundref="math_8hpp" startline="447" endline="491">neforce::exponential_e</referencedby>
+        <referencedby refid="group___math_functions_1gaa8240fe0940251097c148f8f6774795d" compoundref="math_8hpp" startline="767" endline="791">neforce::floor</referencedby>
+        <referencedby refid="group___math_functions_1ga84e1c4cba96202beeafa0461497718d4" compoundref="math_8hpp" startline="801" endline="805">neforce::floor</referencedby>
+        <referencedby refid="group___math_functions_1ga907dec48ce1a0c3bc82782540655e04d" compoundref="math_8hpp" startline="901" endline="905">neforce::floor_bit</referencedby>
         <referencedby refid="group___numeric_type_checks_1ga69529551bf1bf78e074bfca6d21dd073" compoundref="numeric__types_8hpp" startline="65" endline="68">neforce::is_nan</referencedby>
         <referencedby refid="group___numeric_type_checks_1gacba19c8d1a84f64c7fd94e4da5f66ecb" compoundref="numeric__types_8hpp" startline="89" endline="92">neforce::is_neg_infinity</referencedby>
         <referencedby refid="group___numeric_type_checks_1gaefa221883d41cc8a1685f80fa4c20215" compoundref="numeric__types_8hpp" startline="77" endline="80">neforce::is_pos_infinity</referencedby>
-        <referencedby refid="classneforce_1_1random__lcd_1a38a9f7f75782bd569e59a021e64cb48d" compoundref="random_8hpp" startline="195" endline="200">neforce::random_lcd::next_float</referencedby>
-        <referencedby refid="classneforce_1_1random__mt_1a61c7c1ce130ad6cd19e873194d830a38" compoundref="random_8hpp" startline="349" endline="354">neforce::random_mt::next_float</referencedby>
-        <referencedby refid="classneforce_1_1secret_1af260d646685177f6b3d7999b81dd32d4" compoundref="random_8hpp" startline="481" endline="486">neforce::secret::next_float</referencedby>
-        <referencedby refid="classneforce_1_1secret_1aa562b6a34de650cd6b62a0a38ac34a72" compoundref="random_8hpp" startline="511" endline="514">neforce::secret::next_float</referencedby>
-        <referencedby refid="classneforce_1_1secret_1abcd625d204fd44d893c636a36d6cd980" compoundref="random_8hpp" startline="496" endline="502">neforce::secret::next_float</referencedby>
+        <referencedby refid="group___math_functions_1gab4adf08f578e4b239830c9e0d154d5c0" compoundref="math_8hpp" startline="603" endline="610">neforce::logarithm</referencedby>
+        <referencedby refid="group___math_functions_1ga7630c52ebb81dadcd7e8c88504d6232f" compoundref="math_8hpp" startline="565" endline="592">neforce::logarithm_1p</referencedby>
+        <referencedby refid="group___math_functions_1ga27407f05535681a10ab5ef443cbd8401" compoundref="math_8hpp" startline="500" endline="538">neforce::logarithm_e</referencedby>
+        <referencedby refid="group___math_functions_1ga7b0dd6737458d19a25e9af434b3e2396" compoundref="math_8hpp" startline="744" endline="758">neforce::logarithm_factorial</referencedby>
+        <referencedby refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" compoundref="engine_8hpp" startline="262" endline="266">neforce::random_engine&lt; Derived &gt;::next_float</referencedby>
+        <referencedby refid="classneforce_1_1secret_1af260d646685177f6b3d7999b81dd32d4" compoundref="secret_8hpp" startline="118" endline="123">neforce::secret::next_float</referencedby>
+        <referencedby refid="classneforce_1_1secret_1aa562b6a34de650cd6b62a0a38ac34a72" compoundref="secret_8hpp" startline="148" endline="151">neforce::secret::next_float</referencedby>
+        <referencedby refid="classneforce_1_1secret_1abcd625d204fd44d893c636a36d6cd980" compoundref="secret_8hpp" startline="133" endline="139">neforce::secret::next_float</referencedby>
+        <referencedby refid="group___math_functions_1ga2fc6b52a980e8c519822f689338f1ceb" compoundref="math_8hpp" startline="406" endline="438">neforce::normalize_power2</referencedby>
+        <referencedby refid="group___math_functions_1ga73ee77f7a1b53bbd875b7694c648a726" compoundref="math_8hpp" startline="381" endline="397">neforce::power2</referencedby>
+        <referencedby refid="group___math_functions_1ga197e4970d7957ff20a81fded763716e5" compoundref="math_8hpp" startline="187" endline="190">neforce::radian2angular</referencedby>
+        <referencedby refid="group___math_functions_1ga03c1ef165ad5ed5315e1458ba799e294" compoundref="math_8hpp" startline="869" endline="891">neforce::round</referencedby>
+        <referencedby refid="group___math_functions_1ga30bc61cd83328834e0bd00c3655dc8cd" compoundref="math_8hpp" startline="955" endline="959">neforce::round</referencedby>
+        <referencedby refid="group___math_functions_1ga51ede18f3bf33723460660531d841892" compoundref="math_8hpp" startline="929" endline="932">neforce::round_bit</referencedby>
+        <referencedby refid="group___math_functions_1ga1a2b70f08cd4aa7c30689eb914958489" compoundref="math_8hpp" startline="131" endline="139">neforce::safe_decimal_to_uint64</referencedby>
+        <referencedby refid="group___math_functions_1ga6824edd30bdaafa0d264827f3ecc870e" compoundref="math_8hpp" startline="110" endline="122">neforce::safe_truncate</referencedby>
         <referencedby refid="group___numeric_type_checks_1gade368659b311d75d368c14cd4216c191" compoundref="numeric__types_8hpp" startline="34" endline="41">neforce::signbit</referencedby>
+        <referencedby refid="group___math_functions_1gad7393913fe617cd6fafa9e3794aaa7ea" compoundref="math_8hpp" startline="1137" endline="1170">neforce::sine</referencedby>
+        <referencedby refid="group___math_functions_1ga365d557b317d4da67654e3d2215ff71e" compoundref="math_8hpp" startline="643" endline="677">neforce::square_root</referencedby>
+        <referencedby refid="group___math_functions_1ga1bd818ad3a03401012bd4234a1be78a7" compoundref="math_8hpp" startline="1214" endline="1258">neforce::tangent</referencedby>
+        <referencedby refid="group___math_functions_1gaa36da8c310ccb02145da385a2ce15e6f" compoundref="math_8hpp" startline="982" endline="988">neforce::truncate</referencedby>
+        <referencedby refid="group___math_functions_1gaf8e28d174893bf102919d4630bcb3f42" compoundref="math_8hpp" startline="969" endline="973">neforce::truncate</referencedby>
+        <referencedby refid="group___math_functions_1ga6cdf6067c963627c0b9df1e938d92462" compoundref="math_8hpp" startline="942" endline="945">neforce::truncate_bit</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1ga6fcb1c62c84e7247c26261bf2b271b56" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -307,7 +337,6 @@
         <argsstring></argsstring>
         <name>is_arithmetic_v</name>
         <qualifiedname>neforce::is_arithmetic_v</qualifiedname>
-        <initializer>= is_arithmetic&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_arithmetic的便捷变量模板 </para>
         </briefdescription>
@@ -317,10 +346,9 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" line="927" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/typeinfo/type_traits.hpp" bodystart="927" bodyend="-1"/>
         <referencedby refid="group___iterator_operation_1gab75e73250466cd76e5b49ff5a95a6b2d" compoundref="iterator_8hpp" startline="106" endline="129">neforce::advance</referencedby>
-        <referencedby refid="group___math_functions_1ga7d4f128a01bc3e58a699d67b85ccfe58" compoundref="math_8hpp" startline="222" endline="225">neforce::angular2radian</referencedby>
-        <referencedby refid="group___math_functions_1gafca00f12f0039d13fa803ebcb521848c" compoundref="math_8hpp" startline="397" endline="412">neforce::power</referencedby>
-        <referencedby refid="group___math_functions_1ga197e4970d7957ff20a81fded763716e5" compoundref="math_8hpp" startline="234" endline="237">neforce::radian2angular</referencedby>
-        <referencedby refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" compoundref="math_8hpp" startline="306" endline="316">neforce::sign</referencedby>
+        <referencedby refid="structneforce_1_1iqueryable_1adcc9733ea78344a041e51eb700040630" compoundref="iqueryable_8hpp" startline="898" endline="908">neforce::iqueryable&lt; Derived &gt;::average</referencedby>
+        <referencedby refid="group___math_functions_1gafca00f12f0039d13fa803ebcb521848c" compoundref="math_8hpp" startline="345" endline="360">neforce::power</referencedby>
+        <referencedby refid="group___math_functions_1gafbeebd881301d8e263f30b2b21f6ce11" compoundref="math_8hpp" startline="256" endline="266">neforce::sign</referencedby>
       </memberdef>
       <memberdef kind="variable" id="group___base_type_properties_1ga85ca246ab5313b64a9cfb89fbd2a83b5" prot="public" static="no" constexpr="yes" mutable="no">
         <templateparamlist>
@@ -333,7 +361,6 @@
         <argsstring></argsstring>
         <name>is_signed_v</name>
         <qualifiedname>neforce::is_signed_v</qualifiedname>
-        <initializer>= is_signed&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_signed的便捷变量模板 </para>
         </briefdescription>
@@ -355,7 +382,6 @@
         <argsstring></argsstring>
         <name>is_unsigned_v</name>
         <qualifiedname>neforce::is_unsigned_v</qualifiedname>
-        <initializer>= is_unsigned&lt;T&gt;::value</initializer>
         <briefdescription>
 <para>is_unsigned的便捷变量模板 </para>
         </briefdescription>

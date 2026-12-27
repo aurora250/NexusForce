@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1quic__udp__server" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::quic_udp_server</compoundname>
+    <includes refid="quic__udp__transport_8hpp" local="no">quic_udp_transport.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1quic__udp__server_1a11969ec1d7b9bbdb7b936a85a70d1c57" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::http::quic_udp_server::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::http::quic_udp_server::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="197" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1ab9733d678f8089e2faa039f7f0042cae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::quic_udp_server::quic_udp_server</definition>
+        <argsstring>(ports port, string certificate_pem, string private_key_pem, bool require_client_certificate=false, shared_ptr&lt; const x509_store &gt; client_trust_store={})</argsstring>
+        <name>quic_udp_server</name>
+        <qualifiedname>neforce::http::quic_udp_server::quic_udp_server</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+          <declname>port</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>certificate_pem</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>private_key_pem</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>require_client_certificate</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const <ref refid="classneforce_1_1x509__store" kindref="compound">x509_store</ref> &gt;</type>
+          <declname>client_trust_store</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>绑定 UDP 监听端口并配置 TLS 身份 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>监听端口，0 表示分配临时端口 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>certificate_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务端证书链 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>private_key_pem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>服务端私钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>require_client_certificate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否要求客户端证书 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>client_trust_store</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用于客户端认证的显式信任库 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要求客户端证书但未提供信任库 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="178" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1ac9319607717cdef6f3cc8e9a1e63e7b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::quic_udp_server::~quic_udp_server</definition>
+        <argsstring>()</argsstring>
+        <name>~quic_udp_server</name>
+        <qualifiedname>neforce::http::quic_udp_server::~quic_udp_server</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="181" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1ac2bae741bd93cc890dd8ff0747102d84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::quic_udp_server::quic_udp_server</definition>
+        <argsstring>(const quic_udp_server &amp;)=delete</argsstring>
+        <name>quic_udp_server</name>
+        <qualifiedname>neforce::http::quic_udp_server::quic_udp_server</qualifiedname>
+        <param>
+          <type>const quic_udp_server &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="183" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1ae948007761ff426816d69f9f8a2d4391" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1quic__udp__server_1ab9733d678f8089e2faa039f7f0042cae" kindref="member">quic_udp_server</ref> &amp;</type>
+        <definition>quic_udp_server &amp; neforce::http::quic_udp_server::operator=</definition>
+        <argsstring>(const quic_udp_server &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::quic_udp_server::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1quic__udp__server_1ab9733d678f8089e2faa039f7f0042cae" kindref="member">quic_udp_server</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="184" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1a6dcee2ef25aafeb4633bae24c33a9b33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1http_1_1quic__udp__transport" kindref="compound">quic_udp_transport</ref> &gt;</type>
+        <definition>shared_ptr&lt; quic_udp_transport &gt; neforce::http::quic_udp_server::accept</definition>
+        <argsstring>(milliseconds timeout=milliseconds(5000))</argsstring>
+        <name>accept</name>
+        <qualifiedname>neforce::http::quic_udp_server::accept</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(5000)</defval>
+        </param>
+        <briefdescription>
+<para>接受一个 QUIC 连接并完成握手 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>传输对象，失败返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="191" column="16"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1quic__udp__server_1a8baec887bab875634ff2ab3d97cba59a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1ports" kindref="compound">ports</ref></type>
+        <definition>ports neforce::http::quic_udp_server::port</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>port</name>
+        <qualifiedname>neforce::http::quic_udp_server::port</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="193" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>QUIC 服务端握手入口 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" line="167" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http3/quic_udp_transport.hpp" bodystart="167" bodyend="198"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1a6dcee2ef25aafeb4633bae24c33a9b33" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>accept</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1a11969ec1d7b9bbdb7b936a85a70d1c57" prot="private" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1ae948007761ff426816d69f9f8a2d4391" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1a8baec887bab875634ff2ab3d97cba59a" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>port</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1ab9733d678f8089e2faa039f7f0042cae" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>quic_udp_server</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1ac2bae741bd93cc890dd8ff0747102d84" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>quic_udp_server</name></member>
+      <member refid="classneforce_1_1http_1_1quic__udp__server_1ac9319607717cdef6f3cc8e9a1e63e7b6" prot="public" virt="non-virtual"><scope>neforce::http::quic_udp_server</scope><name>~quic_udp_server</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

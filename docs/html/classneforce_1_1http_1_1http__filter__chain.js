@@ -9,5 +9,6 @@ var classneforce_1_1http_1_1http__filter__chain =
     [ "execute_post_filters_async", "classneforce_1_1http_1_1http__filter__chain.html#a18e26a719180644c6d4e480412798d5f", null ],
     [ "execute_pre_filters", "classneforce_1_1http_1_1http__filter__chain.html#a0c25fb799949ecf14418500a33b71c73", null ],
     [ "execute_pre_filters_async", "classneforce_1_1http_1_1http__filter__chain.html#ab25a6680e5a63dd8eff756b1b84455db", null ],
+    [ "set_exception_handler", "classneforce_1_1http_1_1http__filter__chain.html#a2de714353847fddf43d7d3d078b49655", null ],
     [ "size", "classneforce_1_1http_1_1http__filter__chain.html#a81186de91effea46d43aefbdacb861fb", null ]
 ];

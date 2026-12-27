@@ -1,9 +1,70 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1logger" kind="class" language="C++" prot="public">
     <compoundname>neforce::logger</compoundname>
     <basecompoundref refid="structneforce_1_1enable__shared__from__this" prot="public" virt="non-virtual">neforce::enable_shared_from_this&lt; logger &gt;</basecompoundref>
     <includes refid="logger_8hpp" local="no">logger.hpp</includes>
+    <innerclass refid="structneforce_1_1logger_1_1sink__snapshot" prot="private">neforce::logger::sink_snapshot</innerclass>
+    <innerclass refid="structneforce_1_1logger_1_1accepted__shard" prot="private">neforce::logger::accepted_shard</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804f" prot="private" static="no" strong="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <name>hot_flag</name>
+        <qualifiedname>neforce::logger::hot_flag</qualifiedname>
+        <enumvalue id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa77719c1fc1f5a5ec12377c96d35767ae" prot="private">
+          <name>hot_async</name>
+          <initializer>= 1U &lt;&lt; 0</initializer>
+          <briefdescription>
+<para>异步模式已启用 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa39fb1ef01285276187bc6e885fdc3d9b" prot="private">
+          <name>hot_auto_flush</name>
+          <initializer>= 1U &lt;&lt; 1</initializer>
+          <briefdescription>
+<para>自动刷新已启用 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa2e4fea91a6daf74014130ca6f2b18744" prot="private">
+          <name>hot_filter</name>
+          <initializer>= 1U &lt;&lt; 2</initializer>
+          <briefdescription>
+<para>已设置过滤器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa3e94ed7c2b5d91b5b784515584c2052b" prot="private">
+          <name>hot_context</name>
+          <initializer>= 1U &lt;&lt; 3</initializer>
+          <briefdescription>
+<para>当前存在上下文 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa07efb20f572f1036f1b6be878a03bbf5" prot="private">
+          <name>hot_context_used</name>
+          <initializer>= 1U &lt;&lt; 4</initializer>
+          <briefdescription>
+<para>曾使用过上下文 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="101" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="101" bodyend="107"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="friend">
       <memberdef kind="friend" id="classneforce_1_1logger_1af46957cdcee15f41f9adbd0f49ed3f70" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -20,17 +81,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="44" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="44" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="56" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="56" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
-      <memberdef kind="variable" id="classneforce_1_1logger_1a45ca8f2cb52f20c738152ec8a3f658be" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
-        <definition>log_level neforce::logger::INHERIT</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a1e9d59f3ecf3bc230929704b86ec4f0e" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto neforce::logger::inherit</definition>
         <argsstring></argsstring>
-        <name>INHERIT</name>
-        <qualifiedname>neforce::logger::INHERIT</qualifiedname>
-        <initializer>= static_cast&lt;<ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref>&gt;(255)</initializer>
+        <name>inherit</name>
+        <qualifiedname>neforce::logger::inherit</qualifiedname>
         <briefdescription>
 <para>特殊级别值：表示继承父 logger 的级别 </para>
         </briefdescription>
@@ -38,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="50" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="50" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="62" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -55,31 +115,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="53" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="53" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="65" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="65" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a9a839076d15d201f55c2e6bdd56ef147" prot="private" static="no" mutable="no">
-        <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
-        <definition>log_level neforce::logger::explicit_level_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a9ed1f5e66c155144fcca246510cbf593" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref> &gt;</type>
+        <definition>atomic&lt;log_level&gt; neforce::logger::explicit_level_</definition>
         <argsstring></argsstring>
         <name>explicit_level_</name>
         <qualifiedname>neforce::logger::explicit_level_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1logger_1a45ca8f2cb52f20c738152ec8a3f658be" kindref="member">INHERIT</ref>}</initializer>
         <briefdescription>
-<para>显式设置的级别（INHERIT=继承父级） </para>
+<para>显式设置的级别 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="54" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="54" bodyend="54"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="66" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="66" bodyend="66"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a99ef7836beea8a108567ff7bb952b71b" prot="private" static="no" mutable="no">
-        <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
-        <definition>log_level neforce::logger::effective_level_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a9358b5348ce6d0b19552741e4a52da7f" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref> &gt;</type>
+        <definition>atomic&lt;log_level&gt; neforce::logger::effective_level_</definition>
         <argsstring></argsstring>
         <name>effective_level_</name>
         <qualifiedname>neforce::logger::effective_level_</qualifiedname>
-        <initializer>{<ref refid="group___logging_1gga557cc9a846608949719d490774ea6daca551b723eafd6a31d444fcb2f5920fbd3" kindref="member">log_level::INFO</ref>}</initializer>
         <briefdescription>
 <para>当前生效的级别 </para>
         </briefdescription>
@@ -87,15 +145,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="55" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="55" bodyend="55"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="67" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="67" bodyend="67"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a6c4f52470df0b6cd7f3748ac5a07d964" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" kindref="member">logger</ref> *</type>
-        <definition>logger* neforce::logger::parent_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a983f396180945601cd9345359298be35" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" kindref="member">logger</ref> * &gt;</type>
+        <definition>atomic&lt;logger*&gt; neforce::logger::parent_</definition>
         <argsstring></argsstring>
         <name>parent_</name>
         <qualifiedname>neforce::logger::parent_</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
 <para>父 Logger 指针 </para>
         </briefdescription>
@@ -103,7 +160,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="56" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="56" bodyend="56"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="68" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="68" bodyend="68"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a7ce1df2852ffc46a121295cad4946f0f" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" kindref="member">logger</ref> &gt; &gt;</type>
@@ -118,22 +175,67 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="57" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="57" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="69" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="69" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a2ede1a3391a23a2bb627805b9e73bbf2" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1log__sink" kindref="compound">log_sink</ref> &gt; &gt;</type>
-        <definition>vector&lt;shared_ptr&lt;log_sink&gt; &gt; neforce::logger::sinks_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1ae320e39658fb8f72945c3c90cf02475b" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::logger::children_mutex_</definition>
         <argsstring></argsstring>
-        <name>sinks_</name>
-        <qualifiedname>neforce::logger::sinks_</qualifiedname>
+        <name>children_mutex_</name>
+        <qualifiedname>neforce::logger::children_mutex_</qualifiedname>
         <briefdescription>
-<para>输出目标列表 </para>
+<para>children_ 互斥锁 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="59" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="59" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="70" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a039a0da707d5d615241090f5e85559a4" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; sink_snapshot &gt;</type>
+        <definition>shared_ptr&lt;sink_snapshot&gt; neforce::logger::current_sinks_</definition>
+        <argsstring></argsstring>
+        <name>current_sinks_</name>
+        <qualifiedname>neforce::logger::current_sinks_</qualifiedname>
+        <briefdescription>
+<para>当前输出目标快照 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="78" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a77f55c11c5f751ec0c335e1b02670dfb" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; sink_snapshot &gt; &gt;</type>
+        <definition>vector&lt;shared_ptr&lt;sink_snapshot&gt; &gt; neforce::logger::retired_sinks_</definition>
+        <argsstring></argsstring>
+        <name>retired_sinks_</name>
+        <qualifiedname>neforce::logger::retired_sinks_</qualifiedname>
+        <briefdescription>
+<para>旧快照，保证并发读取生命周期 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="79" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a196f473f75a0f635fafaba3838ee0d35" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; const sink_snapshot * &gt;</type>
+        <definition>atomic&lt;const sink_snapshot*&gt; neforce::logger::sinks_</definition>
+        <argsstring></argsstring>
+        <name>sinks_</name>
+        <qualifiedname>neforce::logger::sinks_</qualifiedname>
+        <briefdescription>
+<para>输出目标快照原子指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="80" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="80" bodyend="80"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a55b22e5ed7444f137134354a9b6bf14f" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -142,13 +244,28 @@
         <name>sinks_mutex_</name>
         <qualifiedname>neforce::logger::sinks_mutex_</qualifiedname>
         <briefdescription>
-<para>sinks 互斥锁 </para>
+<para>sinks 快照替换互斥锁 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="60" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="60" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="81" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1ab551e958c341452e198b0ca4ad399aca" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::logger::emit_mutex_</definition>
+        <argsstring></argsstring>
+        <name>emit_mutex_</name>
+        <qualifiedname>neforce::logger::emit_mutex_</qualifiedname>
+        <briefdescription>
+<para>非线程安全 sink 的调用串行化互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="82" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a03cd8a32a46dd51c88d6f4f02b621e4d" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -156,7 +273,6 @@
         <argsstring></argsstring>
         <name>async_</name>
         <qualifiedname>neforce::logger::async_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>是否处于异步模式 </para>
         </briefdescription>
@@ -164,7 +280,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="62" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="62" bodyend="62"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="84" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="84" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a9fd5af325ad2b619b9049558ea5f8786" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::logger::pool_mutex_</definition>
+        <argsstring></argsstring>
+        <name>pool_mutex_</name>
+        <qualifiedname>neforce::logger::pool_mutex_</qualifiedname>
+        <briefdescription>
+<para>线程池及配置变更互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="85" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="85" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a253ab15de5ef3bb707821da7f9b0c71b" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1thread__pool" kindref="compound">thread_pool</ref> &gt;</type>
@@ -179,7 +310,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="63" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="63" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="86" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1ad69ac1fa6b0454abb18b01397e85c7c2" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::logger::owns_pool_</definition>
+        <argsstring></argsstring>
+        <name>owns_pool_</name>
+        <qualifiedname>neforce::logger::owns_pool_</qualifiedname>
+        <briefdescription>
+<para>线程池是否由本 Logger 创建 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="87" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="87" bodyend="87"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1af4262b92a60f641dd01e7ce6b445e8fd" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___logging_1ga74035bba10d32b5f917afed3aac51aab" kindref="member">overflow_policy</ref> &gt;</type>
@@ -187,7 +333,6 @@
         <argsstring></argsstring>
         <name>overflow_</name>
         <qualifiedname>neforce::logger::overflow_</qualifiedname>
-        <initializer>{<ref refid="group___logging_1gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278" kindref="member">overflow_policy::block</ref>}</initializer>
         <briefdescription>
 <para>队列溢出策略 </para>
         </briefdescription>
@@ -195,7 +340,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="64" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="64" bodyend="64"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="88" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="88" bodyend="88"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a2265703663124424152133fde924b1b6" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1bounded__queue" kindref="compound">bounded_queue</ref>&lt; <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &gt;</type>
@@ -203,7 +348,6 @@
         <argsstring></argsstring>
         <name>async_queue_</name>
         <qualifiedname>neforce::logger::async_queue_</qualifiedname>
-        <initializer>{DEFAULT_QUEUE_SIZE}</initializer>
         <briefdescription>
 <para>异步事件队列 </para>
         </briefdescription>
@@ -211,7 +355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="66" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="66" bodyend="66"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="90" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="90" bodyend="90"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a04756972521a2da2118f5b966ee5f4bd" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -226,7 +370,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="67" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="67" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="91" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a4d3a7f53a111e765f7406b7431c58ffe" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
@@ -241,7 +385,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="68" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="68" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="92" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1af2cd57f7319f55cff9c108a097f34ea7" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -249,15 +393,29 @@
         <argsstring></argsstring>
         <name>drain_scheduled_</name>
         <qualifiedname>neforce::logger::drain_scheduled_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
-<para>是否已提交 drain 任务 </para>
+<para>是否已有 drain 任务在运行或排队 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="69" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="69" bodyend="69"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="93" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a64e5bf2c88fb5a5d6405939669edf2ff" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::logger::drain_waiting_</definition>
+        <argsstring></argsstring>
+        <name>drain_waiting_</name>
+        <qualifiedname>neforce::logger::drain_waiting_</qualifiedname>
+        <briefdescription>
+<para>drain 任务是否在等待新事件 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="94" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="94" bodyend="94"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a8b50e1a3e48ccfda59cf9469e21512bf" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -265,15 +423,14 @@
         <argsstring></argsstring>
         <name>running_</name>
         <qualifiedname>neforce::logger::running_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
-<para>异步处理循环是否运行中 </para>
+<para>异步投递是否可接受新事件 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="70" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="70" bodyend="70"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="95" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="95" bodyend="95"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1abf6419ec2a413511f825615dbb7db4a1" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
@@ -281,7 +438,6 @@
         <argsstring></argsstring>
         <name>flush_requested_</name>
         <qualifiedname>neforce::logger::flush_requested_</qualifiedname>
-        <initializer>{false}</initializer>
         <briefdescription>
 <para>是否请求了 flush </para>
         </briefdescription>
@@ -289,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="72" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="72" bodyend="72"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="97" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="97" bodyend="97"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1affe1d780ad9f49bb734f104075c4f5fd" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -304,7 +460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="73" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="73" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="98" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a5e91cde0d86836a53d17481c82b955cc" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1condition__variable" kindref="compound">condition_variable</ref></type>
@@ -319,10 +475,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="74" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="74" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="99" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="99" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1adec30e72ceb7b00ff84d29c4f463502a" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; bool(const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;)&gt;</type>
+        <type>function&lt; bool(const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;)&gt;</type>
         <definition>function&lt;bool(const log_event&amp;)&gt; neforce::logger::filter_</definition>
         <argsstring></argsstring>
         <name>filter_</name>
@@ -334,7 +490,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="76" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="76" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="109" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1af78728b6603edcb03e9cc42b9c91d8a1" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>atomic&lt;uint32_t&gt; neforce::logger::hot_flags_</definition>
+        <argsstring></argsstring>
+        <name>hot_flags_</name>
+        <qualifiedname>neforce::logger::hot_flags_</qualifiedname>
+        <briefdescription>
+<para>热路径状态位组合 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="110" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="110" bodyend="110"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1a2756540e879106ce299bf078bacf4b17" prot="private" static="no" mutable="no">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -349,16 +520,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="77" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="77" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="111" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="111" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a9bb2dd564f8efce64a32961ff0cedfe2" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt;</type>
-        <definition>shared_ptr&lt;unordered_map&lt;string, string&gt; &gt; neforce::logger::context_data_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1ae461452102ac523a00620a7c9406a5df" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt;</type>
+        <definition>shared_ptr&lt;flat_unordered_map&lt;string, string&gt; &gt; neforce::logger::context_data_</definition>
         <argsstring></argsstring>
         <name>context_data_</name>
         <qualifiedname>neforce::logger::context_data_</qualifiedname>
-        <initializer>{
-            <ref refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" kindref="member">make_shared</ref>&lt;<ref refid="classneforce_1_1unordered__map" kindref="compound">unordered_map</ref>&lt;<ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>&gt;&gt;()}</initializer>
         <briefdescription>
 <para>COW 上下文数据 </para>
         </briefdescription>
@@ -366,7 +535,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="79" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="79" bodyend="80"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="113" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="113" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a7d083321fdd4b60e0d383fe5ce82d3ea" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt; &gt;</type>
+        <definition>shared_ptr&lt;flat_unordered_map&lt;string, string&gt; &gt; neforce::logger::empty_context_</definition>
+        <argsstring></argsstring>
+        <name>empty_context_</name>
+        <qualifiedname>neforce::logger::empty_context_</qualifiedname>
+        <briefdescription>
+<para>无上下文时共享的空上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="115" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="115" bodyend="116"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1logger_1ae0979930816b12a6170f7dd70c6e51e2" prot="private" static="no" mutable="yes">
         <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
@@ -381,31 +565,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="81" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="81" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="117" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="117" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a18dc084779e405cc272925ec3346dd39" prot="private" static="no" mutable="no">
-        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref> &gt;</type>
-        <definition>atomic&lt;int64_t&gt; neforce::logger::auto_flush_ms_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1aeee487c1fa1e08b93937fe03c52216dc" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref> &gt;</type>
+        <definition>atomic&lt;milliseconds&gt; neforce::logger::auto_flush_</definition>
         <argsstring></argsstring>
-        <name>auto_flush_ms_</name>
-        <qualifiedname>neforce::logger::auto_flush_ms_</qualifiedname>
-        <initializer>{0}</initializer>
+        <name>auto_flush_</name>
+        <qualifiedname>neforce::logger::auto_flush_</qualifiedname>
         <briefdescription>
-<para>自动刷新间隔毫秒 </para>
+<para>自动刷新间隔 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="83" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="83" bodyend="83"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="119" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="119" bodyend="119"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1logger_1a1dc477c26ef16022ce003f775fe3abd5" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
-        <definition>timestamp neforce::logger::last_auto_flush_</definition>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a49dc989b50601ac83420fc9f34d78c76" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref> &gt;</type>
+        <definition>atomic&lt;nanoseconds&gt; neforce::logger::last_auto_flush_</definition>
         <argsstring></argsstring>
         <name>last_auto_flush_</name>
         <qualifiedname>neforce::logger::last_auto_flush_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1timestamp_1ad85cc1e3d02a50caabc4d5d430ff465c" kindref="member">timestamp::now</ref>()}</initializer>
         <briefdescription>
 <para>上次自动刷新时间 </para>
         </briefdescription>
@@ -413,17 +595,91 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="84" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="84" bodyend="84"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="120" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="120" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a7977d67df577be06049da987b5118725" prot="private" static="no" mutable="no">
+        <type>accepted_shard</type>
+        <definition>accepted_shard neforce::logger::accepted_shards_[accepted_shard_count]</definition>
+        <argsstring>[accepted_shard_count]</argsstring>
+        <name>accepted_shards_</name>
+        <qualifiedname>neforce::logger::accepted_shards_</qualifiedname>
+        <briefdescription>
+<para>无锁接受事件分片计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="128" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="128" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1aebe0259e66bd4fc6d9c063fc8fa36f14" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::logger::accepted_events_</definition>
+        <argsstring></argsstring>
+        <name>accepted_events_</name>
+        <qualifiedname>neforce::logger::accepted_events_</qualifiedname>
+        <briefdescription>
+<para>超出分片数量时回退的接受计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="129" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="129" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1aefb095c1e6663dc3ea8027421453b1e3" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::logger::dropped_events_</definition>
+        <argsstring></argsstring>
+        <name>dropped_events_</name>
+        <qualifiedname>neforce::logger::dropped_events_</qualifiedname>
+        <briefdescription>
+<para>溢出策略丢弃的事件数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="130" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="130" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a245849aa743d1186a3a7179c9b8d82e7" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::logger::sink_errors_</definition>
+        <argsstring></argsstring>
+        <name>sink_errors_</name>
+        <qualifiedname>neforce::logger::sink_errors_</qualifiedname>
+        <briefdescription>
+<para>sink 异常累计次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="131" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="131" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1aa5efb820002a495b4792a5e445d3abb9" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>atomic&lt;uint64_t&gt; neforce::logger::filter_errors_</definition>
+        <argsstring></argsstring>
+        <name>filter_errors_</name>
+        <qualifiedname>neforce::logger::filter_errors_</qualifiedname>
+        <briefdescription>
+<para>过滤器异常累计次数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="132" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="132" bodyend="132"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classneforce_1_1logger_1ac844e89e30998b4e65b986cf6315ea82" prot="private" static="yes" constexpr="yes" mutable="no">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::logger::DEFAULT_QUEUE_SIZE</definition>
         <argsstring></argsstring>
         <name>DEFAULT_QUEUE_SIZE</name>
         <qualifiedname>neforce::logger::DEFAULT_QUEUE_SIZE</qualifiedname>
-        <initializer>= 8192</initializer>
         <briefdescription>
 <para>默认队列容量 </para>
         </briefdescription>
@@ -431,7 +687,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="65" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="65" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="89" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1logger_1a0babd1822bf8ba3e6b4af32164aef178" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::logger::accepted_shard_count</definition>
+        <argsstring></argsstring>
+        <name>accepted_shard_count</name>
+        <qualifiedname>neforce::logger::accepted_shard_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="126" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="126" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -447,7 +717,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="86" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="134" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a170b52c543701f54545959791abcd2ec" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -465,7 +735,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="87" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="135" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a3d5f2884e2ed64aabacc797eca96d161" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -483,11 +753,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="89" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="137" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1logger_1ae68f08b0b4a754477f4da11fc7e45770" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1logger_1aa5786a28a5f752d0955fbd6e766278d0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void neforce::logger::submit_drain</definition>
+        <definition>void neforce::logger::disable_async_impl</definition>
+        <argsstring>()</argsstring>
+        <name>disable_async_impl</name>
+        <qualifiedname>neforce::logger::disable_async_impl</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="139" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a581a791245bb1411029010dfac2cda48" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::clear_drain_state</definition>
+        <argsstring>()</argsstring>
+        <name>clear_drain_state</name>
+        <qualifiedname>neforce::logger::clear_drain_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="140" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a2e98cf380e8557aaefac1888a576c633" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::logger::submit_drain</definition>
         <argsstring>()</argsstring>
         <name>submit_drain</name>
         <qualifiedname>neforce::logger::submit_drain</qualifiedname>
@@ -497,7 +795,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="91" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="142" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a3b5c8c88e7fea414de0234c952f80fba" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -511,7 +809,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="92" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="143" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1abe47095dc881f0082a470827045c39c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -529,17 +827,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="94" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="145" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1logger_1a3c5459cf8c786d1d688a51044ea69ba1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1logger_1a313acfb005efad5fd24fcde28a113e43" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void neforce::logger::process_event_direct</definition>
-        <argsstring>(const log_event &amp;event)</argsstring>
+        <argsstring>(const log_event &amp;event, const sink_snapshot *sinks=nullptr, void *frames_slot=nullptr)</argsstring>
         <name>process_event_direct</name>
         <qualifiedname>neforce::logger::process_event_direct</qualifiedname>
         <param>
           <type>const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;</type>
           <declname>event</declname>
+        </param>
+        <param>
+          <type>const sink_snapshot *</type>
+          <declname>sinks</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>frames_slot</declname>
+          <defval>nullptr</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -547,7 +855,79 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="96" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="147" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a7787f76e341f497ef04d3631d43d181e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::write_events</definition>
+        <argsstring>(const vector&lt; log_event &gt; &amp;events)</argsstring>
+        <name>write_events</name>
+        <qualifiedname>neforce::logger::write_events</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &gt; &amp;</type>
+          <declname>events</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="150" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a5b130ddb086eb0d1424a266bec683937" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::flush_sinks</definition>
+        <argsstring>()</argsstring>
+        <name>flush_sinks</name>
+        <qualifiedname>neforce::logger::flush_sinks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="151" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a029a7d52f9e9a1b1148bb70e0a1b36c7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::log_impl</definition>
+        <argsstring>(log_level level, string msg, source_location loc, string *recycle, const char *cstr=nullptr, bool level_checked=false)</argsstring>
+        <name>log_impl</name>
+        <qualifiedname>neforce::logger::log_impl</qualifiedname>
+        <param>
+          <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1source__location" kindref="compound">source_location</ref></type>
+          <declname>loc</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> *</type>
+          <declname>recycle</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>cstr</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>level_checked</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="153" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a330f5a8f52588c1d872a20de99c5a4b4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -561,7 +941,79 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="98" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="155" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a154e9c0970a6a887ccba44d976e7af45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::reset_after_fork</definition>
+        <argsstring>()</argsstring>
+        <name>reset_after_fork</name>
+        <qualifiedname>neforce::logger::reset_after_fork</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="156" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1logger_1ad520fcd10823da23c09a72997bb89b41" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::logger::ensure_atfork_registered</definition>
+        <argsstring>()</argsstring>
+        <name>ensure_atfork_registered</name>
+        <qualifiedname>neforce::logger::ensure_atfork_registered</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="157" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a1959ef03a82a775870ac02d22875f038" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::logger::atfork_prepare</definition>
+        <argsstring>()</argsstring>
+        <name>atfork_prepare</name>
+        <qualifiedname>neforce::logger::atfork_prepare</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="158" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1affbdc96bb078711dd039bb38310894bc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::logger::atfork_parent</definition>
+        <argsstring>()</argsstring>
+        <name>atfork_parent</name>
+        <qualifiedname>neforce::logger::atfork_parent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="159" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a38a8d8256dab1b5927a0cda4ece78712" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::logger::atfork_child</definition>
+        <argsstring>()</argsstring>
+        <name>atfork_child</name>
+        <qualifiedname>neforce::logger::atfork_child</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="160" column="17"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -577,7 +1029,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="101" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="163" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -606,11 +1058,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="107" column="14"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="169" column="14"/>
         <references refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704">logger</references>
-        <references refid="classneforce_1_1logger_1ad2c32e6ce2531a01198001bf9ec323ca" compoundref="logger_8hpp" startline="115" endline="115">name</references>
+        <references refid="classneforce_1_1logger_1ad2c32e6ce2531a01198001bf9ec323ca" compoundref="logger_8hpp" startline="179" endline="179">name</references>
         <referencedby refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704">logger</referencedby>
-        <referencedby refid="classneforce_1_1logger_1aec5191bb161ad0ad4637e4d516d3e800" compoundref="logger_8hpp" startline="118" endline="118">parent</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aec5191bb161ad0ad4637e4d516d3e800" compoundref="logger_8hpp" startline="184" endline="184">parent</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a98e286ed2e19aa1f120b37df55bec16e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -627,7 +1079,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="109" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="171" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a54acd2b7930e45c73adde4537b69b71a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" kindref="member">logger</ref> &amp;</type>
@@ -644,7 +1096,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="110" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="172" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a7e1a87e66e5dd76e41baed1c675719f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -661,7 +1113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="111" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="173" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ac1616beff290db97bf1e99469ef0d577" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" kindref="member">logger</ref> &amp;</type>
@@ -678,7 +1130,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="112" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="174" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ad2c32e6ce2531a01198001bf9ec323ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
@@ -695,7 +1147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="115" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="115" bodyend="115"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="179" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="179" bodyend="179"/>
         <referencedby refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704">logger</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1aec5191bb161ad0ad4637e4d516d3e800" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -713,8 +1165,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="118" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="118" bodyend="118"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="184" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="184" bodyend="184"/>
         <references refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704">logger</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1aa5380e8af1d871a8565de99daeacdb2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -743,8 +1196,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="124" column="10"/>
-        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="127" endline="127">level</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="190" column="10"/>
+        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">level</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
@@ -755,16 +1208,19 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>显式设置的级别（可能是 INHERIT） </para>
+<para><simplesect kind="return"><para>显式设置的级别 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="127" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="127" bodyend="127"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="195" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="195" bodyend="195"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <referencedby refid="classneforce_1_1logger_1acca5dce7b573476d87f8c7695354a055">log</referencedby>
         <referencedby refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a71c85cf59afbf516d6859d1e94f6cf71" compoundref="logger_8hpp" startline="301" endline="309">log_formatted</referencedby>
         <referencedby refid="classneforce_1_1logger_1aa5380e8af1d871a8565de99daeacdb2f">set_level</referencedby>
-        <referencedby refid="classneforce_1_1logger_1a736f977b8d0ee87e1cfdcb1a14c1ec1f" compoundref="logger_8hpp" startline="137" endline="139">should_log</referencedby>
+        <referencedby refid="classneforce_1_1logger_1aad84e03b07d477473f7545bc6585632f" compoundref="logger_8hpp" startline="207" endline="209">should_log</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1aa70fe05b7d235cc328a0708fad5f5f56" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
@@ -775,22 +1231,23 @@
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><simplesect kind="return"><para>当前生效的级别（继承已解析） </para>
+<para><simplesect kind="return"><para>当前生效的级别 </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="130" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="130" bodyend="130"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="200" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="200" bodyend="200"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1logger_1a736f977b8d0ee87e1cfdcb1a14c1ec1f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1logger_1aad84e03b07d477473f7545bc6585632f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool neforce::logger::should_log</definition>
-        <argsstring>(log_level level) const noexcept</argsstring>
+        <argsstring>(const log_level level) const noexcept</argsstring>
         <name>should_log</name>
         <qualifiedname>neforce::logger::should_log</qualifiedname>
         <param>
-          <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
+          <type>const <ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
           <declname>level</declname>
         </param>
         <briefdescription>
@@ -812,9 +1269,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="137" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="137" bodyend="139"/>
-        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="127" endline="127">level</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="207" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="207" bodyend="209"/>
+        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">level</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca88559a0cfd8250c9d65970cc145c92d4" compoundref="log__event_8hpp" startline="58">OFF</references>
+        <referencedby refid="classneforce_1_1logger_1a71c85cf59afbf516d6859d1e94f6cf71" compoundref="logger_8hpp" startline="301" endline="309">log_formatted</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a3726e6c50e6906b68feb179928d99603" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -843,7 +1302,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="145" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="215" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ae09aa9cc5bd5d81e92941f4d69293b07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -858,7 +1317,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="150" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="220" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a35c8e3c8c4ccee75a8c4a332e4d78e6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -872,7 +1331,7 @@
           <defval>nullptr</defval>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>queue_size</declname>
           <defval>8192</defval>
         </param>
@@ -910,11 +1369,13 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="note"><para>调用方需保证线程池在 Logger 存活期间一直可用 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="158" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="229" column="10"/>
         <references refid="group___logging_1gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278" compoundref="log__event_8hpp" startline="111">block</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ae3447d19ddeecfbf28274c3db3748a68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -930,7 +1391,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="162" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="235" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1aef1de33e629444452c772c1575d202a8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -947,8 +1408,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="165" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="165" bodyend="165"/>
-        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="177">neforce::memory_order_acquire</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="238" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="238" bodyend="238"/>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1aa204e73cf6f06d37cc2f3aded61c57ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -957,7 +1418,7 @@
         <name>set_filter</name>
         <qualifiedname>neforce::logger::set_filter</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; bool(const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;)&gt;</type>
+          <type>function&lt; bool(const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;)&gt;</type>
           <declname>filter</declname>
         </param>
         <briefdescription>
@@ -977,7 +1438,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="171" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="244" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a2ba314aaaed3064fa5c57820b8fd5d5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1018,7 +1479,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="178" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="251" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a6d8a67952352c8140a6ac2a7632bb9de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1047,7 +1508,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="184" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="257" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ab2ae094e0bd82f4b2879b82dd8aa03b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1062,7 +1523,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="187" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="260" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a7ab5ece5ae210ab66caadaa5f0b20609" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1071,7 +1532,7 @@
         <name>set_auto_flush</name>
         <qualifiedname>neforce::logger::set_auto_flush</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>interval_ms</declname>
         </param>
         <briefdescription>
@@ -1091,8 +1552,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="193" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="193" bodyend="193"/>
-        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="179">neforce::memory_order_release</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="266" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="266" bodyend="273"/>
+        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="180">neforce::memory_order_acq_rel</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1141,18 +1603,153 @@
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="warning"><para>sink 的 <ref refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16" kindref="member">log()</ref> 内部通过同一个 Logger 重入记日志时，嵌套事件会被丢弃以避免死锁 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="201" column="10"/>
-        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="127" endline="127">level</references>
-        <referencedby refid="classneforce_1_1logger_1ac9600867573df87417ba8e326fec5791" compoundref="logger_8hpp" startline="207" endline="207">debug</referencedby>
-        <referencedby refid="classneforce_1_1logger_1a4ff01b40b601137ab69a9ba244357dcd" compoundref="logger_8hpp" startline="216" endline="216">error</referencedby>
-        <referencedby refid="classneforce_1_1logger_1af7a5f195da9b04d762f731b60a517c84" compoundref="logger_8hpp" startline="219" endline="219">fatal</referencedby>
-        <referencedby refid="classneforce_1_1logger_1af4bad028743ee60c859551147bc6351f" compoundref="logger_8hpp" startline="210" endline="210">info</referencedby>
-        <referencedby refid="classneforce_1_1logger_1a0a39217354bc035b386d595706534ac9" compoundref="logger_8hpp" startline="204" endline="204">trace</referencedby>
-        <referencedby refid="classneforce_1_1logger_1ae9e74422c4d9dc8e93cf3360305032d4" compoundref="logger_8hpp" startline="213" endline="213">warn</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="282" column="10"/>
+        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">level</references>
+        <referencedby refid="classneforce_1_1logger_1ac9600867573df87417ba8e326fec5791" compoundref="logger_8hpp" startline="315" endline="315">debug</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a4ff01b40b601137ab69a9ba244357dcd" compoundref="logger_8hpp" startline="324" endline="324">error</referencedby>
+        <referencedby refid="classneforce_1_1logger_1af7a5f195da9b04d762f731b60a517c84" compoundref="logger_8hpp" startline="327" endline="327">fatal</referencedby>
+        <referencedby refid="classneforce_1_1logger_1af4bad028743ee60c859551147bc6351f" compoundref="logger_8hpp" startline="318" endline="318">info</referencedby>
+        <referencedby refid="classneforce_1_1logger_1a0a39217354bc035b386d595706534ac9" compoundref="logger_8hpp" startline="312" endline="312">trace</referencedby>
+        <referencedby refid="classneforce_1_1logger_1ae9e74422c4d9dc8e93cf3360305032d4" compoundref="logger_8hpp" startline="321" endline="321">warn</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1acca5dce7b573476d87f8c7695354a055" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::logger::log</definition>
+        <argsstring>(log_level level, const char *msg, source_location loc)</argsstring>
+        <name>log</name>
+        <qualifiedname>neforce::logger::log</qualifiedname>
+        <param>
+          <type><ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1source__location" kindref="compound">source_location</ref></type>
+          <declname>loc</declname>
+        </param>
+        <briefdescription>
+<para>记录一条 C 字符串消息日志 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>level</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>日志级别 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>C 字符串消息，nullptr 按空字符串处理 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>loc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源码位置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="290" column="10"/>
+        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">level</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1a71c85cf59afbf516d6859d1e94f6cf71" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::logger::log_formatted</definition>
+        <argsstring>(const log_level level, const string_view msg, const source_location loc, Args... args)</argsstring>
+        <name>log_formatted</name>
+        <qualifiedname>neforce::logger::log_formatted</qualifiedname>
+        <param>
+          <type>const <ref refid="group___logging_1ga557cc9a846608949719d490774ea6dac" kindref="member">log_level</ref></type>
+          <declname>level</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1source__location" kindref="compound">source_location</ref></type>
+          <declname>loc</declname>
+        </param>
+        <param>
+          <type>Args...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>记录一条带格式化参数的日志 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>level</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>日志级别 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>格式字符串 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>loc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源码位置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>格式化参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>同步路径会复用线程局部格式化缓冲区，避免长消息的重复分配 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="301" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="301" bodyend="309"/>
+        <references refid="classneforce_1_1basic__string_1af5740f8e448899dd3d9b0c1ba4f7c131" compoundref="basic__string_8hpp" startline="1740" endline="1748">neforce::basic_string&lt; CharT, Traits, Alloc &gt;::clear</references>
+        <references refid="group___format_1ga427eb313566c718dccf2190b17d0053d" compoundref="format_8hpp" startline="1217" endline="1222">neforce::format_to</references>
+        <references refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" compoundref="logger_8hpp" startline="195" endline="195">level</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="classneforce_1_1logger_1aad84e03b07d477473f7545bc6585632f" compoundref="logger_8hpp" startline="207" endline="209">should_log</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a0a39217354bc035b386d595706534ac9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1175,9 +1772,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="204" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="204" bodyend="204"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="312" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="312" bodyend="312"/>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca2d3e4144aa384b18849ab9a8abad74d6" compoundref="log__event_8hpp" startline="52">TRACE</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ac9600867573df87417ba8e326fec5791" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1201,10 +1798,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="207" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="207" bodyend="207"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="315" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="315" bodyend="315"/>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6dacadc30ec20708ef7b0f641ef78b7880a15" compoundref="log__event_8hpp" startline="53">DEBUG</references>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1af4bad028743ee60c859551147bc6351f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1227,10 +1824,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="210" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="210" bodyend="210"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="318" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="318" bodyend="318"/>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca551b723eafd6a31d444fcb2f5920fbd3" compoundref="log__event_8hpp" startline="54">INFO</references>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1ae9e74422c4d9dc8e93cf3360305032d4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1253,9 +1850,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="213" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="213" bodyend="213"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="321" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="321" bodyend="321"/>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca32bd8a1db2275458673903bdb84cb277" compoundref="log__event_8hpp" startline="55">WARN</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a4ff01b40b601137ab69a9ba244357dcd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
@@ -1279,10 +1876,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="216" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="216" bodyend="216"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="324" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="324" bodyend="324"/>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6dacabb1ca97ec761fc37101737ba0aa2e7c5" compoundref="log__event_8hpp" startline="56">ERROR</references>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1af7a5f195da9b04d762f731b60a517c84" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1305,10 +1902,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="219" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="219" bodyend="219"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="327" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="327" bodyend="327"/>
         <references refid="group___logging_1gga557cc9a846608949719d490774ea6daca19da7170bea36556dde582519795f3fc" compoundref="log__event_8hpp" startline="57">FATAL</references>
         <references refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16">log</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1logger_1a7d51fb9856a7c99a68e22240e7e3df86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1323,7 +1920,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="222" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="332" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1logger_1adbcfb422f97dceb24412a0761498ab01" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1logger__statistics" kindref="compound">logger_statistics</ref></type>
+        <definition>logger_statistics neforce::logger::statistics</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>statistics</name>
+        <qualifiedname>neforce::logger::statistics</qualifiedname>
+        <briefdescription>
+<para>获取运行统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前统计信息 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="338" column="24"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1365,44 +1980,71 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="43" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="43" bodyend="223"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" line="55" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/logger.hpp" bodystart="55" bodyend="339"/>
     <listofallmembers>
+      <member refid="classneforce_1_1logger_1aebe0259e66bd4fc6d9c063fc8fa36f14" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>accepted_events_</name></member>
+      <member refid="classneforce_1_1logger_1a0babd1822bf8ba3e6b4af32164aef178" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>accepted_shard_count</name></member>
+      <member refid="classneforce_1_1logger_1a7977d67df577be06049da987b5118725" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>accepted_shards_</name></member>
       <member refid="classneforce_1_1logger_1a2ba314aaaed3064fa5c57820b8fd5d5f" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>add_context</name></member>
       <member refid="classneforce_1_1logger_1a3726e6c50e6906b68feb179928d99603" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>add_sink</name></member>
       <member refid="classneforce_1_1logger_1a03cd8a32a46dd51c88d6f4f02b621e4d" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>async_</name></member>
       <member refid="classneforce_1_1logger_1a2265703663124424152133fde924b1b6" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>async_queue_</name></member>
-      <member refid="classneforce_1_1logger_1a18dc084779e405cc272925ec3346dd39" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>auto_flush_ms_</name></member>
+      <member refid="classneforce_1_1logger_1a38a8d8256dab1b5927a0cda4ece78712" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>atfork_child</name></member>
+      <member refid="classneforce_1_1logger_1affbdc96bb078711dd039bb38310894bc" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>atfork_parent</name></member>
+      <member refid="classneforce_1_1logger_1a1959ef03a82a775870ac02d22875f038" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>atfork_prepare</name></member>
+      <member refid="classneforce_1_1logger_1aeee487c1fa1e08b93937fe03c52216dc" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>auto_flush_</name></member>
       <member refid="classneforce_1_1logger_1a330f5a8f52588c1d872a20de99c5a4b4" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>check_auto_flush</name></member>
       <member refid="classneforce_1_1logger_1a7ce1df2852ffc46a121295cad4946f0f" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>children_</name></member>
+      <member refid="classneforce_1_1logger_1ae320e39658fb8f72945c3c90cf02475b" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>children_mutex_</name></member>
       <member refid="classneforce_1_1logger_1ab2ae094e0bd82f4b2879b82dd8aa03b5" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>clear_context</name></member>
+      <member refid="classneforce_1_1logger_1a581a791245bb1411029010dfac2cda48" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>clear_drain_state</name></member>
       <member refid="classneforce_1_1logger_1ae09aa9cc5bd5d81e92941f4d69293b07" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>clear_sinks</name></member>
-      <member refid="classneforce_1_1logger_1a9bb2dd564f8efce64a32961ff0cedfe2" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>context_data_</name></member>
+      <member refid="classneforce_1_1logger_1ae461452102ac523a00620a7c9406a5df" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>context_data_</name></member>
       <member refid="classneforce_1_1logger_1ae0979930816b12a6170f7dd70c6e51e2" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>context_mutex_</name></member>
+      <member refid="classneforce_1_1logger_1a039a0da707d5d615241090f5e85559a4" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>current_sinks_</name></member>
       <member refid="classneforce_1_1logger_1ac9600867573df87417ba8e326fec5791" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>debug</name></member>
       <member refid="classneforce_1_1logger_1ac844e89e30998b4e65b986cf6315ea82" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>DEFAULT_QUEUE_SIZE</name></member>
       <member refid="classneforce_1_1logger_1ae3447d19ddeecfbf28274c3db3748a68" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>disable_async</name></member>
+      <member refid="classneforce_1_1logger_1aa5786a28a5f752d0955fbd6e766278d0" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>disable_async_impl</name></member>
       <member refid="classneforce_1_1logger_1a3b5c8c88e7fea414de0234c952f80fba" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>drain_events</name></member>
       <member refid="classneforce_1_1logger_1af2cd57f7319f55cff9c108a097f34ea7" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>drain_scheduled_</name></member>
+      <member refid="classneforce_1_1logger_1a64e5bf2c88fb5a5d6405939669edf2ff" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>drain_waiting_</name></member>
+      <member refid="classneforce_1_1logger_1aefb095c1e6663dc3ea8027421453b1e3" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>dropped_events_</name></member>
       <member refid="classneforce_1_1logger_1aa70fe05b7d235cc328a0708fad5f5f56" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>effective_level</name></member>
-      <member refid="classneforce_1_1logger_1a99ef7836beea8a108567ff7bb952b71b" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>effective_level_</name></member>
+      <member refid="classneforce_1_1logger_1a9358b5348ce6d0b19552741e4a52da7f" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>effective_level_</name></member>
+      <member refid="classneforce_1_1logger_1ab551e958c341452e198b0ca4ad399aca" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>emit_mutex_</name></member>
+      <member refid="classneforce_1_1logger_1a7d083321fdd4b60e0d383fe5ce82d3ea" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>empty_context_</name></member>
       <member refid="classneforce_1_1logger_1a35c8e3c8c4ccee75a8c4a332e4d78e6d" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>enable_async</name></member>
       <member refid="structneforce_1_1enable__shared__from__this_1a2cdd3072a65afa33373b1fe93e91b832" prot="protected" virt="non-virtual"><scope>neforce::logger</scope><name>enable_shared_from_this</name></member>
       <member refid="classneforce_1_1logger_1a3d5f2884e2ed64aabacc797eca96d161" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>enqueue_async</name></member>
+      <member refid="classneforce_1_1logger_1ad520fcd10823da23c09a72997bb89b41" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>ensure_atfork_registered</name></member>
       <member refid="classneforce_1_1logger_1a4ff01b40b601137ab69a9ba244357dcd" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>error</name></member>
-      <member refid="classneforce_1_1logger_1a9a839076d15d201f55c2e6bdd56ef147" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>explicit_level_</name></member>
+      <member refid="classneforce_1_1logger_1a9ed1f5e66c155144fcca246510cbf593" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>explicit_level_</name></member>
       <member refid="classneforce_1_1logger_1af7a5f195da9b04d762f731b60a517c84" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>fatal</name></member>
       <member refid="classneforce_1_1logger_1adec30e72ceb7b00ff84d29c4f463502a" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>filter_</name></member>
+      <member refid="classneforce_1_1logger_1aa5efb820002a495b4792a5e445d3abb9" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>filter_errors_</name></member>
       <member refid="classneforce_1_1logger_1a2756540e879106ce299bf078bacf4b17" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>filter_mutex_</name></member>
       <member refid="classneforce_1_1logger_1a7d51fb9856a7c99a68e22240e7e3df86" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>flush</name></member>
       <member refid="classneforce_1_1logger_1a5e91cde0d86836a53d17481c82b955cc" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>flush_cv_</name></member>
       <member refid="classneforce_1_1logger_1affe1d780ad9f49bb734f104075c4f5fd" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>flush_mutex_</name></member>
       <member refid="classneforce_1_1logger_1abf6419ec2a413511f825615dbb7db4a1" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>flush_requested_</name></member>
+      <member refid="classneforce_1_1logger_1a5b130ddb086eb0d1424a266bec683937" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>flush_sinks</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa77719c1fc1f5a5ec12377c96d35767ae" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_async</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa39fb1ef01285276187bc6e885fdc3d9b" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_auto_flush</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa3e94ed7c2b5d91b5b784515584c2052b" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_context</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa07efb20f572f1036f1b6be878a03bbf5" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_context_used</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804fa2e4fea91a6daf74014130ca6f2b18744" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_filter</name></member>
+      <member refid="classneforce_1_1logger_1a628a4296760a17fb82991043e623804f" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_flag</name></member>
+      <member refid="classneforce_1_1logger_1af78728b6603edcb03e9cc42b9c91d8a1" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>hot_flags_</name></member>
       <member refid="classneforce_1_1logger_1af4bad028743ee60c859551147bc6351f" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>info</name></member>
-      <member refid="classneforce_1_1logger_1a45ca8f2cb52f20c738152ec8a3f658be" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>INHERIT</name></member>
+      <member refid="classneforce_1_1logger_1a1e9d59f3ecf3bc230929704b86ec4f0e" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>inherit</name></member>
       <member refid="classneforce_1_1logger_1aef1de33e629444452c772c1575d202a8" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>is_async</name></member>
-      <member refid="classneforce_1_1logger_1a1dc477c26ef16022ce003f775fe3abd5" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>last_auto_flush_</name></member>
+      <member refid="classneforce_1_1logger_1a49dc989b50601ac83420fc9f34d78c76" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>last_auto_flush_</name></member>
       <member refid="classneforce_1_1logger_1a9b0b91555a373dc80e200cc2cbeaa6bb" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>level</name></member>
       <member refid="classneforce_1_1logger_1a8169e6e08c8a0de05db59c37b0682c16" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>log</name></member>
+      <member refid="classneforce_1_1logger_1acca5dce7b573476d87f8c7695354a055" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>log</name></member>
+      <member refid="classneforce_1_1logger_1a71c85cf59afbf516d6859d1e94f6cf71" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>log_formatted</name></member>
+      <member refid="classneforce_1_1logger_1a029a7d52f9e9a1b1148bb70e0a1b36c7" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>log_impl</name></member>
       <member refid="classneforce_1_1logger_1a7c78bd721bc0c1d9e3fded433304b704" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>logger</name></member>
       <member refid="classneforce_1_1logger_1a98e286ed2e19aa1f120b37df55bec16e" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>logger</name></member>
       <member refid="classneforce_1_1logger_1a7e1a87e66e5dd76e41baed1c675719f9" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>logger</name></member>
@@ -1411,28 +2053,35 @@
       <member refid="classneforce_1_1logger_1a54acd2b7930e45c73adde4537b69b71a" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>operator=</name></member>
       <member refid="classneforce_1_1logger_1ac1616beff290db97bf1e99469ef0d577" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>operator=</name></member>
       <member refid="classneforce_1_1logger_1af4262b92a60f641dd01e7ce6b445e8fd" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>overflow_</name></member>
+      <member refid="classneforce_1_1logger_1ad69ac1fa6b0454abb18b01397e85c7c2" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>owns_pool_</name></member>
       <member refid="classneforce_1_1logger_1aec5191bb161ad0ad4637e4d516d3e800" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>parent</name></member>
-      <member refid="classneforce_1_1logger_1a6c4f52470df0b6cd7f3748ac5a07d964" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>parent_</name></member>
-      <member refid="classneforce_1_1logger_1a3c5459cf8c786d1d688a51044ea69ba1" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>process_event_direct</name></member>
+      <member refid="classneforce_1_1logger_1a983f396180945601cd9345359298be35" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>parent_</name></member>
+      <member refid="classneforce_1_1logger_1a9fd5af325ad2b619b9049558ea5f8786" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>pool_mutex_</name></member>
+      <member refid="classneforce_1_1logger_1a313acfb005efad5fd24fcde28a113e43" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>process_event_direct</name></member>
       <member refid="classneforce_1_1logger_1a170b52c543701f54545959791abcd2ec" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>propagate_effective_level</name></member>
       <member refid="classneforce_1_1logger_1a4d3a7f53a111e765f7406b7431c58ffe" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>queue_cv_</name></member>
       <member refid="classneforce_1_1logger_1a04756972521a2da2118f5b966ee5f4bd" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>queue_mutex_</name></member>
       <member refid="classneforce_1_1logger_1abe47095dc881f0082a470827045c39c4" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>register_child</name></member>
       <member refid="classneforce_1_1logger_1a6d8a67952352c8140a6ac2a7632bb9de" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>remove_context</name></member>
+      <member refid="classneforce_1_1logger_1a154e9c0970a6a887ccba44d976e7af45" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>reset_after_fork</name></member>
+      <member refid="classneforce_1_1logger_1a77f55c11c5f751ec0c335e1b02670dfb" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>retired_sinks_</name></member>
       <member refid="classneforce_1_1logger_1a8b50e1a3e48ccfda59cf9469e21512bf" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>running_</name></member>
       <member refid="classneforce_1_1logger_1a7ab5ece5ae210ab66caadaa5f0b20609" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>set_auto_flush</name></member>
       <member refid="classneforce_1_1logger_1aa204e73cf6f06d37cc2f3aded61c57ae" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>set_filter</name></member>
       <member refid="classneforce_1_1logger_1aa5380e8af1d871a8565de99daeacdb2f" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>set_level</name></member>
       <member refid="structneforce_1_1enable__shared__from__this_1a096dfe4d7edc85a3dc2571947a08b45d" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>shared_from_this</name></member>
-      <member refid="classneforce_1_1logger_1a736f977b8d0ee87e1cfdcb1a14c1ec1f" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>should_log</name></member>
-      <member refid="classneforce_1_1logger_1a2ede1a3391a23a2bb627805b9e73bbf2" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>sinks_</name></member>
+      <member refid="classneforce_1_1logger_1aad84e03b07d477473f7545bc6585632f" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>should_log</name></member>
+      <member refid="classneforce_1_1logger_1a245849aa743d1186a3a7179c9b8d82e7" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>sink_errors_</name></member>
+      <member refid="classneforce_1_1logger_1a196f473f75a0f635fafaba3838ee0d35" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>sinks_</name></member>
       <member refid="classneforce_1_1logger_1a55b22e5ed7444f137134354a9b6bf14f" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>sinks_mutex_</name></member>
-      <member refid="classneforce_1_1logger_1ae68f08b0b4a754477f4da11fc7e45770" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>submit_drain</name></member>
+      <member refid="classneforce_1_1logger_1adbcfb422f97dceb24412a0761498ab01" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>statistics</name></member>
+      <member refid="classneforce_1_1logger_1a2e98cf380e8557aaefac1888a576c633" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>submit_drain</name></member>
       <member refid="classneforce_1_1logger_1a253ab15de5ef3bb707821da7f9b0c71b" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>thread_pool_</name></member>
       <member refid="classneforce_1_1logger_1a0a39217354bc035b386d595706534ac9" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>trace</name></member>
       <member refid="classneforce_1_1logger_1aae00b28961489c644e2076af8f833e53" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>update_effective_level</name></member>
       <member refid="classneforce_1_1logger_1ae9e74422c4d9dc8e93cf3360305032d4" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>warn</name></member>
       <member refid="group___weak_pointer_1ga236e99bbc94cebedf0e903f2488b5b86" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>weak_from_this</name></member>
+      <member refid="classneforce_1_1logger_1a7787f76e341f497ef04d3631d43d181e" prot="private" virt="non-virtual"><scope>neforce::logger</scope><name>write_events</name></member>
       <member refid="classneforce_1_1logger_1aab19ed324ffb27b487897f4bf505403b" prot="public" virt="non-virtual"><scope>neforce::logger</scope><name>~logger</name></member>
     </listofallmembers>
   </compounddef>

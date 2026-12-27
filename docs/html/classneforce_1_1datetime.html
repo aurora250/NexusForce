@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::datetime类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1datetime.html','','classneforce_1_1datetime-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1datetime.html','','classneforce_1_1datetime-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,43 +127,43 @@ $(function(){initNavTree('classneforce_1_1datetime.html','','classneforce_1_1dat
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public 类型</h2></td></tr>
 <tr class="memitem:aa4ddacae6665e2fa49e460a4a318f622" id="r_aa4ddacae6665e2fa49e460a4a318f622"><td class="memItemLeft"><a id="aa4ddacae6665e2fa49e460a4a318f622" name="aa4ddacae6665e2fa49e460a4a318f622"></a>
-using&#160;</td><td class="memItemRight"><b>date_type</b> = _NEFORCE <a class="el" href="classneforce_1_1date.html#a73c033951dbf0146f50cc01e0c8a8b9a">date::date_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>date_type</b></td></tr>
 <tr class="memdesc:aa4ddacae6665e2fa49e460a4a318f622"><td class="mdescLeft">&#160;</td><td class="mdescRight">日期分量类型 <br /></td></tr>
 <tr class="memitem:ac5abfc4eae29f838e917c5ca3ec73090" id="r_ac5abfc4eae29f838e917c5ca3ec73090"><td class="memItemLeft"><a id="ac5abfc4eae29f838e917c5ca3ec73090" name="ac5abfc4eae29f838e917c5ca3ec73090"></a>
-using&#160;</td><td class="memItemRight"><b>time_type</b> = _NEFORCE <a class="el" href="classneforce_1_1time.html#ac0331b7736a2796686e36bb0f26833cc">time::time_type</a></td></tr>
+using&#160;</td><td class="memItemRight"><b>time_type</b></td></tr>
 <tr class="memdesc:ac5abfc4eae29f838e917c5ca3ec73090"><td class="mdescLeft">&#160;</td><td class="mdescRight">时间分量类型 <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a4197b02b7a1fdb8a94e96f2426719910" id="r_a4197b02b7a1fdb8a94e96f2426719910"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4197b02b7a1fdb8a94e96f2426719910">datetime</a> (const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#a0d337e12bebec6eed5a150188f2a021e">year</a>, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#aa2aef3bdd159572e2f56d9c795101307">month</a>, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#ad0e4020b9bf87b7c5b3bbf6343410ca3">day</a>, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> hour, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> minute, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> second) noexcept</td></tr>
+<tr class="memitem:a4197b02b7a1fdb8a94e96f2426719910" id="r_a4197b02b7a1fdb8a94e96f2426719910"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a4197b02b7a1fdb8a94e96f2426719910">datetime</a> (const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> year, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> month, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> day, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> hour, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> minute, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> second) noexcept</td></tr>
 <tr class="memdesc:a4197b02b7a1fdb8a94e96f2426719910"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期和时间构造  <br /></td></tr>
-<tr class="memitem:a0b79b527a82ce3147f365dbc9eb6f567" id="r_a0b79b527a82ce3147f365dbc9eb6f567"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a0b79b527a82ce3147f365dbc9eb6f567">datetime</a> (const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#a0d337e12bebec6eed5a150188f2a021e">year</a>, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#aa2aef3bdd159572e2f56d9c795101307">month</a>, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> <a class="el" href="#ad0e4020b9bf87b7c5b3bbf6343410ca3">day</a>, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> hour, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> minute, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> second, const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> offset) noexcept</td></tr>
+<tr class="memitem:a0b79b527a82ce3147f365dbc9eb6f567" id="r_a0b79b527a82ce3147f365dbc9eb6f567"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a0b79b527a82ce3147f365dbc9eb6f567">datetime</a> (const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> year, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> month, const <a class="el" href="#aa4ddacae6665e2fa49e460a4a318f622">date_type</a> day, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> hour, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> minute, const <a class="el" href="#ac5abfc4eae29f838e917c5ca3ec73090">time_type</a> second, const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> offset) noexcept</td></tr>
 <tr class="memdesc:a0b79b527a82ce3147f365dbc9eb6f567"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期、时间和时区构造  <br /></td></tr>
-<tr class="memitem:a46c602c6d162cd983032a713b1005e93" id="r_a46c602c6d162cd983032a713b1005e93"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a46c602c6d162cd983032a713b1005e93">datetime</a> (const _NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>, const _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:a46c602c6d162cd983032a713b1005e93" id="r_a46c602c6d162cd983032a713b1005e93"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a46c602c6d162cd983032a713b1005e93">datetime</a> (const _NEFORCE date &amp;date, const _NEFORCE time &amp;time) noexcept</td></tr>
 <tr class="memdesc:a46c602c6d162cd983032a713b1005e93"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期和时间对象构造  <br /></td></tr>
-<tr class="memitem:a6fa2a73ddef3a209a1242339c869f288" id="r_a6fa2a73ddef3a209a1242339c869f288"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a6fa2a73ddef3a209a1242339c869f288">datetime</a> (const _NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>, const _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>, const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> offset) noexcept</td></tr>
+<tr class="memitem:a6fa2a73ddef3a209a1242339c869f288" id="r_a6fa2a73ddef3a209a1242339c869f288"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a6fa2a73ddef3a209a1242339c869f288">datetime</a> (const _NEFORCE date &amp;date, const _NEFORCE time &amp;time, const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> offset) noexcept</td></tr>
 <tr class="memdesc:a6fa2a73ddef3a209a1242339c869f288"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期、时间对象和时区构造  <br /></td></tr>
-<tr class="memitem:a8fae0fc47d82a9c6549e831a6d122a7e" id="r_a8fae0fc47d82a9c6549e831a6d122a7e"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8fae0fc47d82a9c6549e831a6d122a7e">datetime</a> (const _NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>) noexcept</td></tr>
+<tr class="memitem:a8fae0fc47d82a9c6549e831a6d122a7e" id="r_a8fae0fc47d82a9c6549e831a6d122a7e"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a8fae0fc47d82a9c6549e831a6d122a7e">datetime</a> (const _NEFORCE date &amp;date) noexcept</td></tr>
 <tr class="memdesc:a8fae0fc47d82a9c6549e831a6d122a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期构造（时间部分为00:00:00）  <br /></td></tr>
-<tr class="memitem:abc569781c1cf90640e99ef57c6619da5" id="r_abc569781c1cf90640e99ef57c6619da5"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#abc569781c1cf90640e99ef57c6619da5">datetime</a> (const _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:abc569781c1cf90640e99ef57c6619da5" id="r_abc569781c1cf90640e99ef57c6619da5"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#abc569781c1cf90640e99ef57c6619da5">datetime</a> (const _NEFORCE time &amp;time) noexcept</td></tr>
 <tr class="memdesc:abc569781c1cf90640e99ef57c6619da5"><td class="mdescLeft">&#160;</td><td class="mdescRight">从时间构造（日期部分为1970-01-01）  <br /></td></tr>
-<tr class="memitem:a9f316e7c876db33d9684621af7778414" id="r_a9f316e7c876db33d9684621af7778414"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a9f316e7c876db33d9684621af7778414">datetime</a> (_NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;&amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>) noexcept</td></tr>
+<tr class="memitem:a9f316e7c876db33d9684621af7778414" id="r_a9f316e7c876db33d9684621af7778414"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a9f316e7c876db33d9684621af7778414">datetime</a> (_NEFORCE date &amp;&amp;date) noexcept</td></tr>
 <tr class="memdesc:a9f316e7c876db33d9684621af7778414"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期构造（时间部分为00:00:00）  <br /></td></tr>
-<tr class="memitem:a78d96863046c2d370ba5f684b571dcd9" id="r_a78d96863046c2d370ba5f684b571dcd9"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a78d96863046c2d370ba5f684b571dcd9">datetime</a> (_NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;&amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:a78d96863046c2d370ba5f684b571dcd9" id="r_a78d96863046c2d370ba5f684b571dcd9"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a78d96863046c2d370ba5f684b571dcd9">datetime</a> (_NEFORCE time &amp;&amp;time) noexcept</td></tr>
 <tr class="memdesc:a78d96863046c2d370ba5f684b571dcd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从时间构造（日期部分为1970-01-01）  <br /></td></tr>
-<tr class="memitem:a751cc78ea51d7e2b8b4a825e14e26c04" id="r_a751cc78ea51d7e2b8b4a825e14e26c04"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a751cc78ea51d7e2b8b4a825e14e26c04">datetime</a> (_NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;&amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>, _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;&amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:a751cc78ea51d7e2b8b4a825e14e26c04" id="r_a751cc78ea51d7e2b8b4a825e14e26c04"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a751cc78ea51d7e2b8b4a825e14e26c04">datetime</a> (_NEFORCE date &amp;&amp;date, _NEFORCE time &amp;&amp;time) noexcept</td></tr>
 <tr class="memdesc:a751cc78ea51d7e2b8b4a825e14e26c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期和时间对象移动构造  <br /></td></tr>
-<tr class="memitem:a2b783bd2a2db5ed8db1b7e63addbd5dd" id="r_a2b783bd2a2db5ed8db1b7e63addbd5dd"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2b783bd2a2db5ed8db1b7e63addbd5dd">datetime</a> (_NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;&amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>, _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;&amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>, const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> offset) noexcept</td></tr>
+<tr class="memitem:a2b783bd2a2db5ed8db1b7e63addbd5dd" id="r_a2b783bd2a2db5ed8db1b7e63addbd5dd"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2b783bd2a2db5ed8db1b7e63addbd5dd">datetime</a> (_NEFORCE date &amp;&amp;date, _NEFORCE time &amp;&amp;time, const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> offset) noexcept</td></tr>
 <tr class="memdesc:a2b783bd2a2db5ed8db1b7e63addbd5dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期、时间对象和时区移动构造  <br /></td></tr>
 <tr class="memitem:a1b4d2b909a89a3567eb5c70e0ac5d106" id="r_a1b4d2b909a89a3567eb5c70e0ac5d106"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a1b4d2b909a89a3567eb5c70e0ac5d106">is_valid</a> () const noexcept</td></tr>
 <tr class="memdesc:a1b4d2b909a89a3567eb5c70e0ac5d106"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查时间是否有效  <br /></td></tr>
-<tr class="memitem:a2368c07db174e13a6adbffe919db05d7" id="r_a2368c07db174e13a6adbffe919db05d7"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2368c07db174e13a6adbffe919db05d7">operator=</a> (const _NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>) noexcept</td></tr>
+<tr class="memitem:a2368c07db174e13a6adbffe919db05d7" id="r_a2368c07db174e13a6adbffe919db05d7"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2368c07db174e13a6adbffe919db05d7">operator=</a> (const _NEFORCE date &amp;date) noexcept</td></tr>
 <tr class="memdesc:a2368c07db174e13a6adbffe919db05d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期赋值  <br /></td></tr>
-<tr class="memitem:ad12991d76841d63ce15c01cf2c068f7c" id="r_ad12991d76841d63ce15c01cf2c068f7c"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad12991d76841d63ce15c01cf2c068f7c">operator=</a> (_NEFORCE <a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> &amp;&amp;<a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a>) noexcept</td></tr>
+<tr class="memitem:ad12991d76841d63ce15c01cf2c068f7c" id="r_ad12991d76841d63ce15c01cf2c068f7c"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad12991d76841d63ce15c01cf2c068f7c">operator=</a> (_NEFORCE date &amp;&amp;date) noexcept</td></tr>
 <tr class="memdesc:ad12991d76841d63ce15c01cf2c068f7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从日期移动赋值  <br /></td></tr>
-<tr class="memitem:a7c0ccec2ffbbc8b799cdc55de12c91d7" id="r_a7c0ccec2ffbbc8b799cdc55de12c91d7"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7c0ccec2ffbbc8b799cdc55de12c91d7">operator=</a> (const _NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:a7c0ccec2ffbbc8b799cdc55de12c91d7" id="r_a7c0ccec2ffbbc8b799cdc55de12c91d7"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7c0ccec2ffbbc8b799cdc55de12c91d7">operator=</a> (const _NEFORCE time &amp;time) noexcept</td></tr>
 <tr class="memdesc:a7c0ccec2ffbbc8b799cdc55de12c91d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">从时间赋值  <br /></td></tr>
-<tr class="memitem:ac1d4b463240a0b8e99e8ff4330d07a53" id="r_ac1d4b463240a0b8e99e8ff4330d07a53"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac1d4b463240a0b8e99e8ff4330d07a53">operator=</a> (_NEFORCE <a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a> &amp;&amp;<a class="el" href="#a5cf8acfceb4740987effe9ddcf339222">time</a>) noexcept</td></tr>
+<tr class="memitem:ac1d4b463240a0b8e99e8ff4330d07a53" id="r_ac1d4b463240a0b8e99e8ff4330d07a53"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac1d4b463240a0b8e99e8ff4330d07a53">operator=</a> (_NEFORCE time &amp;&amp;time) noexcept</td></tr>
 <tr class="memdesc:ac1d4b463240a0b8e99e8ff4330d07a53"><td class="mdescLeft">&#160;</td><td class="mdescRight">从时间移动赋值  <br /></td></tr>
 <tr class="memitem:a7f3a23723a95296eed85cb2c296dbb1f" id="r_a7f3a23723a95296eed85cb2c296dbb1f"><td class="memItemLeft">constexpr const _NEFORCE date &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7f3a23723a95296eed85cb2c296dbb1f">date</a> () const noexcept</td></tr>
 <tr class="memdesc:a7f3a23723a95296eed85cb2c296dbb1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取日期部分  <br /></td></tr>
@@ -162,7 +183,7 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:ad0e4020b9bf87b7c5b3bbf6343410ca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取日期  <br /></td></tr>
 <tr class="memitem:a2c6a54d1f8c1031d327a003b14b5fe99" id="r_a2c6a54d1f8c1031d327a003b14b5fe99"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c6a54d1f8c1031d327a003b14b5fe99">has_timezone</a> () const noexcept</td></tr>
 <tr class="memdesc:a2c6a54d1f8c1031d327a003b14b5fe99"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否有时区信息  <br /></td></tr>
-<tr class="memitem:a3436b5fff23b36aba91e269c7f7e1246" id="r_a3436b5fff23b36aba91e269c7f7e1246"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3436b5fff23b36aba91e269c7f7e1246">offset_seconds</a> () const noexcept</td></tr>
+<tr class="memitem:a3436b5fff23b36aba91e269c7f7e1246" id="r_a3436b5fff23b36aba91e269c7f7e1246"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3436b5fff23b36aba91e269c7f7e1246">offset_seconds</a> () const noexcept</td></tr>
 <tr class="memdesc:a3436b5fff23b36aba91e269c7f7e1246"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取时区偏移  <br /></td></tr>
 <tr class="memitem:aac849679f87ac4906eac917498cad3fa" id="r_aac849679f87ac4906eac917498cad3fa"><td class="memItemLeft"><a id="aac849679f87ac4906eac917498cad3fa" name="aac849679f87ac4906eac917498cad3fa"></a>
 constexpr void&#160;</td><td class="memItemRight"><b>clear</b> () noexcept</td></tr>
@@ -173,13 +194,13 @@ constexpr bool&#160;</td><td class="memItemRight"><b>equal_to</b> (const datetim
 <tr class="memitem:aacb62d39635b28be814be204d9e631a5" id="r_aacb62d39635b28be814be204d9e631a5"><td class="memItemLeft"><a id="aacb62d39635b28be814be204d9e631a5" name="aacb62d39635b28be814be204d9e631a5"></a>
 constexpr bool&#160;</td><td class="memItemRight"><b>less_than</b> (const datetime &amp;other) const noexcept</td></tr>
 <tr class="memdesc:aacb62d39635b28be814be204d9e631a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较 <br /></td></tr>
-<tr class="memitem:a0bd506cf564abd126a50635eb3d04f07" id="r_a0bd506cf564abd126a50635eb3d04f07"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0bd506cf564abd126a50635eb3d04f07">operator+=</a> (const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>)</td></tr>
+<tr class="memitem:a0bd506cf564abd126a50635eb3d04f07" id="r_a0bd506cf564abd126a50635eb3d04f07"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0bd506cf564abd126a50635eb3d04f07">operator+=</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> seconds<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>)</td></tr>
 <tr class="memdesc:a0bd506cf564abd126a50635eb3d04f07"><td class="mdescLeft">&#160;</td><td class="mdescRight">加秒数  <br /></td></tr>
-<tr class="memitem:ad2aa75679a40213120e8a525d1e799db" id="r_ad2aa75679a40213120e8a525d1e799db"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad2aa75679a40213120e8a525d1e799db">operator-=</a> (const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) noexcept</td></tr>
+<tr class="memitem:ad2aa75679a40213120e8a525d1e799db" id="r_ad2aa75679a40213120e8a525d1e799db"><td class="memItemLeft">constexpr datetime &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad2aa75679a40213120e8a525d1e799db">operator-=</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> seconds<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) noexcept</td></tr>
 <tr class="memdesc:ad2aa75679a40213120e8a525d1e799db"><td class="mdescLeft">&#160;</td><td class="mdescRight">减秒数  <br /></td></tr>
-<tr class="memitem:a2c4626d2b63cfcc3f8d4023d4fcee930" id="r_a2c4626d2b63cfcc3f8d4023d4fcee930"><td class="memItemLeft">constexpr datetime&#160;</td><td class="memItemRight"><a class="el" href="#a2c4626d2b63cfcc3f8d4023d4fcee930">operator+</a> (const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) const noexcept</td></tr>
+<tr class="memitem:a2c4626d2b63cfcc3f8d4023d4fcee930" id="r_a2c4626d2b63cfcc3f8d4023d4fcee930"><td class="memItemLeft">constexpr datetime&#160;</td><td class="memItemRight"><a class="el" href="#a2c4626d2b63cfcc3f8d4023d4fcee930">operator+</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> seconds<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) const noexcept</td></tr>
 <tr class="memdesc:a2c4626d2b63cfcc3f8d4023d4fcee930"><td class="mdescLeft">&#160;</td><td class="mdescRight">加秒数  <br /></td></tr>
-<tr class="memitem:a869feb67e87f7fffd496ab040e2f3d1f" id="r_a869feb67e87f7fffd496ab040e2f3d1f"><td class="memItemLeft">constexpr datetime&#160;</td><td class="memItemRight"><a class="el" href="#a869feb67e87f7fffd496ab040e2f3d1f">operator-</a> (const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> <a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) const noexcept</td></tr>
+<tr class="memitem:a869feb67e87f7fffd496ab040e2f3d1f" id="r_a869feb67e87f7fffd496ab040e2f3d1f"><td class="memItemLeft">constexpr datetime&#160;</td><td class="memItemRight"><a class="el" href="#a869feb67e87f7fffd496ab040e2f3d1f">operator-</a> (const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> seconds<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>) const noexcept</td></tr>
 <tr class="memdesc:a869feb67e87f7fffd496ab040e2f3d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">减秒数  <br /></td></tr>
 <tr class="memitem:aa83257adaf0689a57248ea55dd3f53b6" id="r_aa83257adaf0689a57248ea55dd3f53b6"><td class="memItemLeft"><a id="aa83257adaf0689a57248ea55dd3f53b6" name="aa83257adaf0689a57248ea55dd3f53b6"></a>
 constexpr datetime &amp;&#160;</td><td class="memItemRight"><b>operator++</b> ()</td></tr>
@@ -213,32 +234,32 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <tr class="memdesc:a1d416c8ca2e8661eda83972d66e25411"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试解析 ISO 8601  <br /></td></tr>
 <tr class="memitem:a47db90fe53c0a03aa4a0bea865fc5728" id="r_a47db90fe53c0a03aa4a0bea865fc5728"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a47db90fe53c0a03aa4a0bea865fc5728">to_string</a> () const</td></tr>
 <tr class="memdesc:a47db90fe53c0a03aa4a0bea865fc5728"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为简单格式  <br /></td></tr>
-<tr class="memitem:a319248790928ae18075f65e9213c69e9" id="r_a319248790928ae18075f65e9213c69e9"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a319248790928ae18075f65e9213c69e9">to_hash</a> () const noexcept</td></tr>
+<tr class="memitem:a319248790928ae18075f65e9213c69e9" id="r_a319248790928ae18075f65e9213c69e9"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#a319248790928ae18075f65e9213c69e9">to_hash</a> () const noexcept</td></tr>
 <tr class="memdesc:a319248790928ae18075f65e9213c69e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算哈希值  <br /></td></tr>
 <tr class="memitem:a787493e6fc0ff3e71a9fe92f520db5fb" id="r_a787493e6fc0ff3e71a9fe92f520db5fb"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a787493e6fc0ff3e71a9fe92f520db5fb">swap</a> (datetime &amp;other) noexcept</td></tr>
 <tr class="memdesc:a787493e6fc0ff3e71a9fe92f520db5fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">交换两个日期时间  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1iobject"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1iobject')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1iobject.html">neforce::iobject&lt; datetime &gt;</a></td></tr>
-<tr class="memitem:ae8235cec74a7cfe8188d40827d5293d4 inherit pub_methods_structneforce_1_1iobject" id="r_ae8235cec74a7cfe8188d40827d5293d4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1iobject.html#ae8235cec74a7cfe8188d40827d5293d4">try_parse</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str) noexcept</td></tr>
-<tr class="memdesc:ae8235cec74a7cfe8188d40827d5293d4 inherit pub_methods_structneforce_1_1iobject"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试从字符串解析对象  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1istringify')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; datetime &gt;</a></td></tr>
-<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
-<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 inherit pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1icomparable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; datetime &gt;</a></td></tr>
-<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
-<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
-<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
-<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
-<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
-<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
-<tr class="memitem:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
-<tr class="memdesc:ab8de930acec5c0261656b787f576f08d inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
-<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
-<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
-<tr class="memitem:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
-<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 inherit pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1ihashable"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1ihashable')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1ihashable.html">neforce::ihashable&lt; datetime &gt;</a></td></tr>
-<tr class="memitem:a3bedfaa42740465ea8b6e58309c1f67e inherit pub_methods_structneforce_1_1ihashable" id="r_a3bedfaa42740465ea8b6e58309c1f67e"><td class="memItemLeft">constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ihashable.html#a3bedfaa42740465ea8b6e58309c1f67e">to_ihash</a> () const noexcept(noexcept(derived().to_hash()))</td></tr>
-<tr class="memdesc:a3bedfaa42740465ea8b6e58309c1f67e inherit pub_methods_structneforce_1_1ihashable"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取对象的哈希值  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1iobject"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1iobject.html">neforce::iobject&lt; datetime &gt;</a></td></tr>
+<tr class="memitem:ae8235cec74a7cfe8188d40827d5293d4 pub_methods_structneforce_1_1iobject" id="r_ae8235cec74a7cfe8188d40827d5293d4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1iobject.html#ae8235cec74a7cfe8188d40827d5293d4">try_parse</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str) noexcept</td></tr>
+<tr class="memdesc:ae8235cec74a7cfe8188d40827d5293d4 pub_methods_structneforce_1_1iobject"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试从字符串解析对象  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1istringify"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1istringify.html">neforce::istringify&lt; datetime &gt;</a></td></tr>
+<tr class="memitem:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify" id="r_abf57029b9f1cdf55ffaaf90c506a0dc3"><td class="memItemLeft">constexpr <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1istringify.html#abf57029b9f1cdf55ffaaf90c506a0dc3">to_string</a> () const</td></tr>
+<tr class="memdesc:abf57029b9f1cdf55ffaaf90c506a0dc3 pub_methods_structneforce_1_1istringify"><td class="mdescLeft">&#160;</td><td class="mdescRight">转换为字符串  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1icomparable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1icomparable.html">neforce::icomparable&lt; datetime &gt;</a></td></tr>
+<tr class="memitem:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable" id="r_ab9b06f7293eb15299f8c7d5341bfbc83"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab9b06f7293eb15299f8c7d5341bfbc83">operator==</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs)))</td></tr>
+<tr class="memdesc:ab9b06f7293eb15299f8c7d5341bfbc83 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">相等比较运算符  <br /></td></tr>
+<tr class="memitem:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable" id="r_aa385e40eb8ac8bdae736966ad0cf568f"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#aa385e40eb8ac8bdae736966ad0cf568f">operator!=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(derived().<a class="el" href="structneforce_1_1equal__to.html">equal_to</a>(rhs))))</td></tr>
+<tr class="memdesc:aa385e40eb8ac8bdae736966ad0cf568f pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">不等比较运算符  <br /></td></tr>
+<tr class="memitem:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable" id="r_a0641b58de65d6a0d5b87c2bcb47496a4"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a0641b58de65d6a0d5b87c2bcb47496a4">operator&lt;</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(derived().less_than(rhs)))</td></tr>
+<tr class="memdesc:a0641b58de65d6a0d5b87c2bcb47496a4 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于比较运算符  <br /></td></tr>
+<tr class="memitem:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable" id="r_ab8de930acec5c0261656b787f576f08d"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#ab8de930acec5c0261656b787f576f08d">operator&gt;</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(rhs.less_than(derived())))</td></tr>
+<tr class="memdesc:ab8de930acec5c0261656b787f576f08d pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于比较运算符  <br /></td></tr>
+<tr class="memitem:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable" id="r_a313fba4bce20aced1ff0e6173ad6aab2"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a313fba4bce20aced1ff0e6173ad6aab2">operator&lt;=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(rhs.less_than(derived()))))</td></tr>
+<tr class="memdesc:a313fba4bce20aced1ff0e6173ad6aab2 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">小于等于比较运算符  <br /></td></tr>
+<tr class="memitem:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable" id="r_a644c6002f703eb487427daadfec8fb16"><td class="memItemLeft">constexpr bool&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1icomparable.html#a644c6002f703eb487427daadfec8fb16">operator&gt;=</a> (const <a class="el" href="classneforce_1_1datetime.html">datetime</a> &amp;rhs) const noexcept(noexcept(!(derived().less_than(rhs))))</td></tr>
+<tr class="memdesc:a644c6002f703eb487427daadfec8fb16 pub_methods_structneforce_1_1icomparable"><td class="mdescLeft">&#160;</td><td class="mdescRight">大于等于比较运算符  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1ihashable"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1ihashable.html">neforce::ihashable&lt; datetime &gt;</a></td></tr>
+<tr class="memitem:a3bedfaa42740465ea8b6e58309c1f67e pub_methods_structneforce_1_1ihashable" id="r_a3bedfaa42740465ea8b6e58309c1f67e"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1ihashable.html#a3bedfaa42740465ea8b6e58309c1f67e">to_ihash</a> () const noexcept(noexcept(derived().to_hash()))</td></tr>
+<tr class="memdesc:a3bedfaa42740465ea8b6e58309c1f67e pub_methods_structneforce_1_1ihashable"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取对象的哈希值  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
@@ -256,9 +277,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <tr class="memdesc:a434fbd8432315ce87b797d644460fa9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 ISO 8601  <br /></td></tr>
 <tr class="memitem:a2cfee7769cbd30a851a1170e80ac1f8b" id="r_a2cfee7769cbd30a851a1170e80ac1f8b"><td class="memItemLeft">static constexpr datetime&#160;</td><td class="memItemRight"><a class="el" href="#a2cfee7769cbd30a851a1170e80ac1f8b">parse</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> view)</td></tr>
 <tr class="memdesc:a2cfee7769cbd30a851a1170e80ac1f8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析简单格式  <br /></td></tr>
-<tr class="inherit_header pub_static_methods_structneforce_1_1iobject"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_methods_structneforce_1_1iobject')"><span class="dynarrow"><span class="arrowhead closed"></span></span>静态 Public 成员函数 继承自 <a class="el" href="structneforce_1_1iobject.html">neforce::iobject&lt; datetime &gt;</a></td></tr>
-<tr class="memitem:a35ebf2f042b252b6df49e64a7bd3f31f inherit pub_static_methods_structneforce_1_1iobject" id="r_a35ebf2f042b252b6df49e64a7bd3f31f"><td class="memItemLeft">static constexpr <a class="el" href="classneforce_1_1datetime.html">datetime</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1iobject.html#a35ebf2f042b252b6df49e64a7bd3f31f">parse</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str)</td></tr>
-<tr class="memdesc:a35ebf2f042b252b6df49e64a7bd3f31f inherit pub_static_methods_structneforce_1_1iobject"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字符串解析对象  <br /></td></tr>
+<tr class="inherit_header pub_static_methods_structneforce_1_1iobject"><td colspan="2">静态 Public 成员函数 继承自 <a class="el" href="structneforce_1_1iobject.html">neforce::iobject&lt; datetime &gt;</a></td></tr>
+<tr class="memitem:a35ebf2f042b252b6df49e64a7bd3f31f pub_static_methods_structneforce_1_1iobject" id="r_a35ebf2f042b252b6df49e64a7bd3f31f"><td class="memItemLeft">static constexpr <a class="el" href="classneforce_1_1datetime.html">datetime</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1iobject.html#a35ebf2f042b252b6df49e64a7bd3f31f">parse</a> (const <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> str)</td></tr>
+<tr class="memdesc:a35ebf2f042b252b6df49e64a7bd3f31f pub_static_methods_structneforce_1_1iobject"><td class="mdescLeft">&#160;</td><td class="mdescRight">从字符串解析对象  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>日期时间类 </p>
@@ -379,7 +400,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -473,7 +494,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -711,7 +732,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -768,7 +789,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="datetime_8hpp_source.html#l00842">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00861">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00874">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00828">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00808">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00818">datetime()</a>, <a class="el" href="sqlite__result_8hpp_source.html#l00216">neforce::sqlite_result::get_date()</a>, <a class="el" href="datetime_8hpp_source.html#l00904">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l00894">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l01426">parse()</a>, <a class="el" href="datetime_8hpp_source.html#l01384">parse_ISO8601()</a>, <a class="el" href="datetime_8hpp_source.html#l01233">parse_RFC3339()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01295">to_RFC1123()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="datetime_8hpp_source.html#l00842">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00861">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00874">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00828">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00808">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00818">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00904">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l00894">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l01442">parse()</a>, <a class="el" href="datetime_8hpp_source.html#l01399">parse_ISO8601()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01308">to_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -800,7 +821,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l00977">977</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00781">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00796">datetime()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01324">parse_RFC1123()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00781">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00796">datetime()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01338">parse_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -832,7 +853,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l00995">995</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01501">neforce::timestamp::timestamp()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01516">neforce::timestamp::to_datetime()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01517">neforce::timestamp::timestamp()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01532">neforce::timestamp::to_datetime()</a>.</p>
 
 </div>
 </div>
@@ -875,7 +896,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01188">1188</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01203">to_UTC()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01203">to_UTC()</a> , 以及 <a class="el" href="asn1_8hpp_source.html#l00052">utc_time</a>.</p>
 
 </div>
 </div>
@@ -1061,8 +1082,6 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <p>获取当前本地时间 </p>
 <dl class="section return"><dt>返回</dt><dd>当前本地时间 </dd></dl>
 
-<p class="reference">被这些函数引用 <a class="el" href="http__session_8hpp_source.html#l00261">neforce::http::http_session::age()</a>, <a class="el" href="http__session_8hpp_source.html#l00267">neforce::http::http_session::idle_time()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01510">neforce::timestamp::now()</a>.</p>
-
 </div>
 </div>
 <a id="a3436b5fff23b36aba91e269c7f7e1246" name="a3436b5fff23b36aba91e269c7f7e1246"></a>
@@ -1075,7 +1094,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a> neforce::datetime::offset_seconds </td>
+          <td class="memname"><a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> neforce::datetime::offset_seconds </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1107,7 +1126,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="memname">datetime neforce::datetime::operator+ </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -1145,7 +1164,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="memname">datetime &amp; neforce::datetime::operator+= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1167,7 +1186,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01044">1044</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00959">seconds()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00959">seconds()</a> , 以及 <a class="el" href="classneforce_1_1time.html#ad3ec69f8dd910ea8a64c93785fc4c03a">neforce::time::time()</a>.</p>
 
 </div>
 </div>
@@ -1221,7 +1240,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="memname">datetime neforce::datetime::operator- </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -1259,7 +1278,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
         <tr>
           <td class="memname">datetime &amp; neforce::datetime::operator-= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="group___core_types.html#ga0b098d32ebd9cc922390914e765ca674">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a></td>          <td class="paramname"><span class="paramname"><em>seconds</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1281,7 +1300,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01074">1074</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00959">seconds()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00959">seconds()</a> , 以及 <a class="el" href="classneforce_1_1time.html#ad3ec69f8dd910ea8a64c93785fc4c03a">neforce::time::time()</a>.</p>
 
 </div>
 </div>
@@ -1475,7 +1494,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01426">1426</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01442">1442</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="datetime_8hpp_source.html#l00426">neforce::date::parse()</a>, <a class="el" href="datetime_8hpp_source.html#l00701">neforce::time::parse()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
 
@@ -1519,11 +1538,11 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01384">1384</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01399">1399</a> 行定义.</p>
 
 <p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="datetime_8hpp_source.html#l00426">neforce::date::parse()</a>, <a class="el" href="datetime_8hpp_source.html#l00701">neforce::time::parse()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01402">try_parse_ISO8601()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01417">try_parse_ISO8601()</a>.</p>
 
 </div>
 </div>
@@ -1565,11 +1584,11 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01324">1324</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01338">1338</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00977">day()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00429">neforce::basic_string_view&lt; CharT, Traits &gt;::head()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00381">neforce::basic_string_view&lt; CharT, Traits &gt;::remove_prefix()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00965">year()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00977">day()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00430">neforce::basic_string_view&lt; CharT, Traits &gt;::head()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00381">neforce::basic_string_view&lt; CharT, Traits &gt;::remove_prefix()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00965">year()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01360">try_parse_RFC1123()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01374">try_parse_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -1613,9 +1632,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01233">1233</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="datetime_8hpp_source.html#l00947">hours()</a>, <a class="el" href="datetime_8hpp_source.html#l00953">minutes()</a>, <a class="el" href="datetime_8hpp_source.html#l00426">neforce::date::parse()</a>, <a class="el" href="datetime_8hpp_source.html#l00701">neforce::time::parse()</a>, <a class="el" href="math_8hpp_source.html#l00306">neforce::sign()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00947">hours()</a>, <a class="el" href="datetime_8hpp_source.html#l00953">minutes()</a>, <a class="el" href="datetime_8hpp_source.html#l00426">neforce::date::parse()</a>, <a class="el" href="datetime_8hpp_source.html#l00701">neforce::time::parse()</a>, <a class="el" href="math_8hpp_source.html#l00256">neforce::sign()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l00306">neforce::basic_string_view&lt; CharT, Traits &gt;::size()</a> , 以及 <a class="el" href="basic__string__view_8hpp_source.html#l00418">neforce::basic_string_view&lt; CharT, Traits &gt;::substr()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01281">try_parse_RFC3339()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01293">try_parse_RFC3339()</a>.</p>
 
 </div>
 </div>
@@ -1682,9 +1701,11 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   </dd>
 </dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01447">1447</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01463">1463</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="group___swap_utility.html#ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01463">swap()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01463">swap()</a>, <a class="el" href="datetime_8hpp_source.html#l01417">try_parse_ISO8601()</a>, <a class="el" href="datetime_8hpp_source.html#l01374">try_parse_RFC1123()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01293">try_parse_RFC3339()</a>.</p>
 
 </div>
 </div>
@@ -1718,7 +1739,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00861">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00874">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00851">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00808">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00818">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00835">datetime()</a>, <a class="el" href="sqlite__result_8hpp_source.html#l00223">neforce::sqlite_result::get_time()</a>, <a class="el" href="datetime_8hpp_source.html#l01044">operator+=()</a>, <a class="el" href="datetime_8hpp_source.html#l01074">operator-=()</a>, <a class="el" href="datetime_8hpp_source.html#l00925">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l00915">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l01426">parse()</a>, <a class="el" href="datetime_8hpp_source.html#l01384">parse_ISO8601()</a>, <a class="el" href="datetime_8hpp_source.html#l01233">parse_RFC3339()</a>, <a class="el" href="datetime_8hpp_source.html#l00941">time()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01295">to_RFC1123()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00861">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00874">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00851">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00808">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00818">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00835">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00925">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l00915">operator=()</a>, <a class="el" href="datetime_8hpp_source.html#l01442">parse()</a>, <a class="el" href="datetime_8hpp_source.html#l01399">parse_ISO8601()</a>, <a class="el" href="datetime_8hpp_source.html#l00941">time()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01308">to_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -1732,7 +1753,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> neforce::datetime::to_hash </td>
+          <td class="memname">size_t neforce::datetime::to_hash </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1748,7 +1769,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <p>计算哈希值 </p>
 <dl class="section return"><dt>返回</dt><dd>哈希值 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01439">1439</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01455">1455</a> 行定义.</p>
 
 </div>
 </div>
@@ -1778,7 +1799,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <p>转换为 ISO 8601 </p>
 <dl class="section return"><dt>返回</dt><dd>格式为 YYYY-MM-DDTHH:MM:SS </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01374">1374</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01389">1389</a> 行定义.</p>
 
 </div>
 </div>
@@ -1810,7 +1831,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01167">1167</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l00805">neforce::format()</a>, <a class="el" href="datetime_8hpp_source.html#l00947">hours()</a>, <a class="el" href="datetime_8hpp_source.html#l00953">minutes()</a> , 以及 <a class="el" href="math_8hpp_source.html#l00306">neforce::sign()</a>.</p>
+<p class="reference">引用了 <a class="el" href="format_8hpp_source.html#l01256">neforce::format()</a>, <a class="el" href="datetime_8hpp_source.html#l00947">hours()</a>, <a class="el" href="datetime_8hpp_source.html#l00953">minutes()</a> , 以及 <a class="el" href="math_8hpp_source.html#l00256">neforce::sign()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01219">to_RFC3339()</a>.</p>
 
@@ -1842,9 +1863,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <p>转换为 RFC 1123 </p>
 <dl class="section return"><dt>返回</dt><dd>格式为 "Wed, 21 Dec 2022 10:00:00 GMT" </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01295">1295</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01308">1308</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="format_8hpp_source.html#l00805">neforce::format()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l00935">date()</a>, <a class="el" href="format_8hpp_source.html#l01256">neforce::format()</a>, <a class="el" href="datetime_8hpp_source.html#l00941">time()</a>, <a class="el" href="datetime_8hpp_source.html#l01203">to_UTC()</a> , 以及 <a class="el" href="asn1_8hpp_source.html#l00052">utc_time</a>.</p>
 
 </div>
 </div>
@@ -1907,7 +1928,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <p>转换为简单格式 </p>
 <dl class="section return"><dt>返回</dt><dd>格式为 YYYY-MM-DD HH:MM:SS </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01416">1416</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01432">1432</a> 行定义.</p>
 
 </div>
 </div>
@@ -1939,7 +1960,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01203">1203</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01188">from_UTC()</a>, <a class="el" href="datetime_8hpp_source.html#l01153">operator-()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01501">neforce::timestamp::timestamp()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l01188">from_UTC()</a>, <a class="el" href="datetime_8hpp_source.html#l01153">operator-()</a>, <a class="el" href="datetime_8hpp_source.html#l01517">neforce::timestamp::timestamp()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01308">to_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -1975,11 +1996,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否解析成功 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01402">1402</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01417">1417</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01384">parse_ISO8601()</a> , 以及 <a class="el" href="group___swap_utility.html#ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="toml__value_8hpp_source.html#l00505">neforce::toml_datetime::toml_datetime()</a> , 以及 <a class="el" href="yaml__value_8hpp_source.html#l00537">neforce::yaml_timestamp::yaml_timestamp()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01399">parse_ISO8601()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01463">swap()</a>.</p>
 
 </div>
 </div>
@@ -2015,9 +2034,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否解析成功 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01360">1360</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01374">1374</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01324">parse_RFC1123()</a> , 以及 <a class="el" href="group___swap_utility.html#ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01338">parse_RFC1123()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01463">swap()</a>.</p>
 
 </div>
 </div>
@@ -2053,11 +2072,9 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否解析成功 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01281">1281</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l01293">1293</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01233">parse_RFC3339()</a> , 以及 <a class="el" href="group___swap_utility.html#ga71b9da583fb3cb5d5f79ff8cfc663540">neforce::swap()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="toml__value_8hpp_source.html#l00505">neforce::toml_datetime::toml_datetime()</a> , 以及 <a class="el" href="yaml__value_8hpp_source.html#l00537">neforce::yaml_timestamp::yaml_timestamp()</a>.</p>
+<p class="reference">引用了 <a class="el" href="datetime_8hpp_source.html#l01233">parse_RFC3339()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01463">swap()</a>.</p>
 
 </div>
 </div>
@@ -2089,7 +2106,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 
 <p class="definition">在文件 <a class="el" href="datetime_8hpp_source.html">datetime.hpp</a> 第 <a class="el" href="datetime_8hpp_source.html#l00965">965</a> 行定义.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00781">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00796">datetime()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01324">parse_RFC1123()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="datetime_8hpp_source.html#l00781">datetime()</a>, <a class="el" href="datetime_8hpp_source.html#l00796">datetime()</a> , 以及 <a class="el" href="datetime_8hpp_source.html#l01338">parse_RFC1123()</a>.</p>
 
 </div>
 </div>
@@ -2110,7 +2127,7 @@ constexpr datetime&#160;</td><td class="memItemRight"><b>operator--</b> (int)</t
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1datetime.html">datetime</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

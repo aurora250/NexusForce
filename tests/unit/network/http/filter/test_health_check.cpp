@@ -143,7 +143,7 @@ TEST(HealthCheckStandards, DependencyTimeoutReturns503) {
     filter.add_check(
             "slow",
             []() {
-                this_thread::sleep_for(milliseconds(120));
+                this_thread::sleep_for(milliseconds(800));
                 return true;
             },
             milliseconds{10});
@@ -154,10 +154,11 @@ TEST(HealthCheckStandards, DependencyTimeoutReturns503) {
     EXPECT_FALSE(filter.pre_filter(request, response));
     const auto elapsed = steady_clock::now() - start;
 
-    EXPECT_LT(elapsed, milliseconds(100));
+    // Keep headroom for OS scheduling under heavy parallel test load while still proving we did not wait for the slow callback.
+    EXPECT_LT(elapsed, milliseconds(400));
     EXPECT_EQ(static_cast<uint16_t>(response.status), 503u);
     EXPECT_TRUE(response.body.contains("\"slow\":\"fail\""));
-    this_thread::sleep_for(milliseconds(150));
+    this_thread::sleep_for(milliseconds(50));
 }
 
 TEST(HealthCheckExtra, RemoveCheckRestoresHealthyStatus) {

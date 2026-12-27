@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::http_client_response结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1http_1_1http__client__response.html','','structneforce_1_1http_1_1http__client__response-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1http_1_1http__client__response.html','','structneforce_1_1http_1_1http__client__response-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -106,6 +127,8 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a705cf8fdbcbe2f09d291d444d1bb8858"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取所有同名响应头值  <br /></td></tr>
 <tr class="memitem:ae933862243bf83d294174e8bb81c42e7" id="r_ae933862243bf83d294174e8bb81c42e7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae933862243bf83d294174e8bb81c42e7">has_header</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key) const</td></tr>
 <tr class="memdesc:ae933862243bf83d294174e8bb81c42e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查响应头是否存在  <br /></td></tr>
+<tr class="memitem:a89af36f4df3cee40835777109805c633" id="r_a89af36f4df3cee40835777109805c633"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a89af36f4df3cee40835777109805c633">set_header</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;key, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> value)</td></tr>
+<tr class="memdesc:a89af36f4df3cee40835777109805c633"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置响应头  <br /></td></tr>
 <tr class="memitem:a1f1835a9600ea74a1a26d47efc465b2c" id="r_a1f1835a9600ea74a1a26d47efc465b2c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1f1835a9600ea74a1a26d47efc465b2c">is_success</a> () const noexcept</td></tr>
 <tr class="memdesc:a1f1835a9600ea74a1a26d47efc465b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否为成功响应（2xx）  <br /></td></tr>
 <tr class="memitem:a42877272e6072f13f3d162b5050d3895" id="r_a42877272e6072f13f3d162b5050d3895"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a42877272e6072f13f3d162b5050d3895">is_redirect</a> () const noexcept</td></tr>
@@ -120,56 +143,73 @@ Public 成员函数</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a165c615047c0b211b4baf9971cc7286f" id="r_a165c615047c0b211b4baf9971cc7286f"><td class="memItemLeft"><a id="a165c615047c0b211b4baf9971cc7286f" name="a165c615047c0b211b4baf9971cc7286f"></a>
-<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><b>http_version_major</b> = 1</td></tr>
+<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><b>http_version_major</b></td></tr>
 <tr class="memdesc:a165c615047c0b211b4baf9971cc7286f"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP主版本号 <br /></td></tr>
 <tr class="memitem:a10cb7c4de1d21d90f0129fc89769906c" id="r_a10cb7c4de1d21d90f0129fc89769906c"><td class="memItemLeft"><a id="a10cb7c4de1d21d90f0129fc89769906c" name="a10cb7c4de1d21d90f0129fc89769906c"></a>
-<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><b>http_version_minor</b> = 1</td></tr>
+<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><b>http_version_minor</b></td></tr>
 <tr class="memdesc:a10cb7c4de1d21d90f0129fc89769906c"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP次版本号 <br /></td></tr>
 <tr class="memitem:a1248b0ff1a41526ae4ba845fdeb5f602" id="r_a1248b0ff1a41526ae4ba845fdeb5f602"><td class="memItemLeft"><a id="a1248b0ff1a41526ae4ba845fdeb5f602" name="a1248b0ff1a41526ae4ba845fdeb5f602"></a>
-bool&#160;</td><td class="memItemRight"><b>chunked</b> = false</td></tr>
+bool&#160;</td><td class="memItemRight"><b>chunked</b></td></tr>
 <tr class="memdesc:a1248b0ff1a41526ae4ba845fdeb5f602"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否使用分块传输编码 <br /></td></tr>
+<tr class="memitem:ad82ad26a4be8ad1aae5d0d426dc49e8f" id="r_ad82ad26a4be8ad1aae5d0d426dc49e8f"><td class="memItemLeft"><a id="ad82ad26a4be8ad1aae5d0d426dc49e8f" name="ad82ad26a4be8ad1aae5d0d426dc49e8f"></a>
+bool&#160;</td><td class="memItemRight"><b>has_content_length</b></td></tr>
+<tr class="memdesc:ad82ad26a4be8ad1aae5d0d426dc49e8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否收到 Content-Length <br /></td></tr>
+<tr class="memitem:a0f6db0ebe1bfe7f9e3f2b39861c8cd27" id="r_a0f6db0ebe1bfe7f9e3f2b39861c8cd27"><td class="memItemLeft"><a id="a0f6db0ebe1bfe7f9e3f2b39861c8cd27" name="a0f6db0ebe1bfe7f9e3f2b39861c8cd27"></a>
+bool&#160;</td><td class="memItemRight"><b>has_transfer_encoding</b></td></tr>
+<tr class="memdesc:a0f6db0ebe1bfe7f9e3f2b39861c8cd27"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否收到 Transfer-Encoding <br /></td></tr>
 <tr class="memitem:a3ddd1edc14e3982b9b7c12e950ce8ed9" id="r_a3ddd1edc14e3982b9b7c12e950ce8ed9"><td class="memItemLeft"><a id="a3ddd1edc14e3982b9b7c12e950ce8ed9" name="a3ddd1edc14e3982b9b7c12e950ce8ed9"></a>
-<a class="el" href="group___core_types.html#ga5405672bf9962081e6fcd1448d4bce4a">uint64_t</a>&#160;</td><td class="memItemRight"><b>content_length</b> = 0</td></tr>
+<a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><b>content_length</b></td></tr>
 <tr class="memdesc:a3ddd1edc14e3982b9b7c12e950ce8ed9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Content-Length值 <br /></td></tr>
 <tr class="memitem:abc8f9e44e867d98087596f36d9f1d907" id="r_abc8f9e44e867d98087596f36d9f1d907"><td class="memItemLeft"><a id="abc8f9e44e867d98087596f36d9f1d907" name="abc8f9e44e867d98087596f36d9f1d907"></a>
 <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>effective_url</b></td></tr>
 <tr class="memdesc:abc8f9e44e867d98087596f36d9f1d907"><td class="mdescLeft">&#160;</td><td class="mdescRight">最终请求的URL <br /></td></tr>
 <tr class="memitem:a5d1b88d809351083ba301ccbdb907432" id="r_a5d1b88d809351083ba301ccbdb907432"><td class="memItemLeft"><a id="a5d1b88d809351083ba301ccbdb907432" name="a5d1b88d809351083ba301ccbdb907432"></a>
-int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
+int&#160;</td><td class="memItemRight"><b>redirect_count</b></td></tr>
 <tr class="memdesc:a5d1b88d809351083ba301ccbdb907432"><td class="mdescLeft">&#160;</td><td class="mdescRight">重定向次数 <br /></td></tr>
 <tr class="memitem:a6d1da12e292a3d7040e1f3be4712d206" id="r_a6d1da12e292a3d7040e1f3be4712d206"><td class="memItemLeft"><a id="a6d1da12e292a3d7040e1f3be4712d206" name="a6d1da12e292a3d7040e1f3be4712d206"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>total_time</b> {0}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>total_time</b></td></tr>
 <tr class="memdesc:a6d1da12e292a3d7040e1f3be4712d206"><td class="mdescLeft">&#160;</td><td class="mdescRight">总耗时 <br /></td></tr>
 <tr class="memitem:ac9faf539b3438d7db747633ae4a40ea4" id="r_ac9faf539b3438d7db747633ae4a40ea4"><td class="memItemLeft"><a id="ac9faf539b3438d7db747633ae4a40ea4" name="ac9faf539b3438d7db747633ae4a40ea4"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_time</b> {0}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>connect_time</b></td></tr>
 <tr class="memdesc:ac9faf539b3438d7db747633ae4a40ea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接建立耗时 <br /></td></tr>
 <tr class="memitem:a624039d5b83516fd488bd77c0f4380fc" id="r_a624039d5b83516fd488bd77c0f4380fc"><td class="memItemLeft"><a id="a624039d5b83516fd488bd77c0f4380fc" name="a624039d5b83516fd488bd77c0f4380fc"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_time</b> {0}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>send_time</b></td></tr>
 <tr class="memdesc:a624039d5b83516fd488bd77c0f4380fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送请求耗时 <br /></td></tr>
 <tr class="memitem:a2719fe40c8f9f3cc3741005ecba55c75" id="r_a2719fe40c8f9f3cc3741005ecba55c75"><td class="memItemLeft"><a id="a2719fe40c8f9f3cc3741005ecba55c75" name="a2719fe40c8f9f3cc3741005ecba55c75"></a>
-<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>receive_time</b> {0}</td></tr>
+<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>&#160;</td><td class="memItemRight"><b>receive_time</b></td></tr>
 <tr class="memdesc:a2719fe40c8f9f3cc3741005ecba55c75"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收响应耗时 <br /></td></tr>
 <tr class="memitem:a32984cf38b42e23f6cc5b406c0b73173" id="r_a32984cf38b42e23f6cc5b406c0b73173"><td class="memItemLeft"><a id="a32984cf38b42e23f6cc5b406c0b73173" name="a32984cf38b42e23f6cc5b406c0b73173"></a>
-<a class="el" href="http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56e">http_status</a>&#160;</td><td class="memItemRight"><b>status</b> = <a class="el" href="http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56eaa83896e2df473a400c23e956ffc554f6">http_status::S2_OK</a></td></tr>
+<a class="el" href="http__constants_8hpp.html#a29061e70490dc2afa6bbf6304e14d56e">http_status</a>&#160;</td><td class="memItemRight"><b>status</b></td></tr>
 <tr class="memdesc:a32984cf38b42e23f6cc5b406c0b73173"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP状态码 <br /></td></tr>
 <tr class="memitem:a2d1ef5e3dc0ee4262a098382e5f96239" id="r_a2d1ef5e3dc0ee4262a098382e5f96239"><td class="memItemLeft"><a id="a2d1ef5e3dc0ee4262a098382e5f96239" name="a2d1ef5e3dc0ee4262a098382e5f96239"></a>
 <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>status_message</b></td></tr>
 <tr class="memdesc:a2d1ef5e3dc0ee4262a098382e5f96239"><td class="mdescLeft">&#160;</td><td class="mdescRight">状态消息 <br /></td></tr>
-<tr class="memitem:af98d81b7b3a3cc9331e5b483df6ec522" id="r_af98d81b7b3a3cc9331e5b483df6ec522"><td class="memItemLeft"><a id="af98d81b7b3a3cc9331e5b483df6ec522" name="af98d81b7b3a3cc9331e5b483df6ec522"></a>
-<a class="el" href="classneforce_1_1unordered__map.html">unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>headers</b></td></tr>
-<tr class="memdesc:af98d81b7b3a3cc9331e5b483df6ec522"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应头 <br /></td></tr>
+<tr class="memitem:af7192f0e2bf729b48a747b24673a6329" id="r_af7192f0e2bf729b48a747b24673a6329"><td class="memItemLeft"><a id="af7192f0e2bf729b48a747b24673a6329" name="af7192f0e2bf729b48a747b24673a6329"></a>
+<a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>headers</b></td></tr>
+<tr class="memdesc:af7192f0e2bf729b48a747b24673a6329"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应头 <br /></td></tr>
+<tr class="memitem:a0e7d8a5bfbefb76daaf955ba54b58890" id="r_a0e7d8a5bfbefb76daaf955ba54b58890"><td class="memItemLeft"><a id="a0e7d8a5bfbefb76daaf955ba54b58890" name="a0e7d8a5bfbefb76daaf955ba54b58890"></a>
+<a class="el" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &gt; &gt;&#160;</td><td class="memItemRight"><b>trailers</b></td></tr>
+<tr class="memdesc:a0e7d8a5bfbefb76daaf955ba54b58890"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应尾部字段 <br /></td></tr>
 <tr class="memitem:a6f42015961ec463dfb3c9e01a05d84b3" id="r_a6f42015961ec463dfb3c9e01a05d84b3"><td class="memItemLeft"><a id="a6f42015961ec463dfb3c9e01a05d84b3" name="a6f42015961ec463dfb3c9e01a05d84b3"></a>
 <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>body</b></td></tr>
 <tr class="memdesc:a6f42015961ec463dfb3c9e01a05d84b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">响应正文 <br /></td></tr>
 <tr class="memitem:ab1485067497ed074fc55d4bd20de3706" id="r_ab1485067497ed074fc55d4bd20de3706"><td class="memItemLeft"><a id="ab1485067497ed074fc55d4bd20de3706" name="ab1485067497ed074fc55d4bd20de3706"></a>
 <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1http__cookie.html">http_cookie</a> &gt;&#160;</td><td class="memItemRight"><b>cookies</b></td></tr>
 <tr class="memdesc:ab1485067497ed074fc55d4bd20de3706"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析后的Cookie <br /></td></tr>
+<tr class="memitem:a09916ad8cc9eaa341a394ab15d440c69" id="r_a09916ad8cc9eaa341a394ab15d440c69"><td class="memItemLeft"><a id="a09916ad8cc9eaa341a394ab15d440c69" name="a09916ad8cc9eaa341a394ab15d440c69"></a>
+<a class="el" href="group___h_t_t_p.html#ga42efc0a69821d90b593633f04f6aa24a">http_stream_completion</a>&#160;</td><td class="memItemRight"><b>stream_completion</b></td></tr>
+<tr class="memdesc:a09916ad8cc9eaa341a394ab15d440c69"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式交换结果 <br /></td></tr>
+<tr class="memitem:ab14a0b92310abbed26330e5846b1a2a4" id="r_ab14a0b92310abbed26330e5846b1a2a4"><td class="memItemLeft"><a id="ab14a0b92310abbed26330e5846b1a2a4" name="ab14a0b92310abbed26330e5846b1a2a4"></a>
+<a class="el" href="group___h_t_t_p.html#gaa29308531155abd7160bb1cb22031d97">http_client_error</a>&#160;</td><td class="memItemRight"><b>error</b></td></tr>
+<tr class="memdesc:ab14a0b92310abbed26330e5846b1a2a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">结构化错误分类 <br /></td></tr>
+<tr class="memitem:a78b000d80352327d7125dea5b00be3f3" id="r_a78b000d80352327d7125dea5b00be3f3"><td class="memItemLeft"><a id="a78b000d80352327d7125dea5b00be3f3" name="a78b000d80352327d7125dea5b00be3f3"></a>
+<a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><b>error_message</b></td></tr>
+<tr class="memdesc:a78b000d80352327d7125dea5b00be3f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">结构化错误说明（与 status_message 并存） <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP客户端响应结构 </p>
-<p>表示一个HTTP响应，包含状态码、头部、正文以及性能统计信息。 </p>
 
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00039">39</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00061">61</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
 <a id="a34f6f37277b885de708458edf4f2a543" name="a34f6f37277b885de708458edf4f2a543"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a34f6f37277b885de708458edf4f2a543">&#9670;&#160;</a></span>content_type()</h2>
@@ -189,17 +229,13 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>获取Content-Type </p>
 <dl class="section return"><dt>返回</dt><dd>Content-Type值 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00128">128</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00062">header()</a>.</p>
 
 </div>
 </div>
@@ -221,7 +257,7 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -234,10 +270,6 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>存在返回true </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00086">86</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00053">headers</a>.</p>
 
 </div>
 </div>
@@ -259,7 +291,7 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -272,12 +304,6 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>头值，不存在返回空字符串 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00062">62</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00053">headers</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="http__client__message_8hpp_source.html#l00128">content_type()</a>.</p>
 
 </div>
 </div>
@@ -299,7 +325,7 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -312,10 +338,6 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>头值列表，不存在返回空列表 </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00075">75</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00362">neforce::empty()</a> , 以及 <a class="el" href="http__client__message_8hpp_source.html#l00053">headers</a>.</p>
 
 </div>
 </div>
@@ -345,9 +367,9 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
 <p>检查是否为客户端错误响应（4xx） </p>
 <dl class="section return"><dt>返回</dt><dd>客户端错误返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00110">110</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00137">137</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00051">status</a>.</p>
+<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00075">status</a>.</p>
 
 </div>
 </div>
@@ -377,9 +399,9 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
 <p>检查是否为重定向响应（3xx） </p>
 <dl class="section return"><dt>返回</dt><dd>重定向返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00101">101</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00128">128</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00051">status</a>.</p>
+<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00075">status</a>.</p>
 
 </div>
 </div>
@@ -409,9 +431,9 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
 <p>检查是否为服务器错误响应（5xx） </p>
 <dl class="section return"><dt>返回</dt><dd>服务器错误返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00119">119</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00146">146</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00051">status</a>.</p>
+<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00075">status</a>.</p>
 
 </div>
 </div>
@@ -441,9 +463,39 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
 <p>检查是否为成功响应（2xx） </p>
 <dl class="section return"><dt>返回</dt><dd>成功返回true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00092">92</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="http__client__message_8hpp_source.html">http_client_message.hpp</a> 第 <a class="el" href="http__client__message_8hpp_source.html#l00117">117</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00051">status</a>.</p>
+<p class="reference">引用了 <a class="el" href="http__client__message_8hpp_source.html#l00037">complete</a>, <a class="el" href="http__client__message_8hpp_source.html#l00036">not_streaming</a>, <a class="el" href="http__client__message_8hpp_source.html#l00075">status</a> , 以及 <a class="el" href="http__client__message_8hpp_source.html#l00081">stream_completion</a>.</p>
+
+</div>
+</div>
+<a id="a89af36f4df3cee40835777109805c633" name="a89af36f4df3cee40835777109805c633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89af36f4df3cee40835777109805c633">&#9670;&#160;</a></span>set_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::http_client_response::set_header </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置响应头 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>头名称 </td></tr>
+    <tr><td class="paramname">value</td><td>头值 </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -464,7 +516,7 @@ int&#160;</td><td class="memItemRight"><b>redirect_count</b> = 0</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="structneforce_1_1http_1_1http__client__response.html">http_client_response</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

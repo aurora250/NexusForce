@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::websocket_deflate类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1websocket__deflate.html','','classneforce_1_1http_1_1websocket__deflate-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1websocket__deflate.html','','classneforce_1_1http_1_1websocket__deflate-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1websocket__deflate.html','','c
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::http::websocket_deflate类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::http::websocket_deflate类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___web_socket.html">WebSocket</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -98,26 +119,77 @@ $(function(){initNavTree('classneforce_1_1http_1_1websocket__deflate.html','','c
 
 <p><code>#include &lt;<a class="el" href="websocket__deflate_8hpp_source.html">websocket_deflate.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:config" id="r_config"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1websocket__deflate_1_1config.html">config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">permessage-deflate 扩展配置  <a href="structneforce_1_1http_1_1websocket__deflate_1_1config.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a680da98a5c724c845ed5d883b2e55400" id="r_a680da98a5c724c845ed5d883b2e55400"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a680da98a5c724c845ed5d883b2e55400">result</a> : uint8_t { <a class="el" href="#a680da98a5c724c845ed5d883b2e55400a444bcb3a3fcf8389296c49467f27e1d6">ok</a>
+, <a class="el" href="#a680da98a5c724c845ed5d883b2e55400a1080ed39e08a161dc545804658700e33">invalid_input</a>
+, <a class="el" href="#a680da98a5c724c845ed5d883b2e55400aa381909ce161b5e05eae99e682c733d2">output_too_large</a>
+ }</td></tr>
+<tr class="memdesc:a680da98a5c724c845ed5d883b2e55400"><td class="mdescLeft">&#160;</td><td class="mdescRight">permessage-deflate 处理结果  <a href="#a680da98a5c724c845ed5d883b2e55400">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a7da2fbbd36cd8ccdddcf9dafb82433d6" id="r_a7da2fbbd36cd8ccdddcf9dafb82433d6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate</a> (bool compress, int window_bits, bool no_context_takeover)</td></tr>
 <tr class="memdesc:a7da2fbbd36cd8ccdddcf9dafb82433d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造压缩/解压器  <br /></td></tr>
-<tr class="memitem:a3ea5ebd952aa4e8f957c5b4425077b06" id="r_a3ea5ebd952aa4e8f957c5b4425077b06"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3ea5ebd952aa4e8f957c5b4425077b06">process</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="el" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>, bool <a class="el" href="structneforce_1_1is__final.html">is_final</a>)</td></tr>
-<tr class="memdesc:a3ea5ebd952aa4e8f957c5b4425077b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理消息（压缩或解压）  <br /></td></tr>
+<tr class="memitem:a3ea5ebd952aa4e8f957c5b4425077b06" id="r_a3ea5ebd952aa4e8f957c5b4425077b06"><td class="memItemLeft"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3ea5ebd952aa4e8f957c5b4425077b06">process</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, bool is_final)</td></tr>
+<tr class="memdesc:a3ea5ebd952aa4e8f957c5b4425077b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理消息  <br /></td></tr>
+<tr class="memitem:a4eff4ba8026ff60e44553bb7c4018758" id="r_a4eff4ba8026ff60e44553bb7c4018758"><td class="memItemLeft"><a class="el" href="#a680da98a5c724c845ed5d883b2e55400">result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4eff4ba8026ff60e44553bb7c4018758">process</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, bool is_final, <a class="el" href="classneforce_1_1byte__size.html">byte_size</a> max_output_size, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;out)</td></tr>
+<tr class="memdesc:a4eff4ba8026ff60e44553bb7c4018758"><td class="mdescLeft">&#160;</td><td class="mdescRight">带输出上限的处理入口  <br /></td></tr>
 <tr class="memitem:a82cfdbd83c9ce2fb89d61afe11a1dd32" id="r_a82cfdbd83c9ce2fb89d61afe11a1dd32"><td class="memItemLeft"><a id="a82cfdbd83c9ce2fb89d61afe11a1dd32" name="a82cfdbd83c9ce2fb89d61afe11a1dd32"></a>
 void&#160;</td><td class="memItemRight"><b>reset_context</b> ()</td></tr>
-<tr class="memdesc:a82cfdbd83c9ce2fb89d61afe11a1dd32"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置上下文（新消息开始时调用） <br /></td></tr>
+<tr class="memdesc:a82cfdbd83c9ce2fb89d61afe11a1dd32"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置上下文 <br /></td></tr>
+<tr class="memitem:a0f9921a326ed9baff7ca4b17ded6a9b6" id="r_a0f9921a326ed9baff7ca4b17ded6a9b6"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0f9921a326ed9baff7ca4b17ded6a9b6">window_bits</a> () const noexcept</td></tr>
+<tr class="memdesc:a0f9921a326ed9baff7ca4b17ded6a9b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取协商的窗口比特位  <br /></td></tr>
+<tr class="memitem:a8f236b108e3727bfd43ef58073a7a962" id="r_a8f236b108e3727bfd43ef58073a7a962"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8f236b108e3727bfd43ef58073a7a962">is_compress</a> () const noexcept</td></tr>
+<tr class="memdesc:a8f236b108e3727bfd43ef58073a7a962"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否为压缩方向  <br /></td></tr>
+<tr class="memitem:a47d24034189fea26164c7c92525b52b3" id="r_a47d24034189fea26164c7c92525b52b3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a47d24034189fea26164c7c92525b52b3">no_context_takeover</a> () const noexcept</td></tr>
+<tr class="memdesc:a47d24034189fea26164c7c92525b52b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否禁用上下文接管  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>per-message deflate 压缩/解压器 </p>
-<p>每个 WebSocket 会话持有两个实例：</p><ul>
-<li>一个用于发送方向（压缩）</li>
-<li>一个用于接收方向（解压）</li>
-</ul>
-<p>支持上下文接管优化（跨消息复用 zlib 流状态）。 </p>
 
-<p class="definition">在文件 <a class="el" href="websocket__deflate_8hpp_source.html">websocket_deflate.hpp</a> 第 <a class="el" href="websocket__deflate_8hpp_source.html#l00072">72</a> 行定义.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<p class="definition">在文件 <a class="el" href="websocket__deflate_8hpp_source.html">websocket_deflate.hpp</a> 第 <a class="el" href="websocket__deflate_8hpp_source.html#l00032">32</a> 行定义.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a680da98a5c724c845ed5d883b2e55400" name="a680da98a5c724c845ed5d883b2e55400"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a680da98a5c724c845ed5d883b2e55400">&#9670;&#160;</a></span>result</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a680da98a5c724c845ed5d883b2e55400">neforce::http::websocket_deflate::result</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>permessage-deflate 处理结果 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a680da98a5c724c845ed5d883b2e55400a444bcb3a3fcf8389296c49467f27e1d6" name="a680da98a5c724c845ed5d883b2e55400a444bcb3a3fcf8389296c49467f27e1d6"></a>ok&#160;</td><td class="fielddoc"><p>处理成功 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a680da98a5c724c845ed5d883b2e55400a1080ed39e08a161dc545804658700e33" name="a680da98a5c724c845ed5d883b2e55400a1080ed39e08a161dc545804658700e33"></a>invalid_input&#160;</td><td class="fielddoc"><p>压缩数据非法或 zlib 流错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a680da98a5c724c845ed5d883b2e55400aa381909ce161b5e05eae99e682c733d2" name="a680da98a5c724c845ed5d883b2e55400aa381909ce161b5e05eae99e682c733d2"></a>output_too_large&#160;</td><td class="fielddoc"><p>解压输出超过调用方给定的上限 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="websocket__deflate_8hpp_source.html">websocket_deflate.hpp</a> 第 <a class="el" href="websocket__deflate_8hpp_source.html#l00038">38</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a7da2fbbd36cd8ccdddcf9dafb82433d6" name="a7da2fbbd36cd8ccdddcf9dafb82433d6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">&#9670;&#160;</a></span>websocket_deflate()</h2>
 
@@ -145,22 +217,86 @@ void&#160;</td><td class="memItemRight"><b>reset_context</b> ()</td></tr>
 <p>构造压缩/解压器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">compress</td><td>true=压缩模式, false=解压模式 </td></tr>
-    <tr><td class="paramname">window_bits</td><td>窗口比特位 (8-15) </td></tr>
+    <tr><td class="paramname">compress</td><td>压缩/解压模式 </td></tr>
+    <tr><td class="paramname">window_bits</td><td>窗口比特位 (8-15)，越界值会被夹取到该区间 </td></tr>
     <tr><td class="paramname">no_context_takeover</td><td>每消息结束后是否重置上下文 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#a47d24034189fea26164c7c92525b52b3">no_context_takeover()</a>, <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a> , 以及 <a class="el" href="#a0f9921a326ed9baff7ca4b17ded6a9b6">window_bits()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context()</a> , 以及 <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a8f236b108e3727bfd43ef58073a7a962" name="a8f236b108e3727bfd43ef58073a7a962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f236b108e3727bfd43ef58073a7a962">&#9670;&#160;</a></span>is_compress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_deflate::is_compress </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否为压缩方向 </p>
+<dl class="section return"><dt>返回</dt><dd>压缩方向返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a8f236b108e3727bfd43ef58073a7a962">is_compress()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8f236b108e3727bfd43ef58073a7a962">is_compress()</a>.</p>
+
+</div>
+</div>
+<a id="a47d24034189fea26164c7c92525b52b3" name="a47d24034189fea26164c7c92525b52b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d24034189fea26164c7c92525b52b3">&#9670;&#160;</a></span>no_context_takeover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_deflate::no_context_takeover </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否禁用上下文接管 </p>
+<dl class="section return"><dt>返回</dt><dd>每条消息后重置上下文返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a47d24034189fea26164c7c92525b52b3">no_context_takeover()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a47d24034189fea26164c7c92525b52b3">no_context_takeover()</a> , 以及 <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a>.</p>
+
+</div>
+</div>
 <a id="a3ea5ebd952aa4e8f957c5b4425077b06" name="a3ea5ebd952aa4e8f957c5b4425077b06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ea5ebd952aa4e8f957c5b4425077b06">&#9670;&#160;</a></span>process()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea5ebd952aa4e8f957c5b4425077b06">&#9670;&#160;</a></span>process() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -178,19 +314,98 @@ void&#160;</td><td class="memItemRight"><b>reset_context</b> ()</td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>处理消息（压缩或解压） </p>
+<p>处理消息 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>输入数据 </td></tr>
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1is__final.html" title="判断类型是否被final限定">is_final</a></td><td>是否最终片段 </td></tr>
+    <tr><td class="paramname">is_final</td><td>是否最终片段 </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>处理后的数据 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1zlib__exception.html" title="ZLib操作异常类">zlib_exception</a></td><td>当压缩/解压失败或输出超过上限时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#a3ea5ebd952aa4e8f957c5b4425077b06">process()</a>.</p>
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#a3ea5ebd952aa4e8f957c5b4425077b06">process()</a> , 以及 <a class="el" href="#a82cfdbd83c9ce2fb89d61afe11a1dd32">reset_context()</a>.</p>
+</div>
+</div>
+<a id="a4eff4ba8026ff60e44553bb7c4018758" name="a4eff4ba8026ff60e44553bb7c4018758"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eff4ba8026ff60e44553bb7c4018758">&#9670;&#160;</a></span>process() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a680da98a5c724c845ed5d883b2e55400">result</a> neforce::http::websocket_deflate::process </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>is_final</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>max_output_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>带输出上限的处理入口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据 </td></tr>
+    <tr><td class="paramname">is_final</td><td>是否最终片段 </td></tr>
+    <tr><td class="paramname">max_output_size</td><td>解压输出上限，用于防御压缩炸弹 </td></tr>
+    <tr><td class="paramname">out</td><td>处理结果 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>处理结果状态 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a id="a0f9921a326ed9baff7ca4b17ded6a9b6" name="a0f9921a326ed9baff7ca4b17ded6a9b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f9921a326ed9baff7ca4b17ded6a9b6">&#9670;&#160;</a></span>window_bits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int neforce::http::websocket_deflate::window_bits </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取协商的窗口比特位 </p>
+<dl class="section return"><dt>返回</dt><dd>窗口比特位（8-15） </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7da2fbbd36cd8ccdddcf9dafb82433d6">websocket_deflate()</a>.</p>
 
 </div>
 </div>
@@ -211,7 +426,7 @@ void&#160;</td><td class="memItemRight"><b>reset_context</b> ()</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1websocket__deflate.html">websocket_deflate</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

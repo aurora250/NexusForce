@@ -1,0 +1,834 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::http::websocket_client类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1websocket__client.html','','classneforce_1_1http_1_1websocket__client-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::http::websocket_client类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___web_socket.html">WebSocket</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>同步阻塞 WebSocket 客户端  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="websocket__client_8hpp_source.html">websocket_client.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:options" id="r_options"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1websocket__client_1_1options.html">options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">WebSocket 客户端连接选项  <a href="structneforce_1_1http_1_1websocket__client_1_1options.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ae0cd40b8a5b6629f1d9134191b07efb2" id="r_ae0cd40b8a5b6629f1d9134191b07efb2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a> (<a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;ctx)</td></tr>
+<tr class="memdesc:ae0cd40b8a5b6629f1d9134191b07efb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:a0969fc9495d83911fb31cf5aea2fb68d" id="r_a0969fc9495d83911fb31cf5aea2fb68d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context</a> (<a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a> ctx)</td></tr>
+<tr class="memdesc:a0969fc9495d83911fb31cf5aea2fb68d"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置 wss 使用的 SSL 上下文  <br /></td></tr>
+<tr class="memitem:af4811c4232a67025dadff38e2979de99" id="r_af4811c4232a67025dadff38e2979de99"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af4811c4232a67025dadff38e2979de99">connect</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;ws_url)</td></tr>
+<tr class="memdesc:af4811c4232a67025dadff38e2979de99"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到 WebSocket 服务端  <br /></td></tr>
+<tr class="memitem:a5075bdb8cc417ee01f12cc1150c9c9ff" id="r_a5075bdb8cc417ee01f12cc1150c9c9ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5075bdb8cc417ee01f12cc1150c9c9ff">connect</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;ws_url, const <a class="el" href="structneforce_1_1http_1_1websocket__client_1_1options.html">options</a> &amp;opts)</td></tr>
+<tr class="memdesc:a5075bdb8cc417ee01f12cc1150c9c9ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用指定选项连接到 WebSocket 服务端  <br /></td></tr>
+<tr class="memitem:aa8c1dec77216a452d85252a1ff0d9927" id="r_aa8c1dec77216a452d85252a1ff0d9927"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa8c1dec77216a452d85252a1ff0d9927">is_open</a> () const noexcept</td></tr>
+<tr class="memdesc:aa8c1dec77216a452d85252a1ff0d9927"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否可以继续发送数据  <br /></td></tr>
+<tr class="memitem:ae44c4aff854be7fbee63d7efa32b244d" id="r_ae44c4aff854be7fbee63d7efa32b244d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae44c4aff854be7fbee63d7efa32b244d">is_closing</a> () const noexcept</td></tr>
+<tr class="memdesc:ae44c4aff854be7fbee63d7efa32b244d"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已发送关闭帧并等待对端关闭  <br /></td></tr>
+<tr class="memitem:a9168c1aa6c509ea6af2da7364557880d" id="r_a9168c1aa6c509ea6af2da7364557880d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9168c1aa6c509ea6af2da7364557880d">send_text</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> text, bool fin=true)</td></tr>
+<tr class="memdesc:a9168c1aa6c509ea6af2da7364557880d"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送文本消息  <br /></td></tr>
+<tr class="memitem:aa8236eef3b2df8b108a754d3b9de93fe" id="r_aa8236eef3b2df8b108a754d3b9de93fe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa8236eef3b2df8b108a754d3b9de93fe">send_binary</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, bool fin=true)</td></tr>
+<tr class="memdesc:aa8236eef3b2df8b108a754d3b9de93fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送二进制消息  <br /></td></tr>
+<tr class="memitem:ac7b36137743c0b934ee8a60e40f3bdbe" id="r_ac7b36137743c0b934ee8a60e40f3bdbe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> data, bool fin=true)</td></tr>
+<tr class="memdesc:ac7b36137743c0b934ee8a60e40f3bdbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送分片消息的后续片段  <br /></td></tr>
+<tr class="memitem:a8d320de0009e76f48ea1e851cd3f38c1" id="r_a8d320de0009e76f48ea1e851cd3f38c1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8d320de0009e76f48ea1e851cd3f38c1">ping</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload={})</td></tr>
+<tr class="memdesc:a8d320de0009e76f48ea1e851cd3f38c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 Ping 帧  <br /></td></tr>
+<tr class="memitem:a99f820fc59754b97dbf6c9e38c5dadd6" id="r_a99f820fc59754b97dbf6c9e38c5dadd6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a99f820fc59754b97dbf6c9e38c5dadd6">send_pong</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> payload={})</td></tr>
+<tr class="memdesc:a99f820fc59754b97dbf6c9e38c5dadd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 Pong 帧  <br /></td></tr>
+<tr class="memitem:ae46d4e5b39db552e93186f94df0b9b9f" id="r_ae46d4e5b39db552e93186f94df0b9b9f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae46d4e5b39db552e93186f94df0b9b9f">close</a> (websocket_status status=websocket_status::normal_closure, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> reason={})</td></tr>
+<tr class="memdesc:ae46d4e5b39db552e93186f94df0b9b9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行关闭握手  <br /></td></tr>
+<tr class="memitem:a3ce2aa4f160fb04b4af65e86f4a5be0f" id="r_a3ce2aa4f160fb04b4af65e86f4a5be0f"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3ce2aa4f160fb04b4af65e86f4a5be0f">receive</a> ()</td></tr>
+<tr class="memdesc:a3ce2aa4f160fb04b4af65e86f4a5be0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用默认接收超时接收下一条完整消息  <br /></td></tr>
+<tr class="memitem:a3285d7a430978a9896297c82315863d3" id="r_a3285d7a430978a9896297c82315863d3"><td class="memItemLeft"><a class="el" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3285d7a430978a9896297c82315863d3">receive</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout)</td></tr>
+<tr class="memdesc:a3285d7a430978a9896297c82315863d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收下一条完整消息  <br /></td></tr>
+<tr class="memitem:a20db8eb73711d48dfd82fe3ee381e181" id="r_a20db8eb73711d48dfd82fe3ee381e181"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a20db8eb73711d48dfd82fe3ee381e181">subprotocol</a> () const noexcept</td></tr>
+<tr class="memdesc:a20db8eb73711d48dfd82fe3ee381e181"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取协商后的子协议  <br /></td></tr>
+<tr class="memitem:a70c350f5d4db566ced0663be718eaf8d" id="r_a70c350f5d4db566ced0663be718eaf8d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a70c350f5d4db566ced0663be718eaf8d">deflate_active</a> () const noexcept</td></tr>
+<tr class="memdesc:a70c350f5d4db566ced0663be718eaf8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已启用 permessage-deflate  <br /></td></tr>
+<tr class="memitem:a4bb5e580f955283dcb7088ceb3d72820" id="r_a4bb5e580f955283dcb7088ceb3d72820"><td class="memItemLeft">const <a class="el" href="structneforce_1_1http_1_1websocket__deflate_1_1config.html">websocket_deflate::config</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4bb5e580f955283dcb7088ceb3d72820">deflate_config</a> () const noexcept</td></tr>
+<tr class="memdesc:a4bb5e580f955283dcb7088ceb3d72820"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取协商后的 permessage-deflate 配置  <br /></td></tr>
+<tr class="memitem:aa5abe38cec5af9cb5312d897309edaf3" id="r_aa5abe38cec5af9cb5312d897309edaf3"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa5abe38cec5af9cb5312d897309edaf3">extensions</a> () const noexcept</td></tr>
+<tr class="memdesc:aa5abe38cec5af9cb5312d897309edaf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取协商后的 <span class="tt">Sec-WebSocket-Extensions</span> 响应值  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>同步阻塞 WebSocket 客户端 </p>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a> ctx;</div>
+<div class="line"><a class="code hl_function" href="#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client</a> client(ctx);</div>
+<div class="line">client.connect(<span class="stringliteral">&quot;wss://example.com/chat&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line">client.send_text(<span class="stringliteral">&quot;hello&quot;</span>);</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a> = client.receive(<a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>(5000));</div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a>.status == <a class="code hl_enumvalue" href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3">websocket_receive_status::message</a>) {</div>
+<div class="line">    <a class="code hl_function" href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">println</a>(<a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a>.data);</div>
+<div class="line">}</div>
+<div class="line">client.close();</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1websocket__client_html_ae0cd40b8a5b6629f1d9134191b07efb2"><div class="ttname"><a href="#ae0cd40b8a5b6629f1d9134191b07efb2">neforce::http::websocket_client::websocket_client</a></div><div class="ttdeci">websocket_client(reactor &amp;ctx)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html"><div class="ttname"><a href="classneforce_1_1reactor.html">neforce::reactor</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00108">reactor.hpp:108</a></div></div>
+<div class="ttc" id="agroup___console_i_o_html_ga9c4e1ac58957b1892c3091006222f66b"><div class="ttname"><a href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">neforce::println</a></div><div class="ttdeci">void println(Args &amp;&amp;... args)</div><div class="ttdoc">打印多个值并换行</div><div class="ttdef"><b>定义</b> <a href="console_8hpp_source.html#l00742">console.hpp:742</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">neforce::log_placeholder_kind::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">日志消息</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00036">log_formatter.hpp:36</a></div></div>
+<div class="ttc" id="agroup___web_socket_html_gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___web_socket.html#gga659f99d5bb67a7b8a83efdb623251adca78e731027d8fd50ed642340b7c9a63b3">neforce::http::websocket_receive_status::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">收到完整的文本或二进制消息</div><div class="ttdef"><b>定义</b> <a href="websocket__client_8hpp_source.html#l00033">websocket_client.hpp:33</a></div></div>
+</div><!-- fragment --><dl class="section note"><dt>注解</dt><dd>非异步、非线程安全 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="websocket__client_8hpp_source.html">websocket_client.hpp</a> 第 <a class="el" href="websocket__client_8hpp_source.html#l00086">86</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="ae0cd40b8a5b6629f1d9134191b07efb2" name="ae0cd40b8a5b6629f1d9134191b07efb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0cd40b8a5b6629f1d9134191b07efb2">&#9670;&#160;</a></span>websocket_client()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::http::websocket_client::websocket_client </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1reactor.html">reactor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>异步 I/O 执行上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae0cd40b8a5b6629f1d9134191b07efb2">websocket_client()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="ae46d4e5b39db552e93186f94df0b9b9f" name="ae46d4e5b39db552e93186f94df0b9b9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae46d4e5b39db552e93186f94df0b9b9f">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::websocket_client::close </td>
+          <td>(</td>
+          <td class="paramtype">websocket_status</td>          <td class="paramname"><span class="paramname"><em>status</em></span><span class="paramdefsep"> = </span><span class="paramdefval">websocket_status::normal_closure</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>reason</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>执行关闭握手 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">status</td><td>关闭状态码，必须是可发送的标准或私有状态码 </td></tr>
+    <tr><td class="paramname">reason</td><td>UTF-8 关闭原因，最多 123 字节 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>状态码不可发送、原因过长或不是合法 UTF-8 时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af4811c4232a67025dadff38e2979de99" name="af4811c4232a67025dadff38e2979de99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4811c4232a67025dadff38e2979de99">&#9670;&#160;</a></span>connect() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::websocket_client::connect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ws_url</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>连接到 WebSocket 服务端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ws_url</td><td><span class="tt">ws://</span> 或 <span class="tt">wss://</span> URL </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1network__exception.html" title="网络操作或行为异常">network_exception</a></td><td>URL 非法、连接失败或握手超时时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structwebsocket__exception.html" title="WebSocket 操作异常">websocket_exception</a></td><td>握手响应校验失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当前已连接或参数非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af4811c4232a67025dadff38e2979de99">connect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af4811c4232a67025dadff38e2979de99">connect()</a> , 以及 <a class="el" href="#a5075bdb8cc417ee01f12cc1150c9c9ff">connect()</a>.</p>
+
+</div>
+</div>
+<a id="a5075bdb8cc417ee01f12cc1150c9c9ff" name="a5075bdb8cc417ee01f12cc1150c9c9ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5075bdb8cc417ee01f12cc1150c9c9ff">&#9670;&#160;</a></span>connect() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::websocket_client::connect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ws_url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1http_1_1websocket__client_1_1options.html">options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>opts</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使用指定选项连接到 WebSocket 服务端 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ws_url</td><td><span class="tt">ws://</span> 或 <span class="tt">wss://</span> URL </td></tr>
+    <tr><td class="paramname">opts</td><td>连接选项 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1network__exception.html" title="网络操作或行为异常">network_exception</a></td><td>URL 非法、连接失败或握手超时时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structwebsocket__exception.html" title="WebSocket 操作异常">websocket_exception</a></td><td>握手响应校验失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当前已连接或参数非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#af4811c4232a67025dadff38e2979de99">connect()</a>.</p>
+
+</div>
+</div>
+<a id="a70c350f5d4db566ced0663be718eaf8d" name="a70c350f5d4db566ced0663be718eaf8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70c350f5d4db566ced0663be718eaf8d">&#9670;&#160;</a></span>deflate_active()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::deflate_active </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查是否已启用 permessage-deflate </p>
+<dl class="section return"><dt>返回</dt><dd>已协商并启用压缩返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a70c350f5d4db566ced0663be718eaf8d">deflate_active()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a70c350f5d4db566ced0663be718eaf8d">deflate_active()</a>.</p>
+
+</div>
+</div>
+<a id="a4bb5e580f955283dcb7088ceb3d72820" name="a4bb5e580f955283dcb7088ceb3d72820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb5e580f955283dcb7088ceb3d72820">&#9670;&#160;</a></span>deflate_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structneforce_1_1http_1_1websocket__deflate_1_1config.html">websocket_deflate::config</a> &amp; neforce::http::websocket_client::deflate_config </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取协商后的 permessage-deflate 配置 </p>
+<dl class="section return"><dt>返回</dt><dd>压缩配置的常量引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a4bb5e580f955283dcb7088ceb3d72820">deflate_config()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4bb5e580f955283dcb7088ceb3d72820">deflate_config()</a>.</p>
+
+</div>
+</div>
+<a id="aa5abe38cec5af9cb5312d897309edaf3" name="aa5abe38cec5af9cb5312d897309edaf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5abe38cec5af9cb5312d897309edaf3">&#9670;&#160;</a></span>extensions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::http::websocket_client::extensions </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取协商后的 <span class="tt">Sec-WebSocket-Extensions</span> 响应值 </p>
+<dl class="section return"><dt>返回</dt><dd>扩展响应头，未协商返回空字符串 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa5abe38cec5af9cb5312d897309edaf3">extensions()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa5abe38cec5af9cb5312d897309edaf3">extensions()</a>.</p>
+
+</div>
+</div>
+<a id="ae44c4aff854be7fbee63d7efa32b244d" name="ae44c4aff854be7fbee63d7efa32b244d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae44c4aff854be7fbee63d7efa32b244d">&#9670;&#160;</a></span>is_closing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::is_closing </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查是否已发送关闭帧并等待对端关闭 </p>
+<dl class="section return"><dt>返回</dt><dd>已进入关闭流程返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ae44c4aff854be7fbee63d7efa32b244d">is_closing()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ae44c4aff854be7fbee63d7efa32b244d">is_closing()</a>.</p>
+
+</div>
+</div>
+<a id="aa8c1dec77216a452d85252a1ff0d9927" name="aa8c1dec77216a452d85252a1ff0d9927"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8c1dec77216a452d85252a1ff0d9927">&#9670;&#160;</a></span>is_open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::is_open </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查连接是否可以继续发送数据 </p>
+<dl class="section return"><dt>返回</dt><dd>已完成握手且未进入关闭流程时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aa8c1dec77216a452d85252a1ff0d9927">is_open()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa8c1dec77216a452d85252a1ff0d9927">is_open()</a>.</p>
+
+</div>
+</div>
+<a id="a8d320de0009e76f48ea1e851cd3f38c1" name="a8d320de0009e76f48ea1e851cd3f38c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d320de0009e76f48ea1e851cd3f38c1">&#9670;&#160;</a></span>ping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::ping </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>payload</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送 Ping 帧 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">payload</td><td>最多 125 字节的负载 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>负载超过 125 字节时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a8d320de0009e76f48ea1e851cd3f38c1">ping()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8d320de0009e76f48ea1e851cd3f38c1">ping()</a>.</p>
+
+</div>
+</div>
+<a id="a3ce2aa4f160fb04b4af65e86f4a5be0f" name="a3ce2aa4f160fb04b4af65e86f4a5be0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ce2aa4f160fb04b4af65e86f4a5be0f">&#9670;&#160;</a></span>receive() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a> neforce::http::websocket_client::receive </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>使用默认接收超时接收下一条完整消息 </p>
+<dl class="section return"><dt>返回</dt><dd>接收结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>默认接收超时为零时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3285d7a430978a9896297c82315863d3" name="a3285d7a430978a9896297c82315863d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3285d7a430978a9896297c82315863d3">&#9670;&#160;</a></span>receive() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1http_1_1websocket__client__message.html">websocket_client_message</a> neforce::http::websocket_client::receive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>接收下一条完整消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>本次调用的总超时时间，必须为正数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>接收结果 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>超时为零或负数时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+</div>
+</div>
+<a id="aa8236eef3b2df8b108a754d3b9de93fe" name="aa8236eef3b2df8b108a754d3b9de93fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8236eef3b2df8b108a754d3b9de93fe">&#9670;&#160;</a></span>send_binary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::send_binary </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>fin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送二进制消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>二进制数据 </td></tr>
+    <tr><td class="paramname">fin</td><td>是否为消息的最后一帧，传 false 后必须用 <span class="tt"><a class="el" href="#ac7b36137743c0b934ee8a60e40f3bdbe" title="发送分片消息的后续片段">send_continuation</a></span> 继续 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>分片状态非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#aa8236eef3b2df8b108a754d3b9de93fe">send_binary()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa8236eef3b2df8b108a754d3b9de93fe">send_binary()</a>.</p>
+
+</div>
+</div>
+<a id="ac7b36137743c0b934ee8a60e40f3bdbe" name="ac7b36137743c0b934ee8a60e40f3bdbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7b36137743c0b934ee8a60e40f3bdbe">&#9670;&#160;</a></span>send_continuation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::send_continuation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>fin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送分片消息的后续片段 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>片段数据 </td></tr>
+    <tr><td class="paramname">fin</td><td>是否为消息的最后一帧 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当前没有进行中的分片消息时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac7b36137743c0b934ee8a60e40f3bdbe">send_continuation()</a>.</p>
+
+</div>
+</div>
+<a id="a99f820fc59754b97dbf6c9e38c5dadd6" name="a99f820fc59754b97dbf6c9e38c5dadd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99f820fc59754b97dbf6c9e38c5dadd6">&#9670;&#160;</a></span>send_pong()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::send_pong </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>payload</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送 Pong 帧 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">payload</td><td>最多 125 字节的负载 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true；连接不可用或写入失败返回 false 并关闭连接 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>负载超过 125 字节时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9168c1aa6c509ea6af2da7364557880d" name="a9168c1aa6c509ea6af2da7364557880d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9168c1aa6c509ea6af2da7364557880d">&#9670;&#160;</a></span>send_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::websocket_client::send_text </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>fin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>发送文本消息 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>UTF-8 文本 </td></tr>
+    <tr><td class="paramname">fin</td><td>是否为消息的最后一帧，传 false 后必须用 <span class="tt"><a class="el" href="#ac7b36137743c0b934ee8a60e40f3bdbe" title="发送分片消息的后续片段">send_continuation</a></span> 继续 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，连接不可用或写入失败返回 false 并关闭连接 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>单帧文本不是合法 UTF-8，或分片状态非法时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a9168c1aa6c509ea6af2da7364557880d">send_text()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a9168c1aa6c509ea6af2da7364557880d">send_text()</a>.</p>
+
+</div>
+</div>
+<a id="a0969fc9495d83911fb31cf5aea2fb68d" name="a0969fc9495d83911fb31cf5aea2fb68d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0969fc9495d83911fb31cf5aea2fb68d">&#9670;&#160;</a></span>set_ssl_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::http::websocket_client::set_ssl_context </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1ssl__context.html">ssl_context</a></td>          <td class="paramname"><span class="paramname"><em>ctx</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置 wss 使用的 SSL 上下文 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ctx</td><td>SSL 上下文 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td>当前已连接时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0969fc9495d83911fb31cf5aea2fb68d">set_ssl_context()</a>.</p>
+
+</div>
+</div>
+<a id="a20db8eb73711d48dfd82fe3ee381e181" name="a20db8eb73711d48dfd82fe3ee381e181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20db8eb73711d48dfd82fe3ee381e181">&#9670;&#160;</a></span>subprotocol()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::http::websocket_client::subprotocol </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取协商后的子协议 </p>
+<dl class="section return"><dt>返回</dt><dd>子协议名称，未协商返回空字符串 </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="websocket__client_8hpp_source.html">websocket_client.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1websocket__client.html">websocket_client</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

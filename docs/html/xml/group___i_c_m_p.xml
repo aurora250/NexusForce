@@ -1,239 +1,443 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___i_c_m_p" kind="group">
     <compoundname>ICMP</compoundname>
     <title>ICMP</title>
     <innerclass refid="structneforce_1_1icmp__header" prot="public">neforce::icmp_header</innerclass>
+    <innerclass refid="structneforce_1_1icmp__echo" prot="public">neforce::icmp_echo</innerclass>
+    <innerclass refid="structneforce_1_1icmp__destination__unreachable" prot="public">neforce::icmp_destination_unreachable</innerclass>
+    <innerclass refid="structneforce_1_1icmp__redirect" prot="public">neforce::icmp_redirect</innerclass>
+    <innerclass refid="structneforce_1_1icmp__time__exceeded" prot="public">neforce::icmp_time_exceeded</innerclass>
+    <innerclass refid="structneforce_1_1icmp__parameter__problem" prot="public">neforce::icmp_parameter_problem</innerclass>
+    <innerclass refid="structneforce_1_1icmp__timestamp" prot="public">neforce::icmp_timestamp</innerclass>
+    <innerclass refid="structneforce_1_1icmp__address__mask" prot="public">neforce::icmp_address_mask</innerclass>
+    <innerclass refid="structneforce_1_1icmp__extension__object" prot="public">neforce::icmp_extension_object</innerclass>
+    <innerclass refid="structneforce_1_1icmp__extension" prot="public">neforce::icmp_extension</innerclass>
+    <innerclass refid="classneforce_1_1icmp__message" prot="public">neforce::icmp_message</innerclass>
+    <innerclass refid="structneforce_1_1icmp__packet" prot="public">neforce::icmp_packet</innerclass>
+    <innerclass refid="classneforce_1_1icmp__ping" prot="public">neforce::icmp_ping</innerclass>
     <innerclass refid="classneforce_1_1icmp__socket" prot="public">neforce::icmp_socket</innerclass>
+    <innerclass refid="classneforce_1_1icmp__traceroute" prot="public">neforce::icmp_traceroute</innerclass>
+    <innerclass refid="structneforce_1_1icmp__error" prot="public">neforce::icmp_error</innerclass>
+    <innerclass refid="structneforce_1_1ping__result" prot="public">neforce::ping_result</innerclass>
+    <innerclass refid="structneforce_1_1ping__options" prot="public">neforce::ping_options</innerclass>
+    <innerclass refid="structneforce_1_1ping__statistics" prot="public">neforce::ping_statistics</innerclass>
+    <innerclass refid="structneforce_1_1ping__report" prot="public">neforce::ping_report</innerclass>
+    <innerclass refid="structneforce_1_1traceroute__hop" prot="public">neforce::traceroute_hop</innerclass>
+    <innerclass refid="structneforce_1_1traceroute__options" prot="public">neforce::traceroute_options</innerclass>
+    <innerclass refid="structneforce_1_1traceroute__report" prot="public">neforce::traceroute_report</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___i_c_m_p_1ga3db102bf17cc3134bcf4119f408025fe" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>destination_unreachable_code</name>
+        <qualifiedname>neforce::destination_unreachable_code</qualifiedname>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6ef80f4188b7de7c24e13164154d79d7" prot="public">
+          <name>net_unreachable</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>网络不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feafe2377fbd16d7f335474e1df7d6376bf" prot="public">
+          <name>host_unreachable</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>主机不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea649f7269902e719496c2f7f4a1fc5f92" prot="public">
+          <name>protocol_unreachable</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>协议不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5ed0b5655cd2b5c4a1be411088c04292" prot="public">
+          <name>port_unreachable</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>端口不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea233a5374bce0b5a70a75b4d7126e5fb5" prot="public">
+          <name>fragmentation_needed</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>需要分片且 DF 置位 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea6e19a5bfafb7908d5481d5ea327f0e1b" prot="public">
+          <name>source_route_failed</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>源路由失败 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab64108c54d76a929739949b98a3bae11" prot="public">
+          <name>network_unknown</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>网络未知 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5342cd866f93bf4bad2f138f44f3609b" prot="public">
+          <name>host_unknown</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+<para>主机未知 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf4ca33906dc88565c9631fa65495577d" prot="public">
+          <name>source_host_isolated</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+<para>源主机被隔离 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea5449e685dda2e0af96aa6d7b3dabcfcf" prot="public">
+          <name>network_prohibited</name>
+          <initializer>= 9</initializer>
+          <briefdescription>
+<para>网络被管理禁止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaf761fc79fb978b56fc27b5f1e2d55857" prot="public">
+          <name>host_prohibited</name>
+          <initializer>= 10</initializer>
+          <briefdescription>
+<para>主机被管理禁止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feab22ac911ffdff6a60360af19083dec58" prot="public">
+          <name>network_tos_unreachable</name>
+          <initializer>= 11</initializer>
+          <briefdescription>
+<para>按 TOS 网络不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaa6e3cc107db0dd44b6b98229f58ce54d" prot="public">
+          <name>host_tos_unreachable</name>
+          <initializer>= 12</initializer>
+          <briefdescription>
+<para>按 TOS 主机不可达 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea3d5b91e2d24b18fd696c710d809066f2" prot="public">
+          <name>communication_prohibited</name>
+          <initializer>= 13</initializer>
+          <briefdescription>
+<para>通信被管理禁止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025fea7dc8d322575c01d91b6018d7fd840e27" prot="public">
+          <name>precedence_violation</name>
+          <initializer>= 14</initializer>
+          <briefdescription>
+<para>优先级违规 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga3db102bf17cc3134bcf4119f408025feaccb8444c6b6d635934895718eebfa4a4" prot="public">
+          <name>precedence_cutoff</name>
+          <initializer>= 15</initializer>
+          <briefdescription>
+<para>优先级截断 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Destination Unreachable 的 Code </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="66" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="66" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___i_c_m_p_1ga7bf0e14729b853cc862ca52d21bdbe7f" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>time_exceeded_code</name>
+        <qualifiedname>neforce::time_exceeded_code</qualifiedname>
+        <enumvalue id="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa2ea8a62432f74c33ddf69d44693d556c" prot="public">
+          <name>ttl_exceeded</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>TTL 在传输中耗尽 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga7bf0e14729b853cc862ca52d21bdbe7fa7499f778f91a3f570328c460020dd5fc" prot="public">
+          <name>reassembly_timeout</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>分片重组超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Time Exceeded 的 Code </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="89" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="89" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___i_c_m_p_1gac7d634a9f3c2482be73f966f45879272" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>redirect_code</name>
+        <qualifiedname>neforce::redirect_code</qualifiedname>
+        <enumvalue id="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a91e02cd2b8621d0c05197f645668c5c4" prot="public">
+          <name>network</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>网络重定向 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272a67b3dba8bc6778101892eb77249db32e" prot="public">
+          <name>host</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>主机重定向 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ac79074390105cb360561ffde536777a6" prot="public">
+          <name>tos_network</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>TOS 与网络重定向 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1ggac7d634a9f3c2482be73f966f45879272ae5eb1cf2fef84a3e966fdb151834aaa1" prot="public">
+          <name>tos_host</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>TOS 与主机重定向 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Redirect 的 Code </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="98" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="98" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___i_c_m_p_1gaf664e046de4b7825499a98f9b9734e29" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>parameter_problem_code</name>
+        <qualifiedname>neforce::parameter_problem_code</qualifiedname>
+        <enumvalue id="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a1c3862e3b917cdf92015998a6dee5617" prot="public">
+          <name>pointer_indicates_error</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>Pointer 指出错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a9e2cba295da3035af6547dd35ce38d8e" prot="public">
+          <name>missing_required_option</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>缺少必需选项 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1ggaf664e046de4b7825499a98f9b9734e29a0903e14d8afbfbf829b6dc0e78f0e553" prot="public">
+          <name>bad_length</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>长度错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Parameter Problem 的 Code </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="109" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" bodystart="109" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="enum" id="group___i_c_m_p_1ga262dc055bae95cfdc0e1e2249fcb505e" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>icmp_status</name>
+        <qualifiedname>neforce::icmp_status</qualifiedname>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505ea260ca9dd8a4577fc00b7bd5810298076" prot="public">
+          <name>success</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>收到目标 Echo Reply </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505ea90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>超时 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505eab748f56cf76526f8606d7463b9df9f2e" prot="public">
+          <name>unreachable</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+<para>Destination Unreachable </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505ea2ea8a62432f74c33ddf69d44693d556c" prot="public">
+          <name>ttl_exceeded</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+<para>Time Exceeded Code 0 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505ea30dea3d5eb0f304341029c58719e19b3" prot="public">
+          <name>parameter_problem</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+<para>Parameter Problem </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505eab8ac32129fcc7bff7ec75a7a9f859a0f" prot="public">
+          <name>checksum_error</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+<para>收到校验和错误报文 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505eab0b6ea2b6a95b773388d5400561c4e03" prot="public">
+          <name>invalid_reply</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+<para>收到的报文不符合匹配条件 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505ea71a11cd6bab01becde621f6a3d1250f7" prot="public">
+          <name>permission_error</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+<para>权限或 socket 错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___i_c_m_p_1gga262dc055bae95cfdc0e1e2249fcb505eacb5e100e5a9a3e7f6d1fd97512215282" prot="public">
+          <name>error</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+<para>其他错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>ICMP 探测结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" line="23" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_types.hpp" bodystart="23" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___i_c_m_p_1ga618acafbfa5d901d93fd6efdcf1bb37b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t neforce::internet_checksum</definition>
+        <argsstring>(memory_view&lt; const byte_t &gt; data) noexcept</argsstring>
+        <name>internet_checksum</name>
+        <qualifiedname>neforce::internet_checksum</qualifiedname>
+        <param>
+          <type>memory_view&lt; const byte_t &gt;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>计算 Internet 校验和 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待校验数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>16 位反码和，对含校验和的完整报文返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" line="233" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/network/icmp/icmp_message.hpp" declline="233" declcolumn="12"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___i_c_m_p_1ga618acafbfa5d901d93fd6efdcf1bb37b">neforce::internet_checksum</references>
+        <referencedby refid="group___i_c_m_p_1ga618acafbfa5d901d93fd6efdcf1bb37b">neforce::internet_checksum</referencedby>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
-<para>ICMP协议实现 </para>
     </briefdescription>
     <detaileddescription>
-<para>提供了ICMP（Internet控制消息协议）Socket的实现， 支持Ping和Traceroute等网络诊断功能。</para>
-<sect1 id="group___s_m_t_p_1standards">
-<title>遵循的国际标准</title><para>本实现严格遵循以下网络诊断协议与相关标准规范：</para>
-<para><bold>ICMP 核心协议规范：</bold><itemizedlist>
-<listitem><para>**IETF STD 5 / RFC 792**：Internet 控制消息协议（ICMP） <ulink url="https://www.rfc-editor.org/rfc/rfc792.html">https://www.rfc-editor.org/rfc/rfc792.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 1122**：Internet 主机要求 — 通信层（§3.2.2 ICMP 要求） <ulink url="https://www.rfc-editor.org/rfc/rfc1122.html">https://www.rfc-editor.org/rfc/rfc1122.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 1812**：IPv4 路由器要求（§4.3 ICMP 协议处理） <ulink url="https://www.rfc-editor.org/rfc/rfc1812.html">https://www.rfc-editor.org/rfc/rfc1812.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>ICMP 扩展与更新：</bold><itemizedlist>
-<listitem><para>**IETF RFC 4884**：ICMP 多部分消息扩展 <ulink url="https://www.rfc-editor.org/rfc/rfc4884.html">https://www.rfc-editor.org/rfc/rfc4884.html</ulink></para>
-</listitem><listitem><para>**IETF RFC 6918**：ICMP 代码注册表更新 <ulink url="https://www.rfc-editor.org/rfc/rfc6918.html">https://www.rfc-editor.org/rfc/rfc6918.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>ICMP 参数注册：</bold><itemizedlist>
-<listitem><para>**IANA ICMP Parameters Registry**：ICMP 类型和代码注册表 <ulink url="https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml">https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml</ulink></para>
-</listitem></itemizedlist>
-</para>
-<para><bold>IPv4 协议标准：</bold><itemizedlist>
-<listitem><para>**IETF RFC 791**：Internet 协议（IPv4） <ulink url="https://www.rfc-editor.org/rfc/rfc791.html">https://www.rfc-editor.org/rfc/rfc791.html</ulink></para>
-</listitem></itemizedlist>
-</para>
-</sect1>
-<sect1 id="group___i_c_m_p_1icmp_message_types">
-<title>ICMP 消息类型</title><para>根据 RFC 792 和 IANA 注册表，ICMP 消息类型分类如下：</para>
-<para><table rows="8" cols="4"><row>
-<entry thead="yes"><para>类型值  </para>
-</entry><entry thead="yes"><para>名称  </para>
-</entry><entry thead="yes"><para>用途  </para>
-</entry><entry thead="yes"><para>本实现支持  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>0  </para>
-</entry><entry thead="no"><para>Echo Reply  </para>
-</entry><entry thead="no"><para>Ping 响应  </para>
-</entry><entry thead="no"><para>✓  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>3  </para>
-</entry><entry thead="no"><para>Destination Unreachable  </para>
-</entry><entry thead="no"><para>目标不可达  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>5  </para>
-</entry><entry thead="no"><para>Redirect  </para>
-</entry><entry thead="no"><para>路由重定向  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>8  </para>
-</entry><entry thead="no"><para>Echo Request  </para>
-</entry><entry thead="no"><para>Ping 请求  </para>
-</entry><entry thead="no"><para>✓  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>11  </para>
-</entry><entry thead="no"><para>Time Exceeded  </para>
-</entry><entry thead="no"><para>TTL 超时（Traceroute 依赖）  </para>
-</entry><entry thead="no"><para>✓  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>13  </para>
-</entry><entry thead="no"><para>Timestamp  </para>
-</entry><entry thead="no"><para>时间戳请求  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>14  </para>
-</entry><entry thead="no"><para>Timestamp Reply  </para>
-</entry><entry thead="no"><para>时间戳响应  </para>
-</entry><entry thead="no"><para>-  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___i_c_m_p_1icmp_header_format">
-<title>ICMP 头部格式</title><para>根据 RFC 792 §2，ICMP 头部由以下字段组成：</para>
-<para><table rows="6" cols="3"><row>
-<entry thead="yes"><para>字段  </para>
-</entry><entry thead="yes"><para>大小  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Type  </para>
-</entry><entry thead="no"><para>8 位  </para>
-</entry><entry thead="no"><para>消息类型（0=Echo Reply, 8=Echo Request, 11=TTL Exceeded）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Code  </para>
-</entry><entry thead="no"><para>8 位  </para>
-</entry><entry thead="no"><para>消息子类型（通常为 0）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Checksum  </para>
-</entry><entry thead="no"><para>16 位  </para>
-</entry><entry thead="no"><para>整个 ICMP 消息的校验和（RFC 1071 算法）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>ID  </para>
-</entry><entry thead="no"><para>16 位  </para>
-</entry><entry thead="no"><para>标识符，用于匹配请求和响应  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Sequence  </para>
-</entry><entry thead="no"><para>16 位  </para>
-</entry><entry thead="no"><para>序列号，用于匹配请求和响应  </para>
-</entry></row>
-</table>
-</para>
-<para>**Echo Request/Reply 消息**（RFC 792 §3.2）：<itemizedlist>
-<listitem><para>数据部分可选，内容任意</para>
-</listitem><listitem><para>响应的标识符和序列号必须与请求匹配</para>
-</listitem><listitem><para>数据部分原样返回</para>
-</listitem></itemizedlist>
-</para>
-<para>**Time Exceeded 消息**（RFC 792 §3.3）：<itemizedlist>
-<listitem><para>Code 0：TTL 在传输中耗尽</para>
-</listitem><listitem><para>Code 1：分片重组超时</para>
-</listitem><listitem><para>包含原始数据包的 IP 头部和前 8 字节</para>
-</listitem></itemizedlist>
-</para>
-</sect1>
-<sect1 id="group___i_c_m_p_1checksum_algorithm">
-<title>校验和算法</title><para>根据 RFC 1071，ICMP 校验和计算步骤：<orderedlist>
-<listitem><para>将校验和字段清零</para>
-</listitem><listitem><para>将数据按 16 位字累加</para>
-</listitem><listitem><para>将进位加到低 16 位</para>
-</listitem><listitem><para>结果取反码</para>
-</listitem></orderedlist>
-</para>
-</sect1>
-<sect1 id="group___i_c_m_p_1ping_operation">
-<title>Ping 操作原理</title><para>Ping 使用 ICMP Echo Request/Reply 消息测试网络连通性：</para>
-<para>**工作流程**：<orderedlist>
-<listitem><para>发送方构造 ICMP Echo Request（Type=8），包含 ID 和序列号</para>
-</listitem><listitem><para>目标主机收到后返回 ICMP Echo Reply（Type=0）</para>
-</listitem><listitem><para>发送方根据 ID 和序列号匹配响应</para>
-</listitem><listitem><para>计算往返时间（RTT = 接收时间 - 发送时间）</para>
-</listitem></orderedlist>
-</para>
-<para>**测量指标**： <table rows="4" cols="2"><row>
-<entry thead="yes"><para>指标  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>RTT  </para>
-</entry><entry thead="no"><para>往返时间（毫秒）  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Reply TTL  </para>
-</entry><entry thead="no"><para>响应数据包的剩余 TTL 值  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>Reply Size  </para>
-</entry><entry thead="no"><para>响应数据大小（字节）  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___i_c_m_p_1traceroute_operation">
-<title>Traceroute 操作原理</title><para>Traceroute 利用 IP TTL 和 ICMP Time Exceeded 探测网络路径：</para>
-<para>**工作流程**：<orderedlist>
-<listitem><para>发送 TTL=1 的 UDP 或 ICMP Echo Request 数据包</para>
-</listitem><listitem><para>第一跳路由器丢弃数据包（TTL=0），返回 ICMP Time Exceeded（Type=11）</para>
-</listitem><listitem><para>发送方从 Time Exceeded 消息中提取路由器 IP 地址</para>
-</listitem><listitem><para>逐步增加 TTL（2, 3, ...），重复以上步骤</para>
-</listitem><listitem><para>当数据包到达目标主机时，返回 ICMP Echo Reply（Type=0）或 UDP Port Unreachable</para>
-</listitem></orderedlist>
-</para>
-<para>**跳点信息**： <table rows="4" cols="2"><row>
-<entry thead="yes"><para>字段  </para>
-</entry><entry thead="yes"><para>说明  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>address  </para>
-</entry><entry thead="no"><para>该跳路由器的 IP 地址  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>rtt[3]  </para>
-</entry><entry thead="no"><para>三次探测的往返时间  </para>
-</entry></row>
-<row>
-<entry thead="no"><para>reached  </para>
-</entry><entry thead="no"><para>是否已到达目标  </para>
-</entry></row>
-</table>
-</para>
-</sect1>
-<sect1 id="group___s_m_t_p_1usage_examples">
-<title>使用示例</title><para>Ping 操作： <programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classneforce_1_1icmp__socket" kindref="compound">icmp_socket</ref><sp/>sock;</highlight></codeline>
-<codeline><highlight class="normal">sock.<ref refid="classneforce_1_1icmp__socket_1a50fc7b97c473a0fbeab35fb917f20727" kindref="member">open</ref>();</highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>dest<sp/>=<sp/><ref refid="classneforce_1_1ip__address_1a97ab60c5c74caa7679adc3220a206044" kindref="member">ip_address::parse</ref>(</highlight><highlight class="stringliteral">&quot;8.8.8.8&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(dest)<sp/>{</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>result<sp/>=<sp/>sock.<ref refid="classneforce_1_1icmp__socket_1ab55084298084be71ee8028d8136a32d8" kindref="member">ping</ref>(*dest,<sp/><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(2000));</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(result.success)<sp/>{</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___console_i_o_1ga9c4e1ac58957b1892c3091006222f66b" kindref="member">println</ref>(</highlight><highlight class="stringliteral">&quot;{}:<sp/>bytes={}<sp/>time={}ms<sp/>TTL={}&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dest-&gt;to_string(),<sp/>result.reply_size,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.rtt.count(),<sp/>result.reply_ttl);</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline><highlight class="normal">}</highlight></codeline>
-</programlisting></para>
-<para>Traceroute 操作： <programlisting filename=".cpp"><codeline><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>hops<sp/>=<sp/>sock.<ref refid="classneforce_1_1icmp__socket_1a463e462f1e68f80e93a3d30195ff1ef3" kindref="member">traceroute</ref>(*dest,<sp/>30,<sp/><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>(1000),<sp/>3);</highlight></codeline>
-<codeline><highlight class="normal"></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>hops.size();<sp/>++i)<sp/>{</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___console_i_o_1ga9c4e1ac58957b1892c3091006222f66b" kindref="member">println</ref>(</highlight><highlight class="stringliteral">&quot;{}:<sp/>{}<sp/>(reached={})&quot;</highlight><highlight class="normal">,<sp/>i<sp/>+<sp/>1,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hops[i].address.is_valid()<sp/>?<sp/>hops[i].address.to_string()<sp/>:<sp/></highlight><highlight class="stringliteral">&quot;*&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hops[i].reached);</highlight></codeline>
-<codeline><highlight class="normal">}</highlight></codeline>
-</programlisting></para>
-<para><simplesect kind="note"><para>Ping 和 Traceroute 是网络诊断中最常用的工具， Ping 用于测试连通性和延迟，Traceroute 用于分析网络路径。</para>
-</simplesect>
-<simplesect kind="warning"><para>原始套接字操作需要 root/管理员权限。 某些网络环境可能过滤 ICMP 数据包，导致 Ping/Traceroute 结果不准确。 Traceroute 的中间路由器可能不响应 ICMP Time Exceeded（显示为 *）。</para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc792.html">https://www.rfc-editor.org/rfc/rfc792.html</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml">https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol">https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://en.wikipedia.org/wiki/Ping_(networking_utility)">https://en.wikipedia.org/wiki/Ping_(networking_utility)</ulink> </para>
-</simplesect>
-<simplesect kind="see"><para><ulink url="https://en.wikipedia.org/wiki/Traceroute">https://en.wikipedia.org/wiki/Traceroute</ulink> </para>
-</simplesect>
-</para>
-</sect1>
     </detaileddescription>
   </compounddef>
 </doxygen>

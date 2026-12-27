@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1mysql__prepared__result.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1mysql__prepared__result.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,7 +119,7 @@ $(function(){initNavTree('classneforce_1_1mysql__prepared__result.html','',''); 
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#af5f30df36fd9f20d8ce75f0ed7d20aec">column_count</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a5d60dbaa78a488ddc4687faa31ee4d9c">column_metadata</a>(size_type n) const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#afe95365986c93b5f388194bc86822df1">column_names</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a06199703f4ea2bf211e437471862d3f2">column_types</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#aadd18a076d997198f336e999ee907c42">column_types</a>() const</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="structneforce_1_1idb__result.html#af7a1fe6b1af2018ef7737471858c214c">difference_type</a> typedef</td><td class="entry"><a class="el" href="structneforce_1_1idb__result.html">neforce::idb_result</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a548d5b684ac93050c0c9b39cc10a9b56">empty</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#aecfa2eb09be106197415bfe640507c16">get</a>(size_type n) const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
@@ -115,7 +136,7 @@ $(function(){initNavTree('classneforce_1_1mysql__prepared__result.html','',''); 
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a88b1008e4ffadda0fe56aabee9395a14">get_int64</a>(size_type n) const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#ae7fe0087b09d73921f9986e9459984c9">get_time</a>(size_type n) const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a293088d77f0b3d6976d47f52322242d6">get_timestamp</a>(size_type n) const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#ae503a2c560fdb649594861279d7afa67">mysql_prepared_result</a>(::MYSQL_STMT *stmt)</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#aa7982f76f7f5dccc113b0f192adc4903">mysql_prepared_result</a>(void *stmt)</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a5ac470a428b28db3633afa3cb7082914">next</a>() override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html#a8b863c294b68c56489d584c1ecd1ab4c">row_count</a>() const override</td><td class="entry"><a class="el" href="classneforce_1_1mysql__prepared__result.html">neforce::mysql_prepared_result</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="structneforce_1_1idb__result.html#a23ed87a91a6b3170822618ec0c82199c">size_type</a> typedef</td><td class="entry"><a class="el" href="structneforce_1_1idb__result.html">neforce::idb_result</a></td><td class="entry"></td></tr>
@@ -126,7 +147,7 @@ $(function(){initNavTree('classneforce_1_1mysql__prepared__result.html','',''); 
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

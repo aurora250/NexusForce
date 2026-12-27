@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: session_store_redis.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('session__store__redis_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('session__store__redis_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -93,25 +114,71 @@ $(function(){initNavTree('session__store__redis_8hpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Redis会话存储后端  
+<p>Redis 会话存储与 HA 路由  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="session__store_8hpp_source.html">NeForce/network/http/session_store.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="functional_2function_8hpp_source.html">NeForce/core/functional/function.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mutex_8hpp_source.html">NeForce/core/sync/mutex.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="session__store_8hpp_source.html">NeForce/network/http/session_store.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ports_8hpp_source.html">NeForce/network/util/ports.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="redis__connect_8hpp_source.html">NeForce/db/redis/redis_connect.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 session_store_redis.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="session__store__redis_8hpp__incl.svg" width="3464" height="2304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="session__store__redis_8hpp__incl.svg" width="3718" height="2470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="session__store__redis_8hpp_source.html">浏览该文件的源代码.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Fendpoint" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Fendpoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1redis__endpoint.html">neforce::http::redis_endpoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 节点地址  <a href="structneforce_1_1http_1_1redis__endpoint.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Freply" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Freply"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1redis__reply.html">neforce::http::redis_reply</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">与传输层解耦的最小 Redis 响应  <a href="structneforce_1_1http_1_1redis__reply.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Ftransport" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Ftransport"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1redis__transport.html">neforce::http::redis_transport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 连接传输接口  <a href="classneforce_1_1http_1_1redis__transport.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Foptions" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Foptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1redis__session__options.html">neforce::http::redis_session_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 会话存储拓扑选项  <a href="structneforce_1_1http_1_1redis__session__options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Fredirect" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Fredirect"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1redis__redirect.html">neforce::http::redis_redirect</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MOVED/ASK 重定向解析结果  <a href="structneforce_1_1http_1_1redis__redirect.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Fstore" id="r_neforce_3A_3Ahttp_3A_3Aredis_5Fsession_5Fstore"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1redis__session__store.html">neforce::http::redis_session_store</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis后端会话存储  <a href="classneforce_1_1http_1_1redis__session__store.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 后端会话存储  <a href="classneforce_1_1http_1_1redis__session__store.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:ga35ce4d5e20270e381c8bc16557c20a93" id="r_ga35ce4d5e20270e381c8bc16557c20a93"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#ga35ce4d5e20270e381c8bc16557c20a93">neforce::http::redis_transport_factory</a></td></tr>
+<tr class="memdesc:ga35ce4d5e20270e381c8bc16557c20a93"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据节点地址创建传输对象  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga31fe9509dd15a46a416dc7e41a4b5df2" id="r_ga31fe9509dd15a46a416dc7e41a4b5df2"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#ga31fe9509dd15a46a416dc7e41a4b5df2">neforce::http::redis_reply_type</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a852438d026c018c4307b916406f98c62">redis_reply_type::nil</a>
+, <a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a9acb44549b41563697bb490144ec6258">redis_reply_type::status</a>
+, <a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">redis_reply_type::error</a>
+, <a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a5cce324307dbd081396cfcbcf0377733">redis_reply_type::integer_value</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a863a85b49df560a48bb166fcbf59f8b4">redis_reply_type::string_value</a>
+, <a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2af1f713c9e000f5d3f280adbd124df4f5">redis_reply_type::array</a>
+, <a class="el" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2a6a073a7bff2d0471178738aa4ab72b80">redis_reply_type::transport_error</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga31fe9509dd15a46a416dc7e41a4b5df2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 响应类型  <a href="group___h_t_t_p_session.html#ga31fe9509dd15a46a416dc7e41a4b5df2">更多...</a><br /></td></tr>
+<tr class="memitem:gac874be5ccc1faa7455c2c0943e618f31" id="r_gac874be5ccc1faa7455c2c0943e618f31"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#gac874be5ccc1faa7455c2c0943e618f31">neforce::http::redis_topology_mode</a> : uint8_t { <a class="el" href="group___h_t_t_p_session.html#ggac874be5ccc1faa7455c2c0943e618f31a06b2d4b91b5c9eaa8c20a1c270f95b3c">redis_topology_mode::cluster</a>
+, <a class="el" href="group___h_t_t_p_session.html#ggac874be5ccc1faa7455c2c0943e618f31aecadec2924e86bf88d622ceb0855382d">redis_topology_mode::sentinel</a>
+ }</td></tr>
+<tr class="memdesc:gac874be5ccc1faa7455c2c0943e618f31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redis 高可用拓扑模式  <a href="group___h_t_t_p_session.html#gac874be5ccc1faa7455c2c0943e618f31">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga0b61692a731d72b1ffa5f338c557f547" id="r_ga0b61692a731d72b1ffa5f338c557f547"><td class="memItemLeft"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#ga0b61692a731d72b1ffa5f338c557f547">neforce::http::redis_cluster_slot</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> key) noexcept</td></tr>
+<tr class="memdesc:ga0b61692a731d72b1ffa5f338c557f547"><td class="mdescLeft">&#160;</td><td class="mdescRight">计算 Redis Cluster 槽位  <br /></td></tr>
+<tr class="memitem:ga22c5f6852d2e9cfeffe7ea16326a2c11" id="r_ga22c5f6852d2e9cfeffe7ea16326a2c11"><td class="memItemLeft"><a class="el" href="classneforce_1_1optional.html">optional</a>&lt; <a class="el" href="structneforce_1_1http_1_1redis__redirect.html">redis_redirect</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#ga22c5f6852d2e9cfeffe7ea16326a2c11">neforce::http::redis_parse_redirect</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> error_message)</td></tr>
+<tr class="memdesc:ga22c5f6852d2e9cfeffe7ea16326a2c11"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 MOVED/ASK 错误  <br /></td></tr>
+<tr class="memitem:ga137f3103ec21746210e1b4ffaf6adde1" id="r_ga137f3103ec21746210e1b4ffaf6adde1"><td class="memItemLeft"><a class="el" href="classneforce_1_1shared__ptr.html">shared_ptr</a>&lt; <a class="el" href="classneforce_1_1http_1_1redis__transport.html">redis_transport</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p_session.html#ga137f3103ec21746210e1b4ffaf6adde1">neforce::http::redis_make_transport</a> (const <a class="el" href="structneforce_1_1http_1_1redis__endpoint.html">redis_endpoint</a> &amp;endpoint)</td></tr>
+<tr class="memdesc:ga137f3103ec21746210e1b4ffaf6adde1"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建默认 Redis 传输  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
-<div class="textblock"><p>Redis会话存储后端 </p>
+<div class="textblock"><p>Redis 会话存储与 HA 路由 </p>
 
 <p class="definition">在文件 <a class="el" href="session__store__redis_8hpp_source.html">session_store_redis.hpp</a> 中定义.</p>
 </div></div><!-- contents -->
@@ -128,7 +195,7 @@ session_store_redis.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="session__store__redis_8hpp.html">session_store_redis.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

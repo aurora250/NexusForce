@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 错误码</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group___error_code.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___error_code.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -108,109 +129,151 @@ $(function(){initNavTree('group___error_code.html','',''); });
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">错误码  <a href="classneforce_1_1error__code.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Aerror_5Fcondition" id="r_neforce_3A_3Aerror_5Fcondition"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1error__condition.html">neforce::error_condition</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">错误条件  <a href="classneforce_1_1error__condition.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_5Ferror_5Fcategory" id="r_neforce_3A_3Ahttp_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http__error__category.html">neforce::http_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP错误类别  <a href="classneforce_1_1http__error__category.html#details">更多...</a><br /></td></tr>
 <tr class="memitem:neforce_3A_3Assl_5Ferror_5Fcategory" id="r_neforce_3A_3Assl_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1ssl__error__category.html">neforce::ssl_error_category</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">OpenSSL错误类别  <a href="classneforce_1_1ssl__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSL 错误类别  <a href="classneforce_1_1ssl__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Atls_5Ferror_5Fcategory" id="r_neforce_3A_3Atls_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1tls__error__category.html">neforce::tls_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">原生 TLS 错误类别  <a href="classneforce_1_1tls__error__category.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Anetwork_5Ferror_5Fcategory" id="r_neforce_3A_3Anetwork_5Ferror_5Fcategory"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1network__error__category.html">neforce::network_error_category</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">网络错误类别  <a href="classneforce_1_1network__error__category.html#details">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 枚举</h2></td></tr>
 <tr class="memitem:ga38f004367057c8366c3e941dd4070681" id="r_ga38f004367057c8366c3e941dd4070681"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga38f004367057c8366c3e941dd4070681">neforce::errc</a> : int32_t { <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">errc::success</a> = 0
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8ab69162f060cc46b805b3265ad1cdf1">errc::address_family_not_supported</a> = EAFNOSUPPORT
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8e2bc80599069d337b43dff6edfb6891">errc::address_in_use</a> = EADDRINUSE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a20abf2ffbf6e82e36405843f269d6438">errc::address_not_available</a> = EADDRNOTAVAIL
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a260ca9dd8a4577fc00b7bd5810298076">errc::success</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8ab69162f060cc46b805b3265ad1cdf1">errc::address_family_not_supported</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8e2bc80599069d337b43dff6edfb6891">errc::address_in_use</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a20abf2ffbf6e82e36405843f269d6438">errc::address_not_available</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681ab5580b198f691ab2df12f5e2ab974373">errc::already_connected</a> = EISCONN
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a1b245b26b5ea3428c050d7f1503d7715">errc::argument_list_too_long</a> = E2BIG
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4b82222a0895b538d0597092b3ceab3e">errc::argument_out_of_domain</a> = EDOM
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aaf169f73a82794128aa491c4b4f1c071">errc::bad_address</a> = EFAULT
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681ab5580b198f691ab2df12f5e2ab974373">errc::already_connected</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a1b245b26b5ea3428c050d7f1503d7715">errc::argument_list_too_long</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4b82222a0895b538d0597092b3ceab3e">errc::argument_out_of_domain</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aaf169f73a82794128aa491c4b4f1c071">errc::bad_address</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a9941c5c8c58ff058b870e94e96ac38e1">errc::bad_file_descriptor</a> = EBADF
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">errc::invalid_argument</a> = EINVAL
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a143653b075bff946193644ba6d97fa5d">errc::value_too_large</a> = EOVERFLOW
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8e0fafb181567cc468e1ee81983d739d">errc::result_out_of_range</a> = ERANGE
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a9941c5c8c58ff058b870e94e96ac38e1">errc::bad_file_descriptor</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ae55d43eabeefe5a8271b4a3c898bd18f">errc::invalid_argument</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a143653b075bff946193644ba6d97fa5d">errc::value_too_large</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a8e0fafb181567cc468e1ee81983d739d">errc::result_out_of_range</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">errc::broken_pipe</a> = EPIPE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2f8f27a7eef1ad585c7ab6f25a6c2c79">errc::connection_aborted</a> = ECONNABORTED
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a81cf222a9b1530171fdfd66c3f734989">errc::connection_already_in_progress</a> = EALREADY
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a53793ee58fc24168a0d6549c3cb2df8e">errc::connection_refused</a> = ECONNREFUSED
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a2f0338eed54503152be1d31c93c9c2f1">errc::broken_pipe</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2f8f27a7eef1ad585c7ab6f25a6c2c79">errc::connection_aborted</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a81cf222a9b1530171fdfd66c3f734989">errc::connection_already_in_progress</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a53793ee58fc24168a0d6549c3cb2df8e">errc::connection_refused</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abf39bfc8665384194e343c08ab344405">errc::connection_reset</a> = ECONNRESET
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a326032e01f2a5e14c7f730f4d03d753a">errc::destination_address_required</a> = EDESTADDRREQ
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681afe2377fbd16d7f335474e1df7d6376bf">errc::host_unreachable</a> = EHOSTUNREACH
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ade5f4bc2f8a4690176e22e83196b9fd3">errc::message_size</a> = EMSGSIZE
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abf39bfc8665384194e343c08ab344405">errc::connection_reset</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a326032e01f2a5e14c7f730f4d03d753a">errc::destination_address_required</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681afe2377fbd16d7f335474e1df7d6376bf">errc::host_unreachable</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ade5f4bc2f8a4690176e22e83196b9fd3">errc::message_size</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a93b16d34b1689f66f0cfed60e99c0009">errc::network_down</a> = ENETDOWN
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a0e1d200ae35ede416bf85f84093ce37a">errc::network_reset</a> = ENETRESET
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a608a68344b4eb1fe0690861a83828816">errc::network_unreachable</a> = ENETUNREACH
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a618ead44397b73cf0baa08b460b66c39">errc::no_buffer_space</a> = ENOBUFS
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a93b16d34b1689f66f0cfed60e99c0009">errc::network_down</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a0e1d200ae35ede416bf85f84093ce37a">errc::network_reset</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a608a68344b4eb1fe0690861a83828816">errc::network_unreachable</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a618ead44397b73cf0baa08b460b66c39">errc::no_buffer_space</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abed8a9032d9366c28582a0ad59a31525">errc::no_protocol_option</a> = ENOPROTOOPT
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a69c2dbb5917ca550a862e9c1c839bca1">errc::not_connected</a> = ENOTCONN
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4c7eb50b6d86ac8a130ebebc18dbe263">errc::operation_in_progress</a> = EINPROGRESS
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a738abdaead9cd7b2e2ea19a34764b385">errc::operation_would_block</a> = EWOULDBLOCK
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abed8a9032d9366c28582a0ad59a31525">errc::no_protocol_option</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a69c2dbb5917ca550a862e9c1c839bca1">errc::not_connected</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4c7eb50b6d86ac8a130ebebc18dbe263">errc::operation_in_progress</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a738abdaead9cd7b2e2ea19a34764b385">errc::operation_would_block</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">errc::protocol_error</a> = EPROTO
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa2635acef8b9a3e1c40923829722d472">errc::protocol_not_supported</a> = EPROTONOSUPPORT
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ac1a620a30954dc9402a811453c2c3e3f">errc::stream_timeout</a> = ETIME
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">errc::timed_out</a> = ETIMEDOUT
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a9665c745d0a9132d8da6ed55e89a0564">errc::protocol_error</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa2635acef8b9a3e1c40923829722d472">errc::protocol_not_supported</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ac1a620a30954dc9402a811453c2c3e3f">errc::stream_timeout</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a56c27b1ab1a5a5a0eae853cabb4dc0c1">errc::timed_out</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a81cac28a38438710de9856af4a8bcd0b">errc::wrong_protocol_type</a> = EPROTOTYPE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6177070a517d51a4382ab0d7c88e5b58">errc::cross_device_link</a> = EXDEV
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ab3ab5338a00f49c4451851cc5442f370">errc::device_or_resource_busy</a> = EBUSY
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6a336135d33e62f49edc55f29354e12e">errc::directory_not_empty</a> = ENOTEMPTY
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a81cac28a38438710de9856af4a8bcd0b">errc::wrong_protocol_type</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6177070a517d51a4382ab0d7c88e5b58">errc::cross_device_link</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ab3ab5338a00f49c4451851cc5442f370">errc::device_or_resource_busy</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6a336135d33e62f49edc55f29354e12e">errc::directory_not_empty</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a41edf636e3c7b59f797348fc58472258">errc::file_exists</a> = EEXIST
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa1e14bfb89b41ddf654b1772c8fd2e74">errc::file_too_large</a> = EFBIG
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6e56e6ed055b9771b8192a4f229fee27">errc::filename_too_long</a> = ENAMETOOLONG
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a45fe7da1767194b580aeba752d7b44ae">errc::inappropriate_io_control_operation</a> = ENOTTY
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a41edf636e3c7b59f797348fc58472258">errc::file_exists</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa1e14bfb89b41ddf654b1772c8fd2e74">errc::file_too_large</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6e56e6ed055b9771b8192a4f229fee27">errc::filename_too_long</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a45fe7da1767194b580aeba752d7b44ae">errc::inappropriate_io_control_operation</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abd86a2c65caf6a270b916234ab321ce3">errc::invalid_seek</a> = ESPIPE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681acccc32f2a5f7dc7b87d2f85daea66789">errc::io_error</a> = EIO
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681af3c51d7ea75a76f26c0a2bdc00c4e006">errc::is_a_directory</a> = EISDIR
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a1a5334dd8d1ca56e33887bd44630641b">errc::no_space_on_device</a> = ENOSPC
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abd86a2c65caf6a270b916234ab321ce3">errc::invalid_seek</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681acccc32f2a5f7dc7b87d2f85daea66789">errc::io_error</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681af3c51d7ea75a76f26c0a2bdc00c4e006">errc::is_a_directory</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a1a5334dd8d1ca56e33887bd44630641b">errc::no_space_on_device</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a5c83a012eac17bbf458df5804801e373">errc::no_such_device_or_address</a> = ENXIO
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681af42b2e58729e2783b683c8610977fc22">errc::no_such_device</a> = ENODEV
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2e70fc89b08f26fa3fc77694c91e8f7a">errc::no_such_file_or_directory</a> = ENOENT
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a21e867ca95e1dfecff4701863547dcec">errc::not_a_directory</a> = ENOTDIR
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a5c83a012eac17bbf458df5804801e373">errc::no_such_device_or_address</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681af42b2e58729e2783b683c8610977fc22">errc::no_such_device</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2e70fc89b08f26fa3fc77694c91e8f7a">errc::no_such_file_or_directory</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a21e867ca95e1dfecff4701863547dcec">errc::not_a_directory</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a06108efce8ef1cd8aa4cc440f8b4317f">errc::read_only_file_system</a> = EROFS
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad2f80f12d22bb099fcf1062db660b567">errc::text_file_busy</a> = ETXTBSY
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a3130d1d4e000cdc1e7c47013e313c10e">errc::too_many_files_open_in_system</a> = ENFILE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aed2c33c8fe874cfeba6f4a7747c62d05">errc::too_many_files_open</a> = EMFILE
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a06108efce8ef1cd8aa4cc440f8b4317f">errc::read_only_file_system</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad2f80f12d22bb099fcf1062db660b567">errc::text_file_busy</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a3130d1d4e000cdc1e7c47013e313c10e">errc::too_many_files_open_in_system</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aed2c33c8fe874cfeba6f4a7747c62d05">errc::too_many_files_open</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abfe22fc9b27a8ff13186aba60b6bc5c8">errc::too_many_links</a> = EMLINK
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a33c78baca1480479c88aa4d50cb68206">errc::too_many_symbolic_link_levels</a> = ELOOP
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad08d4c854a6810cebd2a8ab61876f919">errc::no_child_process</a> = ECHILD
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad91a9b8a734f2bef4b778f89806cbab7">errc::no_such_process</a> = ESRCH
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681abfe22fc9b27a8ff13186aba60b6bc5c8">errc::too_many_links</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a33c78baca1480479c88aa4d50cb68206">errc::too_many_symbolic_link_levels</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad08d4c854a6810cebd2a8ab61876f919">errc::no_child_process</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ad91a9b8a734f2bef4b778f89806cbab7">errc::no_such_process</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a8344b3d509942f035d5e303022f9b986">errc::operation_not_permitted</a> = EPERM
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ae8ee838822072f02738dbd7d97ea03fc">errc::permission_denied</a> = EACCES
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aafdb5594dc3e484fc1bfd7c564d550c1">errc::not_enough_memory</a> = ENOMEM
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a58688487c3e24313637a76bd29881e64">errc::no_lock_available</a> = ENOLCK
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681a8344b3d509942f035d5e303022f9b986">errc::operation_not_permitted</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681ae8ee838822072f02738dbd7d97ea03fc">errc::permission_denied</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aafdb5594dc3e484fc1bfd7c564d550c1">errc::not_enough_memory</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a58688487c3e24313637a76bd29881e64">errc::no_lock_available</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681afadb76763385627e57ec386c9b6038f0">errc::interrupted</a> = EINTR
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2abac2fa6722c56b2ea17ac6c4097f68">errc::owner_dead</a> = EOWNERDEAD
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6805059549401365b824b54573a6f46e">errc::state_not_recoverable</a> = ENOTRECOVERABLE
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4dfaf9c996cf045f32d17edc9754fc95">errc::executable_format_error</a> = ENOEXEC
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681afadb76763385627e57ec386c9b6038f0">errc::interrupted</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a2abac2fa6722c56b2ea17ac6c4097f68">errc::owner_dead</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a6805059549401365b824b54573a6f46e">errc::state_not_recoverable</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a4dfaf9c996cf045f32d17edc9754fc95">errc::executable_format_error</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681aa33c516bbdfb179cef733c8daeb97bed">errc::function_not_supported</a> = ENOSYS
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a53a9e57a679708b2d8ff0ccd8ec96b18">errc::illegal_byte_sequence</a> = EILSEQ
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa55e82356e9721946aa9ba954733c6f0">errc::not_supported</a> = ENOTSUP
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a69bf074bf052ee4c9047b62fe7c24569">errc::operation_not_supported</a> = EOPNOTSUPP
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681aa33c516bbdfb179cef733c8daeb97bed">errc::function_not_supported</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a53a9e57a679708b2d8ff0ccd8ec96b18">errc::illegal_byte_sequence</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aa55e82356e9721946aa9ba954733c6f0">errc::not_supported</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a69bf074bf052ee4c9047b62fe7c24569">errc::operation_not_supported</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681aeec0f03ad92584c78835c10ab79d7f42">errc::no_message_available</a> = ENODATA
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681acec935db07cfc57caafa37e98eafb213">errc::no_message</a> = ENOMSG
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a> = ECANCELED
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aed65f7649c6f0e365673d65a9d8119d8">errc::resource_deadlock_would_occur</a> = EDEADLK
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681aeec0f03ad92584c78835c10ab79d7f42">errc::no_message_available</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681acec935db07cfc57caafa37e98eafb213">errc::no_message</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681afd3d0bdcc9eb9e68534b7d055c5fe586">errc::operation_canceled</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681aed65f7649c6f0e365673d65a9d8119d8">errc::resource_deadlock_would_occur</a>
 , <br />
-&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681ae46a97ea2906921c8c626890bde832cf">errc::resource_unavailable_try_again</a> = EAGAIN
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a054e5b4ff59331386872de744d661719">errc::identifier_removed</a> = EIDRM
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681add431dfaf61ea842693dca8be1ebcaf7">errc::no_link</a> = ENOLINK
-, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a22ac64bb14c46bcbc338a21950b6e722">errc::not_a_socket</a> = ENOTSOCK
+&#160;&#160;<a class="el" href="#gga38f004367057c8366c3e941dd4070681ae46a97ea2906921c8c626890bde832cf">errc::resource_unavailable_try_again</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a054e5b4ff59331386872de744d661719">errc::identifier_removed</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681add431dfaf61ea842693dca8be1ebcaf7">errc::no_link</a>
+, <a class="el" href="#gga38f004367057c8366c3e941dd4070681a22ac64bb14c46bcbc338a21950b6e722">errc::not_a_socket</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga38f004367057c8366c3e941dd4070681"><td class="mdescLeft">&#160;</td><td class="mdescRight">系统错误码枚举  <a href="#ga38f004367057c8366c3e941dd4070681">更多...</a><br /></td></tr>
+<tr class="memitem:ga0eb86ec98d7ee6646ecf1987adb80b74" id="r_ga0eb86ec98d7ee6646ecf1987adb80b74"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga0eb86ec98d7ee6646ecf1987adb80b74">neforce::tls_errc</a> : int32_t { <br />
+&#160;&#160;<a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564">tls_errc::protocol_error</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432">tls_errc::unexpected_message</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7">tls_errc::decode_error</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e">tls_errc::decrypt_error</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af">tls_errc::bad_record_mac</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c">tls_errc::record_overflow</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4">tls_errc::handshake_failure</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b">tls_errc::bad_certificate</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2">tls_errc::certificate_expired</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086">tls_errc::unknown_ca</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63">tls_errc::hostname_mismatch</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6">tls_errc::no_application_protocol</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5">tls_errc::unsupported_version</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5">tls_errc::unsupported_cipher</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394">tls_errc::unsupported_group</a>
+, <a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec">tls_errc::would_block</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac">tls_errc::closed</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga0eb86ec98d7ee6646ecf1987adb80b74"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 错误码  <a href="#ga0eb86ec98d7ee6646ecf1987adb80b74">更多...</a><br /></td></tr>
+<tr class="memitem:ga32f2f9b9c9f383cfadd6afc23908fb44" id="r_ga32f2f9b9c9f383cfadd6afc23908fb44"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga32f2f9b9c9f383cfadd6afc23908fb44">neforce::network_errc</a> { <br />
+&#160;&#160;<a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc">network_errc::timeout</a>
+, <a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec">network_errc::network_error</a>
+, <a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d">network_errc::parse_error</a>
+, <a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f">network_errc::server_failure</a>
+, <br />
+&#160;&#160;<a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980">network_errc::truncated</a>
+, <a class="el" href="#gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09">network_errc::no_record</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga32f2f9b9c9f383cfadd6afc23908fb44"><td class="mdescLeft">&#160;</td><td class="mdescRight">网络通用错误码  <a href="#ga32f2f9b9c9f383cfadd6afc23908fb44">更多...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
@@ -224,8 +287,15 @@ $(function(){initNavTree('group___error_code.html','',''); });
 <tr class="memdesc:ga895e4a66fd0b19a4b685c2963820ec00"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取系统错误类别单例  <br /></td></tr>
 <tr class="memitem:ga7da0a00b538fca01dcfea41a3feb8321" id="r_ga7da0a00b538fca01dcfea41a3feb8321"><td class="memItemLeft"><a class="el" href="classneforce_1_1error__code.html">error_code</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga7da0a00b538fca01dcfea41a3feb8321">neforce::last_error</a> () noexcept</td></tr>
 <tr class="memdesc:ga7da0a00b538fca01dcfea41a3feb8321"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前系统错误码  <br /></td></tr>
+<tr class="memitem:ga440c781a128fa1731075659d06e9a79c" id="r_ga440c781a128fa1731075659d06e9a79c"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga440c781a128fa1731075659d06e9a79c">neforce::http_category</a> () noexcept</td></tr>
+<tr class="memdesc:ga440c781a128fa1731075659d06e9a79c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取HTTP错误类别单例  <br /></td></tr>
 <tr class="memitem:ga21291bf64d44470ffbd9d85fc8340fe5" id="r_ga21291bf64d44470ffbd9d85fc8340fe5"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga21291bf64d44470ffbd9d85fc8340fe5">neforce::ssl_category</a> () noexcept</td></tr>
 <tr class="memdesc:ga21291bf64d44470ffbd9d85fc8340fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取SSL错误类别单例  <br /></td></tr>
+<tr class="memitem:ga776d5ee18c09f77a55033cc4169a5fd8" id="r_ga776d5ee18c09f77a55033cc4169a5fd8"><td class="memItemLeft"><a id="ga776d5ee18c09f77a55033cc4169a5fd8" name="ga776d5ee18c09f77a55033cc4169a5fd8"></a>
+const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><b>neforce::tls_category</b> () noexcept</td></tr>
+<tr class="memdesc:ga776d5ee18c09f77a55033cc4169a5fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取原生 TLS 错误类别单例 <br /></td></tr>
+<tr class="memitem:ga7dbe75036a7dcaef33353baf63f8c497" id="r_ga7dbe75036a7dcaef33353baf63f8c497"><td class="memItemLeft">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga7dbe75036a7dcaef33353baf63f8c497">neforce::network_category</a> () noexcept</td></tr>
+<tr class="memdesc:ga7dbe75036a7dcaef33353baf63f8c497"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取网络错误类别单例  <br /></td></tr>
 <tr class="memitem:ga52a4236c9579cb54331eb063e9ab38cc" id="r_ga52a4236c9579cb54331eb063e9ab38cc"><td class="memItemLeft">static const error_category &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ga52a4236c9579cb54331eb063e9ab38cc">neforce::error_category::generic</a> () noexcept</td></tr>
 <tr class="memdesc:ga52a4236c9579cb54331eb063e9ab38cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取通用错误类别单例  <br /></td></tr>
 <tr class="memitem:gadbaaf9541588fa4235c8e0972ee09e6f" id="r_gadbaaf9541588fa4235c8e0972ee09e6f"><td class="memItemLeft">static const error_category &amp;&#160;</td><td class="memItemRight"><a class="el" href="#gadbaaf9541588fa4235c8e0972ee09e6f">neforce::error_category::system</a> () noexcept</td></tr>
@@ -415,6 +485,108 @@ $(function(){initNavTree('group___error_code.html','',''); });
 
 </div>
 </div>
+<a id="ga32f2f9b9c9f383cfadd6afc23908fb44" name="ga32f2f9b9c9f383cfadd6afc23908fb44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga32f2f9b9c9f383cfadd6afc23908fb44">&#9670;&#160;</a></span>network_errc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga32f2f9b9c9f383cfadd6afc23908fb44">neforce::network_errc</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>网络通用错误码 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc" name="gga32f2f9b9c9f383cfadd6afc23908fb44a90272dda245ae1fb3cf197e91a8689dc"></a>timeout&#160;</td><td class="fielddoc"><p>查询超时 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec" name="gga32f2f9b9c9f383cfadd6afc23908fb44a294ea92b1494a8527fab4be63404daec"></a>network_error&#160;</td><td class="fielddoc"><p>网络错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d" name="gga32f2f9b9c9f383cfadd6afc23908fb44a456e19aeafa334241c7ff3f589547f9d"></a>parse_error&#160;</td><td class="fielddoc"><p>解析错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f" name="gga32f2f9b9c9f383cfadd6afc23908fb44a3a169f67a2b179c0dcdd889bfce54d5f"></a>server_failure&#160;</td><td class="fielddoc"><p>服务器失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980" name="gga32f2f9b9c9f383cfadd6afc23908fb44aac273a9aa2a7a6e63ef477fa7f6d1980"></a>truncated&#160;</td><td class="fielddoc"><p>响应被截断 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09" name="gga32f2f9b9c9f383cfadd6afc23908fb44ad127767c98ad4b2df5e1ced8f906ee09"></a>no_record&#160;</td><td class="fielddoc"><p>无记录 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="network__exception_8hpp_source.html">network_exception.hpp</a> 第 <a class="el" href="network__exception_8hpp_source.html#l00015">15</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ga0eb86ec98d7ee6646ecf1987adb80b74" name="ga0eb86ec98d7ee6646ecf1987adb80b74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0eb86ec98d7ee6646ecf1987adb80b74">&#9670;&#160;</a></span>tls_errc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga0eb86ec98d7ee6646ecf1987adb80b74">neforce::tls_errc</a> : <a class="el" href="group___core_types.html#gaa0af497ed9ed410d4c911b409653515a">int32_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>TLS 错误码 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564" name="gga0eb86ec98d7ee6646ecf1987adb80b74a9665c745d0a9132d8da6ed55e89a0564"></a>protocol_error&#160;</td><td class="fielddoc"><p>协议错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432" name="gga0eb86ec98d7ee6646ecf1987adb80b74a597cfdb46675641f694b1f918760d432"></a>unexpected_message&#160;</td><td class="fielddoc"><p>意外的握手消息 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7" name="gga0eb86ec98d7ee6646ecf1987adb80b74a3cb045915778215e2fced65afb8434d7"></a>decode_error&#160;</td><td class="fielddoc"><p>解码错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e" name="gga0eb86ec98d7ee6646ecf1987adb80b74ae75cba472a2ac192de9a705aee85463e"></a>decrypt_error&#160;</td><td class="fielddoc"><p>解密错误 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af" name="gga0eb86ec98d7ee6646ecf1987adb80b74a8fd1a30f4f67f92962d89771ec9d47af"></a>bad_record_mac&#160;</td><td class="fielddoc"><p>记录认证失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c" name="gga0eb86ec98d7ee6646ecf1987adb80b74a2695b59c259f00730dc5b5d42ac2139c"></a>record_overflow&#160;</td><td class="fielddoc"><p>记录超长 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4" name="gga0eb86ec98d7ee6646ecf1987adb80b74a79db796776246d2c3aaca8b375e662c4"></a>handshake_failure&#160;</td><td class="fielddoc"><p>握手失败 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b" name="gga0eb86ec98d7ee6646ecf1987adb80b74aa122ea521767a141ab57b4d536bd096b"></a>bad_certificate&#160;</td><td class="fielddoc"><p>证书非法 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2" name="gga0eb86ec98d7ee6646ecf1987adb80b74a8d63d2bcd5d2d335aafbac7d5d6853f2"></a>certificate_expired&#160;</td><td class="fielddoc"><p>证书过期 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086" name="gga0eb86ec98d7ee6646ecf1987adb80b74adb7f455b40363afef20f7b4e52287086"></a>unknown_ca&#160;</td><td class="fielddoc"><p>未知 CA </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63" name="gga0eb86ec98d7ee6646ecf1987adb80b74ab5cd6b545a328c9d5acbdb8188da8e63"></a>hostname_mismatch&#160;</td><td class="fielddoc"><p>主机名不匹配 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6" name="gga0eb86ec98d7ee6646ecf1987adb80b74a65444c751cbdb326fe7719d61e9ebcf6"></a>no_application_protocol&#160;</td><td class="fielddoc"><p>ALPN 无匹配协议 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5" name="gga0eb86ec98d7ee6646ecf1987adb80b74a2af01f2c39c66a1641045dd660e839b5"></a>unsupported_version&#160;</td><td class="fielddoc"><p>不支持的协议版本 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5" name="gga0eb86ec98d7ee6646ecf1987adb80b74a3b7166ee24eabe511343c304c2189ff5"></a>unsupported_cipher&#160;</td><td class="fielddoc"><p>不支持的密码套件 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394" name="gga0eb86ec98d7ee6646ecf1987adb80b74afd3cd39198976fc12fb544954ac1b394"></a>unsupported_group&#160;</td><td class="fielddoc"><p>不支持的密钥交换组 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec" name="gga0eb86ec98d7ee6646ecf1987adb80b74ab8328ce74de4af0fd6e177d2f9a840ec"></a>would_block&#160;</td><td class="fielddoc"><p>需要重试 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac" name="gga0eb86ec98d7ee6646ecf1987adb80b74a349e686330723975502e9ef4f939a5ac"></a>closed&#160;</td><td class="fielddoc"><p>连接已关闭 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="ssl__exception_8hpp_source.html">ssl_exception.hpp</a> 第 <a class="el" href="ssl__exception_8hpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
 <a id="ga52a4236c9579cb54331eb063e9ab38cc" name="ga52a4236c9579cb54331eb063e9ab38cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga52a4236c9579cb54331eb063e9ab38cc">&#9670;&#160;</a></span>generic()</h2>
@@ -476,9 +648,41 @@ $(function(){initNavTree('group___error_code.html','',''); });
 <p>获取通用错误类别单例 </p>
 <dl class="section return"><dt>返回</dt><dd>通用错误类别引用 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="error__code_8hpp_source.html#l00151">make_error_code()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00121">make_error_condition()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a>, <a class="el" href="task_8hpp_source.html#l00080">make_error_code()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00130">make_error_condition()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="error__condition_8hpp_source.html#l00073">neforce::error_condition::clear()</a>, <a class="el" href="error__category_8hpp_source.html#l00126">neforce::error_category::generic()</a>, <a class="el" href="error__code_8hpp_source.html#l00151">make_error_code()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00121">make_error_condition()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="error__condition_8hpp_source.html#l00073">neforce::error_condition::clear()</a>, <a class="el" href="channel_8hpp_source.html#l00619">neforce::channel&lt; T &gt;::close()</a>, <a class="el" href="error__category_8hpp_source.html#l00126">neforce::error_category::generic()</a>, <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a>, <a class="el" href="cancellation_8hpp_source.html#l00042">make_cancellation_error()</a>, <a class="el" href="error__code_8hpp_source.html#l00160">make_error_code()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00130">make_error_condition()</a>.</p>
+
+</div>
+</div>
+<a id="ga440c781a128fa1731075659d06e9a79c" name="ga440c781a128fa1731075659d06e9a79c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga440c781a128fa1731075659d06e9a79c">&#9670;&#160;</a></span>http_category()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp; neforce::http_category </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取HTTP错误类别单例 </p>
+<dl class="section return"><dt>返回</dt><dd>HTTP错误类别引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga440c781a128fa1731075659d06e9a79c">http_category()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga440c781a128fa1731075659d06e9a79c">http_category()</a>.</p>
 
 </div>
 </div>
@@ -546,11 +750,9 @@ $(function(){initNavTree('group___error_code.html','',''); });
 </dl>
 <dl class="section return"><dt>返回</dt><dd>关联 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4" title="获取通用错误类别单例">generic_category()</a> 的错误码 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="error__code_8hpp_source.html">error_code.hpp</a> 第 <a class="el" href="error__code_8hpp_source.html#l00151">151</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="error__code_8hpp_source.html">error_code.hpp</a> 第 <a class="el" href="error__code_8hpp_source.html#l00160">160</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__code_8hpp_source.html#l00151">make_error_code()</a>.</p>
-
-<p class="reference">被这些函数引用 <a class="el" href="error__code_8hpp_source.html#l00054">neforce::error_code::error_code()</a>, <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__code_8hpp_source.html#l00151">make_error_code()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="task_8hpp_source.html#l00080">make_error_code()</a>.</p>
 
 </div>
 </div>
@@ -586,11 +788,43 @@ $(function(){initNavTree('group___error_code.html','',''); });
 </dl>
 <dl class="section return"><dt>返回</dt><dd>关联 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4" title="获取通用错误类别单例">generic_category()</a> 的错误条件 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="error__condition_8hpp_source.html">error_condition.hpp</a> 第 <a class="el" href="error__condition_8hpp_source.html#l00121">121</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="error__condition_8hpp_source.html">error_condition.hpp</a> 第 <a class="el" href="error__condition_8hpp_source.html#l00130">130</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00121">make_error_condition()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00130">make_error_condition()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="error__condition_8hpp_source.html#l00056">neforce::error_condition::error_condition()</a>, <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00121">make_error_condition()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="error__condition_8hpp_source.html#l00056">neforce::error_condition::error_condition()</a>, <a class="el" href="#ga309a6ebbc58242dc5e090f91d55387d4">generic_category()</a> , 以及 <a class="el" href="error__condition_8hpp_source.html#l00130">make_error_condition()</a>.</p>
+
+</div>
+</div>
+<a id="ga7dbe75036a7dcaef33353baf63f8c497" name="ga7dbe75036a7dcaef33353baf63f8c497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7dbe75036a7dcaef33353baf63f8c497">&#9670;&#160;</a></span>network_category()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classneforce_1_1error__category.html">error_category</a> &amp; neforce::network_category </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取网络错误类别单例 </p>
+<dl class="section return"><dt>返回</dt><dd>网络错误类别引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ga7dbe75036a7dcaef33353baf63f8c497">network_category()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga7dbe75036a7dcaef33353baf63f8c497">network_category()</a>.</p>
 
 </div>
 </div>
@@ -622,7 +856,7 @@ $(function(){initNavTree('group___error_code.html','',''); });
 
 <p class="reference">引用了 <a class="el" href="#ga21291bf64d44470ffbd9d85fc8340fe5">ssl_category()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="#ga21291bf64d44470ffbd9d85fc8340fe5">ssl_category()</a>, <a class="el" href="ssl__exception_8hpp_source.html#l00080">neforce::ssl_exception::ssl_exception()</a> , 以及 <a class="el" href="ssl__exception_8hpp_source.html#l00089">neforce::ssl_exception::ssl_exception()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ga21291bf64d44470ffbd9d85fc8340fe5">ssl_category()</a>, <a class="el" href="ssl__exception_8hpp_source.html#l00132">neforce::ssl_exception::ssl_exception()</a> , 以及 <a class="el" href="ssl__exception_8hpp_source.html#l00140">neforce::ssl_exception::ssl_exception()</a>.</p>
 
 </div>
 </div>
@@ -656,7 +890,7 @@ $(function(){initNavTree('group___error_code.html','',''); });
 
 <p class="reference">引用了 <a class="el" href="error__category_8hpp_source.html#l00150">system()</a> , 以及 <a class="el" href="#ga895e4a66fd0b19a4b685c2963820ec00">neforce::system_category()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="cancellation__slot_8hpp_source.html#l00026">neforce::make_operation_aborted()</a> , 以及 <a class="el" href="error__category_8hpp_source.html#l00150">system()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="error__category_8hpp_source.html#l00150">system()</a>.</p>
 
 </div>
 </div>
@@ -686,7 +920,9 @@ $(function(){initNavTree('group___error_code.html','',''); });
 <p>获取系统错误类别单例 </p>
 <dl class="section return"><dt>返回</dt><dd>系统错误类别引用 </dd></dl>
 
-<p class="reference">被这些函数引用 <a class="el" href="error__code_8hpp_source.html#l00071">neforce::error_code::clear()</a>, <a class="el" href="structneforce_1_1socket__exception.html#a9d80a91da2a8eaf7da99e104dfd5204f">neforce::socket_exception::is_would_block()</a> , 以及 <a class="el" href="error__category_8hpp_source.html#l00150">neforce::error_category::system()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ga895e4a66fd0b19a4b685c2963820ec00">system_category()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="error__code_8hpp_source.html#l00071">neforce::error_code::clear()</a>, <a class="el" href="error__category_8hpp_source.html#l00150">neforce::error_category::system()</a> , 以及 <a class="el" href="#ga895e4a66fd0b19a4b685c2963820ec00">system_category()</a>.</p>
 
 </div>
 </div>
@@ -703,7 +939,7 @@ $(function(){initNavTree('group___error_code.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

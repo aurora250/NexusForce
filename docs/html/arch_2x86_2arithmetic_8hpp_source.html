@@ -1,0 +1,558 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: arithmetic.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('arch_2x86_2arithmetic_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">arch/x86/arithmetic.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;NeForce/core/simd/scalar/arithmetic.hpp&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#ifdef NEFORCE_SIMD_BRANCH_X86</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>NEFORCE_BEGIN_SIMD__</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga89cfcc2456ed349aee390bb7d31c5780">add_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    return ::_mm_add_epi8(a, b);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">return</span> scalar::add_i8(a, b);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga3c0a5bf84f38f155b2b850cc56261206">add_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    return ::_mm_add_epi16(a, b);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">return</span> scalar::add_i16(a, b);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6180d860bc858f6aa60b9bade00ba426">add_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    return ::_mm_add_epi32(a, b);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> scalar::add_i32(a, b);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6993d141e2225f4543629221279635eb">add_i64</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    return ::_mm_add_epi64(a, b);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">return</span> scalar::add_i64(a, b);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga4cec9f71f41e74c2a3844a0fe9b7e71f">sub_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    return ::_mm_sub_epi8(a, b);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">return</span> scalar::sub_i8(a, b);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaa7ae5ff46d89c64cd9fb185fadd6707e">sub_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    return ::_mm_sub_epi16(a, b);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">return</span> scalar::sub_i16(a, b);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>}</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga2f15941c4c56c55549a0bf0b59cd049a">sub_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    return ::_mm_sub_epi32(a, b);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">return</span> scalar::sub_i32(a, b);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>}</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga713e9a71d1dd6b8cc72cb6c297e5c361">sub_i64</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    return ::_mm_sub_epi64(a, b);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">return</span> scalar::sub_i64(a, b);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gacd8ce308070c5b537b2a9168955cccf2">mullo_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    return ::_mm_mullo_epi16(a, b);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordflow">return</span> scalar::mullo_i16(a, b);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga52ac80076b5ece58b0f69065e2dce387">mullo_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    return ::_mm_mullo_epi32(a, b);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    const ::__m128i prod_even = ::_mm_mul_epu32(a, b);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    const ::__m128i prod_odd = ::_mm_mul_epu32(::_mm_srli_epi64(a, 32), ::_mm_srli_epi64(b, 32));</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    const ::__m128i shuf_even = _mm_shuffle_epi32(prod_even, _MM_SHUFFLE(2, 0, 2, 0));</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    const ::__m128i shuf_odd = _mm_shuffle_epi32(prod_odd, _MM_SHUFFLE(2, 0, 2, 0));</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    return ::_mm_unpacklo_epi32(shuf_even, shuf_odd);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">return</span> scalar::mullo_i32(a, b);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>}</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga83ac5912883d3173127ee1985243fb6d">mulhi_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    return ::_mm_mulhi_epi16(a, b);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">return</span> scalar::mulhi_i16(a, b);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>}</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gabb634ab097481f913842cf662fc7497a">madds_i8x16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    const ::__m128i zero = ::_mm_setzero_si128();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    const ::__m128i sign_a = ::_mm_cmpgt_epi8(zero, a);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    const ::__m128i sign_b = ::_mm_cmpgt_epi8(zero, b);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    const ::__m128i a_lo = ::_mm_unpacklo_epi8(a, sign_a);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    const ::__m128i a_hi = ::_mm_unpackhi_epi8(a, sign_a);</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    const ::__m128i b_lo = ::_mm_unpacklo_epi8(b, sign_b);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    const ::__m128i b_hi = ::_mm_unpackhi_epi8(b, sign_b);</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    const ::__m128i p_lo = ::_mm_mullo_epi16(a_lo, b_lo);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    const ::__m128i p_hi = ::_mm_mullo_epi16(a_hi, b_hi);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    return ::_mm_hadd_epi16(p_lo, p_hi);</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* sa = <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>*<span class="keyword">&gt;</span>(&amp;a);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keyword">const</span> <span class="keyword">auto</span>* sb = <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><a class="code hl_typedef" href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">int8_t</a>*<span class="keyword">&gt;</span>(&amp;b);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keyword">alignas</span>(16) int16_t result[8];</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 8; ++i) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <a class="code hl_typedef" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>[i] = <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a><span class="keyword">&gt;</span>(sa[<span class="keyword">static_cast&lt;</span>ptrdiff_t<span class="keyword">&gt;</span>(2 * i)]) *</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>                                                 <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a><span class="keyword">&gt;</span>(sb[<span class="keyword">static_cast&lt;</span>ptrdiff_t<span class="keyword">&gt;</span>(2 * i)]) +</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                                         <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a><span class="keyword">&gt;</span>(sa[<span class="keyword">static_cast&lt;</span>ptrdiff_t<span class="keyword">&gt;</span>(2 * i + 1)]) *</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                                                 <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">int16_t</a><span class="keyword">&gt;</span>(sb[<span class="keyword">static_cast&lt;</span>ptrdiff_t<span class="keyword">&gt;</span>(2 * i + 1)]));</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    }</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    return ::_mm_load_si128(<span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span>::__m128i*<span class="keyword">&gt;</span>(result));</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">return</span> scalar::madds_i8x16(a, b);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gad6ad5407e312ccb38a614ebc22c61525">saturated_add_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    return ::_mm_adds_epi8(a, b);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordflow">return</span> scalar::saturated_add_i8(a, b);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>}</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga17068866f5287612d03c059b66b54318">saturated_add_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    return ::_mm_adds_epi16(a, b);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">return</span> scalar::saturated_add_i16(a, b);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>}</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga88ae859c176e6d331f7c0e44b1ac0e96">saturated_add_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    return ::_mm_adds_epu8(a, b);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordflow">return</span> scalar::saturated_add_u8(a, b);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>}</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaf59aabcf67d0bc83c8d806c02bc97d90">saturated_add_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    return ::_mm_adds_epu16(a, b);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#ga17cbf58ee93644556b5b3f0b293e8ed3">sum</a> = ::_mm_add_epi16(a, b);</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi16(<span class="keyword">static_cast&lt;</span><span class="keywordtype">short</span><span class="keyword">&gt;</span>(0x8000));</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    const ::__m128i overflow = ::_mm_cmpgt_epi16(::_mm_xor_si128(a, sign), ::_mm_xor_si128(sum, sign));</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    return ::_mm_or_si128(overflow, sum);</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">return</span> scalar::saturated_add_u16(a, b);</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>}</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga31a6ff50c74a245a42bcb499a5c60e07">saturated_sub_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    return ::_mm_subs_epi8(a, b);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">return</span> scalar::saturated_sub_i8(a, b);</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>}</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga9d933373a985705eff8f19e636670558">saturated_sub_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    return ::_mm_subs_epi16(a, b);</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">return</span> scalar::saturated_sub_i16(a, b);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>}</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span></div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga80eea13b35cfaa1de3c261925fe50c2a">saturated_sub_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    return ::_mm_subs_epu8(a, b);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keywordflow">return</span> scalar::saturated_sub_u8(a, b);</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1f916c9e59a3c7654f408df593e59c82">saturated_sub_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    return ::_mm_subs_epu16(a, b);</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    const ::__m128i sub = ::_mm_sub_epi16(a, b);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi16(<span class="keyword">static_cast&lt;</span><span class="keywordtype">short</span><span class="keyword">&gt;</span>(0x8000));</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    const ::__m128i underflow = ::_mm_cmpgt_epi16(::_mm_xor_si128(b, sign), ::_mm_xor_si128(a, sign));</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    return ::_mm_andnot_si128(underflow, sub);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keywordflow">return</span> scalar::saturated_sub_u16(a, b);</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>}</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga3e870070c653541bce9811f211fa0747">abs_i8</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    return ::_mm_abs_epi8(v);</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    const ::__m128i mask = ::_mm_cmpgt_epi8(::_mm_setzero_si128(), v);</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    return ::_mm_or_si128(::_mm_and_si128(mask, ::_mm_sub_epi8(::_mm_setzero_si128(), v)), ::_mm_andnot_si128(mask, v));</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keywordflow">return</span> scalar::abs_i8(v);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>}</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span></div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1fe17fbdc722c3dff990048b620a3708">abs_i16</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    return ::_mm_abs_epi16(v);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    const ::__m128i mask = ::_mm_cmpgt_epi16(::_mm_setzero_si128(), v);</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    const ::__m128i neg = ::_mm_sub_epi16(::_mm_setzero_si128(), v);</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    return ::_mm_or_si128(::_mm_and_si128(mask, neg), ::_mm_andnot_si128(mask, v));</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keywordflow">return</span> scalar::abs_i16(v);</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>}</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span></div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga970714cc52be05ccf4af48ea827d17c5">abs_i32</a>(vec128_t v) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    return ::_mm_abs_epi32(v);</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    const ::__m128i mask = ::_mm_srai_epi32(v, 31);</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    const ::__m128i flipped = ::_mm_xor_si128(v, mask);</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    return ::_mm_sub_epi32(flipped, mask);</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    <span class="keywordflow">return</span> scalar::abs_i32(v);</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>}</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga332ea79acd6d9b88d51f6cb8c5e3e9f4">min_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    return ::_mm_min_epi8(a, b);</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi8(<span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(0x80));</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    const ::__m128i flipped_a = ::_mm_xor_si128(a, sign);</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    const ::__m128i flipped_b = ::_mm_xor_si128(b, sign);</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    return ::_mm_xor_si128(::_mm_min_epu8(flipped_a, flipped_b), sign);</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    <span class="keywordflow">return</span> scalar::min_i8(a, b);</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>}</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaabe83b3f932924004f9f7ec4f6f9de18">min_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    return ::_mm_min_epi16(a, b);</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="keywordflow">return</span> scalar::min_i16(a, b);</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>}</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga57ee3bc77180d6715b15fcb286a9cf80">min_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    return ::_mm_min_epi32(a, b);</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    const ::__m128i mask = ::_mm_cmpgt_epi32(b, a);</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    return ::_mm_or_si128(::_mm_and_si128(mask, a), ::_mm_andnot_si128(mask, b));</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="keywordflow">return</span> scalar::min_i32(a, b);</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>}</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span></div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gadab1659d902a097d55a116d0109e050d">min_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    return ::_mm_min_epu8(a, b);</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    <span class="keywordflow">return</span> scalar::min_u8(a, b);</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>}</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span></div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga6d0222f41c3b909735b568a6030e3244">min_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>    return ::_mm_min_epu16(a, b);</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    const ::__m128i offset = ::_mm_set1_epi16(<span class="keyword">static_cast&lt;</span><span class="keywordtype">short</span><span class="keyword">&gt;</span>(0x8000));</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    const ::__m128i mask = ::_mm_cmpgt_epi16(::_mm_sub_epi16(b, offset), ::_mm_sub_epi16(a, offset));</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>    return ::_mm_or_si128(::_mm_and_si128(mask, a), ::_mm_andnot_si128(mask, b));</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    <span class="keywordflow">return</span> scalar::min_u16(a, b);</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>}</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span></div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga0160ace1049fe46f09765ea367301151">min_u32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    return ::_mm_min_epu32(a, b);</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi32(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(0x80000000));</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>    const ::__m128i mask = ::_mm_cmpgt_epi32(::_mm_xor_si128(b, sign), ::_mm_xor_si128(a, sign));</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>    return ::_mm_or_si128(::_mm_and_si128(mask, a), ::_mm_andnot_si128(mask, b));</div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>    <span class="keywordflow">return</span> scalar::min_u32(a, b);</div>
+<div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00480" name="l00480"></a><span class="lineno">  480</span>}</div>
+<div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span></div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gafec1eb0ad094d87c84740c60f07dd8a6">max_i8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>    return ::_mm_max_epi8(a, b);</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi8(<span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(0x80));</div>
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>    return ::_mm_xor_si128(::_mm_max_epu8(::_mm_xor_si128(a, sign), ::_mm_xor_si128(b, sign)), sign);</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    <span class="keywordflow">return</span> scalar::max_i8(a, b);</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>}</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span></div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga8ba90725353f92453f514640b7764106">max_i16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    return ::_mm_max_epi16(a, b);</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    <span class="keywordflow">return</span> scalar::max_i16(a, b);</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>}</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span></div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga5f3780daec4cd689df66cc4cc1b99dd5">max_i32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>    return ::_mm_max_epi32(a, b);</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>    const ::__m128i mask = ::_mm_cmpgt_epi32(a, b);</div>
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>    return ::_mm_or_si128(::_mm_and_si128(mask, a), ::_mm_andnot_si128(mask, b));</div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    <span class="keywordflow">return</span> scalar::max_i32(a, b);</div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>}</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span></div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gaece1b503aec979ea5a0586dd2d2b51d7">max_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>    return ::_mm_max_epu8(a, b);</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    <span class="keywordflow">return</span> scalar::max_u8(a, b);</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>}</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span></div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gabb8dccd24223ef7afe2d6e2accc5be1a">max_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>    return ::_mm_max_epu16(a, b);</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>    const ::__m128i mask = ::_mm_cmpgt_epi16(a, b);</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>    const ::__m128i overflow = ::_mm_cmpgt_epi16(::_mm_xor_si128(a, ::_mm_set1_epi16(<span class="keyword">static_cast&lt;</span><span class="keywordtype">short</span><span class="keyword">&gt;</span>(0x8000))),</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>                                                 ::_mm_xor_si128(b, ::_mm_set1_epi16(<span class="keyword">static_cast&lt;</span><span class="keywordtype">short</span><span class="keyword">&gt;</span>(0x8000))));</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    return ::_mm_or_si128(::_mm_and_si128(overflow, a), ::_mm_andnot_si128(overflow, b));</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>    <span class="keywordflow">return</span> scalar::max_u16(a, b);</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>}</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span></div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#ga1bcc180f5f38c767bd8490c647d6cb52">max_u32</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_AVX2)</span></div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    return ::_mm_max_epu32(a, b);</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span><span class="preprocessor">#    elif defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    const ::__m128i <a class="code hl_function" href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">sign</a> = ::_mm_set1_epi32(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(0x80000000));</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    const ::__m128i mask = ::_mm_cmpgt_epi32(::_mm_xor_si128(a, sign), ::_mm_xor_si128(b, sign));</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>    return ::_mm_or_si128(::_mm_and_si128(mask, a), ::_mm_andnot_si128(mask, b));</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    <span class="keywordflow">return</span> scalar::max_u32(a, b);</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>}</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span></div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gac40f349a044e30cab62a63b9915a2dae">avg_u8</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    return ::_mm_avg_epu8(a, b);</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    <span class="keywordflow">return</span> scalar::avg_u8(a, b);</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>}</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span></div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span><a class="code hl_define" href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a> <a class="code hl_typedef" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> <a class="code hl_function" href="group___s_i_m_d.html#gae08218f6db72b4ab824079f02a6b1f35">avg_u16</a>(vec128_t a, vec128_t b) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span><span class="preprocessor">#    if defined(NEFORCE_SIMD_SSE2)</span></div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>    return ::_mm_avg_epu16(a, b);</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span><span class="preprocessor">#    else</span></div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>    <span class="keywordflow">return</span> scalar::avg_u16(a, b);</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span><span class="preprocessor">#    endif</span></div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>}</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span> <span class="comment">// SIMD</span></div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>NEFORCE_END_SIMD__</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_SIMD_ARITHMETIC_X86_HPP__</span></div>
+<div class="ttc" id="agroup___core_types_html_gac6f134e56c47f0f3a9e09fe035862ce1"><div class="ttname"><a href="group___core_types.html#gac6f134e56c47f0f3a9e09fe035862ce1">neforce::int16_t</a></div><div class="ttdeci">short int16_t</div><div class="ttdoc">16位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00103">typeinfo/types.hpp:103</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaf78d727d795c78f04880103b6258af39"><div class="ttname"><a href="group___core_types.html#gaf78d727d795c78f04880103b6258af39">neforce::int8_t</a></div><div class="ttdeci">signed char int8_t</div><div class="ttdoc">8位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00097">typeinfo/types.hpp:97</a></div></div>
+<div class="ttc" id="agroup___coroutine_html_ga40d1af08f5dcd924d9f0953cde5c6d14"><div class="ttname"><a href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">neforce::result</a></div><div class="ttdeci">expected&lt; T, error_code &gt; result</div><div class="ttdoc">协程结果类型</div><div class="ttdef"><b>定义</b> <a href="fiber_2task_8hpp_source.html#l00033">fiber/task.hpp:33</a></div></div>
+<div class="ttc" id="agroup___math_functions_html_ga17cbf58ee93644556b5b3f0b293e8ed3"><div class="ttname"><a href="group___math_functions.html#ga17cbf58ee93644556b5b3f0b293e8ed3">neforce::sum</a></div><div class="ttdeci">constexpr const T &amp; sum(const T &amp;x) noexcept</div><div class="ttdoc">单参数求和</div><div class="ttdef"><b>定义</b> <a href="math_8hpp_source.html#l00221">math.hpp:221</a></div></div>
+<div class="ttc" id="agroup___math_functions_html_gafbeebd881301d8e263f30b2b21f6ce11"><div class="ttname"><a href="group___math_functions.html#gafbeebd881301d8e263f30b2b21f6ce11">neforce::sign</a></div><div class="ttdeci">constexpr int sign(const T &amp;value) noexcept</div><div class="ttdoc">获取数值的符号</div><div class="ttdef"><b>定义</b> <a href="math_8hpp_source.html#l00256">math.hpp:256</a></div></div>
+<div class="ttc" id="agroup___performance_hints_html_ga844fe12cff03022a86002ef10fdc86b2"><div class="ttname"><a href="group___performance_hints.html#ga844fe12cff03022a86002ef10fdc86b2">NEFORCE_ALWAYS_INLINE_INLINE</a></div><div class="ttdeci">#define NEFORCE_ALWAYS_INLINE_INLINE</div><div class="ttdoc">强制内联并显式添加 inline 关键字</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00809">c++config.hpp:809</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga0160ace1049fe46f09765ea367301151"><div class="ttname"><a href="group___s_i_m_d.html#ga0160ace1049fe46f09765ea367301151">neforce::simd::min_u32</a></div><div class="ttdeci">vec128_t min_u32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00470">scalar/arithmetic.hpp:470</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga0ebf766978a7e2e91cd299bad0fd8c18"><div class="ttname"><a href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">neforce::simd::vec128_t</a></div><div class="ttdeci">::__m128i vec128_t</div><div class="ttdoc">128-bit 整型向量（16×i8 / 8×i16 / 4×i32 / 2×i64）</div><div class="ttdef"><b>定义</b> <a href="simd_2types_8hpp_source.html#l00059">simd/types.hpp:59</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga17068866f5287612d03c059b66b54318"><div class="ttname"><a href="group___s_i_m_d.html#ga17068866f5287612d03c059b66b54318">neforce::simd::saturated_add_i16</a></div><div class="ttdeci">vec128_t saturated_add_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00219">scalar/arithmetic.hpp:219</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1bcc180f5f38c767bd8490c647d6cb52"><div class="ttname"><a href="group___s_i_m_d.html#ga1bcc180f5f38c767bd8490c647d6cb52">neforce::simd::max_u32</a></div><div class="ttdeci">vec128_t max_u32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00564">scalar/arithmetic.hpp:564</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1f916c9e59a3c7654f408df593e59c82"><div class="ttname"><a href="group___s_i_m_d.html#ga1f916c9e59a3c7654f408df593e59c82">neforce::simd::saturated_sub_u16</a></div><div class="ttdeci">vec128_t saturated_sub_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00327">scalar/arithmetic.hpp:327</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga1fe17fbdc722c3dff990048b620a3708"><div class="ttname"><a href="group___s_i_m_d.html#ga1fe17fbdc722c3dff990048b620a3708">neforce::simd::abs_i16</a></div><div class="ttdeci">vec128_t abs_i16(vec128_t v) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00360">scalar/arithmetic.hpp:360</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga2f15941c4c56c55549a0bf0b59cd049a"><div class="ttname"><a href="group___s_i_m_d.html#ga2f15941c4c56c55549a0bf0b59cd049a">neforce::simd::sub_i32</a></div><div class="ttdeci">vec128_t sub_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00105">scalar/arithmetic.hpp:105</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga31a6ff50c74a245a42bcb499a5c60e07"><div class="ttname"><a href="group___s_i_m_d.html#ga31a6ff50c74a245a42bcb499a5c60e07">neforce::simd::saturated_sub_i8</a></div><div class="ttdeci">vec128_t saturated_sub_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00270">scalar/arithmetic.hpp:270</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga332ea79acd6d9b88d51f6cb8c5e3e9f4"><div class="ttname"><a href="group___s_i_m_d.html#ga332ea79acd6d9b88d51f6cb8c5e3e9f4">neforce::simd::min_i8</a></div><div class="ttdeci">vec128_t min_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00392">scalar/arithmetic.hpp:392</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga3c0a5bf84f38f155b2b850cc56261206"><div class="ttname"><a href="group___s_i_m_d.html#ga3c0a5bf84f38f155b2b850cc56261206">neforce::simd::add_i16</a></div><div class="ttdeci">vec128_t add_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00034">scalar/arithmetic.hpp:34</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga3e870070c653541bce9811f211fa0747"><div class="ttname"><a href="group___s_i_m_d.html#ga3e870070c653541bce9811f211fa0747">neforce::simd::abs_i8</a></div><div class="ttdeci">vec128_t abs_i8(vec128_t v) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00342">scalar/arithmetic.hpp:342</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga4cec9f71f41e74c2a3844a0fe9b7e71f"><div class="ttname"><a href="group___s_i_m_d.html#ga4cec9f71f41e74c2a3844a0fe9b7e71f">neforce::simd::sub_i8</a></div><div class="ttdeci">vec128_t sub_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00076">scalar/arithmetic.hpp:76</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga52ac80076b5ece58b0f69065e2dce387"><div class="ttname"><a href="group___s_i_m_d.html#ga52ac80076b5ece58b0f69065e2dce387">neforce::simd::mullo_i32</a></div><div class="ttdeci">vec128_t mullo_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 整数乘法（取低半部分）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00147">scalar/arithmetic.hpp:147</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga57ee3bc77180d6715b15fcb286a9cf80"><div class="ttname"><a href="group___s_i_m_d.html#ga57ee3bc77180d6715b15fcb286a9cf80">neforce::simd::min_i32</a></div><div class="ttdeci">vec128_t min_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00424">scalar/arithmetic.hpp:424</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga5f3780daec4cd689df66cc4cc1b99dd5"><div class="ttname"><a href="group___s_i_m_d.html#ga5f3780daec4cd689df66cc4cc1b99dd5">neforce::simd::max_i32</a></div><div class="ttdeci">vec128_t max_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00518">scalar/arithmetic.hpp:518</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6180d860bc858f6aa60b9bade00ba426"><div class="ttname"><a href="group___s_i_m_d.html#ga6180d860bc858f6aa60b9bade00ba426">neforce::simd::add_i32</a></div><div class="ttdeci">vec128_t add_i32(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00048">scalar/arithmetic.hpp:48</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6993d141e2225f4543629221279635eb"><div class="ttname"><a href="group___s_i_m_d.html#ga6993d141e2225f4543629221279635eb">neforce::simd::add_i64</a></div><div class="ttdeci">vec128_t add_i64(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">2 路 64-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00062">scalar/arithmetic.hpp:62</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga6d0222f41c3b909735b568a6030e3244"><div class="ttname"><a href="group___s_i_m_d.html#ga6d0222f41c3b909735b568a6030e3244">neforce::simd::min_u16</a></div><div class="ttdeci">vec128_t min_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00454">scalar/arithmetic.hpp:454</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga713e9a71d1dd6b8cc72cb6c297e5c361"><div class="ttname"><a href="group___s_i_m_d.html#ga713e9a71d1dd6b8cc72cb6c297e5c361">neforce::simd::sub_i64</a></div><div class="ttdeci">vec128_t sub_i64(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">2 路 64-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00119">scalar/arithmetic.hpp:119</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga80eea13b35cfaa1de3c261925fe50c2a"><div class="ttname"><a href="group___s_i_m_d.html#ga80eea13b35cfaa1de3c261925fe50c2a">neforce::simd::saturated_sub_u8</a></div><div class="ttdeci">vec128_t saturated_sub_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00312">scalar/arithmetic.hpp:312</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga83ac5912883d3173127ee1985243fb6d"><div class="ttname"><a href="group___s_i_m_d.html#ga83ac5912883d3173127ee1985243fb6d">neforce::simd::mulhi_i16</a></div><div class="ttdeci">vec128_t mulhi_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数乘法（取高半部分）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00161">scalar/arithmetic.hpp:161</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga88ae859c176e6d331f7c0e44b1ac0e96"><div class="ttname"><a href="group___s_i_m_d.html#ga88ae859c176e6d331f7c0e44b1ac0e96">neforce::simd::saturated_add_u8</a></div><div class="ttdeci">vec128_t saturated_add_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00240">scalar/arithmetic.hpp:240</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga89cfcc2456ed349aee390bb7d31c5780"><div class="ttname"><a href="group___s_i_m_d.html#ga89cfcc2456ed349aee390bb7d31c5780">neforce::simd::add_i8</a></div><div class="ttdeci">vec128_t add_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00019">scalar/arithmetic.hpp:19</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga8ba90725353f92453f514640b7764106"><div class="ttname"><a href="group___s_i_m_d.html#ga8ba90725353f92453f514640b7764106">neforce::simd::max_i16</a></div><div class="ttdeci">vec128_t max_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00502">scalar/arithmetic.hpp:502</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga970714cc52be05ccf4af48ea827d17c5"><div class="ttname"><a href="group___s_i_m_d.html#ga970714cc52be05ccf4af48ea827d17c5">neforce::simd::abs_i32</a></div><div class="ttdeci">vec128_t abs_i32(vec128_t v) noexcept</div><div class="ttdoc">4 路 32-bit 有符号整数绝对值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00376">scalar/arithmetic.hpp:376</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_ga9d933373a985705eff8f19e636670558"><div class="ttname"><a href="group___s_i_m_d.html#ga9d933373a985705eff8f19e636670558">neforce::simd::saturated_sub_i16</a></div><div class="ttdeci">vec128_t saturated_sub_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号饱和减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00291">scalar/arithmetic.hpp:291</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaa7ae5ff46d89c64cd9fb185fadd6707e"><div class="ttname"><a href="group___s_i_m_d.html#gaa7ae5ff46d89c64cd9fb185fadd6707e">neforce::simd::sub_i16</a></div><div class="ttdeci">vec128_t sub_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数减法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00091">scalar/arithmetic.hpp:91</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaabe83b3f932924004f9f7ec4f6f9de18"><div class="ttname"><a href="group___s_i_m_d.html#gaabe83b3f932924004f9f7ec4f6f9de18">neforce::simd::min_i16</a></div><div class="ttdeci">vec128_t min_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 有符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00408">scalar/arithmetic.hpp:408</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gabb634ab097481f913842cf662fc7497a"><div class="ttname"><a href="group___s_i_m_d.html#gabb634ab097481f913842cf662fc7497a">neforce::simd::madds_i8x16</a></div><div class="ttdeci">vec128_t madds_i8x16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">有符号 8-bit 相邻对乘加：将相邻 i8 相乘后累加为 i16</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00178">scalar/arithmetic.hpp:178</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gabb8dccd24223ef7afe2d6e2accc5be1a"><div class="ttname"><a href="group___s_i_m_d.html#gabb8dccd24223ef7afe2d6e2accc5be1a">neforce::simd::max_u16</a></div><div class="ttdeci">vec128_t max_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00548">scalar/arithmetic.hpp:548</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gac40f349a044e30cab62a63b9915a2dae"><div class="ttname"><a href="group___s_i_m_d.html#gac40f349a044e30cab62a63b9915a2dae">neforce::simd::avg_u8</a></div><div class="ttdeci">vec128_t avg_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数平均值（向偶数舍入）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00580">scalar/arithmetic.hpp:580</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gacd8ce308070c5b537b2a9168955cccf2"><div class="ttname"><a href="group___s_i_m_d.html#gacd8ce308070c5b537b2a9168955cccf2">neforce::simd::mullo_i16</a></div><div class="ttdeci">vec128_t mullo_i16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 整数乘法（取低半部分）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00133">scalar/arithmetic.hpp:133</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gad6ad5407e312ccb38a614ebc22c61525"><div class="ttname"><a href="group___s_i_m_d.html#gad6ad5407e312ccb38a614ebc22c61525">neforce::simd::saturated_add_i8</a></div><div class="ttdeci">vec128_t saturated_add_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00198">scalar/arithmetic.hpp:198</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gadab1659d902a097d55a116d0109e050d"><div class="ttname"><a href="group___s_i_m_d.html#gadab1659d902a097d55a116d0109e050d">neforce::simd::min_u8</a></div><div class="ttdeci">vec128_t min_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数最小值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00440">scalar/arithmetic.hpp:440</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gae08218f6db72b4ab824079f02a6b1f35"><div class="ttname"><a href="group___s_i_m_d.html#gae08218f6db72b4ab824079f02a6b1f35">neforce::simd::avg_u16</a></div><div class="ttdeci">vec128_t avg_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号整数平均值（向偶数舍入）</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00595">scalar/arithmetic.hpp:595</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaece1b503aec979ea5a0586dd2d2b51d7"><div class="ttname"><a href="group___s_i_m_d.html#gaece1b503aec979ea5a0586dd2d2b51d7">neforce::simd::max_u8</a></div><div class="ttdeci">vec128_t max_u8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 无符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00534">scalar/arithmetic.hpp:534</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gaf59aabcf67d0bc83c8d806c02bc97d90"><div class="ttname"><a href="group___s_i_m_d.html#gaf59aabcf67d0bc83c8d806c02bc97d90">neforce::simd::saturated_add_u16</a></div><div class="ttdeci">vec128_t saturated_add_u16(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">8 路 16-bit 无符号饱和加法</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00255">scalar/arithmetic.hpp:255</a></div></div>
+<div class="ttc" id="agroup___s_i_m_d_html_gafec1eb0ad094d87c84740c60f07dd8a6"><div class="ttname"><a href="group___s_i_m_d.html#gafec1eb0ad094d87c84740c60f07dd8a6">neforce::simd::max_i8</a></div><div class="ttdeci">vec128_t max_i8(vec128_t a, vec128_t b) noexcept</div><div class="ttdoc">16 路 8-bit 有符号整数最大值</div><div class="ttdef"><b>定义</b> <a href="scalar_2arithmetic_8hpp_source.html#l00486">scalar/arithmetic.hpp:486</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><b>arch</b></li><li class="navelem"><b>x86</b></li><li class="navelem"><b>arithmetic.hpp</b></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

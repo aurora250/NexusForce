@@ -1,0 +1,763 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1smtp__relay" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::smtp_relay</compoundname>
+    <includes refid="smtp__relay_8hpp" local="no">smtp_relay.hpp</includes>
+    <innerclass refid="structneforce_1_1smtp__relay_1_1config" prot="public">neforce::smtp_relay::config</innerclass>
+    <innerclass refid="structneforce_1_1smtp__relay_1_1delivery__result" prot="public">neforce::smtp_relay::delivery_result</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3bed" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>delivery_status</name>
+        <qualifiedname>neforce::smtp_relay::delivery_status</qualifiedname>
+        <enumvalue id="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3beda260ca9dd8a4577fc00b7bd5810298076" prot="public">
+          <name>success</name>
+          <briefdescription>
+<para>全部收件人投递成功 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3beda0e87c1212a698494dcdb198af3e0eb2f" prot="public">
+          <name>partial</name>
+          <briefdescription>
+<para>部分收件人投递成功 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3bedaefbd64034fa6321c5c2759df5bfcea0b" prot="public">
+          <name>tempfail</name>
+          <briefdescription>
+<para>临时失败，可稍后重试 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3beda769d57ae57702607d8705ba0d8de7212" prot="public">
+          <name>permfail</name>
+          <briefdescription>
+<para>永久失败，重试通常无效 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>投递结果状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="67" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="67" bodyend="72"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1a99a82f78adc6dc1752d35ce3661ea911" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1smtp__relay_1_1config" kindref="compound">config</ref></type>
+        <definition>config neforce::smtp_relay::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::smtp_relay::config_</qualifiedname>
+        <briefdescription>
+<para>中继配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="91" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="91" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1acb30f15de59f2bba0388a5c29b2d9d31" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1ssl__context" kindref="compound">ssl_context</ref> &gt;</type>
+        <definition>unique_ptr&lt;ssl_context&gt; neforce::smtp_relay::ssl_context_</definition>
+        <argsstring></argsstring>
+        <name>ssl_context_</name>
+        <qualifiedname>neforce::smtp_relay::ssl_context_</qualifiedname>
+        <briefdescription>
+<para>客户端证书上下文 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="92" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1af6b5385d78c70475bb4e89ecc606359a" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::smtp_relay::rotation_mutex_</definition>
+        <argsstring></argsstring>
+        <name>rotation_mutex_</name>
+        <qualifiedname>neforce::smtp_relay::rotation_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护 MX 轮转计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="93" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1aad27fbf2c6ba8ed0e31d38cecbd9e262" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1map" kindref="compound">map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>map&lt;string, uint32_t&gt; neforce::smtp_relay::rotations_</definition>
+        <argsstring></argsstring>
+        <name>rotations_</name>
+        <qualifiedname>neforce::smtp_relay::rotations_</qualifiedname>
+        <briefdescription>
+<para>每个收件人域的 MX 轮转计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="94" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1aecb1a1ceda1f48c52484d04920ec1251" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::smtp_relay::domain_mutex_</definition>
+        <argsstring></argsstring>
+        <name>domain_mutex_</name>
+        <qualifiedname>neforce::smtp_relay::domain_mutex_</qualifiedname>
+        <briefdescription>
+<para>保护按域并发计数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="95" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1smtp__relay_1a83f33d27fc6b6f1fa6ecb2ed396ed31c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1map" kindref="compound">map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, size_t &gt;</type>
+        <definition>map&lt;string, size_t&gt; neforce::smtp_relay::active_domains_</definition>
+        <argsstring></argsstring>
+        <name>active_domains_</name>
+        <qualifiedname>neforce::smtp_relay::active_domains_</qualifiedname>
+        <briefdescription>
+<para>每个收件人域当前投递中的数量 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="96" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a722a4b496c35991d3b9430d00ea0fc87" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::send_to_host</definition>
+        <argsstring>(const smtp_message &amp;message, const string &amp;host, bool authenticate, string &amp;error)</argsstring>
+        <name>send_to_host</name>
+        <qualifiedname>neforce::smtp_relay::send_to_host</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>authenticate</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="100" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a0e14f73add6b8981dedc13e08e1abcc7" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::send_relay</definition>
+        <argsstring>(const smtp_message &amp;message, const string &amp;host, uint32_t hops, string &amp;error)</argsstring>
+        <name>send_relay</name>
+        <qualifiedname>neforce::smtp_relay::send_relay</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>hops</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="102" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a77259556592ab5feded6d04f7d857c4a" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::deliver_mx</definition>
+        <argsstring>(const smtp_message &amp;message, string &amp;error, optional&lt; smtp_message &gt; &amp;failed_message)</argsstring>
+        <name>deliver_mx</name>
+        <qualifiedname>neforce::smtp_relay::deliver_mx</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &gt; &amp;</type>
+          <declname>failed_message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="103" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a4b5e7682f55cdb5b1f4d64fca4faff47" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::route_message</definition>
+        <argsstring>(const smtp_message &amp;message, const string &amp;next_hop, string &amp;error, optional&lt; smtp_message &gt; &amp;failed_message)</argsstring>
+        <name>route_message</name>
+        <qualifiedname>neforce::smtp_relay::route_message</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>next_hop</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &gt; &amp;</type>
+          <declname>failed_message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="105" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a2ca8e10db327185999f3e46c907baf6f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_relay::enqueue_failure</definition>
+        <argsstring>(const smtp_message &amp;message, const string &amp;next_hop, const string &amp;error)</argsstring>
+        <name>enqueue_failure</name>
+        <qualifiedname>neforce::smtp_relay::enqueue_failure</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>next_hop</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="107" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1aee175ff6eb438f792b193378d8fc1223" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_relay::enqueue_bounce_and_remove</definition>
+        <argsstring>(const smtp_queue::entry &amp;stored, const string &amp;error)</argsstring>
+        <name>enqueue_bounce_and_remove</name>
+        <qualifiedname>neforce::smtp_relay::enqueue_bounce_and_remove</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__queue_1_1entry" kindref="compound">smtp_queue::entry</ref> &amp;</type>
+          <declname>stored</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="108" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a3da996a3c12887da26e2f77442296d50" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_relay::next_rotation</definition>
+        <argsstring>(const string &amp;domain, size_t count)</argsstring>
+        <name>next_rotation</name>
+        <qualifiedname>neforce::smtp_relay::next_rotation</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>domain</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="109" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1af20f92381c0ae4ea49ca12383bf91978" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::acquire_domain</definition>
+        <argsstring>(const string &amp;domain)</argsstring>
+        <name>acquire_domain</name>
+        <qualifiedname>neforce::smtp_relay::acquire_domain</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="110" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a248fd5cc3104b2329ed917ba24d7fba8" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_relay::release_domain</definition>
+        <argsstring>(const string &amp;domain) noexcept</argsstring>
+        <name>release_domain</name>
+        <qualifiedname>neforce::smtp_relay::release_domain</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>domain</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="111" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a28f187abe778ae7f4fbd2f2df9481ef7" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_relay::retry_due_impl</definition>
+        <argsstring>(size_t limit, bool bounce_on_exhaustion)</argsstring>
+        <name>retry_due_impl</name>
+        <qualifiedname>neforce::smtp_relay::retry_due_impl</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>limit</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>bounce_on_exhaustion</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="112" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a954b558377bddccc621ab08d8b0e0b14" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_relay::smtp_relay</definition>
+        <argsstring>()</argsstring>
+        <name>smtp_relay</name>
+        <qualifiedname>neforce::smtp_relay::smtp_relay</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="115" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1ae79cdf9241bec345ddcf36f5659e1696" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_relay::smtp_relay</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>smtp_relay</name>
+        <qualifiedname>neforce::smtp_relay::smtp_relay</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1smtp__relay_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>构造函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>中继配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>hostname 为空、max_hops 为 0 或端口无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>启用 TLS 但 SSL 上下文创建失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="123" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1adfadbf3595e5883e3ac953e7423465e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_relay::smtp_relay</definition>
+        <argsstring>(const smtp_relay &amp;)=delete</argsstring>
+        <name>smtp_relay</name>
+        <qualifiedname>neforce::smtp_relay::smtp_relay</qualifiedname>
+        <param>
+          <type>const smtp_relay &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="125" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a433fad0bd18fe21c8fa4d1f3d02439da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>smtp_relay &amp;</type>
+        <definition>smtp_relay &amp; neforce::smtp_relay::operator=</definition>
+        <argsstring>(const smtp_relay &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::smtp_relay::operator=</qualifiedname>
+        <param>
+          <type>const smtp_relay &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="126" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a1d34799c89cc1da7b05c54ad813b6566" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::smtp_relay::smtp_relay</definition>
+        <argsstring>(smtp_relay &amp;&amp;)=delete</argsstring>
+        <name>smtp_relay</name>
+        <qualifiedname>neforce::smtp_relay::smtp_relay</qualifiedname>
+        <param>
+          <type>smtp_relay &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="127" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a18087dcfb7c3409a7eaf47a4ad1e3547" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>smtp_relay &amp;</type>
+        <definition>smtp_relay &amp; neforce::smtp_relay::operator=</definition>
+        <argsstring>(smtp_relay &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::smtp_relay::operator=</qualifiedname>
+        <param>
+          <type>smtp_relay &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="128" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1ab299793cc86cb9fd31be25087811a405" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::smtp_relay::set_config</definition>
+        <argsstring>(config cfg)</argsstring>
+        <name>set_config</name>
+        <qualifiedname>neforce::smtp_relay::set_config</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1smtp__relay_1_1config" kindref="compound">config</ref></type>
+          <declname>cfg</declname>
+        </param>
+        <briefdescription>
+<para>设置中继配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cfg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>配置无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1ssl__exception" kindref="compound">ssl_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>启用 TLS 但 SSL 上下文创建失败时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>切换 TLS 模式会重建证书上下文 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="137" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1af7fa99d9883999c14c24331ad50c2675" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1smtp__relay_1_1config" kindref="compound">config</ref> &amp;</type>
+        <definition>const config &amp; neforce::smtp_relay::get_config</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_config</name>
+        <qualifiedname>neforce::smtp_relay::get_config</qualifiedname>
+        <briefdescription>
+<para>获取当前配置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>配置常量引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="143" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a5ff70e4e31247d35aa7b5cf81044be9b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::smtp_relay::deliver</definition>
+        <argsstring>(const smtp_message &amp;message)</argsstring>
+        <name>deliver</name>
+        <qualifiedname>neforce::smtp_relay::deliver</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>投递一封邮件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待投递邮件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>全部收件人均投递成功返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>发件人为空或没有收件人的邮件会被直接拒绝 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="151" column="10"/>
+        <references refid="classneforce_1_1smtp__relay_1a5ff70e4e31247d35aa7b5cf81044be9b">deliver</references>
+        <referencedby refid="classneforce_1_1smtp__relay_1a5ff70e4e31247d35aa7b5cf81044be9b">deliver</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1a559c3e4f2be54d2d1231006f7dd09fd8" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1smtp__relay_1_1delivery__result" kindref="compound">delivery_result</ref></type>
+        <definition>delivery_result neforce::smtp_relay::deliver_with_result</definition>
+        <argsstring>(const smtp_message &amp;message)</argsstring>
+        <name>deliver_with_result</name>
+        <qualifiedname>neforce::smtp_relay::deliver_with_result</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1smtp__message" kindref="compound">smtp_message</ref> &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>投递一封邮件并返回详细结果 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待投递邮件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>包含状态、失败收件人与诊断信息的结果 </para>
+</simplesect>
+<simplesect kind="note"><para>失败邮件仍会按配置写入投递队列 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="159" column="22"/>
+        <references refid="classneforce_1_1smtp__relay_1a559c3e4f2be54d2d1231006f7dd09fd8">deliver_with_result</references>
+        <referencedby refid="classneforce_1_1smtp__relay_1a559c3e4f2be54d2d1231006f7dd09fd8">deliver_with_result</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1ae7e5c1f4c6b4a0ac5d8ff45f83aff768" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_relay::retry_due</definition>
+        <argsstring>(size_t limit)</argsstring>
+        <name>retry_due</name>
+        <qualifiedname>neforce::smtp_relay::retry_due</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>limit</declname>
+        </param>
+        <briefdescription>
+<para>批量重试队列中已到期的条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>limit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本次最多处理的条目数，0 表示不限 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>本次实际尝试处理的条目数量，队列为空或未配置队列时返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="166" column="12"/>
+        <references refid="classneforce_1_1smtp__relay_1ae7e5c1f4c6b4a0ac5d8ff45f83aff768">retry_due</references>
+        <referencedby refid="classneforce_1_1smtp__relay_1ae7e5c1f4c6b4a0ac5d8ff45f83aff768">retry_due</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1smtp__relay_1ab734c611c46812d71514d7a78641cb84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::smtp_relay::retry_once</definition>
+        <argsstring>()</argsstring>
+        <name>retry_once</name>
+        <qualifiedname>neforce::smtp_relay::retry_once</qualifiedname>
+        <briefdescription>
+<para>重试队列中所有到期条目 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>本次实际尝试投递的条目数量 </para>
+</simplesect>
+<simplesect kind="note"><para>已用尽尝试次数的条目会被跳过而不生成退信 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="173" column="12"/>
+        <references refid="classneforce_1_1smtp__relay_1ab734c611c46812d71514d7a78641cb84">retry_once</references>
+        <referencedby refid="classneforce_1_1smtp__relay_1ab734c611c46812d71514d7a78641cb84">retry_once</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>SMTP 多级中继 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>投递策略：<itemizedlist>
+<listitem><para>配置 <computeroutput>smarthost</computeroutput> 时，所有邮件直接提交给 smarthost</para>
+</listitem><listitem><para>未配置时，按收件人域查询 MX，按优先级从低到高尝试，同优先级主机轮转</para>
+</listitem><listitem><para>队列条目带有 <computeroutput>next_hop</computeroutput> 时优先投递到该下一跳，失败后可回退到 smarthost</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>smarthost 为 IP 字面量时不进行 SNI 与证书主机名校验；建议使用域名并配置可用的 DNS 解析器 </para>
+</simplesect>
+<simplesect kind="warning"><para>仅含 <computeroutput>Cc</computeroutput>/<computeroutput>Bcc</computeroutput> 收件人的域会将该域收件人提升为信封 <computeroutput>To</computeroutput> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" line="35" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/smtp/smtp_relay.hpp" bodystart="35" bodyend="174"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1smtp__relay_1af20f92381c0ae4ea49ca12383bf91978" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>acquire_domain</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a83f33d27fc6b6f1fa6ecb2ed396ed31c" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>active_domains_</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a99a82f78adc6dc1752d35ce3661ea911" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>config_</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a5ff70e4e31247d35aa7b5cf81044be9b" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>deliver</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a77259556592ab5feded6d04f7d857c4a" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>deliver_mx</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a559c3e4f2be54d2d1231006f7dd09fd8" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>deliver_with_result</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a06a2f53ca31376eac1babe8c476f3bed" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>delivery_status</name></member>
+      <member refid="classneforce_1_1smtp__relay_1aecb1a1ceda1f48c52484d04920ec1251" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>domain_mutex_</name></member>
+      <member refid="classneforce_1_1smtp__relay_1aee175ff6eb438f792b193378d8fc1223" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>enqueue_bounce_and_remove</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a2ca8e10db327185999f3e46c907baf6f" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>enqueue_failure</name></member>
+      <member refid="classneforce_1_1smtp__relay_1af7fa99d9883999c14c24331ad50c2675" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>get_config</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a3da996a3c12887da26e2f77442296d50" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>next_rotation</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a433fad0bd18fe21c8fa4d1f3d02439da" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a18087dcfb7c3409a7eaf47a4ad1e3547" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a248fd5cc3104b2329ed917ba24d7fba8" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>release_domain</name></member>
+      <member refid="classneforce_1_1smtp__relay_1ae7e5c1f4c6b4a0ac5d8ff45f83aff768" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>retry_due</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a28f187abe778ae7f4fbd2f2df9481ef7" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>retry_due_impl</name></member>
+      <member refid="classneforce_1_1smtp__relay_1ab734c611c46812d71514d7a78641cb84" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>retry_once</name></member>
+      <member refid="classneforce_1_1smtp__relay_1af6b5385d78c70475bb4e89ecc606359a" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>rotation_mutex_</name></member>
+      <member refid="classneforce_1_1smtp__relay_1aad27fbf2c6ba8ed0e31d38cecbd9e262" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>rotations_</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a4b5e7682f55cdb5b1f4d64fca4faff47" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>route_message</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a0e14f73add6b8981dedc13e08e1abcc7" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>send_relay</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a722a4b496c35991d3b9430d00ea0fc87" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>send_to_host</name></member>
+      <member refid="classneforce_1_1smtp__relay_1ab299793cc86cb9fd31be25087811a405" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>set_config</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a954b558377bddccc621ab08d8b0e0b14" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>smtp_relay</name></member>
+      <member refid="classneforce_1_1smtp__relay_1ae79cdf9241bec345ddcf36f5659e1696" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>smtp_relay</name></member>
+      <member refid="classneforce_1_1smtp__relay_1adfadbf3595e5883e3ac953e7423465e6" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>smtp_relay</name></member>
+      <member refid="classneforce_1_1smtp__relay_1a1d34799c89cc1da7b05c54ad813b6566" prot="public" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>smtp_relay</name></member>
+      <member refid="classneforce_1_1smtp__relay_1acb30f15de59f2bba0388a5c29b2d9d31" prot="private" virt="non-virtual"><scope>neforce::smtp_relay</scope><name>ssl_context_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

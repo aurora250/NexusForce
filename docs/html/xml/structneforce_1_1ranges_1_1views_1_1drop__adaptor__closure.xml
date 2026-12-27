@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::drop_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; drop_adaptor_closure&lt; DiffType &gt; &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; drop_adaptor_closure&lt; DiffType &gt; &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename DiffType</type>
@@ -16,12 +17,15 @@
         <name>count</name>
         <qualifiedname>neforce::ranges::views::drop_adaptor_closure::count</qualifiedname>
         <briefdescription>
+<para>丢弃的元素个数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1976" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1976" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="324" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="324" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1af13166291f4a619a1bbe112782b1c189" compoundref="views_8hpp" startline="330" endline="331">neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;::drop_adaptor_closure</referencedby>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1ab4aee98ef40ca779539dbc2d441ce085" compoundref="views_8hpp" startline="339" endline="343">neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;::operator()</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -36,12 +40,24 @@
           <declname>n</declname>
         </param>
         <briefdescription>
+<para>构造闭包并保存计数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>丢弃的元素个数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1978" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1978" bodyend="1979"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="330" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="330" bodyend="331"/>
+        <references refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1a010e48b7524836d63ee5ec03d473d2c3" compoundref="views_8hpp" startline="324">neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;::count</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1ab4aee98ef40ca779539dbc2d441ce085" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -61,19 +77,70 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>丢弃范围的前 count 个元素 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>跳过前 count 个元素后的 <ref refid="classneforce_1_1ranges_1_1drop__view" kindref="compound">drop_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1982" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1982" bodyend="1984"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="339" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="339" bodyend="343"/>
+        <references refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1a010e48b7524836d63ee5ec03d473d2c3" compoundref="views_8hpp" startline="324">neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;::count</references>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>drop 适配器闭包，持有要丢弃的元素个数 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>DiffType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>计数经适配器转换后的差值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1975" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1975" bodyend="1985"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; drop_adaptor_closure&lt; DiffType &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; drop_adaptor_closure&lt; DiffType &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::drop_adaptor_closure&lt; DiffType &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="323" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="323" bodyend="344"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1a010e48b7524836d63ee5ec03d473d2c3" prot="public" virt="non-virtual"><scope>neforce::ranges::views::drop_adaptor_closure</scope><name>count</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1drop__adaptor__closure_1af13166291f4a619a1bbe112782b1c189" prot="public" virt="non-virtual"><scope>neforce::ranges::views::drop_adaptor_closure</scope><name>drop_adaptor_closure</name></member>

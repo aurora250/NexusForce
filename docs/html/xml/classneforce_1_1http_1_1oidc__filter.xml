@@ -1,0 +1,1098 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1oidc__filter" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>neforce::http::oidc_filter</compoundname>
+    <basecompoundref refid="classneforce_1_1http_1_1http__filter" prot="public" virt="non-virtual">neforce::http::http_filter</basecompoundref>
+    <includes refid="oidc__filter_8hpp" local="no">oidc_filter.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1afaa951798944d24a34b0ba97ef3f167b" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1http_1_1oidc__config" kindref="compound">oidc_config</ref></type>
+        <definition>oidc_config neforce::http::oidc_filter::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>neforce::http::oidc_filter::config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="224" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a00ae3c16d3714ce85ee927dd18db7fe2" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::oidc_filter::mutex_</definition>
+        <argsstring></argsstring>
+        <name>mutex_</name>
+        <qualifiedname>neforce::http::oidc_filter::mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="225" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1ae2078a4b454720ff632cf43275a78b69" prot="private" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::http::oidc_filter::jwks_mutex_</definition>
+        <argsstring></argsstring>
+        <name>jwks_mutex_</name>
+        <qualifiedname>neforce::http::oidc_filter::jwks_mutex_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="226" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a7ee6fa6b23bd0b0d3e68514b83f3d4c7" prot="private" static="no" mutable="no">
+        <type><ref refid="group___h_t_t_p_filter_1gaad870a4a8d7c2534ffece48f10eb5236" kindref="member">oidc_token_exchanger</ref></type>
+        <definition>oidc_token_exchanger neforce::http::oidc_filter::exchanger_</definition>
+        <argsstring></argsstring>
+        <name>exchanger_</name>
+        <qualifiedname>neforce::http::oidc_filter::exchanger_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="227" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a5e466e2a7df82669664ae226ad40dacd" prot="private" static="no" mutable="yes">
+        <type><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></type>
+        <definition>http_jwks neforce::http::oidc_filter::jwks_</definition>
+        <argsstring></argsstring>
+        <name>jwks_</name>
+        <qualifiedname>neforce::http::oidc_filter::jwks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="228" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a58c4a17dcee8b7d04022fe090509503f" prot="private" static="no" mutable="yes">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::jwks_loaded_</definition>
+        <argsstring></argsstring>
+        <name>jwks_loaded_</name>
+        <qualifiedname>neforce::http::oidc_filter::jwks_loaded_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="229" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="229" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1af27ca0ca88f0afb37fc460781bae4698" prot="private" static="no" mutable="yes">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::oidc_filter::jwks_fetched_at_</definition>
+        <argsstring></argsstring>
+        <name>jwks_fetched_at_</name>
+        <qualifiedname>neforce::http::oidc_filter::jwks_fetched_at_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="230" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="230" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a52a94cb5ded33e59f2218502326ce0c1" prot="private" static="no" mutable="yes">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::http::oidc_filter::jwks_attempt_at_</definition>
+        <argsstring></argsstring>
+        <name>jwks_attempt_at_</name>
+        <qualifiedname>neforce::http::oidc_filter::jwks_attempt_at_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="231" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="231" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1ad5e5cdba05f916c965faf1859f6227c7" prot="private" static="no" mutable="no">
+        <type>function&lt; bool(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;)&gt;</type>
+        <definition>function&lt;bool(http_request&amp;)&gt; neforce::http::oidc_filter::session_rotator_</definition>
+        <argsstring></argsstring>
+        <name>session_rotator_</name>
+        <qualifiedname>neforce::http::oidc_filter::session_rotator_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="232" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="232" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a723000ce39c9a8f6d588f963e2c8b800" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::oidc_filter::id_token_secret_</definition>
+        <argsstring></argsstring>
+        <name>id_token_secret_</name>
+        <qualifiedname>neforce::http::oidc_filter::id_token_secret_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="233" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a2b63be84111f521067359d6e58810de2" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::oidc_filter::cookie_key_</definition>
+        <argsstring></argsstring>
+        <name>cookie_key_</name>
+        <qualifiedname>neforce::http::oidc_filter::cookie_key_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="234" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1http_1_1oidc__filter_1a57a04f7bee0ed0b0ab23a7fc65a40996" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::cookie_key_ephemeral_</definition>
+        <argsstring></argsstring>
+        <name>cookie_key_ephemeral_</name>
+        <qualifiedname>neforce::http::oidc_filter::cookie_key_ephemeral_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="235" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="235" bodyend="235"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a21fcb05e218d4339bd1f204071fceeab" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::oidc_filter::oidc_filter</definition>
+        <argsstring>(oidc_config config={})</argsstring>
+        <name>oidc_filter</name>
+        <qualifiedname>neforce::http::oidc_filter::oidc_filter</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1oidc__config" kindref="compound">oidc_config</ref></type>
+          <declname>config</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造过滤器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>OIDC 配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="106" column="14"/>
+        <references refid="classneforce_1_1http_1_1oidc__filter_1a202d6b48fb566a35aabe3eb5b3039631" compoundref="oidc__filter_8hpp" startline="111" endline="111">config</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a202d6b48fb566a35aabe3eb5b3039631" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1http_1_1oidc__config" kindref="compound">oidc_config</ref> &amp;</type>
+        <definition>const oidc_config &amp; neforce::http::oidc_filter::config</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>config</name>
+        <qualifiedname>neforce::http::oidc_filter::config</qualifiedname>
+        <briefdescription>
+<para>获取配置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="111" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="111" bodyend="111"/>
+        <referencedby refid="classneforce_1_1http_1_1oidc__filter_1a21fcb05e218d4339bd1f204071fceeab">oidc_filter</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a48f659af67bc61c86bc0d744a69c3322" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::set_token_exchanger</definition>
+        <argsstring>(oidc_token_exchanger exchanger)</argsstring>
+        <name>set_token_exchanger</name>
+        <qualifiedname>neforce::http::oidc_filter::set_token_exchanger</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_filter_1gaad870a4a8d7c2534ffece48f10eb5236" kindref="member">oidc_token_exchanger</ref></type>
+          <declname>exchanger</declname>
+        </param>
+        <briefdescription>
+<para>设置 token 交换器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exchanger</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>交换器，空表示使用内置 HTTP 客户端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="117" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1aa6189eb279a81a9b2d528a747aeeed95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::set_jwks</definition>
+        <argsstring>(http_jwks keys)</argsstring>
+        <name>set_jwks</name>
+        <qualifiedname>neforce::http::oidc_filter::set_jwks</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__jwks" kindref="compound">http_jwks</ref></type>
+          <declname>keys</declname>
+        </param>
+        <briefdescription>
+<para>设置 ID Token 的 JWKS </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>keys</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>公钥集合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a6d62f3b6242024cdac01afab2a3a8aa5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::set_id_token_secret</definition>
+        <argsstring>(string secret)</argsstring>
+        <name>set_id_token_secret</name>
+        <qualifiedname>neforce::http::oidc_filter::set_id_token_secret</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+          <declname>secret</declname>
+        </param>
+        <briefdescription>
+<para>设置 ID Token 的 HS256 共享密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>secret</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>共享密钥，空表示使用 JWKS </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="129" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ac484db344900be7403b5828a89487246" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::set_session_rotator</definition>
+        <argsstring>(function&lt; bool(http_request &amp;)&gt; rotator)</argsstring>
+        <name>set_session_rotator</name>
+        <qualifiedname>neforce::http::oidc_filter::set_session_rotator</qualifiedname>
+        <param>
+          <type>function&lt; bool(<ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;)&gt;</type>
+          <declname>rotator</declname>
+        </param>
+        <briefdescription>
+<para>设置登录成功后的会话轮换回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rotator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调，通常绑定 <computeroutput><ref refid="classneforce_1_1http_1_1http__server_1aa9d31d71625729f7955b8311924a1ed4" kindref="member">http_server::regenerate_session</ref></computeroutput>，返回 false 时登录失败</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+回调查找不到可用会话时必须返回 false，未设置时只轮换 CSRF token 而不轮换会话 ID。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="137" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a56fbff56af4a2fb0a1155fb2a6132a4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::bind_session_rotator</definition>
+        <argsstring>(http_server &amp;server)</argsstring>
+        <name>bind_session_rotator</name>
+        <qualifiedname>neforce::http::oidc_filter::bind_session_rotator</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__server" kindref="compound">http_server</ref> &amp;</type>
+          <declname>server</declname>
+        </param>
+        <briefdescription>
+<para>绑定 <ref refid="classneforce_1_1http_1_1http__server" kindref="compound">http_server</ref> 的 store-aware 会话轮换 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>server</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>所属 HTTP 服务器，生命周期必须长于本过滤器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>绑定后登录/刷新成功会原子轮换会话 ID </para>
+</simplesect>
+<simplesect kind="warning"><para>生产环境必须调用此方法，未绑定时不会轮换会话 ID </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="145" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad941847086316405f2358c0f493a0574" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::has_stable_cookie_key</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_stable_cookie_key</name>
+        <qualifiedname>neforce::http::oidc_filter::has_stable_cookie_key</qualifiedname>
+        <briefdescription>
+<para>当前 Cookie <ref refid="classneforce_1_1_h_m_a_c" kindref="compound">HMAC</ref> 密钥是否跨实例稳定 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>cookie_secret 或 client_secret 非空返回 true，使用每进程随机密钥返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="151" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="151" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1af89c66ca4a7bfd5d8f838f9aa52761e2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::oidc_filter::authorization_url</definition>
+        <argsstring>(string_view state, string_view nonce, string_view code_verifier) const</argsstring>
+        <name>authorization_url</name>
+        <qualifiedname>neforce::http::oidc_filter::authorization_url</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>nonce</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>code_verifier</declname>
+        </param>
+        <briefdescription>
+<para>构造授权 URL </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>CSRF state </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>nonce</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>OIDC nonce </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>code_verifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>PKCE code_verifier，enable_pkce=false 时忽略 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>授权端点 URL </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="160" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a257a34ce92b8244a11ed1be16314768d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::begin_login</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response)</argsstring>
+        <name>begin_login</name>
+        <qualifiedname>neforce::http::oidc_filter::begin_login</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>开始登录 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="168" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a5cf5a16157bb6b905028f758992f90ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::handle_callback</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response)</argsstring>
+        <name>handle_callback</name>
+        <qualifiedname>neforce::http::oidc_filter::handle_callback</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>处理回调请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>认证成功返回 true；失败返回 false 并设置 400 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="176" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a2c1427eaf90614ba53c2a5cf96844731" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::is_authenticated</definition>
+        <argsstring>(http_request &amp;request) const</argsstring>
+        <name>is_authenticated</name>
+        <qualifiedname>neforce::http::oidc_filter::is_authenticated</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>判断会话是否已认证 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>存在未过期的 access token/id token 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="183" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a90bd4d5217b90d40c5e04d5e19887ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::refresh</definition>
+        <argsstring>(http_request &amp;request)</argsstring>
+        <name>refresh</name>
+        <qualifiedname>neforce::http::oidc_filter::refresh</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>使用 refresh_token 刷新会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>刷新成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="190" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a5bf1258a2550dbea1a007eb85ecf8cb3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::logout</definition>
+        <argsstring>(http_request &amp;request)</argsstring>
+        <name>logout</name>
+        <qualifiedname>neforce::http::oidc_filter::logout</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>清理会话认证状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>清理前存在认证状态返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="197" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad22ea5849c31e5e05a51eb0fd1e109ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::logout</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response)</argsstring>
+        <name>logout</name>
+        <qualifiedname>neforce::http::oidc_filter::logout</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>清理会话并 302 到登出地址 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="204" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad2ecf5fc84441e29bb533398169aaf75" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::pre_filter</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response) override</argsstring>
+        <name>pre_filter</name>
+        <qualifiedname>neforce::http::oidc_filter::pre_filter</qualifiedname>
+        <reimplements refid="classneforce_1_1http_1_1http__filter_1a66c5af31a812075314a85ef38b9d55eb">pre_filter</reimplements>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>预处理方法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>返回false表示中断后续处理 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="219" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ac8a9c7ab28532c181c15d186178015a5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::do_filter</definition>
+        <argsstring>(http_request &amp;, http_response &amp;) override</argsstring>
+        <name>do_filter</name>
+        <qualifiedname>neforce::http::oidc_filter::do_filter</qualifiedname>
+        <reimplements refid="classneforce_1_1http_1_1http__filter_1a354b28748f728effc3a651e7c9fa96a6">do_filter</reimplements>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>核心过滤方法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP请求 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>HTTP响应 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="220" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="220" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1adc7f18b50169f983be34c28568aded86" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::http::oidc_filter::name</definition>
+        <argsstring>() const override</argsstring>
+        <name>name</name>
+        <qualifiedname>neforce::http::oidc_filter::name</qualifiedname>
+        <reimplements refid="classneforce_1_1http_1_1http__filter_1a16dc9ccb76e7dccf41f4ae732ea01afe">name</reimplements>
+        <briefdescription>
+<para>获取过滤器名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>过滤器名称 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="221" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="221" bodyend="221"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ace0dd8b4411b3a54654dfbc58f5f97bd" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::oidc_filter::pkce_code_challenge</definition>
+        <argsstring>(string_view verifier)</argsstring>
+        <name>pkce_code_challenge</name>
+        <qualifiedname>neforce::http::oidc_filter::pkce_code_challenge</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>verifier</declname>
+        </param>
+        <briefdescription>
+<para>计算 PKCE S256 challenge </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>verifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>code_verifier </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>无填充 base64url 的 SHA-256 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="211" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1afdcafb985859c893ba3369abfcd389a1" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::http::oidc_filter::generate_pkce_verifier</definition>
+        <argsstring>()</argsstring>
+        <name>generate_pkce_verifier</name>
+        <qualifiedname>neforce::http::oidc_filter::generate_pkce_verifier</qualifiedname>
+        <briefdescription>
+<para>生成 PKCE code_verifier </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>43-128 字符的 base64url 字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="217" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a883f5f6a83344cf89f2fc89848e59120" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::refresh_jwks</definition>
+        <argsstring>() const</argsstring>
+        <name>refresh_jwks</name>
+        <qualifiedname>neforce::http::oidc_filter::refresh_jwks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="237" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a8a97e1ebee95874ceb7cf4c7c1cd8022" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::ensure_jwks_for</definition>
+        <argsstring>(string_view id_token) const</argsstring>
+        <name>ensure_jwks_for</name>
+        <qualifiedname>neforce::http::oidc_filter::ensure_jwks_for</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>id_token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="238" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad4b2408c99354711c6c50e44b2e88576" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1http_1_1oidc__token__result" kindref="compound">oidc_token_result</ref> &gt;</type>
+        <definition>optional&lt; oidc_token_result &gt; neforce::http::oidc_filter::exchange</definition>
+        <argsstring>(const oidc_token_request &amp;request) const</argsstring>
+        <name>exchange</name>
+        <qualifiedname>neforce::http::oidc_filter::exchange</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1oidc__token__request" kindref="compound">oidc_token_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="239" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad4721691c8572181ca2ee2cbf90f6863" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::verify_id_token</definition>
+        <argsstring>(string_view id_token, string_view expected_nonce, http_jwt_claims &amp;claims) const</argsstring>
+        <name>verify_id_token</name>
+        <qualifiedname>neforce::http::oidc_filter::verify_id_token</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>id_token</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>expected_nonce</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__jwt__claims" kindref="compound">http_jwt_claims</ref> &amp;</type>
+          <declname>claims</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="240" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ae2ce14a6dc077e5bff29cda92c247b96" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::oidc_filter::store_tokens</definition>
+        <argsstring>(http_request &amp;request, const oidc_token_result &amp;result, string_view expected_nonce, bool require_id_token)</argsstring>
+        <name>store_tokens</name>
+        <qualifiedname>neforce::http::oidc_filter::store_tokens</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1oidc__token__result" kindref="compound">oidc_token_result</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>expected_nonce</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>require_id_token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="242" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a31388ef0732d48f2ccf06d57336d0c71" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::clear_session</definition>
+        <argsstring>(http_request &amp;request) const</argsstring>
+        <name>clear_session</name>
+        <qualifiedname>neforce::http::oidc_filter::clear_session</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="244" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1a8b457467f91831b8c2b68dc75d91961c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::set_state_cookie</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response, const string &amp;payload) const</argsstring>
+        <name>set_state_cookie</name>
+        <qualifiedname>neforce::http::oidc_filter::set_state_cookie</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>payload</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="245" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ae7bd8bc545d35fee774e05ee77171761" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::oidc_filter::clear_state_cookie</definition>
+        <argsstring>(http_request &amp;request, http_response &amp;response) const</argsstring>
+        <name>clear_state_cookie</name>
+        <qualifiedname>neforce::http::oidc_filter::clear_state_cookie</qualifiedname>
+        <param>
+          <type><ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="group___h_t_t_p_1ga7430ee17f3275c4a16eec508c2bf7ff3" kindref="member">http_response</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="246" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1oidc__filter_1ad7f9ed4b520630a09f93f4f8a453155a" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>optional&lt; string &gt; neforce::http::oidc_filter::read_state_cookie</definition>
+        <argsstring>(const http_request &amp;request) const</argsstring>
+        <name>read_state_cookie</name>
+        <qualifiedname>neforce::http::oidc_filter::read_state_cookie</qualifiedname>
+        <param>
+          <type>const <ref refid="group___h_t_t_p_1gaf5206366b9367d7f118365ad62b26ff5" kindref="member">http_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="247" column="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>OIDC 登录过滤器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>未认证请求被 302 重定向到授权端点， 回调路径校验签名 Cookie 中的 state/nonce、交换 code、校验 id_token， 并把 token 与 claims 写入 <computeroutput>request.session</computeroutput>。</para>
+<para><simplesect kind="note"><para>生产环境应调用 bind_session_rotator(server) 绑定 <computeroutput><ref refid="classneforce_1_1http_1_1http__server_1aa9d31d71625729f7955b8311924a1ed4" kindref="member">http_server::regenerate_session</ref></computeroutput> </para>
+</simplesect>
+<simplesect kind="warning"><para>多实例部署必须配置 cookie_secret，或设置 require_stable_cookie_secret=true 强制拒绝 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::http::http_filter</label>
+        <link refid="classneforce_1_1http_1_1http__filter"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::oidc_filter</label>
+        <link refid="classneforce_1_1http_1_1oidc__filter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::http::http_filter</label>
+        <link refid="classneforce_1_1http_1_1http__filter"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::oidc_filter</label>
+        <link refid="classneforce_1_1http_1_1oidc__filter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" line="100" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/filter/oidc_filter.hpp" bodystart="100" bodyend="248"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1af89c66ca4a7bfd5d8f838f9aa52761e2" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>authorization_url</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a257a34ce92b8244a11ed1be16314768d" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>begin_login</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a56fbff56af4a2fb0a1155fb2a6132a4b" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>bind_session_rotator</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a31388ef0732d48f2ccf06d57336d0c71" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>clear_session</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ae7bd8bc545d35fee774e05ee77171761" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>clear_state_cookie</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a202d6b48fb566a35aabe3eb5b3039631" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>config</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1afaa951798944d24a34b0ba97ef3f167b" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>config_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a2b63be84111f521067359d6e58810de2" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>cookie_key_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a57a04f7bee0ed0b0ab23a7fc65a40996" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>cookie_key_ephemeral_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ac8a9c7ab28532c181c15d186178015a5" prot="public" virt="virtual"><scope>neforce::http::oidc_filter</scope><name>do_filter</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a8a97e1ebee95874ceb7cf4c7c1cd8022" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>ensure_jwks_for</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad4b2408c99354711c6c50e44b2e88576" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>exchange</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a7ee6fa6b23bd0b0d3e68514b83f3d4c7" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>exchanger_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1afdcafb985859c893ba3369abfcd389a1" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>generate_pkce_verifier</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a5cf5a16157bb6b905028f758992f90ad" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>handle_callback</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad941847086316405f2358c0f493a0574" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>has_stable_cookie_key</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a723000ce39c9a8f6d588f963e2c8b800" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>id_token_secret_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a2c1427eaf90614ba53c2a5cf96844731" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>is_authenticated</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a5e466e2a7df82669664ae226ad40dacd" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>jwks_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a52a94cb5ded33e59f2218502326ce0c1" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>jwks_attempt_at_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1af27ca0ca88f0afb37fc460781bae4698" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>jwks_fetched_at_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a58c4a17dcee8b7d04022fe090509503f" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>jwks_loaded_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ae2078a4b454720ff632cf43275a78b69" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>jwks_mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a5bf1258a2550dbea1a007eb85ecf8cb3" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>logout</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad22ea5849c31e5e05a51eb0fd1e109ef" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>logout</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a00ae3c16d3714ce85ee927dd18db7fe2" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>mutex_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1adc7f18b50169f983be34c28568aded86" prot="public" virt="virtual"><scope>neforce::http::oidc_filter</scope><name>name</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a21fcb05e218d4339bd1f204071fceeab" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>oidc_filter</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ace0dd8b4411b3a54654dfbc58f5f97bd" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>pkce_code_challenge</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter_1a14ac82a85eee7e20c9d912f97b50535f" prot="public" virt="virtual"><scope>neforce::http::oidc_filter</scope><name>post_filter</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad2ecf5fc84441e29bb533398169aaf75" prot="public" virt="virtual"><scope>neforce::http::oidc_filter</scope><name>pre_filter</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad7f9ed4b520630a09f93f4f8a453155a" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>read_state_cookie</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a90bd4d5217b90d40c5e04d5e19887ee1" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>refresh</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a883f5f6a83344cf89f2fc89848e59120" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>refresh_jwks</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad5e5cdba05f916c965faf1859f6227c7" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>session_rotator_</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a6d62f3b6242024cdac01afab2a3a8aa5" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>set_id_token_secret</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1aa6189eb279a81a9b2d528a747aeeed95" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>set_jwks</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ac484db344900be7403b5828a89487246" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>set_session_rotator</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a8b457467f91831b8c2b68dc75d91961c" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>set_state_cookie</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1a48f659af67bc61c86bc0d744a69c3322" prot="public" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>set_token_exchanger</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ae2ce14a6dc077e5bff29cda92c247b96" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>store_tokens</name></member>
+      <member refid="classneforce_1_1http_1_1oidc__filter_1ad4721691c8572181ca2ee2cbf90f6863" prot="private" virt="non-virtual"><scope>neforce::http::oidc_filter</scope><name>verify_id_token</name></member>
+      <member refid="classneforce_1_1http_1_1http__filter_1a157ba2513278a823db4ea1b36be341f0" prot="public" virt="virtual"><scope>neforce::http::oidc_filter</scope><name>~http_filter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

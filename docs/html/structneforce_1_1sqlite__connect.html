@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::sqlite_connect结构体 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structneforce_1_1sqlite__connect.html','','structneforce_1_1sqlite__connect-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structneforce_1_1sqlite__connect.html','','structneforce_1_1sqlite__connect-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -103,6 +124,17 @@ $(function(){initNavTree('structneforce_1_1sqlite__connect.html','','structnefor
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structneforce_1_1sqlite__connect__inherit__graph.svg" width="175" height="278"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">图例</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a6e061d130c56e14a29f6e20818ab825b" id="r_a6e061d130c56e14a29f6e20818ab825b"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a6e061d130c56e14a29f6e20818ab825b">key_type</a> : byte_t { <a class="el" href="#a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0">pbkdf2</a>
+, <a class="el" href="#a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb">raw</a>
+ }</td></tr>
+<tr class="memdesc:a6e061d130c56e14a29f6e20818ab825b"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQLCipher 加密密钥类型  <a href="#a6e061d130c56e14a29f6e20818ab825b">更多...</a><br /></td></tr>
+<tr class="inherit_header pub_types_structneforce_1_1idb__connect"><td colspan="2">Public 类型 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
+<tr class="memitem:a19ba4dec4fe5a36a450aa969c526c06b pub_types_structneforce_1_1idb__connect" id="r_a19ba4dec4fe5a36a450aa969c526c06b"><td class="memItemLeft">
+using&#160;</td><td class="memItemRight"><b>clock_type</b></td></tr>
+<tr class="memdesc:a19ba4dec4fe5a36a450aa969c526c06b pub_types_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">存活时间计时器类型 <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:aef0ec5104d854cb5203bf213d736ffe6" id="r_aef0ec5104d854cb5203bf213d736ffe6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect</a> () noexcept</td></tr>
@@ -134,24 +166,17 @@ void&#160;</td><td class="memItemRight"><b>close</b> () noexcept override</td></
 <tr class="memdesc:a382475b6cb6370908027adb8c74f139d"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否已建立  <br /></td></tr>
 <tr class="memitem:ae6e61413e9687cb08e1986cb689c0594" id="r_ae6e61413e9687cb08e1986cb689c0594"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae6e61413e9687cb08e1986cb689c0594">is_valid</a> () const override</td></tr>
 <tr class="memdesc:ae6e61413e9687cb08e1986cb689c0594"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查连接是否有效  <br /></td></tr>
-<tr class="inherit_header pub_methods_structneforce_1_1idb__connect"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structneforce_1_1idb__connect')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 成员函数 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
-<tr class="memitem:a31a6f186564ed8fba7ce897b657cc50b inherit pub_methods_structneforce_1_1idb__connect" id="r_a31a6f186564ed8fba7ce897b657cc50b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#a31a6f186564ed8fba7ce897b657cc50b">refresh_alive</a> () noexcept</td></tr>
-<tr class="memdesc:a31a6f186564ed8fba7ce897b657cc50b inherit pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">刷新连接存活时间  <br /></td></tr>
-<tr class="memitem:ab19c064add26edacd224ec8f106561c5 inherit pub_methods_structneforce_1_1idb__connect" id="r_ab19c064add26edacd224ec8f106561c5"><td class="memItemLeft"><a class="el" href="structneforce_1_1idb__connect.html#a19ba4dec4fe5a36a450aa969c526c06b">clock_type</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#ab19c064add26edacd224ec8f106561c5">get_alive</a> () const noexcept</td></tr>
-<tr class="memdesc:ab19c064add26edacd224ec8f106561c5 inherit pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接空闲时间  <br /></td></tr>
+<tr class="inherit_header pub_methods_structneforce_1_1idb__connect"><td colspan="2">Public 成员函数 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
+<tr class="memitem:a31a6f186564ed8fba7ce897b657cc50b pub_methods_structneforce_1_1idb__connect" id="r_a31a6f186564ed8fba7ce897b657cc50b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#a31a6f186564ed8fba7ce897b657cc50b">refresh_alive</a> () noexcept</td></tr>
+<tr class="memdesc:a31a6f186564ed8fba7ce897b657cc50b pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">刷新连接存活时间  <br /></td></tr>
+<tr class="memitem:ab19c064add26edacd224ec8f106561c5 pub_methods_structneforce_1_1idb__connect" id="r_ab19c064add26edacd224ec8f106561c5"><td class="memItemLeft"><a class="el" href="structneforce_1_1idb__connect.html#a19ba4dec4fe5a36a450aa969c526c06b">clock_type</a>&#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1idb__connect.html#ab19c064add26edacd224ec8f106561c5">get_alive</a> () const noexcept</td></tr>
+<tr class="memdesc:ab19c064add26edacd224ec8f106561c5 pub_methods_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接空闲时间  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
-<tr class="memitem:a1a343fcf2bbaaff503d632100fc66eff" id="r_a1a343fcf2bbaaff503d632100fc66eff"><td class="memItemLeft"><a id="a1a343fcf2bbaaff503d632100fc66eff" name="a1a343fcf2bbaaff503d632100fc66eff"></a>
-::sqlite3 *&#160;</td><td class="memItemRight"><b>link_</b> = nullptr</td></tr>
-<tr class="memdesc:a1a343fcf2bbaaff503d632100fc66eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQLite数据库连接句柄 <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
-额外继承的成员函数</h2></td></tr>
-<tr class="inherit_header pub_types_structneforce_1_1idb__connect"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_structneforce_1_1idb__connect')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public 类型 继承自 <a class="el" href="structneforce_1_1idb__connect.html">neforce::idb_connect</a></td></tr>
-<tr class="memitem:a19ba4dec4fe5a36a450aa969c526c06b inherit pub_types_structneforce_1_1idb__connect" id="r_a19ba4dec4fe5a36a450aa969c526c06b"><td class="memItemLeft">
-using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td></tr>
-<tr class="memdesc:a19ba4dec4fe5a36a450aa969c526c06b inherit pub_types_structneforce_1_1idb__connect"><td class="mdescLeft">&#160;</td><td class="mdescRight">存活时间计时器类型 <br /></td></tr>
+<tr class="memitem:ae89818a40650b50434127f3803345779" id="r_ae89818a40650b50434127f3803345779"><td class="memItemLeft"><a id="ae89818a40650b50434127f3803345779" name="ae89818a40650b50434127f3803345779"></a>
+void *&#160;</td><td class="memItemRight"><b>link_</b></td></tr>
+<tr class="memdesc:ae89818a40650b50434127f3803345779"><td class="mdescLeft">&#160;</td><td class="mdescRight">SQLite数据库连接句柄 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>SQLite数据库连接类 </p>
@@ -162,12 +187,49 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <li>SQL语句执行</li>
 <li>查询结果获取</li>
 <li>预处理语句支持</li>
-<li>连接健康检查</li>
+<li>连接健康检查 </li>
 </ul>
-<dl class="section note"><dt>注解</dt><dd>SQLite连接是文件级别的，database字段指定数据库文件路径。 支持内存数据库（":memory:"）。 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00051">51</a> 行定义.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00041">41</a> 行定义.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a6e061d130c56e14a29f6e20818ab825b" name="a6e061d130c56e14a29f6e20818ab825b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e061d130c56e14a29f6e20818ab825b">&#9670;&#160;</a></span>key_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6e061d130c56e14a29f6e20818ab825b">neforce::sqlite_connect::key_type</a> : <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>SQLCipher 加密密钥类型 </p>
+<p>控制 SQLCipher 如何处理传入的密钥数据。</p>
+<ul>
+<li>PBKDF2：口令派生（PBKDF2-HMAC-SHA256，默认）</li>
+<li>RAW：原始密钥（32 字节 AES-256 key，不派生） </li>
+</ul>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0" name="a6e061d130c56e14a29f6e20818ab825ba33d8bdb9f1bf67a7467bca59eccb18b0"></a>pbkdf2&#160;</td><td class="fielddoc"><p>口令派生 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb" name="a6e061d130c56e14a29f6e20818ab825babdd166af3a63f7be696dd17a218a6ffb"></a>raw&#160;</td><td class="fielddoc"><p>原始密钥 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00052">52</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="aef0ec5104d854cb5203bf213d736ffe6" name="aef0ec5104d854cb5203bf213d736ffe6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aef0ec5104d854cb5203bf213d736ffe6">&#9670;&#160;</a></span>sqlite_connect()</h2>
 
@@ -186,17 +248,15 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>默认构造函数 </p>
-<p>创建内存数据库连接（临时数据库）。 </p>
+<p>创建内存数据库连接。 </p>
 
-<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00083">83</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="sqlite__connect_8hpp_source.html#l00070">link_</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#a588feeac7cb97769b4eccf3b43b53b85">~sqlite_connect()</a>.</p>
 
 </div>
 </div>
@@ -218,7 +278,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -226,9 +286,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <p>析构函数 </p>
 <p>自动关闭数据库连接。 </p>
 
-<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00090">90</a> 行定义.</p>
-
-<p class="reference">引用了 <a class="el" href="structneforce_1_1idb__connect.html#af6d6225fcd7850973d08c130e9cb616e">neforce::idb_connect::close()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#aef0ec5104d854cb5203bf213d736ffe6">sqlite_connect()</a>.</p>
 
 </div>
 </div>
@@ -268,6 +326,10 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__connect.html#af553a444d6afed3dc7cdfaf6c4728781">neforce::idb_connect</a>.</p>
 
+<p class="reference">引用了 <a class="el" href="#a7cd9b61f152013234bd97f0cbfd421ca">connect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7cd9b61f152013234bd97f0cbfd421ca">connect()</a> , 以及 <a class="el" href="#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect()</a>.</p>
+
 </div>
 </div>
 <a id="a382475b6cb6370908027adb8c74f139d" name="a382475b6cb6370908027adb8c74f139d"></a>
@@ -298,9 +360,9 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__connect.html#a2b500b4f68777810d482c4bd3b825c60">neforce::idb_connect</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00204">204</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00188">188</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sqlite__connect_8hpp_source.html#l00070">link_</a>.</p>
+<p class="reference">引用了 <a class="el" href="sqlite__connect_8hpp_source.html#l00058">link_</a>.</p>
 
 </div>
 </div>
@@ -366,11 +428,11 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__connect.html#a1edc2011af057e80c6bf51be474c96f4">neforce::idb_connect</a>.</p>
 
-<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00177">177</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="sqlite__connect_8hpp_source.html">sqlite_connect.hpp</a> 第 <a class="el" href="sqlite__connect_8hpp_source.html#l00161">161</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="sqlite__connect_8hpp_source.html#l00177">get_errno()</a>.</p>
+<p class="reference">引用了 <a class="el" href="sqlite__connect_8hpp_source.html#l00161">get_errno()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="sqlite__connect_8hpp_source.html#l00177">get_errno()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="sqlite__connect_8hpp_source.html#l00161">get_errno()</a>.</p>
 
 </div>
 </div>
@@ -540,10 +602,13 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>重连成功返回true</dd></dl>
-<p>关闭当前连接，使用新配置重新连接。 </p>
+<dl class="section return"><dt>返回</dt><dd>重连成功返回true </dd></dl>
 
 <p>实现了 <a class="el" href="structneforce_1_1idb__connect.html#ac3d675f377900b875bf98bf831153ba7">neforce::idb_connect</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="#a7cd9b61f152013234bd97f0cbfd421ca">connect()</a>, <a class="el" href="sqlite__connect_8hpp_source.html#l00053">pbkdf2</a> , 以及 <a class="el" href="#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a8d04c2b9bb99c8ad714c4ac1d246feba">reconnect()</a>.</p>
 
 </div>
 </div>
@@ -640,7 +705,7 @@ using&#160;</td><td class="memItemRight"><b>clock_type</b> = <a class="el" href=
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="structneforce_1_1sqlite__connect.html">sqlite_connect</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

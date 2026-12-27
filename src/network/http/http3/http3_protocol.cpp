@@ -695,6 +695,11 @@ http3_encoded_request http3_session::encode_request(const uint64_t stream_id, co
 bool http3_session::feed_stream(const uint64_t stream_id, const byte_t* data, const size_t len, const bool fin,
                                 const bool unidirectional, http3_error& error) {
     error = http3_error::no_error;
+    if (unidirectional && find(local_critical_streams_.begin(), local_critical_streams_.end(), stream_id) !=
+                                  local_critical_streams_.end()) {
+        error = http3_error::closed_critical_stream;
+        return false;
+    }
     if (unidirectional) {
         return peer_control_->feed(stream_id, data, len, fin, error, &on_control);
     }
@@ -791,7 +796,16 @@ bool http3_session::feed_stream(const uint64_t stream_id, const byte_t* data, co
     return true;
 }
 
+void http3_session::register_local_critical_stream(const uint64_t stream_id) {
+    local_critical_streams_.push_back(stream_id);
+}
+
 bool http3_session::reset_peer_stream(const uint64_t stream_id, http3_error& error) {
+    if (find(local_critical_streams_.begin(), local_critical_streams_.end(), stream_id) !=
+        local_critical_streams_.end()) {
+        error = http3_error::closed_critical_stream;
+        return false;
+    }
     if ((stream_id & 2U) != 0) {
         return peer_control_->reset_stream(stream_id, error);
     }

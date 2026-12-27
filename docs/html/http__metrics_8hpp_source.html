@@ -1,0 +1,370 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: http_metrics.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http__metrics_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">http_metrics.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="http__metrics_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_NETWORK_HTTP_HTTP_METRICS_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_NETWORK_HTTP_HTTP_METRICS_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="flat__unordered__map_8hpp.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="shared__ptr_8hpp.html">NeForce/core/memory/shared_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="string_8hpp.html">NeForce/core/string/string.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/sync/mutex.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="clocks_8hpp.html">NeForce/core/time/clocks.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="optional_8hpp.html">NeForce/core/utility/optional.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>NEFORCE_BEGIN_HTTP__</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__metric__labels.html">   27</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__metric__labels.html">http_metric_labels</a> {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__metric__labels.html#adb8367ef0e1da8c3a30e148b01d75b34">   28</a></span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__metric__labels.html#adb8367ef0e1da8c3a30e148b01d75b34">values</a>; </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> set(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; value);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> to_string() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html">   38</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1http_1_1http__metrics.html">http_metrics</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1http_1_1http__metrics.html">http_metrics</a>&amp; instance();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#a1f267e468d00256ecf12cdbe2784f463">   48</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#a1f267e468d00256ecf12cdbe2784f463">increment</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__metric__labels.html">http_metric_labels</a>&amp; labels = {}, <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> delta = 1);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#acb9de03377e10ad50f6dee00c61d90f6">   56</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#acb9de03377e10ad50f6dee00c61d90f6">gauge</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__metric__labels.html">http_metric_labels</a>&amp; labels, <a class="code hl_typedef" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> value);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#adbbb97e906332d3317d7835207d70473">   64</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#adbbb97e906332d3317d7835207d70473">observe</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__metric__labels.html">http_metric_labels</a>&amp; labels, <span class="keywordtype">double</span> value);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#a320fc93332f0280efc228092fb1e47bb">   73</a></span>    NEFORCE_NODISCARD <span class="keywordtype">double</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#a320fc93332f0280efc228092fb1e47bb">percentile</a>(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__metric__labels.html">http_metric_labels</a>&amp; labels, <span class="keywordtype">double</span> quantile) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#a4c65ccde1e804d04c7c09b4063f09e4c">   79</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#a4c65ccde1e804d04c7c09b4063f09e4c">prometheus</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__metrics.html#a5132dfc600beb1802962e3f64fadfe3d">   84</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__metrics.html#a5132dfc600beb1802962e3f64fadfe3d">reset</a>();</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keyword">struct </span>histogram {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;double&gt;</a> bounds;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;uint64_t&gt;</a> buckets;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> <a class="code hl_function" href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">count</a> = 0;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordtype">double</span> <a class="code hl_function" href="group___math_functions.html#ga17cbf58ee93644556b5b3f0b293e8ed3">sum</a> = 0;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    };</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">struct </span>series {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordtype">string</span> name;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordtype">string</span> labels;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <a class="code hl_typedef" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> value = 0;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordtype">bool</span> is_gauge = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordtype">bool</span> is_histogram = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        histogram <a class="code hl_function" href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">data</a>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    };</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, series&gt;</a> series_;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    series overflow_series_;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    series&amp; series_for(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keyword">const</span> http_metric_labels&amp; labels, <span class="keywordtype">bool</span> gauge, <span class="keywordtype">bool</span> histogram);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>};</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="};">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html">  112</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__trace__context.html">http_trace_context</a> {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html#ae3f3120a8e03dbd91dc9de9cebe2d62c">  113</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__trace__context.html#ae3f3120a8e03dbd91dc9de9cebe2d62c">trace_id</a>;   </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html#aad7c61a0d403878029e3c75c0c2ec8d1">  114</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__trace__context.html#aad7c61a0d403878029e3c75c0c2ec8d1">span_id</a>;    </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html#a3f6bccfc3c0dae6d0ab19afd098921af">  115</a></span>    <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__trace__context.html#a3f6bccfc3c0dae6d0ab19afd098921af">flags</a> = 1; </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html#a5e9dea42cfa8695c10d5528666ef8e55">  122</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_class" href="classneforce_1_1optional.html">optional&lt;http_trace_context&gt;</a> <a class="code hl_function" href="structneforce_1_1http_1_1http__trace__context.html#a5e9dea42cfa8695c10d5528666ef8e55">parse</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> value);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__trace__context.html#aaa9ea5a8a29825e364f0d0a1ab0a2a1d">  128</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="structneforce_1_1http_1_1http__trace__context.html#aaa9ea5a8a29825e364f0d0a1ab0a2a1d">to_traceparent</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>};</div>
+</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="foldopen" id="foldopen00135" data-start="{" data-end="};">
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html">  135</a></span><span class="keyword">struct </span>NEFORCE_API <a class="code hl_struct" href="structneforce_1_1http_1_1http__span__data.html">http_span_data</a> {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a704f164a12583e5d356e639d4c2a140a">  136</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a704f164a12583e5d356e639d4c2a140a">name</a>;                                   </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a01bce4fa473901f3a1ff025ab860cd19">  137</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a01bce4fa473901f3a1ff025ab860cd19">trace_id</a>;                               </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a0627e54f23ce9a79c4d69aa90784ba38">  138</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a0627e54f23ce9a79c4d69aa90784ba38">span_id</a>;                                </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#aad87330243098a743135672c9c80d484">  139</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#aad87330243098a743135672c9c80d484">parent_span_id</a>;                         </div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a8c00be93df9396f6779c329edc3b9139">  140</a></span>    <a class="code hl_typedef" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a8c00be93df9396f6779c329edc3b9139">start_time</a>;           </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a923139638675604b3baa998bc8bd22c7">  141</a></span>    <a class="code hl_typedef" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a923139638675604b3baa998bc8bd22c7">duration</a>{0};                      </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#adcbdf1fd30acf25ed262ef2950238bca">  142</a></span>    <a class="code hl_class" href="classneforce_1_1flat__unordered__map.html">flat_unordered_map&lt;string, string&gt;</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#adcbdf1fd30acf25ed262ef2950238bca">attributes</a>; </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#ade24ebe13789dbe7e292d3ab3a82e4fe">  143</a></span>    <a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#ade24ebe13789dbe7e292d3ab3a82e4fe">status_code</a> = 0;                      </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="structneforce_1_1http_1_1http__span__data.html#a1fed21d47d2d19d7c11de63021c72cab">  144</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1http_1_1http__span__data.html#a1fed21d47d2d19d7c11de63021c72cab">error</a> = <span class="keyword">false</span>;                            </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>};</div>
+</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="foldopen" id="foldopen00153" data-start="{" data-end="};">
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__span__exporter.html">  153</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1http_1_1http__span__exporter.html">http_span_exporter</a> {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">virtual</span> <a class="code hl_class" href="classneforce_1_1http_1_1http__span__exporter.html">~http_span_exporter</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__span__exporter.html#aac2d46ab18c0dfe87ff1f9cb8a3d87ef">  161</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__span__exporter.html#aac2d46ab18c0dfe87ff1f9cb8a3d87ef">export_span</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__span__data.html">http_span_data</a>&amp; span) = 0;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>};</div>
+</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keyword">class </span>NEFORCE_API http_span {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    http_span() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    ~http_span();</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    http_span(<span class="keyword">const</span> http_span&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    http_span&amp; operator=(<span class="keyword">const</span> http_span&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    http_span(http_span&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    http_span&amp; operator=(http_span&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">void</span> set_attribute(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; key, <span class="keyword">const</span> <span class="keywordtype">string</span>&amp; value);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordtype">void</span> set_attribute(<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; key, <a class="code hl_typedef" href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">int64_t</a> value);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordtype">void</span> set_status(<a class="code hl_typedef" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> code);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordtype">void</span> record_error(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_enumvalue" href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">message</a>);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="group___type_erasure_functions.html#ga79793088dcb7b92aa900ebaef2c77aad">end</a>() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__trace__context.html">http_trace_context</a>&amp; <a class="code hl_class" href="classneforce_1_1context.html">context</a>() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_enumvalue" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">valid</a>() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classneforce_1_1http_1_1http__tracer.html">http_tracer</a>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keyword">struct </span>state;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;state&gt;</a> state_;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>};</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="foldopen" id="foldopen00222" data-start="{" data-end="};">
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html">  222</a></span><span class="keyword">class </span>NEFORCE_API http_tracer {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">static</span> http_tracer&amp; instance();</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html#af1ac00015091fe671e214df1fc1ca116">  230</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__tracer.html#af1ac00015091fe671e214df1fc1ca116">set_exporter</a>(<a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;http_span_exporter&gt;</a> exporter);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html#a11f4d8c038f2c261ce6b481f0a3a4208">  236</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__tracer.html#a11f4d8c038f2c261ce6b481f0a3a4208">set_sampling_ratio</a>(<span class="keywordtype">double</span> <a class="code hl_struct" href="structneforce_1_1ratio.html">ratio</a>) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html#a1a52fdb7c39c300ad54e5e775e7ea4b3">  244</a></span>    NEFORCE_NODISCARD http_span <a class="code hl_function" href="classneforce_1_1http_1_1http__tracer.html#a1a52fdb7c39c300ad54e5e775e7ea4b3">start_span</a>(<span class="keywordtype">string</span> name, <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1http_1_1http__trace__context.html">http_trace_context</a>* parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html#a1f993d0bebd02d85ffae187ac67f2782">  250</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__tracer.html#a1f993d0bebd02d85ffae187ac67f2782">make_trace_id</a>();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="classneforce_1_1http_1_1http__tracer.html#a8adcd85e536a07b87f5dcc6faf8a3405">  256</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1http_1_1http__tracer.html#a8adcd85e536a07b87f5dcc6faf8a3405">make_span_id</a>();</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    http_tracer() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">mutable</span> <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> mutex_;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <a class="code hl_class" href="classneforce_1_1shared__ptr.html">shared_ptr&lt;http_span_exporter&gt;</a> exporter_;</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordtype">double</span> sampling_ratio_{1.0};</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>};</div>
+</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga90cfb19d99869a0b3f57b2f41852db9a">  271</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga90cfb19d99869a0b3f57b2f41852db9a">http_metric_server_requests</a> = <span class="stringliteral">&quot;http_server_requests_total&quot;</span>; </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga85e275a659b5a8ddafa4e438508d2f6e">  273</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga85e275a659b5a8ddafa4e438508d2f6e">http_metric_server_duration</a> =</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="stringliteral">&quot;http_server_request_duration_milliseconds&quot;</span>; </div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga63a29a480a7c5970b0c9366b6a07dcb8">  276</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga63a29a480a7c5970b0c9366b6a07dcb8">http_metric_server_active</a> = <span class="stringliteral">&quot;http_server_active_connections&quot;</span>; </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga2aa3afb1b30708593f98b601db2ed2eb">  278</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga2aa3afb1b30708593f98b601db2ed2eb">http_metric_server_tls_handshake</a> =</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        <span class="stringliteral">&quot;http_server_tls_handshake_milliseconds&quot;</span>; </div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga73eaeeb3e45e4bb170385b3a484a7a4a">  281</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga73eaeeb3e45e4bb170385b3a484a7a4a">http_metric_client_requests</a> = <span class="stringliteral">&quot;http_client_requests_total&quot;</span>; </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#gac44e948e59e73703b4eb7d465290779e">  283</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#gac44e948e59e73703b4eb7d465290779e">http_metric_client_duration</a> =</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="stringliteral">&quot;http_client_request_duration_milliseconds&quot;</span>; </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno"><a class="line" href="group___h_t_t_p_metrics_names.html#ga4592f3d80d48c1be3a30c9aad8a69f2c">  286</a></span>NEFORCE_INLINE17 <span class="keyword">constexpr</span> <a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> <a class="code hl_variable" href="group___h_t_t_p_metrics_names.html#ga4592f3d80d48c1be3a30c9aad8a69f2c">http_metric_client_connect</a> =</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="stringliteral">&quot;http_client_connect_milliseconds&quot;</span>; </div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> <span class="comment">// HTTP</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>NEFORCE_END_HTTP__</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1flat__unordered__map_html"><div class="ttname"><a href="classneforce_1_1flat__unordered__map.html">neforce::flat_unordered_map</a></div><div class="ttdoc">平坦无序映射容器</div><div class="ttdef"><b>定义</b> <a href="flat__unordered__map_8hpp_source.html#l00041">flat_unordered_map.hpp:41</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html">neforce::http::http_metrics</a></div><div class="ttdoc">进程内 HTTP 指标注册表</div><div class="ttdef"><b>定义</b> <a href="#l00038">http_metrics.hpp:38</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_a1f267e468d00256ecf12cdbe2784f463"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#a1f267e468d00256ecf12cdbe2784f463">neforce::http::http_metrics::increment</a></div><div class="ttdeci">void increment(const string &amp;name, const http_metric_labels &amp;labels={}, uint64_t delta=1)</div><div class="ttdoc">增加计数器</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_a320fc93332f0280efc228092fb1e47bb"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#a320fc93332f0280efc228092fb1e47bb">neforce::http::http_metrics::percentile</a></div><div class="ttdeci">double percentile(const string &amp;name, const http_metric_labels &amp;labels, double quantile) const</div><div class="ttdoc">估算指定分位数</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_a4c65ccde1e804d04c7c09b4063f09e4c"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#a4c65ccde1e804d04c7c09b4063f09e4c">neforce::http::http_metrics::prometheus</a></div><div class="ttdeci">string prometheus() const</div><div class="ttdoc">渲染 Prometheus 文本格式</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_a5132dfc600beb1802962e3f64fadfe3d"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#a5132dfc600beb1802962e3f64fadfe3d">neforce::http::http_metrics::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">清空所有指标</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_acb9de03377e10ad50f6dee00c61d90f6"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#acb9de03377e10ad50f6dee00c61d90f6">neforce::http::http_metrics::gauge</a></div><div class="ttdeci">void gauge(const string &amp;name, const http_metric_labels &amp;labels, int64_t value)</div><div class="ttdoc">设置 gauge</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__metrics_html_adbbb97e906332d3317d7835207d70473"><div class="ttname"><a href="classneforce_1_1http_1_1http__metrics.html#adbbb97e906332d3317d7835207d70473">neforce::http::http_metrics::observe</a></div><div class="ttdeci">void observe(const string &amp;name, const http_metric_labels &amp;labels, double value)</div><div class="ttdoc">记录直方图观测值</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__span__exporter_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__span__exporter.html">neforce::http::http_span_exporter</a></div><div class="ttdoc">span 导出接口</div><div class="ttdef"><b>定义</b> <a href="#l00153">http_metrics.hpp:153</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__span__exporter_html_aac2d46ab18c0dfe87ff1f9cb8a3d87ef"><div class="ttname"><a href="classneforce_1_1http_1_1http__span__exporter.html#aac2d46ab18c0dfe87ff1f9cb8a3d87ef">neforce::http::http_span_exporter::export_span</a></div><div class="ttdeci">virtual void export_span(const http_span_data &amp;span)=0</div><div class="ttdoc">导出一个已结束的 span</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html">neforce::http::http_tracer</a></div><div class="ttdoc">进程内 tracer</div><div class="ttdef"><b>定义</b> <a href="#l00222">http_metrics.hpp:222</a></div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html_a11f4d8c038f2c261ce6b481f0a3a4208"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html#a11f4d8c038f2c261ce6b481f0a3a4208">neforce::http::http_tracer::set_sampling_ratio</a></div><div class="ttdeci">void set_sampling_ratio(double ratio) noexcept</div><div class="ttdoc">设置采样率</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html_a1a52fdb7c39c300ad54e5e775e7ea4b3"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html#a1a52fdb7c39c300ad54e5e775e7ea4b3">neforce::http::http_tracer::start_span</a></div><div class="ttdeci">http_span start_span(string name, const http_trace_context *parent=nullptr)</div><div class="ttdoc">开始一个 span</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html_a1f993d0bebd02d85ffae187ac67f2782"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html#a1f993d0bebd02d85ffae187ac67f2782">neforce::http::http_tracer::make_trace_id</a></div><div class="ttdeci">static string make_trace_id()</div><div class="ttdoc">生成新的 trace id</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html_a8adcd85e536a07b87f5dcc6faf8a3405"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html#a8adcd85e536a07b87f5dcc6faf8a3405">neforce::http::http_tracer::make_span_id</a></div><div class="ttdeci">static string make_span_id()</div><div class="ttdoc">生成新的 span id</div></div>
+<div class="ttc" id="aclassneforce_1_1http_1_1http__tracer_html_af1ac00015091fe671e214df1fc1ca116"><div class="ttname"><a href="classneforce_1_1http_1_1http__tracer.html#af1ac00015091fe671e214df1fc1ca116">neforce::http::http_tracer::set_exporter</a></div><div class="ttdeci">void set_exporter(shared_ptr&lt; http_span_exporter &gt; exporter)</div><div class="ttdoc">设置导出器</div></div>
+<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1optional_html"><div class="ttname"><a href="classneforce_1_1optional.html">neforce::optional</a></div><div class="ttdoc">可选值类</div><div class="ttdef"><b>定义</b> <a href="optional_8hpp_source.html#l00066">optional.hpp:66</a></div></div>
+<div class="ttc" id="aclassneforce_1_1shared__ptr_html"><div class="ttname"><a href="classneforce_1_1shared__ptr.html">neforce::shared_ptr</a></div><div class="ttdoc">共享智能指针类模板</div><div class="ttdef"><b>定义</b> <a href="shared__ptr_8hpp_source.html#l00270">shared_ptr.hpp:270</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclocks_8hpp_html"><div class="ttname"><a href="clocks_8hpp.html">clocks.hpp</a></div><div class="ttdoc">时钟类型</div></div>
+<div class="ttc" id="aflat__unordered__map_8hpp_html"><div class="ttname"><a href="flat__unordered__map_8hpp.html">flat_unordered_map.hpp</a></div><div class="ttdoc">平坦无序映射容器</div></div>
+<div class="ttc" id="agroup___core_types_html_ga33de6a1cba865b86a4bc63036a465c0f"><div class="ttname"><a href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">neforce::uint64_t</a></div><div class="ttdeci">unsigned long long uint64_t</div><div class="ttdoc">64位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00150">typeinfo/types.hpp:150</a></div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gabca631c03e4d34e2e77587fc66d05f52"><div class="ttname"><a href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">neforce::uint16_t</a></div><div class="ttdeci">unsigned short uint16_t</div><div class="ttdoc">16位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00135">typeinfo/types.hpp:135</a></div></div>
+<div class="ttc" id="agroup___core_types_html_gaeb2e937665218c4098c40d49b13533af"><div class="ttname"><a href="group___core_types.html#gaeb2e937665218c4098c40d49b13533af">neforce::int64_t</a></div><div class="ttdeci">long long int64_t</div><div class="ttdoc">64位有符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00118">typeinfo/types.hpp:118</a></div></div>
+<div class="ttc" id="agroup___counting_algorithms_html_ga74557c5cb91a609183df695efc54ba60"><div class="ttname"><a href="group___counting_algorithms.html#ga74557c5cb91a609183df695efc54ba60">neforce::count</a></div><div class="ttdeci">constexpr iter_difference_t&lt; Iterator &gt; count(Iterator first, Iterator last, const T &amp;value)</div><div class="ttdoc">统计范围内等于指定值的元素数量</div><div class="ttdef"><b>定义</b> <a href="search_8hpp_source.html#l00391">search.hpp:391</a></div></div>
+<div class="ttc" id="agroup___duration_html_gaa97729fe53f9bafafb607a9e01cf1fa4"><div class="ttname"><a href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">neforce::milliseconds</a></div><div class="ttdeci">duration&lt; int64_t, milli &gt; milliseconds</div><div class="ttdoc">毫秒持续时间</div><div class="ttdef"><b>定义</b> <a href="duration_8hpp_source.html#l00157">duration.hpp:157</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga2aa3afb1b30708593f98b601db2ed2eb"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga2aa3afb1b30708593f98b601db2ed2eb">neforce::http::http_metric_server_tls_handshake</a></div><div class="ttdeci">constexpr string_view http_metric_server_tls_handshake</div><div class="ttdoc">服务端 TLS 握手耗时</div><div class="ttdef"><b>定义</b> <a href="#l00278">http_metrics.hpp:278</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga4592f3d80d48c1be3a30c9aad8a69f2c"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga4592f3d80d48c1be3a30c9aad8a69f2c">neforce::http::http_metric_client_connect</a></div><div class="ttdeci">constexpr string_view http_metric_client_connect</div><div class="ttdoc">客户端连接耗时</div><div class="ttdef"><b>定义</b> <a href="#l00286">http_metrics.hpp:286</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga63a29a480a7c5970b0c9366b6a07dcb8"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga63a29a480a7c5970b0c9366b6a07dcb8">neforce::http::http_metric_server_active</a></div><div class="ttdeci">constexpr string_view http_metric_server_active</div><div class="ttdoc">服务端活跃连接</div><div class="ttdef"><b>定义</b> <a href="#l00276">http_metrics.hpp:276</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga73eaeeb3e45e4bb170385b3a484a7a4a"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga73eaeeb3e45e4bb170385b3a484a7a4a">neforce::http::http_metric_client_requests</a></div><div class="ttdeci">constexpr string_view http_metric_client_requests</div><div class="ttdoc">客户端请求计数</div><div class="ttdef"><b>定义</b> <a href="#l00281">http_metrics.hpp:281</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga85e275a659b5a8ddafa4e438508d2f6e"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga85e275a659b5a8ddafa4e438508d2f6e">neforce::http::http_metric_server_duration</a></div><div class="ttdeci">constexpr string_view http_metric_server_duration</div><div class="ttdoc">服务端请求耗时</div><div class="ttdef"><b>定义</b> <a href="#l00273">http_metrics.hpp:273</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_ga90cfb19d99869a0b3f57b2f41852db9a"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#ga90cfb19d99869a0b3f57b2f41852db9a">neforce::http::http_metric_server_requests</a></div><div class="ttdeci">constexpr string_view http_metric_server_requests</div><div class="ttdoc">服务端请求计数</div><div class="ttdef"><b>定义</b> <a href="#l00271">http_metrics.hpp:271</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_metrics_names_html_gac44e948e59e73703b4eb7d465290779e"><div class="ttname"><a href="group___h_t_t_p_metrics_names.html#gac44e948e59e73703b4eb7d465290779e">neforce::http::http_metric_client_duration</a></div><div class="ttdeci">constexpr string_view http_metric_client_duration</div><div class="ttdoc">客户端请求耗时</div><div class="ttdef"><b>定义</b> <a href="#l00283">http_metrics.hpp:283</a></div></div>
+<div class="ttc" id="agroup___logging_html_ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3"><div class="ttname"><a href="group___logging.html#ggaa3ca4d0ed3cceac4749571e13edcd5d1a78e731027d8fd50ed642340b7c9a63b3">neforce::log_placeholder_kind::message</a></div><div class="ttdeci">@ message</div><div class="ttdoc">日志消息</div><div class="ttdef"><b>定义</b> <a href="log__formatter_8hpp_source.html#l00036">log_formatter.hpp:36</a></div></div>
+<div class="ttc" id="agroup___math_functions_html_ga17cbf58ee93644556b5b3f0b293e8ed3"><div class="ttname"><a href="group___math_functions.html#ga17cbf58ee93644556b5b3f0b293e8ed3">neforce::sum</a></div><div class="ttdeci">constexpr const T &amp; sum(const T &amp;x) noexcept</div><div class="ttdoc">单参数求和</div><div class="ttdef"><b>定义</b> <a href="math_8hpp_source.html#l00221">math.hpp:221</a></div></div>
+<div class="ttc" id="agroup___s_m_t_p_html_gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059"><div class="ttname"><a href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">neforce::dane_status::valid</a></div><div class="ttdeci">@ valid</div><div class="ttdoc">至少一条 TLSA 记录与证书匹配</div><div class="ttdef"><b>定义</b> <a href="smtp__transport__policy_8hpp_source.html#l00278">smtp_transport_policy.hpp:278</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga79793088dcb7b92aa900ebaef2c77aad"><div class="ttname"><a href="group___type_erasure_functions.html#ga79793088dcb7b92aa900ebaef2c77aad">neforce::end</a></div><div class="ttdeci">constexpr decltype(auto) end(Container &amp;cont) noexcept(noexcept(cont.end()))</div><div class="ttdoc">获取容器的结束迭代器</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00041">type_erase.hpp:41</a></div></div>
+<div class="ttc" id="agroup___type_erasure_functions_html_ga897be37123f1690ffa096c58a510dbbe"><div class="ttname"><a href="group___type_erasure_functions.html#ga897be37123f1690ffa096c58a510dbbe">neforce::data</a></div><div class="ttdeci">constexpr decltype(auto) data(Container &amp;cont) noexcept(noexcept(cont.data()))</div><div class="ttdoc">获取容器的底层数据指针</div><div class="ttdef"><b>定义</b> <a href="type__erase_8hpp_source.html#l00395">type_erase.hpp:395</a></div></div>
+<div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
+<div class="ttc" id="aoptional_8hpp_html"><div class="ttname"><a href="optional_8hpp.html">optional.hpp</a></div><div class="ttdoc">可选值类型</div></div>
+<div class="ttc" id="ashared__ptr_8hpp_html"><div class="ttname"><a href="shared__ptr_8hpp.html">shared_ptr.hpp</a></div><div class="ttdoc">共享智能指针实现</div></div>
+<div class="ttc" id="astring_8hpp_html"><div class="ttname"><a href="string_8hpp.html">string.hpp</a></div><div class="ttdoc">字符串类型别名和实用函数</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__metric__labels_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__metric__labels.html">neforce::http::http_metric_labels</a></div><div class="ttdoc">指标标签集合</div><div class="ttdef"><b>定义</b> <a href="#l00027">http_metrics.hpp:27</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__metric__labels_html_adb8367ef0e1da8c3a30e148b01d75b34"><div class="ttname"><a href="structneforce_1_1http_1_1http__metric__labels.html#adb8367ef0e1da8c3a30e148b01d75b34">neforce::http::http_metric_labels::values</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; values</div><div class="ttdoc">标签键值</div><div class="ttdef"><b>定义</b> <a href="#l00028">http_metrics.hpp:28</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html">neforce::http::http_span_data</a></div><div class="ttdoc">导出的 span 数据</div><div class="ttdef"><b>定义</b> <a href="#l00135">http_metrics.hpp:135</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a01bce4fa473901f3a1ff025ab860cd19"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a01bce4fa473901f3a1ff025ab860cd19">neforce::http::http_span_data::trace_id</a></div><div class="ttdeci">string trace_id</div><div class="ttdoc">32 位十六进制 trace id</div><div class="ttdef"><b>定义</b> <a href="#l00137">http_metrics.hpp:137</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a0627e54f23ce9a79c4d69aa90784ba38"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a0627e54f23ce9a79c4d69aa90784ba38">neforce::http::http_span_data::span_id</a></div><div class="ttdeci">string span_id</div><div class="ttdoc">16 位十六进制 span id</div><div class="ttdef"><b>定义</b> <a href="#l00138">http_metrics.hpp:138</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a1fed21d47d2d19d7c11de63021c72cab"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a1fed21d47d2d19d7c11de63021c72cab">neforce::http::http_span_data::error</a></div><div class="ttdeci">bool error</div><div class="ttdoc">是否标记为错误</div><div class="ttdef"><b>定义</b> <a href="#l00144">http_metrics.hpp:144</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a704f164a12583e5d356e639d4c2a140a"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a704f164a12583e5d356e639d4c2a140a">neforce::http::http_span_data::name</a></div><div class="ttdeci">string name</div><div class="ttdoc">span 名称</div><div class="ttdef"><b>定义</b> <a href="#l00136">http_metrics.hpp:136</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a8c00be93df9396f6779c329edc3b9139"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a8c00be93df9396f6779c329edc3b9139">neforce::http::http_span_data::start_time</a></div><div class="ttdeci">steady_clock::time_point start_time</div><div class="ttdoc">开始时刻</div><div class="ttdef"><b>定义</b> <a href="#l00140">http_metrics.hpp:140</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_a923139638675604b3baa998bc8bd22c7"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#a923139638675604b3baa998bc8bd22c7">neforce::http::http_span_data::duration</a></div><div class="ttdeci">milliseconds duration</div><div class="ttdoc">持续时长</div><div class="ttdef"><b>定义</b> <a href="#l00141">http_metrics.hpp:141</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_aad87330243098a743135672c9c80d484"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#aad87330243098a743135672c9c80d484">neforce::http::http_span_data::parent_span_id</a></div><div class="ttdeci">string parent_span_id</div><div class="ttdoc">父 span id，可为空</div><div class="ttdef"><b>定义</b> <a href="#l00139">http_metrics.hpp:139</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_adcbdf1fd30acf25ed262ef2950238bca"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#adcbdf1fd30acf25ed262ef2950238bca">neforce::http::http_span_data::attributes</a></div><div class="ttdeci">flat_unordered_map&lt; string, string &gt; attributes</div><div class="ttdoc">属性</div><div class="ttdef"><b>定义</b> <a href="#l00142">http_metrics.hpp:142</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__span__data_html_ade24ebe13789dbe7e292d3ab3a82e4fe"><div class="ttname"><a href="structneforce_1_1http_1_1http__span__data.html#ade24ebe13789dbe7e292d3ab3a82e4fe">neforce::http::http_span_data::status_code</a></div><div class="ttdeci">uint16_t status_code</div><div class="ttdoc">HTTP 状态码，0 表示未设置</div><div class="ttdef"><b>定义</b> <a href="#l00143">http_metrics.hpp:143</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html">neforce::http::http_trace_context</a></div><div class="ttdoc">W3C TraceContext</div><div class="ttdef"><b>定义</b> <a href="#l00112">http_metrics.hpp:112</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html_a3f6bccfc3c0dae6d0ab19afd098921af"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html#a3f6bccfc3c0dae6d0ab19afd098921af">neforce::http::http_trace_context::flags</a></div><div class="ttdeci">uint8_t flags</div><div class="ttdoc">trace flags</div><div class="ttdef"><b>定义</b> <a href="#l00115">http_metrics.hpp:115</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html_a5e9dea42cfa8695c10d5528666ef8e55"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html#a5e9dea42cfa8695c10d5528666ef8e55">neforce::http::http_trace_context::parse</a></div><div class="ttdeci">static optional&lt; http_trace_context &gt; parse(string_view value)</div><div class="ttdoc">解析 traceparent</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html_aaa9ea5a8a29825e364f0d0a1ab0a2a1d"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html#aaa9ea5a8a29825e364f0d0a1ab0a2a1d">neforce::http::http_trace_context::to_traceparent</a></div><div class="ttdeci">string to_traceparent() const</div><div class="ttdoc">生成 traceparent</div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html_aad7c61a0d403878029e3c75c0c2ec8d1"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html#aad7c61a0d403878029e3c75c0c2ec8d1">neforce::http::http_trace_context::span_id</a></div><div class="ttdeci">string span_id</div><div class="ttdoc">16 位十六进制</div><div class="ttdef"><b>定义</b> <a href="#l00114">http_metrics.hpp:114</a></div></div>
+<div class="ttc" id="astructneforce_1_1http_1_1http__trace__context_html_ae3f3120a8e03dbd91dc9de9cebe2d62c"><div class="ttname"><a href="structneforce_1_1http_1_1http__trace__context.html#ae3f3120a8e03dbd91dc9de9cebe2d62c">neforce::http::http_trace_context::trace_id</a></div><div class="ttdeci">string trace_id</div><div class="ttdoc">32 位十六进制</div><div class="ttdef"><b>定义</b> <a href="#l00113">http_metrics.hpp:113</a></div></div>
+<div class="ttc" id="astructneforce_1_1ratio_html"><div class="ttname"><a href="structneforce_1_1ratio.html">neforce::ratio</a></div><div class="ttdoc">比率类模板</div><div class="ttdef"><b>定义</b> <a href="ratio_8hpp_source.html#l00031">ratio.hpp:31</a></div></div>
+<div class="ttc" id="astructneforce_1_1steady__clock_html_a571235516977f769fec5e0eaaf49e077"><div class="ttname"><a href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">neforce::steady_clock::time_point</a></div><div class="ttdeci">_NEFORCE time_point&lt; steady_clock &gt; time_point</div><div class="ttdoc">时间点类型</div><div class="ttdef"><b>定义</b> <a href="clocks_8hpp_source.html#l00102">clocks.hpp:102</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="http__metrics_8hpp.html">http_metrics.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

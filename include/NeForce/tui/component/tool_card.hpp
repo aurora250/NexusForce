@@ -42,7 +42,7 @@ struct tool_card_option {
     string title;                              ///< 工具名，如 `bash`
     string summary;                            ///< 参数摘要
     tool_status status = tool_status::running; ///< 初始状态
-    int64_t elapsed_ms = 0;                    ///< 已耗时
+    milliseconds elapsed{0};                   ///< 已耗时
     bool collapsed = true;                     ///< 输出默认是否折叠
     size_t hidden_lines = 0;                   ///< 折叠时隐藏的行数
     tui::style style;                          ///< 背景带样式
@@ -66,9 +66,9 @@ public:
     /**
      * @brief 设置状态
      * @param status 新状态
-     * @param elapsed_ms 已耗时；负值表示保持当前值
+     * @param elapsed 已耗时，负值表示保持当前值
      */
-    void set_status(tool_status status, int64_t elapsed_ms = -1);
+    void set_status(tool_status status, milliseconds elapsed = milliseconds{-1});
 
     /**
      * @brief 当前状态
@@ -119,7 +119,7 @@ public:
 
     bool on_key(const key_event& e) override;
 
-    void on_animation(int64_t delta) override;
+    void on_animation(milliseconds delta) override;
 
     NEFORCE_NODISCARD bool focusable() const override { return true; }
 
@@ -127,7 +127,7 @@ private:
     tool_card_option opt_;
     output_block* output_ = nullptr;
     size_t frame_ = 0;
-    int64_t frame_accum_ = 0;
+    milliseconds frame_accum_{0};
     string header_key_;
 
     NEFORCE_NODISCARD string status_icon();

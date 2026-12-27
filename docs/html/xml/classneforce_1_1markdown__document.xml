@@ -1,0 +1,549 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1markdown__document" kind="class" language="C++" prot="public">
+    <compoundname>neforce::markdown_document</compoundname>
+    <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; markdown_document &gt;</basecompoundref>
+    <includes refid="markdown__value_8hpp" local="no">markdown_value.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1a7a66243c5eb35dc1b6a32ba580e63213" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1bump__arena" kindref="compound">bump_arena</ref></type>
+        <definition>bump_arena neforce::markdown_document::arena_</definition>
+        <argsstring></argsstring>
+        <name>arena_</name>
+        <qualifiedname>neforce::markdown_document::arena_</qualifiedname>
+        <briefdescription>
+<para>节点与字符串分配器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="468" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="468" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1a5f42abcc070099f1daaa850f4e30bda8" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::markdown_document::source_</definition>
+        <argsstring></argsstring>
+        <name>source_</name>
+        <qualifiedname>neforce::markdown_document::source_</qualifiedname>
+        <briefdescription>
+<para>源文本视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="469" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="469" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1a8eb89024a261aae4a64323b175840478" prot="private" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::markdown_document::source_owned_</definition>
+        <argsstring></argsstring>
+        <name>source_owned_</name>
+        <qualifiedname>neforce::markdown_document::source_owned_</qualifiedname>
+        <briefdescription>
+<para>源文本副本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="470" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="470" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1a5cbe06128336e9ec6663d9ce0a991094" prot="private" static="no" mutable="yes">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> *</type>
+        <definition>uint32_t* neforce::markdown_document::reference_slots_</definition>
+        <argsstring></argsstring>
+        <name>reference_slots_</name>
+        <qualifiedname>neforce::markdown_document::reference_slots_</qualifiedname>
+        <briefdescription>
+<para>引用标签索引槽位 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="471" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="471" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1ab4abdf1436beb574b90e381ad91adc16" prot="private" static="no" mutable="yes">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>uint32_t neforce::markdown_document::reference_capacity_</definition>
+        <argsstring></argsstring>
+        <name>reference_capacity_</name>
+        <qualifiedname>neforce::markdown_document::reference_capacity_</qualifiedname>
+        <briefdescription>
+<para>引用标签索引槽位数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="472" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="472" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1abe7be1bd5dde4221544ed63630d339e9" prot="public" static="no" mutable="no">
+        <type><ref refid="group___markdown_1ga8956243b2e050e180ef3e1ea10940690" kindref="member">md_blocks</ref></type>
+        <definition>md_blocks neforce::markdown_document::blocks</definition>
+        <argsstring></argsstring>
+        <name>blocks</name>
+        <qualifiedname>neforce::markdown_document::blocks</qualifiedname>
+        <briefdescription>
+<para>顶层块序列 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="479" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="479" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1markdown__document_1ace17b0b4e3c3ecc432a50c6c228602a3" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1md__list" kindref="compound">md_list</ref>&lt; <ref refid="structneforce_1_1md__reference" kindref="compound">md_reference</ref> &gt;</type>
+        <definition>md_list&lt;md_reference&gt; neforce::markdown_document::references</definition>
+        <argsstring></argsstring>
+        <name>references</name>
+        <qualifiedname>neforce::markdown_document::references</qualifiedname>
+        <briefdescription>
+<para>链接引用定义 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="480" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="480" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a0a7cabb28b4f8f18876f19dc37d0a77d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1md__block" kindref="compound">md_block</ref></type>
+        <definition>md_block neforce::markdown_document::clone_block</definition>
+        <argsstring>(const md_block &amp;block)</argsstring>
+        <name>clone_block</name>
+        <qualifiedname>neforce::markdown_document::clone_block</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1md__block" kindref="compound">md_block</ref> &amp;</type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="474" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1ab8c617b4834c70816d5e71e31ea987f5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1md__inline" kindref="compound">md_inline</ref></type>
+        <definition>md_inline neforce::markdown_document::clone_inline</definition>
+        <argsstring>(const md_inline &amp;inline_node)</argsstring>
+        <name>clone_inline</name>
+        <qualifiedname>neforce::markdown_document::clone_inline</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1md__inline" kindref="compound">md_inline</ref> &amp;</type>
+          <declname>inline_node</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="475" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a48e633655e960aa74e8eddf1b6837f52" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___markdown_1gabe7ca69fee286db6474acf4d742f96ec" kindref="member">md_inlines</ref></type>
+        <definition>md_inlines neforce::markdown_document::clone_inlines</definition>
+        <argsstring>(const md_inlines &amp;inlines)</argsstring>
+        <name>clone_inlines</name>
+        <qualifiedname>neforce::markdown_document::clone_inlines</qualifiedname>
+        <param>
+          <type>const <ref refid="group___markdown_1gabe7ca69fee286db6474acf4d742f96ec" kindref="member">md_inlines</ref> &amp;</type>
+          <declname>inlines</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="476" column="16"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1aba1f4c9b7006aec69bf79b48fb0ee924" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::markdown_document::markdown_document</definition>
+        <argsstring>()=default</argsstring>
+        <name>markdown_document</name>
+        <qualifiedname>neforce::markdown_document::markdown_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="482" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a4d3a2b52a1b78a8dcf039de6ab307985" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::markdown_document::markdown_document</definition>
+        <argsstring>(const markdown_document &amp;)=delete</argsstring>
+        <name>markdown_document</name>
+        <qualifiedname>neforce::markdown_document::markdown_document</qualifiedname>
+        <param>
+          <type>const markdown_document &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="483" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1ada3d5199dcf0d0c4b661b60df5ec418c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>markdown_document &amp;</type>
+        <definition>markdown_document &amp; neforce::markdown_document::operator=</definition>
+        <argsstring>(const markdown_document &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::markdown_document::operator=</qualifiedname>
+        <param>
+          <type>const markdown_document &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="484" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a560a20751cc948ac2a8e09b9de2ecf69" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::markdown_document::markdown_document</definition>
+        <argsstring>(markdown_document &amp;&amp;other) noexcept</argsstring>
+        <name>markdown_document</name>
+        <qualifiedname>neforce::markdown_document::markdown_document</qualifiedname>
+        <param>
+          <type>markdown_document &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="485" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1aa33febaad7feff22ea048a625b00fe8a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>markdown_document &amp;</type>
+        <definition>markdown_document &amp; neforce::markdown_document::operator=</definition>
+        <argsstring>(markdown_document &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::markdown_document::operator=</qualifiedname>
+        <param>
+          <type>markdown_document &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="486" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1acda190e79654768785bfe9d9819deb83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::markdown_document::~markdown_document</definition>
+        <argsstring>()=default</argsstring>
+        <name>~markdown_document</name>
+        <qualifiedname>neforce::markdown_document::~markdown_document</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="487" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a126aa563193fe73b443181ebf6c2edaf" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bump__arena" kindref="compound">bump_arena</ref> &amp;</type>
+        <definition>bump_arena &amp; neforce::markdown_document::arena</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>arena</name>
+        <qualifiedname>neforce::markdown_document::arena</qualifiedname>
+        <briefdescription>
+<para>获取分配器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>arena 引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="493" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="493" bodyend="493"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a19e0f73012bbfe278afc332cb570c066" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::markdown_document::set_source</definition>
+        <argsstring>(string_view text)</argsstring>
+        <name>set_source</name>
+        <qualifiedname>neforce::markdown_document::set_source</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>复制源文本到 arena </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="499" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1aac32f0adfeac0fbac6d2ee1c6e8b44d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::markdown_document::set_source</definition>
+        <argsstring>(string &amp;&amp;text)</argsstring>
+        <name>set_source</name>
+        <qualifiedname>neforce::markdown_document::set_source</qualifiedname>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;&amp;</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>接管源文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源文本，调用后为空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="505" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a6f4d2eda50a3f5ec84fc41d5d8a278e6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>string_view neforce::markdown_document::source</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>source</name>
+        <qualifiedname>neforce::markdown_document::source</qualifiedname>
+        <briefdescription>
+<para>获取源文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>源文本视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="511" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="511" bodyend="511"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a7fcbf6360d0317ac39358160381f0a72" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1md__block" kindref="compound">md_block</ref></type>
+        <definition>md_block neforce::markdown_document::clone</definition>
+        <argsstring>(const md_block &amp;block)</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::markdown_document::clone</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1md__block" kindref="compound">md_block</ref> &amp;</type>
+          <declname>block</declname>
+        </param>
+        <briefdescription>
+<para>深拷贝块到本文档 arena </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>block</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源块 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>拷贝后的块 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="518" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="518" bodyend="518"/>
+        <references refid="group___logging_1gga74035bba10d32b5f917afed3aac51aaba14511f2f5564650d129ca7cabc333278" compoundref="log__event_8hpp" startline="111">block</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1ab97cfefce285f97d061a2d1e4fe5be44" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="group___markdown_1gabe7ca69fee286db6474acf4d742f96ec" kindref="member">md_inlines</ref></type>
+        <definition>md_inlines neforce::markdown_document::clone</definition>
+        <argsstring>(const md_inlines &amp;inlines)</argsstring>
+        <name>clone</name>
+        <qualifiedname>neforce::markdown_document::clone</qualifiedname>
+        <param>
+          <type>const <ref refid="group___markdown_1gabe7ca69fee286db6474acf4d742f96ec" kindref="member">md_inlines</ref> &amp;</type>
+          <declname>inlines</declname>
+        </param>
+        <briefdescription>
+<para>深拷贝行内列表到本文档 arena </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>inlines</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>源列表 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>拷贝后的列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="525" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="525" bodyend="525"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a406726ec4c5466a56db9b842d35e5167" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::markdown_document::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>neforce::markdown_document::to_string</qualifiedname>
+        <briefdescription>
+<para>序列化为 Markdown 文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Markdown 文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="531" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1markdown__document_1a39da0faf4d16a7d12f4e22f2a2ff714f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="structneforce_1_1md__reference" kindref="compound">md_reference</ref> *</type>
+        <definition>const md_reference * neforce::markdown_document::find_reference</definition>
+        <argsstring>(string_view label) const</argsstring>
+        <name>find_reference</name>
+        <qualifiedname>neforce::markdown_document::find_reference</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>label</declname>
+        </param>
+        <briefdescription>
+<para>查找链接引用定义 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>label</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>标签 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>命中定义指针，未命中返回 nullptr </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="538" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Markdown 文档 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::istringify&lt; markdown_document &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="1">
+        <label>neforce::markdown_document</label>
+        <link refid="classneforce_1_1markdown__document"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::istringify&lt; markdown_document &gt;</label>
+        <link refid="structneforce_1_1istringify"/>
+      </node>
+      <node id="1">
+        <label>neforce::markdown_document</label>
+        <link refid="classneforce_1_1markdown__document"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>blocks</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>references</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::md_list&lt; md_block &gt;</label>
+        <link refid="classneforce_1_1md__list"/>
+      </node>
+      <node id="4">
+        <label>neforce::md_list&lt; neforce::md_reference &gt;</label>
+        <link refid="classneforce_1_1md__list"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" line="466" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/md/markdown_value.hpp" bodystart="466" bodyend="539"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1markdown__document_1a126aa563193fe73b443181ebf6c2edaf" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>arena</name></member>
+      <member refid="classneforce_1_1markdown__document_1a7a66243c5eb35dc1b6a32ba580e63213" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>arena_</name></member>
+      <member refid="classneforce_1_1markdown__document_1abe7be1bd5dde4221544ed63630d339e9" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>blocks</name></member>
+      <member refid="classneforce_1_1markdown__document_1a7fcbf6360d0317ac39358160381f0a72" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>clone</name></member>
+      <member refid="classneforce_1_1markdown__document_1ab97cfefce285f97d061a2d1e4fe5be44" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>clone</name></member>
+      <member refid="classneforce_1_1markdown__document_1a0a7cabb28b4f8f18876f19dc37d0a77d" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>clone_block</name></member>
+      <member refid="classneforce_1_1markdown__document_1ab8c617b4834c70816d5e71e31ea987f5" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>clone_inline</name></member>
+      <member refid="classneforce_1_1markdown__document_1a48e633655e960aa74e8eddf1b6837f52" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>clone_inlines</name></member>
+      <member refid="classneforce_1_1markdown__document_1a39da0faf4d16a7d12f4e22f2a2ff714f" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>find_reference</name></member>
+      <member refid="classneforce_1_1markdown__document_1aba1f4c9b7006aec69bf79b48fb0ee924" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>markdown_document</name></member>
+      <member refid="classneforce_1_1markdown__document_1a4d3a2b52a1b78a8dcf039de6ab307985" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>markdown_document</name></member>
+      <member refid="classneforce_1_1markdown__document_1a560a20751cc948ac2a8e09b9de2ecf69" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>markdown_document</name></member>
+      <member refid="classneforce_1_1markdown__document_1ada3d5199dcf0d0c4b661b60df5ec418c" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1markdown__document_1aa33febaad7feff22ea048a625b00fe8a" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1markdown__document_1ab4abdf1436beb574b90e381ad91adc16" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>reference_capacity_</name></member>
+      <member refid="classneforce_1_1markdown__document_1a5cbe06128336e9ec6663d9ce0a991094" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>reference_slots_</name></member>
+      <member refid="classneforce_1_1markdown__document_1ace17b0b4e3c3ecc432a50c6c228602a3" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>references</name></member>
+      <member refid="classneforce_1_1markdown__document_1a19e0f73012bbfe278afc332cb570c066" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>set_source</name></member>
+      <member refid="classneforce_1_1markdown__document_1aac32f0adfeac0fbac6d2ee1c6e8b44d9" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>set_source</name></member>
+      <member refid="classneforce_1_1markdown__document_1a6f4d2eda50a3f5ec84fc41d5d8a278e6" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>source</name></member>
+      <member refid="classneforce_1_1markdown__document_1a5f42abcc070099f1daaa850f4e30bda8" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>source_</name></member>
+      <member refid="classneforce_1_1markdown__document_1a8eb89024a261aae4a64323b175840478" prot="private" virt="non-virtual"><scope>neforce::markdown_document</scope><name>source_owned_</name></member>
+      <member refid="classneforce_1_1markdown__document_1a406726ec4c5466a56db9b842d35e5167" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>to_string</name></member>
+      <member refid="classneforce_1_1markdown__document_1acda190e79654768785bfe9d9819deb83" prot="public" virt="non-virtual"><scope>neforce::markdown_document</scope><name>~markdown_document</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

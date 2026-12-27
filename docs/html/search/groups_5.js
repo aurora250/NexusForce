@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['c_20标准检测_0',['C++标准检测',['../group___cxx_standard_detection.html',1,'']]],
-  ['chacha20_20poly1305_1',['ChaCha20-Poly1305',['../group___cha_cha20_poly1305.html',1,'']]],
-  ['crtp接口_2',['CRTP接口',['../group___c_r_t_p_interfaces.html',1,'']]]
+  ['aes_20128_0',['AES-128',['../group___a_e_s128.html',1,'']]],
+  ['aes_20256_1',['AES-256',['../group___a_e_s256.html',1,'']]],
+  ['aes_20gcm_2',['AES-GCM',['../group___a_e_s_g_c_m.html',1,'']]],
+  ['api导入导出规范_3',['API导入导出规范',['../group___a_p_i_imp_exp_spec.html',1,'']]]
 ];

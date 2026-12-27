@@ -3,32 +3,7 @@
   "version": "2.0.0",
   "description": "Third-party consumer used by .github/workflows/install.yml",
   "builtin-baseline": "62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
-  "dependencies": [
-    {
-      "name": "openssl",
-      "features": [
-        "tools"
-      ]
-    },
-    "libpq",
-    {
-      "name": "libmysql",
-      "platform": "!freebsd"
-    },
-    "zlib",
-    "brotli",
-    "lz4",
-    "zstd",
-    "sqlite3",
-    {
-      "name": "sqlcipher",
-      "platform": "windows & !arm"
-    },
-    "hiredis",
-    "icu",
-    "gtest",
-    "benchmark"
-  ],
+  "dependencies": [],
   "features": {
     "postgresql": {
       "description": "PostgreSQL support",
@@ -54,7 +29,10 @@
     "sqlcipher": {
       "description": "Encrypted SQLite3 support",
       "dependencies": [
-        "sqlcipher"
+        {
+          "name": "sqlcipher",
+          "platform": "windows & !arm"
+        }
       ]
     },
     "redis": {
@@ -69,6 +47,12 @@
         "zlib"
       ]
     },
+    "brotli": {
+      "description": "Brotli compression support",
+      "dependencies": [
+        "brotli"
+      ]
+    },
     "lz4": {
       "description": "lz4 compression support",
       "dependencies": [
@@ -81,10 +65,10 @@
         "zstd"
       ]
     },
-    "openssl": {
-      "description": "OpenSSL support",
+    "icu": {
+      "description": "ICU4C locale and Unicode support",
       "dependencies": [
-        "openssl"
+        "icu"
       ]
     },
     "gtest": {
@@ -98,23 +82,18 @@
       "dependencies": [
         "benchmark"
       ]
-    },
-    "icu": {
-      "description": "ICU4C locale and Unicode support",
-      "dependencies": [
-        "icu"
-      ]
     }
   },
   "default-features": [
     "postgresql",
     "mysql",
     "sqlite3",
+    "sqlcipher",
     "redis",
     "zlib",
+    "brotli",
     "lz4",
     "zstd",
-    "openssl",
     "icu",
     "gtest",
     "benchmark"

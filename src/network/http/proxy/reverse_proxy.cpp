@@ -774,8 +774,8 @@ namespace {
                 return;
             }
 
-            if (opts_.receive_timeout > milliseconds(0)) {
-                timer_id_ = ctx_->schedule_timer(static_cast<uint64_t>(opts_.receive_timeout.count()),
+            if (opts_.receive_timeout.count() > 0) {
+                timer_id_ = ctx_->schedule_timer(opts_.receive_timeout,
                                                  [self = shared_from_this()] { self->on_timeout(); });
             }
 
@@ -1946,8 +1946,8 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                     const auto now = steady_clock::now();
                     size_t kept = 0;
                     for (size_t i = 0; i < bucket.idle.size(); ++i) {
-                        const auto idle_ms = duration<double, milli>(now - bucket.idle[i].idle_since).count();
-                        if (idle_ms >= static_cast<double>(options.idle_timeout.count())) {
+                        const auto idle = duration<double, milli>(now - bucket.idle[i].idle_since).count();
+                        if (idle >= static_cast<double>(options.idle_timeout.count())) {
                             if (bucket.idle[i].connection) {
                                 expired.push_back(move(bucket.idle[i].connection));
                             }
@@ -1978,11 +1978,13 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                     auto waiter = make_shared<async_pool_waiter>();
                     waiter->callback = move(callback);
                     bucket.waiters.push_back(waiter);
-                    if (options.pool_wait_timeout > milliseconds(0)) {
+                    if (options.pool_wait_timeout.count() > 0) {
                         auto self = shared_from_this();
-                        waiter->timer_id = ctx_->schedule_timer(
-                                static_cast<uint64_t>(options.pool_wait_timeout.count()),
-                                [self, key, waiter]() noexcept { self->on_waiter_timeout(key, waiter); });
+                        waiter->timer_id =
+                                // NOLINTNEXTLINE(bugprone-exception-escape)
+                                ctx_->schedule_timer(options.pool_wait_timeout, [self, key, waiter]() noexcept {
+                                    self->on_waiter_timeout(key, waiter);
+                                });
                     }
                     pool_waits_.fetch_add(1, memory_order_relaxed);
                     return;
@@ -2122,7 +2124,7 @@ struct reverse_proxy_filter::reverse_proxy_async_state
             if (callback) {
                 callback(nullptr, make_error_code(errc::timed_out));
             }
-            // NOLINTNEXTLINE(bugprone-exception-escape)
+            // NOLINTNEXTLINE(bugprone-empty-catch)
         } catch (...) {
             // Timer callbacks must not let callback or lock exceptions escape into the reactor.
         }
@@ -2265,8 +2267,8 @@ struct reverse_proxy_filter::reverse_proxy_async_state
                 if (bucket.options.idle_timeout.count() > 0 && !bucket.idle.empty()) {
                     size_t kept = 0;
                     for (size_t i = 0; i < bucket.idle.size(); ++i) {
-                        const auto idle_ms = duration<double, milli>(now - bucket.idle[i].idle_since).count();
-                        if (idle_ms >= static_cast<double>(bucket.options.idle_timeout.count())) {
+                        const auto idle = duration<double, milli>(now - bucket.idle[i].idle_since).count();
+                        if (idle >= static_cast<double>(bucket.options.idle_timeout.count())) {
                             if (bucket.idle[i].connection) {
                                 expired.push_back(move(bucket.idle[i].connection));
                             }
@@ -2457,7 +2459,7 @@ proxy_forward_options reverse_proxy_filter::forward_options(const http_request& 
     options.head_request = request.method.is_head();
     {
         lock<mutex> lk(mutex_);
-        options.header_rewrite = header_rewrite_;
+        options.header_rewrite = header_rewriter_;
         options.skip_response_headers = skip_resp_headers_;
     }
     return options;
@@ -2983,15 +2985,15 @@ reverse_proxy_filter::sync_backend_result reverse_proxy_filter::forward_sync(con
         return result;
     }
 
-    int64_t timeout_budget = receive_timeout.count();
-    if (connect_timeout.count() > 0 && (timeout_budget <= 0 || connect_timeout.count() < timeout_budget)) {
-        timeout_budget = connect_timeout.count();
+    milliseconds timeout_budget = receive_timeout;
+    if (connect_timeout.count() > 0 && (timeout_budget.count() <= 0 || connect_timeout < timeout_budget)) {
+        timeout_budget = connect_timeout;
     }
 
     const auto started = steady_clock::now();
     auto raw = client->request_raw(backend.scheme, backend.host, backend.port, raw_request.view(),
                                    request.method.is_head());
-    const auto elapsed = duration<double, milli>(steady_clock::now() - started);
+    const auto elapsed_f = duration<double, milli>(steady_clock::now() - started);
     if (cancelled && cancelled()) {
         release_backend_client(backend, move(client));
         result.error = proxy_error::cancelled;
@@ -3000,8 +3002,8 @@ reverse_proxy_filter::sync_backend_result reverse_proxy_filter::forward_sync(con
     release_backend_client(backend, move(client));
 
     if (raw.data.empty()) {
-        const auto elapsed_ms = milliseconds{static_cast<int64_t>(elapsed.count())};
-        result.error = inner::classify_proxy_failure(elapsed_ms, milliseconds{timeout_budget});
+        const auto elapsed = milliseconds{static_cast<int64_t>(elapsed_f.count())};
+        result.error = inner::classify_proxy_failure(elapsed, timeout_budget);
         return result;
     }
 
@@ -3089,24 +3091,24 @@ void reverse_proxy_filter::purge_expired_idle() const {
     {
         lock<mutex> lk(pool_mutex_);
         for (auto& entry: idle_clients_) {
-            auto& idle = entry.second;
+            auto& idles = entry.second;
             size_t kept = 0;
-            for (size_t i = 0; i < idle.size(); ++i) {
-                const auto idle_ms = duration<double, milli>(now - idle[i].idle_since).count();
-                if (idle_ms >= static_cast<double>(idle_timeout.count())) {
-                    if (idle[i].client) {
-                        expired.push_back(move(idle[i].client));
+            for (size_t i = 0; i < idles.size(); ++i) {
+                const auto idle = duration<double, milli>(now - idles[i].idle_since).count();
+                if (idle >= static_cast<double>(idle_timeout.count())) {
+                    if (idles[i].client) {
+                        expired.push_back(move(idles[i].client));
                     }
                     idle_eviction_count_.fetch_add(1, memory_order_relaxed);
                     continue;
                 }
                 if (kept != i) {
-                    idle[kept] = move(idle[i]);
+                    idles[kept] = move(idles[i]);
                 }
                 ++kept;
             }
-            while (idle.size() > kept) {
-                idle.pop_back();
+            while (idles.size() > kept) {
+                idles.pop_back();
             }
         }
     }
@@ -3128,8 +3130,8 @@ void reverse_proxy_filter::purge_expired_idle() const {
             if (slot->lifetime_.lock() != tls_lifetime_ || !slot->client) {
                 continue;
             }
-            const auto idle_ms = duration<double, milli>(now - slot->idle_since).count();
-            if (idle_ms >= static_cast<double>(idle_timeout.count())) {
+            const auto idle = duration<double, milli>(now - slot->idle_since).count();
+            if (idle >= static_cast<double>(idle_timeout.count())) {
                 slot->client->close();
                 slot->client.reset();
                 idle_eviction_count_.fetch_add(1, memory_order_relaxed);
@@ -3344,14 +3346,14 @@ void reverse_proxy_filter::set_path_prefix(string prefix) {
     path_prefix_ = move(prefix);
 }
 
-void reverse_proxy_filter::set_backend_selector(backend_selector_cb selector) {
+void reverse_proxy_filter::set_backend_selector(backend_selector_callback selector) {
     lock<mutex> lk(mutex_);
     selector_ = move(selector);
 }
 
-void reverse_proxy_filter::set_header_rewrite(header_rewrite_cb cb) {
+void reverse_proxy_filter::set_header_rewrite(header_rewrite_callback rewriter) {
     lock<mutex> lk(mutex_);
-    header_rewrite_ = move(cb);
+    header_rewriter_ = move(rewriter);
 }
 
 void reverse_proxy_filter::add_skip_response_header(string header) {

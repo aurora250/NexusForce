@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['终止处理_0',['终止处理',['../group___termination_functions.html',1,'']]]
+  ['符号操作_0',['符号操作',['../group___sign_manipulation.html',1,'']]]
 ];

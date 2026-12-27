@@ -1,0 +1,344 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::der_reader类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1der__reader.html','','classneforce_1_1der__reader-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::der_reader类 参考<div class="ingroups"><a class="el" href="group___crypto.html">密码学</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DER 顺序读取器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="asn1_8hpp_source.html">asn1.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a204ad52bbcb931609805b27f5f0f78ff" id="r_a204ad52bbcb931609805b27f5f0f78ff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a204ad52bbcb931609805b27f5f0f78ff">der_reader</a> (<a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> data) noexcept</td></tr>
+<tr class="memdesc:a204ad52bbcb931609805b27f5f0f78ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造读取器  <br /></td></tr>
+<tr class="memitem:aa97da6cefcb5196b1156952c52e63eb4" id="r_aa97da6cefcb5196b1156952c52e63eb4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa97da6cefcb5196b1156952c52e63eb4">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:aa97da6cefcb5196b1156952c52e63eb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断当前上下文是否已读完  <br /></td></tr>
+<tr class="memitem:af41c4a178d0a4f1cc5724fcfa2b82ccf" id="r_af41c4a178d0a4f1cc5724fcfa2b82ccf"><td class="memItemLeft"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining</a> () const noexcept</td></tr>
+<tr class="memdesc:af41c4a178d0a4f1cc5724fcfa2b82ccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前上下文剩余的字节  <br /></td></tr>
+<tr class="memitem:aca434338c421274f9917a9c4c5dea9cf" id="r_aca434338c421274f9917a9c4c5dea9cf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aca434338c421274f9917a9c4c5dea9cf">next</a> (<a class="el" href="structneforce_1_1asn1__element.html">asn1_element</a> &amp;element)</td></tr>
+<tr class="memdesc:aca434338c421274f9917a9c4c5dea9cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取下一个 TLV 元素  <br /></td></tr>
+<tr class="memitem:ac95cb7ee6b2970c7ac2cde7d908cda4e" id="r_ac95cb7ee6b2970c7ac2cde7d908cda4e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac95cb7ee6b2970c7ac2cde7d908cda4e">enter</a> (const <a class="el" href="structneforce_1_1asn1__element.html">asn1_element</a> &amp;element)</td></tr>
+<tr class="memdesc:ac95cb7ee6b2970c7ac2cde7d908cda4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">进入构造类型元素的内容  <br /></td></tr>
+<tr class="memitem:a03d42fdadebf4c6c6284c7b1afaf9ad9" id="r_a03d42fdadebf4c6c6284c7b1afaf9ad9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a03d42fdadebf4c6c6284c7b1afaf9ad9">leave</a> ()</td></tr>
+<tr class="memdesc:a03d42fdadebf4c6c6284c7b1afaf9ad9"><td class="mdescLeft">&#160;</td><td class="mdescRight">退出当前构造类型元素，恢复父上下文  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>DER 顺序读取器 </p>
+<dl class="section warning"><dt>警告</dt><dd>读取器不拥有底层字节，使用期间底层缓冲区必须保持有效 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="asn1_8hpp_source.html">asn1.hpp</a> 第 <a class="el" href="asn1_8hpp_source.html#l00082">82</a> 行定义.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a204ad52bbcb931609805b27f5f0f78ff" name="a204ad52bbcb931609805b27f5f0f78ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a204ad52bbcb931609805b27f5f0f78ff">&#9670;&#160;</a></span>der_reader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::der_reader::der_reader </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a></td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造读取器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>待解析的 DER 字节 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa97da6cefcb5196b1156952c52e63eb4" name="aa97da6cefcb5196b1156952c52e63eb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa97da6cefcb5196b1156952c52e63eb4">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::der_reader::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断当前上下文是否已读完 </p>
+<dl class="section return"><dt>返回</dt><dd>当前上下文没有剩余字节时返回 true </dd></dl>
+
+</div>
+</div>
+<a id="ac95cb7ee6b2970c7ac2cde7d908cda4e" name="ac95cb7ee6b2970c7ac2cde7d908cda4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac95cb7ee6b2970c7ac2cde7d908cda4e">&#9670;&#160;</a></span>enter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::der_reader::enter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1asn1__element.html">asn1_element</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>element</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>进入构造类型元素的内容 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">element</td><td>已由 <a class="el" href="#aca434338c421274f9917a9c4c5dea9cf" title="读取下一个 TLV 元素">next()</a> 读取且属于当前上下文的元素 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>元素为构造类型且嵌套未超过 64 层时返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ac95cb7ee6b2970c7ac2cde7d908cda4e">enter()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac95cb7ee6b2970c7ac2cde7d908cda4e">enter()</a>.</p>
+
+</div>
+</div>
+<a id="a03d42fdadebf4c6c6284c7b1afaf9ad9" name="a03d42fdadebf4c6c6284c7b1afaf9ad9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03d42fdadebf4c6c6284c7b1afaf9ad9">&#9670;&#160;</a></span>leave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::der_reader::leave </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>退出当前构造类型元素，恢复父上下文 </p>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，当前不在任何嵌套上下文中时返回 false </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="#a03d42fdadebf4c6c6284c7b1afaf9ad9">leave()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a03d42fdadebf4c6c6284c7b1afaf9ad9">leave()</a>.</p>
+
+</div>
+</div>
+<a id="aca434338c421274f9917a9c4c5dea9cf" name="aca434338c421274f9917a9c4c5dea9cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca434338c421274f9917a9c4c5dea9cf">&#9670;&#160;</a></span>next()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::der_reader::next </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1asn1__element.html">asn1_element</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>element</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取下一个 TLV 元素 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">element</td><td>输出参数，成功时写入该元素的视图 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，截断、非法长度、未知通用标签或已读完时返回 false </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aca434338c421274f9917a9c4c5dea9cf">next()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aca434338c421274f9917a9c4c5dea9cf">next()</a>.</p>
+
+</div>
+</div>
+<a id="af41c4a178d0a4f1cc5724fcfa2b82ccf" name="af41c4a178d0a4f1cc5724fcfa2b82ccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af41c4a178d0a4f1cc5724fcfa2b82ccf">&#9670;&#160;</a></span>remaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___memory_view.html#gacb67d3d4fb8c72b8b3ab8fc0583206b2">const_byte_view</a> neforce::der_reader::remaining </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前上下文剩余的字节 </p>
+<dl class="section return"><dt>返回</dt><dd>剩余字节的非拥有视图 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af41c4a178d0a4f1cc5724fcfa2b82ccf">remaining()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="asn1_8hpp_source.html">asn1.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1der__reader.html">der_reader</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

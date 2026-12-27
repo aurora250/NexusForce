@@ -1,148 +1,205 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group__g_r_p_c" kind="group">
     <compoundname>gRPC</compoundname>
     <title>gRPC</title>
     <innerclass refid="structneforce_1_1http_1_1grpc__message" prot="public">neforce::http::grpc_message</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__interceptor__chain" prot="public">neforce::http::grpc_interceptor_chain</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__logging__interceptor" prot="public">neforce::http::grpc_logging_interceptor</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__auth__interceptor" prot="public">neforce::http::grpc_auth_interceptor</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__metrics__interceptor" prot="public">neforce::http::grpc_metrics_interceptor</innerclass>
     <innerclass refid="classneforce_1_1http_1_1grpc__framer" prot="public">neforce::http::grpc_framer</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__stream__writer" prot="public">neforce::http::grpc_stream_writer</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__bidi__session" prot="public">neforce::http::grpc_bidi_session</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__client__stream__session" prot="public">neforce::http::grpc_client_stream_session</innerclass>
+    <innerclass refid="structneforce_1_1http_1_1grpc__stream__settings" prot="public">neforce::http::grpc_stream_settings</innerclass>
     <innerclass refid="classneforce_1_1http_1_1grpc__handler" prot="public">neforce::http::grpc_handler</innerclass>
+    <innerclass refid="classneforce_1_1http_1_1grpc__client__stream" prot="public">neforce::http::grpc_client_stream</innerclass>
     <sectiondef kind="enum">
+      <memberdef kind="enum" id="group__g_r_p_c_1gaf47818c717c6781014bf8e31002f86c1" prot="public" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>grpc_compression</name>
+        <qualifiedname>neforce::http::grpc_compression</qualifiedname>
+        <enumvalue id="group__g_r_p_c_1ggaf47818c717c6781014bf8e31002f86c1aff483d1ff591898a9942916050d2ca3f" prot="public">
+          <name>identity</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+<para>不压缩 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__g_r_p_c_1ggaf47818c717c6781014bf8e31002f86c1a749cadba7b2ed8d4a2aaa91a9cb1896c" prot="public">
+          <name>gzip</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+<para>gzip </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>gRPC 消息压缩算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="87" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="87" bodyend="90"/>
+      </memberdef>
       <memberdef kind="enum" id="group__g_r_p_c_1ga378303fcd24ae4ab20722b9fc6ba3e94" prot="public" static="no" strong="yes">
         <type>uint8_t</type>
         <name>grpc_status</name>
         <qualifiedname>neforce::http::grpc_status</qualifiedname>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ae0aa021e21dddbd6d8cecec71e9cf564" prot="public">
-          <name>OK</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a444bcb3a3fcf8389296c49467f27e1d6" prot="public">
+          <name>ok</name>
           <initializer>= 0</initializer>
           <briefdescription>
+<para>调用成功 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a9f935beb31030ad0d4d26126c0f39bf2" prot="public">
-          <name>CANCELLED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a38881e0a24039dc2621e1d6f86cb71f7" prot="public">
+          <name>cancelled</name>
           <initializer>= 1</initializer>
           <briefdescription>
+<para>调用被取消 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a696b031073e74bf2cb98e5ef201d4aa3" prot="public">
-          <name>UNKNOWN</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94aad921d60486366258809553a3db49a4a" prot="public">
+          <name>unknown</name>
           <initializer>= 2</initializer>
           <briefdescription>
+<para>未知错误 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94af295a0c3e37c94f078e1c5476479132d" prot="public">
-          <name>INVALID_ARGUMENT</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ae55d43eabeefe5a8271b4a3c898bd18f" prot="public">
+          <name>invalid_argument</name>
           <initializer>= 3</initializer>
           <briefdescription>
+<para>客户端参数非法 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ab2c6c5272c32652ebdddbba2a5db9687" prot="public">
-          <name>DEADLINE_EXCEEDED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a3cef844c7982c2acb28d67b35e5bacc7" prot="public">
+          <name>deadline_exceeded</name>
           <initializer>= 4</initializer>
           <briefdescription>
+<para>超过截止时间 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a8c02547a8a3b02382bac3557bcb2280d" prot="public">
-          <name>NOT_FOUND</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a7500611bf7030bc99d25c354e7b64714" prot="public">
+          <name>not_found</name>
           <initializer>= 5</initializer>
           <briefdescription>
+<para>资源不存在 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a08e6da8e58b2bcd070be3b5274d51eed" prot="public">
-          <name>ALREADY_EXISTS</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a7a6f43ded24333b44b8a5d5dc159c4ea" prot="public">
+          <name>already_exists</name>
           <initializer>= 6</initializer>
           <briefdescription>
+<para>资源已存在 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a255df50c140519133f1489ab44a389d9" prot="public">
-          <name>PERMISSION_DENIED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ae8ee838822072f02738dbd7d97ea03fc" prot="public">
+          <name>permission_denied</name>
           <initializer>= 7</initializer>
           <briefdescription>
+<para>权限不足 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a4a739fa42dcdbdb8dfe5a5e4d9c5a627" prot="public">
-          <name>RESOURCE_EXHAUSTED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94af4c1197058f696c2a362915e5413633d" prot="public">
+          <name>resource_exhausted</name>
           <initializer>= 8</initializer>
           <briefdescription>
+<para>资源耗尽 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94acd586de98c3bf7bd95fb4be2bb826431" prot="public">
-          <name>FAILED_PRECONDITION</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ad3941b1d10787a697a0c93f75da9dbfd" prot="public">
+          <name>failed_precondition</name>
           <initializer>= 9</initializer>
           <briefdescription>
+<para>前置条件不满足 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a4e6c860e5da10e31c5fd9cb76ddc2025" prot="public">
-          <name>ABORTED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94adfb7069bfc6e0064a6c667626eca07b4" prot="public">
+          <name>aborted</name>
           <initializer>= 10</initializer>
           <briefdescription>
+<para>操作被中止 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a6feaf66704b269610cff9431d5519cad" prot="public">
-          <name>OUT_OF_RANGE</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a4fb901c70a0fdc05b55d95985f3300b0" prot="public">
+          <name>out_of_range</name>
           <initializer>= 11</initializer>
           <briefdescription>
+<para>结果越界 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94aaa528108d473f663f8947b4d16e7c13c" prot="public">
-          <name>UNIMPLEMENTED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a4316423dfe3ade85c292aa38185f9817" prot="public">
+          <name>unimplemented</name>
           <initializer>= 12</initializer>
           <briefdescription>
+<para>未实现的接口或能力 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a182fa1c42a2468f8488e6dcf75a81b81" prot="public">
-          <name>INTERNAL</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94ad1efad72dc5b17dc66a46767c32fff40" prot="public">
+          <name>internal</name>
           <initializer>= 13</initializer>
           <briefdescription>
+<para>内部错误 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a084f4ca2c0fe703e46514a144b4d6ead" prot="public">
-          <name>UNAVAILABLE</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a7060e0481896e00b3f7d20f1e8e2749a" prot="public">
+          <name>unavailable</name>
           <initializer>= 14</initializer>
           <briefdescription>
+<para>服务不可用 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94afb1a9c3daaa0683c4ffac41183243e20" prot="public">
-          <name>DATA_LOSS</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94acbbf8da386678804fd426ffec228dfcd" prot="public">
+          <name>data_loss</name>
           <initializer>= 15</initializer>
           <briefdescription>
+<para>数据损坏或丢失 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a456dc2351b6dbb9db3b40552b2e8c5a9" prot="public">
-          <name>UNAUTHENTICATED</name>
+        <enumvalue id="group__g_r_p_c_1gga378303fcd24ae4ab20722b9fc6ba3e94a903f2b6f5726145e68a75638b60ec94a" prot="public">
+          <name>unauthenticated</name>
           <initializer>= 16</initializer>
           <briefdescription>
+<para>未通过认证 </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -154,39 +211,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="59" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="59" bodyend="77"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="var">
-      <memberdef kind="variable" id="group__g_r_p_c_1gac3fc8f7e01a0c1c4b0a00dd39b2ee2c7" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>string_view</type>
-        <definition>string_view neforce::http::GRPC_CONTENT_TYPE</definition>
-        <argsstring></argsstring>
-        <name>GRPC_CONTENT_TYPE</name>
-        <qualifiedname>neforce::http::GRPC_CONTENT_TYPE</qualifiedname>
-        <initializer>= &quot;application/grpc&quot;</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="53" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="53" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="group__g_r_p_c_1gaf73be6bdcf97178c31f0bb2afe8b4688" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>string_view</type>
-        <definition>string_view neforce::http::GRPC_CONTENT_TYPE_PROTO</definition>
-        <argsstring></argsstring>
-        <name>GRPC_CONTENT_TYPE_PROTO</name>
-        <qualifiedname>neforce::http::GRPC_CONTENT_TYPE_PROTO</qualifiedname>
-        <initializer>= &quot;application/grpc+proto&quot;</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" line="54" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc.hpp" bodystart="54" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" line="95" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/grpc/grpc.hpp" bodystart="95" bodyend="113"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -199,8 +224,8 @@
 </listitem><listitem><para>响应尾部: grpc-status, grpc-message</para>
 </listitem></itemizedlist>
 </para>
-<sect1 id="group___s_m_t_p_1standards">
-<title>遵循的国际标准</title><para>本实现严格遵循以下 gRPC 协议规范与相关标准：</para>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para>本实现按以下规范实现 gRPC over HTTP/2 的核心子集：</para>
 <para><bold>gRPC 协议核心：</bold><itemizedlist>
 <listitem><para>**gRPC over HTTP/2**：gRPC 协议规范（基于 HTTP/2 传输） <ulink url="https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md">https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md</ulink></para>
 </listitem><listitem><para>**gRPC Health Checking Protocol**：gRPC 健康检查协议 <ulink url="https://github.com/grpc/grpc/blob/master/doc/health-checking.md">https://github.com/grpc/grpc/blob/master/doc/health-checking.md</ulink></para>
@@ -210,6 +235,22 @@
 <para><bold>底层 HTTP/2 传输：</bold><itemizedlist>
 <listitem><para>**IETF RFC 7540**：HTTP/2（帧层、流、连接管理） <ulink url="https://www.rfc-editor.org/rfc/rfc7540.html">https://www.rfc-editor.org/rfc/rfc7540.html</ulink></para>
 </listitem><listitem><para>**IETF RFC 7541**：HPACK（HTTP/2 头部压缩算法） <ulink url="https://www.rfc-editor.org/rfc/rfc7541.html">https://www.rfc-editor.org/rfc/rfc7541.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group__g_r_p_c_1grpc_capabilities">
+<title>能力范围</title><para>支持范围：<itemizedlist>
+<listitem><para>unary 调用</para>
+</listitem><listitem><para>服务端流式调用</para>
+</listitem><listitem><para>双向流会话</para>
+</listitem><listitem><para>消息前缀编解码</para>
+</listitem><listitem><para>identity/gzip 消息压缩与 grpc-encoding / grpc-accept-encoding 协商</para>
+</listitem><listitem><para>压缩标志校验</para>
+</listitem><listitem><para>content-type / TE 校验</para>
+</listitem><listitem><para>grpc-timeout 解析</para>
+</listitem><listitem><para>grpc-message percent-encoding</para>
+</listitem><listitem><para>响应 trailers</para>
+</listitem><listitem><para>unary 与 server-stream 可插拔拦截器链</para>
 </listitem></itemizedlist>
 </para>
 </sect1>
@@ -241,6 +282,9 @@
 </entry><entry thead="no"><para>缺少有效认证凭据  </para>
 </entry></row>
 </table>
+</para>
+<para><simplesect kind="note"><para>gRPC 应用层错误应通过 HTTP 200 + grpc-status 表达，HTTP 状态码仅用于传输层或协议层无法建立 RPC 的场景。</para>
+</simplesect>
 </para>
 </sect1>
     </detaileddescription>

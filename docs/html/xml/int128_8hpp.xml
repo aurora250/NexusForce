@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="int128_8hpp" kind="file" language="C++">
     <compoundname>int128.hpp</compoundname>
     <includes refid="msvc__intrinsic_8hpp" local="yes">NeForce/core/config/msvc_intrinsic.hpp</includes>
@@ -28,27 +28,31 @@
         <label>NeForce/core/config/version.hpp</label>
         <link refid="version_8hpp_source"/>
       </node>
+      <node id="10">
+        <label>NeForce/core/exception/debug.hpp</label>
+        <link refid="debug_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
       <node id="8">
         <label>NeForce/core/exception/exception.hpp</label>
         <link refid="exception_8hpp"/>
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="14">
-        <label>NeForce/core/functional/hash.hpp</label>
+      <node id="38">
+        <label>NeForce/core/hash/hash.hpp</label>
         <link refid="hash_8hpp"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="37">
         <label>NeForce/core/interface/icommon.hpp</label>
         <link refid="icommon_8hpp"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="12">
+      <node id="36">
         <label>NeForce/core/interface/inumeric.hpp</label>
         <link refid="inumeric_8hpp"/>
         <childnode refid="4" relation="include">
@@ -60,16 +64,14 @@
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="15">
-        <label>NeForce/core/memory/endian.hpp</label>
-        <link refid="endian_8hpp"/>
-        <childnode refid="10" relation="include">
-        </childnode>
-      </node>
       <node id="9">
         <label>NeForce/core/memory/memory.hpp</label>
         <link refid="memory_2memory_8hpp"/>
         <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -79,20 +81,172 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
       </node>
-      <node id="11">
+      <node id="35">
         <label>NeForce/core/numeric/numeric_traits.hpp</label>
         <link refid="numeric__traits_8hpp"/>
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="10">
+      <node id="21">
+        <label>NeForce/core/simd/arch/arm/bytes.hpp</label>
+        <link refid="arch_2arm_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>NeForce/core/simd/arch/arm/compare.hpp</label>
+        <link refid="simd_2arch_2arm_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>NeForce/core/simd/arch/arm/memory.hpp</label>
+        <link refid="simd_2arch_2arm_2memory_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>NeForce/core/simd/arch/arm/sve_memory.hpp</label>
+        <link refid="sve__memory_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>NeForce/core/simd/arch/loongarch/bytes.hpp</label>
+        <link refid="arch_2loongarch_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>NeForce/core/simd/arch/loongarch/compare.hpp</label>
+        <link refid="simd_2arch_2loongarch_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>NeForce/core/simd/arch/loongarch/memory.hpp</label>
+        <link refid="simd_2arch_2loongarch_2memory_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>NeForce/core/simd/arch/riscv/bytes.hpp</label>
+        <link refid="arch_2riscv_2bytes_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>NeForce/core/simd/arch/riscv/compare.hpp</label>
+        <link refid="simd_2arch_2riscv_2compare_8hpp"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>NeForce/core/simd/arch/riscv/memory.hpp</label>
+        <link refid="simd_2arch_2riscv_2memory_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>NeForce/core/simd/arch/x86/bytes.hpp</label>
+        <link refid="arch_2x86_2bytes_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>NeForce/core/simd/arch/x86/compare.hpp</label>
+        <link refid="simd_2arch_2x86_2compare_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>NeForce/core/simd/arch/x86/memory.hpp</label>
+        <link refid="simd_2arch_2x86_2memory_8hpp_source"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>NeForce/core/simd/bytes.hpp</label>
+        <link refid="bytes_8hpp"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>NeForce/core/simd/compare.hpp</label>
+        <link refid="simd_2compare_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>NeForce/core/simd/memory.hpp</label>
+        <link refid="simd_2memory_8hpp"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NeForce/core/simd/scalar/bytes.hpp</label>
+        <link refid="scalar_2bytes_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>NeForce/core/simd/scalar/compare.hpp</label>
+        <link refid="simd_2scalar_2compare_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>NeForce/core/simd/scalar/lane.hpp</label>
+        <link refid="lane_8hpp"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>NeForce/core/simd/scalar/memory.hpp</label>
+        <link refid="simd_2scalar_2memory_8hpp_source"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>NeForce/core/simd/types.hpp</label>
+        <link refid="simd_2types_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
         <label>NeForce/core/typeinfo/type_traits.hpp</label>
         <link refid="type__traits_8hpp"/>
         <childnode refid="4" relation="include">
@@ -107,69 +261,99 @@
       <node id="6">
         <label>cassert</label>
       </node>
+      <node id="19">
+        <label>immintrin.h</label>
+      </node>
+      <node id="20">
+        <label>intrin.h</label>
+      </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="92">
+      <node id="168">
+        <label>pool.hpp</label>
+        <link refid="pool_8hpp"/>
+      </node>
+      <node id="169">
+        <label>runtime.hpp</label>
+        <link refid="runtime_8hpp"/>
+      </node>
+      <node id="167">
         <label>thread_pool.hpp</label>
         <link refid="thread__pool_8hpp"/>
-        <childnode refid="31" relation="include">
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+        <childnode refid="168" relation="include">
+        </childnode>
+        <childnode refid="169" relation="include">
         </childnode>
       </node>
-      <node id="81">
+      <node id="50">
+        <label>process.hpp</label>
+        <link refid="async_2io_2process_8hpp"/>
+      </node>
+      <node id="154">
         <label>file.hpp</label>
         <link refid="file_8hpp"/>
-        <childnode refid="30" relation="include">
+        <childnode refid="155" relation="include">
         </childnode>
-        <childnode refid="82" relation="include">
+        <childnode refid="156" relation="include">
         </childnode>
       </node>
-      <node id="80">
+      <node id="153">
         <label>file_info.hpp</label>
         <link refid="file__info_8hpp"/>
-        <childnode refid="81" relation="include">
+        <childnode refid="154" relation="include">
         </childnode>
       </node>
-      <node id="5">
+      <node id="20">
         <label>filesystem.hpp</label>
         <link refid="filesystem_8hpp"/>
       </node>
-      <node id="82">
+      <node id="155">
+        <label>rotating_file.hpp</label>
+        <link refid="rotating__file_8hpp"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="156">
         <label>temp_file.hpp</label>
         <link refid="temp__file_8hpp"/>
       </node>
-      <node id="94">
+      <node id="171">
         <label>toml_builder.hpp</label>
         <link refid="toml__builder_8hpp"/>
       </node>
-      <node id="95">
+      <node id="172">
         <label>toml_parser.hpp</label>
         <link refid="toml__parser_8hpp"/>
       </node>
-      <node id="93">
+      <node id="170">
         <label>toml_value.hpp</label>
         <link refid="toml__value_8hpp"/>
-        <childnode refid="94" relation="include">
+        <childnode refid="171" relation="include">
         </childnode>
-        <childnode refid="95" relation="include">
+        <childnode refid="172" relation="include">
         </childnode>
       </node>
-      <node id="97">
+      <node id="174">
         <label>yaml_builder.hpp</label>
         <link refid="yaml__builder_8hpp"/>
       </node>
-      <node id="98">
+      <node id="175">
         <label>yaml_parser.hpp</label>
         <link refid="yaml__parser_8hpp"/>
       </node>
-      <node id="96">
+      <node id="173">
         <label>yaml_value.hpp</label>
         <link refid="yaml__value_8hpp"/>
-        <childnode refid="97" relation="include">
+        <childnode refid="174" relation="include">
         </childnode>
-        <childnode refid="98" relation="include">
+        <childnode refid="175" relation="include">
         </childnode>
       </node>
-      <node id="27">
+      <node id="80">
         <label>trace_memory.hpp</label>
         <link refid="trace__memory_8hpp"/>
       </node>
@@ -178,10 +362,10 @@
         <link refid="int128_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="100" relation="include">
+        <childnode refid="176" relation="include">
         </childnode>
       </node>
-      <node id="100">
+      <node id="176">
         <label>to_numerics.hpp</label>
         <link refid="to__numerics_8hpp"/>
         <childnode refid="3" relation="include">
@@ -189,39 +373,75 @@
         <childnode refid="2" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="72">
         <label>console.hpp</label>
         <link refid="console_8hpp"/>
-        <childnode refid="24" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="74" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="75" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
-      </node>
-      <node id="60">
-        <label>datetime.hpp</label>
-        <link refid="datetime_8hpp"/>
-        <childnode refid="61" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
         <childnode refid="80" relation="include">
         </childnode>
-        <childnode refid="83" relation="include">
+      </node>
+      <node id="49">
+        <label>daemon.hpp</label>
+        <link refid="daemon_8hpp"/>
+      </node>
+      <node id="48">
+        <label>process.hpp</label>
+        <link refid="system_2process_8hpp"/>
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="92" relation="include">
-        </childnode>
-        <childnode refid="93" relation="include">
-        </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="51">
+        <label>process_watcher.hpp</label>
+        <link refid="process__watcher_8hpp"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="78">
+        <label>pseudo_terminal.hpp</label>
+        <link refid="pseudo__terminal_8hpp"/>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="132">
+        <label>datetime.hpp</label>
+        <link refid="datetime_8hpp"/>
+        <childnode refid="133" relation="include">
+        </childnode>
+        <childnode refid="152" relation="include">
+        </childnode>
+        <childnode refid="153" relation="include">
+        </childnode>
+        <childnode refid="157" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="163" relation="include">
+        </childnode>
+        <childnode refid="167" relation="include">
+        </childnode>
+        <childnode refid="170" relation="include">
+        </childnode>
+        <childnode refid="173" relation="include">
+        </childnode>
+      </node>
+      <node id="69">
         <label>check_type.hpp</label>
         <link refid="check__type_8hpp"/>
       </node>
@@ -230,291 +450,53 @@
         <link refid="byte__size_8hpp"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-      </node>
-      <node id="22">
-        <label>color.hpp</label>
-        <link refid="color_8hpp"/>
-        <childnode refid="23" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
-      </node>
-      <node id="2">
-        <label>packages.hpp</label>
-        <link refid="packages_8hpp"/>
-        <childnode refid="3" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="99" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
-      </node>
-      <node id="62">
-        <label>database_pool.hpp</label>
-        <link refid="database__pool_8hpp"/>
-      </node>
-      <node id="61">
-        <label>db_interface.hpp</label>
-        <link refid="db__interface_8hpp"/>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-        <childnode refid="66" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
         </childnode>
-        <childnode refid="70" relation="include">
-        </childnode>
+      </node>
+      <node id="70">
+        <label>color.hpp</label>
+        <link refid="color_8hpp"/>
         <childnode refid="71" relation="include">
         </childnode>
         <childnode refid="72" relation="include">
         </childnode>
-        <childnode refid="73" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-      </node>
-      <node id="74">
-        <label>mysql_connect.hpp</label>
-        <link refid="mysql__connect_8hpp"/>
-      </node>
-      <node id="63">
-        <label>mysql_prepared_result.hpp</label>
-        <link refid="mysql__prepared__result_8hpp"/>
-      </node>
-      <node id="64">
-        <label>mysql_prepared_statement.hpp</label>
-        <link refid="mysql__prepared__statement_8hpp"/>
-      </node>
-      <node id="65">
-        <label>mysql_result.hpp</label>
-        <link refid="mysql__result_8hpp"/>
-      </node>
-      <node id="75">
-        <label>pgsql_connect.hpp</label>
-        <link refid="pgsql__connect_8hpp"/>
-      </node>
-      <node id="66">
-        <label>pgsql_prepared_statement.hpp</label>
-        <link refid="pgsql__prepared__statement_8hpp"/>
-      </node>
-      <node id="67">
-        <label>pgsql_result.hpp</label>
-        <link refid="pgsql__result_8hpp"/>
-      </node>
-      <node id="68">
-        <label>redis_connect.hpp</label>
-        <link refid="redis__connect_8hpp"/>
-        <childnode refid="69" relation="include">
-        </childnode>
-      </node>
-      <node id="70">
-        <label>redis_result.hpp</label>
-        <link refid="redis__result_8hpp"/>
-      </node>
-      <node id="71">
-        <label>repository.hpp</label>
-        <link refid="repository_8hpp"/>
-      </node>
-      <node id="72">
-        <label>scope_transaction.hpp</label>
-        <link refid="scope__transaction_8hpp"/>
-      </node>
-      <node id="73">
-        <label>sql_connect_base.hpp</label>
-        <link refid="sql__connect__base_8hpp"/>
-        <childnode refid="74" relation="include">
-        </childnode>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
-        </childnode>
-      </node>
-      <node id="77">
-        <label>sql_mapper.hpp</label>
-        <link refid="sql__mapper_8hpp"/>
-        <childnode refid="71" relation="include">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>sqlite_connect.hpp</label>
-        <link refid="sqlite__connect_8hpp"/>
-      </node>
-      <node id="78">
-        <label>sqlite_prepared_statement.hpp</label>
-        <link refid="sqlite__prepared__statement_8hpp"/>
-      </node>
-      <node id="79">
-        <label>sqlite_result.hpp</label>
-        <link refid="sqlite__result_8hpp"/>
-      </node>
-      <node id="30">
-        <label>file_sink.hpp</label>
-        <link refid="file__sink_8hpp"/>
-      </node>
-      <node id="90">
-        <label>log_event.hpp</label>
-        <link refid="log__event_8hpp"/>
-        <childnode refid="91" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="91">
-        <label>log_formatter.hpp</label>
-        <link refid="log__formatter_8hpp"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="29">
-        <label>log_sink.hpp</label>
-        <link refid="log__sink_8hpp"/>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-      </node>
-      <node id="31">
-        <label>logger.hpp</label>
-        <link refid="logger_8hpp"/>
-      </node>
-      <node id="11">
-        <label>async_filter.hpp</label>
-        <link refid="async__filter_8hpp"/>
-      </node>
-      <node id="4">
-        <label>chunked_reader.hpp</label>
-        <link refid="chunked__reader_8hpp"/>
-      </node>
-      <node id="12">
-        <label>csrf_filter.hpp</label>
-        <link refid="csrf__filter_8hpp"/>
-      </node>
-      <node id="6">
-        <label>grpc.hpp</label>
-        <link refid="grpc_8hpp"/>
-      </node>
-      <node id="13">
-        <label>health_check.hpp</label>
-        <link refid="health__check_8hpp"/>
-      </node>
-      <node id="16">
-        <label>http2_connection.hpp</label>
-        <link refid="http2__connection_8hpp"/>
-      </node>
-      <node id="14">
-        <label>http_cache.hpp</label>
-        <link refid="http__cache_8hpp"/>
-      </node>
-      <node id="7">
-        <label>http_client.hpp</label>
-        <link refid="http__client_8hpp"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="84">
-        <label>http_client_message.hpp</label>
-        <link refid="http__client__message_8hpp"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>http_compress.hpp</label>
-        <link refid="http__compress_8hpp"/>
-      </node>
-      <node id="10">
-        <label>http_filter.hpp</label>
-        <link refid="http__filter_8hpp"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>http_range.hpp</label>
-        <link refid="http__range_8hpp"/>
-      </node>
-      <node id="15">
-        <label>http_router.hpp</label>
-        <link refid="http__router_8hpp"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>http_security.hpp</label>
-        <link refid="http__security_8hpp"/>
-      </node>
-      <node id="17">
-        <label>http_server.hpp</label>
-        <link refid="http__server_8hpp"/>
-      </node>
-      <node id="85">
-        <label>http_server_message.hpp</label>
-        <link refid="http__server__message_8hpp"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-        <childnode refid="87" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>http_session.hpp</label>
-        <link refid="http__session_8hpp"/>
-        <childnode refid="12" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
@@ -522,65 +504,265 @@
         </childnode>
         <childnode refid="89" relation="include">
         </childnode>
-      </node>
-      <node id="99">
-        <label>load_balancer.hpp</label>
-        <link refid="load__balancer_8hpp"/>
-      </node>
-      <node id="20">
-        <label>multipart_parser.hpp</label>
-        <link refid="multipart__parser_8hpp"/>
-      </node>
-      <node id="87">
-        <label>radix_router.hpp</label>
-        <link refid="radix__router_8hpp"/>
-        <childnode refid="15" relation="include">
+        <childnode refid="131" relation="include">
         </childnode>
       </node>
-      <node id="19">
-        <label>rate_limiter.hpp</label>
-        <link refid="rate__limiter_8hpp"/>
-      </node>
-      <node id="8">
-        <label>reverse_proxy.hpp</label>
-        <link refid="reverse__proxy_8hpp"/>
-      </node>
-      <node id="89">
-        <label>session_store.hpp</label>
-        <link refid="session__store_8hpp"/>
-        <childnode refid="17" relation="include">
+      <node id="2">
+        <label>packages.hpp</label>
+        <link refid="packages_8hpp"/>
+        <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
       </node>
-      <node id="69">
-        <label>session_store_redis.hpp</label>
-        <link refid="session__store__redis_8hpp"/>
+      <node id="134">
+        <label>database_pool.hpp</label>
+        <link refid="database__pool_8hpp"/>
       </node>
-      <node id="88">
-        <label>websocket.hpp</label>
-        <link refid="websocket_8hpp"/>
+      <node id="133">
+        <label>db_interface.hpp</label>
+        <link refid="db__interface_8hpp"/>
+        <childnode refid="134" relation="include">
+        </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+        <childnode refid="136" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
+        <childnode refid="138" relation="include">
+        </childnode>
+        <childnode refid="139" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="145" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+        <childnode refid="150" relation="include">
+        </childnode>
+        <childnode refid="151" relation="include">
+        </childnode>
+      </node>
+      <node id="146">
+        <label>mysql_connect.hpp</label>
+        <link refid="mysql__connect_8hpp"/>
+      </node>
+      <node id="135">
+        <label>mysql_prepared_result.hpp</label>
+        <link refid="mysql__prepared__result_8hpp"/>
+      </node>
+      <node id="136">
+        <label>mysql_prepared_statement.hpp</label>
+        <link refid="mysql__prepared__statement_8hpp"/>
+      </node>
+      <node id="137">
+        <label>mysql_result.hpp</label>
+        <link refid="mysql__result_8hpp"/>
+      </node>
+      <node id="147">
+        <label>pgsql_connect.hpp</label>
+        <link refid="pgsql__connect_8hpp"/>
+      </node>
+      <node id="138">
+        <label>pgsql_prepared_statement.hpp</label>
+        <link refid="pgsql__prepared__statement_8hpp"/>
+      </node>
+      <node id="139">
+        <label>pgsql_result.hpp</label>
+        <link refid="pgsql__result_8hpp"/>
+      </node>
+      <node id="140">
+        <label>redis_connect.hpp</label>
+        <link refid="redis__connect_8hpp"/>
+        <childnode refid="141" relation="include">
+        </childnode>
+      </node>
+      <node id="142">
+        <label>redis_result.hpp</label>
+        <link refid="redis__result_8hpp"/>
+      </node>
+      <node id="143">
+        <label>repository.hpp</label>
+        <link refid="repository_8hpp"/>
+      </node>
+      <node id="144">
+        <label>scope_transaction.hpp</label>
+        <link refid="scope__transaction_8hpp"/>
+      </node>
+      <node id="145">
+        <label>sql_connect_base.hpp</label>
+        <link refid="sql__connect__base_8hpp"/>
+        <childnode refid="146" relation="include">
+        </childnode>
+        <childnode refid="147" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+      </node>
+      <node id="149">
+        <label>sql_mapper.hpp</label>
+        <link refid="sql__mapper_8hpp"/>
+        <childnode refid="143" relation="include">
+        </childnode>
+      </node>
+      <node id="148">
+        <label>sqlite_connect.hpp</label>
+        <link refid="sqlite__connect_8hpp"/>
+      </node>
+      <node id="150">
+        <label>sqlite_prepared_statement.hpp</label>
+        <link refid="sqlite__prepared__statement_8hpp"/>
+      </node>
+      <node id="151">
+        <label>sqlite_result.hpp</label>
+        <link refid="sqlite__result_8hpp"/>
+      </node>
+      <node id="19">
+        <label>file_sink.hpp</label>
+        <link refid="file__sink_8hpp"/>
+      </node>
+      <node id="165">
+        <label>log_event.hpp</label>
+        <link refid="log__event_8hpp"/>
+        <childnode refid="166" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+      </node>
+      <node id="166">
+        <label>log_formatter.hpp</label>
+        <link refid="log__formatter_8hpp"/>
+        <childnode refid="82" relation="include">
+        </childnode>
+      </node>
+      <node id="82">
+        <label>log_sink.hpp</label>
+        <link refid="log__sink_8hpp"/>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="83" relation="include">
+        </childnode>
+      </node>
+      <node id="83">
+        <label>logger.hpp</label>
+        <link refid="logger_8hpp"/>
+      </node>
+      <node id="4">
+        <label>dns_cache.hpp</label>
+        <link refid="dns__cache_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>dns_resolver.hpp</label>
+        <link refid="dns__resolver_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="152">
+        <label>dnssec.hpp</label>
+        <link refid="dnssec_8hpp"/>
+      </node>
+      <node id="6">
+        <label>ftp_client.hpp</label>
+        <link refid="ftp__client_8hpp"/>
+      </node>
+      <node id="21">
+        <label>ftp_constants.hpp</label>
+        <link refid="ftp__constants_8hpp"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>ftp_data_channel.hpp</label>
+        <link refid="ftp__data__channel_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>ftp_list_parser.hpp</label>
+        <link refid="ftp__list__parser_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>ftp_protocol.hpp</label>
+        <link refid="ftp__protocol_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>ftp_server.hpp</label>
+        <link refid="ftp__server_8hpp"/>
+      </node>
+      <node id="24">
+        <label>ftp_session.hpp</label>
+        <link refid="ftp__session_8hpp"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>ftp_socket.hpp</label>
+        <link refid="ftp__socket_8hpp"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>async_filter.hpp</label>
+        <link refid="async__filter_8hpp"/>
         <childnode refid="17" relation="include">
         </childnode>
       </node>
-      <node id="24">
-        <label>application.hpp</label>
-        <link refid="application_8hpp"/>
+      <node id="34">
+        <label>csrf_filter.hpp</label>
+        <link refid="csrf__filter_8hpp"/>
       </node>
-      <node id="38">
-        <label>collapsible.hpp</label>
-        <link refid="collapsible_8hpp"/>
+      <node id="35">
+        <label>health_check.hpp</label>
+        <link refid="health__check_8hpp"/>
       </node>
-      <node id="37">
-        <label>component.hpp</label>
-        <link refid="component_8hpp"/>
+      <node id="32">
+        <label>http_filter.hpp</label>
+        <link refid="http__filter_8hpp"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
         <childnode refid="38" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="42" relation="include">
         </childnode>
@@ -588,180 +770,748 @@
         </childnode>
         <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
         <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>containers.hpp</label>
-        <link refid="containers_8hpp"/>
-      </node>
-      <node id="40">
-        <label>dropdown.hpp</label>
-        <link refid="dropdown_8hpp"/>
       </node>
       <node id="42">
-        <label>hoverable.hpp</label>
-        <link refid="hoverable_8hpp"/>
+        <label>http_security.hpp</label>
+        <link refid="http__security_8hpp"/>
       </node>
       <node id="43">
-        <label>menu.hpp</label>
-        <link refid="menu_8hpp"/>
+        <label>oidc_filter.hpp</label>
+        <link refid="oidc__filter_8hpp"/>
       </node>
       <node id="44">
-        <label>modal.hpp</label>
-        <link refid="modal_8hpp"/>
+        <label>rate_limiter.hpp</label>
+        <link refid="rate__limiter_8hpp"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>redis_cache.hpp</label>
+        <link refid="redis__cache_8hpp"/>
       </node>
       <node id="45">
-        <label>radiobox.hpp</label>
-        <link refid="radiobox_8hpp"/>
+        <label>redis_rate_limiter.hpp</label>
+        <link refid="redis__rate__limiter_8hpp"/>
       </node>
       <node id="46">
-        <label>renderer.hpp</label>
-        <link refid="component_2renderer_8hpp"/>
+        <label>request_validator.hpp</label>
+        <link refid="request__validator_8hpp"/>
       </node>
-      <node id="47">
-        <label>resizable_split.hpp</label>
-        <link refid="resizable__split_8hpp"/>
+      <node id="14">
+        <label>grpc.hpp</label>
+        <link refid="grpc_8hpp"/>
       </node>
-      <node id="48">
-        <label>scroll_view.hpp</label>
-        <link refid="scroll__view_8hpp"/>
-      </node>
-      <node id="49">
-        <label>slider.hpp</label>
-        <link refid="slider_8hpp"/>
-      </node>
-      <node id="50">
-        <label>text_input.hpp</label>
-        <link refid="text__input_8hpp"/>
-      </node>
-      <node id="51">
-        <label>toggle.hpp</label>
-        <link refid="toggle_8hpp"/>
-      </node>
-      <node id="52">
-        <label>window.hpp</label>
-        <link refid="window_8hpp"/>
-      </node>
-      <node id="36">
-        <label>element.hpp</label>
-        <link refid="element_8hpp"/>
-        <childnode refid="37" relation="include">
+      <node id="13">
+        <label>http2_client.hpp</label>
+        <link refid="http2__client_8hpp"/>
+        <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+      </node>
+      <node id="29">
+        <label>http2_connection.hpp</label>
+        <link refid="http2__connection_8hpp"/>
+      </node>
+      <node id="28">
+        <label>http2_protocol.hpp</label>
+        <link refid="http2__protocol_8hpp"/>
+        <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>http3_client.hpp</label>
+        <link refid="http3__client_8hpp"/>
+      </node>
+      <node id="54">
+        <label>http3_protocol.hpp</label>
+        <link refid="http3__protocol_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
+      </node>
+      <node id="39">
+        <label>http3_server.hpp</label>
+        <link refid="http3__server_8hpp"/>
+      </node>
+      <node id="55">
+        <label>http3_transport.hpp</label>
+        <link refid="http3__transport_8hpp"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
         <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+      </node>
+      <node id="53">
+        <label>qpack.hpp</label>
+        <link refid="qpack_8hpp"/>
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+      </node>
+      <node id="57">
+        <label>quic_protocol.hpp</label>
+        <link refid="quic__protocol_8hpp"/>
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+      </node>
+      <node id="56">
+        <label>quic_udp_transport.hpp</label>
+        <link refid="quic__udp__transport_8hpp"/>
+      </node>
+      <node id="160">
+        <label>http_auth.hpp</label>
+        <link refid="http__auth_8hpp"/>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>http_cache.hpp</label>
+        <link refid="http__cache_8hpp"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>http_client.hpp</label>
+        <link refid="http__client_8hpp"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="159">
+        <label>http_client_message.hpp</label>
+        <link refid="http__client__message_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="160" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>http_client_pool.hpp</label>
+        <link refid="http__client__pool_8hpp"/>
+      </node>
+      <node id="31">
+        <label>http_compress.hpp</label>
+        <link refid="http__compress_8hpp"/>
+      </node>
+      <node id="157">
+        <label>http_constants.hpp</label>
+        <link refid="http__constants_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="164" relation="include">
+        </childnode>
+      </node>
+      <node id="162">
+        <label>http_range.hpp</label>
+        <link refid="http__range_8hpp"/>
+      </node>
+      <node id="38">
+        <label>http_router.hpp</label>
+        <link refid="http__router_8hpp"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>http_server.hpp</label>
+        <link refid="http__server_8hpp"/>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="161">
+        <label>http_server_message.hpp</label>
+        <link refid="http__server__message_8hpp"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="162" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="158">
+        <label>http_session.hpp</label>
+        <link refid="http__session_8hpp"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="159" relation="include">
+        </childnode>
+        <childnode refid="161" relation="include">
+        </childnode>
+        <childnode refid="163" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>multipart_parser.hpp</label>
+        <link refid="multipart__parser_8hpp"/>
+      </node>
+      <node id="164">
+        <label>load_balancer.hpp</label>
+        <link refid="load__balancer_8hpp"/>
+      </node>
+      <node id="17">
+        <label>reverse_proxy.hpp</label>
+        <link refid="reverse__proxy_8hpp"/>
+      </node>
+      <node id="41">
+        <label>websocket_proxy.hpp</label>
+        <link refid="websocket__proxy_8hpp"/>
+      </node>
+      <node id="163">
+        <label>session_store.hpp</label>
+        <link refid="session__store_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="141" relation="include">
+        </childnode>
+      </node>
+      <node id="141">
+        <label>session_store_redis.hpp</label>
+        <link refid="session__store__redis_8hpp"/>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="67">
+        <label>websocket.hpp</label>
+        <link refid="websocket_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>websocket_client.hpp</label>
+        <link refid="websocket__client_8hpp"/>
+      </node>
+      <node id="68">
+        <label>websocket_deflate.hpp</label>
+        <link refid="websocket__deflate_8hpp"/>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>smtp_client.hpp</label>
+        <link refid="smtp__client_8hpp"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>smtp_queue.hpp</label>
+        <link refid="smtp__queue_8hpp"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>smtp_relay.hpp</label>
+        <link refid="smtp__relay_8hpp"/>
+      </node>
+      <node id="10">
+        <label>smtp_security.hpp</label>
+        <link refid="smtp__security_8hpp"/>
+      </node>
+      <node id="60">
+        <label>smtp_server.hpp</label>
+        <link refid="smtp__server_8hpp"/>
+      </node>
+      <node id="59">
+        <label>smtp_session.hpp</label>
+        <link refid="smtp__session_8hpp"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>smtp_socket.hpp</label>
+        <link refid="smtp__socket_8hpp"/>
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="11">
+        <label>smtp_transport_policy.hpp</label>
+        <link refid="smtp__transport__policy_8hpp"/>
+      </node>
+      <node id="62">
+        <label>sni_manager.hpp</label>
+        <link refid="sni__manager_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+      </node>
+      <node id="63">
+        <label>ssl_acceptor.hpp</label>
+        <link refid="ssl__acceptor_8hpp"/>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="61">
+        <label>ssl_context.hpp</label>
+        <link refid="ssl__context_8hpp"/>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+      </node>
+      <node id="66">
+        <label>ssl_socket.hpp</label>
+        <link refid="ssl__socket_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+      </node>
+      <node id="65">
+        <label>ssl_stream.hpp</label>
+        <link refid="ssl__stream_8hpp"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>tcp_client.hpp</label>
+        <link refid="tcp__client_8hpp"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="64">
+        <label>tcp_server.hpp</label>
+        <link refid="tcp__server_8hpp"/>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>application.hpp</label>
+        <link refid="application_8hpp"/>
+      </node>
+      <node id="71">
+        <label>canvas_chart.hpp</label>
+        <link refid="canvas__chart_8hpp"/>
+      </node>
+      <node id="93">
+        <label>chart.hpp</label>
+        <link refid="chart_8hpp"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+      </node>
+      <node id="92">
+        <label>approve_prompt.hpp</label>
+        <link refid="approve__prompt_8hpp"/>
+      </node>
+      <node id="96">
+        <label>collapsible.hpp</label>
+        <link refid="collapsible_8hpp"/>
+      </node>
+      <node id="95">
+        <label>component.hpp</label>
+        <link refid="component_8hpp"/>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="96" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="103" relation="include">
+        </childnode>
+        <childnode refid="104" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="107" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="108" relation="include">
+        </childnode>
+        <childnode refid="109" relation="include">
+        </childnode>
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="112" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
+      </node>
+      <node id="97">
+        <label>composer.hpp</label>
+        <link refid="composer_8hpp"/>
+      </node>
+      <node id="98">
+        <label>containers.hpp</label>
+        <link refid="containers_8hpp"/>
+      </node>
+      <node id="99">
+        <label>dropdown.hpp</label>
+        <link refid="dropdown_8hpp"/>
+      </node>
+      <node id="101">
+        <label>hoverable.hpp</label>
+        <link refid="hoverable_8hpp"/>
+      </node>
+      <node id="102">
+        <label>log_view.hpp</label>
+        <link refid="log__view_8hpp"/>
+      </node>
+      <node id="103">
+        <label>menu.hpp</label>
+        <link refid="menu_8hpp"/>
+      </node>
+      <node id="104">
+        <label>modal.hpp</label>
+        <link refid="modal_8hpp"/>
+      </node>
+      <node id="84">
+        <label>motion.hpp</label>
+        <link refid="motion_8hpp"/>
+      </node>
+      <node id="105">
+        <label>output_block.hpp</label>
+        <link refid="output__block_8hpp"/>
+        <childnode refid="106" relation="include">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>radiobox.hpp</label>
+        <link refid="radiobox_8hpp"/>
+      </node>
+      <node id="108">
+        <label>renderer.hpp</label>
+        <link refid="component_2renderer_8hpp"/>
+      </node>
+      <node id="109">
+        <label>resizable_split.hpp</label>
+        <link refid="resizable__split_8hpp"/>
+      </node>
+      <node id="110">
+        <label>scroll_view.hpp</label>
+        <link refid="scroll__view_8hpp"/>
+      </node>
+      <node id="111">
+        <label>select_list.hpp</label>
+        <link refid="select__list_8hpp"/>
+        <childnode refid="97" relation="include">
+        </childnode>
+      </node>
+      <node id="112">
+        <label>slider.hpp</label>
+        <link refid="slider_8hpp"/>
+      </node>
+      <node id="113">
+        <label>status_indicator.hpp</label>
+        <link refid="status__indicator_8hpp"/>
+      </node>
+      <node id="114">
+        <label>streaming_text.hpp</label>
+        <link refid="streaming__text_8hpp"/>
+      </node>
+      <node id="115">
+        <label>text_area.hpp</label>
+        <link refid="text__area_8hpp"/>
+        <childnode refid="97" relation="include">
+        </childnode>
+      </node>
+      <node id="116">
+        <label>text_input.hpp</label>
+        <link refid="text__input_8hpp"/>
+      </node>
+      <node id="117">
+        <label>toggle.hpp</label>
+        <link refid="toggle_8hpp"/>
+      </node>
+      <node id="106">
+        <label>tool_card.hpp</label>
+        <link refid="tool__card_8hpp"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>tool_runner.hpp</label>
+        <link refid="tool__runner_8hpp"/>
+      </node>
+      <node id="118">
+        <label>virtual_list.hpp</label>
+        <link refid="virtual__list_8hpp"/>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="119">
+        <label>window.hpp</label>
+        <link refid="window_8hpp"/>
+      </node>
+      <node id="90">
+        <label>canvas.hpp</label>
+        <link refid="canvas_8hpp"/>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+      </node>
+      <node id="94">
+        <label>code_block.hpp</label>
+        <link refid="code__block_8hpp"/>
+      </node>
+      <node id="120">
+        <label>diff.hpp</label>
+        <link refid="diff_8hpp"/>
+      </node>
+      <node id="91">
+        <label>element.hpp</label>
+        <link refid="element_8hpp"/>
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
+        </childnode>
+        <childnode refid="95" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+        <childnode refid="122" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
+        </childnode>
+        <childnode refid="105" relation="include">
+        </childnode>
+        <childnode refid="125" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="126" relation="include">
+        </childnode>
+        <childnode refid="111" relation="include">
+        </childnode>
+        <childnode refid="127" relation="include">
+        </childnode>
+        <childnode refid="113" relation="include">
+        </childnode>
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="128" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+      </node>
+      <node id="121">
         <label>gauge.hpp</label>
         <link refid="gauge_8hpp"/>
       </node>
-      <node id="54">
+      <node id="122">
         <label>graph.hpp</label>
         <link refid="graph_8hpp"/>
       </node>
-      <node id="55">
+      <node id="123">
         <label>layout.hpp</label>
         <link refid="layout_8hpp"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
-      <node id="28">
+      <node id="81">
         <label>linear_gradient.hpp</label>
         <link refid="linear__gradient_8hpp"/>
       </node>
-      <node id="56">
+      <node id="124">
+        <label>markdown.hpp</label>
+        <link refid="markdown_8hpp"/>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="125">
         <label>paragraph.hpp</label>
         <link refid="paragraph_8hpp"/>
       </node>
-      <node id="57">
+      <node id="126">
         <label>scroll_indicator.hpp</label>
         <link refid="scroll__indicator_8hpp"/>
       </node>
-      <node id="58">
+      <node id="127">
         <label>spinner.hpp</label>
         <link refid="spinner_8hpp"/>
       </node>
-      <node id="35">
+      <node id="89">
         <label>style.hpp</label>
         <link refid="style_8hpp"/>
-        <childnode refid="24" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="91" relation="include">
+        </childnode>
+        <childnode refid="86" relation="include">
+        </childnode>
+        <childnode refid="129" relation="include">
+        </childnode>
+        <childnode refid="130" relation="include">
         </childnode>
       </node>
-      <node id="59">
+      <node id="128">
         <label>table.hpp</label>
         <link refid="table_8hpp"/>
       </node>
-      <node id="34">
+      <node id="129">
+        <label>text_layout.hpp</label>
+        <link refid="text__layout_8hpp"/>
+        <childnode refid="86" relation="include">
+        </childnode>
+      </node>
+      <node id="130">
+        <label>theme.hpp</label>
+        <link refid="theme_8hpp"/>
+        <childnode refid="93" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
         <label>event_dispatcher.hpp</label>
         <link refid="event__dispatcher_8hpp"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
-      <node id="41">
+      <node id="100">
         <label>focus_manager.hpp</label>
         <link refid="focus__manager_8hpp"/>
-        <childnode refid="34" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="76">
+        <label>headless.hpp</label>
+        <link refid="headless_8hpp"/>
+        <childnode refid="77" relation="include">
+        </childnode>
+      </node>
+      <node id="74">
         <label>input.hpp</label>
         <link refid="input_8hpp"/>
       </node>
-      <node id="26">
+      <node id="75">
+        <label>input_parser.hpp</label>
+        <link refid="input__parser_8hpp"/>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
         <label>reconciler.hpp</label>
         <link refid="reconciler_8hpp"/>
+        <childnode refid="76" relation="include">
+        </childnode>
       </node>
-      <node id="33">
+      <node id="77">
+        <label>recorder.hpp</label>
+        <link refid="recorder_8hpp"/>
+      </node>
+      <node id="86">
         <label>renderer.hpp</label>
         <link refid="renderer_8hpp"/>
-        <childnode refid="34" relation="include">
+        <childnode refid="87" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="85">
         <label>screen.hpp</label>
         <link refid="screen_8hpp"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
+        <childnode refid="88" relation="include">
+        </childnode>
+      </node>
+      <node id="88">
+        <label>selection.hpp</label>
+        <link refid="selection_8hpp"/>
+        <childnode refid="79" relation="include">
+        </childnode>
+      </node>
+      <node id="131">
+        <label>terminal_protocol.hpp</label>
+        <link refid="terminal__protocol_8hpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="structneforce_1_1uint128__t" prot="public">neforce::uint128_t</innerclass>
@@ -800,15 +1550,15 @@
 <codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">int128_t;</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight></codeline>
 <codeline lineno="30" refid="structneforce_1_1uint128__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">uint128_t<sp/>:<sp/><ref refid="structneforce_1_1icommon" kindref="compound">icommon</ref>&lt;uint128_t&gt;,<sp/><ref refid="structneforce_1_1iarithmetic" kindref="compound">iarithmetic</ref>&lt;uint128_t&gt;,<sp/><ref refid="structneforce_1_1ibinary" kindref="compound">ibinary</ref>&lt;uint128_t&gt;<sp/>{</highlight></codeline>
-<codeline lineno="31" refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>{0};<sp/></highlight></codeline>
-<codeline lineno="32" refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="31" refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="32" refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>{0};<sp/></highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
 <codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_CONSTEXPR20<sp/>~<ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>()<sp/>=<sp/>default;</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight></codeline>
 <codeline lineno="41" refid="structneforce_1_1uint128__t_1a7cb36c69417dc708a690ddcd67fe557d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>constexpr<sp/>uint128_t(const<sp/><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>(static_cast&lt;<ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>&gt;(static_cast&lt;<ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref>&gt;(low))),</highlight></codeline>
-<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>(low<sp/>&lt;<sp/>0<sp/>?<sp/>~static_cast&lt;<ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>&gt;(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>(static_cast&lt;<ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>&gt;(static_cast&lt;<ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref>&gt;(low))),</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>(low<sp/>&lt;<sp/>0<sp/>?<sp/>~static_cast&lt;<ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>&gt;(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
 <codeline lineno="44"><highlight class="normal"></highlight></codeline>
 <codeline lineno="49" refid="structneforce_1_1uint128__t_1ae69ac9b4639bac7f9783f39ce3cc5f64" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1ae69ac9b4639bac7f9783f39ce3cc5f64" kindref="member">uint128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>(low)<sp/>{}</highlight></codeline>
@@ -819,7 +1569,7 @@
 <codeline lineno="63" refid="structneforce_1_1uint128__t_1ae407b2b57a3ab72a61cca89922e80ac2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1ae407b2b57a3ab72a61cca89922e80ac2" kindref="member">uint128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>(low)<sp/>{}</highlight></codeline>
 <codeline lineno="65"><highlight class="normal"></highlight></codeline>
-<codeline lineno="71" refid="structneforce_1_1uint128__t_1a0042a86787c65cec476cebae66f9b1ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1a0042a86787c65cec476cebae66f9b1ac" kindref="member">uint128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>high,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
+<codeline lineno="71" refid="structneforce_1_1uint128__t_1a0042a86787c65cec476cebae66f9b1ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1a0042a86787c65cec476cebae66f9b1ac" kindref="member">uint128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>high,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>(low),</highlight></codeline>
 <codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>(high)<sp/>{}</highlight></codeline>
 <codeline lineno="74"><highlight class="normal"></highlight></codeline>
@@ -834,7 +1584,7 @@
 <codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lo;<sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lo;<sp/>}</highlight></codeline>
 <codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/>int128_t()<sp/>const<sp/>noexcept;</highlight></codeline>
 <codeline lineno="88"><highlight class="normal"></highlight></codeline>
 <codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/>constexpr<sp/>int128_t<sp/>to_int128()<sp/>const<sp/>noexcept;</highlight></codeline>
@@ -848,8 +1598,8 @@
 <codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="112"><highlight class="normal"></highlight></codeline>
 <codeline lineno="117" refid="structneforce_1_1uint128__t_1ac08e890a086bbe522fa943d475a00ac0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1ac08e890a086bbe522fa943d475a00ac0" kindref="member">negation</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>new_lo<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">~lo</ref><sp/>+<sp/>1ULL;</highlight></codeline>
-<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>new_hi<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">~hi</ref><sp/>+<sp/>(<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>==<sp/>0ULL<sp/>?<sp/>1ULL<sp/>:<sp/>0ULL);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>new_lo<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">~lo</ref><sp/>+<sp/>1ULL;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>new_hi<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">~hi</ref><sp/>+<sp/>(<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>==<sp/>0ULL<sp/>?<sp/>1ULL<sp/>:<sp/>0ULL);</highlight></codeline>
 <codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{new_hi,<sp/>new_lo};</highlight></codeline>
 <codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="122"><highlight class="normal"></highlight></codeline>
@@ -857,10 +1607,10 @@
 <codeline lineno="129"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(NEFORCE_SUPPORT_INTRINSIC_INT128)<sp/>&amp;&amp;<sp/>!defined(NEFORCE_PLATFORM_WINDOWS)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>old_lo<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>;</highlight></codeline>
 <codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>+=<sp/>other.lo;</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>+=<sp/>other.hi<sp/>+<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>&lt;<sp/>old_lo);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>+=<sp/>other.hi<sp/>+<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>&lt;<sp/>old_lo);</highlight></codeline>
 <codeline lineno="133"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>carry<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga614c4159eb02aa57e2d4aaa46537fb21" kindref="member">_addcarry_u64</ref>(0,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>other.lo,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga614c4159eb02aa57e2d4aaa46537fb21" kindref="member">_addcarry_u64</ref>(carry,<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>other.hi,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>carry<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga56bb19296b14ffd2010307bbafc328ea" kindref="member">__addcarry_u64</ref>(0,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>other.lo,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga56bb19296b14ffd2010307bbafc328ea" kindref="member">__addcarry_u64</ref>(carry,<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>other.hi,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
 <codeline lineno="136"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -869,10 +1619,10 @@
 <codeline lineno="146"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(NEFORCE_SUPPORT_INTRINSIC_INT128)<sp/>&amp;&amp;<sp/>!defined(NEFORCE_PLATFORM_WINDOWS)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>old_lo<sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>;</highlight></codeline>
 <codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>-=<sp/>other.lo;</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>-=<sp/>other.hi<sp/>+<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(old_lo<sp/>&lt;<sp/>other.lo);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>-=<sp/>other.hi<sp/>+<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(old_lo<sp/>&lt;<sp/>other.lo);</highlight></codeline>
 <codeline lineno="150"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>borrow<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga00c9643a61c2c6a7f209f39a5a8e2d9a" kindref="member">_subborrow_u64</ref>(0,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>other.lo,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga00c9643a61c2c6a7f209f39a5a8e2d9a" kindref="member">_subborrow_u64</ref>(borrow,<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>other.hi,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>borrow<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga4e37bd3d7065550c2519f684f768a7d5" kindref="member">__subborrow_u64</ref>(0,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>other.lo,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga4e37bd3d7065550c2519f684f768a7d5" kindref="member">__subborrow_u64</ref>(borrow,<sp/><ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>other.hi,<sp/>&amp;<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
 <codeline lineno="153"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -945,76 +1695,76 @@
 <codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="278"><highlight class="normal"></highlight></codeline>
-<codeline lineno="285" refid="structneforce_1_1uint128__t_1a0e2b6847520ce93b0b909fa8c1de94a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1a0e2b6847520ce93b0b909fa8c1de94a1" kindref="member">mul64</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>a,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="285" refid="structneforce_1_1uint128__t_1a0e2b6847520ce93b0b909fa8c1de94a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1a0e2b6847520ce93b0b909fa8c1de94a1" kindref="member">mul64</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>a,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint128_t<sp/>res;</highlight></codeline>
 <codeline lineno="287"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(NEFORCE_SUPPORT_INTRINSIC_INT128)<sp/>&amp;&amp;<sp/>!defined(NEFORCE_PLATFORM_WINDOWS)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>prod<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(a)<sp/>*<sp/>b;</highlight></codeline>
-<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod);</highlight></codeline>
-<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod<sp/>&gt;&gt;<sp/>64);</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod);</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod<sp/>&gt;&gt;<sp/>64);</highlight></codeline>
 <codeline lineno="291"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga9bbdcd35f77973b7d9f8c7411efe5a50" kindref="member">_umul128</ref>(a,<sp/>b,<sp/>&amp;res.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>res.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga21b0dbf9ccb844a937336db8f3c24e22" kindref="member">__umul128</ref>(a,<sp/>b,<sp/>&amp;res.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
 <codeline lineno="293"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res;</highlight></codeline>
 <codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="296"><highlight class="normal"></highlight></codeline>
-<codeline lineno="303" refid="structneforce_1_1uint128__t_1a8536681e244f556ed13d2dcfb2ec6ead" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1a8536681e244f556ed13d2dcfb2ec6ead" kindref="member">div64</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>divisor,<sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>*<sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="303" refid="structneforce_1_1uint128__t_1a8536681e244f556ed13d2dcfb2ec6ead" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1uint128__t_1a8536681e244f556ed13d2dcfb2ec6ead" kindref="member">div64</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>divisor,<sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>*<sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
-<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
-<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>%<sp/>divisor;</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>%<sp/>divisor;</highlight></codeline>
 <codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>/<sp/>divisor;</highlight></codeline>
 <codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="310"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(NEFORCE_SUPPORT_INTRINSIC_INT128)<sp/>&amp;&amp;<sp/>!defined(NEFORCE_PLATFORM_WINDOWS)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>dividend<sp/>=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>)<sp/>&lt;&lt;<sp/>64)<sp/>|<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>;</highlight></codeline>
-<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>quot<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(dividend<sp/>/<sp/>divisor);</highlight></codeline>
-<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
-<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(dividend<sp/>%<sp/>divisor);</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>quot<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(dividend<sp/>/<sp/>divisor);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(dividend<sp/>%<sp/>divisor);</highlight></codeline>
 <codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>quot;</highlight></codeline>
 <codeline lineno="317"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1gac14362f64ac5b042cff208cfdc11654e" kindref="member">_udiv128</ref>(<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>divisor,<sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref>);</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga02eba0929e2091783c7b095d8459273c" kindref="member">__udiv128</ref>(<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/><ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>,<sp/>divisor,<sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref>);</highlight></codeline>
 <codeline lineno="319"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="321"><highlight class="normal"></highlight></codeline>
 <codeline lineno="326" refid="structneforce_1_1uint128__t_1ad46b06a9b83bcc78a4004ff5c536e0b3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t_1ad46b06a9b83bcc78a4004ff5c536e0b3" kindref="member">to_hash</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>GOLDEN<sp/>=<sp/>0x9E3779B97F4A7C15ULL;</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>GOLDEN<sp/>=<sp/>0x9E3779B97F4A7C15ULL;</highlight></codeline>
 <codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>seed<sp/>=<sp/><ref refid="structneforce_1_1hash" kindref="compound">hash&lt;uint64_t&gt;</ref>()(<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
 <codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>^=<sp/><ref refid="structneforce_1_1hash" kindref="compound">hash&lt;uint64_t&gt;</ref>()(<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>)<sp/>+<sp/>GOLDEN<sp/>+<sp/>(seed<sp/>&lt;&lt;<sp/>6)<sp/>+<sp/>(seed<sp/>&gt;&gt;<sp/>2);</highlight></codeline>
 <codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>seed;</highlight></codeline>
 <codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="332"><highlight class="normal"></highlight></codeline>
 <codeline lineno="339" refid="structneforce_1_1uint128__t_1afee9683e7c3e18452b72087b8e7b7841" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1afee9683e7c3e18452b72087b8e7b7841" kindref="member">mul128</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint128_t&amp;<sp/>a,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint128_t&amp;<sp/>b)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint128_t<sp/>result;</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint128_t<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
 <codeline lineno="341"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(NEFORCE_SUPPORT_INTRINSIC_INT128)<sp/>&amp;&amp;<sp/>!defined(NEFORCE_PLATFORM_WINDOWS)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>prod<sp/>=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(a.hi)<sp/>&lt;&lt;<sp/>64<sp/>|<sp/>a.lo)<sp/>*</highlight></codeline>
 <codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(b.hi)<sp/>&lt;&lt;<sp/>64<sp/>|<sp/>b.lo);</highlight></codeline>
-<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod);</highlight></codeline>
-<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod<sp/>&gt;&gt;<sp/>64);</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.lo<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod);</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.hi<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(prod<sp/>&gt;&gt;<sp/>64);</highlight></codeline>
 <codeline lineno="346"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga9bbdcd35f77973b7d9f8c7411efe5a50" kindref="member">_umul128</ref>(a.lo,<sp/>b.lo,<sp/>&amp;result.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>);</highlight></codeline>
-<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>t1_hi<sp/>=<sp/>0,<sp/>t2_hi<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>t1_lo<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga9bbdcd35f77973b7d9f8c7411efe5a50" kindref="member">_umul128</ref>(a.lo,<sp/>b.hi,<sp/>&amp;t1_hi);</highlight></codeline>
-<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>t2_lo<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga9bbdcd35f77973b7d9f8c7411efe5a50" kindref="member">_umul128</ref>(a.hi,<sp/>b.lo,<sp/>&amp;t2_hi);</highlight></codeline>
-<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>carry_hi<sp/>=<sp/>result.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>;</highlight></codeline>
-<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>c1<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga614c4159eb02aa57e2d4aaa46537fb21" kindref="member">_addcarry_u64</ref>(0,<sp/>carry_hi,<sp/>t1_lo,<sp/>&amp;carry_hi);</highlight></codeline>
-<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>final_hi<sp/>=<sp/>0;</highlight></codeline>
-<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga614c4159eb02aa57e2d4aaa46537fb21" kindref="member">_addcarry_u64</ref>(c1,<sp/>carry_hi,<sp/>t2_lo,<sp/>&amp;final_hi);</highlight></codeline>
-<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>result.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>=<sp/>final_hi;</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.lo<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga21b0dbf9ccb844a937336db8f3c24e22" kindref="member">__umul128</ref>(a.lo,<sp/>b.lo,<sp/>&amp;<ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.hi);</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>t1_hi<sp/>=<sp/>0,<sp/>t2_hi<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>t1_lo<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga21b0dbf9ccb844a937336db8f3c24e22" kindref="member">__umul128</ref>(a.lo,<sp/>b.hi,<sp/>&amp;t1_hi);</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>t2_lo<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga21b0dbf9ccb844a937336db8f3c24e22" kindref="member">__umul128</ref>(a.hi,<sp/>b.lo,<sp/>&amp;t2_hi);</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>carry_hi<sp/>=<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.hi;</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref><sp/>c1<sp/>=<sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga56bb19296b14ffd2010307bbafc328ea" kindref="member">__addcarry_u64</ref>(0,<sp/>carry_hi,<sp/>t1_lo,<sp/>&amp;carry_hi);</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>final_hi<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_NEFORCE<sp/><ref refid="group___m_s_v_c_compiler_intrinsics_1ga56bb19296b14ffd2010307bbafc328ea" kindref="member">__addcarry_u64</ref>(c1,<sp/>carry_hi,<sp/>t2_lo,<sp/>&amp;final_hi);</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.hi<sp/>=<sp/>final_hi;</highlight></codeline>
 <codeline lineno="356"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>result;</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
 <codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="359"><highlight class="normal"></highlight></codeline>
 <codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>divmod128(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>&amp;<sp/>dividend,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>&amp;<sp/>divisor,<sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>&amp;<sp/>quotient,</highlight></codeline>
-<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>&amp;<sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref>);</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref>&amp;<sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref>);</highlight></codeline>
 <codeline lineno="370"><highlight class="normal"></highlight></codeline>
-<codeline lineno="375" refid="structneforce_1_1uint128__t_1a4b8ac28037efd1632a401c7ddba8d7f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1a4b8ac28037efd1632a401c7ddba8d7f9" kindref="member">min</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0)};<sp/>}</highlight></codeline>
+<codeline lineno="375" refid="structneforce_1_1uint128__t_1a4b8ac28037efd1632a401c7ddba8d7f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1a4b8ac28037efd1632a401c7ddba8d7f9" kindref="member">min</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0)};<sp/>}</highlight></codeline>
 <codeline lineno="376"><highlight class="normal"></highlight></codeline>
 <codeline lineno="381" refid="structneforce_1_1uint128__t_1afd18ea4d1a1f3be712f98be431e9a86a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint128_t<sp/><ref refid="structneforce_1_1uint128__t_1afd18ea4d1a1f3be712f98be431e9a86a" kindref="member">max</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{~static_cast&lt;uint64_t&gt;(0),<sp/>~static_cast&lt;uint64_t&gt;(0)};<sp/>}</highlight></codeline>
 <codeline lineno="382"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="383"><highlight class="normal"></highlight></codeline>
 <codeline lineno="388" refid="structneforce_1_1int128__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">int128_t<sp/>:<sp/><ref refid="structneforce_1_1icommon" kindref="compound">icommon</ref>&lt;int128_t&gt;,<sp/><ref refid="structneforce_1_1iarithmetic" kindref="compound">iarithmetic</ref>&lt;int128_t&gt;,<sp/><ref refid="structneforce_1_1ibinary" kindref="compound">ibinary</ref>&lt;int128_t&gt;<sp/>{</highlight></codeline>
-<codeline lineno="389" refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>{0};<sp/></highlight></codeline>
-<codeline lineno="390" refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="389" refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>{0};<sp/></highlight></codeline>
+<codeline lineno="390" refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>{0};<sp/></highlight></codeline>
 <codeline lineno="391"><highlight class="normal"></highlight></codeline>
 <codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t" kindref="compound">int128_t</ref>()<sp/>noexcept<sp/>=<sp/>default;</highlight></codeline>
 <codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_CONSTEXPR20<sp/>~<ref refid="structneforce_1_1int128__t" kindref="compound">int128_t</ref>()<sp/>=<sp/>default;</highlight></codeline>
@@ -1026,14 +1776,14 @@
 <codeline lineno="407"><highlight class="normal"><sp/><sp/><sp/><sp/>int128_t(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(value))<sp/>{}</highlight></codeline>
 <codeline lineno="408"><highlight class="normal"></highlight></codeline>
 <codeline lineno="413" refid="structneforce_1_1int128__t_1aa304403d0769f5571ca94a6ea722017b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1aa304403d0769f5571ca94a6ea722017b" kindref="member">int128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>value)<sp/>noexcept<sp/>:</highlight></codeline>
-<codeline lineno="414"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(value)),</highlight></codeline>
-<codeline lineno="415"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>(value<sp/>&lt;<sp/>0<sp/>?<sp/>~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="414"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(value)),</highlight></codeline>
+<codeline lineno="415"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>(value<sp/>&lt;<sp/>0<sp/>?<sp/>~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
 <codeline lineno="416"><highlight class="normal"></highlight></codeline>
-<codeline lineno="422" refid="structneforce_1_1int128__t_1a210a638db1930751edeec24eeac5fbe4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1a210a638db1930751edeec24eeac5fbe4" kindref="member">int128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>low,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>negative<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)<sp/>noexcept<sp/>:</highlight></codeline>
+<codeline lineno="422" refid="structneforce_1_1int128__t_1a210a638db1930751edeec24eeac5fbe4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1a210a638db1930751edeec24eeac5fbe4" kindref="member">int128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>low,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>negative<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="423"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>(low),</highlight></codeline>
-<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>(negative<sp/>?<sp/>~static_cast&lt;<ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>&gt;(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>(negative<sp/>?<sp/>~static_cast&lt;<ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>&gt;(0)<sp/>:<sp/>0)<sp/>{}</highlight></codeline>
 <codeline lineno="425"><highlight class="normal"></highlight></codeline>
-<codeline lineno="431" refid="structneforce_1_1int128__t_1a8da1aa501921cf5afa2f7657744c3ba9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1a8da1aa501921cf5afa2f7657744c3ba9" kindref="member">int128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>high,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
+<codeline lineno="431" refid="structneforce_1_1int128__t_1a8da1aa501921cf5afa2f7657744c3ba9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1a8da1aa501921cf5afa2f7657744c3ba9" kindref="member">int128_t</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>high,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>low)<sp/>noexcept<sp/>:</highlight></codeline>
 <codeline lineno="432"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>(low),</highlight></codeline>
 <codeline lineno="433"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>(high)<sp/>{}</highlight></codeline>
 <codeline lineno="434"><highlight class="normal"></highlight></codeline>
@@ -1057,14 +1807,14 @@
 <codeline lineno="461"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gaf78d727d795c78f04880103b6258af39" kindref="member">int8_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaf78d727d795c78f04880103b6258af39" kindref="member">int8_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="462"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gac6f134e56c47f0f3a9e09fe035862ce1" kindref="member">int16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
-<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
+<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="466"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
 <codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(lo);<sp/>}</highlight></codeline>
-<codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lo;<sp/>}</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lo;<sp/>}</highlight></codeline>
 <codeline lineno="469"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="normal"><sp/>uint128_t()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{hi,<sp/>lo};<sp/>}</highlight></codeline>
 <codeline lineno="470"><highlight class="normal"></highlight></codeline>
-<codeline lineno="475" refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" kindref="member">is_negative</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&lt;<sp/>0;<sp/>}</highlight></codeline>
+<codeline lineno="475" refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" kindref="member">is_negative</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&lt;<sp/>0;<sp/>}</highlight></codeline>
 <codeline lineno="476"><highlight class="normal"></highlight></codeline>
 <codeline lineno="481" refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref><sp/><ref refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" kindref="member">to_uint128</ref>()<sp/>const<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>,<sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>};<sp/>}</highlight></codeline>
 <codeline lineno="482"><highlight class="normal"></highlight></codeline>
@@ -1082,8 +1832,8 @@
 <codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="505"><highlight class="normal"></highlight></codeline>
 <codeline lineno="510" refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int128_t<sp/><ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>new_lo<sp/>=<sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">~lo</ref><sp/>+<sp/>1ULL;</highlight></codeline>
-<codeline lineno="512"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>new_hi<sp/>=<sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">~hi</ref><sp/>+<sp/>(<ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>==<sp/>0ULL<sp/>?<sp/>1ULL<sp/>:<sp/>0ULL);</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>new_lo<sp/>=<sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">~lo</ref><sp/>+<sp/>1ULL;</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>new_hi<sp/>=<sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">~hi</ref><sp/>+<sp/>(<ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>==<sp/>0ULL<sp/>?<sp/>1ULL<sp/>:<sp/>0ULL);</highlight></codeline>
 <codeline lineno="513"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{new_hi,<sp/>new_lo};</highlight></codeline>
 <codeline lineno="514"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="515"><highlight class="normal"></highlight></codeline>
@@ -1153,28 +1903,28 @@
 <codeline lineno="643"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="644"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>neg<sp/>=<sp/><ref refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" kindref="member">is_negative</ref>();</highlight></codeline>
 <codeline lineno="645"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(shift<sp/>&gt;=<sp/>128)<sp/>{</highlight></codeline>
-<codeline lineno="646"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>neg<sp/>?<sp/>int128_t(~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0),<sp/>~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0))<sp/>:<sp/>int128_t(0);</highlight></codeline>
+<codeline lineno="646"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>neg<sp/>?<sp/>int128_t(~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0),<sp/>~</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0))<sp/>:<sp/>int128_t(0);</highlight></codeline>
 <codeline lineno="647"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="648"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="649"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(shift<sp/>&gt;=<sp/>64)<sp/>{</highlight></codeline>
-<codeline lineno="650"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&gt;&gt;<sp/>(shift<sp/>-<sp/>64));</highlight></codeline>
+<codeline lineno="650"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&gt;&gt;<sp/>(shift<sp/>-<sp/>64));</highlight></codeline>
 <codeline lineno="651"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref><sp/>=<sp/>neg<sp/>?<sp/>~0ULL<sp/>:<sp/>0ULL;</highlight></codeline>
 <codeline lineno="652"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
 <codeline lineno="653"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>=<sp/>(<ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref><sp/>&gt;&gt;<sp/>shift)<sp/>|<sp/>(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref><sp/>&lt;&lt;<sp/>(64<sp/>-<sp/>shift));</highlight></codeline>
-<codeline lineno="654"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&gt;&gt;<sp/>shift);</highlight></codeline>
+<codeline lineno="654"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref><sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>&gt;&gt;<sp/>shift);</highlight></codeline>
 <codeline lineno="655"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="656"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="657"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="658"><highlight class="normal"></highlight></codeline>
 <codeline lineno="663" refid="structneforce_1_1int128__t_1a542c0ed274b29a9774150acd3cb10f49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t_1a542c0ed274b29a9774150acd3cb10f49" kindref="member">to_hash</ref>()<sp/>const<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="664"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>GOLDEN<sp/>=<sp/>0x9E3779B97F4A7C15ULL;</highlight></codeline>
+<codeline lineno="664"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>GOLDEN<sp/>=<sp/>0x9E3779B97F4A7C15ULL;</highlight></codeline>
 <codeline lineno="665"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>seed<sp/>=<sp/><ref refid="structneforce_1_1hash" kindref="compound">hash&lt;uint64_t&gt;</ref>()(<ref refid="structneforce_1_1int128__t_1a9ce3a8f637fe503dc7ba208b99626c17" kindref="member">lo</ref>);</highlight></codeline>
 <codeline lineno="666"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seed<sp/>^=<sp/><ref refid="structneforce_1_1hash" kindref="compound">hash&lt;uint64_t&gt;</ref>()(<ref refid="structneforce_1_1int128__t_1a10433000d83d806a434878937d73d865" kindref="member">hi</ref>)<sp/>+<sp/>GOLDEN<sp/>+<sp/>(seed<sp/>&lt;&lt;<sp/>6)<sp/>+<sp/>(seed<sp/>&gt;&gt;<sp/>2);</highlight></codeline>
 <codeline lineno="667"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>seed;</highlight></codeline>
 <codeline lineno="668"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="669"><highlight class="normal"></highlight></codeline>
 <codeline lineno="674" refid="structneforce_1_1int128__t_1a9ea6aa0e087bb0b6bf4326bb575177ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int128_t<sp/><ref refid="structneforce_1_1int128__t_1a9ea6aa0e087bb0b6bf4326bb575177ce" kindref="member">min</ref>()<sp/>noexcept<sp/>{</highlight></codeline>
-<codeline lineno="675"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000000000000000ULL),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0ULL)};</highlight></codeline>
+<codeline lineno="675"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0x8000000000000000ULL),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(0ULL)};</highlight></codeline>
 <codeline lineno="676"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="677"><highlight class="normal"></highlight></codeline>
 <codeline lineno="682" refid="structneforce_1_1int128__t_1a99e6621c91d85693c10450d9cc3bf759" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>int128_t<sp/><ref refid="structneforce_1_1int128__t_1a99e6621c91d85693c10450d9cc3bf759" kindref="member">max</ref>()<sp/>noexcept<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{0x7FFFFFFFFFFFFFFFULL,<sp/>~static_cast&lt;uint64_t&gt;(0)};<sp/>}</highlight></codeline>
@@ -1200,7 +1950,7 @@
 <codeline lineno="702"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="703"><highlight class="normal"></highlight></codeline>
 <codeline lineno="704" refid="group___int128_1gae7585188f450a3a2653753e5d1516512" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="group___int128_1gae7585188f450a3a2653753e5d1516512" kindref="member">uint128_t::divmod128</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint128_t&amp;<sp/>dividend,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint128_t&amp;<sp/>divisor,<sp/>uint128_t&amp;<sp/>quotient,</highlight></codeline>
-<codeline lineno="705"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint128_t&amp;<sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="705"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint128_t&amp;<sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="706"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!divisor)<sp/>{</highlight></codeline>
 <codeline lineno="707"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>NEFORCE_THROW_EXCEPTION(<ref refid="structneforce_1_1math__exception" kindref="compound">math_exception</ref>(</highlight><highlight class="stringliteral">&quot;Division<sp/>by<sp/>zero&quot;</highlight><highlight class="normal">));</highlight></codeline>
 <codeline lineno="708"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -1209,35 +1959,35 @@
 <codeline lineno="711"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>r<sp/>=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(divisor.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>)<sp/>&lt;&lt;<sp/>64)<sp/>|<sp/>divisor.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>;</highlight></codeline>
 <codeline lineno="712"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>q<sp/>=<sp/>d<sp/>/<sp/>r;</highlight></codeline>
 <codeline lineno="713"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/>__int128<sp/>m<sp/>=<sp/>d<sp/>%<sp/>r;</highlight></codeline>
-<codeline lineno="714"><highlight class="normal"><sp/><sp/><sp/><sp/>quotient<sp/>=<sp/>uint128_t{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(q<sp/>&gt;&gt;<sp/>64),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(q)};</highlight></codeline>
-<codeline lineno="715"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(m<sp/>&gt;&gt;<sp/>64),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(m)};</highlight></codeline>
+<codeline lineno="714"><highlight class="normal"><sp/><sp/><sp/><sp/>quotient<sp/>=<sp/>uint128_t{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(q<sp/>&gt;&gt;<sp/>64),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(q)};</highlight></codeline>
+<codeline lineno="715"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(m<sp/>&gt;&gt;<sp/>64),<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(m)};</highlight></codeline>
 <codeline lineno="716"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="717"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(divisor<sp/>==<sp/>uint128_t{1ULL})<sp/>{</highlight></codeline>
 <codeline lineno="718"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient<sp/>=<sp/>dividend;</highlight></codeline>
-<codeline lineno="719"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
+<codeline lineno="719"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
 <codeline lineno="720"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="721"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="722"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(dividend<sp/>&lt;<sp/>divisor)<sp/>{</highlight></codeline>
 <codeline lineno="723"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient<sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
-<codeline lineno="724"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/>dividend;</highlight></codeline>
+<codeline lineno="724"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/>dividend;</highlight></codeline>
 <codeline lineno="725"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="726"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="727"><highlight class="normal"></highlight></codeline>
 <codeline lineno="728"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>bits<sp/>=<sp/>dividend.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>!=<sp/>0<sp/>?<sp/>(128<sp/>-<sp/><ref refid="group___bit_manipulation_1gade36e7740e818510eaa94349587fae82" kindref="member">clz64</ref>(dividend.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>))<sp/>:<sp/>(dividend.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>!=<sp/>0<sp/>?<sp/>(64<sp/>-<sp/><ref refid="group___bit_manipulation_1gade36e7740e818510eaa94349587fae82" kindref="member">clz64</ref>(dividend.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>))<sp/>:<sp/>0);</highlight></codeline>
 <codeline lineno="729"><highlight class="normal"></highlight></codeline>
 <codeline lineno="730"><highlight class="normal"><sp/><sp/><sp/><sp/>quotient<sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
-<codeline lineno="731"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
+<codeline lineno="731"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>=<sp/>uint128_t{0ULL};</highlight></codeline>
 <codeline lineno="732"><highlight class="normal"></highlight></codeline>
 <codeline lineno="733"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>bits<sp/>-<sp/>1;<sp/>i<sp/>&gt;=<sp/>0;<sp/>--i)<sp/>{</highlight></codeline>
-<codeline lineno="734"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>&lt;&lt;=<sp/>1;</highlight></codeline>
-<codeline lineno="735"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref><sp/>bit<sp/>=<sp/>(i<sp/>&gt;=<sp/>64)<sp/>?<sp/>((dividend.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>&gt;&gt;<sp/>(i<sp/>-<sp/>64))<sp/>&amp;<sp/>1ULL)<sp/>:<sp/>((dividend.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>&gt;&gt;<sp/>i)<sp/>&amp;<sp/>1ULL);</highlight></codeline>
-<codeline lineno="736"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref>.lo<sp/>|=<sp/>bit;</highlight></codeline>
-<codeline lineno="737"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>&gt;=<sp/>divisor)<sp/>{</highlight></codeline>
-<codeline lineno="738"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga8f4d76dded4266153cdf84129372cc93" kindref="member">remainder</ref><sp/>-=<sp/>divisor;</highlight></codeline>
+<codeline lineno="734"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>&lt;&lt;=<sp/>1;</highlight></codeline>
+<codeline lineno="735"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref><sp/>bit<sp/>=<sp/>(i<sp/>&gt;=<sp/>64)<sp/>?<sp/>((dividend.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>&gt;&gt;<sp/>(i<sp/>-<sp/>64))<sp/>&amp;<sp/>1ULL)<sp/>:<sp/>((dividend.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>&gt;&gt;<sp/>i)<sp/>&amp;<sp/>1ULL);</highlight></codeline>
+<codeline lineno="736"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref>.lo<sp/>|=<sp/>bit;</highlight></codeline>
+<codeline lineno="737"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>&gt;=<sp/>divisor)<sp/>{</highlight></codeline>
+<codeline lineno="738"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" kindref="member">remainder</ref><sp/>-=<sp/>divisor;</highlight></codeline>
 <codeline lineno="739"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(i<sp/>&gt;=<sp/>64)<sp/>{</highlight></codeline>
-<codeline lineno="740"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>|=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/>(i<sp/>-<sp/>64));</highlight></codeline>
+<codeline lineno="740"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref><sp/>|=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/>(i<sp/>-<sp/>64));</highlight></codeline>
 <codeline lineno="741"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="742"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>|=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/>i);</highlight></codeline>
+<codeline lineno="742"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>quotient.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref><sp/>|=<sp/>(</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(1)<sp/>&lt;&lt;<sp/>i);</highlight></codeline>
 <codeline lineno="743"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="744"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="745"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -1253,8 +2003,8 @@
 <codeline lineno="755"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>abs_a<sp/>=<sp/>neg_a<sp/>?<sp/><ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="756"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>abs_b<sp/>=<sp/>neg_b<sp/>?<sp/>other.<ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>other;</highlight></codeline>
 <codeline lineno="757"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref><sp/>q<sp/>=<sp/>abs_a.<ref refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" kindref="member">to_uint128</ref>()<sp/>/<sp/>abs_b.<ref refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" kindref="member">to_uint128</ref>();</highlight></codeline>
-<codeline lineno="758"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>result(q.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>q.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
-<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>((neg_a<sp/>^<sp/>neg_b)<sp/>!=<sp/>0)<sp/>?<sp/>result.<ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>result;</highlight></codeline>
+<codeline lineno="758"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>(q.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>q.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
+<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>((neg_a<sp/>^<sp/>neg_b)<sp/>!=<sp/>0)<sp/>?<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.negation()<sp/>:<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
 <codeline lineno="760"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="761"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="762"><highlight class="normal"></highlight></codeline>
@@ -1266,8 +2016,8 @@
 <codeline lineno="768"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>abs_a<sp/>=<sp/>neg_a<sp/>?<sp/><ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="769"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>abs_b<sp/>=<sp/>other.<ref refid="structneforce_1_1int128__t_1aef4550ea118d66df5ebe8f9e51759302" kindref="member">is_negative</ref>()<sp/>?<sp/>other.<ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>other;</highlight></codeline>
 <codeline lineno="770"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref><sp/>r<sp/>=<sp/>abs_a.<ref refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" kindref="member">to_uint128</ref>()<sp/>%<sp/>abs_b.<ref refid="structneforce_1_1int128__t_1a6bee7123714e9ea126ef59ef7f282f76" kindref="member">to_uint128</ref>();</highlight></codeline>
-<codeline lineno="771"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/>result(r.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>r.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
-<codeline lineno="772"><highlight class="normal"><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>neg_a<sp/>?<sp/>result.<ref refid="structneforce_1_1int128__t_1ae5d588b1ceed5e59fe91ecaac9e27309" kindref="member">negation</ref>()<sp/>:<sp/>result;</highlight></codeline>
+<codeline lineno="771"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int128_t<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>(r.<ref refid="structneforce_1_1uint128__t_1ab7e231750e74eafdd17cac7eab0bd755" kindref="member">hi</ref>,<sp/>r.<ref refid="structneforce_1_1uint128__t_1a48617acf98aae00ccb83ef0df20f81eb" kindref="member">lo</ref>);</highlight></codeline>
+<codeline lineno="772"><highlight class="normal"><sp/><sp/><sp/><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>neg_a<sp/>?<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>.negation()<sp/>:<sp/><ref refid="group___coroutine_1ga40d1af08f5dcd924d9f0953cde5c6d14" kindref="member">result</ref>;</highlight></codeline>
 <codeline lineno="773"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="774"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="775"><highlight class="normal"></highlight></codeline>
@@ -1365,11 +2115,11 @@
 <codeline lineno="879"><highlight class="normal"></highlight></codeline>
 <codeline lineno="885"><highlight class="normal"></highlight></codeline>
 <codeline lineno="891" refid="group___user_literals_1gaf1c151a1b1c63031a9b88e5b9f2374cc" refkind="member"><highlight class="normal">NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1uint128__t" kindref="compound">uint128_t</ref><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">_u128(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>val)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="892"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(val)};</highlight></codeline>
+<codeline lineno="892"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(val)};</highlight></codeline>
 <codeline lineno="893"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="894"><highlight class="normal"></highlight></codeline>
 <codeline lineno="900" refid="group___user_literals_1ga103ce6caeb52bf859ee8a1e4d49ed4ed" refkind="member"><highlight class="normal">NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1int128__t" kindref="compound">int128_t</ref><sp/></highlight><highlight class="keyword">operator</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">_i128(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>val)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="901"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(val)};</highlight></codeline>
+<codeline lineno="901"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>{</highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal"><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(val)};</highlight></codeline>
 <codeline lineno="902"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="903"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>UserLiterals</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="905"><highlight class="normal"></highlight></codeline>

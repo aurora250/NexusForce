@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dns__resolver_1_1cookie__store" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::dns_resolver::cookie_store</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dns__resolver_1_1cookie__store_1a2eca7dc65d2f10d310902114f9d2066c" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1flat__unordered__map" kindref="compound">flat_unordered_map</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, cookie_state &gt;</type>
+        <definition>flat_unordered_map&lt;string, cookie_state&gt; neforce::dns_resolver::cookie_store::entries</definition>
+        <argsstring></argsstring>
+        <name>entries</name>
+        <qualifiedname>neforce::dns_resolver::cookie_store::entries</qualifiedname>
+        <briefdescription>
+<para>上游键到 Cookie 状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="134" column="28" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__resolver_1_1cookie__store_1ab24a0d9e79f404eee043944a20955c17" prot="public" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::dns_resolver::cookie_store::mtx</definition>
+        <argsstring></argsstring>
+        <name>mtx</name>
+        <qualifiedname>neforce::dns_resolver::cookie_store::mtx</qualifiedname>
+        <briefdescription>
+<para>保护 Cookie 状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="135" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::dns_resolver::cookie_store</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>entries</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>mtx</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::flat_unordered_map&lt; neforce::basic_string&lt; char &gt;, cookie_state &gt;</label>
+        <link refid="classneforce_1_1flat__unordered__map"/>
+      </node>
+      <node id="3">
+        <label>neforce::mutex</label>
+        <link refid="classneforce_1_1mutex"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" line="133" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_resolver.hpp" bodystart="133" bodyend="136"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dns__resolver_1_1cookie__store_1a2eca7dc65d2f10d310902114f9d2066c" prot="public" virt="non-virtual"><scope>neforce::dns_resolver::cookie_store</scope><name>entries</name></member>
+      <member refid="structneforce_1_1dns__resolver_1_1cookie__store_1ab24a0d9e79f404eee043944a20955c17" prot="public" virt="non-virtual"><scope>neforce::dns_resolver::cookie_store</scope><name>mtx</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

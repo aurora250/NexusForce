@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: c++config.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('c_09_09config_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('c_09_09config_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -108,128 +129,227 @@ c++config.hpp 的引用(Include)关系图:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 宏定义</h2></td></tr>
 <tr class="memitem:gafbe22ba3c6a132654e1193b1c02bfb3f" id="r_gafbe22ba3c6a132654e1193b1c02bfb3f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS</b></td></tr>
 <tr class="memdesc:gafbe22ba3c6a132654e1193b1c02bfb3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在Windows平台编译 <br /></td></tr>
 <tr class="memitem:ga64749912ecf2bafd8ebb7e23432e2ed8" id="r_ga64749912ecf2bafd8ebb7e23432e2ed8"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS32</b></td></tr>
 <tr class="memdesc:ga64749912ecf2bafd8ebb7e23432e2ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在32位Windows平台编译 <br /></td></tr>
 <tr class="memitem:gab99bb2a8e1dff9c8064f39a99da90d46" id="r_gab99bb2a8e1dff9c8064f39a99da90d46"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_WINDOWS64</b></td></tr>
 <tr class="memdesc:gab99bb2a8e1dff9c8064f39a99da90d46"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在64位Windows平台编译 <br /></td></tr>
 <tr class="memitem:gabf431f66bada0965a85fc869fadd7668" id="r_gabf431f66bada0965a85fc869fadd7668"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX</b></td></tr>
 <tr class="memdesc:gabf431f66bada0965a85fc869fadd7668"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在Linux平台编译 <br /></td></tr>
 <tr class="memitem:gab6fa79e3fa52a3f6e1d92fb88bddfde5" id="r_gab6fa79e3fa52a3f6e1d92fb88bddfde5"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX32</b></td></tr>
 <tr class="memdesc:gab6fa79e3fa52a3f6e1d92fb88bddfde5"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在32位Linux平台编译 <br /></td></tr>
 <tr class="memitem:ga39ce50935cd0d6611c219f170ec784a7" id="r_ga39ce50935cd0d6611c219f170ec784a7"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_LINUX64</b></td></tr>
 <tr class="memdesc:ga39ce50935cd0d6611c219f170ec784a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在64位Linux平台编译 <br /></td></tr>
+<tr class="memitem:gafd9b2147207c1608c3334650ebe3cb2c" id="r_gafd9b2147207c1608c3334650ebe3cb2c"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_FREEBSD</b></td></tr>
+<tr class="memdesc:gafd9b2147207c1608c3334650ebe3cb2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在FreeBSD平台编译 <br /></td></tr>
+<tr class="memitem:ga7c532feec029b1d3299c4fb6ae5934fd" id="r_ga7c532feec029b1d3299c4fb6ae5934fd"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_FREEBSD64</b></td></tr>
+<tr class="memdesc:ga7c532feec029b1d3299c4fb6ae5934fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在64位FreeBSD平台编译 <br /></td></tr>
+<tr class="memitem:ga6b0fd7932f103aa69f8be2d05ccfe885" id="r_ga6b0fd7932f103aa69f8be2d05ccfe885"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_MACOS</b></td></tr>
+<tr class="memdesc:ga6b0fd7932f103aa69f8be2d05ccfe885"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在macOS平台编译 <br /></td></tr>
+<tr class="memitem:ga753fd168ea2443490a5a12ce6d4f10ac" id="r_ga753fd168ea2443490a5a12ce6d4f10ac"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_MACOS64</b></td></tr>
+<tr class="memdesc:ga753fd168ea2443490a5a12ce6d4f10ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在64位macOS平台编译 <br /></td></tr>
+<tr class="memitem:ga5d8c2ff781603c123d5b4f7e2a74c9a8" id="r_ga5d8c2ff781603c123d5b4f7e2a74c9a8"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PLATFORM_BSD_LIKE</b></td></tr>
+<tr class="memdesc:ga5d8c2ff781603c123d5b4f7e2a74c9a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在使用BSD风格POSIX接口的平台编译 <br /></td></tr>
 <tr class="memitem:gab29fe3d146c95cdb4b8369238eca3332" id="r_gab29fe3d146c95cdb4b8369238eca3332"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_CLANG</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_CLANG</b></td></tr>
 <tr class="memdesc:gab29fe3d146c95cdb4b8369238eca3332"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用Clang编译器编译 <br /></td></tr>
 <tr class="memitem:gaeb1b1b4eafd9a2fa8ac482f6dbf55e88" id="r_gaeb1b1b4eafd9a2fa8ac482f6dbf55e88"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_GNUC</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_GNUC</b></td></tr>
 <tr class="memdesc:gaeb1b1b4eafd9a2fa8ac482f6dbf55e88"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用GNU编译器编译 <br /></td></tr>
 <tr class="memitem:gafd81fe9133681e4fac29d7ed477bcd22" id="r_gafd81fe9133681e4fac29d7ed477bcd22"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_MSVC</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_MSVC</b></td></tr>
 <tr class="memdesc:gafd81fe9133681e4fac29d7ed477bcd22"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用Microsoft Visual C++编译器编译 <br /></td></tr>
 <tr class="memitem:ga72e565a901bf3a6bb1d7d8ff180a9afd" id="r_ga72e565a901bf3a6bb1d7d8ff180a9afd"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_GCC</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_GCC</b></td></tr>
 <tr class="memdesc:ga72e565a901bf3a6bb1d7d8ff180a9afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用GCC编译器编译 <br /></td></tr>
 <tr class="memitem:ga41bf385f7c1de4e23b55295b50e0313c" id="r_ga41bf385f7c1de4e23b55295b50e0313c"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_MINGW</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_MINGW</b></td></tr>
 <tr class="memdesc:ga41bf385f7c1de4e23b55295b50e0313c"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用MinGW编译器编译 <br /></td></tr>
 <tr class="memitem:gab7e373869a12ec56ab94585d3ec6ba1d" id="r_gab7e373869a12ec56ab94585d3ec6ba1d"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_LLVM_MINGW</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COMPILER_LLVM_MINGW</b></td></tr>
 <tr class="memdesc:gab7e373869a12ec56ab94585d3ec6ba1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义使用LLVM MinGW编译器编译 <br /></td></tr>
-<tr class="memitem:ga1fa44f6398257e16a6b9536d2d549d2f" id="r_ga1fa44f6398257e16a6b9536d2d549d2f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_API_EXPORT_DLL</b>&#160;&#160;&#160;__declspec(dllexport)</td></tr>
-<tr class="memdesc:ga1fa44f6398257e16a6b9536d2d549d2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">在MSVC编译器下使用DLL导出 <br /></td></tr>
-<tr class="memitem:ga634e63e29b9bb8a1a1b7febac890bac4" id="r_ga634e63e29b9bb8a1a1b7febac890bac4"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_API_IMPORT_DLL</b>&#160;&#160;&#160;__declspec(dllimport)</td></tr>
-<tr class="memdesc:ga634e63e29b9bb8a1a1b7febac890bac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">在MSVC编译器下使用DLL导入 <br /></td></tr>
-<tr class="memitem:ga2298fe2dc5a0086caf7570e4eb59a78b" id="r_ga2298fe2dc5a0086caf7570e4eb59a78b"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_API_EXPORT</b></td></tr>
-<tr class="memdesc:ga2298fe2dc5a0086caf7570e4eb59a78b"><td class="mdescLeft">&#160;</td><td class="mdescRight">在GNUC编译器下使用空定义，无需显式的导入导出辅助 <br /></td></tr>
 <tr class="memitem:ga98c5b8c75d30bb31e0ecb964d6d5a6d8" id="r_ga98c5b8c75d30bb31e0ecb964d6d5a6d8"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86_32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86_32</b></td></tr>
 <tr class="memdesc:ga98c5b8c75d30bb31e0ecb964d6d5a6d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位x86架构 <br /></td></tr>
 <tr class="memitem:gaff5936a49a34e210632a5296f5c0282a" id="r_gaff5936a49a34e210632a5296f5c0282a"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86_64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86_64</b></td></tr>
 <tr class="memdesc:gaff5936a49a34e210632a5296f5c0282a"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位x86_64架构 <br /></td></tr>
 <tr class="memitem:ga8abc52df4bdcf3eec3eed36c346375c3" id="r_ga8abc52df4bdcf3eec3eed36c346375c3"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_X86</b></td></tr>
 <tr class="memdesc:ga8abc52df4bdcf3eec3eed36c346375c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">x86架构 <br /></td></tr>
 <tr class="memitem:ga740c964d99e5841376078d15c797e4d8" id="r_ga740c964d99e5841376078d15c797e4d8"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_AARCH64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_AARCH64</b></td></tr>
 <tr class="memdesc:ga740c964d99e5841376078d15c797e4d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位AArch64架构 <br /></td></tr>
 <tr class="memitem:ga7fb22d228f7447af72e0bc9522c58b21" id="r_ga7fb22d228f7447af72e0bc9522c58b21"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_ARM</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_ARM</b></td></tr>
 <tr class="memdesc:ga7fb22d228f7447af72e0bc9522c58b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM架构 <br /></td></tr>
 <tr class="memitem:ga8fcf45f667147e73a52d8fc95efa9580" id="r_ga8fcf45f667147e73a52d8fc95efa9580"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV</b></td></tr>
 <tr class="memdesc:ga8fcf45f667147e73a52d8fc95efa9580"><td class="mdescLeft">&#160;</td><td class="mdescRight">RISC-V架构 <br /></td></tr>
 <tr class="memitem:gad5235f264177cc54807ec24aaab541bf" id="r_gad5235f264177cc54807ec24aaab541bf"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV32</b></td></tr>
 <tr class="memdesc:gad5235f264177cc54807ec24aaab541bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位RISC-V <br /></td></tr>
 <tr class="memitem:gac26c41e22b90470f3f951cd37cbef335" id="r_gac26c41e22b90470f3f951cd37cbef335"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_RISCV64</b></td></tr>
 <tr class="memdesc:gac26c41e22b90470f3f951cd37cbef335"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位RISC-V <br /></td></tr>
 <tr class="memitem:ga74f071c781a344188cb89f788c2a8587" id="r_ga74f071c781a344188cb89f788c2a8587"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH</b></td></tr>
 <tr class="memdesc:ga74f071c781a344188cb89f788c2a8587"><td class="mdescLeft">&#160;</td><td class="mdescRight">LoongArch架构 <br /></td></tr>
 <tr class="memitem:ga1b32280b6d1d19799983eb87a06cfc69" id="r_ga1b32280b6d1d19799983eb87a06cfc69"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH32</b></td></tr>
 <tr class="memdesc:ga1b32280b6d1d19799983eb87a06cfc69"><td class="mdescLeft">&#160;</td><td class="mdescRight">32位LoongArch <br /></td></tr>
 <tr class="memitem:gacd874c39503ab85a42f73d3ee2016fec" id="r_gacd874c39503ab85a42f73d3ee2016fec"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_LOONGARCH64</b></td></tr>
 <tr class="memdesc:gacd874c39503ab85a42f73d3ee2016fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">64位LoongArch <br /></td></tr>
 <tr class="memitem:ga9a3fcc3223f4c779a66b1dd8bb961238" id="r_ga9a3fcc3223f4c779a66b1dd8bb961238"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SSE2</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga9a3fcc3223f4c779a66b1dd8bb961238"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSE2指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SSE2</b></td></tr>
+<tr class="memdesc:ga9a3fcc3223f4c779a66b1dd8bb961238"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSE2 指令集可用 <br /></td></tr>
 <tr class="memitem:ga2d1700bcc8f83cf4afd65a8c22bd83f7" id="r_ga2d1700bcc8f83cf4afd65a8c22bd83f7"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga2d1700bcc8f83cf4afd65a8c22bd83f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX</b></td></tr>
+<tr class="memdesc:ga2d1700bcc8f83cf4afd65a8c22bd83f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX 指令集可用 <br /></td></tr>
 <tr class="memitem:ga2b313af10581f30921ca358e1906d813" id="r_ga2b313af10581f30921ca358e1906d813"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX2</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga2b313af10581f30921ca358e1906d813"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX2指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX2</b></td></tr>
+<tr class="memdesc:ga2b313af10581f30921ca358e1906d813"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX2 指令集可用 <br /></td></tr>
 <tr class="memitem:ga83edd7c45a38004a44e1614603a96e69" id="r_ga83edd7c45a38004a44e1614603a96e69"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX512F</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga83edd7c45a38004a44e1614603a96e69"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512F指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AVX512F</b></td></tr>
+<tr class="memdesc:ga83edd7c45a38004a44e1614603a96e69"><td class="mdescLeft">&#160;</td><td class="mdescRight">AVX-512F 指令集可用 <br /></td></tr>
 <tr class="memitem:gad46b911094579c5158b4172fba39bfd5" id="r_gad46b911094579c5158b4172fba39bfd5"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SSSE3</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:gad46b911094579c5158b4172fba39bfd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSSE3指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SSSE3</b></td></tr>
+<tr class="memdesc:gad46b911094579c5158b4172fba39bfd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSSE3 指令集可用 <br /></td></tr>
+<tr class="memitem:ga8ffe0f79cc9145c39e5ccc4bb2c4d450" id="r_ga8ffe0f79cc9145c39e5ccc4bb2c4d450"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SSE4_1</b></td></tr>
+<tr class="memdesc:ga8ffe0f79cc9145c39e5ccc4bb2c4d450"><td class="mdescLeft">&#160;</td><td class="mdescRight">SSE4.1 指令集可用 <br /></td></tr>
+<tr class="memitem:gaae3c4f42b1b75032cb9a8cc25d94008e" id="r_gaae3c4f42b1b75032cb9a8cc25d94008e"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SVE</b></td></tr>
+<tr class="memdesc:gaae3c4f42b1b75032cb9a8cc25d94008e"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM SVE 指令集可用 <br /></td></tr>
+<tr class="memitem:gaef21802c86d61f6602725195c85b506f" id="r_gaef21802c86d61f6602725195c85b506f"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_SVE2</b></td></tr>
+<tr class="memdesc:gaef21802c86d61f6602725195c85b506f"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM SVE2 指令集可用 <br /></td></tr>
+<tr class="memitem:ga24a778e20228479e1e3054f35b98d8e7" id="r_ga24a778e20228479e1e3054f35b98d8e7"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_RVV</b></td></tr>
+<tr class="memdesc:ga24a778e20228479e1e3054f35b98d8e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">RISC-V RVV 指令集可用 <br /></td></tr>
+<tr class="memitem:gaa8833fc9782107a855c200318a7b9138" id="r_gaa8833fc9782107a855c200318a7b9138"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_LSX</b></td></tr>
+<tr class="memdesc:gaa8833fc9782107a855c200318a7b9138"><td class="mdescLeft">&#160;</td><td class="mdescRight">LoongArch LSX 指令集可用 <br /></td></tr>
+<tr class="memitem:ga877a146f904331c4e96f71c40a82d0e6" id="r_ga877a146f904331c4e96f71c40a82d0e6"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_LASX</b></td></tr>
+<tr class="memdesc:ga877a146f904331c4e96f71c40a82d0e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">LoongArch LASX 指令集可用 <br /></td></tr>
 <tr class="memitem:gaddbbe48067769a249a7e44c7b68f9c22" id="r_gaddbbe48067769a249a7e44c7b68f9c22"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SUPPORT_SIMD</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SUPPORT_SIMD</b></td></tr>
 <tr class="memdesc:gaddbbe48067769a249a7e44c7b68f9c22"><td class="mdescLeft">&#160;</td><td class="mdescRight">SIMD 指令集可用 <br /></td></tr>
 <tr class="memitem:ga15f0e1ef20bd74745b30c21b7eb691db" id="r_ga15f0e1ef20bd74745b30c21b7eb691db"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AES_NI</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga15f0e1ef20bd74745b30c21b7eb691db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intel AES-NI指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AES_NI</b></td></tr>
+<tr class="memdesc:ga15f0e1ef20bd74745b30c21b7eb691db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intel AES-NI 指令集可用 <br /></td></tr>
+<tr class="memitem:ga329e771e6fb4d59ba86a15632c621da9" id="r_ga329e771e6fb4d59ba86a15632c621da9"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_PCLMUL</b></td></tr>
+<tr class="memdesc:ga329e771e6fb4d59ba86a15632c621da9"><td class="mdescLeft">&#160;</td><td class="mdescRight">PCLMULQDQ 指令集可用 <br /></td></tr>
+<tr class="memitem:ga73b0f753a4b8dc9c4fdb2d46b95faabd" id="r_ga73b0f753a4b8dc9c4fdb2d46b95faabd"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_VAES</b></td></tr>
+<tr class="memdesc:ga73b0f753a4b8dc9c4fdb2d46b95faabd"><td class="mdescLeft">&#160;</td><td class="mdescRight">VAES 与 VPCLMULQDQ 指令集可用 <br /></td></tr>
 <tr class="memitem:ga4b6e9aa36d0ca8ab6d6e9034254ad6ef" id="r_ga4b6e9aa36d0ca8ab6d6e9034254ad6ef"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AES_ARM</b>&#160;&#160;&#160;1</td></tr>
-<tr class="memdesc:ga4b6e9aa36d0ca8ab6d6e9034254ad6ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM AES指令集可用 <br /></td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AES_ARM</b></td></tr>
+<tr class="memdesc:ga4b6e9aa36d0ca8ab6d6e9034254ad6ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">ARM AES 指令集可用 <br /></td></tr>
+<tr class="memitem:gae29fef1ca2016c8cdf1c507f43bbd61e" id="r_gae29fef1ca2016c8cdf1c507f43bbd61e"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_SIMD_AES</b></td></tr>
+<tr class="memdesc:gae29fef1ca2016c8cdf1c507f43bbd61e"><td class="mdescLeft">&#160;</td><td class="mdescRight">硬件 AES 指令集可用 <br /></td></tr>
 <tr class="memitem:ga7a0fbfaaa4c1e40fadf6f52c03c20a8f" id="r_ga7a0fbfaaa4c1e40fadf6f52c03c20a8f"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_BITS_64</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_BITS_64</b></td></tr>
 <tr class="memdesc:ga7a0fbfaaa4c1e40fadf6f52c03c20a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在64位系统编译 <br /></td></tr>
 <tr class="memitem:gaf9a7f6deec7509e87e250fe6a05c5eae" id="r_gaf9a7f6deec7509e87e250fe6a05c5eae"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_BITS_32</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ARCH_BITS_32</b></td></tr>
 <tr class="memdesc:gaf9a7f6deec7509e87e250fe6a05c5eae"><td class="mdescLeft">&#160;</td><td class="mdescRight">定义在32位系统编译 <br /></td></tr>
 <tr class="memitem:ga15a44225a036fa856299c55ee8951862" id="r_ga15a44225a036fa856299c55ee8951862"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_20</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_20</b></td></tr>
 <tr class="memdesc:ga15a44225a036fa856299c55ee8951862"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用C++20或更高标准编译 <br /></td></tr>
 <tr class="memitem:gacfb11e8f0b3c4bdd52b4f6b3fcca5caf" id="r_gacfb11e8f0b3c4bdd52b4f6b3fcca5caf"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_17</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_17</b></td></tr>
 <tr class="memdesc:gacfb11e8f0b3c4bdd52b4f6b3fcca5caf"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用C++17或更高标准编译 <br /></td></tr>
 <tr class="memitem:gaddbf00d28e1b3dcb0a4e3937565280fe" id="r_gaddbf00d28e1b3dcb0a4e3937565280fe"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_14</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_14</b></td></tr>
 <tr class="memdesc:gaddbf00d28e1b3dcb0a4e3937565280fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用C++14或更高标准编译 <br /></td></tr>
 <tr class="memitem:ga255d3eff2058ff3b9f998ab7546e1cb3" id="r_ga255d3eff2058ff3b9f998ab7546e1cb3"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_11</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_11</b></td></tr>
 <tr class="memdesc:ga255d3eff2058ff3b9f998ab7546e1cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用C++11或更高标准编译 <br /></td></tr>
 <tr class="memitem:gae2287f3ed3e2c7e723dbdc9d79b097c0" id="r_gae2287f3ed3e2c7e723dbdc9d79b097c0"><td class="memItemLeft">
-#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_98</b>&#160;&#160;&#160;1</td></tr>
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_STANDARD_98</b></td></tr>
 <tr class="memdesc:gae2287f3ed3e2c7e723dbdc9d79b097c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用C++98或更高标准编译 <br /></td></tr>
+<tr class="memitem:ga1fa44f6398257e16a6b9536d2d549d2f" id="r_ga1fa44f6398257e16a6b9536d2d549d2f"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_API_EXPORT_DLL</b></td></tr>
+<tr class="memdesc:ga1fa44f6398257e16a6b9536d2d549d2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">在MSVC编译器下使用DLL导出 <br /></td></tr>
+<tr class="memitem:ga634e63e29b9bb8a1a1b7febac890bac4" id="r_ga634e63e29b9bb8a1a1b7febac890bac4"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_API_IMPORT_DLL</b></td></tr>
+<tr class="memdesc:ga634e63e29b9bb8a1a1b7febac890bac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">在MSVC编译器下使用DLL导入 <br /></td></tr>
+<tr class="memitem:ga98a1e5733188ddc7ffccd1c9043d4623" id="r_ga98a1e5733188ddc7ffccd1c9043d4623"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___performance_hints.html#ga98a1e5733188ddc7ffccd1c9043d4623">NEFORCE_OPTIMIZE</a>(LEVEL)</td></tr>
+<tr class="memdesc:ga98a1e5733188ddc7ffccd1c9043d4623"><td class="mdescLeft">&#160;</td><td class="mdescRight">为单个函数指定优化级别  <br /></td></tr>
+<tr class="memitem:ga8953fe2f1c8b807695ff2056c3e63a1d" id="r_ga8953fe2f1c8b807695ff2056c3e63a1d"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_HOT</b></td></tr>
+<tr class="memdesc:ga8953fe2f1c8b807695ff2056c3e63a1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定函数被编译器优化代码布局以提高缓存局部性 <br /></td></tr>
+<tr class="memitem:ga784399590400d45b343d128e0f883065" id="r_ga784399590400d45b343d128e0f883065"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_COLD</b></td></tr>
+<tr class="memdesc:ga784399590400d45b343d128e0f883065"><td class="mdescLeft">&#160;</td><td class="mdescRight">指定函数被编译器移出热点路径 <br /></td></tr>
+<tr class="memitem:ga8f167147a676fc393f00fc1e78815204" id="r_ga8f167147a676fc393f00fc1e78815204"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NOINLINE</b></td></tr>
+<tr class="memdesc:ga8f167147a676fc393f00fc1e78815204"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁止编译器内联函数 <br /></td></tr>
+<tr class="memitem:gacd8619e8a2b44ea87abbb665769d1fdd" id="r_gacd8619e8a2b44ea87abbb665769d1fdd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___performance_hints.html#gacd8619e8a2b44ea87abbb665769d1fdd">NEFORCE_TARGET</a>(ARCH)</td></tr>
+<tr class="memdesc:gacd8619e8a2b44ea87abbb665769d1fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">为函数指定目标指令集  <br /></td></tr>
+<tr class="memitem:ga0b79b4847161035e5c7f145390bf3778" id="r_ga0b79b4847161035e5c7f145390bf3778"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="group___performance_hints.html#ga0b79b4847161035e5c7f145390bf3778">NEFORCE_TARGET_CLONES</a>(ARCH_LIST)</td></tr>
+<tr class="memdesc:ga0b79b4847161035e5c7f145390bf3778"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建函数的多个版本，运行时自动选择最优版本  <br /></td></tr>
+<tr class="memitem:gaadb356601f82fbef50459825de7f5ebf" id="r_gaadb356601f82fbef50459825de7f5ebf"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALWAYS_INLINE</b></td></tr>
+<tr class="memdesc:gaadb356601f82fbef50459825de7f5ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制编译器内联函数 <br /></td></tr>
+<tr class="memitem:ga844fe12cff03022a86002ef10fdc86b2" id="r_ga844fe12cff03022a86002ef10fdc86b2"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALWAYS_INLINE_INLINE</b></td></tr>
+<tr class="memdesc:ga844fe12cff03022a86002ef10fdc86b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">强制内联并显式添加 inline 关键字 <br /></td></tr>
+<tr class="memitem:ga9668bef90c4514b9443277585be05c5f" id="r_ga9668bef90c4514b9443277585be05c5f"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_UNLIKELY</b></td></tr>
+<tr class="memdesc:ga9668bef90c4514b9443277585be05c5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">提示编译器该分支不太可能执行 <br /></td></tr>
+<tr class="memitem:gacea62899334ed0bb2a8c0708f8f1a864" id="r_gacea62899334ed0bb2a8c0708f8f1a864"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_LIKELY</b></td></tr>
+<tr class="memdesc:gacea62899334ed0bb2a8c0708f8f1a864"><td class="mdescLeft">&#160;</td><td class="mdescRight">提示编译器该分支很可能执行 <br /></td></tr>
+<tr class="memitem:gab99eaaeea0b03af7fb2b2eac5333eb61" id="r_gab99eaaeea0b03af7fb2b2eac5333eb61"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NORETURN</b></td></tr>
+<tr class="memdesc:gab99eaaeea0b03af7fb2b2eac5333eb61"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数不会返回 <br /></td></tr>
+<tr class="memitem:ga57f5b8bc73dede46895fd107b82475d3" id="r_ga57f5b8bc73dede46895fd107b82475d3"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_PURE_FUNCTION</b></td></tr>
+<tr class="memdesc:ga57f5b8bc73dede46895fd107b82475d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数为纯函数（仅依赖参数） <br /></td></tr>
+<tr class="memitem:gaf5b311b7bc679b66403be1fd559da1bf" id="r_gaf5b311b7bc679b66403be1fd559da1bf"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_CONST_FUNCTION</b></td></tr>
+<tr class="memdesc:gaf5b311b7bc679b66403be1fd559da1bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记函数为常量函数（只读全局状态） <br /></td></tr>
+<tr class="memitem:ga421916f0e07831dd337fc2ab33516542" id="r_ga421916f0e07831dd337fc2ab33516542"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NOVTABLE</b></td></tr>
+<tr class="memdesc:ga421916f0e07831dd337fc2ab33516542"><td class="mdescLeft">&#160;</td><td class="mdescRight">抑制虚表生成 <br /></td></tr>
+<tr class="memitem:ga9c1059cb2b7ade9d604e6b0ddbba8045" id="r_ga9c1059cb2b7ade9d604e6b0ddbba8045"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALLOCATOR</b></td></tr>
+<tr class="memdesc:ga9c1059cb2b7ade9d604e6b0ddbba8045"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSVC 内存分配函数提示 <br /></td></tr>
+<tr class="memitem:gafe89b45aca325d7f661b5f692f34b1b8" id="r_gafe89b45aca325d7f661b5f692f34b1b8"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_ALLOC_OPTIMIZE</b></td></tr>
+<tr class="memdesc:gafe89b45aca325d7f661b5f692f34b1b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记分配器函数，提示编译器进行优化 <br /></td></tr>
+<tr class="memitem:ga17d0cfc7c81d5a4e0c4af9368890425e" id="r_ga17d0cfc7c81d5a4e0c4af9368890425e"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_RESTRICT</b></td></tr>
+<tr class="memdesc:ga17d0cfc7c81d5a4e0c4af9368890425e"><td class="mdescLeft">&#160;</td><td class="mdescRight">指示指针不与其他指针别名，以助编译器优化 <br /></td></tr>
+<tr class="memitem:gae518e362794137e1227c198000c0059e" id="r_gae518e362794137e1227c198000c0059e"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_TSAN</b></td></tr>
+<tr class="memdesc:gae518e362794137e1227c198000c0059e"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用线程检查 ThreadSanitizer <br /></td></tr>
+<tr class="memitem:ga002ef5b11ce3fa8625074d80faa22b97" id="r_ga002ef5b11ce3fa8625074d80faa22b97"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_ASAN</b></td></tr>
+<tr class="memdesc:ga002ef5b11ce3fa8625074d80faa22b97"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用地址检查 AddressSanitizer <br /></td></tr>
+<tr class="memitem:ga1e7ef02368bfb4c58fb067a5bf8847d4" id="r_ga1e7ef02368bfb4c58fb067a5bf8847d4"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_MSAN</b></td></tr>
+<tr class="memdesc:ga1e7ef02368bfb4c58fb067a5bf8847d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用内存检查 MemorySanitizer <br /></td></tr>
+<tr class="memitem:gab084cf770de5ee358841ef5832cb49b9" id="r_gab084cf770de5ee358841ef5832cb49b9"><td class="memItemLeft">
+#define&#160;</td><td class="memItemRight"><b>NEFORCE_NO_UBSAN</b></td></tr>
+<tr class="memdesc:gab084cf770de5ee358841ef5832cb49b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">禁用未定义行为检查 UndefinedBehaviorSanitizer <br /></td></tr>
 <tr class="memitem:ga2314054dee0a52ef5f84026393dbcae9" id="r_ga2314054dee0a52ef5f84026393dbcae9"><td class="memItemLeft">
 #define&#160;</td><td class="memItemRight"><b>NEFORCE_MACRO_RANGE_UNICODE_CHARS</b>(MAC)</td></tr>
 <tr class="memdesc:ga2314054dee0a52ef5f84026393dbcae9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unicode字符类型列表宏 <br /></td></tr>
@@ -289,7 +409,7 @@ c++config.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>config</b></li><li class="navelem"><a href="c_09_09config_8hpp.html">c++config.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

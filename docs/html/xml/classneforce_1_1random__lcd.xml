@@ -1,9 +1,25 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1random__lcd" kind="class" language="C++" prot="public">
     <compoundname>neforce::random_lcd</compoundname>
-    <includes refid="random_8hpp" local="no">random.hpp</includes>
+    <basecompoundref refid="classneforce_1_1random__engine" prot="public" virt="non-virtual">neforce::random_engine&lt; random_lcd &gt;</basecompoundref>
+    <includes refid="lcg_8hpp" local="no">lcg.hpp</includes>
     <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1random__lcd_1a031ba16b8c7710af86dae71f80e4cba1" prot="public" static="no">
+        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+        <definition>using neforce::random_lcd::result_type = uint32_t</definition>
+        <argsstring></argsstring>
+        <name>result_type</name>
+        <qualifiedname>neforce::random_lcd::result_type</qualifiedname>
+        <briefdescription>
+<para>结果类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="28" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1random__lcd_1a5e8ccaf2019f4244f1241f3cc7614c2b" prot="public" static="no">
         <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
         <definition>using neforce::random_lcd::seed_type = uint32_t</definition>
@@ -17,7 +33,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="90" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="90" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="29" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1random__lcd_1acc2e5606f437757bcc9ee29c3d7b3639" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename</type>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class random_engine</definition>
+        <argsstring></argsstring>
+        <name>random_engine</name>
+        <qualifiedname>neforce::random_lcd::random_engine</qualifiedname>
+        <param>
+          <type>random_engine</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="33" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -27,7 +67,6 @@
         <argsstring></argsstring>
         <name>a</name>
         <qualifiedname>neforce::random_lcd::a</qualifiedname>
-        <initializer>= 1103515245</initializer>
         <briefdescription>
 <para>乘数 </para>
         </briefdescription>
@@ -35,7 +74,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="93" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="93" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="35" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1random__lcd_1a4ad03696e0739a2715e44bd0828e9bec" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="classneforce_1_1random__lcd_1a5e8ccaf2019f4244f1241f3cc7614c2b" kindref="member">seed_type</ref></type>
@@ -43,7 +82,6 @@
         <argsstring></argsstring>
         <name>c</name>
         <qualifiedname>neforce::random_lcd::c</qualifiedname>
-        <initializer>= 12345</initializer>
         <briefdescription>
 <para>增量 </para>
         </briefdescription>
@@ -51,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="94" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="94" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="36" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1random__lcd_1a3ee1175aa37bd4998d5f0689b216c993" prot="private" static="yes" constexpr="yes" mutable="no">
         <type><ref refid="classneforce_1_1random__lcd_1a5e8ccaf2019f4244f1241f3cc7614c2b" kindref="member">seed_type</ref></type>
@@ -59,7 +97,6 @@
         <argsstring></argsstring>
         <name>m</name>
         <qualifiedname>neforce::random_lcd::m</qualifiedname>
-        <initializer>= 1U &lt;&lt; 31</initializer>
         <briefdescription>
 <para>模数 </para>
         </briefdescription>
@@ -67,7 +104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="95" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="95" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="37" column="32" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -84,71 +121,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="97" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="97" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="39" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1random__lcd_1a650aa73d43aa8561a00d945d3812c91b" prot="private" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>static constexpr size_t neforce::random_lcd::word_bits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>word_bits</name>
+        <qualifiedname>neforce::random_lcd::word_bits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="41" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="41" bodyend="41"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1ab7bb68690b46b7320486f4fa569ee74d" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
-        <definition>uint32_t neforce::random_lcd::generate_32bit</definition>
+      <memberdef kind="function" id="classneforce_1_1random__lcd_1a846f23ac3bd7ee3458e625b387c114af" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1random__lcd_1a031ba16b8c7710af86dae71f80e4cba1" kindref="member">result_type</ref></type>
+        <definition>result_type neforce::random_lcd::generate_word</definition>
         <argsstring>() noexcept</argsstring>
-        <name>generate_32bit</name>
-        <qualifiedname>neforce::random_lcd::generate_32bit</qualifiedname>
+        <name>generate_word</name>
+        <qualifiedname>neforce::random_lcd::generate_word</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="99" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="99" bodyend="103"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a2542168374d89047eebb024c8e1ffbe5" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-        <definition>uint64_t neforce::random_lcd::generate_64bit</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>generate_64bit</name>
-        <qualifiedname>neforce::random_lcd::generate_64bit</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="105" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="105" bodyend="109"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a3ee8bc156515755807ec52abba9058f4" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>decltype(auto)</type>
-        <definition>decltype(auto) neforce::random_lcd::generate</definition>
-        <argsstring>(true_type) noexcept</argsstring>
-        <name>generate</name>
-        <qualifiedname>neforce::random_lcd::generate</qualifiedname>
-        <param>
-          <type><ref refid="group___type_traits_utilities_1gae47fc6ae1d8cb18a3fcaadec249cb299" kindref="member">true_type</ref></type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="111" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="111" bodyend="111"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a7a7f3562e373ca45e21dd0f0c48ea6a5" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type>decltype(auto)</type>
-        <definition>decltype(auto) neforce::random_lcd::generate</definition>
-        <argsstring>(false_type) noexcept</argsstring>
-        <name>generate</name>
-        <qualifiedname>neforce::random_lcd::generate</qualifiedname>
-        <param>
-          <type><ref refid="group___type_traits_utilities_1gabe23a8513afb2a33b34d814dea498c1f" kindref="member">false_type</ref></type>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="112" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="112" bodyend="112"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="43" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="43" bodyend="47"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -165,8 +170,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="119" column="5"/>
-        <referencedby refid="classneforce_1_1random__lcd_1aa487ea928117b36eefbad54af888b316" compoundref="random_8hpp" startline="125" endline="126">random_lcd</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="54" column="5"/>
+        <referencedby refid="classneforce_1_1random__lcd_1aa487ea928117b36eefbad54af888b316" compoundref="lcg_8hpp" startline="60" endline="61">random_lcd</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1random__lcd_1aa487ea928117b36eefbad54af888b316" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -195,372 +200,62 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="125" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="125" bodyend="126"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="60" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="60" bodyend="61"/>
         <references refid="classneforce_1_1random__lcd_1ab0a0ed295853dc275e02018b4b1cb8ae">random_lcd</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a2d1c4295fc24a61f629ea4baedf65685" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_int</definition>
-        <argsstring>(T max) noexcept</argsstring>
-        <name>next_int</name>
-        <qualifiedname>neforce::random_lcd::next_int</qualifiedname>
-        <param>
-          <type>T</type>
-          <declname>max</declname>
-        </param>
-        <briefdescription>
-<para>生成 [0, max) 范围内的随机整数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>整形类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>max</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>上限（不包含） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[0, max) 范围内的随机整数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="135" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="135" bodyend="143"/>
-        <references refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" compoundref="type__traits_8hpp" startline="889">neforce::is_integral_v</references>
-        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
-        <referencedby refid="classneforce_1_1random__lcd_1afa7951477db3bdde32b12c89d804fdbf" compoundref="random_8hpp" startline="153" endline="158">next_int</referencedby>
-        <referencedby refid="group___shuffle_algorithms_1ga1923fb855d707c657d666fc6ea2c1228" compoundref="shuffle_8hpp" startline="41" endline="53">neforce::shuffle</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1afa7951477db3bdde32b12c89d804fdbf" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_int</definition>
-        <argsstring>(T min, T max) noexcept</argsstring>
-        <name>next_int</name>
-        <qualifiedname>neforce::random_lcd::next_int</qualifiedname>
-        <param>
-          <type>T</type>
-          <declname>min</declname>
-        </param>
-        <param>
-          <type>T</type>
-          <declname>max</declname>
-        </param>
-        <briefdescription>
-<para>生成 [min, max) 范围内的随机整数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>整形类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>min</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>下限（包含） </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>max</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>上限（不包含） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[min, max) 范围内的随机整数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="153" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="153" bodyend="158"/>
-        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
-        <references refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" compoundref="algorithm_2compare_8hpp" startline="163" endline="165">neforce::min</references>
-        <references refid="classneforce_1_1random__lcd_1a2d1c4295fc24a61f629ea4baedf65685" compoundref="random_8hpp" startline="135" endline="143">next_int</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1ac5ddb3caa68b2b6a8cfaf0bc93825ab6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_int</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>next_int</name>
-        <qualifiedname>neforce::random_lcd::next_int</qualifiedname>
-        <briefdescription>
-<para>生成完整范围的随机整数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>整形类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>完整范围的随机整数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="166" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="166" bodyend="169"/>
-        <references refid="group___base_type_properties_1gae89b1cceebf060e6fc2c22b76bc69869" compoundref="type__traits_8hpp" startline="889">neforce::is_integral_v</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1aedfadbd8569b5f03f5e23cc168aceab5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-        <definition>uint64_t neforce::random_lcd::next_uint64</definition>
-        <argsstring>(uint64_t max) noexcept</argsstring>
-        <name>next_uint64</name>
-        <qualifiedname>neforce::random_lcd::next_uint64</qualifiedname>
-        <param>
-          <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-          <declname>max</declname>
-        </param>
-        <briefdescription>
-<para>生成 [0, max) 范围内的随机 64 位整数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>max</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>上限（不包含） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[0, max) 范围内的随机 64 位整数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="176" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="176" bodyend="181"/>
-        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a4e64fca7cbceed6cb77f45578a85db34" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="group___core_types_1ga5405672bf9962081e6fcd1448d4bce4a" kindref="member">uint64_t</ref></type>
-        <definition>uint64_t neforce::random_lcd::next_uint64</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>next_uint64</name>
-        <qualifiedname>neforce::random_lcd::next_uint64</qualifiedname>
-        <briefdescription>
-<para>生成完整范围的随机 64 位整数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><simplesect kind="return"><para>完整范围的随机 64 位整数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="187" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="187" bodyend="187"/>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a38a9f7f75782bd569e59a021e64cb48d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_float</definition>
-        <argsstring>() noexcept</argsstring>
-        <name>next_float</name>
-        <qualifiedname>neforce::random_lcd::next_float</qualifiedname>
-        <briefdescription>
-<para>生成 [0, 1) 范围内的随机浮点数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>浮点类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[0, 1) 范围内的随机浮点数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="195" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="195" bodyend="200"/>
-        <references refid="group___base_type_properties_1ga8b5cedfb6bc5a8e7a388a8cbdab82573" compoundref="type__traits_8hpp" startline="907">neforce::is_floating_point_v</references>
-        <references refid="classneforce_1_1numeric__traits_1a3a4cc2bdbf7e98a487d29367781db135" compoundref="numeric__traits_8hpp" startline="153" endline="153">neforce::numeric_traits&lt; T, Dummy &gt;::max</references>
-        <referencedby refid="classneforce_1_1random__lcd_1a38ca74b583997c13be12b9a4f0c76415" compoundref="random_8hpp" startline="224" endline="226">next_float</referencedby>
-        <referencedby refid="classneforce_1_1random__lcd_1a88663e6e4967f81e0a758fcf5e97e99b" compoundref="random_8hpp" startline="210" endline="215">next_float</referencedby>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a88663e6e4967f81e0a758fcf5e97e99b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_float</definition>
-        <argsstring>(T min, T max) noexcept</argsstring>
-        <name>next_float</name>
-        <qualifiedname>neforce::random_lcd::next_float</qualifiedname>
-        <param>
-          <type>T</type>
-          <declname>min</declname>
-        </param>
-        <param>
-          <type>T</type>
-          <declname>max</declname>
-        </param>
-        <briefdescription>
-<para>生成 [min, max) 范围内的随机浮点数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>浮点类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>min</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>下限（包含） </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>max</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>上限（不包含） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[min, max) 范围内的随机浮点数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="210" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="210" bodyend="215"/>
-        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
-        <references refid="group___compare_algorithms_1ga7bddcf59f3f004edc5551486bdbf5595" compoundref="algorithm_2compare_8hpp" startline="163" endline="165">neforce::min</references>
-        <references refid="classneforce_1_1random__lcd_1a38a9f7f75782bd569e59a021e64cb48d" compoundref="random_8hpp" startline="195" endline="200">next_float</references>
-      </memberdef>
-      <memberdef kind="function" id="classneforce_1_1random__lcd_1a38ca74b583997c13be12b9a4f0c76415" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T neforce::random_lcd::next_float</definition>
-        <argsstring>(T max) noexcept</argsstring>
-        <name>next_float</name>
-        <qualifiedname>neforce::random_lcd::next_float</qualifiedname>
-        <param>
-          <type>T</type>
-          <declname>max</declname>
-        </param>
-        <briefdescription>
-<para>生成 [0, max) 范围内的随机浮点数 </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="templateparam"><parameteritem>
-<parameternamelist>
-<parametername>T</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>浮点类型 </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>max</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>上限（不包含） </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>[0, max) 范围内的随机浮点数 </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="224" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="224" bodyend="226"/>
-        <references refid="group___compare_algorithms_1gacc7ec6cd2134fb437b992f481b7e5057" compoundref="algorithm_2compare_8hpp" startline="133" endline="135">neforce::max</references>
-        <references refid="classneforce_1_1random__lcd_1a38a9f7f75782bd569e59a021e64cb48d" compoundref="random_8hpp" startline="195" endline="200">next_float</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>线性同余随机数生成器 </para>
     </briefdescription>
     <detaileddescription>
-<para>使用线性同余算法 LCD 生成伪随机数，速度快但随机性一般。 </para>
+<para>使用线性同余算法 LCD 生成伪随机数，状态模数为 2^31，周期为 2^31， 单次输出 31 位均匀随机数，速度快但随机性一般。</para>
+<para><simplesect kind="warning"><para>该生成器不具备密码学安全性 </para>
+</simplesect>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" line="88" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random.hpp" bodystart="88" bodyend="227"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_lcd &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_lcd</label>
+        <link refid="classneforce_1_1random__lcd"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::random_engine&lt; random_lcd &gt;</label>
+        <link refid="classneforce_1_1random__engine"/>
+      </node>
+      <node id="1">
+        <label>neforce::random_lcd</label>
+        <link refid="classneforce_1_1random__lcd"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/numeric/random/lcg.hpp" bodystart="26" bodyend="62"/>
     <listofallmembers>
       <member refid="classneforce_1_1random__lcd_1a45857aac2e4a604dc3af9ca33f2ec67f" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>a</name></member>
       <member refid="classneforce_1_1random__lcd_1a4ad03696e0739a2715e44bd0828e9bec" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>c</name></member>
-      <member refid="classneforce_1_1random__lcd_1a3ee8bc156515755807ec52abba9058f4" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>generate</name></member>
-      <member refid="classneforce_1_1random__lcd_1a7a7f3562e373ca45e21dd0f0c48ea6a5" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>generate</name></member>
-      <member refid="classneforce_1_1random__lcd_1ab7bb68690b46b7320486f4fa569ee74d" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>generate_32bit</name></member>
-      <member refid="classneforce_1_1random__lcd_1a2542168374d89047eebb024c8e1ffbe5" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>generate_64bit</name></member>
+      <member refid="classneforce_1_1random__engine_1acda16235d5e0feb9be9d092329cc9dcc" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>discard</name></member>
+      <member refid="classneforce_1_1random__lcd_1a846f23ac3bd7ee3458e625b387c114af" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>generate_word</name></member>
       <member refid="classneforce_1_1random__lcd_1a3ee1175aa37bd4998d5f0689b216c993" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>m</name></member>
-      <member refid="classneforce_1_1random__lcd_1a38a9f7f75782bd569e59a021e64cb48d" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_float</name></member>
-      <member refid="classneforce_1_1random__lcd_1a88663e6e4967f81e0a758fcf5e97e99b" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_float</name></member>
-      <member refid="classneforce_1_1random__lcd_1a38ca74b583997c13be12b9a4f0c76415" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_float</name></member>
-      <member refid="classneforce_1_1random__lcd_1a2d1c4295fc24a61f629ea4baedf65685" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_int</name></member>
-      <member refid="classneforce_1_1random__lcd_1afa7951477db3bdde32b12c89d804fdbf" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_int</name></member>
-      <member refid="classneforce_1_1random__lcd_1ac5ddb3caa68b2b6a8cfaf0bc93825ab6" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_int</name></member>
-      <member refid="classneforce_1_1random__lcd_1aedfadbd8569b5f03f5e23cc168aceab5" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_uint64</name></member>
-      <member refid="classneforce_1_1random__lcd_1a4e64fca7cbceed6cb77f45578a85db34" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1a9f466a830a07fdcef93da8a795a765fa" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>max</name></member>
+      <member refid="classneforce_1_1random__engine_1aa56b5be446f85ddc5767168d6d2e7e7a" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>min</name></member>
+      <member refid="classneforce_1_1random__engine_1a4862ef33e2e41fa6953b97bd487b9377" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_float</name></member>
+      <member refid="classneforce_1_1random__engine_1ac579c504b1e609d3533bc955b1f85d9f" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_int</name></member>
+      <member refid="classneforce_1_1random__engine_1afae9bd4c55f0bd0eadb358c740216d49" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>next_uint64</name></member>
+      <member refid="classneforce_1_1random__engine_1ad0970a0490a33eb958e5169476a19a32" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>operator()</name></member>
       <member refid="classneforce_1_1random__lcd_1ab0a0ed295853dc275e02018b4b1cb8ae" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>random_lcd</name></member>
       <member refid="classneforce_1_1random__lcd_1aa487ea928117b36eefbad54af888b316" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>random_lcd</name></member>
+      <member refid="classneforce_1_1random__lcd_1a031ba16b8c7710af86dae71f80e4cba1" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>result_type</name></member>
       <member refid="classneforce_1_1random__lcd_1a5fe86ea4dd82b60a9e21d6393e55dd0b" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>seed_</name></member>
       <member refid="classneforce_1_1random__lcd_1a5e8ccaf2019f4244f1241f3cc7614c2b" prot="public" virt="non-virtual"><scope>neforce::random_lcd</scope><name>seed_type</name></member>
+      <member refid="classneforce_1_1random__lcd_1a650aa73d43aa8561a00d945d3812c91b" prot="private" virt="non-virtual"><scope>neforce::random_lcd</scope><name>word_bits</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1transform__iterator" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::transform_iterator</compoundname>
+    <includes refid="transform__view_8hpp" local="no">transform_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>input_iterator</type>
@@ -20,12 +21,13 @@
         <name>iterator_category</name>
         <qualifiedname>neforce::ranges::transform_iterator::iterator_category</qualifiedname>
         <briefdescription>
+<para>迭代器类别 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="358" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="358" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="30" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="30" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1transform__iterator_1ae7624f5db19558ace5e313a6ac45f338" prot="public" static="no">
         <type><ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt; BaseIter &gt;</type>
@@ -34,26 +36,28 @@
         <name>base_reference</name>
         <qualifiedname>neforce::ranges::transform_iterator::base_reference</qualifiedname>
         <briefdescription>
+<para>引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="359" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="359" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="31" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="31" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1transform__iterator_1a29db66317ede61f41f560a6442f031fa" prot="public" static="no">
-        <type><ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt; <ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, base_reference &gt; &gt;</type>
+        <type><ref refid="group___remove_qualifiers_1ga878454a8799ed6276098016ab4bd5975" kindref="member">remove_cvref_t</ref>&lt; <ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, <ref refid="classneforce_1_1ranges_1_1transform__iterator_1ae7624f5db19558ace5e313a6ac45f338" kindref="member">base_reference</ref> &gt; &gt;</type>
         <definition>using neforce::ranges::transform_iterator&lt; BaseIter, Func &gt;::value_type = remove_cvref_t&lt;invoke_result_t&lt;Func, base_reference&gt;&gt;</definition>
         <argsstring></argsstring>
         <name>value_type</name>
         <qualifiedname>neforce::ranges::transform_iterator::value_type</qualifiedname>
         <briefdescription>
+<para>值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="360" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="360" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="32" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="32" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1transform__iterator_1aebbf5aabfe7ea56a80f14f9aa68754ad" prot="public" static="no">
         <type><ref refid="group___iterator_traits_1ga739b740baa4f6bb946b91b875c5c345b" kindref="member">iter_difference_t</ref>&lt; BaseIter &gt;</type>
@@ -62,26 +66,28 @@
         <name>difference_type</name>
         <qualifiedname>neforce::ranges::transform_iterator::difference_type</qualifiedname>
         <briefdescription>
+<para>差值类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="361" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="361" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="33" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1transform__iterator_1a0cb41df82b29d9e272e3d1e5ab369e67" prot="public" static="no">
-        <type><ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, base_reference &gt;</type>
+        <type><ref refid="group___invoke_function_1ga2d367d0c6ab0c690c67d0091d8e83c3b" kindref="member">invoke_result_t</ref>&lt; Func, <ref refid="classneforce_1_1ranges_1_1transform__iterator_1ae7624f5db19558ace5e313a6ac45f338" kindref="member">base_reference</ref> &gt;</type>
         <definition>using neforce::ranges::transform_iterator&lt; BaseIter, Func &gt;::reference = invoke_result_t&lt;Func, base_reference&gt;</definition>
         <argsstring></argsstring>
         <name>reference</name>
         <qualifiedname>neforce::ranges::transform_iterator::reference</qualifiedname>
         <briefdescription>
+<para>引用类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="362" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="362" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="34" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1transform__iterator_1a934e71dd3c46e8b591f8a009e5e554dd" prot="public" static="no">
         <type>void</type>
@@ -90,12 +96,13 @@
         <name>pointer</name>
         <qualifiedname>neforce::ranges::transform_iterator::pointer</qualifiedname>
         <briefdescription>
+<para>指针类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="363" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="363" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="35" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -105,14 +112,13 @@
         <argsstring></argsstring>
         <name>current_</name>
         <qualifiedname>neforce::ranges::transform_iterator::current_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="408" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="408" bodyend="408"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="136" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="136" bodyend="136"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ranges_1_1transform__iterator_1a24970cbe19b3ebab1fe184f3d321b21d" prot="private" static="no" mutable="no">
         <type>const Func *</type>
@@ -120,14 +126,13 @@
         <argsstring></argsstring>
         <name>func_</name>
         <qualifiedname>neforce::ranges::transform_iterator::func_</qualifiedname>
-        <initializer>= nullptr</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="409" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="409" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="137" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="137" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -143,7 +148,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="365" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="37" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a25b5453aa6418253f6ac6bbdda97eb96" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -160,26 +165,49 @@
           <declname>func</declname>
         </param>
         <briefdescription>
+<para>构造函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>current</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>当前底层迭代器位置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指向变换函数的指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="367" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="367" bodyend="369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="44" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="44" bodyend="46"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a78fc9a53f0d9d084d1063bc8b35e53f3" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>reference</type>
+        <type><ref refid="classneforce_1_1ranges_1_1transform__iterator_1a0cb41df82b29d9e272e3d1e5ab369e67" kindref="member">reference</ref></type>
         <definition>reference neforce::ranges::transform_iterator&lt; BaseIter, Func &gt;::operator*</definition>
         <argsstring>() const</argsstring>
         <name>operator*</name>
         <qualifiedname>neforce::ranges::transform_iterator::operator*</qualifiedname>
         <briefdescription>
+<para>解引用操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>变换函数作用于底层当前元素后的结果 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="371" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="371" bodyend="371"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="52" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="52" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a07da630269dec80ad88e314eb90e80bb" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>transform_iterator &amp;</type>
@@ -188,12 +216,16 @@
         <name>operator++</name>
         <qualifiedname>neforce::ranges::transform_iterator::operator++</qualifiedname>
         <briefdescription>
+<para>前置递增操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增后的迭代器引用 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="373" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="373" bodyend="376"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="58" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="58" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a10d55f2d8d933ba9765bc34f0b338b22" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>transform_iterator</type>
@@ -205,12 +237,16 @@
           <type>int</type>
         </param>
         <briefdescription>
+<para>后置递增操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>递增前的迭代器副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="378" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="378" bodyend="382"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="67" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="67" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1ac79d9fb5529430667a1e7a038326ad2b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -223,12 +259,25 @@
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>相等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个 <ref refid="classneforce_1_1ranges_1_1transform__iterator" kindref="compound">transform_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两者的当前底层迭代器相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="384" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="384" bodyend="384"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="78" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="78" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1ae1ee28d7026587ce3b5aefd542903ec2" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -241,14 +290,27 @@
           <declname>other</declname>
         </param>
         <briefdescription>
+<para>不等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个 <ref refid="classneforce_1_1ranges_1_1transform__iterator" kindref="compound">transform_iterator</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两者的当前底层迭代器不相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="385" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="385" bodyend="385"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="85" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="85" bodyend="85"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a15b901031df9a8914170dcf9712e1a3a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a612b6576defe499f4d02bab3a686364e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename S</type>
@@ -263,15 +325,38 @@
           <type>const S &amp;</type>
           <declname>s</declname>
         </param>
+    <requiresclause>(!same_as&lt;S, transform_iterator&gt;) &amp;&amp; sentinel_for&lt;S, BaseIter&gt;    </requiresclause>
         <briefdescription>
+<para>与哨兵比较的相等操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>当前底层迭代器与哨兵相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="389" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="389" bodyend="391"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="95" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="95" bodyend="97"/>
       </memberdef>
-      <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a2b8e36de275e4b6dc3d79489e5198ef4" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1ranges_1_1transform__iterator_1a750dea5bb792430d9b9bc0bc162c92b6" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename S</type>
@@ -286,13 +371,36 @@
           <type>const S &amp;</type>
           <declname>s</declname>
         </param>
+    <requiresclause>(!same_as&lt;S, transform_iterator&gt;) &amp;&amp; sentinel_for&lt;S, BaseIter&gt;    </requiresclause>
         <briefdescription>
+<para>与哨兵比较的不等操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵对象 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>当前底层迭代器与哨兵不相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="394" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="394" bodyend="396"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="107" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="107" bodyend="109"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -316,12 +424,42 @@
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>友元相等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Sentinel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵对象 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>迭代器当前底层位置与哨兵相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="399" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="399" bodyend="401"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="119" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="119" bodyend="121"/>
       </memberdef>
       <memberdef kind="friend" id="classneforce_1_1ranges_1_1transform__iterator_1a06b148c2ba29afe4f297e7cb6674d731" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -343,19 +481,68 @@
           <declname>it</declname>
         </param>
         <briefdescription>
+<para>友元不等比较操作符 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Sentinel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>哨兵对象 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>迭代器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>哨兵与迭代器当前底层位置不相等则返回 true </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="403" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="403" bodyend="405"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="131" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="131" bodyend="133"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>变换迭代器 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>BaseIter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层迭代器类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>一元变换函数类型</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+在底层迭代器之上惰性地施加变换 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="356" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="356" bodyend="410"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/transform_view.hpp" bodystart="28" bodyend="138"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1ae7624f5db19558ace5e313a6ac45f338" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>base_reference</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a84cb224b132ee24b92bdade113163faf" prot="private" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>current_</name></member>
@@ -363,13 +550,13 @@
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a24970cbe19b3ebab1fe184f3d321b21d" prot="private" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>func_</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1abfc3115391fb8c126ff2a71a72afe11b" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>iterator_category</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1ae1ee28d7026587ce3b5aefd542903ec2" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator!=</name></member>
-      <member refid="classneforce_1_1ranges_1_1transform__iterator_1a2b8e36de275e4b6dc3d79489e5198ef4" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1ranges_1_1transform__iterator_1a750dea5bb792430d9b9bc0bc162c92b6" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator!=</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a06b148c2ba29afe4f297e7cb6674d731" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator!=</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a78fc9a53f0d9d084d1063bc8b35e53f3" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator*</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a07da630269dec80ad88e314eb90e80bb" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator++</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a10d55f2d8d933ba9765bc34f0b338b22" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator++</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1ac79d9fb5529430667a1e7a038326ad2b" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator==</name></member>
-      <member refid="classneforce_1_1ranges_1_1transform__iterator_1a15b901031df9a8914170dcf9712e1a3a" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1ranges_1_1transform__iterator_1a612b6576defe499f4d02bab3a686364e" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator==</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a212fcda4195d10655c144fa542144a86" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>operator==</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a934e71dd3c46e8b591f8a009e5e554dd" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>pointer</name></member>
       <member refid="classneforce_1_1ranges_1_1transform__iterator_1a0cb41df82b29d9e272e3d1e5ab369e67" prot="public" virt="non-virtual"><scope>neforce::ranges::transform_iterator</scope><name>reference</name></member>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="group___regex" kind="group">
     <compoundname>Regex</compoundname>
     <title>正则表达式</title>
@@ -7,10 +7,363 @@
     <innerclass refid="classneforce_1_1regex" prot="public">neforce::regex</innerclass>
     <innerclass refid="classneforce_1_1regex__iterator" prot="public">neforce::regex_iterator</innerclass>
     <innerclass refid="classneforce_1_1regex__token__iterator" prot="public">neforce::regex_token_iterator</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group___regex_1ga388ff6dfcf432f462ad470b1ce7b87fb" prot="public" static="no" strong="yes">
+        <type>uint32_t</type>
+        <name>regex_option</name>
+        <qualifiedname>neforce::regex_option</qualifiedname>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba334c4a4c42fdb79d7ebc3e73b517e6f8" prot="public">
+          <name>none</name>
+          <initializer>= 0x00000000U</initializer>
+          <briefdescription>
+<para>无选项 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaa1f0997c28472b54a4ec0ce897f99b91" prot="public">
+          <name>allow_empty_class</name>
+          <initializer>= 0x00000001U</initializer>
+          <briefdescription>
+<para>允许空字符类 []，空类不匹配任何字符 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba4f0946a8db2b772b65289d47fea96ff1" prot="public">
+          <name>alt_bsux</name>
+          <initializer>= 0x00000002U</initializer>
+          <briefdescription>
+<para>允许 \uHHHH 形式的 Unicode 转义（ECMAScript 风格） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba3ac668fa7e05d62e3a98a8322b58c9d5" prot="public">
+          <name>caseless</name>
+          <initializer>= 0x00000008U</initializer>
+          <briefdescription>
+<para>大小写不敏感匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04" prot="public">
+          <name>dollar_endonly</name>
+          <initializer>= 0x00000010U</initializer>
+          <briefdescription>
+<para>$ 仅匹配字符串末尾，不匹配末尾换行符之前 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba0fdce9eea3ed7233d20492751a845c01" prot="public">
+          <name>dotall</name>
+          <initializer>= 0x00000020U</initializer>
+          <briefdescription>
+<para>点号 . 匹配任意字符，包括换行符 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba374feb0bd9c3a1ca61a529ccc4f60c6a" prot="public">
+          <name>dupnames</name>
+          <initializer>= 0x00000040U</initializer>
+          <briefdescription>
+<para>允许重复的命名捕获组 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbad3e78e3d3b68cb0fbd9f66dcaef93cea" prot="public">
+          <name>extended</name>
+          <initializer>= 0x00000080U</initializer>
+          <briefdescription>
+<para>扩展模式，忽略空白与 # 注释 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaa8e2dffd07575e297f7b58007779562b" prot="public">
+          <name>firstline</name>
+          <initializer>= 0x00000100U</initializer>
+          <briefdescription>
+<para>仅在第一行内进行匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba49c11091c2c95b0e074287da6733d573" prot="public">
+          <name>match_unset_backref</name>
+          <initializer>= 0x00000200U</initializer>
+          <briefdescription>
+<para>反向引用指向未参与匹配的组时按空串处理 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbadfbce84c747c2c9d2627445fa0d8fa3b" prot="public">
+          <name>multiline</name>
+          <initializer>= 0x00000400U</initializer>
+          <briefdescription>
+<para>多行模式，^ 和 $ 匹配行首行尾 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba47a62436a8fbcac731d1c2760ab2e901" prot="public">
+          <name>no_auto_capture</name>
+          <initializer>= 0x00002000U</initializer>
+          <briefdescription>
+<para>禁止自动捕获组，() 不作为捕获组 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaaffcd816bb3a272336e4409414ff10fb" prot="public">
+          <name>ucp</name>
+          <initializer>= 0x00020000U</initializer>
+          <briefdescription>
+<para>启用 Unicode 属性语义（\d \w \s 与大小写折叠） </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbac908dbd0e6c4c5e0bddebb4f364146a6" prot="public">
+          <name>ungreedy</name>
+          <initializer>= 0x00040000U</initializer>
+          <briefdescription>
+<para>量词默认非贪婪模式 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaa7f38035beaefe30a11d6f601051230f" prot="public">
+          <name>utf</name>
+          <initializer>= 0x00080000U</initializer>
+          <briefdescription>
+<para>启用 UTF-8 模式，按码位匹配 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba1f12bdbfbcf1d661870854775fa0f3cd" prot="public">
+          <name>alt_circumflex</name>
+          <initializer>= 0x00200000U</initializer>
+          <briefdescription>
+<para>多行模式下 ^ 仅匹配字符串开头 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaf0d674f1e0ed4292267f149c5983db02" prot="public">
+          <name>literal</name>
+          <initializer>= 0x02000000U</initializer>
+          <briefdescription>
+<para>将整个模式视为字面量字符串 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b" prot="public">
+          <name>ecmascript</name>
+          <initializer>=
+            0x04000000U</initializer>
+          <briefdescription>
+<para>ECMAScript 语义：<computeroutput>.</computeroutput> 排除 CR/LF/LS/PS，<computeroutput>\\s</computeroutput> 用 ES 空白集，<computeroutput>\\d</computeroutput> <computeroutput>\\w</computeroutput> 保持 ASCII，<computeroutput>\\v</computeroutput> 为单个 VT，<computeroutput>[^]</computeroutput> / <computeroutput>[]</computeroutput> 与 <computeroutput>\\u{...}</computeroutput> 合法 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3" prot="public">
+          <name>posix_extended</name>
+          <initializer>= 0x08000000U</initializer>
+          <briefdescription>
+<para>POSIX ERE 语义：反斜杠加普通字符按字面量处理，<computeroutput>.</computeroutput> 匹配任意字符，<computeroutput>$</computeroutput> 仅匹配串尾 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>正则表达式选项枚举 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="461" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="461" bodyend="482"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___regex_1ga25a8a11e01cf64acf2e05f926c2120c3" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>regex_option</type>
+        <definition>regex_option neforce::operator|</definition>
+        <argsstring>(regex_option lhs, regex_option rhs) noexcept</argsstring>
+        <name>operator|</name>
+        <qualifiedname>neforce::operator|</qualifiedname>
+        <param>
+          <type>regex_option</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>regex_option</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="484" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="484" bodyend="486"/>
+      </memberdef>
+      <memberdef kind="function" id="group___regex_1ga3b56a630194daaa9e6d456fc2bb5a9e6" prot="public" static="no" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>regex_option</type>
+        <definition>regex_option neforce::operator&amp;</definition>
+        <argsstring>(regex_option lhs, regex_option rhs) noexcept</argsstring>
+        <name>operator&amp;</name>
+        <qualifiedname>neforce::operator&amp;</qualifiedname>
+        <param>
+          <type>regex_option</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>regex_option</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" line="488" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/string/regex.hpp" bodystart="488" bodyend="490"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
 <para>正则表达式操作实现 </para>
     </briefdescription>
     <detaileddescription>
+<para>提供一个自包含的回溯式正则引擎。</para>
+<para>模式在构造时编译为字节码，匹配在显式栈上执行。 引擎直接处理 UTF-8 字节序列，提供编译、匹配、查找、替换、分割与遍历迭代器。</para>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><bold>正则语法产生式：</bold><itemizedlist>
+<listitem><para>**ECMA-262 §22.2**：ECMAScript Pattern（Disjunction / Alternative / Term / Assertion / Quantifier / CharacterClass / AtomEscape） <ulink url="https://tc39.es/ecma262/#sec-patterns">https://tc39.es/ecma262/#sec-patterns</ulink></para>
+</listitem><listitem><para>**IEEE POSIX.1-2017 (ISO/IEC 9945) §9**：BRE / ERE 的元字符、括号表达式与区间 <ulink url="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html">https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para><bold>Unicode 支持：</bold><itemizedlist>
+<listitem><para>**Unicode UTS #18**：Unicode Regular Expressions（Level 1 字符类与 \p{...}） <ulink url="https://www.unicode.org/reports/tr18/">https://www.unicode.org/reports/tr18/</ulink></para>
+</listitem><listitem><para>**Unicode UAX #29**：Unicode Text Segmentation（\X 扩展字素簇） <ulink url="https://www.unicode.org/reports/tr29/">https://www.unicode.org/reports/tr29/</ulink></para>
+</listitem><listitem><para>**Unicode UAX #44**：Unicode Character Database（通用类别） <ulink url="https://www.unicode.org/reports/tr44/">https://www.unicode.org/reports/tr44/</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para><bold>文本编码：</bold><itemizedlist>
+<listitem><para>**IETF RFC 3629**：UTF-8 的字节序列与合法性约束 <ulink url="https://www.rfc-editor.org/rfc/rfc3629.html">https://www.rfc-editor.org/rfc/rfc3629.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___regex_1support">
+<title>支持的语法</title><para><bold>ECMAScript Pattern（ECMA-262 §22.2）</bold><itemizedlist>
+<listitem><para>字面量、<computeroutput>.</computeroutput>、<computeroutput>^ $</computeroutput>、<computeroutput>\\b</computeroutput> <computeroutput>\\B</computeroutput>、分支 <computeroutput>|</computeroutput></para>
+</listitem><listitem><para>字符类 <computeroutput>[...]</computeroutput>：区间、取反、<computeroutput>]</computeroutput> 作为首字符、<computeroutput>\\d \\D \\w \\W \\s \\S</computeroutput></para>
+</listitem><listitem><para>捕获组 <computeroutput>(...)</computeroutput>、非捕获组 <computeroutput>(?:...)</computeroutput>、命名组 <computeroutput>(?&lt;name&gt;...)</computeroutput></para>
+</listitem><listitem><para>前瞻 <computeroutput>(?=...)</computeroutput> <computeroutput>(?!...)</computeroutput>、后顾 <computeroutput>(?&lt;=...)</computeroutput> <computeroutput>(?&lt;!...)</computeroutput></para>
+</listitem><listitem><para>量词 <computeroutput>* + ? {n} {n,} {n,m} {,n}</computeroutput> 及其惰性形式（尾部 <computeroutput>?</computeroutput>）</para>
+</listitem><listitem><para>反向引用 <computeroutput>\\1</computeroutput>..<computeroutput>\\9</computeroutput>、<computeroutput>\\k&lt;name&gt;</computeroutput></para>
+</listitem><listitem><para>属性转义 <computeroutput>\\p{L}</computeroutput> <computeroutput>\\P{L}</computeroutput>、<computeroutput>\\p{Script=Greek}</computeroutput>、<computeroutput>\\p{Alphabetic}</computeroutput> 等</para>
+</listitem><listitem><para>转义 <computeroutput>\\n \\r \\t \\f \\v \\0nn \\xHH \\x{...} \\uHHHH \\u{...} \\cX \\N{U+XXXX}</computeroutput></para>
+</listitem><listitem><para><computeroutput>[^]</computeroutput> 与 <computeroutput>[]</computeroutput>（<computeroutput>ecmascript</computeroutput> 或 <computeroutput>allow_empty_class</computeroutput> 下合法）</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>POSIX ERE（ISO/IEC 9945 §9.4）</bold><itemizedlist>
+<listitem><para>括号表达式与区间、<computeroutput>[:alpha:]</computeroutput> <computeroutput>[:digit:]</computeroutput> 等字符类、<computeroutput>^ $</computeroutput> 锚点、<computeroutput>|</computeroutput> 分支</para>
+</listitem><listitem><para>排序元素 <computeroutput>[[.a.]]</computeroutput>、等价类 <computeroutput>[[=a=]]</computeroutput>（含 <computeroutput>[[.a-c.]]</computeroutput> 区间写法）</para>
+</listitem><listitem><para><computeroutput>posix_extended</computeroutput> 选项开启严格 ERE 语义</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>Unicode（UTS #18 Level 1 / UAX #29）</bold><itemizedlist>
+<listitem><para><computeroutput>\\p{L}</computeroutput> 等 30 个通用类别与二级类别（<computeroutput>\\p{Lu}</computeroutput> <computeroutput>\\p{Nd}</computeroutput> …）</para>
+</listitem><listitem><para>脚本名：Han、Hiragana、Katakana、Hangul、Latin、Greek、Cyrillic、Arabic、Thai、Devanagari、 Armenian、Hebrew、Common、Inherited、Mongolian，接受 <computeroutput>\\p{Greek}</computeroutput>、<computeroutput>\\p{Script=Greek}</computeroutput>、<computeroutput>\\p{sc=Greek}</computeroutput>、 <computeroutput>\\p{Script_Extensions=Greek}</computeroutput>、<computeroutput>\\p{gc=Lu}</computeroutput>、<computeroutput>\\p{General_Category=Lu}</computeroutput> 等写法</para>
+</listitem><listitem><para>二进制属性 <computeroutput>\\p{Alphabetic}</computeroutput> <computeroutput>\\p{White_Space}</computeroutput> <computeroutput>\\p{Xps}</computeroutput> <computeroutput>\\p{Xuc}</computeroutput> <computeroutput>\\p{Emoji}</computeroutput></para>
+</listitem><listitem><para>属性别名 <computeroutput>\\p{<ref refid="group___any" kindref="compound">任意类</ref>}</computeroutput> <computeroutput>\\p{ASCII}</computeroutput> <computeroutput>\\p{Alnum}</computeroutput> <computeroutput>\\p{Word}</computeroutput> <computeroutput>\\p{Space}</computeroutput> 等</para>
+</listitem><listitem><para><computeroutput>ucp</computeroutput> 下 <computeroutput>\\w</computeroutput>、<computeroutput>\\W</computeroutput>、<computeroutput>\\b</computeroutput>、<computeroutput>\\B</computeroutput> 包含字母、数字、全部组合标记、连接标点与 ZWJ/ZWNJ</para>
+</listitem><listitem><para><computeroutput>/i</computeroutput> 下 <computeroutput>\\p{Lu}</computeroutput>、<computeroutput>\\p{Ll}</computeroutput>、<computeroutput>\\p{Lt}</computeroutput> 按 <computeroutput>\\p{Lc}</computeroutput> 折叠</para>
+</listitem><listitem><para><computeroutput>\\X</computeroutput> 扩展字素簇：Prepend、组合符、ZWJ 序列、CRLF、Hangul 音节、区域指示符对（国旗）</para>
+</listitem><listitem><para>字符数据版本 Unicode 13.0.0，由 <computeroutput>scripts/generate_regex_ucd.py</computeroutput> 生成</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>Perl 扩展（不属于标准）</bold><itemizedlist>
+<listitem><para><computeroutput>(?|...)</computeroutput> 分支重置、<computeroutput>(?&gt;...)</computeroutput> 原子组、<computeroutput>(?R)</computeroutput> / <computeroutput>(?N)</computeroutput> 递归、<computeroutput>(?&amp;name)</computeroutput> 子程序</para>
+</listitem><listitem><para>占有量词 <computeroutput>*+ ++ ?+ {n,m}+</computeroutput>、<computeroutput>\\Q...\\E</computeroutput> 字面量引用（含计数量词内）</para>
+</listitem><listitem><para>内联选项 <computeroutput>(?imsxU)</computeroutput>、<computeroutput>(?i:...)</computeroutput>、<computeroutput>(?-i)</computeroutput></para>
+</listitem><listitem><para><computeroutput>\\A \\z \\Z</computeroutput> 锚点、<computeroutput>\\G</computeroutput>（搜索起点锚点）、<computeroutput>\\K</computeroutput>（重置匹配起点）</para>
+</listitem><listitem><para><computeroutput>\\R</computeroutput> 通用换行：CRLF 作为一个整体，或 LF / VT / FF / CR / NEL / LS / PS</para>
+</listitem><listitem><para><computeroutput>\\h \\H \\v \\V</computeroutput> 水平 / 垂直空白类，<computeroutput>\\C</computeroutput> 单个码元</para>
+</listitem><listitem><para><computeroutput>\\g{-1}</computeroutput> <computeroutput>\\g-1</computeroutput> 相对反向引用与 <computeroutput>\\g{+1}</computeroutput> <computeroutput>\\g+1</computeroutput> 前向相对引用</para>
+</listitem><listitem><para>条件组 <computeroutput>(?(1)yes|no)</computeroutput>、<computeroutput>(?(name)yes|no)</computeroutput>、<computeroutput>(?(?=...)yes|no)</computeroutput>、<computeroutput>(?(?&lt;=...)yes|no)</computeroutput>、<computeroutput>(?(DEFINE)...)</computeroutput></para>
+</listitem><listitem><para>回溯控制动词 <computeroutput>(*ACCEPT)</computeroutput>、&lt;tt&gt;(*FAIL)</para>
+</listitem></itemizedlist>
+/ <computeroutput>(*F)</computeroutput>、&lt;tt&gt;(*SKIP)、&lt;tt&gt;(*PRUNE)、&lt;tt&gt;(*THEN)</para>
+</sect1>
+<sect1 id="group___regex_1differences">
+<title>与各标准的差异</title><para>引擎默认采用 **PCRE2（Perl）语义**，需要 ECMAScript 或 POSIX ERE 语义时通过选项显式切换， 未开启对应选项时不保证与这些标准逐条一致。匹配一律为最左最先（leftmost-first）回溯语义， **不提供 POSIX 的最左最长（leftmost-longest）语义**。</para>
+<para><bold>通用差异</bold><itemizedlist>
+<listitem><para>位置与长度以 UTF-8 字节为单位，不是码位索引</para>
+</listitem><listitem><para><computeroutput>^</computeroutput> 在 <computeroutput>multiline</computeroutput> 下匹配串首或内部换行之后，不匹配末尾换行之后（与 PCRE2 一致，ECMAScript 模式按 ES 允许末尾换行之后）</para>
+</listitem><listitem><para><computeroutput>$</computeroutput> 默认匹配串尾或串尾换行符之前，严格串尾用 <computeroutput><ref refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fbaee5d8131b114b68f0a7aed7435b10b04" kindref="member">regex_option::dollar_endonly</ref></computeroutput>（按 PCRE2 语义，启用 <computeroutput>multiline</computeroutput> 时该选项被忽略）</para>
+</listitem><listitem><para>未开启 <computeroutput>utf</computeroutput> 时 <computeroutput>.</computeroutput>、字符类与 <computeroutput>\\X</computeroutput> 都按字节而不是码位工作</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>ECMAScript（ECMA-262 §22.2）</bold><itemizedlist>
+<listitem><para>默认（未开 <computeroutput><ref refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba234844da087c7a401b93bdf3af6c983b" kindref="member">regex_option::ecmascript</ref></computeroutput>）时 <computeroutput>.</computeroutput> 只排除 LF，而 ES 排除 CR、LF、U+2028、U+2029， <computeroutput>\\s</computeroutput> 默认是 POSIX 空白集，ES 还含 U+00A0、U+FEFF 与 LS/PS，<computeroutput>\\d</computeroutput> <computeroutput>\\w</computeroutput> <computeroutput>\\b</computeroutput> 在 <computeroutput>ucp</computeroutput> 下变为 Unicode 语义，而 ES 即使带 <computeroutput>u</computeroutput> 标志也保持 ASCII</para>
+</listitem><listitem><para>未启用 <computeroutput>m</computeroutput> 时 <computeroutput>$</computeroutput> 只匹配串尾，不会匹配末尾换行符之前，启用 <computeroutput>m</computeroutput> 时按 ES 语义匹配行尾</para>
+</listitem><listitem><para>量词内部的子表达式可匹配空串时，重复迭代与捕获组记录沿用 PCRE2/Perl 语义，不完全等同 ES （例如 <computeroutput>(b?)?</computeroutput> 的捕获组参与状态和 <computeroutput>(?:\\d{0,2}?){0,2}</computeroutput> 的实际匹配长度可能不同）</para>
+</listitem><listitem><para><computeroutput>[^]</computeroutput>（任意字符）与 <computeroutput>[]</computeroutput>（空类）默认非法，需 <computeroutput>ecmascript</computeroutput> 或 <computeroutput>allow_empty_class</computeroutput></para>
+</listitem><listitem><para><computeroutput>\\uHHHH</computeroutput> 与 <computeroutput>\\u{...}</computeroutput> 默认非法，需 <computeroutput>ecmascript</computeroutput> 或 <computeroutput>alt_bsux</computeroutput></para>
+</listitem><listitem><para>即使开启 <computeroutput>ecmascript</computeroutput>，仍有以下差异：<computeroutput>m</computeroutput> 标志的行终止符只识别 LF（ES 含 CR、U+2028、U+2029）， v 标志的集合运算 <computeroutput>[a&amp;&amp;b]</computeroutput>、<computeroutput>[a--b]</computeroutput>、<computeroutput>[\\q{...}]</computeroutput> 不支持，Annex B 的宽松解析（无对应组时 <computeroutput>\\1</computeroutput> 按 八进制、<computeroutput>[\\d-a]</computeroutput> 等）未逐项对齐，<computeroutput>\\p{...}</computeroutput> 之外的 <computeroutput>u</computeroutput> 模式大小写折叠未按 ES 的特殊映射表处理</para>
+</listitem><listitem><para><computeroutput>{,n}</computeroutput> 量词在本引擎中总是等价 <computeroutput>{0,n}</computeroutput>（ES 与 PCRE2 10.43+ 一致）</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>POSIX ERE（ISO/IEC 9945 §9.4）</bold><itemizedlist>
+<listitem><para>默认（未开 <computeroutput><ref refid="group___regex_1gga388ff6dfcf432f462ad470b1ce7b87fba4ff0f72f750722cfa7798fbaf120efc3" kindref="member">regex_option::posix_extended</ref></computeroutput>）时反斜杠转义按 PCRE 语义解释（<computeroutput>\\d</computeroutput> 是数字类而非字面 <computeroutput>d</computeroutput>）、 <computeroutput>.</computeroutput> 不匹配 LF、<computeroutput>$</computeroutput> 会匹配串尾换行之前，这三点都与严格 ERE 不同</para>
+</listitem><listitem><para>开启 <computeroutput>posix_extended</computeroutput> 后：反斜杠加普通字符按字面量、<computeroutput>.</computeroutput> 匹配任意字符、<computeroutput>$</computeroutput> 仅匹配串尾、<computeroutput>^</computeroutput> / <computeroutput>$</computeroutput> 不在首尾时按字面量处理。 但**仍不提供最左最长语义**，<computeroutput>[[=a=]]</computeroutput> 只包含该字符自身（不按 locale 排序规则扩展）， 多字符排序元素 <computeroutput>[[.ch.]]</computeroutput> 在编译期报错</para>
+</listitem><listitem><para>**BRE 未实现**：<computeroutput>\\(</computeroutput> <computeroutput>\\)</computeroutput> <computeroutput>\\{m,n\\}</computeroutput> 这套语法没有独立的解析入口，传入对应选项会抛出 <computeroutput><ref refid="structregex__exception" kindref="compound">regex_exception</ref></computeroutput></para>
+</listitem><listitem><para>开启 <computeroutput>posix_extended</computeroutput> 后量词后缀 <computeroutput>?</computeroutput> / <computeroutput>+</computeroutput> 仍按 PCRE 风格解析（POSIX ERE 不定义惰性/占有量词），严格 POSIX 输入不应依赖这些后缀</para>
+</listitem></itemizedlist>
+</para>
+<para><bold>Perl 5 / PCRE2</bold><itemizedlist>
+<listitem><para>未实现：&lt;tt&gt;(*COMMIT)</para>
+</listitem></itemizedlist>
+、callout <computeroutput>(?C...)</computeroutput>、<computeroutput>(?[...])</computeroutput> 扩展字符类、<computeroutput>(??{ })</computeroutput> 运行时代码块、 <computeroutput>\\b{wb}</computeroutput> 等词界变体、Unicode 块名 <computeroutput>\\p{InGreek}</computeroutput> / <computeroutput>\\p{blk=...}</computeroutput>（PCRE2 亦不支持块名）<itemizedlist>
+<listitem><para>已有 <computeroutput>\\p{Xps}</computeroutput> <computeroutput>\\p{Xuc}</computeroutput> <computeroutput>\\p{Xan}</computeroutput> <computeroutput>\\p{Xwd}</computeroutput> <computeroutput>\\p{Xsp}</computeroutput> <computeroutput>\\p{<ref refid="group___any" kindref="compound">任意类</ref>}</computeroutput> <computeroutput>\\p{ASCII}</computeroutput> 等 PCRE2 别名。 <computeroutput>\\p{Script_Extensions=...}</computeroutput> 按脚本主集近似（未区分逐字符扩展集），<computeroutput>\\p{Assigned}</computeroutput> <computeroutput>\\p{Grapheme_Base}</computeroutput> 一类二进制属性未提供</para>
+</listitem><listitem><para><computeroutput>Common</computeroutput> / <computeroutput>Emoji</computeroutput> 属性为手工整理的近似区间，不是完整 UCD 数据</para>
+</listitem><listitem><para><computeroutput>\\K</computeroutput> 在后顾 / 前瞻断言内按 PCRE2 默认行为在编译期报错（PCRE2 需额外选项才允许）</para>
+</listitem><listitem><para>独占资源上限：单次尝试 1,000,000 步、整次调用 20,000,000 步、递归 1000 层、后顾窗口 32767 字节</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___regex_1unsupported">
+<title>未实现的构造</title><para>下列语法在编译期抛出 <computeroutput><ref refid="structregex__exception" kindref="compound">regex_exception</ref></computeroutput>，不会静默降级为其他语义：</para>
+<para><itemizedlist>
+<listitem><para>回溯控制动词 <computeroutput>(*COMMIT)</computeroutput></para>
+</listitem><listitem><para>callout <computeroutput>(?C...)</computeroutput></para>
+</listitem><listitem><para><computeroutput>(?[...])</computeroutput> 扩展字符类、<computeroutput>(??{ })</computeroutput> 运行时代码块、<computeroutput>\\b{wb}</computeroutput> 等词界变体</para>
+</listitem><listitem><para>Unicode 块名 <computeroutput>\\p{InGreek}</computeroutput> / <computeroutput>\\p{blk=...}</computeroutput>、多字符排序元素 <computeroutput>[[.ch.]]</computeroutput></para>
+</listitem><listitem><para>长度无界的后顾断言</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___regex_1limits">
+<title>运行期约束</title><para><itemizedlist>
+<listitem><para>单次匹配尝试的回溯上限 1,000,000 步、整次调用的总上限 20,000,000 步、递归深度上限 1000 层，超出时抛出 <computeroutput><ref refid="structregex__exception" kindref="compound">regex_exception</ref></computeroutput></para>
+</listitem><listitem><para>编译期自动占有化：贪婪量词后接的字符集与量词原子不相交时，转换为原子量词</para>
+</listitem><listitem><para>无法占有化的嵌套量词会触发指数级回溯，优先使用锚点与具体字符类缩窄起点，或改写为等价的无嵌套形式，可用 <ref refid="classneforce_1_1regex_1a25314fbcc78a6e55d1787734e5265867" kindref="member">regex::analysis()</ref> 在注册期识别这类模式</para>
+</listitem><listitem><para>后顾断言的匹配窗口上限 32767 字节</para>
+</listitem><listitem><para>位置与长度以 UTF-8 **字节**为单位，不是码位索引 </para>
+</listitem></itemizedlist>
+</para>
+</sect1>
     </detaileddescription>
   </compounddef>
 </doxygen>

@@ -1,11 +1,77 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1_m_d5" kind="struct" language="C++" prot="public">
     <compoundname>neforce::MD5</compoundname>
     <includes refid="md5_8hpp" local="no">md5.hpp</includes>
     <sectiondef kind="public-static-func">
-      <member refid="group___encryption_1ga4bc90ac9adebc716948ac600b5ecaae4" kind="function"><name>hash</name></member>
-      <member refid="group___encryption_1ga3649222fd76c2b7c47dada2ea5c66de7" kind="function"><name>hash_hex</name></member>
+      <memberdef kind="function" id="structneforce_1_1_m_d5_1a963198ae7e5daf56347bbed8aea838d0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>static byte_vector neforce::MD5::hash</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>hash</name>
+        <qualifiedname>neforce::MD5::hash</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>计算MD5哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>16字节的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/md5.hpp" line="81" column="24"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___m_d5_1ga2d9edf6b396c7a226002d3e0ff2be1ee" compoundref="md5_8hpp" startline="127" endline="132">neforce::md5</referencedby>
+        <referencedby refid="group___m_d5_1ga1d73b356e31111c906b0ac95947c6d4d" compoundref="md5_8hpp" startline="115" endline="120">neforce::md5</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1_m_d5_1aed508692befbfe0fcffec8af8315f9fe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>static string neforce::MD5::hash_hex</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>hash_hex</name>
+        <qualifiedname>neforce::MD5::hash_hex</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>计算MD5哈希值的十六进制表示 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>32字符的十六进制字符串 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/md5.hpp" line="88" column="19"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <referencedby refid="group___m_d5_1ga95f60c8a602becabf3e035add1fffff8" compoundref="md5_8hpp" startline="106" endline="108">neforce::md5</referencedby>
+        <referencedby refid="group___m_d5_1ga2552cb24350cdfda70b92ed14fa106c7" compoundref="md5_8hpp" startline="97" endline="99">neforce::md5</referencedby>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>MD5哈希算法结构体 </para>
@@ -13,10 +79,10 @@
     <detaileddescription>
 <para>提供静态方法计算MD5哈希值，支持返回字节数组或十六进制字符串。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/encrypt/md5.hpp" line="74" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/encrypt/md5.hpp" bodystart="74" bodyend="88"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/md5.hpp" line="75" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/md5.hpp" bodystart="75" bodyend="89"/>
     <listofallmembers>
-      <member refid="group___encryption_1ga4bc90ac9adebc716948ac600b5ecaae4" prot="public" virt="non-virtual"><scope>neforce::MD5</scope><name>hash</name></member>
-      <member refid="group___encryption_1ga3649222fd76c2b7c47dada2ea5c66de7" prot="public" virt="non-virtual"><scope>neforce::MD5</scope><name>hash_hex</name></member>
+      <member refid="structneforce_1_1_m_d5_1a963198ae7e5daf56347bbed8aea838d0" prot="public" virt="non-virtual"><scope>neforce::MD5</scope><name>hash</name></member>
+      <member refid="structneforce_1_1_m_d5_1aed508692befbfe0fcffec8af8315f9fe" prot="public" virt="non-virtual"><scope>neforce::MD5</scope><name>hash_hex</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: reconciler.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('reconciler_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('reconciler_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -101,103 +122,212 @@ $(function(){initNavTree('reconciler_8hpp_source.html','',''); });
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="layout_8hpp.html">NeForce/tui/dom/layout.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="event__dispatcher_8hpp.html">NeForce/tui/event_dispatcher.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="focus__manager_8hpp.html">NeForce/tui/focus_manager.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="renderer_8hpp.html">NeForce/tui/renderer.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="screen_8hpp.html">NeForce/tui/screen.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>NEFORCE_BEGIN_TUI__</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html">   34</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a> {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">   42</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>(<a class="code hl_class" href="classneforce_1_1sys__console.html">sys_console</a>&amp; <a class="code hl_variable" href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">console</a>, <a class="code hl_class" href="classneforce_1_1strand.html">strand</a>&amp; s, <a class="code hl_class" href="classneforce_1_1io__context.html">io_context</a>&amp; ctx);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">~reconciler</a>();</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="keymap_8hpp.html">NeForce/tui/keymap.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="renderer_8hpp.html">NeForce/tui/renderer.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="screen_8hpp.html">NeForce/tui/screen.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &quot;<a class="code" href="selection_8hpp.html">NeForce/tui/selection.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html">   36</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">   44</a></span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>(<a class="code hl_class" href="classsys__console.html">sys_console</a>&amp; <a class="code hl_variable" href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">console</a>, <a class="code hl_class" href="classneforce_1_1serial__executor.html">serial_executor</a>&amp; s, <a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a>&amp; ctx);</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>(<a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">reconciler</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">mount</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* root);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">   63</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">schedule_update</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* comp);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">   68</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">mark_dirty</a>();</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">   75</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">dispatch_key</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">   82</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">dispatch_mouse</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a>&amp; e);</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">   87</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">flush</a>();</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">   93</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">is_dirty</a>() const noexcept { <span class="keywordflow">return</span> dirty_; }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">   98</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>*)&gt; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">schedule_render_callback</a>();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">~reconciler</a>();</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>(<a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">mount</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* root);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">   65</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">schedule_update</a>(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* comp);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">   70</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">mark_dirty</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a07c11b1c1de86e3898f2d326a5acff37">   77</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a07c11b1c1de86e3898f2d326a5acff37">invalidate</a>();</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">   84</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">dispatch_key</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1key__event.html">key_event</a>&amp; e);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">   91</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">dispatch_mouse</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1mouse__event.html">mouse_event</a>&amp; e);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a0f556b5c5d1dc2cdee6cfdfe04c3458b">   98</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a0f556b5c5d1dc2cdee6cfdfe04c3458b">dispatch_paste</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1paste__event.html">paste_event</a>&amp; e);</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">  104</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">set_theme</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; t);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_class" href="classneforce_1_1sys__console.html">sys_console</a>&amp; console_;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <a class="code hl_class" href="classneforce_1_1strand.html">strand</a>&amp; strand_;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_class" href="classneforce_1_1io__context.html">io_context</a>&amp; ctx_;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* root_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">int</span> term_w_ = 80;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">int</span> term_h_ = 24;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a> theme_{<a class="code hl_variable" href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">dark_theme</a>};</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a> current_screen_{80, 24};</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    screen prev_screen_{80, 24};</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    focus_manager focus_mgr_;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    event_dispatcher event_dispatcher_;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    renderer renderer_;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    element prev_tree_;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    vector&lt;layout_rect&gt; prev_layout_;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">bool</span> dirty_ = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">bool</span> mounted_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordtype">bool</span> update_pending_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordtype">bool</span> rendering_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordtype">void</span> refresh_term_size();</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">void</span> setup_tree(component_base* comp);</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>};</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a67f339f4617e83d8a68a8f10d648ef6e">  105</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a67f339f4617e83d8a68a8f10d648ef6e">dispatch_focus</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1focus__event.html">focus_event</a>&amp; e);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#aa797fa3b2d5ca8ce0cb217c6277e1e2e">  111</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#aa797fa3b2d5ca8ce0cb217c6277e1e2e">focused</a>() const noexcept { <span class="keywordflow">return</span> focused_; }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">  116</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">flush</a>();</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">  122</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">is_dirty</a>() const noexcept { <span class="keywordflow">return</span> dirty_; }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a7813bd22ff6dd0e7129ab348688877a4">  130</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7813bd22ff6dd0e7129ab348688877a4">frame</a>() const noexcept { <span class="keywordflow">return</span> current_screen_; }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a8da45d00e3d4c7feb99b43ea28b45e49">  136</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;layout_rect&gt;</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a8da45d00e3d4c7feb99b43ea28b45e49">frame_layout</a>() const noexcept { <span class="keywordflow">return</span> prev_layout_; }</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a9a96556e14a218b2b655a3d12cb1ccf6">  142</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a9a96556e14a218b2b655a3d12cb1ccf6">frame_tree</a>() const noexcept { <span class="keywordflow">return</span> prev_tree_; }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">  147</a></span>    NEFORCE_NODISCARD function&lt;void(<a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>*)&gt; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">schedule_render_callback</a>();</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">  153</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">set_theme</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a>&amp; t);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a5a2e5e33e8452eda1b3b6f3df22e20d1">  159</a></span>    NEFORCE_NODISCARD <a class="code hl_class" href="classneforce_1_1tui_1_1keymap.html">keymap</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a5a2e5e33e8452eda1b3b6f3df22e20d1">shortcuts</a>() noexcept { <span class="keywordflow">return</span> shortcuts_; }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a4c0b436fb86e1e58ab4089a214bb1901">  165</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1tui_1_1keymap.html">keymap</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a4c0b436fb86e1e58ab4089a214bb1901">shortcuts</a>() const noexcept { <span class="keywordflow">return</span> shortcuts_; }</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a8457f97436a24e16c91ff7d31e35a541">  173</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a8457f97436a24e16c91ff7d31e35a541">set_color_depth</a>(<a class="code hl_enumeration" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a> depth);</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#af65c29ecb7dd724bc1e9c9bc75d42aa5">  179</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">color_depth</a> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#af65c29ecb7dd724bc1e9c9bc75d42aa5">color_depth_mode</a>() const noexcept;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a728f68383fb4894d40682c89872ad951">  188</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a728f68383fb4894d40682c89872ad951">set_synchronized_output</a>(<span class="keywordtype">bool</span> enable) noexcept { synchronized_output_ = enable; }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a605d6d93e19226f67395c21c3c71c8eb">  194</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a605d6d93e19226f67395c21c3c71c8eb">synchronized_output</a>() const noexcept { <span class="keywordflow">return</span> synchronized_output_; }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a42d32b9e596930d2813342493262f59c">  202</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a42d32b9e596930d2813342493262f59c">set_output_sink</a>(function&lt;<span class="keywordtype">void</span>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt; sink) { output_sink_ = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(sink); }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a8468aabf0c7f00196adf0c849e6df893">  208</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_struct" href="structneforce_1_1tui_1_1screen__selection.html">screen_selection</a>&amp; <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a8468aabf0c7f00196adf0c849e6df893">selection</a>() const noexcept { <span class="keywordflow">return</span> selection_; }</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#aac38021be1cbe7186a50a0877e6f9154">  213</a></span>    NEFORCE_NODISCARD <span class="keyword">static</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">reconciler</a>* <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#aac38021be1cbe7186a50a0877e6f9154">active_instance</a>() noexcept;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#ac53828ca464e5b3c0bbeb1f19fd5c38b">  219</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#ac53828ca464e5b3c0bbeb1f19fd5c38b">copy_selection</a>();</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#af63c321f50250321b5c05865cd0c2f12">  224</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#af63c321f50250321b5c05865cd0c2f12">clear_selection</a>();</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a1f8baf28bd436a7305a3d98521c2657f">  230</a></span>    NEFORCE_NODISCARD <span class="keywordtype">string</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a1f8baf28bd436a7305a3d98521c2657f">selection_text</a>() const;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a34f030a190689d723d3d093836750bbd">  236</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a34f030a190689d723d3d093836750bbd">scroll_selection</a>(<span class="keywordtype">int</span> delta_rows);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#aee55e7298c2d4f6ed45dc75fa1397d7a">  242</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#aee55e7298c2d4f6ed45dc75fa1397d7a">set_copy_on_select</a>(<span class="keywordtype">bool</span> enable) noexcept { copy_on_select_ = enable; }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#ac5d2739f11f4a2981696444c212ed251">  248</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#ac5d2739f11f4a2981696444c212ed251">copy_on_select</a>() const noexcept { <span class="keywordflow">return</span> copy_on_select_; }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#abe60f14e00f96c9687161d32e6cb4bc7">  254</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#abe60f14e00f96c9687161d32e6cb4bc7">set_clipboard_writer</a>(function&lt;<span class="keywordtype">void</span>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>)&gt; writer) { clipboard_writer_ = _NEFORCE <a class="code hl_function" href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">move</a>(writer); }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a8655805b22583a0d994f8b473dcb9add">  260</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a8655805b22583a0d994f8b473dcb9add">set_selection_enabled</a>(<span class="keywordtype">bool</span> enable) <span class="keyword">noexcept</span> { selection_enabled_ = enable; }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#ae609b30754ddcc9909945ec6e41ca0fb">  266</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#ae609b30754ddcc9909945ec6e41ca0fb">selection_enabled</a>() const noexcept { <span class="keywordflow">return</span> selection_enabled_; }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classneforce_1_1tui_1_1reconciler.html#a5dee15631303c90118e461372829ea00">  276</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1tui_1_1reconciler.html#a5dee15631303c90118e461372829ea00">set_term_size</a>(<span class="keywordtype">int</span> width, <span class="keywordtype">int</span> height) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <a class="code hl_class" href="classsys__console.html">sys_console</a>&amp; console_;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <a class="code hl_class" href="classneforce_1_1serial__executor.html">serial_executor</a>&amp; strand_;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <a class="code hl_class" href="classneforce_1_1reactor.html">reactor</a>&amp; ctx_;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1component__base.html">component_base</a>* root_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordtype">int</span> term_w_ = 80;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordtype">int</span> term_h_ = 24;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keywordtype">int</span> painted_w_ = 0;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordtype">int</span> painted_h_ = 0;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1theme.html">theme</a> theme_{<a class="code hl_variable" href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">dark_theme</a>};</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    <a class="code hl_class" href="classneforce_1_1tui_1_1screen.html">screen</a> current_screen_{80, 24};</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    screen prev_screen_{80, 24};</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    focus_manager focus_mgr_;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    keymap shortcuts_;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    event_dispatcher event_dispatcher_;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    renderer renderer_;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    element prev_tree_;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    vector&lt;layout_rect&gt; prev_layout_;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    function&lt;void(string_view)&gt; output_sink_;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordtype">bool</span> dirty_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keywordtype">bool</span> mounted_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keywordtype">bool</span> synchronized_output_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keywordtype">int</span> forced_w_ = 0;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="keywordtype">int</span> forced_h_ = 0;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keywordtype">bool</span> update_pending_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordtype">bool</span> rendering_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    screen_selection selection_;</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keyword">static</span> reconciler* active_instance_;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordtype">bool</span> focused_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keywordtype">bool</span> selecting_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordtype">bool</span> copy_on_select_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="keywordtype">int</span> select_origin_x_ = 0;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keywordtype">int</span> select_origin_y_ = 0;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordtype">bool</span> selection_enabled_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    function&lt;void(string_view)&gt; clipboard_writer_;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keywordtype">void</span> refresh_term_size();</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keywordtype">void</span> setup_tree(component_base* comp);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keywordtype">bool</span> handle_selection_mouse(<span class="keyword">const</span> mouse_event&amp; e);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="keywordtype">bool</span> write_selection(<span class="keywordtype">bool</span> keep);</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>};</div>
 </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> <span class="comment">// TUI</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>NEFORCE_END_TUI__</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_RECONCILER_HPP__</span></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1io__context_html"><div class="ttname"><a href="classneforce_1_1io__context.html">neforce::io_context</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="io__context_8hpp_source.html#l00064">io_context.hpp:64</a></div></div>
-<div class="ttc" id="aclassneforce_1_1strand_html"><div class="ttname"><a href="classneforce_1_1strand.html">neforce::strand</a></div><div class="ttdoc">串行化执行器</div><div class="ttdef"><b>定义</b> <a href="strand_8hpp_source.html#l00030">strand.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1sys__console_html"><div class="ttname"><a href="classneforce_1_1sys__console.html">neforce::sys_console</a></div><div class="ttdoc">系统控制台单例类</div><div class="ttdef"><b>定义</b> <a href="console_8hpp_source.html#l00062">console.hpp:62</a></div></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></div><div class="ttdoc">组件基类</div><div class="ttdef"><b>定义</b> <a href="component_8hpp_source.html#l00036">component.hpp:36</a></div></div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_RECONCILER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html"><div class="ttname"><a href="classneforce_1_1reactor.html">neforce::reactor</a></div><div class="ttdoc">统一异步操作核心</div><div class="ttdef"><b>定义</b> <a href="reactor_8hpp_source.html#l00108">reactor.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1serial__executor_html"><div class="ttname"><a href="classneforce_1_1serial__executor.html">neforce::serial_executor</a></div><div class="ttdoc">串行执行器</div><div class="ttdef"><b>定义</b> <a href="serial__executor_8hpp_source.html#l00039">serial_executor.hpp:39</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1component__base_html"><div class="ttname"><a href="classneforce_1_1tui_1_1component__base.html">neforce::tui::component_base</a></div><div class="ttdoc">组件基类</div><div class="ttdef"><b>定义</b> <a href="component_8hpp_source.html#l00038">component.hpp:38</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1keymap_html"><div class="ttname"><a href="classneforce_1_1tui_1_1keymap.html">neforce::tui::keymap</a></div><div class="ttdoc">快捷键表</div><div class="ttdef"><b>定义</b> <a href="keymap_8hpp_source.html#l00057">keymap.hpp:57</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a07c11b1c1de86e3898f2d326a5acff37"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a07c11b1c1de86e3898f2d326a5acff37">neforce::tui::reconciler::invalidate</a></div><div class="ttdeci">void invalidate()</div><div class="ttdoc">丢弃帧缓冲并强制整屏重绘</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a0f556b5c5d1dc2cdee6cfdfe04c3458b"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a0f556b5c5d1dc2cdee6cfdfe04c3458b">neforce::tui::reconciler::dispatch_paste</a></div><div class="ttdeci">bool dispatch_paste(const paste_event &amp;e)</div><div class="ttdoc">分发粘贴事件到焦点组件</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a14b77cd8ae9c1b1f79e236d3036843c4"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a14b77cd8ae9c1b1f79e236d3036843c4">neforce::tui::reconciler::dispatch_mouse</a></div><div class="ttdeci">bool dispatch_mouse(const mouse_event &amp;e)</div><div class="ttdoc">分发鼠标事件</div></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a1915226612587a15571dfb7cd8ee5b81"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">neforce::tui::reconciler::is_dirty</a></div><div class="ttdeci">bool is_dirty() const noexcept</div><div class="ttdoc">是否有待渲染的脏标记</div><div class="ttdef"><b>定义</b> <a href="#l00093">reconciler.hpp:93</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a1915226612587a15571dfb7cd8ee5b81"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a1915226612587a15571dfb7cd8ee5b81">neforce::tui::reconciler::is_dirty</a></div><div class="ttdeci">bool is_dirty() const noexcept</div><div class="ttdoc">是否有待渲染的脏标记</div><div class="ttdef"><b>定义</b> <a href="#l00122">reconciler.hpp:122</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a1b6541a04c83a716841c91f3bf7304d5"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a1b6541a04c83a716841c91f3bf7304d5">neforce::tui::reconciler::flush</a></div><div class="ttdeci">void flush()</div><div class="ttdoc">有脏标记则执行渲染管线</div></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a2dbcb5ff39adea1cf196997bc986fc54"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a2dbcb5ff39adea1cf196997bc986fc54">neforce::tui::reconciler::reconciler</a></div><div class="ttdeci">reconciler(sys_console &amp;console, strand &amp;s, io_context &amp;ctx)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a1f8baf28bd436a7305a3d98521c2657f"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a1f8baf28bd436a7305a3d98521c2657f">neforce::tui::reconciler::selection_text</a></div><div class="ttdeci">string selection_text() const</div><div class="ttdoc">获取选区文本</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a34f030a190689d723d3d093836750bbd"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a34f030a190689d723d3d093836750bbd">neforce::tui::reconciler::scroll_selection</a></div><div class="ttdeci">void scroll_selection(int delta_rows)</div><div class="ttdoc">平移选区</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a42adc9b1551a8dafa55075d11b35cc5e"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a42adc9b1551a8dafa55075d11b35cc5e">neforce::tui::reconciler::schedule_render_callback</a></div><div class="ttdeci">function&lt; void(component_base *)&gt; schedule_render_callback()</div><div class="ttdoc">获取组件调度回调</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a42d32b9e596930d2813342493262f59c"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a42d32b9e596930d2813342493262f59c">neforce::tui::reconciler::set_output_sink</a></div><div class="ttdeci">void set_output_sink(function&lt; void(string_view)&gt; sink)</div><div class="ttdoc">设置帧输出接收方</div><div class="ttdef"><b>定义</b> <a href="#l00202">reconciler.hpp:202</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a4c0b436fb86e1e58ab4089a214bb1901"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a4c0b436fb86e1e58ab4089a214bb1901">neforce::tui::reconciler::shortcuts</a></div><div class="ttdeci">const keymap &amp; shortcuts() const noexcept</div><div class="ttdoc">获取快捷键表</div><div class="ttdef"><b>定义</b> <a href="#l00165">reconciler.hpp:165</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a5a2e5e33e8452eda1b3b6f3df22e20d1"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a5a2e5e33e8452eda1b3b6f3df22e20d1">neforce::tui::reconciler::shortcuts</a></div><div class="ttdeci">keymap &amp; shortcuts() noexcept</div><div class="ttdoc">获取快捷键表</div><div class="ttdef"><b>定义</b> <a href="#l00159">reconciler.hpp:159</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a5dee15631303c90118e461372829ea00"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a5dee15631303c90118e461372829ea00">neforce::tui::reconciler::set_term_size</a></div><div class="ttdeci">void set_term_size(int width, int height) noexcept</div><div class="ttdoc">强制终端尺寸</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a605d6d93e19226f67395c21c3c71c8eb"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a605d6d93e19226f67395c21c3c71c8eb">neforce::tui::reconciler::synchronized_output</a></div><div class="ttdeci">bool synchronized_output() const noexcept</div><div class="ttdoc">是否启用同步输出</div><div class="ttdef"><b>定义</b> <a href="#l00194">reconciler.hpp:194</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a67f339f4617e83d8a68a8f10d648ef6e"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a67f339f4617e83d8a68a8f10d648ef6e">neforce::tui::reconciler::dispatch_focus</a></div><div class="ttdeci">bool dispatch_focus(const focus_event &amp;e)</div><div class="ttdoc">分发终端焦点事件</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a728f68383fb4894d40682c89872ad951"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a728f68383fb4894d40682c89872ad951">neforce::tui::reconciler::set_synchronized_output</a></div><div class="ttdeci">void set_synchronized_output(bool enable) noexcept</div><div class="ttdoc">开关同步输出</div><div class="ttdef"><b>定义</b> <a href="#l00188">reconciler.hpp:188</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a7813bd22ff6dd0e7129ab348688877a4"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a7813bd22ff6dd0e7129ab348688877a4">neforce::tui::reconciler::frame</a></div><div class="ttdeci">const screen &amp; frame() const noexcept</div><div class="ttdoc">获取最近一帧的帧缓冲</div><div class="ttdef"><b>定义</b> <a href="#l00130">reconciler.hpp:130</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a7fd1e6e8af07274b3ef4437ccbc9466a"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a7fd1e6e8af07274b3ef4437ccbc9466a">neforce::tui::reconciler::reconciler</a></div><div class="ttdeci">reconciler(sys_console &amp;console, serial_executor &amp;s, reactor &amp;ctx)</div><div class="ttdoc">构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a8457f97436a24e16c91ff7d31e35a541"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a8457f97436a24e16c91ff7d31e35a541">neforce::tui::reconciler::set_color_depth</a></div><div class="ttdeci">void set_color_depth(color_depth depth)</div><div class="ttdoc">设置帧输出颜色深度</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a8468aabf0c7f00196adf0c849e6df893"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a8468aabf0c7f00196adf0c849e6df893">neforce::tui::reconciler::selection</a></div><div class="ttdeci">const screen_selection &amp; selection() const noexcept</div><div class="ttdoc">获取当前屏幕选区</div><div class="ttdef"><b>定义</b> <a href="#l00208">reconciler.hpp:208</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a8655805b22583a0d994f8b473dcb9add"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a8655805b22583a0d994f8b473dcb9add">neforce::tui::reconciler::set_selection_enabled</a></div><div class="ttdeci">void set_selection_enabled(bool enable) noexcept</div><div class="ttdoc">开关鼠标拖选</div><div class="ttdef"><b>定义</b> <a href="#l00260">reconciler.hpp:260</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a8da45d00e3d4c7feb99b43ea28b45e49"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a8da45d00e3d4c7feb99b43ea28b45e49">neforce::tui::reconciler::frame_layout</a></div><div class="ttdeci">const vector&lt; layout_rect &gt; &amp; frame_layout() const noexcept</div><div class="ttdoc">获取最近一帧的布局结果</div><div class="ttdef"><b>定义</b> <a href="#l00136">reconciler.hpp:136</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a91e5c1bdd87abf2b6f9bbd02c858dbc7"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a91e5c1bdd87abf2b6f9bbd02c858dbc7">neforce::tui::reconciler::mark_dirty</a></div><div class="ttdeci">void mark_dirty()</div><div class="ttdoc">强制全量重绘</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a997e324ab4fa40ed1594a9fda7681791"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a997e324ab4fa40ed1594a9fda7681791">neforce::tui::reconciler::dispatch_key</a></div><div class="ttdeci">bool dispatch_key(const key_event &amp;e)</div><div class="ttdoc">分发键盘事件到焦点组件</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a9a96556e14a218b2b655a3d12cb1ccf6"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a9a96556e14a218b2b655a3d12cb1ccf6">neforce::tui::reconciler::frame_tree</a></div><div class="ttdeci">const element &amp; frame_tree() const noexcept</div><div class="ttdoc">获取最近一帧的元素树</div><div class="ttdef"><b>定义</b> <a href="#l00142">reconciler.hpp:142</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_a9d9af27a1906926e73642b9fdb53186c"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#a9d9af27a1906926e73642b9fdb53186c">neforce::tui::reconciler::mount</a></div><div class="ttdeci">void mount(component_base *root)</div><div class="ttdoc">挂载根组件</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_aa797fa3b2d5ca8ce0cb217c6277e1e2e"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#aa797fa3b2d5ca8ce0cb217c6277e1e2e">neforce::tui::reconciler::focused</a></div><div class="ttdeci">bool focused() const noexcept</div><div class="ttdoc">终端是否处于焦点</div><div class="ttdef"><b>定义</b> <a href="#l00111">reconciler.hpp:111</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_aac38021be1cbe7186a50a0877e6f9154"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#aac38021be1cbe7186a50a0877e6f9154">neforce::tui::reconciler::active_instance</a></div><div class="ttdeci">static reconciler * active_instance() noexcept</div><div class="ttdoc">当前进程内最近构造的 reconciler</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_abe60f14e00f96c9687161d32e6cb4bc7"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#abe60f14e00f96c9687161d32e6cb4bc7">neforce::tui::reconciler::set_clipboard_writer</a></div><div class="ttdeci">void set_clipboard_writer(function&lt; void(string_view)&gt; writer)</div><div class="ttdoc">设置剪贴板写入回调</div><div class="ttdef"><b>定义</b> <a href="#l00254">reconciler.hpp:254</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_ac53828ca464e5b3c0bbeb1f19fd5c38b"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#ac53828ca464e5b3c0bbeb1f19fd5c38b">neforce::tui::reconciler::copy_selection</a></div><div class="ttdeci">bool copy_selection()</div><div class="ttdoc">复制当前选区并清空</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_ac5d2739f11f4a2981696444c212ed251"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#ac5d2739f11f4a2981696444c212ed251">neforce::tui::reconciler::copy_on_select</a></div><div class="ttdeci">bool copy_on_select() const noexcept</div><div class="ttdoc">是否启用&quot;松开鼠标即复制&quot;</div><div class="ttdef"><b>定义</b> <a href="#l00248">reconciler.hpp:248</a></div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_ad996d2d8c1f45c1275290d9bc1208e8a"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#ad996d2d8c1f45c1275290d9bc1208e8a">neforce::tui::reconciler::schedule_update</a></div><div class="ttdeci">void schedule_update(component_base *comp)</div><div class="ttdoc">调度组件更新</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_ae609b30754ddcc9909945ec6e41ca0fb"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#ae609b30754ddcc9909945ec6e41ca0fb">neforce::tui::reconciler::selection_enabled</a></div><div class="ttdeci">bool selection_enabled() const noexcept</div><div class="ttdoc">是否启用鼠标拖选</div><div class="ttdef"><b>定义</b> <a href="#l00266">reconciler.hpp:266</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_aee55e7298c2d4f6ed45dc75fa1397d7a"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#aee55e7298c2d4f6ed45dc75fa1397d7a">neforce::tui::reconciler::set_copy_on_select</a></div><div class="ttdeci">void set_copy_on_select(bool enable) noexcept</div><div class="ttdoc">开关&quot;松开鼠标即复制&quot;</div><div class="ttdef"><b>定义</b> <a href="#l00242">reconciler.hpp:242</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_af63c321f50250321b5c05865cd0c2f12"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#af63c321f50250321b5c05865cd0c2f12">neforce::tui::reconciler::clear_selection</a></div><div class="ttdeci">void clear_selection()</div><div class="ttdoc">清空选区</div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_af65c29ecb7dd724bc1e9c9bc75d42aa5"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#af65c29ecb7dd724bc1e9c9bc75d42aa5">neforce::tui::reconciler::color_depth_mode</a></div><div class="ttdeci">color_depth color_depth_mode() const noexcept</div><div class="ttdoc">获取当前颜色深度</div></div>
 <div class="ttc" id="aclassneforce_1_1tui_1_1reconciler_html_afe8660fb11f27965d65d62dcf13cae4d"><div class="ttname"><a href="classneforce_1_1tui_1_1reconciler.html#afe8660fb11f27965d65d62dcf13cae4d">neforce::tui::reconciler::set_theme</a></div><div class="ttdeci">void set_theme(const theme &amp;t)</div><div class="ttdoc">应用主题</div></div>
-<div class="ttc" id="aclassneforce_1_1tui_1_1screen_html"><div class="ttname"><a href="classneforce_1_1tui_1_1screen.html">neforce::tui::screen</a></div><div class="ttdoc">终端屏幕帧缓冲</div><div class="ttdef"><b>定义</b> <a href="screen_8hpp_source.html#l00175">screen.hpp:175</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1screen_html"><div class="ttname"><a href="classneforce_1_1tui_1_1screen.html">neforce::tui::screen</a></div><div class="ttdoc">终端屏幕帧缓冲</div><div class="ttdef"><b>定义</b> <a href="screen_8hpp_source.html#l00366">screen.hpp:366</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aclasssys__console_html"><div class="ttname"><a href="classsys__console.html">sys_console</a></div><div class="ttdoc">系统控制台单例类</div></div>
 <div class="ttc" id="acomponent_8hpp_html"><div class="ttname"><a href="component_8hpp.html">component.hpp</a></div><div class="ttdoc">TUI组件基类</div></div>
 <div class="ttc" id="aconsole_8hpp_html"><div class="ttname"><a href="console_8hpp.html">console.hpp</a></div><div class="ttdoc">控制台输入输出工具</div></div>
 <div class="ttc" id="aevent__dispatcher_8hpp_html"><div class="ttname"><a href="event__dispatcher_8hpp.html">event_dispatcher.hpp</a></div><div class="ttdoc">事件分发器</div></div>
 <div class="ttc" id="afocus__manager_8hpp_html"><div class="ttname"><a href="focus__manager_8hpp.html">focus_manager.hpp</a></div><div class="ttdoc">焦点管理器</div></div>
 <div class="ttc" id="agroup___console_i_o_html_ga6e5d10278d37ee985e2fa511123e4b2b"><div class="ttname"><a href="group___console_i_o.html#ga6e5d10278d37ee985e2fa511123e4b2b">neforce::console</a></div><div class="ttdeci">sys_console &amp; console</div><div class="ttdoc">全局控制台实例</div></div>
-<div class="ttc" id="agroup___t_u_i_html_ga41217bfd0af3992bd574656d88835808"><div class="ttname"><a href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">neforce::tui::dark_theme</a></div><div class="ttdeci">constexpr theme dark_theme</div><div class="ttdoc">预置暗色主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00215">style.hpp:215</a></div></div>
+<div class="ttc" id="agroup___shift_algorithms_html_gae346eba5fb576da65e097b60463d3790"><div class="ttname"><a href="group___shift_algorithms.html#gae346eba5fb576da65e097b60463d3790">neforce::move</a></div><div class="ttdeci">constexpr Iterator2 move(Iterator1 first, Iterator1 last, Iterator2 result) noexcept(noexcept(inner::__move_aux(first, last, result)))</div><div class="ttdoc">移动范围元素</div><div class="ttdef"><b>定义</b> <a href="shift_8hpp_source.html#l00347">shift.hpp:347</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga2f16d8b35a2565cd68ac986a1cdf8b21"><div class="ttname"><a href="group___t_u_i.html#ga2f16d8b35a2565cd68ac986a1cdf8b21">neforce::tui::color_depth</a></div><div class="ttdeci">color_depth</div><div class="ttdoc">终端颜色深度</div><div class="ttdef"><b>定义</b> <a href="screen_8hpp_source.html#l00249">screen.hpp:249</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga41217bfd0af3992bd574656d88835808"><div class="ttname"><a href="group___t_u_i.html#ga41217bfd0af3992bd574656d88835808">neforce::tui::dark_theme</a></div><div class="ttdeci">constexpr theme dark_theme</div><div class="ttdoc">预置暗色主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00235">style.hpp:235</a></div></div>
+<div class="ttc" id="akeymap_8hpp_html"><div class="ttname"><a href="keymap_8hpp.html">keymap.hpp</a></div><div class="ttdoc">快捷键表</div></div>
 <div class="ttc" id="alayout_8hpp_html"><div class="ttname"><a href="layout_8hpp.html">layout.hpp</a></div><div class="ttdoc">Flexbox布局引擎</div></div>
 <div class="ttc" id="arenderer_8hpp_html"><div class="ttname"><a href="renderer_8hpp.html">renderer.hpp</a></div><div class="ttdoc">元素树渲染器</div></div>
 <div class="ttc" id="ascreen_8hpp_html"><div class="ttname"><a href="screen_8hpp.html">screen.hpp</a></div><div class="ttdoc">终端帧缓冲抽象</div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00047">events.hpp:47</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1mouse__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1mouse__event.html">neforce::tui::mouse_event</a></div><div class="ttdoc">鼠标事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00134">events.hpp:134</a></div></div>
-<div class="ttc" id="astructneforce_1_1tui_1_1theme_html"><div class="ttname"><a href="structneforce_1_1tui_1_1theme.html">neforce::tui::theme</a></div><div class="ttdoc">主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00180">style.hpp:180</a></div></div>
+<div class="ttc" id="aselection_8hpp_html"><div class="ttname"><a href="selection_8hpp.html">selection.hpp</a></div><div class="ttdoc">屏幕选区</div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1focus__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1focus__event.html">neforce::tui::focus_event</a></div><div class="ttdoc">终端焦点事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00164">events.hpp:164</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1key__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1key__event.html">neforce::tui::key_event</a></div><div class="ttdoc">键盘事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00056">events.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1mouse__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1mouse__event.html">neforce::tui::mouse_event</a></div><div class="ttdoc">鼠标事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00145">events.hpp:145</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1paste__event_html"><div class="ttname"><a href="structneforce_1_1tui_1_1paste__event.html">neforce::tui::paste_event</a></div><div class="ttdoc">粘贴事件</div><div class="ttdef"><b>定义</b> <a href="events_8hpp_source.html#l00173">events.hpp:173</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1screen__selection_html"><div class="ttname"><a href="structneforce_1_1tui_1_1screen__selection.html">neforce::tui::screen_selection</a></div><div class="ttdoc">屏幕选区</div><div class="ttdef"><b>定义</b> <a href="selection_8hpp_source.html#l00028">selection.hpp:28</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1theme_html"><div class="ttname"><a href="structneforce_1_1tui_1_1theme.html">neforce::tui::theme</a></div><div class="ttdoc">主题</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00183">style.hpp:183</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -205,7 +335,7 @@ $(function(){initNavTree('reconciler_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><a href="reconciler_8hpp.html">reconciler.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

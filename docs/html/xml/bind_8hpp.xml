@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="bind_8hpp" kind="file" language="C++">
     <compoundname>bind.hpp</compoundname>
     <includes refid="functor_8hpp" local="yes">NeForce/core/functional/functor.hpp</includes>
@@ -37,18 +37,22 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="14">
-        <label>NeForce/core/functional/hash.hpp</label>
-        <link refid="hash_8hpp"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
       <node id="8">
         <label>NeForce/core/functional/invoke.hpp</label>
         <link refid="invoke_8hpp"/>
         <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NeForce/core/hash/fnv.hpp</label>
+        <link refid="fnv_8hpp"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>NeForce/core/hash/hash.hpp</label>
+        <link refid="hash_8hpp"/>
+        <childnode refid="3" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -57,16 +61,18 @@
         <childnode refid="14" relation="include">
         </childnode>
       </node>
-      <node id="15">
-        <label>NeForce/core/memory/bit.hpp</label>
-        <link refid="bit_8hpp"/>
-        <childnode refid="4" relation="include">
+      <node id="17">
+        <label>NeForce/core/numeric/constants.hpp</label>
+        <link refid="constants_8hpp_source"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="16">
-        <label>NeForce/core/memory/endian.hpp</label>
-        <link refid="endian_8hpp"/>
-        <childnode refid="3" relation="include">
+      <node id="18">
+        <label>NeForce/core/numeric/numeric_traits.hpp</label>
+        <link refid="numeric__traits_8hpp"/>
+        <childnode refid="4" relation="include">
         </childnode>
       </node>
       <node id="3">
@@ -96,7 +102,7 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -110,11 +116,13 @@
         <link refid="tuple_8hpp"/>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
       </node>
       <node id="6">
         <label>cassert</label>
       </node>
-      <node id="17">
+      <node id="15">
         <label>utility</label>
       </node>
     </incdepgraph>
@@ -168,7 +176,7 @@
 <codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">mem_func_traits_base<sp/>{</highlight></codeline>
 <codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">result_type<sp/>=<sp/>Res;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">maybe_type<sp/>=<sp/>unary_or_binary_function&lt;Res,<sp/>Class*,<sp/>Args...&gt;;<sp/></highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">arity<sp/>=<sp/>integral_constant&lt;<ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">...(Args)&gt;;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">arity<sp/>=<sp/>integral_constant&lt;size_t,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">...(Args)&gt;;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="42"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight></codeline>
 <codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__NEFORCE_MEMFUNC_TRAITS_BASE(CV,<sp/>REF)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
@@ -487,7 +495,7 @@
 <codeline lineno="514"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="521"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
 <codeline lineno="522" refid="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4_1a743b9e69e9cf03533df2870209041c4d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>NEFORCE_CONSTEXPR20<sp/><ref refid="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4_1a743b9e69e9cf03533df2870209041c4d" kindref="member">binder</ref>(Func<sp/>func,<sp/>Args&amp;&amp;...<sp/>args)<sp/>:</highlight></codeline>
-<codeline lineno="523"><highlight class="normal"><sp/><sp/><sp/><sp/>functor_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Func&gt;(func)),</highlight></codeline>
+<codeline lineno="523"><highlight class="normal"><sp/><sp/><sp/><sp/>functor_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Func&gt;(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>)),</highlight></codeline>
 <codeline lineno="524"><highlight class="normal"><sp/><sp/><sp/><sp/>bound_args_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Args&gt;(args)...)<sp/>{}</highlight></codeline>
 <codeline lineno="525"><highlight class="normal"></highlight></codeline>
 <codeline lineno="526" refid="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4_1a70e6ec6e938d8fd49fb373fc1c33b426" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4_1a70e6ec6e938d8fd49fb373fc1c33b426" kindref="member">binder</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1binder_3_01_func_07_bound_args_8_8_8_08_4_1a743b9e69e9cf03533df2870209041c4d" kindref="member">binder</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;<sp/></highlight></codeline>
@@ -539,7 +547,7 @@
 <codeline lineno="616"><highlight class="normal"></highlight></codeline>
 <codeline lineno="623"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
 <codeline lineno="624" refid="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4_1aaab28d28b7b2330caad3e14438ed91fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/>NEFORCE_CONSTEXPR20<sp/><ref refid="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4_1aaab28d28b7b2330caad3e14438ed91fa" kindref="member">bindrer</ref>(Func<sp/>func,<sp/>Args&amp;&amp;...<sp/>args)<sp/>:</highlight></codeline>
-<codeline lineno="625"><highlight class="normal"><sp/><sp/><sp/><sp/>functor_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Func&gt;(func)),</highlight></codeline>
+<codeline lineno="625"><highlight class="normal"><sp/><sp/><sp/><sp/>functor_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Func&gt;(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>)),</highlight></codeline>
 <codeline lineno="626"><highlight class="normal"><sp/><sp/><sp/><sp/>bound_args_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Args&gt;(args)...)<sp/>{}</highlight></codeline>
 <codeline lineno="627"><highlight class="normal"></highlight></codeline>
 <codeline lineno="628" refid="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4_1a4ff4a7b23c319b443cab2af248277b90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4_1a4ff4a7b23c319b443cab2af248277b90" kindref="member">bindrer</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classneforce_1_1bindrer_3_01_res_00_01_func_07_bound_args_8_8_8_08_4_1aaab28d28b7b2330caad3e14438ed91fa" kindref="member">bindrer</ref>&amp;)<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;<sp/></highlight></codeline>
@@ -617,7 +625,7 @@
 <codeline lineno="743"><highlight class="normal">NEFORCE_DEPRECATED_FOR(</highlight><highlight class="stringliteral">&quot;use<sp/>lambda<sp/>or<sp/>bind_front<sp/>instead<sp/>of<sp/>bind&quot;</highlight><highlight class="normal">)</highlight></codeline>
 <codeline lineno="744"><highlight class="normal">NEFORCE_NODISCARD</highlight></codeline>
 <codeline lineno="745" refid="group___function_binders_1ga7d545effd5c29c85f733bdf64a7cf8f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>constexpr<sp/><ref refid="group___function_binders_1ga0ad4b5ae810daf9c83c7afe71719aa52" kindref="member">bind_helper_t</ref>&lt;<ref refid="group___base_type_qualifier_check_1ga5d164f7facbe7c232244a5c3dd84b55c" kindref="member">is_integral_like_v</ref>&lt;Func&gt;,<sp/>Func,<sp/>BoundArgs...&gt;<sp/><ref refid="group___function_binders_1ga7d545effd5c29c85f733bdf64a7cf8f4" kindref="member">bind</ref>(Func&amp;&amp;<sp/>func,<sp/>BoundArgs&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
-<codeline lineno="746"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1ga0ad4b5ae810daf9c83c7afe71719aa52" kindref="member">bind_helper_t</ref>&lt;</highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/>Func,<sp/>BoundArgs...&gt;(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(func),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;BoundArgs&gt;</ref>(args)...);</highlight></codeline>
+<codeline lineno="746"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1ga0ad4b5ae810daf9c83c7afe71719aa52" kindref="member">bind_helper_t</ref>&lt;</highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/>Func,<sp/>BoundArgs...&gt;(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;BoundArgs&gt;</ref>(args)...);</highlight></codeline>
 <codeline lineno="747"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="748"><highlight class="normal"></highlight></codeline>
 <codeline lineno="749"><highlight class="normal"></highlight></codeline>
@@ -633,7 +641,7 @@
 <codeline lineno="781"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Res,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Func,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>BoundArgs&gt;</highlight></codeline>
 <codeline lineno="782"><highlight class="normal">NEFORCE_DEPRECATED_FOR(</highlight><highlight class="stringliteral">&quot;use<sp/>lambda<sp/>or<sp/>bind_front<sp/>instead<sp/>of<sp/>bind&quot;</highlight><highlight class="normal">)</highlight></codeline>
 <codeline lineno="783" refid="group___function_binders_1ga11206fd9af48d466a8dc3c3d13d42e3a" refkind="member"><highlight class="normal">NEFORCE_NODISCARD<sp/>constexpr<sp/><ref refid="group___function_binders_1gab72476a6545e0b26a1d3a4b5a12f46c0" kindref="member">bindr_helper_t</ref>&lt;Res,<sp/>Func,<sp/>BoundArgs...&gt;<sp/><ref refid="group___function_binders_1ga7d545effd5c29c85f733bdf64a7cf8f4" kindref="member">bind</ref>(Func&amp;&amp;<sp/>func,<sp/>BoundArgs&amp;&amp;...<sp/>args)<sp/>{</highlight></codeline>
-<codeline lineno="784"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1gab72476a6545e0b26a1d3a4b5a12f46c0" kindref="member">bindr_helper_t</ref>&lt;Res,<sp/>Func,<sp/>BoundArgs...&gt;(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(func),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;BoundArgs&gt;</ref>(args)...);</highlight></codeline>
+<codeline lineno="784"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1gab72476a6545e0b26a1d3a4b5a12f46c0" kindref="member">bindr_helper_t</ref>&lt;Res,<sp/>Func,<sp/>BoundArgs...&gt;(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;BoundArgs&gt;</ref>(args)...);</highlight></codeline>
 <codeline lineno="785"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="786"><highlight class="normal"></highlight></codeline>
 <codeline lineno="787"><highlight class="normal"></highlight></codeline>
@@ -677,7 +685,7 @@
 <codeline lineno="841"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Fn,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
 <codeline lineno="842" refid="structneforce_1_1binder__front_1a3f28ca9f6c367f55b1c5bca505ff3f41" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="structneforce_1_1binder__front_1a3f28ca9f6c367f55b1c5bca505ff3f41" kindref="member">binder_front</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>p,<sp/>Fn&amp;&amp;<sp/>func,<sp/>Args&amp;&amp;...<sp/>args)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight></codeline>
 <codeline lineno="843"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1conjunction" kindref="compound">conjunction&lt;is_nothrow_constructible&lt;Func, Fn&gt;</ref>,<sp/><ref refid="structneforce_1_1is__nothrow__constructible" kindref="compound">is_nothrow_constructible&lt;BoundArgs, Args&gt;</ref>...&gt;::value)<sp/>:</highlight></codeline>
-<codeline lineno="844"><highlight class="normal"><sp/><sp/><sp/><sp/>func_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Fn&gt;(func)),</highlight></codeline>
+<codeline lineno="844"><highlight class="normal"><sp/><sp/><sp/><sp/>func_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Fn&gt;(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>)),</highlight></codeline>
 <codeline lineno="845"><highlight class="normal"><sp/><sp/><sp/><sp/>bound_args_(_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward</ref>&lt;Args&gt;(args)...)<sp/>{</highlight></codeline>
 <codeline lineno="846"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">...(Args)<sp/>==<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">...(BoundArgs),<sp/></highlight><highlight class="stringliteral">&quot;Wrong<sp/>number<sp/>of<sp/>arguments&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="847"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
@@ -720,7 +728,7 @@
 <codeline lineno="924"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Func,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal">...<sp/>Args&gt;</highlight></codeline>
 <codeline lineno="925" refid="group___function_binders_1ga5adb9c96259605477518e606595e1413" refkind="member"><highlight class="normal">NEFORCE_NODISCARD<sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1gacb57e911807b370168fa88364773c4b3" kindref="member">binder_front_type</ref>&lt;Func,<sp/>Args...&gt;<sp/><ref refid="group___function_binders_1ga5adb9c96259605477518e606595e1413" kindref="member">bind_front</ref>(Func&amp;&amp;<sp/>func,<sp/>Args&amp;&amp;...<sp/>args)<sp/></highlight><highlight class="keyword">noexcept</highlight><highlight class="normal">(</highlight></codeline>
 <codeline lineno="926"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structneforce_1_1is__nothrow__constructible" kindref="compound">is_nothrow_constructible</ref>&lt;<ref refid="group___function_binders_1gacb57e911807b370168fa88364773c4b3" kindref="member">binder_front_type</ref>&lt;Func,<sp/>Args...&gt;,<sp/>int,<sp/>Func,<sp/>Args...&gt;::value)<sp/>{</highlight></codeline>
-<codeline lineno="927"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1gacb57e911807b370168fa88364773c4b3" kindref="member">binder_front_type</ref>&lt;Func,<sp/>Args...&gt;(0,<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(func),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
+<codeline lineno="927"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="group___function_binders_1gacb57e911807b370168fa88364773c4b3" kindref="member">binder_front_type</ref>&lt;Func,<sp/>Args...&gt;(0,<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Func&gt;</ref>(<ref refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" kindref="member">func</ref>),<sp/>_NEFORCE<sp/><ref refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" kindref="member">forward&lt;Args&gt;</ref>(args)...);</highlight></codeline>
 <codeline lineno="928"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="929"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>FunctionBinders</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="931"><highlight class="normal"></highlight></codeline>

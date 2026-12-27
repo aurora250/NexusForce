@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1ranges_1_1drop__while__view" kind="class" language="C++" prot="public">
     <compoundname>neforce::ranges::drop_while_view</compoundname>
     <basecompoundref refid="structneforce_1_1ranges_1_1view__base" prot="public" virt="non-virtual">neforce::ranges::view_base&lt; drop_while_view&lt; V, Pred &gt; &gt;</basecompoundref>
+    <includes refid="drop__while__view_8hpp" local="no">drop_while_view.hpp</includes>
     <templateparamlist>
       <param>
         <type>View</type>
@@ -15,116 +16,124 @@
     </templateparamlist>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ab579ebfc56e86b88076cf497dcf19bfe" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &gt;().begin())</type>
+        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &gt;().<ref refid="classneforce_1_1ranges_1_1drop__while__view_1a4e8284af62ea647db914b15fd411fa54" kindref="member">begin</ref>())</type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::base_iterator = decltype(_NEFORCE declval&lt;remove_const_t&lt;V&gt;&gt;().begin())</definition>
         <argsstring></argsstring>
         <name>base_iterator</name>
         <qualifiedname>neforce::ranges::drop_while_view::base_iterator</qualifiedname>
         <briefdescription>
+<para>底层可修改迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="902" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="902" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="175" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="175" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ab21dd762d5a0a0fe0d81e9be0f842de2" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &gt;().end())</type>
+        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___remove_qualifiers_1gadd1089c72d20cd28c493bf637f0bfc68" kindref="member">remove_const_t</ref>&lt; V &gt; &gt;().<ref refid="classneforce_1_1ranges_1_1drop__while__view_1ae7de2023db63cdbe34593cebb221f89c" kindref="member">end</ref>())</type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::base_sentinel = decltype(_NEFORCE declval&lt;remove_const_t&lt;V&gt;&gt;().end())</definition>
         <argsstring></argsstring>
         <name>base_sentinel</name>
         <qualifiedname>neforce::ranges::drop_while_view::base_sentinel</qualifiedname>
         <briefdescription>
+<para>底层可修改 sentinel 类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="903" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="903" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="176" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="176" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1a02e0af38b0eaef3ec53dbb4d19c86124" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___add_qualifiers_1ga9c01bc825fba47d2a71ca3fdb897288f" kindref="member">add_const_t</ref>&lt; V &gt; &gt;().begin())</type>
-        <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_base_iterator = decltype(_NEFORCE declval&lt;add_const_t&lt;V&gt;&gt;().begin())</definition>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1aa5733286f947567be426d705a8bd7cec" prot="public" static="no">
+        <type>typename <ref refid="structneforce_1_1ranges_1_1const__range__traits" kindref="compound">const_range_traits</ref>&lt; V &gt;<ref refid="classneforce_1_1ranges_1_1drop__while__view_1ad3d9b68c746dfd861e0af7ac431537c9" kindref="member">::iterator</ref></type>
+        <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_base_iterator = typename const_range_traits&lt;V&gt;::iterator</definition>
         <argsstring></argsstring>
         <name>const_base_iterator</name>
         <qualifiedname>neforce::ranges::drop_while_view::const_base_iterator</qualifiedname>
         <briefdescription>
+<para>底层常量迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="904" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="904" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="177" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="177" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1a7dff1818a96140d65ed0abf1269e3724" prot="public" static="no">
-        <type>decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt; <ref refid="group___add_qualifiers_1ga9c01bc825fba47d2a71ca3fdb897288f" kindref="member">add_const_t</ref>&lt; V &gt; &gt;().end())</type>
-        <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_base_sentinel = decltype(_NEFORCE declval&lt;add_const_t&lt;V&gt;&gt;().end())</definition>
+      <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ad46d259f364d64deb02c053afbf5ebf1" prot="public" static="no">
+        <type>typename <ref refid="structneforce_1_1ranges_1_1const__range__traits" kindref="compound">const_range_traits</ref>&lt; V &gt;<ref refid="classneforce_1_1ranges_1_1drop__while__view_1ae7424608ed3c861774b4e08f21fd3a02" kindref="member">::sentinel</ref></type>
+        <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_base_sentinel = typename const_range_traits&lt;V&gt;::sentinel</definition>
         <argsstring></argsstring>
         <name>const_base_sentinel</name>
         <qualifiedname>neforce::ranges::drop_while_view::const_base_sentinel</qualifiedname>
         <briefdescription>
+<para>底层常量 sentinel 类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="905" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="905" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="178" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="178" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ad3d9b68c746dfd861e0af7ac431537c9" prot="public" static="no">
-        <type>drop_while_iterator&lt; base_iterator, base_sentinel, Pred &gt;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__iterator" kindref="compound">drop_while_iterator</ref>&lt; <ref refid="classneforce_1_1ranges_1_1drop__while__view_1ab579ebfc56e86b88076cf497dcf19bfe" kindref="member">base_iterator</ref>, <ref refid="classneforce_1_1ranges_1_1drop__while__view_1ab21dd762d5a0a0fe0d81e9be0f842de2" kindref="member">base_sentinel</ref>, Pred &gt;</type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::iterator = drop_while_iterator&lt;base_iterator, base_sentinel, Pred&gt;</definition>
         <argsstring></argsstring>
         <name>iterator</name>
         <qualifiedname>neforce::ranges::drop_while_view::iterator</qualifiedname>
         <briefdescription>
+<para>迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="906" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="906" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="180" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="180" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ae23b58d5350faa07bb4887a728c7091a" prot="public" static="no">
-        <type>drop_while_iterator&lt; const_base_iterator, const_base_sentinel, Pred &gt;</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__iterator" kindref="compound">drop_while_iterator</ref>&lt; <ref refid="classneforce_1_1ranges_1_1drop__while__view_1aa5733286f947567be426d705a8bd7cec" kindref="member">const_base_iterator</ref>, <ref refid="classneforce_1_1ranges_1_1drop__while__view_1ad46d259f364d64deb02c053afbf5ebf1" kindref="member">const_base_sentinel</ref>, Pred &gt;</type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_iterator = drop_while_iterator&lt;const_base_iterator, const_base_sentinel, Pred&gt;</definition>
         <argsstring></argsstring>
         <name>const_iterator</name>
         <qualifiedname>neforce::ranges::drop_while_view::const_iterator</qualifiedname>
         <briefdescription>
+<para>常量迭代器类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="907" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="907" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="181" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="181" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1ae7424608ed3c861774b4e08f21fd3a02" prot="public" static="no">
-        <type>base_sentinel</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1ab21dd762d5a0a0fe0d81e9be0f842de2" kindref="member">base_sentinel</ref></type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::sentinel = base_sentinel</definition>
         <argsstring></argsstring>
         <name>sentinel</name>
         <qualifiedname>neforce::ranges::drop_while_view::sentinel</qualifiedname>
         <briefdescription>
+<para>sentinel 类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="908" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="908" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="183" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1ranges_1_1drop__while__view_1afcfd19fa744d74742765ffe43bb474e4" prot="public" static="no">
-        <type>const_base_sentinel</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1ad46d259f364d64deb02c053afbf5ebf1" kindref="member">const_base_sentinel</ref></type>
         <definition>using neforce::ranges::drop_while_view&lt; V, Pred &gt;::const_sentinel = const_base_sentinel</definition>
         <argsstring></argsstring>
         <name>const_sentinel</name>
         <qualifiedname>neforce::ranges::drop_while_view::const_sentinel</qualifiedname>
         <briefdescription>
+<para>常量 sentinel 类型 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="909" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="909" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="184" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="184" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -140,7 +149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="912" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="912" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="187" column="7" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1ranges_1_1drop__while__view_1aec129377c36c1122af3ea657ebdfceca" prot="private" static="no" mutable="no">
         <type>Pred</type>
@@ -154,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="913" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="913" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="188" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="188" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -165,12 +174,13 @@
         <name>drop_while_view</name>
         <qualifiedname>neforce::ranges::drop_while_view::drop_while_view</qualifiedname>
         <briefdescription>
+<para>默认构造函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="916" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="194" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1aef6b59deea41089fbc050c40892b6448" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>constexpr</type>
@@ -187,70 +197,109 @@
           <declname>pred</declname>
         </param>
         <briefdescription>
+<para>由底层视图与谓词构造 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层视图，按值移动持有 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词，按值移动持有 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="918" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="918" bodyend="920"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="201" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="201" bodyend="203"/>
+        <references refid="classneforce_1_1ranges_1_1drop__while__view_1a47392058e943cac92bd68c17cb52976b" compoundref="drop__while__view_8hpp" startline="242" endline="246">neforce::ranges::drop_while_view&lt; V, Pred &gt;::base</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1a4e8284af62ea647db914b15fd411fa54" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1ad3d9b68c746dfd861e0af7ac431537c9" kindref="member">iterator</ref></type>
         <definition>iterator neforce::ranges::drop_while_view&lt; V, Pred &gt;::begin</definition>
         <argsstring>()</argsstring>
         <name>begin</name>
         <qualifiedname>neforce::ranges::drop_while_view::begin</qualifiedname>
         <briefdescription>
+<para>获取指向首个保留元素的迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>已跳过满足谓词的最长前缀的 <ref refid="classneforce_1_1ranges_1_1drop__while__iterator" kindref="compound">drop_while_iterator</ref> </para>
+</simplesect>
+<simplesect kind="note"><para>跳过动作在迭代器构造时完成 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="922" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="922" bodyend="922"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="210" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="210" bodyend="210"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1ae7de2023db63cdbe34593cebb221f89c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>sentinel</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1ae7424608ed3c861774b4e08f21fd3a02" kindref="member">sentinel</ref></type>
         <definition>sentinel neforce::ranges::drop_while_view&lt; V, Pred &gt;::end</definition>
         <argsstring>()</argsstring>
         <name>end</name>
         <qualifiedname>neforce::ranges::drop_while_view::end</qualifiedname>
         <briefdescription>
+<para>获取末尾 sentinel </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>底层视图的 sentinel </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="923" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="923" bodyend="923"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="216" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="216" bodyend="216"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1aee33171d2052b270dafc8850d40377d5" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const_iterator</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1ae23b58d5350faa07bb4887a728c7091a" kindref="member">const_iterator</ref></type>
         <definition>const_iterator neforce::ranges::drop_while_view&lt; V, Pred &gt;::begin</definition>
         <argsstring>() const</argsstring>
         <name>begin</name>
         <qualifiedname>neforce::ranges::drop_while_view::begin</qualifiedname>
     <requiresclause>Range&lt;const V&gt;    </requiresclause>
         <briefdescription>
+<para>获取指向首个保留元素的常量迭代器 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>已跳过满足谓词的最长前缀的常量 <ref refid="classneforce_1_1ranges_1_1drop__while__iterator" kindref="compound">drop_while_iterator</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="925" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="925" bodyend="929"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="222" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="222" bodyend="226"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1ab722cfceb045d8bae64bdbfadf31d662" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>const_sentinel</type>
+        <type><ref refid="classneforce_1_1ranges_1_1drop__while__view_1afcfd19fa744d74742765ffe43bb474e4" kindref="member">const_sentinel</ref></type>
         <definition>const_sentinel neforce::ranges::drop_while_view&lt; V, Pred &gt;::end</definition>
         <argsstring>() const</argsstring>
         <name>end</name>
         <qualifiedname>neforce::ranges::drop_while_view::end</qualifiedname>
     <requiresclause>Range&lt;const V&gt;    </requiresclause>
         <briefdescription>
+<para>获取末尾常量 sentinel </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>底层视图的常量 sentinel </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="930" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="930" bodyend="934"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="232" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="232" bodyend="236"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1a47392058e943cac92bd68c17cb52976b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" refqual="lvalue" virt="non-virtual">
         <type>V</type>
@@ -260,12 +309,17 @@
         <qualifiedname>neforce::ranges::drop_while_view::base</qualifiedname>
     <requiresclause>copy_constructible&lt;V&gt;    </requiresclause>
         <briefdescription>
+<para>获取底层视图的拷贝 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>底层视图的副本 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="936" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="936" bodyend="940"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="242" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="242" bodyend="246"/>
+        <referencedby refid="classneforce_1_1ranges_1_1drop__while__view_1aef6b59deea41089fbc050c40892b6448" compoundref="drop__while__view_8hpp" startline="201" endline="203">neforce::ranges::drop_while_view&lt; V, Pred &gt;::drop_while_view</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1ranges_1_1drop__while__view_1a9dd561b8bc15d65aebf40b0ff9db2ad2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" refqual="rvalue" virt="non-virtual">
         <type>V</type>
@@ -274,21 +328,46 @@
         <name>base</name>
         <qualifiedname>neforce::ranges::drop_while_view::base</qualifiedname>
         <briefdescription>
+<para>移出底层视图 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para>被移动的底层视图 </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="941" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="941" bodyend="941"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="252" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="252" bodyend="252"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>丢弃满足谓词的最长前缀的 view </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>V</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>底层视图类型，需满足 <ref refid="conceptneforce_1_1ranges_1_1_view" kindref="compound">View</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>一元谓词类型，接受元素引用并返回可转换为 bool 的结果 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
     <inheritancegraph>
       <node id="1">
         <label>neforce::ranges::drop_while_view&lt; V, Pred &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1drop__while__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -300,6 +379,7 @@
     <collaborationgraph>
       <node id="1">
         <label>neforce::ranges::drop_while_view&lt; V, Pred &gt;</label>
+        <link refid="classneforce_1_1ranges_1_1drop__while__view"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
@@ -308,7 +388,7 @@
         <link refid="structneforce_1_1ranges_1_1view__base"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="900" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="900" bodyend="942"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" line="173" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/drop_while_view.hpp" bodystart="173" bodyend="253"/>
     <listofallmembers>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1a47392058e943cac92bd68c17cb52976b" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>base</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1a9dd561b8bc15d65aebf40b0ff9db2ad2" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>base</name></member>
@@ -317,8 +397,8 @@
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1ab21dd762d5a0a0fe0d81e9be0f842de2" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>base_sentinel</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1a4e8284af62ea647db914b15fd411fa54" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>begin</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1aee33171d2052b270dafc8850d40377d5" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>begin</name></member>
-      <member refid="classneforce_1_1ranges_1_1drop__while__view_1a02e0af38b0eaef3ec53dbb4d19c86124" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_base_iterator</name></member>
-      <member refid="classneforce_1_1ranges_1_1drop__while__view_1a7dff1818a96140d65ed0abf1269e3724" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_base_sentinel</name></member>
+      <member refid="classneforce_1_1ranges_1_1drop__while__view_1aa5733286f947567be426d705a8bd7cec" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_base_iterator</name></member>
+      <member refid="classneforce_1_1ranges_1_1drop__while__view_1ad46d259f364d64deb02c053afbf5ebf1" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_base_sentinel</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1ae23b58d5350faa07bb4887a728c7091a" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_iterator</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1afcfd19fa744d74742765ffe43bb474e4" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>const_sentinel</name></member>
       <member refid="classneforce_1_1ranges_1_1drop__while__view_1ac961fae62c58bbbcd9613ab43b066a22" prot="public" virt="non-virtual"><scope>neforce::ranges::drop_while_view</scope><name>drop_while_view</name></member>

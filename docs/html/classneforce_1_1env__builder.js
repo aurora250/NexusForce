@@ -1,6 +1,5 @@
 var classneforce_1_1env__builder =
 [
-    [ "env_builder", "classneforce_1_1env__builder.html#a512fd0d1b6327981fe6139d21dc177d8", null ],
     [ "env_builder", "classneforce_1_1env__builder.html#ac84fdd52bc39289db15802fdfc1f46b6", null ],
     [ "add", "classneforce_1_1env__builder.html#a1d3b873c0d98969059dd9aecdd643b3c", null ],
     [ "add", "classneforce_1_1env__builder.html#a233eff2cec5e4c21fa828f22333fe7c3", null ],
@@ -11,7 +10,7 @@ var classneforce_1_1env__builder =
     [ "add", "classneforce_1_1env__builder.html#a6d5457fb1b224a83627733b4fde67bb3", null ],
     [ "add_export", "classneforce_1_1env__builder.html#a2b369d062fe3fcb09b906e77b434a1c2", null ],
     [ "blank_line", "classneforce_1_1env__builder.html#a9c6fb8d57c31035fbef3423a1598d273", null ],
-    [ "build", "classneforce_1_1env__builder.html#abbf0eef43b72ec4e9c738f23d74bec4d", null ],
+    [ "build", "classneforce_1_1env__builder.html#a8f227a584bdd1782dca6c6deba6d4e11", null ],
     [ "comment", "classneforce_1_1env__builder.html#a38ac56926b43631244933431b6b73f26", null ],
     [ "double_quoted", "classneforce_1_1env__builder.html#a8598932e25b254385bd0e9219110e747", null ],
     [ "exported", "classneforce_1_1env__builder.html#a4e34e50124fde5c1df8195709a0b28ce", null ],

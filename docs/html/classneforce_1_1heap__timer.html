@@ -1,0 +1,404 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::heap_timer类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1heap__timer.html','','classneforce_1_1heap__timer-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::heap_timer类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___timer.html">定时器</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>最小堆定时器  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="heap__timer_8hpp_source.html">heap_timer.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:expired_5Fentry" id="r_expired_5Fentry"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1heap__timer_1_1expired__entry.html">expired_entry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">已到期条目  <a href="structneforce_1_1heap__timer_1_1expired__entry.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a85b34f77c6aea9fb6f7fcd2b215fdc69" id="r_a85b34f77c6aea9fb6f7fcd2b215fdc69"><td class="memItemLeft"><a id="a85b34f77c6aea9fb6f7fcd2b215fdc69" name="a85b34f77c6aea9fb6f7fcd2b215fdc69"></a>
+using&#160;</td><td class="memItemRight"><b>token</b></td></tr>
+<tr class="memdesc:a85b34f77c6aea9fb6f7fcd2b215fdc69"><td class="mdescLeft">&#160;</td><td class="mdescRight">定时器标识符类型 <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a27e0b476085570dfbedafc49c899b062" id="r_a27e0b476085570dfbedafc49c899b062"><td class="memItemLeft"><a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a>&#160;</td><td class="memItemRight"><a class="el" href="#a27e0b476085570dfbedafc49c899b062">insert</a> (const <a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;deadline, uintptr_t payload=0)</td></tr>
+<tr class="memdesc:a27e0b476085570dfbedafc49c899b062"><td class="mdescLeft">&#160;</td><td class="mdescRight">插入一个定时项  <br /></td></tr>
+<tr class="memitem:adc7c4a63fbb72ea8eed39c332002bd67" id="r_adc7c4a63fbb72ea8eed39c332002bd67"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc7c4a63fbb72ea8eed39c332002bd67">cancel</a> (<a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a> id)</td></tr>
+<tr class="memdesc:adc7c4a63fbb72ea8eed39c332002bd67"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消定时项  <br /></td></tr>
+<tr class="memitem:a335b96446fbf53eac606d218170c46fd" id="r_a335b96446fbf53eac606d218170c46fd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a335b96446fbf53eac606d218170c46fd">next_deadline</a> (<a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;out) const</td></tr>
+<tr class="memdesc:a335b96446fbf53eac606d218170c46fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最早到期时间  <br /></td></tr>
+<tr class="memitem:ad3639f9739b24ebc64e68634a55d67bb" id="r_ad3639f9739b24ebc64e68634a55d67bb"><td class="memItemLeft"><a class="el" href="group___duration.html#ga2f6a67b4ec57cd92a9212f6489d42b81">nanoseconds</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3639f9739b24ebc64e68634a55d67bb">next_deadline</a> () const noexcept</td></tr>
+<tr class="memdesc:ad3639f9739b24ebc64e68634a55d67bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取最早到期时间  <br /></td></tr>
+<tr class="memitem:af520901b7a9c1804c0779b5adc5ab18e" id="r_af520901b7a9c1804c0779b5adc5ab18e"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#af520901b7a9c1804c0779b5adc5ab18e">drain_expired</a> (const <a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;now, <a class="el" href="structneforce_1_1heap__timer_1_1expired__entry.html">expired_entry</a> *out, size_t max_count)</td></tr>
+<tr class="memdesc:af520901b7a9c1804c0779b5adc5ab18e"><td class="mdescLeft">&#160;</td><td class="mdescRight">取出已到期的定时项  <br /></td></tr>
+<tr class="memitem:a192658bd7a200f38bccda4fdc32040a9" id="r_a192658bd7a200f38bccda4fdc32040a9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a192658bd7a200f38bccda4fdc32040a9">contains</a> (<a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a> id) const</td></tr>
+<tr class="memdesc:a192658bd7a200f38bccda4fdc32040a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断某个定时项是否仍在等待中  <br /></td></tr>
+<tr class="memitem:aaae54c1ef1044eaa0e8ade19edd19386" id="r_aaae54c1ef1044eaa0e8ade19edd19386"><td class="memItemLeft"><a id="aaae54c1ef1044eaa0e8ade19edd19386" name="aaae54c1ef1044eaa0e8ade19edd19386"></a>
+size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
+<tr class="memdesc:aaae54c1ef1044eaa0e8ade19edd19386"><td class="mdescLeft">&#160;</td><td class="mdescRight">待触发定时项数量 <br /></td></tr>
+<tr class="memitem:add64a66886e3e83b0543fb5fb78d9831" id="r_add64a66886e3e83b0543fb5fb78d9831"><td class="memItemLeft"><a id="add64a66886e3e83b0543fb5fb78d9831" name="add64a66886e3e83b0543fb5fb78d9831"></a>
+bool&#160;</td><td class="memItemRight"><b>empty</b> () const</td></tr>
+<tr class="memdesc:add64a66886e3e83b0543fb5fb78d9831"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否没有待触发定时项 <br /></td></tr>
+<tr class="memitem:ab9bd4f43fa7b48033ab98643b75b41d4" id="r_ab9bd4f43fa7b48033ab98643b75b41d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab9bd4f43fa7b48033ab98643b75b41d4">clear</a> ()</td></tr>
+<tr class="memdesc:ab9bd4f43fa7b48033ab98643b75b41d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空全部定时项  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>最小堆定时器 </p>
+
+<p class="definition">在文件 <a class="el" href="heap__timer_8hpp_source.html">heap_timer.hpp</a> 第 <a class="el" href="heap__timer_8hpp_source.html#l00035">35</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="adc7c4a63fbb72ea8eed39c332002bd67" name="adc7c4a63fbb72ea8eed39c332002bd67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc7c4a63fbb72ea8eed39c332002bd67">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::heap_timer::cancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取消定时项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>定时项标识符 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>定时项仍在等待中并成功标记取消返回 true，已触发或已取消返回 false </dd></dl>
+
+</div>
+</div>
+<a id="ab9bd4f43fa7b48033ab98643b75b41d4" name="ab9bd4f43fa7b48033ab98643b75b41d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9bd4f43fa7b48033ab98643b75b41d4">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::heap_timer::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>清空全部定时项 </p>
+<dl class="section note"><dt>注解</dt><dd>被清空的项不会回调，调用方需自行回收 payload 关联的资源 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ab9bd4f43fa7b48033ab98643b75b41d4">clear()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ab9bd4f43fa7b48033ab98643b75b41d4">clear()</a>.</p>
+
+</div>
+</div>
+<a id="a192658bd7a200f38bccda4fdc32040a9" name="a192658bd7a200f38bccda4fdc32040a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a192658bd7a200f38bccda4fdc32040a9">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::heap_timer::contains </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>判断某个定时项是否仍在等待中 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>定时项标识符 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>尚未触发且未被取消返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a192658bd7a200f38bccda4fdc32040a9">contains()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a192658bd7a200f38bccda4fdc32040a9">contains()</a>.</p>
+
+</div>
+</div>
+<a id="af520901b7a9c1804c0779b5adc5ab18e" name="af520901b7a9c1804c0779b5adc5ab18e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af520901b7a9c1804c0779b5adc5ab18e">&#9670;&#160;</a></span>drain_expired()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::heap_timer::drain_expired </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>now</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1heap__timer_1_1expired__entry.html">expired_entry</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取出已到期的定时项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now</td><td>当前时间 </td></tr>
+    <tr><td class="paramname">out</td><td>输出数组，容量至少为 max_count </td></tr>
+    <tr><td class="paramname">max_count</td><td>本次最多取出的条目数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>实际取出并写入 out 的条目数 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#af520901b7a9c1804c0779b5adc5ab18e">drain_expired()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af520901b7a9c1804c0779b5adc5ab18e">drain_expired()</a>.</p>
+
+</div>
+</div>
+<a id="a27e0b476085570dfbedafc49c899b062" name="a27e0b476085570dfbedafc49c899b062"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27e0b476085570dfbedafc49c899b062">&#9670;&#160;</a></span>insert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a85b34f77c6aea9fb6f7fcd2b215fdc69">token</a> neforce::heap_timer::insert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>deadline</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uintptr_t</td>          <td class="paramname"><span class="paramname"><em>payload</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>插入一个定时项 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deadline</td><td>绝对到期时间 </td></tr>
+    <tr><td class="paramname">payload</td><td>调用方载荷，容器原样返回 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>定时项标识符 </dd></dl>
+
+</div>
+</div>
+<a id="ad3639f9739b24ebc64e68634a55d67bb" name="ad3639f9739b24ebc64e68634a55d67bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3639f9739b24ebc64e68634a55d67bb">&#9670;&#160;</a></span>next_deadline() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___duration.html#ga2f6a67b4ec57cd92a9212f6489d42b81">nanoseconds</a> neforce::heap_timer::next_deadline </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最早到期时间 </p>
+<dl class="section return"><dt>返回</dt><dd>最早到期时间距 <a class="el" href="structneforce_1_1steady__clock.html" title="稳定时钟">steady_clock</a> 纪元的纳秒数，0 表示当前没有待触发项 </dd></dl>
+
+</div>
+</div>
+<a id="a335b96446fbf53eac606d218170c46fd" name="a335b96446fbf53eac606d218170c46fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a335b96446fbf53eac606d218170c46fd">&#9670;&#160;</a></span>next_deadline() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::heap_timer::next_deadline </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1steady__clock.html#a571235516977f769fec5e0eaaf49e077">steady_clock::time_point</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取最早到期时间 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>输出最早到期时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>存在待触发的定时项返回 true </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="heap__timer_8hpp_source.html">heap_timer.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1heap__timer.html">heap_timer</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

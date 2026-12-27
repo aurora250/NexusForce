@@ -249,53 +249,6 @@
 /** @} */ // CompilerDetection
 
 /**
- * @defgroup APIImpExpSpec API导入导出规范
- * @brief 动态库导入导出声明
- * @{
- */
-
-#if defined(NEFORCE_COMPILER_MSVC)
-/**
- * @def NEFORCE_API_EXPORT_DLL
- * @brief 在MSVC编译器下使用DLL导出
- */
-#    define NEFORCE_API_EXPORT_DLL __declspec(dllexport)
-/**
- * @def NEFORCE_API_IMPORT_DLL
- * @brief 在MSVC编译器下使用DLL导入
- */
-#    define NEFORCE_API_IMPORT_DLL __declspec(dllimport)
-#endif
-
-#if defined(NEFORCE_COMPILER_GNUC)
-/**
- * @def NEFORCE_API_EXPORT
- * @brief 在GNUC编译器下使用默认可见性
- */
-#    if defined(NEFORCE_PLATFORM_WINDOWS)
-#        define NEFORCE_API_EXPORT
-#    else
-#        define NEFORCE_API_EXPORT __attribute__((visibility("default")))
-#    endif
-#endif
-
-#if defined(NEFORCE_COMPILER_GNUC)
-#    define NEFORCE_API NEFORCE_API_EXPORT
-#else
-#    if defined(NEFORCE_STATIC)
-#        define NEFORCE_API
-#    elif defined(NEFORCE_DLLEXPORTS)
-#        define NEFORCE_API NEFORCE_API_EXPORT_DLL
-#    else
-#        define NEFORCE_API NEFORCE_API_IMPORT_DLL
-#    endif
-#endif
-
-#define NEFORCE_C_API extern "C"
-
-/** @} */ // APIImpExpSpec
-
-/**
  * @defgroup ArchitectureDetection 架构检测
  * @brief CPU架构检测宏
  * @{
@@ -387,7 +340,8 @@
             defined(__SSE4_1__) || defined(NEXUSFORCE_ENABLE_DOXYGEN)
 #        define NEFORCE_SIMD_SSE4_1 1 ///< SSE4.1 指令集可用
 #    endif
-#elif (defined(NEFORCE_ARCH_ARM) && defined(__ARM_NEON)) || defined(NEXUSFORCE_ENABLE_DOXYGEN)
+#elif (defined(NEFORCE_ARCH_ARM) && (defined(__ARM_NEON) || defined(NEFORCE_ARCH_AARCH64))) || \
+        defined(NEXUSFORCE_ENABLE_DOXYGEN)
 #    define NEFORCE_SIMD_NEON 1 ///< ARM NEON 指令集可用
 #endif
 
@@ -555,6 +509,12 @@
 
 /** @} */ // CxxStandardDetection
 
+#if defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_PLATFORM_WINDOWS)
+#    define NEFORCE_VISIBILITY(LEVEL) __attribute__((visibility(LEVEL)))
+#else
+#    define NEFORCE_VISIBILITY(LEVEL)
+#endif
+
 
 #define __NEFORCE_GLOBAL_NAMESPACE__ neforce
 #define NEFORCE_BEGIN_NAMESPACE__ namespace __NEFORCE_GLOBAL_NAMESPACE__ {
@@ -562,7 +522,7 @@
 #define _NEFORCE ::__NEFORCE_GLOBAL_NAMESPACE__ ::
 
 #define __NEFORCE_INNER_NAMESPACE__ inner
-#define NEFORCE_BEGIN_INNER__ namespace __NEFORCE_INNER_NAMESPACE__ {
+#define NEFORCE_BEGIN_INNER__ namespace __NEFORCE_INNER_NAMESPACE__ NEFORCE_VISIBILITY("hidden") {
 #define NEFORCE_END_INNER__ }
 
 #define __NEFORCE_FIBER_NAMESPACE__ fiber
@@ -636,6 +596,50 @@
 #define __NEFORCE_COMPONENTS_NAMESPACE__ components
 #define NEFORCE_BEGIN_COMPONENTS__ namespace __NEFORCE_COMPONENTS_NAMESPACE__ {
 #define NEFORCE_END_COMPONENTS__ }
+
+
+/**
+ * @defgroup APIImpExpSpec API导入导出规范
+ * @brief 动态库导入导出声明
+ * @{
+ */
+
+#if defined(NEFORCE_COMPILER_MSVC)
+/**
+ * @def NEFORCE_API_EXPORT_DLL
+ * @brief 在MSVC编译器下使用DLL导出
+ */
+#    define NEFORCE_API_EXPORT_DLL __declspec(dllexport)
+/**
+ * @def NEFORCE_API_IMPORT_DLL
+ * @brief 在MSVC编译器下使用DLL导入
+ */
+#    define NEFORCE_API_IMPORT_DLL __declspec(dllimport)
+#endif
+
+#if defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_PLATFORM_WINDOWS)
+/**
+ * @def NEFORCE_API_EXPORT
+ * @brief 在GNUC编译器下使用默认可见性
+ */
+#    define NEFORCE_API_EXPORT NEFORCE_VISIBILITY("default")
+#endif
+
+#if defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_PLATFORM_WINDOWS)
+#    define NEFORCE_API NEFORCE_API_EXPORT
+#else
+#    if defined(NEFORCE_STATIC)
+#        define NEFORCE_API
+#    elif defined(NEFORCE_DLLEXPORTS)
+#        define NEFORCE_API NEFORCE_API_EXPORT_DLL
+#    else
+#        define NEFORCE_API NEFORCE_API_IMPORT_DLL
+#    endif
+#endif
+
+#define NEFORCE_C_API extern "C"
+
+/** @} */ // APIImpExpSpec
 
 
 #ifdef NEFORCE_STANDARD_11

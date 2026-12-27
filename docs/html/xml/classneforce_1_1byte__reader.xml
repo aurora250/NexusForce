@@ -1,0 +1,950 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1byte__reader" kind="class" language="C++" prot="public">
+    <compoundname>neforce::byte_reader</compoundname>
+    <includes refid="byte__reader_8hpp" local="no">byte_reader.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1byte__reader_1a1a2f109e274ac5b16d29ed1f150d25d4" prot="private" static="no" mutable="no">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::byte_reader::view_</definition>
+        <argsstring></argsstring>
+        <name>view_</name>
+        <qualifiedname>neforce::byte_reader::view_</qualifiedname>
+        <briefdescription>
+<para>底层字节视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="29" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1byte__reader_1aaab2ae1905897441a2418cab460400b8" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::pos_</definition>
+        <argsstring></argsstring>
+        <name>pos_</name>
+        <qualifiedname>neforce::byte_reader::pos_</qualifiedname>
+        <briefdescription>
+<para>当前读取位置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="30" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1byte__reader_1a4394d7383f12582681c4ce5186d4b455" prot="private" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+        <definition>uint64_t neforce::byte_reader::bit_buf_</definition>
+        <argsstring></argsstring>
+        <name>bit_buf_</name>
+        <qualifiedname>neforce::byte_reader::bit_buf_</qualifiedname>
+        <briefdescription>
+<para>位读取缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="31" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1byte__reader_1a9962a81b0157541af8d7553d98ca467a" prot="private" static="no" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::bits_in_buf_</definition>
+        <argsstring></argsstring>
+        <name>bits_in_buf_</name>
+        <qualifiedname>neforce::byte_reader::bits_in_buf_</qualifiedname>
+        <briefdescription>
+<para>位缓冲区中缓存的位数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="32" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1ac5167776a8965405eca577ea9ae431aa" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::byte_reader::byte_reader</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>byte_reader</name>
+        <qualifiedname>neforce::byte_reader::byte_reader</qualifiedname>
+        <briefdescription>
+<para>构造空读取器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="38" column="5"/>
+        <referencedby refid="classneforce_1_1byte__reader_1a2eacf9bbcfd91bb07b6c4c6f594028bd" compoundref="byte__reader_8hpp" startline="45" endline="46">byte_reader</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a2eacf9bbcfd91bb07b6c4c6f594028bd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::byte_reader::byte_reader</definition>
+        <argsstring>(const byte_t *data, size_t size) noexcept</argsstring>
+        <name>byte_reader</name>
+        <qualifiedname>neforce::byte_reader::byte_reader</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>从原始指针和长度构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区指针，长度为零时可为空指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>缓冲区大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="45" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="45" bodyend="46"/>
+        <references refid="classneforce_1_1byte__reader_1ac5167776a8965405eca577ea9ae431aa">byte_reader</references>
+        <references refid="classneforce_1_1byte__reader_1a6f85cd696aa7157c1a6b6d173c9f9848" compoundref="byte__reader_8hpp" startline="58" endline="58">data</references>
+        <references refid="classneforce_1_1byte__reader_1aff98ea8a6e6e334e6b1f2c4a4aac270e" compoundref="byte__reader_8hpp" startline="63" endline="63">size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aec7962688598178e83693688fe6d71e4" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::byte_reader::byte_reader</definition>
+        <argsstring>(const_byte_view view) noexcept</argsstring>
+        <name>byte_reader</name>
+        <qualifiedname>neforce::byte_reader::byte_reader</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>从字节视图构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="52" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="52" bodyend="53"/>
+        <references refid="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" compoundref="byte__reader_8hpp" startline="88" endline="88">view</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a6f85cd696aa7157c1a6b6d173c9f9848" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+        <definition>const byte_t * neforce::byte_reader::data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>neforce::byte_reader::data</qualifiedname>
+        <briefdescription>
+<para>底层缓冲区指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="58" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="58" bodyend="58"/>
+        <referencedby refid="classneforce_1_1byte__reader_1a2eacf9bbcfd91bb07b6c4c6f594028bd" compoundref="byte__reader_8hpp" startline="45" endline="46">byte_reader</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a02f032a573a9d3b79f28836c94eeea3a" compoundref="byte__reader_8hpp" startline="308" endline="313">reset</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aff98ea8a6e6e334e6b1f2c4a4aac270e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>neforce::byte_reader::size</qualifiedname>
+        <briefdescription>
+<para>底层缓冲区总大小 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="63" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="63" bodyend="63"/>
+        <referencedby refid="classneforce_1_1byte__reader_1a2eacf9bbcfd91bb07b6c4c6f594028bd" compoundref="byte__reader_8hpp" startline="45" endline="46">byte_reader</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a02f032a573a9d3b79f28836c94eeea3a" compoundref="byte__reader_8hpp" startline="308" endline="313">reset</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a9297310e28c10d475f1435b4e8963183" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::byte_reader::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>neforce::byte_reader::empty</qualifiedname>
+        <briefdescription>
+<para>底层缓冲区是否为空 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="68" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="68" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1af2c6a96f32f55e7f6ac46e0a0c121511" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::position</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>position</name>
+        <qualifiedname>neforce::byte_reader::position</qualifiedname>
+        <briefdescription>
+<para>当前读取位置 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="73" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="73" bodyend="73"/>
+        <referencedby refid="classneforce_1_1byte__reader_1a85a467811f150546229327b72277a4d4" compoundref="byte__reader_8hpp" startline="293" endline="301">seek</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::remaining</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>remaining</name>
+        <qualifiedname>neforce::byte_reader::remaining</qualifiedname>
+        <briefdescription>
+<para>剩余可读字节数 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="78" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="78" bodyend="78"/>
+        <referencedby refid="classneforce_1_1byte__reader_1afc034acd2e9bd6760c4a40fa8fe7a901" compoundref="byte__reader_8hpp" startline="123" endline="130">read_be16</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a7b055bcf304cc770137f6956d4b87a5b" compoundref="byte__reader_8hpp" startline="136" endline="143">read_be24</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1ae12edd524733f968961530f9383c67c5" compoundref="byte__reader_8hpp" startline="149" endline="156">read_be32</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1aa3916767ff4b8ba3e32644f0fa261e8d" compoundref="byte__reader_8hpp" startline="162" endline="170">read_be48</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a83e55fc19495f285b638dca4424277f6" compoundref="byte__reader_8hpp" startline="176" endline="183">read_be64</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a030d52f84543ac2612f1f3e6a950bf78" compoundref="byte__reader_8hpp" startline="331" endline="354">read_bits</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1acc392ae75e42fa17027cffaab8ca4d0b" compoundref="byte__reader_8hpp" startline="242" endline="249">read_bytes</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1aace5a3b9da07bc23a9ae64683d54045f" compoundref="byte__reader_8hpp" startline="189" endline="196">read_le16</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1ab126f480b3d4923efd077d567ac92b0f" compoundref="byte__reader_8hpp" startline="202" endline="209">read_le24</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a7b01ecb27e0f5e17d3ce10eda723f00b" compoundref="byte__reader_8hpp" startline="215" endline="222">read_le32</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a891e0e567435418feb52fdc45225b8c4" compoundref="byte__reader_8hpp" startline="228" endline="235">read_le64</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a93b12c981267fb86495b934cf9b0ced0" compoundref="byte__reader_8hpp" startline="268" endline="272">read_remaining</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a2c6a0b5f6731daef52d2acc76f2f2fb7" compoundref="byte__reader_8hpp" startline="93" endline="95">remaining_view</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1af0c165438a2974beb35b4db85e34c228" compoundref="byte__reader_8hpp" startline="279" endline="285">skip</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1abad8c3429153b2566a1d708072ca5566" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::byte_reader::exhausted</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>exhausted</name>
+        <qualifiedname>neforce::byte_reader::exhausted</qualifiedname>
+        <briefdescription>
+<para>是否已读完所有数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="83" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="83" bodyend="83"/>
+        <referencedby refid="classneforce_1_1byte__reader_1aaf4e4e1ecc56e6ab3c43199049d2f743" compoundref="byte__reader_8hpp" startline="395" endline="402">refill_bits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::byte_reader::view</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>view</name>
+        <qualifiedname>neforce::byte_reader::view</qualifiedname>
+        <briefdescription>
+<para>完整字节视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="88" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="88" bodyend="88"/>
+        <referencedby refid="classneforce_1_1byte__reader_1aec7962688598178e83693688fe6d71e4" compoundref="byte__reader_8hpp" startline="52" endline="53">byte_reader</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1acc392ae75e42fa17027cffaab8ca4d0b" compoundref="byte__reader_8hpp" startline="242" endline="249">read_bytes</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a93b12c981267fb86495b934cf9b0ced0" compoundref="byte__reader_8hpp" startline="268" endline="272">read_remaining</referencedby>
+        <referencedby refid="classneforce_1_1byte__reader_1a4f40738a2f21bbfbd67db6376283b830" compoundref="byte__reader_8hpp" startline="319" endline="324">reset</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a2c6a0b5f6731daef52d2acc76f2f2fb7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::byte_reader::remaining_view</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>remaining_view</name>
+        <qualifiedname>neforce::byte_reader::remaining_view</qualifiedname>
+        <briefdescription>
+<para>尚未读取的字节视图 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="93" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="93" bodyend="95"/>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a961dd5eb984f40862c470684c78ff4cd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+        <definition>optional&lt; byte_t &gt; neforce::byte_reader::peek_byte</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>peek_byte</name>
+        <qualifiedname>neforce::byte_reader::peek_byte</qualifiedname>
+        <briefdescription>
+<para>查看当前字节而不消费 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前字节，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="101" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="101" bodyend="106"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1ad611566620fc6259720c29bd0db98427" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> &gt;</type>
+        <definition>optional&lt; byte_t &gt; neforce::byte_reader::read_u8</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_u8</name>
+        <qualifiedname>neforce::byte_reader::read_u8</qualifiedname>
+        <briefdescription>
+<para>读取一个字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该字节，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="112" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="112" bodyend="117"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1afc034acd2e9bd6760c4a40fa8fe7a901" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref> &gt;</type>
+        <definition>optional&lt; uint16_t &gt; neforce::byte_reader::read_be16</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_be16</name>
+        <qualifiedname>neforce::byte_reader::read_be16</qualifiedname>
+        <briefdescription>
+<para>读取大端序 16 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="123" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="123" bodyend="130"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a7c6a7b7e57e55d88b7dfa697f5111289" compoundref="endian_8hpp" startline="281" endline="283">neforce::endian::read_be16</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a7b055bcf304cc770137f6956d4b87a5b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>optional&lt; uint32_t &gt; neforce::byte_reader::read_be24</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_be24</name>
+        <qualifiedname>neforce::byte_reader::read_be24</qualifiedname>
+        <briefdescription>
+<para>读取大端序 24 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="136" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="136" bodyend="143"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1ae5e6e2edf5a4f5a7b187665266411260" compoundref="endian_8hpp" startline="290" endline="293">neforce::endian::read_be24</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1ae12edd524733f968961530f9383c67c5" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>optional&lt; uint32_t &gt; neforce::byte_reader::read_be32</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_be32</name>
+        <qualifiedname>neforce::byte_reader::read_be32</qualifiedname>
+        <briefdescription>
+<para>读取大端序 32 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="149" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="149" bodyend="156"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a9218d99f4e101d01892659f129decfce" compoundref="endian_8hpp" startline="300" endline="303">neforce::endian::read_be32</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aa3916767ff4b8ba3e32644f0fa261e8d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::byte_reader::read_be48</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_be48</name>
+        <qualifiedname>neforce::byte_reader::read_be48</qualifiedname>
+        <briefdescription>
+<para>读取大端序 48 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="162" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="162" bodyend="170"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a7c6a7b7e57e55d88b7dfa697f5111289" compoundref="endian_8hpp" startline="281" endline="283">neforce::endian::read_be16</references>
+        <references refid="structneforce_1_1endian_1a9218d99f4e101d01892659f129decfce" compoundref="endian_8hpp" startline="300" endline="303">neforce::endian::read_be32</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a83e55fc19495f285b638dca4424277f6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::byte_reader::read_be64</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_be64</name>
+        <qualifiedname>neforce::byte_reader::read_be64</qualifiedname>
+        <briefdescription>
+<para>读取大端序 64 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="176" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="176" bodyend="183"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a28100ddbbe57ff8a554707b2bba3a047" compoundref="endian_8hpp" startline="310" endline="315">neforce::endian::read_be64</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aace5a3b9da07bc23a9ae64683d54045f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref> &gt;</type>
+        <definition>optional&lt; uint16_t &gt; neforce::byte_reader::read_le16</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_le16</name>
+        <qualifiedname>neforce::byte_reader::read_le16</qualifiedname>
+        <briefdescription>
+<para>读取小端序 16 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="189" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="189" bodyend="196"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a469c2a8cd0b0daa5046a91ee0b0aeb5f" compoundref="endian_8hpp" startline="240" endline="242">neforce::endian::read_le16</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1ab126f480b3d4923efd077d567ac92b0f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>optional&lt; uint32_t &gt; neforce::byte_reader::read_le24</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_le24</name>
+        <qualifiedname>neforce::byte_reader::read_le24</qualifiedname>
+        <briefdescription>
+<para>读取小端序 24 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="202" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="202" bodyend="209"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1ad3b14f092042f23841b35246c22e8bd1" compoundref="endian_8hpp" startline="249" endline="252">neforce::endian::read_le24</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a7b01ecb27e0f5e17d3ce10eda723f00b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>optional&lt; uint32_t &gt; neforce::byte_reader::read_le32</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_le32</name>
+        <qualifiedname>neforce::byte_reader::read_le32</qualifiedname>
+        <briefdescription>
+<para>读取小端序 32 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="215" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="215" bodyend="222"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1a6f47f08acca23efd32c3d6c454f80b27" compoundref="endian_8hpp" startline="259" endline="262">neforce::endian::read_le32</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a891e0e567435418feb52fdc45225b8c4" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::byte_reader::read_le64</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_le64</name>
+        <qualifiedname>neforce::byte_reader::read_le64</qualifiedname>
+        <briefdescription>
+<para>读取小端序 64 位无符号整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="228" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="228" bodyend="235"/>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="structneforce_1_1endian_1ad1a2570c272b9276d906f5a349dc4638" compoundref="endian_8hpp" startline="269" endline="274">neforce::endian::read_le64</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1acc392ae75e42fa17027cffaab8ca4d0b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref> &gt;</type>
+        <definition>optional&lt; const_byte_view &gt; neforce::byte_reader::read_bytes</definition>
+        <argsstring>(size_t count) noexcept</argsstring>
+        <name>read_bytes</name>
+        <qualifiedname>neforce::byte_reader::read_bytes</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>读取指定长度的字节块 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要读取的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回字节视图，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="242" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="242" bodyend="249"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+        <references refid="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" compoundref="byte__reader_8hpp" startline="88" endline="88">view</references>
+        <referencedby refid="classneforce_1_1byte__reader_1a90cc349e9040b835ff87468469eb2b04" compoundref="byte__reader_8hpp" startline="256" endline="262">read_string</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a90cc349e9040b835ff87468469eb2b04" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref> &gt;</type>
+        <definition>optional&lt; string_view &gt; neforce::byte_reader::read_string</definition>
+        <argsstring>(size_t count) noexcept</argsstring>
+        <name>read_string</name>
+        <qualifiedname>neforce::byte_reader::read_string</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>读取指定长度的字符串 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要读取的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回字符串视图，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="256" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="256" bodyend="262"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="classneforce_1_1byte__reader_1acc392ae75e42fa17027cffaab8ca4d0b" compoundref="byte__reader_8hpp" startline="242" endline="249">read_bytes</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a93b12c981267fb86495b934cf9b0ced0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::byte_reader::read_remaining</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>read_remaining</name>
+        <qualifiedname>neforce::byte_reader::read_remaining</qualifiedname>
+        <briefdescription>
+<para>读取剩余全部字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>剩余字节视图 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="268" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="268" bodyend="272"/>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+        <references refid="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" compoundref="byte__reader_8hpp" startline="88" endline="88">view</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1af0c165438a2974beb35b4db85e34c228" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::byte_reader::skip</definition>
+        <argsstring>(size_t count) noexcept</argsstring>
+        <name>skip</name>
+        <qualifiedname>neforce::byte_reader::skip</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>跳过指定数量的字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要跳过的字节数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>跳过成功返回 true，数据不足返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="279" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="279" bodyend="285"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a85a467811f150546229327b72277a4d4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::byte_reader::seek</definition>
+        <argsstring>(size_t position) noexcept</argsstring>
+        <name>seek</name>
+        <qualifiedname>neforce::byte_reader::seek</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>定位到指定绝对位置 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>position</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的读取位置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>位置有效返回 true，越界返回 false </para>
+</simplesect>
+<simplesect kind="note"><para>定位会丢弃位读取缓冲区中缓存的位 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="293" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="293" bodyend="301"/>
+        <references refid="classneforce_1_1byte__reader_1af2c6a96f32f55e7f6ac46e0a0c121511" compoundref="byte__reader_8hpp" startline="73" endline="73">position</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a02f032a573a9d3b79f28836c94eeea3a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::byte_reader::reset</definition>
+        <argsstring>(const byte_t *data, size_t size) noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::byte_reader::reset</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga146242c39a2b187142d7b3ca35872740" kindref="member">byte_t</ref> *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>重置读取器到新的缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的缓冲区指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的缓冲区大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="308" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="308" bodyend="313"/>
+        <references refid="classneforce_1_1byte__reader_1a6f85cd696aa7157c1a6b6d173c9f9848" compoundref="byte__reader_8hpp" startline="58" endline="58">data</references>
+        <references refid="classneforce_1_1byte__reader_1aff98ea8a6e6e334e6b1f2c4a4aac270e" compoundref="byte__reader_8hpp" startline="63" endline="63">size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a4f40738a2f21bbfbd67db6376283b830" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::byte_reader::reset</definition>
+        <argsstring>(const_byte_view view) noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>neforce::byte_reader::reset</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+<para>重置读取器到新的字节视图 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>view</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的字节视图 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="319" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="319" bodyend="324"/>
+        <references refid="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" compoundref="byte__reader_8hpp" startline="88" endline="88">view</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a030d52f84543ac2612f1f3e6a950bf78" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::byte_reader::read_bits</definition>
+        <argsstring>(uint8_t count) noexcept</argsstring>
+        <name>read_bits</name>
+        <qualifiedname>neforce::byte_reader::read_bits</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>读取指定位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要读取的位数，最多 64 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="331" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="331" bodyend="354"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="group___iterator_operation_1gaec610c752e80ab2196ab3377eb84e06b" compoundref="iterator_8hpp" startline="157" endline="161">neforce::next</references>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <references refid="classneforce_1_1byte__reader_1a6ea40493afeb431590c94570e8e7b12e" compoundref="byte__reader_8hpp" startline="361" endline="371">peek_bits</references>
+        <references refid="classneforce_1_1byte__reader_1aaf4e4e1ecc56e6ab3c43199049d2f743" compoundref="byte__reader_8hpp" startline="395" endline="402">refill_bits</references>
+        <references refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" compoundref="byte__reader_8hpp" startline="78" endline="78">remaining</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a6ea40493afeb431590c94570e8e7b12e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt;</type>
+        <definition>optional&lt; uint64_t &gt; neforce::byte_reader::peek_bits</definition>
+        <argsstring>(uint8_t count) const noexcept</argsstring>
+        <name>peek_bits</name>
+        <qualifiedname>neforce::byte_reader::peek_bits</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>预读指定位数而不消费 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要预读的位数，最多 64 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回该值，数据不足返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="361" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="361" bodyend="371"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+        <references refid="classneforce_1_1numeric__traits_1a3a4cc2bdbf7e98a487d29367781db135" compoundref="numeric__traits_8hpp" startline="155" endline="155">neforce::numeric_traits&lt; T, Dummy &gt;::max</references>
+        <references refid="group___none_1gae83f5d6b9256e35bb2781ebb286996d3" compoundref="none_8hpp" startline="74" endline="74">neforce::none</references>
+        <referencedby refid="classneforce_1_1byte__reader_1a030d52f84543ac2612f1f3e6a950bf78" compoundref="byte__reader_8hpp" startline="331" endline="354">read_bits</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a32f49c9c7e744b652d2fe35e523f189f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::byte_reader::skip_bits</definition>
+        <argsstring>(uint8_t count) noexcept</argsstring>
+        <name>skip_bits</name>
+        <qualifiedname>neforce::byte_reader::skip_bits</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>跳过指定位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要跳过的位数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="377" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="377" bodyend="383"/>
+        <references refid="group___counting_algorithms_1ga74557c5cb91a609183df695efc54ba60" compoundref="search_8hpp" startline="391" endline="393">neforce::count</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1a313ed9b383bd3412b40fd4fef93c31de" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::byte_reader::bits_remaining</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>bits_remaining</name>
+        <qualifiedname>neforce::byte_reader::bits_remaining</qualifiedname>
+        <briefdescription>
+<para>位缓冲区中剩余的可读位数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>剩余的可读位数 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="389" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="389" bodyend="389"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1byte__reader_1aaf4e4e1ecc56e6ab3c43199049d2f743" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::byte_reader::refill_bits</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>refill_bits</name>
+        <qualifiedname>neforce::byte_reader::refill_bits</qualifiedname>
+        <briefdescription>
+<para>从字节缓冲区中补充一个字节到位缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>成功返回 true，字节耗尽或缓冲区无法容纳一个完整字节时返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="395" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="395" bodyend="402"/>
+        <references refid="classneforce_1_1byte__reader_1abad8c3429153b2566a1d708072ca5566" compoundref="byte__reader_8hpp" startline="83" endline="83">exhausted</references>
+        <referencedby refid="classneforce_1_1byte__reader_1a030d52f84543ac2612f1f3e6a950bf78" compoundref="byte__reader_8hpp" startline="331" endline="354">read_bits</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>带边界检查的字节读取器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" line="27" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/memory/byte_reader.hpp" bodystart="27" bodyend="403"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1byte__reader_1a4394d7383f12582681c4ce5186d4b455" prot="private" virt="non-virtual"><scope>neforce::byte_reader</scope><name>bit_buf_</name></member>
+      <member refid="classneforce_1_1byte__reader_1a9962a81b0157541af8d7553d98ca467a" prot="private" virt="non-virtual"><scope>neforce::byte_reader</scope><name>bits_in_buf_</name></member>
+      <member refid="classneforce_1_1byte__reader_1a313ed9b383bd3412b40fd4fef93c31de" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>bits_remaining</name></member>
+      <member refid="classneforce_1_1byte__reader_1ac5167776a8965405eca577ea9ae431aa" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>byte_reader</name></member>
+      <member refid="classneforce_1_1byte__reader_1a2eacf9bbcfd91bb07b6c4c6f594028bd" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>byte_reader</name></member>
+      <member refid="classneforce_1_1byte__reader_1aec7962688598178e83693688fe6d71e4" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>byte_reader</name></member>
+      <member refid="classneforce_1_1byte__reader_1a6f85cd696aa7157c1a6b6d173c9f9848" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>data</name></member>
+      <member refid="classneforce_1_1byte__reader_1a9297310e28c10d475f1435b4e8963183" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>empty</name></member>
+      <member refid="classneforce_1_1byte__reader_1abad8c3429153b2566a1d708072ca5566" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>exhausted</name></member>
+      <member refid="classneforce_1_1byte__reader_1a6ea40493afeb431590c94570e8e7b12e" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>peek_bits</name></member>
+      <member refid="classneforce_1_1byte__reader_1a961dd5eb984f40862c470684c78ff4cd" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>peek_byte</name></member>
+      <member refid="classneforce_1_1byte__reader_1aaab2ae1905897441a2418cab460400b8" prot="private" virt="non-virtual"><scope>neforce::byte_reader</scope><name>pos_</name></member>
+      <member refid="classneforce_1_1byte__reader_1af2c6a96f32f55e7f6ac46e0a0c121511" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>position</name></member>
+      <member refid="classneforce_1_1byte__reader_1afc034acd2e9bd6760c4a40fa8fe7a901" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_be16</name></member>
+      <member refid="classneforce_1_1byte__reader_1a7b055bcf304cc770137f6956d4b87a5b" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_be24</name></member>
+      <member refid="classneforce_1_1byte__reader_1ae12edd524733f968961530f9383c67c5" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_be32</name></member>
+      <member refid="classneforce_1_1byte__reader_1aa3916767ff4b8ba3e32644f0fa261e8d" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_be48</name></member>
+      <member refid="classneforce_1_1byte__reader_1a83e55fc19495f285b638dca4424277f6" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_be64</name></member>
+      <member refid="classneforce_1_1byte__reader_1a030d52f84543ac2612f1f3e6a950bf78" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_bits</name></member>
+      <member refid="classneforce_1_1byte__reader_1acc392ae75e42fa17027cffaab8ca4d0b" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_bytes</name></member>
+      <member refid="classneforce_1_1byte__reader_1aace5a3b9da07bc23a9ae64683d54045f" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_le16</name></member>
+      <member refid="classneforce_1_1byte__reader_1ab126f480b3d4923efd077d567ac92b0f" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_le24</name></member>
+      <member refid="classneforce_1_1byte__reader_1a7b01ecb27e0f5e17d3ce10eda723f00b" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_le32</name></member>
+      <member refid="classneforce_1_1byte__reader_1a891e0e567435418feb52fdc45225b8c4" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_le64</name></member>
+      <member refid="classneforce_1_1byte__reader_1a93b12c981267fb86495b934cf9b0ced0" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_remaining</name></member>
+      <member refid="classneforce_1_1byte__reader_1a90cc349e9040b835ff87468469eb2b04" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_string</name></member>
+      <member refid="classneforce_1_1byte__reader_1ad611566620fc6259720c29bd0db98427" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>read_u8</name></member>
+      <member refid="classneforce_1_1byte__reader_1aaf4e4e1ecc56e6ab3c43199049d2f743" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>refill_bits</name></member>
+      <member refid="classneforce_1_1byte__reader_1ae47f94e35d22e52b93955c9f0cb84bf7" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>remaining</name></member>
+      <member refid="classneforce_1_1byte__reader_1a2c6a0b5f6731daef52d2acc76f2f2fb7" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>remaining_view</name></member>
+      <member refid="classneforce_1_1byte__reader_1a02f032a573a9d3b79f28836c94eeea3a" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>reset</name></member>
+      <member refid="classneforce_1_1byte__reader_1a4f40738a2f21bbfbd67db6376283b830" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>reset</name></member>
+      <member refid="classneforce_1_1byte__reader_1a85a467811f150546229327b72277a4d4" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>seek</name></member>
+      <member refid="classneforce_1_1byte__reader_1aff98ea8a6e6e334e6b1f2c4a4aac270e" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>size</name></member>
+      <member refid="classneforce_1_1byte__reader_1af0c165438a2974beb35b4db85e34c228" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>skip</name></member>
+      <member refid="classneforce_1_1byte__reader_1a32f49c9c7e744b652d2fe35e523f189f" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>skip_bits</name></member>
+      <member refid="classneforce_1_1byte__reader_1aaa1227ac22034ccc1a6c5bd67bc64ee2" prot="public" virt="non-virtual"><scope>neforce::byte_reader</scope><name>view</name></member>
+      <member refid="classneforce_1_1byte__reader_1a1a2f109e274ac5b16d29ed1f150d25d4" prot="private" virt="non-virtual"><scope>neforce::byte_reader</scope><name>view_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

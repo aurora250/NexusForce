@@ -1,0 +1,1533 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1bigint" kind="class" language="C++" prot="public">
+    <compoundname>neforce::bigint</compoundname>
+    <includes refid="bigint_8hpp" local="no">bigint.hpp</includes>
+    <innerclass refid="structneforce_1_1bigint_1_1secret__modulus__context" prot="private">neforce::bigint::secret_modulus_context</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1bigint_1a1f536d5676bed7d0eb9de142b8bd89f3" prot="public" static="no">
+        <type>secure_allocator&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> &gt;</type>
+        <definition>using neforce::bigint::allocator_type = secure_allocator&lt;uint32_t&gt;</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>neforce::bigint::allocator_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="35" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1bigint_1a44662194d04dad059e40c1748698b023" prot="public" static="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref>, allocator_type &gt;</type>
+        <definition>using neforce::bigint::limb_vector = vector&lt;uint32_t, allocator_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>limb_vector</name>
+        <qualifiedname>neforce::bigint::limb_vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="36" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1bigint_1a52f4578deb5c5d17a048565f42a2eb78" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class rsa_private_key</definition>
+        <argsstring></argsstring>
+        <name>rsa_private_key</name>
+        <qualifiedname>neforce::bigint::rsa_private_key</qualifiedname>
+        <param>
+          <type>rsa_private_key</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="244" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="244" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1bigint_1aae758ad8cd0f5b3ad45bf7284d1116b7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>size_t</type>
+        <definition>size_t neforce::bigint::secret_modulus_capacity</definition>
+        <argsstring></argsstring>
+        <name>secret_modulus_capacity</name>
+        <qualifiedname>neforce::bigint::secret_modulus_capacity</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="246" column="29" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="246" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1bigint_1a0d86ad9b5600c1ea29362dfc87623633" prot="private" static="no" mutable="no">
+        <type>limb_vector</type>
+        <definition>limb_vector neforce::bigint::limbs_</definition>
+        <argsstring></argsstring>
+        <name>limbs_</name>
+        <qualifiedname>neforce::bigint::limbs_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="258" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="258" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::bigint</definition>
+        <argsstring>()</argsstring>
+        <name>bigint</name>
+        <qualifiedname>neforce::bigint::bigint</qualifiedname>
+        <briefdescription>
+<para>构造 0 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="42" column="5"/>
+        <referencedby refid="classneforce_1_1bigint_1a3f9faa2b66710c5fe31b63952867f27a">add</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a0c182aa8d4a4d7483c823b3af97ae77f">bigint</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1aa0bcc57b4aa7dbe2f58134f0cba80bec">compare</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a499fd554e9d2fa56fff94289a5bad75a">conditional_assign</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a497ecf52521c70607b0dc045bcab3478">div_mod</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a925c159287233dc730ffcef67210208e">from_bytes</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a5b57b24f1a6d0d295d8b3077e310ff52">mod</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a801f3101f7c3668d8781266a6656959c">mod_add</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a685843c06f15ce30ecb195cd149359da">mod_exp</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a67a3fed1092ac1d375a392590cb04219">mod_exp_public</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a003ff38694934eaf83be35b00a3c0dee">mod_inverse</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a07bc06f79b017a3ef76103ddb93a80e1">mod_mul</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a2675d013d31ae2d1cebb6fc1ac7234bc">mod_sub</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1aeae13db9fa9025e8a646ac16c16d4203">mul</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1a90dce34d53d35e38eeee399294510ab1">shl</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1ac7445c5d5c48ccabbe5c36e2f4648437">shr</referencedby>
+        <referencedby refid="classneforce_1_1bigint_1aea497e1358234ab2293d244ddb7f152e">sub</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a0c182aa8d4a4d7483c823b3af97ae77f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::bigint</definition>
+        <argsstring>(uint64_t value)</argsstring>
+        <name>bigint</name>
+        <qualifiedname>neforce::bigint::bigint</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>从 64 位无符号整数构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="48" column="14"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a4f1783d137566c0ec38d637292943409" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::bigint</definition>
+        <argsstring>(const bigint &amp;other)</argsstring>
+        <name>bigint</name>
+        <qualifiedname>neforce::bigint::bigint</qualifiedname>
+        <param>
+          <type>const bigint &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="50" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a2117702d40a64f4b82e008d5c8ca03bd" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::bigint</definition>
+        <argsstring>(bigint &amp;&amp;other) noexcept</argsstring>
+        <name>bigint</name>
+        <qualifiedname>neforce::bigint::bigint</qualifiedname>
+        <param>
+          <type>bigint &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="51" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a8abac06e5f7b2d2efd02d186312b0f0c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+        <definition>bigint &amp; neforce::bigint::operator=</definition>
+        <argsstring>(const bigint &amp;other)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::bigint::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="53" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a8f6cb5834013948ceaa9f5daf6eb90d8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+        <definition>bigint &amp; neforce::bigint::operator=</definition>
+        <argsstring>(bigint &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::bigint::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="54" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a70999a11e57fa7769e9b247bff47f49e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::~bigint</definition>
+        <argsstring>()</argsstring>
+        <name>~bigint</name>
+        <qualifiedname>neforce::bigint::~bigint</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="56" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1acf56272a195cb37072dbe44bd393d5f3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::bigint::to_bytes</definition>
+        <argsstring>(size_t length=0, bool big_endian=true) const</argsstring>
+        <name>to_bytes</name>
+        <qualifiedname>neforce::bigint::to_bytes</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>big_endian</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>导出为字节序列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字节数，0 表示最短表示 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>big_endian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否大端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>字节序列，0 在最短表示下输出单字节 0x00 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标长度不足以容纳数值时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="78" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1aebdd60c5d7841c35496e475fc7d42a1a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::bigint::to_fixed_bytes</definition>
+        <argsstring>(size_t length, bool big_endian=true) const</argsstring>
+        <name>to_fixed_bytes</name>
+        <qualifiedname>neforce::bigint::to_fixed_bytes</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>big_endian</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>导出为固定宽度字节序列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标字节数，必须大于 0，length 必须来自公开参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>big_endian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否大端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>长度为 length 的字节序列，高位以 0 填充 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>length 为 0 或超过 2048 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="warning"><para>必须保证 length 不小于数值的最短字节长度，高字节会被截断 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="88" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a175fa4be8c3822c82645838f46a69baf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::bigint::is_zero</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_zero</name>
+        <qualifiedname>neforce::bigint::is_zero</qualifiedname>
+        <briefdescription>
+<para>判断是否为零 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数值为零返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="94" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a07ce2656157e140fb18a51d168e9994e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::bigint::is_odd</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_odd</name>
+        <qualifiedname>neforce::bigint::is_odd</qualifiedname>
+        <briefdescription>
+<para>判断奇偶性 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数值为奇数返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="100" column="11"/>
+        <references refid="classneforce_1_1bigint_1a07ce2656157e140fb18a51d168e9994e">is_odd</references>
+        <referencedby refid="classneforce_1_1bigint_1a07ce2656157e140fb18a51d168e9994e">is_odd</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a3787f21156b034e619be2152fa5db4da" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::bigint::bit_length</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>bit_length</name>
+        <qualifiedname>neforce::bigint::bit_length</qualifiedname>
+        <briefdescription>
+<para>获取有效位长度 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>最高非零位下标加一，零返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="106" column="13"/>
+        <references refid="classneforce_1_1bigint_1a3787f21156b034e619be2152fa5db4da">bit_length</references>
+        <referencedby refid="classneforce_1_1bigint_1a3787f21156b034e619be2152fa5db4da">bit_length</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1ae7ffecb24e76ea6a48c7628e01291d08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::bigint::bit</definition>
+        <argsstring>(size_t index) const noexcept</argsstring>
+        <name>bit</name>
+        <qualifiedname>neforce::bigint::bit</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>读取指定位 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>位下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>该位是否为 1，越界返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="113" column="11"/>
+        <references refid="classneforce_1_1bigint_1ae7ffecb24e76ea6a48c7628e01291d08">bit</references>
+        <referencedby refid="classneforce_1_1bigint_1ae7ffecb24e76ea6a48c7628e01291d08">bit</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1aa0bcc57b4aa7dbe2f58134f0cba80bec" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int neforce::bigint::compare</definition>
+        <argsstring>(const bigint &amp;other) const noexcept</argsstring>
+        <name>compare</name>
+        <qualifiedname>neforce::bigint::compare</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>比较两个整数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一个整数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>小于返回 -1，等于返回 0，大于返回 1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="120" column="10"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1aa0bcc57b4aa7dbe2f58134f0cba80bec">compare</references>
+        <referencedby refid="classneforce_1_1bigint_1aa0bcc57b4aa7dbe2f58134f0cba80bec">compare</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a3f9faa2b66710c5fe31b63952867f27a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::add</definition>
+        <argsstring>(const bigint &amp;other) const</argsstring>
+        <name>add</name>
+        <qualifiedname>neforce::bigint::add</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>加法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>加数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两个整数之和 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果超过 16384 位时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="128" column="13"/>
+        <references refid="classneforce_1_1bigint_1a3f9faa2b66710c5fe31b63952867f27a">add</references>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <referencedby refid="classneforce_1_1bigint_1a3f9faa2b66710c5fe31b63952867f27a">add</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1aea497e1358234ab2293d244ddb7f152e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::sub</definition>
+        <argsstring>(const bigint &amp;other) const</argsstring>
+        <name>sub</name>
+        <qualifiedname>neforce::bigint::sub</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>减法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>减数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两个整数之差 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被减数小于减数时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="136" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1aea497e1358234ab2293d244ddb7f152e">sub</references>
+        <referencedby refid="classneforce_1_1bigint_1aea497e1358234ab2293d244ddb7f152e">sub</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1aeae13db9fa9025e8a646ac16c16d4203" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mul</definition>
+        <argsstring>(const bigint &amp;other) const</argsstring>
+        <name>mul</name>
+        <qualifiedname>neforce::bigint::mul</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>乘法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>乘数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>两个整数之积 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果超过 16384 位时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="144" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1aeae13db9fa9025e8a646ac16c16d4203">mul</references>
+        <referencedby refid="classneforce_1_1bigint_1aeae13db9fa9025e8a646ac16c16d4203">mul</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a90dce34d53d35e38eeee399294510ab1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::shl</definition>
+        <argsstring>(size_t bits) const</argsstring>
+        <name>shl</name>
+        <qualifiedname>neforce::bigint::shl</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bits</declname>
+        </param>
+        <briefdescription>
+<para>左移 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>移动位数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>左移后的结果 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>结果超过 16384 位时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="152" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a90dce34d53d35e38eeee399294510ab1">shl</references>
+        <referencedby refid="classneforce_1_1bigint_1a90dce34d53d35e38eeee399294510ab1">shl</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1ac7445c5d5c48ccabbe5c36e2f4648437" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::shr</definition>
+        <argsstring>(size_t bits) const</argsstring>
+        <name>shr</name>
+        <qualifiedname>neforce::bigint::shr</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>bits</declname>
+        </param>
+        <briefdescription>
+<para>右移 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>移动位数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>右移后的结果 </para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>位数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="160" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1ac7445c5d5c48ccabbe5c36e2f4648437">shr</references>
+        <referencedby refid="classneforce_1_1bigint_1ac7445c5d5c48ccabbe5c36e2f4648437">shr</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a5b57b24f1a6d0d295d8b3077e310ff52" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod</definition>
+        <argsstring>(const bigint &amp;modulus) const</argsstring>
+        <name>mod</name>
+        <qualifiedname>neforce::bigint::mod</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>取模 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="177" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a5b57b24f1a6d0d295d8b3077e310ff52">mod</references>
+        <referencedby refid="classneforce_1_1bigint_1a5b57b24f1a6d0d295d8b3077e310ff52">mod</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a801f3101f7c3668d8781266a6656959c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_add</definition>
+        <argsstring>(const bigint &amp;other, const bigint &amp;modulus) const</argsstring>
+        <name>mod_add</name>
+        <qualifiedname>neforce::bigint::mod_add</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模加 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>加数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="185" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a801f3101f7c3668d8781266a6656959c">mod_add</references>
+        <referencedby refid="classneforce_1_1bigint_1a801f3101f7c3668d8781266a6656959c">mod_add</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a2675d013d31ae2d1cebb6fc1ac7234bc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_sub</definition>
+        <argsstring>(const bigint &amp;other, const bigint &amp;modulus) const</argsstring>
+        <name>mod_sub</name>
+        <qualifiedname>neforce::bigint::mod_sub</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模减 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>减数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="193" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a2675d013d31ae2d1cebb6fc1ac7234bc">mod_sub</references>
+        <referencedby refid="classneforce_1_1bigint_1a2675d013d31ae2d1cebb6fc1ac7234bc">mod_sub</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a07bc06f79b017a3ef76103ddb93a80e1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_mul</definition>
+        <argsstring>(const bigint &amp;other, const bigint &amp;modulus) const</argsstring>
+        <name>mod_mul</name>
+        <qualifiedname>neforce::bigint::mod_mul</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模乘 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>乘数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="201" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a07bc06f79b017a3ef76103ddb93a80e1">mod_mul</references>
+        <referencedby refid="classneforce_1_1bigint_1a07bc06f79b017a3ef76103ddb93a80e1">mod_mul</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a685843c06f15ce30ecb195cd149359da" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_exp</definition>
+        <argsstring>(const bigint &amp;exponent, const bigint &amp;modulus) const</argsstring>
+        <name>mod_exp</name>
+        <qualifiedname>neforce::bigint::mod_exp</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>exponent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模幂 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exponent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>base^exponent mod modulus </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="210" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a685843c06f15ce30ecb195cd149359da">mod_exp</references>
+        <referencedby refid="classneforce_1_1bigint_1a685843c06f15ce30ecb195cd149359da">mod_exp</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a67a3fed1092ac1d375a392590cb04219" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_exp_public</definition>
+        <argsstring>(const bigint &amp;exponent, const bigint &amp;modulus) const</argsstring>
+        <name>mod_exp_public</name>
+        <qualifiedname>neforce::bigint::mod_exp_public</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>exponent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模幂 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exponent</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>指数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>base^exponent mod modulus </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>秘密指数不得使用本接口 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="220" column="13"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a67a3fed1092ac1d375a392590cb04219">mod_exp_public</references>
+        <referencedby refid="classneforce_1_1bigint_1a67a3fed1092ac1d375a392590cb04219">mod_exp_public</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a003ff38694934eaf83be35b00a3c0dee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &gt;</type>
+        <definition>optional&lt; bigint &gt; neforce::bigint::mod_inverse</definition>
+        <argsstring>(const bigint &amp;modulus) const</argsstring>
+        <name>mod_inverse</name>
+        <qualifiedname>neforce::bigint::mod_inverse</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+<para>模逆 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modulus</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数，必须是公开值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>逆元，不存在时返回空 </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>模数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="228" column="15"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a003ff38694934eaf83be35b00a3c0dee">mod_inverse</references>
+        <referencedby refid="classneforce_1_1bigint_1a003ff38694934eaf83be35b00a3c0dee">mod_inverse</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a499fd554e9d2fa56fff94289a5bad75a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bigint::conditional_assign</definition>
+        <argsstring>(const bigint &amp;other, bool condition)</argsstring>
+        <name>conditional_assign</name>
+        <qualifiedname>neforce::bigint::conditional_assign</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>condition</declname>
+        </param>
+        <briefdescription>
+<para>常数时间条件赋值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>候选值 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>condition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>为 true 时取 other，否则保持自身 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="235" column="10"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a499fd554e9d2fa56fff94289a5bad75a">conditional_assign</references>
+        <referencedby refid="classneforce_1_1bigint_1a499fd554e9d2fa56fff94289a5bad75a">conditional_assign</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a34e430672c579c83d7fd8a39147f53a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bigint::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>neforce::bigint::clear</qualifiedname>
+        <briefdescription>
+<para>清零并清空内部 limb </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>用于私钥材料等敏感对象的显式销毁 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="241" column="10"/>
+        <references refid="classneforce_1_1bigint_1a34e430672c579c83d7fd8a39147f53a2">clear</references>
+        <referencedby refid="classneforce_1_1bigint_1a34e430672c579c83d7fd8a39147f53a2">clear</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1bigint_1a925c159287233dc730ffcef67210208e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>static bigint neforce::bigint::from_bytes</definition>
+        <argsstring>(const_byte_view data, bool big_endian=true)</argsstring>
+        <name>from_bytes</name>
+        <qualifiedname>neforce::bigint::from_bytes</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>big_endian</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>从字节序列构造 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>字节序列 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>big_endian</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否大端 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>构造结果</para>
+</simplesect>
+数值忽略前导零，内部 limb 宽度由输入字节长度决定并保留。</para>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入超过 2048 字节时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>输入长度属于公开信息，不应由秘密值的大小决定 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="69" column="20"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a497ecf52521c70607b0dc045bcab3478" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::bigint::div_mod</definition>
+        <argsstring>(const bigint &amp;dividend, const bigint &amp;divisor, bigint &amp;quotient, bigint &amp;remainder)</argsstring>
+        <name>div_mod</name>
+        <qualifiedname>neforce::bigint::div_mod</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>dividend</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>divisor</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>quotient</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>remainder</declname>
+        </param>
+        <briefdescription>
+<para>带余除法 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dividend</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被除数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>divisor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>除数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>quotient</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出商 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remainder</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出余数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1value__exception" kindref="compound">value_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>除数为 0 时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="170" column="17"/>
+        <references refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686">bigint</references>
+        <references refid="classneforce_1_1bigint_1a497ecf52521c70607b0dc045bcab3478">div_mod</references>
+        <references refid="group___math_functions_1ga892ce12b4c38824e78637304ec854128" compoundref="math_8hpp" startline="1042" endline="1047">neforce::remainder</references>
+        <referencedby refid="classneforce_1_1bigint_1a497ecf52521c70607b0dc045bcab3478">div_mod</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1bigint_1aeaddb5ac7282a91ada749af49d44e7f5" prot="private" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::bigint::bigint</definition>
+        <argsstring>(limb_vector limbs)</argsstring>
+        <name>bigint</name>
+        <qualifiedname>neforce::bigint::bigint</qualifiedname>
+        <param>
+          <type>limb_vector</type>
+          <declname>limbs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="260" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1adb54df638238563b7fc68d1221a91fbd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bigint::assign_fixed</definition>
+        <argsstring>(const uint32_t *source, size_t width)</argsstring>
+        <name>assign_fixed</name>
+        <qualifiedname>neforce::bigint::assign_fixed</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> *</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="263" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a2898df2da755b53565fce72ceccea89d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::bigint::conditional_assign_mask</definition>
+        <argsstring>(const bigint &amp;other, uint32_t mask)</argsstring>
+        <name>conditional_assign_mask</name>
+        <qualifiedname>neforce::bigint::conditional_assign_mask</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type><ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref></type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="264" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a41fe1b99217248f3920783efa33d7209" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_exp_internal</definition>
+        <argsstring>(const bigint &amp;exponent, const bigint &amp;modulus, bool public_exponent) const</argsstring>
+        <name>mod_exp_internal</name>
+        <qualifiedname>neforce::bigint::mod_exp_internal</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>exponent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>public_exponent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="265" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a3eb410c01c8ef2e1df2dbf04fc9865cf" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::sub_no_underflow_check</definition>
+        <argsstring>(const bigint &amp;other) const</argsstring>
+        <name>sub_no_underflow_check</name>
+        <qualifiedname>neforce::bigint::sub_no_underflow_check</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="268" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1ac5d750df5033cd85d4d0dab6f2ed9423" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_exp_secret</definition>
+        <argsstring>(const bigint &amp;exponent, const secret_modulus_context &amp;context) const</argsstring>
+        <name>mod_exp_secret</name>
+        <qualifiedname>neforce::bigint::mod_exp_secret</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>exponent</declname>
+        </param>
+        <param>
+          <type>const secret_modulus_context &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="270" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a380ccc6f68b504efa53df3714a846886" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_mul_secret</definition>
+        <argsstring>(const bigint &amp;other, const secret_modulus_context &amp;context) const</argsstring>
+        <name>mod_mul_secret</name>
+        <qualifiedname>neforce::bigint::mod_mul_secret</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const secret_modulus_context &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="271" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a7ff4625875c7a319e0c43bb6478d8581" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>bigint neforce::bigint::mod_sub_secret</definition>
+        <argsstring>(const bigint &amp;other, const secret_modulus_context &amp;context) const</argsstring>
+        <name>mod_sub_secret</name>
+        <qualifiedname>neforce::bigint::mod_sub_secret</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const secret_modulus_context &amp;</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="272" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classneforce_1_1bigint_1a874ee816ea98c3faf198316540e291ec" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref></type>
+        <definition>static bigint neforce::bigint::from_fixed</definition>
+        <argsstring>(const uint32_t *source, size_t width)</argsstring>
+        <name>from_fixed</name>
+        <qualifiedname>neforce::bigint::from_fixed</qualifiedname>
+        <param>
+          <type>const <ref refid="group___core_types_1ga4d7d3599901e73c7d6bf65a66e80b534" kindref="member">uint32_t</ref> *</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="261" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a7fd879d7a6cc2cdb2c062007d6beb6ea" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>secret_modulus_context</type>
+        <definition>static secret_modulus_context neforce::bigint::secret_modulus_prepare</definition>
+        <argsstring>(const bigint &amp;modulus) noexcept</argsstring>
+        <name>secret_modulus_prepare</name>
+        <qualifiedname>neforce::bigint::secret_modulus_prepare</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="269" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1bigint_1a03843b8ae52fef5ce33f1019bb2ad98d" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::bigint::montgomery_cache_contains</definition>
+        <argsstring>(const bigint &amp;modulus) noexcept</argsstring>
+        <name>montgomery_cache_contains</name>
+        <qualifiedname>neforce::bigint::montgomery_cache_contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" kindref="member">bigint</ref> &amp;</type>
+          <declname>modulus</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="274" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>无符号任意精度整数 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>按公开元数据执行固定循环，不以秘密数值的大小、前导零、零/奇偶等数值属性决定控制流、循环次数或内存索引。 limb 宽度只由公开输入长度与操作宽度决定，运算结果保留该公开宽度而不按值裁剪。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/crypto/bigint.hpp" bodystart="33" bodyend="275"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1bigint_1a3f9faa2b66710c5fe31b63952867f27a" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>add</name></member>
+      <member refid="classneforce_1_1bigint_1a1f536d5676bed7d0eb9de142b8bd89f3" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>allocator_type</name></member>
+      <member refid="classneforce_1_1bigint_1adb54df638238563b7fc68d1221a91fbd" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>assign_fixed</name></member>
+      <member refid="classneforce_1_1bigint_1aa2b7db47074d1de5839d4b7f2f069686" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bigint</name></member>
+      <member refid="classneforce_1_1bigint_1a0c182aa8d4a4d7483c823b3af97ae77f" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bigint</name></member>
+      <member refid="classneforce_1_1bigint_1a4f1783d137566c0ec38d637292943409" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bigint</name></member>
+      <member refid="classneforce_1_1bigint_1a2117702d40a64f4b82e008d5c8ca03bd" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bigint</name></member>
+      <member refid="classneforce_1_1bigint_1aeaddb5ac7282a91ada749af49d44e7f5" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>bigint</name></member>
+      <member refid="classneforce_1_1bigint_1ae7ffecb24e76ea6a48c7628e01291d08" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bit</name></member>
+      <member refid="classneforce_1_1bigint_1a3787f21156b034e619be2152fa5db4da" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>bit_length</name></member>
+      <member refid="classneforce_1_1bigint_1a34e430672c579c83d7fd8a39147f53a2" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>clear</name></member>
+      <member refid="classneforce_1_1bigint_1aa0bcc57b4aa7dbe2f58134f0cba80bec" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>compare</name></member>
+      <member refid="classneforce_1_1bigint_1a499fd554e9d2fa56fff94289a5bad75a" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>conditional_assign</name></member>
+      <member refid="classneforce_1_1bigint_1a2898df2da755b53565fce72ceccea89d" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>conditional_assign_mask</name></member>
+      <member refid="classneforce_1_1bigint_1a497ecf52521c70607b0dc045bcab3478" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>div_mod</name></member>
+      <member refid="classneforce_1_1bigint_1a925c159287233dc730ffcef67210208e" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>from_bytes</name></member>
+      <member refid="classneforce_1_1bigint_1a874ee816ea98c3faf198316540e291ec" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>from_fixed</name></member>
+      <member refid="classneforce_1_1bigint_1a07ce2656157e140fb18a51d168e9994e" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>is_odd</name></member>
+      <member refid="classneforce_1_1bigint_1a175fa4be8c3822c82645838f46a69baf" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>is_zero</name></member>
+      <member refid="classneforce_1_1bigint_1a44662194d04dad059e40c1748698b023" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>limb_vector</name></member>
+      <member refid="classneforce_1_1bigint_1a0d86ad9b5600c1ea29362dfc87623633" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>limbs_</name></member>
+      <member refid="classneforce_1_1bigint_1a5b57b24f1a6d0d295d8b3077e310ff52" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod</name></member>
+      <member refid="classneforce_1_1bigint_1a801f3101f7c3668d8781266a6656959c" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_add</name></member>
+      <member refid="classneforce_1_1bigint_1a685843c06f15ce30ecb195cd149359da" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_exp</name></member>
+      <member refid="classneforce_1_1bigint_1a41fe1b99217248f3920783efa33d7209" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_exp_internal</name></member>
+      <member refid="classneforce_1_1bigint_1a67a3fed1092ac1d375a392590cb04219" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_exp_public</name></member>
+      <member refid="classneforce_1_1bigint_1ac5d750df5033cd85d4d0dab6f2ed9423" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_exp_secret</name></member>
+      <member refid="classneforce_1_1bigint_1a003ff38694934eaf83be35b00a3c0dee" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_inverse</name></member>
+      <member refid="classneforce_1_1bigint_1a07bc06f79b017a3ef76103ddb93a80e1" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_mul</name></member>
+      <member refid="classneforce_1_1bigint_1a380ccc6f68b504efa53df3714a846886" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_mul_secret</name></member>
+      <member refid="classneforce_1_1bigint_1a2675d013d31ae2d1cebb6fc1ac7234bc" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_sub</name></member>
+      <member refid="classneforce_1_1bigint_1a7ff4625875c7a319e0c43bb6478d8581" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>mod_sub_secret</name></member>
+      <member refid="classneforce_1_1bigint_1a03843b8ae52fef5ce33f1019bb2ad98d" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>montgomery_cache_contains</name></member>
+      <member refid="classneforce_1_1bigint_1aeae13db9fa9025e8a646ac16c16d4203" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>mul</name></member>
+      <member refid="classneforce_1_1bigint_1a8abac06e5f7b2d2efd02d186312b0f0c" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1bigint_1a8f6cb5834013948ceaa9f5daf6eb90d8" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1bigint_1aae758ad8cd0f5b3ad45bf7284d1116b7" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>secret_modulus_capacity</name></member>
+      <member refid="classneforce_1_1bigint_1a7fd879d7a6cc2cdb2c062007d6beb6ea" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>secret_modulus_prepare</name></member>
+      <member refid="classneforce_1_1bigint_1a90dce34d53d35e38eeee399294510ab1" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>shl</name></member>
+      <member refid="classneforce_1_1bigint_1ac7445c5d5c48ccabbe5c36e2f4648437" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>shr</name></member>
+      <member refid="classneforce_1_1bigint_1aea497e1358234ab2293d244ddb7f152e" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>sub</name></member>
+      <member refid="classneforce_1_1bigint_1a3eb410c01c8ef2e1df2dbf04fc9865cf" prot="private" virt="non-virtual"><scope>neforce::bigint</scope><name>sub_no_underflow_check</name></member>
+      <member refid="classneforce_1_1bigint_1acf56272a195cb37072dbe44bd393d5f3" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>to_bytes</name></member>
+      <member refid="classneforce_1_1bigint_1aebdd60c5d7841c35496e475fc7d42a1a" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>to_fixed_bytes</name></member>
+      <member refid="classneforce_1_1bigint_1a70999a11e57fa7769e9b247bff47f49e" prot="public" virt="non-virtual"><scope>neforce::bigint</scope><name>~bigint</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

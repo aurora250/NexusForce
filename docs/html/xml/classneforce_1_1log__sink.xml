@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1log__sink" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>neforce::log_sink</compoundname>
     <derivedcompoundref refid="classneforce_1_1console__sink" prot="public" virt="non-virtual">neforce::console_sink</derivedcompoundref>
@@ -7,28 +7,72 @@
     <derivedcompoundref refid="classneforce_1_1syslog__sink" prot="public" virt="non-virtual">neforce::syslog_sink</derivedcompoundref>
     <includes refid="log__sink_8hpp" local="no">log_sink.hpp</includes>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="classneforce_1_1log__sink_1aa87bf6d5f55e3913491eb4f90ef54645" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; <ref refid="classneforce_1_1log__formatter" kindref="compound">log_formatter</ref> &gt;</type>
-        <definition>unique_ptr&lt;log_formatter&gt; neforce::log_sink::formatter_</definition>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1a4029a1729896a32ef031f998fabd744a" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1log__formatter" kindref="compound">log_formatter</ref> &gt;</type>
+        <definition>shared_ptr&lt;log_formatter&gt; neforce::log_sink::current_formatter_</definition>
         <argsstring></argsstring>
-        <name>formatter_</name>
-        <qualifiedname>neforce::log_sink::formatter_</qualifiedname>
+        <name>current_formatter_</name>
+        <qualifiedname>neforce::log_sink::current_formatter_</qualifiedname>
         <briefdescription>
-<para>格式化器 </para>
+<para>当前格式化器 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="49" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="49" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="54" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1log__sink_1a20202837f41ea67c95a482da70dcdf24" prot="protected" static="no" mutable="no">
-        <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
-        <definition>int64_t neforce::log_sink::flush_interval_ms_</definition>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1a8f88e8c969751f552cb333f3574fdab7" prot="protected" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; <ref refid="classneforce_1_1log__formatter" kindref="compound">log_formatter</ref> &gt; &gt;</type>
+        <definition>vector&lt;shared_ptr&lt;log_formatter&gt; &gt; neforce::log_sink::retired_formatters_</definition>
+        <argsstring></argsstring>
+        <name>retired_formatters_</name>
+        <qualifiedname>neforce::log_sink::retired_formatters_</qualifiedname>
+        <briefdescription>
+<para>旧格式化器，保证并发读取生命周期 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="55" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1aa736837de7da620540378877dfeb0022" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; const <ref refid="classneforce_1_1log__formatter" kindref="compound">log_formatter</ref> * &gt;</type>
+        <definition>atomic&lt;const log_formatter*&gt; neforce::log_sink::formatter_</definition>
+        <argsstring></argsstring>
+        <name>formatter_</name>
+        <qualifiedname>neforce::log_sink::formatter_</qualifiedname>
+        <briefdescription>
+<para>格式化器原子指针 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="56" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="56" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1a58656c8a45ef3b121dbb73e25e5a80a2" prot="protected" static="no" mutable="yes">
+        <type><ref refid="classneforce_1_1mutex" kindref="compound">mutex</ref></type>
+        <definition>mutex neforce::log_sink::formatter_mutex_</definition>
+        <argsstring></argsstring>
+        <name>formatter_mutex_</name>
+        <qualifiedname>neforce::log_sink::formatter_mutex_</qualifiedname>
+        <briefdescription>
+<para>格式化器替换互斥锁 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="57" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1a3eb771187d87ede4eacc863eba08ff9f" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; <ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref> &gt;</type>
+        <definition>atomic&lt;int64_t&gt; neforce::log_sink::flush_interval_ms_</definition>
         <argsstring></argsstring>
         <name>flush_interval_ms_</name>
         <qualifiedname>neforce::log_sink::flush_interval_ms_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>自动刷新间隔毫秒数（0=禁用） </para>
         </briefdescription>
@@ -36,26 +80,101 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="50" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="50" bodyend="50"/>
-        <referencedby refid="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" compoundref="log__sink_8hpp" startline="75" endline="75">set_flush_interval</referencedby>
-        <referencedby refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" compoundref="log__sink_8hpp" startline="81" endline="83">should_auto_flush</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="58" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="58" bodyend="58"/>
+        <referencedby refid="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" compoundref="log__sink_8hpp" startline="111" endline="111">set_flush_interval</referencedby>
+        <referencedby refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" compoundref="log__sink_8hpp" startline="117" endline="120">should_auto_flush</referencedby>
       </memberdef>
-      <memberdef kind="variable" id="classneforce_1_1log__sink_1a19e8a905a3619df08d8c0d4f447c3ddb" prot="protected" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1timestamp" kindref="compound">timestamp</ref></type>
-        <definition>timestamp neforce::log_sink::last_flush_</definition>
+      <memberdef kind="variable" id="classneforce_1_1log__sink_1aa7b3dae3a7d90cbb4954865f538133b6" prot="protected" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::log_sink::last_flush_</definition>
         <argsstring></argsstring>
         <name>last_flush_</name>
         <qualifiedname>neforce::log_sink::last_flush_</qualifiedname>
-        <initializer>{<ref refid="classneforce_1_1timestamp_1ad85cc1e3d02a50caabc4d5d430ff465c" kindref="member">timestamp::now</ref>()}</initializer>
         <briefdescription>
-<para>上次刷新的时间戳 </para>
+<para>上次刷新的时间点 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="51" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="51" bodyend="51"/>
-        <referencedby refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" compoundref="log__sink_8hpp" startline="81" endline="83">should_auto_flush</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="59" column="30" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="59" bodyend="59"/>
+        <referencedby refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" compoundref="log__sink_8hpp" startline="117" endline="120">should_auto_flush</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classneforce_1_1log__sink_1ab9a99f287458840ca482d5f5ad7c3fdd" prot="protected" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::log_sink::format_event</definition>
+        <argsstring>(const log_event &amp;event) const</argsstring>
+        <name>format_event</name>
+        <qualifiedname>neforce::log_sink::format_event</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;</type>
+          <declname>event</declname>
+        </param>
+        <briefdescription>
+<para>用当前格式化器格式化一条事件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要格式化的日志事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>格式化后的文本 </para>
+</simplesect>
+<simplesect kind="note"><para>与 <ref refid="classneforce_1_1log__sink_1af0b4935ff56015fe69ceb1a8fa5e95b3" kindref="member">set_formatter()</ref> 并发安全 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="67" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1log__sink_1a267702fbb2fe1300d025ec60aa89306e" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::log_sink::format_event_into</definition>
+        <argsstring>(const log_event &amp;event, string &amp;result) const</argsstring>
+        <name>format_event_into</name>
+        <qualifiedname>neforce::log_sink::format_event_into</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1log__event" kindref="compound">log_event</ref> &amp;</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+<para>用当前格式化器格式化一条事件到已有缓冲区 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要格式化的事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>result</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出缓冲区，调用前会被清空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="74" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -71,7 +190,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="54" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="77" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1log__sink_1a1d218dd0300f52850b79fac7bce68c2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -103,7 +222,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="60" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="83" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1log__sink_1ad75d03906fa55c216cd627aac8c73b65" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -121,7 +240,46 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="63" column="18"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="86" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1log__sink_1a696d164f81c15c8fcf84355338737b2a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::log_sink::is_thread_safe</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_thread_safe</name>
+        <qualifiedname>neforce::log_sink::is_thread_safe</qualifiedname>
+        <reimplementedby refid="classneforce_1_1console__sink_1af50891890192e6adf45b9977f4627333">is_thread_safe</reimplementedby>
+        <reimplementedby refid="classneforce_1_1file__sink_1a53d045f341678b5e09570e09444ce30b">is_thread_safe</reimplementedby>
+        <reimplementedby refid="classneforce_1_1syslog__sink_1a0d0f57edfa0a725abd6f3aea7c8262ba">is_thread_safe</reimplementedby>
+        <briefdescription>
+<para>查询 sink 实现是否支持多线程并发调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true 表示 <ref refid="classneforce_1_1log__sink_1a1d218dd0300f52850b79fac7bce68c2b" kindref="member">log()</ref>/flush() 可被并发调用而无需 Logger 串行化 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="92" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="92" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1log__sink_1a7e6dca536fdf016c5893b3125fbe79f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool neforce::log_sink::is_fork_safe</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_fork_safe</name>
+        <qualifiedname>neforce::log_sink::is_fork_safe</qualifiedname>
+        <briefdescription>
+<para>查询 sink 是否可在 fork 准备期间被并发调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>true 表示 <ref refid="classneforce_1_1log__sink_1a1d218dd0300f52850b79fac7bce68c2b" kindref="member">log()</ref> 不依赖需要 fork 清理/加锁的状态，可由无门控快路径并发调用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="98" column="19" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="98" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1log__sink_1af0b4935ff56015fe69ceb1a8fa5e95b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -142,15 +300,17 @@
 <parametername>formatter</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>新的格式化器（unique_ptr，转移所有权） </para>
+<para>新的格式化器 </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
+<simplesect kind="note"><para>可以在输出过程中调用，正在格式化的事件仍使用旧格式化器 </para>
+</simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="69" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="105" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -159,7 +319,7 @@
         <name>set_flush_interval</name>
         <qualifiedname>neforce::log_sink::set_flush_interval</qualifiedname>
         <param>
-          <type><ref refid="group___core_types_1ga0b098d32ebd9cc922390914e765ca674" kindref="member">int64_t</ref></type>
+          <type><ref refid="group___core_types_1gaeb2e937665218c4098c40d49b13533af" kindref="member">int64_t</ref></type>
           <declname>interval_ms</declname>
         </param>
         <briefdescription>
@@ -179,8 +339,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="75" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="75" bodyend="75"/>
-        <references refid="classneforce_1_1log__sink_1a20202837f41ea67c95a482da70dcdf24" compoundref="log__sink_8hpp" startline="50" endline="50">flush_interval_ms_</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="111" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="111" bodyend="111"/>
+        <references refid="classneforce_1_1log__sink_1a3eb771187d87ede4eacc863eba08ff9f" compoundref="log__sink_8hpp" startline="58" endline="58">flush_interval_ms_</references>
+        <references refid="group___memory_order_1ga0ecbdbbd5ddbe9eda2820b9cea4826fc" compoundref="memory__order_8hpp" startline="178">neforce::memory_order_release</references>
+        <references refid="structneforce_1_1atomic_1aebadcc5a77c578cc5428a713118d52ec" compoundref="atomic_8hpp" startline="108" endline="110">neforce::atomic&lt; T &gt;::store</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -198,10 +360,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="81" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="81" bodyend="83"/>
-        <references refid="classneforce_1_1log__sink_1a20202837f41ea67c95a482da70dcdf24" compoundref="log__sink_8hpp" startline="50" endline="50">flush_interval_ms_</references>
-        <references refid="classneforce_1_1log__sink_1a19e8a905a3619df08d8c0d4f447c3ddb" compoundref="log__sink_8hpp" startline="51" endline="51">last_flush_</references>
-        <references refid="classneforce_1_1timestamp_1ad85cc1e3d02a50caabc4d5d430ff465c" compoundref="datetime_8hpp" startline="1510" endline="1510">neforce::timestamp::now</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="117" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="117" bodyend="120"/>
+        <references refid="classneforce_1_1log__sink_1a3eb771187d87ede4eacc863eba08ff9f" compoundref="log__sink_8hpp" startline="58" endline="58">flush_interval_ms_</references>
+        <references refid="classneforce_1_1log__sink_1aa7b3dae3a7d90cbb4954865f538133b6" compoundref="log__sink_8hpp" startline="59" endline="59">last_flush_</references>
+        <references refid="structneforce_1_1atomic_1a42ff4a30975e48ba29fbef4889101ce0" compoundref="atomic_8hpp" startline="124" endline="126">neforce::atomic&lt; T &gt;::load</references>
+        <references refid="group___memory_order_1ga6367df7d3e137e9b30e17740435d1816" compoundref="memory__order_8hpp" startline="176">neforce::memory_order_acquire</references>
+        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -235,80 +399,67 @@
       </node>
     </inheritancegraph>
     <collaborationgraph>
-      <node id="10">
-        <label>neforce::iarithmetic&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1iarithmetic"/>
-      </node>
-      <node id="11">
-        <label>neforce::ibinary&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1ibinary"/>
-      </node>
-      <node id="7">
-        <label>neforce::icommon&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icommon"/>
-        <childnode refid="8" relation="public-inheritance">
-        </childnode>
-        <childnode refid="9" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>neforce::icomparable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1icomparable"/>
-      </node>
-      <node id="9">
-        <label>neforce::ihashable&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1ihashable"/>
-      </node>
       <node id="4">
-        <label>neforce::iobject&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1iobject"/>
-        <childnode refid="5" relation="public-inheritance">
-        </childnode>
+        <label>neforce::atomic&lt; const neforce::log_formatter * &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
       </node>
       <node id="6">
-        <label>neforce::ipackage&lt; timestamp, int64_t &gt;</label>
-        <link refid="structneforce_1_1ipackage"/>
-        <childnode refid="7" relation="public-inheritance">
-        </childnode>
-        <childnode refid="10" relation="public-inheritance">
-        </childnode>
-        <childnode refid="11" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>neforce::istringify&lt; timestamp &gt;</label>
-        <link refid="structneforce_1_1istringify"/>
+        <label>neforce::atomic&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1atomic"/>
       </node>
       <node id="1">
         <label>neforce::log_sink</label>
         <link refid="classneforce_1_1log__sink"/>
         <childnode refid="2" relation="usage">
-          <edgelabel>formatter_</edgelabel>
+          <edgelabel>current_formatter_</edgelabel>
         </childnode>
         <childnode refid="3" relation="usage">
+          <edgelabel>retired_formatters_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>formatter_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>formatter_mutex_</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>flush_interval_ms_</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
           <edgelabel>last_flush_</edgelabel>
         </childnode>
       </node>
-      <node id="3">
-        <label>neforce::timestamp</label>
-        <link refid="classneforce_1_1timestamp"/>
-        <childnode refid="4" relation="public-inheritance">
-        </childnode>
-        <childnode refid="6" relation="public-inheritance">
-        </childnode>
+      <node id="5">
+        <label>neforce::mutex</label>
+        <link refid="classneforce_1_1mutex"/>
       </node>
       <node id="2">
-        <label>neforce::unique_ptr&lt; neforce::log_formatter &gt;</label>
-        <link refid="classneforce_1_1unique__ptr"/>
+        <label>neforce::shared_ptr&lt; neforce::log_formatter &gt;</label>
+        <link refid="classneforce_1_1shared__ptr"/>
+      </node>
+      <node id="7">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="3">
+        <label>neforce::vector&lt; neforce::shared_ptr&lt; neforce::log_formatter &gt; &gt;</label>
+        <link refid="classneforce_1_1vector"/>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="47" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="47" bodyend="84"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" line="52" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/logging/log_sink.hpp" bodystart="52" bodyend="121"/>
     <listofallmembers>
+      <member refid="classneforce_1_1log__sink_1a4029a1729896a32ef031f998fabd744a" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>current_formatter_</name></member>
       <member refid="classneforce_1_1log__sink_1ad75d03906fa55c216cd627aac8c73b65" prot="public" virt="pure-virtual"><scope>neforce::log_sink</scope><name>flush</name></member>
-      <member refid="classneforce_1_1log__sink_1a20202837f41ea67c95a482da70dcdf24" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>flush_interval_ms_</name></member>
-      <member refid="classneforce_1_1log__sink_1aa87bf6d5f55e3913491eb4f90ef54645" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>formatter_</name></member>
-      <member refid="classneforce_1_1log__sink_1a19e8a905a3619df08d8c0d4f447c3ddb" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>last_flush_</name></member>
+      <member refid="classneforce_1_1log__sink_1a3eb771187d87ede4eacc863eba08ff9f" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>flush_interval_ms_</name></member>
+      <member refid="classneforce_1_1log__sink_1ab9a99f287458840ca482d5f5ad7c3fdd" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>format_event</name></member>
+      <member refid="classneforce_1_1log__sink_1a267702fbb2fe1300d025ec60aa89306e" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>format_event_into</name></member>
+      <member refid="classneforce_1_1log__sink_1aa736837de7da620540378877dfeb0022" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>formatter_</name></member>
+      <member refid="classneforce_1_1log__sink_1a58656c8a45ef3b121dbb73e25e5a80a2" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>formatter_mutex_</name></member>
+      <member refid="classneforce_1_1log__sink_1a7e6dca536fdf016c5893b3125fbe79f2" prot="public" virt="virtual"><scope>neforce::log_sink</scope><name>is_fork_safe</name></member>
+      <member refid="classneforce_1_1log__sink_1a696d164f81c15c8fcf84355338737b2a" prot="public" virt="virtual"><scope>neforce::log_sink</scope><name>is_thread_safe</name></member>
+      <member refid="classneforce_1_1log__sink_1aa7b3dae3a7d90cbb4954865f538133b6" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>last_flush_</name></member>
       <member refid="classneforce_1_1log__sink_1a1d218dd0300f52850b79fac7bce68c2b" prot="public" virt="pure-virtual"><scope>neforce::log_sink</scope><name>log</name></member>
+      <member refid="classneforce_1_1log__sink_1a8f88e8c969751f552cb333f3574fdab7" prot="protected" virt="non-virtual"><scope>neforce::log_sink</scope><name>retired_formatters_</name></member>
       <member refid="classneforce_1_1log__sink_1a38e0cb3009f5cb19d39dffb1d318ba04" prot="public" virt="non-virtual"><scope>neforce::log_sink</scope><name>set_flush_interval</name></member>
       <member refid="classneforce_1_1log__sink_1af0b4935ff56015fe69ceb1a8fa5e95b3" prot="public" virt="non-virtual"><scope>neforce::log_sink</scope><name>set_formatter</name></member>
       <member refid="classneforce_1_1log__sink_1a40f707cb6305b81f8bc526b3ab02513a" prot="public" virt="non-virtual"><scope>neforce::log_sink</scope><name>should_auto_flush</name></member>

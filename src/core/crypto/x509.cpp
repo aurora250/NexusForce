@@ -830,11 +830,14 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
         return {};
     }
     asn1_element element;
-    if (tbs_reader.next(element) && element.tag_class == asn1_class::context && element.tag_number == 0) {
+    if (!tbs_reader.next(element)) {
+        return {};
+    }
+    if (element.tag_class == asn1_class::context && element.tag_number == 0) {
         if (!element.constructed || !tbs_reader.enter(element)) {
             return {};
         }
-        asn1_element version_element{};
+        asn1_element version_element;
         if (!tbs_reader.next(version_element) || version_element.tag != asn1_tag::integer ||
             version_element.value.size() != 1 || version_element.value[0] > 2 || !tbs_reader.empty()) {
             return {};

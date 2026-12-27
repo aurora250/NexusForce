@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::multipart_parser类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1multipart__parser.html','','classneforce_1_1http_1_1multipart__parser-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1multipart__parser.html','','classneforce_1_1http_1_1multipart__parser-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -98,36 +119,60 @@ $(function(){initNavTree('classneforce_1_1http_1_1multipart__parser.html','','cl
 
 <p><code>#include &lt;<a class="el" href="multipart__parser_8hpp_source.html">multipart_parser.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:field" id="r_field"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">multipart/form-data 字段  <a href="structneforce_1_1http_1_1multipart__parser_1_1field.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:af889d800f8237469d8593f9ba586e634" id="r_af889d800f8237469d8593f9ba586e634"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__field.html">multipart_field</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af889d800f8237469d8593f9ba586e634">parse</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary)</td></tr>
-<tr class="memdesc:af889d800f8237469d8593f9ba586e634"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析multipart请求体  <br /></td></tr>
+<tr class="memitem:a441a593b3209b865020cad94a2981344" id="r_a441a593b3209b865020cad94a2981344"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a441a593b3209b865020cad94a2981344">parse</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a> &gt; &amp;fields, <a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;error) const</td></tr>
+<tr class="memdesc:a441a593b3209b865020cad94a2981344"><td class="mdescLeft">&#160;</td><td class="mdescRight">严格解析 multipart 请求  <br /></td></tr>
+<tr class="memitem:a8072097bb5f7089dbfb671d9812ecd78" id="r_a8072097bb5f7089dbfb671d9812ecd78"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8072097bb5f7089dbfb671d9812ecd78">parse</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> body, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary, <a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;error) const</td></tr>
+<tr class="memdesc:a8072097bb5f7089dbfb671d9812ecd78"><td class="mdescLeft">&#160;</td><td class="mdescRight">严格解析 multipart 请求  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:aa0d9ce1595c7ccedfc965264a8f8e72e" id="r_aa0d9ce1595c7ccedfc965264a8f8e72e"><td class="memItemLeft">static <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa0d9ce1595c7ccedfc965264a8f8e72e">extract_boundary</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type)</td></tr>
-<tr class="memdesc:aa0d9ce1595c7ccedfc965264a8f8e72e"><td class="mdescLeft">&#160;</td><td class="mdescRight">从Content-Type头提取boundary  <br /></td></tr>
+<tr class="memitem:aade18822326a3210798cdf96c4edf8e4" id="r_aade18822326a3210798cdf96c4edf8e4"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aade18822326a3210798cdf96c4edf8e4">extract_boundary</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> content_type, <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;boundary, <a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;error)</td></tr>
+<tr class="memdesc:aade18822326a3210798cdf96c4edf8e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 Content-Type 头严格提取并校验 boundary  <br /></td></tr>
+<tr class="memitem:a0ecf8b3313415a649036e86c7bd6cfae" id="r_a0ecf8b3313415a649036e86c7bd6cfae"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0ecf8b3313415a649036e86c7bd6cfae">is_valid_boundary</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> boundary) noexcept</td></tr>
+<tr class="memdesc:a0ecf8b3313415a649036e86c7bd6cfae"><td class="mdescLeft">&#160;</td><td class="mdescRight">校验 boundary 是否符合 RFC 2046  <br /></td></tr>
+<tr class="memitem:a7f07d8ce57eb1f372c5f76e547d2435f" id="r_a7f07d8ce57eb1f372c5f76e547d2435f"><td class="memItemLeft">static <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f07d8ce57eb1f372c5f76e547d2435f">normalize_filename</a> (<a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> filename)</td></tr>
+<tr class="memdesc:a7f07d8ce57eb1f372c5f76e547d2435f"><td class="mdescLeft">&#160;</td><td class="mdescRight">把客户端提供的文件名归一化为安全的 basename  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a6ca30de399171b61e3a86ded2341f382" id="r_a6ca30de399171b61e3a86ded2341f382"><td class="memItemLeft"><a id="a6ca30de399171b61e3a86ded2341f382" name="a6ca30de399171b61e3a86ded2341f382"></a>
-<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_field_size</b> {10_MB}</td></tr>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_field_size</b></td></tr>
 <tr class="memdesc:a6ca30de399171b61e3a86ded2341f382"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大单字段大小 <br /></td></tr>
 <tr class="memitem:aeccc3b961e2d3cc3481cbdba85e0d807" id="r_aeccc3b961e2d3cc3481cbdba85e0d807"><td class="memItemLeft"><a id="aeccc3b961e2d3cc3481cbdba85e0d807" name="aeccc3b961e2d3cc3481cbdba85e0d807"></a>
-<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>max_fields</b> {256}</td></tr>
+size_t&#160;</td><td class="memItemRight"><b>max_fields</b></td></tr>
 <tr class="memdesc:aeccc3b961e2d3cc3481cbdba85e0d807"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大字段数 <br /></td></tr>
 <tr class="memitem:a8107e14e70184ae0135fea725839e240" id="r_a8107e14e70184ae0135fea725839e240"><td class="memItemLeft"><a id="a8107e14e70184ae0135fea725839e240" name="a8107e14e70184ae0135fea725839e240"></a>
-<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_total_size</b> {100_MB}</td></tr>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_total_size</b></td></tr>
 <tr class="memdesc:a8107e14e70184ae0135fea725839e240"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大总请求体大小 <br /></td></tr>
+<tr class="memitem:a175a0b803746cc896afd036588e5d491" id="r_a175a0b803746cc896afd036588e5d491"><td class="memItemLeft"><a id="a175a0b803746cc896afd036588e5d491" name="a175a0b803746cc896afd036588e5d491"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>max_header_size</b></td></tr>
+<tr class="memdesc:a175a0b803746cc896afd036588e5d491"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大单 part 头部大小 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>multipart/form-data 解析器 </p>
-<p>解析 HTTP multipart/form-data 请求体。 支持文件上传字段和普通表单字段。 </p>
-
-<p class="definition">在文件 <a class="el" href="multipart__parser_8hpp_source.html">multipart_parser.hpp</a> 第 <a class="el" href="multipart__parser_8hpp_source.html#l00041">41</a> 行定义.</p>
+<p>使用示例： </p><div class="fragment"><div class="line">multipart_parser parser;</div>
+<div class="line"><a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;multipart_field&gt;</a> fields;</div>
+<div class="line"><a class="code hl_enumeration" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> <a class="code hl_enumvalue" href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">error</a> = <a class="code hl_enumvalue" href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8">multipart_error::none</a>;</div>
+<div class="line"><span class="keywordflow">if</span> (!parser.<a class="code hl_function" href="#a441a593b3209b865020cad94a2981344">parse</a>(request.content_type(), request.body, fields, error)) {</div>
+<div class="line">    respond_400(multipart_error_message(error));</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassneforce_1_1http_1_1multipart__parser_html_a441a593b3209b865020cad94a2981344"><div class="ttname"><a href="#a441a593b3209b865020cad94a2981344">neforce::http::multipart_parser::parse</a></div><div class="ttdeci">bool parse(string_view content_type, string_view body, vector&lt; field &gt; &amp;fields, multipart_error &amp;error) const</div><div class="ttdoc">严格解析 multipart 请求</div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_ga193f37a18c778ceb7dbff16598179a4a"><div class="ttname"><a href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">neforce::http::multipart_error</a></div><div class="ttdeci">multipart_error</div><div class="ttdoc">multipart/form-data 解析错误类别</div><div class="ttdef"><b>定义</b> <a href="multipart__parser_8hpp_source.html#l00025">multipart_parser.hpp:25</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_html_gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8"><div class="ttname"><a href="group___h_t_t_p.html#gga193f37a18c778ceb7dbff16598179a4aa334c4a4c42fdb79d7ebc3e73b517e6f8">neforce::http::multipart_error::none</a></div><div class="ttdeci">@ none</div><div class="ttdoc">无错误</div><div class="ttdef"><b>定义</b> <a href="multipart__parser_8hpp_source.html#l00026">multipart_parser.hpp:26</a></div></div>
+<div class="ttc" id="agroup___h_t_t_p_session_html_gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282"><div class="ttname"><a href="group___h_t_t_p_session.html#gga31fe9509dd15a46a416dc7e41a4b5df2acb5e100e5a9a3e7f6d1fd97512215282">neforce::http::redis_reply_type::error</a></div><div class="ttdeci">@ error</div><div class="ttdoc">错误字符串（-ERR/MOVED/ASK）</div><div class="ttdef"><b>定义</b> <a href="session__store__redis_8hpp_source.html#l00056">session_store_redis.hpp:56</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="multipart__parser_8hpp_source.html">multipart_parser.hpp</a> 第 <a class="el" href="multipart__parser_8hpp_source.html#l00056">56</a> 行定义.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="aa0d9ce1595c7ccedfc965264a8f8e72e" name="aa0d9ce1595c7ccedfc965264a8f8e72e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa0d9ce1595c7ccedfc965264a8f8e72e">&#9670;&#160;</a></span>extract_boundary()</h2>
+<a id="aade18822326a3210798cdf96c4edf8e4" name="aade18822326a3210798cdf96c4edf8e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aade18822326a3210798cdf96c4edf8e4">&#9670;&#160;</a></span>extract_boundary()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -136,9 +181,88 @@ Public 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::http::multipart_parser::extract_boundary </td>
+          <td class="memname">bool neforce::http::multipart_parser::extract_boundary </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>content_type</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>content_type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>boundary</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从 Content-Type 头严格提取并校验 boundary </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content_type</td><td>Content-Type 头值 </td></tr>
+    <tr><td class="paramname">boundary</td><td>输出 boundary 值 </td></tr>
+    <tr><td class="paramname">error</td><td>输出错误类别 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a0ecf8b3313415a649036e86c7bd6cfae" name="a0ecf8b3313415a649036e86c7bd6cfae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ecf8b3313415a649036e86c7bd6cfae">&#9670;&#160;</a></span>is_valid_boundary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::multipart_parser::is_valid_boundary </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>boundary</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>校验 boundary 是否符合 RFC 2046 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">boundary</td><td>boundary 值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>合法返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a7f07d8ce57eb1f372c5f76e547d2435f" name="a7f07d8ce57eb1f372c5f76e547d2435f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f07d8ce57eb1f372c5f76e547d2435f">&#9670;&#160;</a></span>normalize_filename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> neforce::http::multipart_parser::normalize_filename </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>filename</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -149,45 +273,110 @@ Public 属性</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>从Content-Type头提取boundary </p>
+<p>把客户端提供的文件名归一化为安全的 basename </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">content_type</td><td>Content-Type头值 </td></tr>
+    <tr><td class="paramname">filename</td><td>原始文件名 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>boundary值，不存在返回空string_view </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>仅含 basename 的文件名，危险内容被剔除 </dd></dl>
 
 </div>
 </div>
-<a id="af889d800f8237469d8593f9ba586e634" name="af889d800f8237469d8593f9ba586e634"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af889d800f8237469d8593f9ba586e634">&#9670;&#160;</a></span>parse()</h2>
+<a id="a8072097bb5f7089dbfb671d9812ecd78" name="a8072097bb5f7089dbfb671d9812ecd78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8072097bb5f7089dbfb671d9812ecd78">&#9670;&#160;</a></span>parse() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__field.html">multipart_field</a> &gt; neforce::http::multipart_parser::parse </td>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a> &gt; neforce::http::multipart_parser::parse </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>body</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>boundary</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>boundary</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;) const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>解析multipart请求体 </p>
+<p>严格解析 multipart 请求 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">body</td><td>原始请求体 </td></tr>
-    <tr><td class="paramname">boundary</td><td>Content-Type中的boundary值（不含"--"前缀） </td></tr>
+    <tr><td class="paramname">boundary</td><td>Content-Type 中的 boundary 值 </td></tr>
+    <tr><td class="paramname">error</td><td>输出错误类别 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>解析出的字段列表，解析失败返回空vector </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>解析出的字段列表 </dd></dl>
+
+</div>
+</div>
+<a id="a441a593b3209b865020cad94a2981344" name="a441a593b3209b865020cad94a2981344"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a441a593b3209b865020cad94a2981344">&#9670;&#160;</a></span>parse() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::multipart_parser::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>content_type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a></td>          <td class="paramname"><span class="paramname"><em>body</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1http_1_1multipart__parser_1_1field.html">field</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>fields</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___h_t_t_p.html#ga193f37a18c778ceb7dbff16598179a4a">multipart_error</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>error</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>严格解析 multipart 请求 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content_type</td><td>完整的 Content-Type 头值 </td></tr>
+    <tr><td class="paramname">body</td><td>原始请求体 </td></tr>
+    <tr><td class="paramname">fields</td><td>输出字段列表 </td></tr>
+    <tr><td class="paramname">error</td><td>输出错误类别 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>完全解析成功返回 true </dd></dl>
 
 </div>
 </div>
@@ -208,7 +397,7 @@ Public 属性</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1multipart__parser.html">multipart_parser</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

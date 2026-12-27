@@ -73,6 +73,9 @@ namespace {
 
     // RFC 4034 §6.2 canonical form: names are uncompressed and lowercased.
     byte_vector encode_canonical_name(const string_view name) {
+        if (name.empty() || name == ".") {
+            return byte_vector{0};
+        }
         string value(name);
         for (char& chr: value) {
             chr = to_lowercase(chr);
@@ -252,12 +255,12 @@ namespace {
         return seconds_since_epoch > 0 ? static_cast<uint64_t>(seconds_since_epoch) : 0;
     }
 
-    // Constant-time comparison to avoid leaking how many MAC bytes matched.
+    // Constant-time comparison of the leading bytes so RFC 8945 truncated MACs are accepted.
     bool mac_equal(const byte_vector& expected, const byte_vector& actual) noexcept {
         if (actual.empty() || actual.size() > expected.size()) {
             return false;
         }
-        return constant_time_equal(expected.view(), actual.view());
+        return constant_time_equal(expected.view(0, actual.size()), actual.view());
     }
 
     struct tsig_config {

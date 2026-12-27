@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: terminate.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('terminate_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('terminate_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -104,31 +125,35 @@ $(function(){initNavTree('terminate_8hpp_source.html','',''); });
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga68a5571f133549d898deba70358c29ed">   35</a></span><span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga68a5571f133549d898deba70358c29ed">set_terminate</a>(<a class="code hl_typedef" href="group___termination_functions.html#ga102d5758d5fdfd10117e27c61903688d">terminate_handler</a> handler) <span class="keyword">noexcept</span>;</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gadfbdd9cd787bff85a73466c8964cc638">   44</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gadfbdd9cd787bff85a73466c8964cc638">terminate</a>() noexcept;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gab64cf43132d2bbeb23f4f033f01597be">   54</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gab64cf43132d2bbeb23f4f033f01597be">abort</a>() noexcept;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">   63</a></span>using <a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> = <span class="keywordtype">void</span> (*)();</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga54a0534a81a40e6671c21883f6a83eb1">   73</a></span><span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga54a0534a81a40e6671c21883f6a83eb1">set_exit</a>(<a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> handler) noexcept;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga58ef68f5a49a5d55ea3bb24429c9ff73">   87</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga58ef68f5a49a5d55ea3bb24429c9ff73">exit</a>(<span class="keywordtype">int</span> status);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gaf587696a9fbebbe4a1f29131c2780883">   98</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gaf587696a9fbebbe4a1f29131c2780883">immediate_exit</a>(<span class="keywordtype">int</span> status) noexcept;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga8ddd84db9a519c8becc5704fa60265b5">  108</a></span><span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga8ddd84db9a519c8becc5704fa60265b5">set_quick_exit</a>(<a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> handler) noexcept;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga9103cad7d1bb432790a328a2a839710c">  120</a></span>NEFORCE_NORETURN <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga9103cad7d1bb432790a328a2a839710c">quick_exit</a>(<span class="keywordtype">int</span> status) noexcept;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> <span class="comment">// TerminationFunctions</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CONFIG_TERMINATE_HPP__</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga2857771e374a5253d3d4eac9b56d0025">   41</a></span>NEFORCE_NODISCARD NEFORCE_API <a class="code hl_typedef" href="group___termination_functions.html#ga102d5758d5fdfd10117e27c61903688d">terminate_handler</a> <a class="code hl_function" href="group___termination_functions.html#ga2857771e374a5253d3d4eac9b56d0025">get_terminate</a>() noexcept;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gadfbdd9cd787bff85a73466c8964cc638">   50</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gadfbdd9cd787bff85a73466c8964cc638">terminate</a>() noexcept;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gab64cf43132d2bbeb23f4f033f01597be">   60</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gab64cf43132d2bbeb23f4f033f01597be">abort</a>() noexcept;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">   69</a></span>using <a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> = <span class="keywordtype">void</span> (*)();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga54a0534a81a40e6671c21883f6a83eb1">   79</a></span><span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga54a0534a81a40e6671c21883f6a83eb1">set_exit</a>(<a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> handler) noexcept;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga58ef68f5a49a5d55ea3bb24429c9ff73">   93</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga58ef68f5a49a5d55ea3bb24429c9ff73">exit</a>(<span class="keywordtype">int</span> status);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="group___termination_functions.html#gaf587696a9fbebbe4a1f29131c2780883">  104</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#gaf587696a9fbebbe4a1f29131c2780883">immediate_exit</a>(<span class="keywordtype">int</span> status) noexcept;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga8ddd84db9a519c8becc5704fa60265b5">  114</a></span><span class="keywordtype">int</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga8ddd84db9a519c8becc5704fa60265b5">set_quick_exit</a>(<a class="code hl_typedef" href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">exit_handler</a> handler) noexcept;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="group___termination_functions.html#ga9103cad7d1bb432790a328a2a839710c">  126</a></span><a class="code hl_define" href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a> <span class="keywordtype">void</span> NEFORCE_API <a class="code hl_function" href="group___termination_functions.html#ga9103cad7d1bb432790a328a2a839710c">quick_exit</a>(<span class="keywordtype">int</span> status) noexcept;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> <span class="comment">// TerminationFunctions</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_CONFIG_TERMINATE_HPP__</span></div>
 <div class="ttc" id="ac_09_09config_8hpp_html"><div class="ttname"><a href="c_09_09config_8hpp.html">c++config.hpp</a></div><div class="ttdoc">核心配置头文件</div></div>
+<div class="ttc" id="agroup___performance_hints_html_gab99eaaeea0b03af7fb2b2eac5333eb61"><div class="ttname"><a href="group___performance_hints.html#gab99eaaeea0b03af7fb2b2eac5333eb61">NEFORCE_NORETURN</a></div><div class="ttdeci">#define NEFORCE_NORETURN</div><div class="ttdoc">标记函数不会返回</div><div class="ttdef"><b>定义</b> <a href="c_09_09config_8hpp_source.html#l00840">c++config.hpp:840</a></div></div>
 <div class="ttc" id="agroup___termination_functions_html_ga102d5758d5fdfd10117e27c61903688d"><div class="ttname"><a href="group___termination_functions.html#ga102d5758d5fdfd10117e27c61903688d">neforce::terminate_handler</a></div><div class="ttdeci">void(*)() terminate_handler</div><div class="ttdoc">终止处理函数指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00027">terminate.hpp:27</a></div></div>
-<div class="ttc" id="agroup___termination_functions_html_ga32d52f0f580412ff90ed1cb895b2e0e1"><div class="ttname"><a href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">neforce::exit_handler</a></div><div class="ttdeci">void(*)() exit_handler</div><div class="ttdoc">退出处理函数指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00063">terminate.hpp:63</a></div></div>
+<div class="ttc" id="agroup___termination_functions_html_ga2857771e374a5253d3d4eac9b56d0025"><div class="ttname"><a href="group___termination_functions.html#ga2857771e374a5253d3d4eac9b56d0025">neforce::get_terminate</a></div><div class="ttdeci">terminate_handler get_terminate() noexcept</div><div class="ttdoc">获取当前终止处理函数</div></div>
+<div class="ttc" id="agroup___termination_functions_html_ga32d52f0f580412ff90ed1cb895b2e0e1"><div class="ttname"><a href="group___termination_functions.html#ga32d52f0f580412ff90ed1cb895b2e0e1">neforce::exit_handler</a></div><div class="ttdeci">void(*)() exit_handler</div><div class="ttdoc">退出处理函数指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00069">terminate.hpp:69</a></div></div>
 <div class="ttc" id="agroup___termination_functions_html_ga54a0534a81a40e6671c21883f6a83eb1"><div class="ttname"><a href="group___termination_functions.html#ga54a0534a81a40e6671c21883f6a83eb1">neforce::set_exit</a></div><div class="ttdeci">int set_exit(exit_handler handler) noexcept</div><div class="ttdoc">注册退出处理函数</div></div>
 <div class="ttc" id="agroup___termination_functions_html_ga58ef68f5a49a5d55ea3bb24429c9ff73"><div class="ttname"><a href="group___termination_functions.html#ga58ef68f5a49a5d55ea3bb24429c9ff73">neforce::exit</a></div><div class="ttdeci">void exit(int status)</div><div class="ttdoc">正常终止程序</div></div>
 <div class="ttc" id="agroup___termination_functions_html_ga68a5571f133549d898deba70358c29ed"><div class="ttname"><a href="group___termination_functions.html#ga68a5571f133549d898deba70358c29ed">neforce::set_terminate</a></div><div class="ttdeci">void set_terminate(terminate_handler handler) noexcept</div><div class="ttdoc">设置终止处理函数</div></div>
@@ -144,7 +169,7 @@ $(function(){initNavTree('terminate_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>exception</b></li><li class="navelem"><a href="terminate_8hpp.html">terminate.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

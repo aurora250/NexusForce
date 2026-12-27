@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::join_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; join_adaptor_closure &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; join_adaptor_closure &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1a0a832eeb9921291ca37fbe30038d5400" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -11,14 +12,17 @@
         <name>join_adaptor_closure</name>
         <qualifiedname>neforce::ranges::views::join_adaptor_closure::join_adaptor_closure</qualifiedname>
         <briefdescription>
+<para>默认构造空闭包 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2089" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="613" column="5"/>
+        <references refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" compoundref="type__erase_8hpp" startline="30" endline="32">neforce::begin</references>
+        <references refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447">neforce::declval</references>
       </memberdef>
-      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1ab5319e26a8f5f2ef87090bec6d0e9c85" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1a38350f4af2fd44492447d969f43f8d05" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>Range</type>
@@ -35,23 +39,63 @@
           <type>R &amp;&amp;</type>
           <declname>range</declname>
         </param>
+    <requiresclause>Range&lt;<ref refid="group___iterator_traits_1ga40e6d1c7cc7b8dad6c787116a34245da" kindref="member">iter_reference_t</ref>&lt;decltype(_NEFORCE <ref refid="group___declval_tools_1ga7071848a30be73f786711db2ae038447" kindref="member">declval</ref>&lt;R&gt;().<ref refid="group___type_erasure_functions_1ga95ec604cbbeaea30e64f01a8790b5a92" kindref="member">begin</ref>())&gt;&gt;    </requiresclause>
         <briefdescription>
+<para>展平嵌套范围 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>元素本身也是 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> 的范围 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>展平后的 <ref refid="classneforce_1_1ranges_1_1join__view" kindref="compound">join_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2093" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2093" bodyend="2095"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="622" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="622" bodyend="624"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>join 适配器闭包，无参数 </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2087" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2087" bodyend="2096"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; join_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::join_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; join_adaptor_closure &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::join_adaptor_closure</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="610" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="610" bodyend="625"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1a0a832eeb9921291ca37fbe30038d5400" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor_closure</scope><name>join_adaptor_closure</name></member>
-      <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1ab5319e26a8f5f2ef87090bec6d0e9c85" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor_closure</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1views_1_1join__adaptor__closure_1a38350f4af2fd44492447d969f43f8d05" prot="public" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor_closure</scope><name>operator()</name></member>
       <member refid="structneforce_1_1ranges_1_1range__adaptor__closure_1a9f05abb95e3b1f7948665febc9932098" prot="protected" virt="non-virtual"><scope>neforce::ranges::views::join_adaptor_closure</scope><name>range_adaptor_closure</name></member>
     </listofallmembers>
   </compounddef>

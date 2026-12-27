@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::transform_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; transform_adaptor_closure&lt; Func &gt; &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; transform_adaptor_closure&lt; Func &gt; &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename Func</type>
@@ -16,12 +17,15 @@
         <name>func</name>
         <qualifiedname>neforce::ranges::views::transform_adaptor_closure::func</qualifiedname>
         <briefdescription>
+<para>逐元素变换函数 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1890" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1890" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="137" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="137" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a7697d316fcdb16ae219b5d4687f7ebe0" compoundref="views_8hpp" startline="152" endline="154">neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;::operator()</referencedby>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a788bb3e0c90793aa638e4fa04f3018d1" compoundref="views_8hpp" startline="143" endline="144">neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;::transform_adaptor_closure</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -36,12 +40,25 @@
           <declname>f</declname>
         </param>
         <briefdescription>
+<para>构造闭包并接管变换函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>f</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1892" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1892" bodyend="1893"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="143" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="143" bodyend="144"/>
+        <references refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a3579076feb365a4d3d29e0f85b322f01" compoundref="views_8hpp" startline="137">neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;::func</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a7697d316fcdb16ae219b5d4687f7ebe0" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -61,19 +78,69 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>对每个元素应用变换函数 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待变换的 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>逐元素变换结果的 <ref refid="classneforce_1_1ranges_1_1transform__view" kindref="compound">transform_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1896" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1896" bodyend="1898"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="152" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="152" bodyend="154"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a3579076feb365a4d3d29e0f85b322f01" compoundref="views_8hpp" startline="137">neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;::func</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>transform 适配器闭包，持有变换函数 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>变换函数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1889" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1889" bodyend="1899"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; transform_adaptor_closure&lt; Func &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; transform_adaptor_closure&lt; Func &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::transform_adaptor_closure&lt; Func &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="136" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="136" bodyend="155"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a3579076feb365a4d3d29e0f85b322f01" prot="public" virt="non-virtual"><scope>neforce::ranges::views::transform_adaptor_closure</scope><name>func</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1transform__adaptor__closure_1a7697d316fcdb16ae219b5d4687f7ebe0" prot="public" virt="non-virtual"><scope>neforce::ranges::views::transform_adaptor_closure</scope><name>operator()</name></member>

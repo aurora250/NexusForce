@@ -35,7 +35,7 @@ TEST(RatioTest, ComparesEquivalentFractionsAndBothNegativeOrders) {
 }
 
 TEST(RatioTest, CrossProductsMayExceedTheWidthOfIntmax) {
-    constexpr auto max = numeric_traits<intmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::intmax_t>::max();
     using lower = ratio<max - 2, max - 1>;
     using upper = ratio<max - 1, max>;
     EXPECT_TRUE((ratio_less<lower, upper>::value));
@@ -44,7 +44,7 @@ TEST(RatioTest, CrossProductsMayExceedTheWidthOfIntmax) {
 }
 
 TEST(RatioTest, AdditionAndSubtractionReduceAndCancel) {
-    constexpr auto max = numeric_traits<intmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::intmax_t>::max();
     EXPECT_TRUE((is_same_v<ratio_add<ratio<1, 6>, ratio<1, 3>>, ratio<1, 2>>) );
     EXPECT_TRUE((is_same_v<ratio_add<ratio<-1, 6>, ratio<-1, 3>>, ratio<-1, 2>>) );
     EXPECT_TRUE((is_same_v<ratio_add<ratio<-1, 3>, ratio<1, 2>>, ratio<1, 6>>) );
@@ -56,7 +56,7 @@ TEST(RatioTest, AdditionAndSubtractionReduceAndCancel) {
 }
 
 TEST(RatioTest, MultiplicationAndDivisionCancelBeforeComputingProducts) {
-    constexpr auto max = numeric_traits<intmax_t>::max();
+    constexpr auto max = numeric_traits<neforce::intmax_t>::max();
     using large = ratio<max, max - 1>;
     using inverse = ratio<max - 1, max>;
     EXPECT_TRUE((is_same_v<ratio_multiply<large, inverse>, ratio<1>>) );

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dnssec__ds" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::dnssec_ds</compoundname>
+    <includes refid="dnssec_8hpp" local="no">dnssec.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dnssec__ds_1a5a09cf21f0ea35d3ba3f4505ab4c9fba" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1gabca631c03e4d34e2e77587fc66d05f52" kindref="member">uint16_t</ref></type>
+        <definition>uint16_t neforce::dnssec_ds::key_tag</definition>
+        <argsstring></argsstring>
+        <name>key_tag</name>
+        <qualifiedname>neforce::dnssec_ds::key_tag</qualifiedname>
+        <briefdescription>
+<para>被引用 DNSKEY 的密钥标签 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="71" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dnssec__ds_1a4238cccc63a04f7d923ede17928ccce5" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dnssec_ds::algorithm</definition>
+        <argsstring></argsstring>
+        <name>algorithm</name>
+        <qualifiedname>neforce::dnssec_ds::algorithm</qualifiedname>
+        <briefdescription>
+<para>被引用 DNSKEY 的算法 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="72" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dnssec__ds_1a08c2bd924a4a6ec0150bd53bb8935125" prot="public" static="no" mutable="no">
+        <type><ref refid="group___core_types_1ga98dc79b31c54d477c6cbfc90bbdb74bd" kindref="member">uint8_t</ref></type>
+        <definition>uint8_t neforce::dnssec_ds::digest_type</definition>
+        <argsstring></argsstring>
+        <name>digest_type</name>
+        <qualifiedname>neforce::dnssec_ds::digest_type</qualifiedname>
+        <briefdescription>
+<para>摘要类型（1=SHA-1，2=SHA-256，4=SHA-384） </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="73" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dnssec__ds_1a153f223a79f3c32aac044e5f9997f678" prot="public" static="no" mutable="no">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::dnssec_ds::digest</definition>
+        <argsstring></argsstring>
+        <name>digest</name>
+        <qualifiedname>neforce::dnssec_ds::digest</qualifiedname>
+        <briefdescription>
+<para>摘要字节 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="74" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>解析后的 DS 记录 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>neforce::dnssec_ds</label>
+        <link refid="structneforce_1_1dnssec__ds"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>digest</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="2">
+        <label>neforce::vector&lt; byte_t &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" line="70" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dnssec.hpp" bodystart="70" bodyend="75"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dnssec__ds_1a4238cccc63a04f7d923ede17928ccce5" prot="public" virt="non-virtual"><scope>neforce::dnssec_ds</scope><name>algorithm</name></member>
+      <member refid="structneforce_1_1dnssec__ds_1a153f223a79f3c32aac044e5f9997f678" prot="public" virt="non-virtual"><scope>neforce::dnssec_ds</scope><name>digest</name></member>
+      <member refid="structneforce_1_1dnssec__ds_1a08c2bd924a4a6ec0150bd53bb8935125" prot="public" virt="non-virtual"><scope>neforce::dnssec_ds</scope><name>digest_type</name></member>
+      <member refid="structneforce_1_1dnssec__ds_1a5a09cf21f0ea35d3ba3f4505ab4c9fba" prot="public" virt="non-virtual"><scope>neforce::dnssec_ds</scope><name>key_tag</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -20,6 +20,9 @@ NEFORCE_BEGIN_NAMESPACE__
  * @{
  */
 
+class NEFORCE_API rsa_private_key;
+
+
 /**
  * @class bigint
  * @brief 无符号任意精度整数
@@ -75,6 +78,16 @@ public:
     NEFORCE_NODISCARD byte_vector to_bytes(size_t length = 0, bool big_endian = true) const;
 
     /**
+     * @brief 导出为固定宽度字节序列
+     * @param length 目标字节数，必须大于 0，length 必须来自公开参数
+     * @param big_endian 是否大端
+     * @return 长度为 length 的字节序列，高位以 0 填充
+     * @throws value_exception length 为 0 或超过 2048 字节时抛出
+     * @warning 必须保证 length 不小于数值的最短字节长度，高字节会被截断
+     */
+    NEFORCE_NODISCARD byte_vector to_fixed_bytes(size_t length, bool big_endian = true) const;
+
+    /**
      * @brief 判断是否为零
      * @return 数值为零返回 true
      */
@@ -108,31 +121,40 @@ public:
 
     /**
      * @brief 加法
+     * @param other 加数
+     * @return 两个整数之和
      * @throws value_exception 结果超过 16384 位时抛出
      */
     NEFORCE_NODISCARD bigint add(const bigint& other) const;
 
     /**
      * @brief 减法
+     * @param other 减数
+     * @return 两个整数之差
      * @throws value_exception 被减数小于减数时抛出
      */
     NEFORCE_NODISCARD bigint sub(const bigint& other) const;
 
     /**
      * @brief 乘法
+     * @param other 乘数
+     * @return 两个整数之积
      * @throws value_exception 结果超过 16384 位时抛出
      */
     NEFORCE_NODISCARD bigint mul(const bigint& other) const;
 
     /**
      * @brief 左移
-     * @param bits 位数
+     * @param bits 移动位数
+     * @return 左移后的结果
      * @throws value_exception 结果超过 16384 位时抛出
      */
     NEFORCE_NODISCARD bigint shl(size_t bits) const;
 
     /**
      * @brief 右移
+     * @param bits 移动位数
+     * @return 右移后的结果
      * @param bits 位数
      */
     NEFORCE_NODISCARD bigint shr(size_t bits) const;
@@ -149,24 +171,31 @@ public:
 
     /**
      * @brief 取模
+     * @param modulus 模数，必须是公开值
      * @throws value_exception 模数为 0 时抛出
      */
     NEFORCE_NODISCARD bigint mod(const bigint& modulus) const;
 
     /**
      * @brief 模加
+     * @param other 加数
+     * @param modulus 模数，必须是公开值
      * @throws value_exception 模数为 0 时抛出
      */
     NEFORCE_NODISCARD bigint mod_add(const bigint& other, const bigint& modulus) const;
 
     /**
      * @brief 模减
+     * @param other 减数
+     * @param modulus 模数，必须是公开值
      * @throws value_exception 模数为 0 时抛出
      */
     NEFORCE_NODISCARD bigint mod_sub(const bigint& other, const bigint& modulus) const;
 
     /**
      * @brief 模乘
+     * @param other 乘数
+     * @param modulus 模数，必须是公开值
      * @throws value_exception 模数为 0 时抛出
      */
     NEFORCE_NODISCARD bigint mod_mul(const bigint& other, const bigint& modulus) const;
@@ -174,7 +203,7 @@ public:
     /**
      * @brief 模幂
      * @param exponent 指数
-     * @param modulus 模数
+     * @param modulus 模数，必须是公开值
      * @return base^exponent mod modulus
      * @throws value_exception 模数为 0 时抛出
      */
@@ -183,7 +212,7 @@ public:
     /**
      * @brief 模幂
      * @param exponent 指数，必须是公开值
-     * @param modulus 模数
+     * @param modulus 模数，必须是公开值
      * @return base^exponent mod modulus
      * @throws value_exception 模数为 0 时抛出
      * @note 秘密指数不得使用本接口
@@ -192,8 +221,8 @@ public:
 
     /**
      * @brief 模逆
-     * @param modulus 模数
-     * @return 逆元；不存在时返回空
+     * @param modulus 模数，必须是公开值
+     * @return 逆元，不存在时返回空
      * @throws value_exception 模数为 0 时抛出
      */
     NEFORCE_NODISCARD optional<bigint> mod_inverse(const bigint& modulus) const;
@@ -212,6 +241,20 @@ public:
     void clear();
 
 private:
+    friend class rsa_private_key;
+
+    static constexpr size_t secret_modulus_capacity = 512;
+
+    struct secret_modulus_context {
+        size_t width = 0;
+        uint32_t modulus[secret_modulus_capacity] = {};
+        uint32_t r2[secret_modulus_capacity] = {};
+        uint32_t one_mont[secret_modulus_capacity] = {};
+        uint32_t n0 = 0;
+
+        ~secret_modulus_context();
+    };
+
     limb_vector limbs_;
 
     explicit bigint(limb_vector limbs);
@@ -221,6 +264,14 @@ private:
     void conditional_assign_mask(const bigint& other, uint32_t mask);
     NEFORCE_NODISCARD bigint mod_exp_internal(const bigint& exponent, const bigint& modulus,
                                               bool public_exponent) const;
+
+    NEFORCE_NODISCARD bigint sub_no_underflow_check(const bigint& other) const;
+    NEFORCE_NODISCARD static secret_modulus_context secret_modulus_prepare(const bigint& modulus) noexcept;
+    NEFORCE_NODISCARD bigint mod_exp_secret(const bigint& exponent, const secret_modulus_context& context) const;
+    NEFORCE_NODISCARD bigint mod_mul_secret(const bigint& other, const secret_modulus_context& context) const;
+    NEFORCE_NODISCARD bigint mod_sub_secret(const bigint& other, const secret_modulus_context& context) const;
+
+    NEFORCE_NODISCARD static bool montgomery_cache_contains(const bigint& modulus) noexcept;
 };
 
 /** @} */ // Crypto

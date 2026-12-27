@@ -83,7 +83,7 @@ public:
         return false;
     }
 
-    void on_animation(neforce::int64_t delta) override {
+    void on_animation(milliseconds delta) override {
         ignore = delta;
         if (!streaming_) {
             return;

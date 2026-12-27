@@ -75,7 +75,7 @@ private:
 
     flat_unordered_map<string, check_entry> checks_;
     mutable mutex mutex_;
-    atomic<int64_t> start_time_ms_{0};
+    atomic<milliseconds> start_time_{0};
     milliseconds check_timeout_{0};
 
     NEFORCE_NODISCARD pair<string, bool> build_health_json(const vector<pair<string, bool>>& results) const;

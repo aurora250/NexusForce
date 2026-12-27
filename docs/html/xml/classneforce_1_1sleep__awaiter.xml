@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1sleep__awaiter" kind="class" language="C++" prot="public">
+    <compoundname>neforce::sleep_awaiter</compoundname>
+    <includes refid="timer_8hpp" local="no">timer.hpp</includes>
+    <innerclass refid="structneforce_1_1sleep__awaiter_1_1timer__state" prot="private">neforce::sleep_awaiter::timer_state</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classneforce_1_1sleep__awaiter_1a8ee8997ee0f94d337b6dcea1dea50c03" prot="public" static="no">
+        <type><ref refid="structneforce_1_1unit" kindref="compound">unit</ref></type>
+        <definition>using neforce::sleep_awaiter::value_type = unit</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>neforce::sleep_awaiter::value_type</qualifiedname>
+        <briefdescription>
+<para>select 结果占位类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="35" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classneforce_1_1sleep__awaiter_1a6896cbd16b68c315768e2c58dde23082" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::sleep_awaiter::is_read</definition>
+        <argsstring></argsstring>
+        <name>is_read</name>
+        <qualifiedname>neforce::sleep_awaiter::is_read</qualifiedname>
+        <briefdescription>
+<para>非 channel 读操作 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="36" column="27" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1sleep__awaiter_1adbc21869140671dce41c4dd8754fa25b" prot="private" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+        <definition>time_point&lt;steady_clock&gt; neforce::sleep_awaiter::when_</definition>
+        <argsstring></argsstring>
+        <name>when_</name>
+        <qualifiedname>neforce::sleep_awaiter::when_</qualifiedname>
+        <briefdescription>
+<para>到期时间点 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="75" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1sleep__awaiter_1a978bd93e85bb7bb1751c5f22f85c078d" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; timer_state &gt;</type>
+        <definition>shared_ptr&lt;timer_state&gt; neforce::sleep_awaiter::state_</definition>
+        <argsstring></argsstring>
+        <name>state_</name>
+        <qualifiedname>neforce::sleep_awaiter::state_</qualifiedname>
+        <briefdescription>
+<para>定时状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="76" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1sleep__awaiter_1af4be96129e36769de6ba7d961faa4e9c" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1cancellation__slot" kindref="compound">cancellation_slot</ref></type>
+        <definition>cancellation_slot neforce::sleep_awaiter::slot_</definition>
+        <argsstring></argsstring>
+        <name>slot_</name>
+        <qualifiedname>neforce::sleep_awaiter::slot_</qualifiedname>
+        <briefdescription>
+<para>取消槽 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="77" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1sleep__awaiter_1a0da4dfb08b9754b0485afc6a46f73501" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::sleep_awaiter::failed_</definition>
+        <argsstring></argsstring>
+        <name>failed_</name>
+        <qualifiedname>neforce::sleep_awaiter::failed_</qualifiedname>
+        <briefdescription>
+<para>是否无可用执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="78" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1ac3f7e8b9c4c9f706f3d07d0494b063b4" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::sleep_awaiter::sleep_awaiter</definition>
+        <argsstring>(const time_point&lt; steady_clock &gt; when)</argsstring>
+        <name>sleep_awaiter</name>
+        <qualifiedname>neforce::sleep_awaiter::sleep_awaiter</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+          <declname>when</declname>
+        </param>
+        <briefdescription>
+<para>构造等待器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>when</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>到期时间点 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="85" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="85" bodyend="86"/>
+        <references refid="classneforce_1_1sleep__awaiter_1a29cd2da1e4416b339d250cd7ffc6df66" compoundref="timer_8hpp" startline="99" endline="99">when</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1a6cf06d0cc27b5d78c258f5a261efa436" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::sleep_awaiter::~sleep_awaiter</definition>
+        <argsstring>()</argsstring>
+        <name>~sleep_awaiter</name>
+        <qualifiedname>neforce::sleep_awaiter::~sleep_awaiter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="88" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="88" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1a29cd2da1e4416b339d250cd7ffc6df66" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+        <definition>time_point&lt; steady_clock &gt; neforce::sleep_awaiter::when</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>when</name>
+        <qualifiedname>neforce::sleep_awaiter::when</qualifiedname>
+        <briefdescription>
+<para>获取到期时间点 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>到期时间点 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="99" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="99" bodyend="99"/>
+        <referencedby refid="classneforce_1_1sleep__awaiter_1ac3f7e8b9c4c9f706f3d07d0494b063b4" compoundref="timer_8hpp" startline="85" endline="86">sleep_awaiter</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1aa1a2aefe6d90099e887dd040f7a45db2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::sleep_awaiter::await_ready</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>await_ready</name>
+        <qualifiedname>neforce::sleep_awaiter::await_ready</qualifiedname>
+        <briefdescription>
+<para>已到期无需挂起 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>已到期返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="105" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="105" bodyend="105"/>
+        <references refid="structneforce_1_1steady__clock_1a21d376e7630c7c35cde610180e214a1d">neforce::steady_clock::now</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1a8fae4c6f141a8c97b533b6729c2c21f3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Promise</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::sleep_awaiter::await_suspend</definition>
+        <argsstring>(coroutine_handle&lt; Promise &gt; handle)</argsstring>
+        <name>await_suspend</name>
+        <qualifiedname>neforce::sleep_awaiter::await_suspend</qualifiedname>
+        <param>
+          <type><ref refid="group___coroutine_1gaeab1ef2c1054244fa37d634f805cf95d" kindref="member">coroutine_handle</ref>&lt; Promise &gt;</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>在执行器上登记定时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Promise</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待方 promise 类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>等待方协程句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>需要挂起返回 true </para>
+</simplesect>
+<simplesect kind="note"><para>没有绑定执行器或执行器不支持定时时返回 false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="115" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="115" bodyend="135"/>
+        <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
+        <references refid="group___memory_order_1ga5a6b1c9c84d82e43a71b7c218f656883" compoundref="memory__order_8hpp" startline="180">neforce::memory_order_acq_rel</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1sleep__awaiter_1a618ffe3749ecffde2177fdde5faecbcb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::sleep_awaiter::await_resume</definition>
+        <argsstring>() const</argsstring>
+        <name>await_resume</name>
+        <qualifiedname>neforce::sleep_awaiter::await_resume</qualifiedname>
+        <briefdescription>
+<para>恢复执行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>没有可用执行器时抛出 <ref refid="group___coroutine_1ggaa70b1eb58d3c405df6889060d2a8b941a86ba251ac97abb3bd0d33097019cf77e" kindref="member">async_error::no_running_executor</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="141" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="141" bodyend="145"/>
+        <references refid="group___coroutine_1ga256f3211b785b1c332316414931818dd" compoundref="task_8hpp" startline="80" endline="82">neforce::make_error_code</references>
+        <references refid="group___coroutine_1ggaa70b1eb58d3c405df6889060d2a8b941a86ba251ac97abb3bd0d33097019cf77e" compoundref="task_8hpp" startline="53">no_running_executor</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>定时等待器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>到期或任务被取消时恢复协程；被取消时 <computeroutput><ref refid="classneforce_1_1sleep__awaiter_1a618ffe3749ecffde2177fdde5faecbcb" kindref="member">await_resume</ref></computeroutput> 静默返回，由调用方检查任务状态。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" line="33" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/coroutine/timer.hpp" bodystart="33" bodyend="146"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1sleep__awaiter_1aa1a2aefe6d90099e887dd040f7a45db2" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>await_ready</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a618ffe3749ecffde2177fdde5faecbcb" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>await_resume</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a8fae4c6f141a8c97b533b6729c2c21f3" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>await_suspend</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a0da4dfb08b9754b0485afc6a46f73501" prot="private" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>failed_</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a6896cbd16b68c315768e2c58dde23082" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>is_read</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1ac3f7e8b9c4c9f706f3d07d0494b063b4" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>sleep_awaiter</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1af4be96129e36769de6ba7d961faa4e9c" prot="private" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>slot_</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a978bd93e85bb7bb1751c5f22f85c078d" prot="private" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>state_</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a8ee8997ee0f94d337b6dcea1dea50c03" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>value_type</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a29cd2da1e4416b339d250cd7ffc6df66" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>when</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1adbc21869140671dce41c4dd8754fa25b" prot="private" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>when_</name></member>
+      <member refid="classneforce_1_1sleep__awaiter_1a6cf06d0cc27b5d78c258f5a261efa436" prot="public" virt="non-virtual"><scope>neforce::sleep_awaiter</scope><name>~sleep_awaiter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1system__clock" kind="struct" language="C++" prot="public">
     <compoundname>neforce::system_clock</compoundname>
     <includes refid="clocks_8hpp" local="no">clocks.hpp</includes>
@@ -72,7 +72,6 @@
         <argsstring></argsstring>
         <name>is_steady</name>
         <qualifiedname>neforce::system_clock::is_steady</qualifiedname>
-        <initializer>= false</initializer>
         <briefdescription>
 <para>时钟稳定性标识 </para>
         </briefdescription>
@@ -104,8 +103,68 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="50" column="23"/>
         <referencedby refid="structneforce_1_1click_1aa5bc616d9140652d39485c95cdf068cc" compoundref="click_8hpp" startline="40" endline="44">neforce::click::start</referencedby>
         <referencedby refid="structneforce_1_1click_1a769868c35d908474f4f3b893c6f10cee" compoundref="click_8hpp" startline="58" endline="61">neforce::click::stop</referencedby>
-        <referencedby refid="structneforce_1_1steady__clock_1a9d4e2993abe871b321d8ba641b0b99f2" compoundref="clocks_8hpp" startline="105" endline="111">neforce::steady_clock::to_system</referencedby>
+        <referencedby refid="structneforce_1_1steady__clock_1a9d4e2993abe871b321d8ba641b0b99f2" compoundref="clocks_8hpp" startline="141" endline="147">neforce::steady_clock::to_system</referencedby>
         <referencedby refid="structneforce_1_1click_1ae56cb9983951de57364422c220ea3494" compoundref="click_8hpp" startline="51" endline="51">neforce::click::update</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1system__clock_1a5bede04ce7d9768b3f130ad0db8bb2d9" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>static seconds neforce::system_clock::now_seconds</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>now_seconds</name>
+        <qualifiedname>neforce::system_clock::now_seconds</qualifiedname>
+        <briefdescription>
+<para>获取当前时间点的秒计时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前系统时钟的秒计时 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="56" column="20"/>
+        <references refid="structneforce_1_1system__clock_1a5bede04ce7d9768b3f130ad0db8bb2d9">now_seconds</references>
+        <referencedby refid="structneforce_1_1system__clock_1a5bede04ce7d9768b3f130ad0db8bb2d9">now_seconds</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1system__clock_1ab0ad801ad189a3b9cac00a6ca2bed490" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>static milliseconds neforce::system_clock::now_milliseconds</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>now_milliseconds</name>
+        <qualifiedname>neforce::system_clock::now_milliseconds</qualifiedname>
+        <briefdescription>
+<para>获取当前时间点的毫秒计时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前系统时钟的毫秒计时 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="62" column="25"/>
+        <references refid="structneforce_1_1system__clock_1ab0ad801ad189a3b9cac00a6ca2bed490">now_milliseconds</references>
+        <referencedby refid="structneforce_1_1system__clock_1ab0ad801ad189a3b9cac00a6ca2bed490">now_milliseconds</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1system__clock_1a02f83de751f4d77f03046215372d32b8" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1ga2f6a67b4ec57cd92a9212f6489d42b81" kindref="member">nanoseconds</ref></type>
+        <definition>static nanoseconds neforce::system_clock::now_nanoseconds</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>now_nanoseconds</name>
+        <qualifiedname>neforce::system_clock::now_nanoseconds</qualifiedname>
+        <briefdescription>
+<para>获取当前时间点的纳秒计时 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>当前系统时钟的纳秒计时 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="68" column="24"/>
+        <references refid="structneforce_1_1system__clock_1a02f83de751f4d77f03046215372d32b8">now_nanoseconds</references>
+        <referencedby refid="structneforce_1_1system__clock_1a02f83de751f4d77f03046215372d32b8">now_nanoseconds</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1system__clock_1ae073d51686375f84cfe449ce3fb72b7b" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
@@ -136,9 +195,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="57" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="57" bodyend="59"/>
-        <references refid="structneforce_1_1system__clock_1ae073d51686375f84cfe449ce3fb72b7b" compoundref="clocks_8hpp" startline="57" endline="59">to_seconds</references>
-        <referencedby refid="structneforce_1_1system__clock_1ae073d51686375f84cfe449ce3fb72b7b" compoundref="clocks_8hpp" startline="57" endline="59">to_seconds</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="75" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="75" bodyend="77"/>
+        <references refid="structneforce_1_1system__clock_1ae073d51686375f84cfe449ce3fb72b7b" compoundref="clocks_8hpp" startline="75" endline="77">to_seconds</references>
+        <referencedby refid="structneforce_1_1system__clock_1ae073d51686375f84cfe449ce3fb72b7b" compoundref="clocks_8hpp" startline="75" endline="77">to_seconds</referencedby>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1system__clock_1ac332a06740fb40d728194c575f327824" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">time_point</ref></type>
@@ -169,7 +228,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="66" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="66" bodyend="69"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="84" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="84" bodyend="87"/>
         <references refid="group___duration_1ga89d9c0e7540c0ac580481c7de279ad3b" compoundref="duration_8hpp" startline="144" endline="152">neforce::time_cast</references>
       </memberdef>
     </sectiondef>
@@ -179,12 +238,15 @@
     <detaileddescription>
 <para>表示系统范围的实时时钟，系统时钟的时间点可以转换为日历时间。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="29" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="29" bodyend="70"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" line="29" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/time/clocks.hpp" bodystart="29" bodyend="88"/>
     <listofallmembers>
       <member refid="structneforce_1_1system__clock_1ab8ce05154fbf87cb2382d7ce09f67b58" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>duration</name></member>
       <member refid="structneforce_1_1system__clock_1ac332a06740fb40d728194c575f327824" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>from_seconds</name></member>
       <member refid="structneforce_1_1system__clock_1ae89ab087613176e95961fa7d140bb1ce" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>is_steady</name></member>
       <member refid="structneforce_1_1system__clock_1a6ec41371ab7c4b29358f7fbb43431d09" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>now</name></member>
+      <member refid="structneforce_1_1system__clock_1ab0ad801ad189a3b9cac00a6ca2bed490" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>now_milliseconds</name></member>
+      <member refid="structneforce_1_1system__clock_1a02f83de751f4d77f03046215372d32b8" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>now_nanoseconds</name></member>
+      <member refid="structneforce_1_1system__clock_1a5bede04ce7d9768b3f130ad0db8bb2d9" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>now_seconds</name></member>
       <member refid="structneforce_1_1system__clock_1a6ecd3c045847c83f313d15e6c484d59b" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>period</name></member>
       <member refid="structneforce_1_1system__clock_1a705774a159f693488bc1488c2f7cafe6" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>rep</name></member>
       <member refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" prot="public" virt="non-virtual"><scope>neforce::system_clock</scope><name>time_point</name></member>

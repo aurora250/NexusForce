@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: file_watcher.hpp 源文件</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('file__watcher_8hpp_source.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('file__watcher_8hpp_source.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -96,100 +117,83 @@ $(function(){initNavTree('file__watcher_8hpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_FILE_FILE_WATCHER_HPP__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="atomic_8hpp.html">NeForce/core/async/atomic.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="mutex_8hpp.html">NeForce/core/async/mutex.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="thread_8hpp.html">NeForce/core/async/thread.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="vector_8hpp.html">NeForce/core/container/vector.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;NeForce/core/exception/system_exception.hpp&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="file__constants_8hpp.html">NeForce/core/file/file_constants.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="path_8hpp.html">NeForce/core/file/path.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>NEFORCE_BEGIN_NAMESPACE__</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html">   34</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a> {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">using </span>callback_t = <a class="code hl_class" href="classneforce_1_1function.html">function</a>&lt;void(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1path.html">path</a>&amp;, <a class="code hl_enumeration" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a>)&gt;; </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_class" href="classneforce_1_1path.html">path</a> watch_path_;                                        </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">bool</span> recursive_;                                         </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> watching_{<span class="keyword">false</span>};                           </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_struct" href="structneforce_1_1atomic.html">atomic&lt;bool&gt;</a> stopping_{<span class="keyword">false</span>};                           </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    callback_t callback_;                                    </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_enumeration" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> current_events_{<a class="code hl_enumvalue" href="group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d">file_watch_event::ALL</a>}; </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;char&gt;</a> buffer_;                                    </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_class" href="classneforce_1_1mutex.html">mutex</a> callback_mutex_;                                   </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="preprocessor">#ifdef NEFORCE_PLATFORM_WINDOWS</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> dir_handle_ = INVALID_HANDLE_VALUE;      </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> completion_port_ = INVALID_HANDLE_VALUE; </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    ::OVERLAPPED overlapped_{};                                 </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> inotify_fd_ = -1;       </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> watch_descriptor_ = -1; </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_typedef" href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">native_handle_type</a> event_fd_ = -1;         </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_class" href="classneforce_1_1thread.html">thread</a> watch_thread_; </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> watch_thread_func();</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">   73</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">watch_path</a>, <span class="keywordtype">bool</span> recursive = <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d">   80</a></span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d">~file_watcher</a>();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a2c3393d41909f30e01501e130fa29149">   94</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a2c3393d41909f30e01501e130fa29149">start</a>(callback_t callback, <a class="code hl_enumeration" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> events = <a class="code hl_enumvalue" href="group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d">file_watch_event::ALL</a>);</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0">  101</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0">stop</a>();</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">  107</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1path.html">path</a>&amp; <a class="code hl_function" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">watch_path</a>() const noexcept { <span class="keywordflow">return</span> watch_path_; }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#afff9ade76d5d213342ad6140808b0493">  113</a></span>    NEFORCE_NODISCARD <a class="code hl_enumeration" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> <a class="code hl_function" href="classneforce_1_1file__watcher.html#afff9ade76d5d213342ad6140808b0493">current_events</a>() const noexcept { <span class="keywordflow">return</span> current_events_; }</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">  119</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">is_watching</a>() const noexcept { <span class="keywordflow">return</span> watching_.load(); }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">  125</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">is_recursive</a>() const noexcept { <span class="keywordflow">return</span> recursive_; }</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#ae26aa4341263de2f8af05af52e530522">  134</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ae26aa4341263de2f8af05af52e530522">update_watch</a>(<a class="code hl_enumeration" href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">file_watch_event</a> events);</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2">  143</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2">update_recursive</a>(<span class="keywordtype">bool</span> recursive);</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>};</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="file__constants_8hpp.html">NeForce/core/file/file_constants.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="path_8hpp.html">NeForce/core/file/path.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="functional_2function_8hpp.html">NeForce/core/functional/function.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="unique__ptr_8hpp.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html">   30</a></span><span class="keyword">class </span>NEFORCE_API <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a> {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6">   36</a></span>    <span class="keyword">enum class</span> <span class="keyword">event</span> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6ae2fa538867c3830a859a5b17ab24644b">   37</a></span>        <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ae2fa538867c3830a859a5b17ab24644b">created</a> = 0x01,  </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6ada602f0b162fccbf6b150cfcfc7a7379">   38</a></span>        deleted = 0x02,  </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6a9ae73c65f418e6f79ceb4f0e4a4b98d5">   39</a></span>        modified = 0x04, </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aacca362a48577269b87ef58cd46e2c3a">   40</a></span>        renamed = 0x08,  </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6a342d671021cebdca17bd07e7b1db8eef">   46</a></span>        accessed = 0x10,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">   47</a></span>        all = <a class="code hl_enumvalue" href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ae2fa538867c3830a859a5b17ab24644b">created</a> | deleted | modified | renamed | accessed </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    };</div>
 </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> <span class="comment">// File</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>NEFORCE_END_NAMESPACE__</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FILE_FILE_WATCHER_HPP__</span></div>
-<div class="ttc" id="aatomic_8hpp_html"><div class="ttname"><a href="atomic_8hpp.html">atomic.hpp</a></div><div class="ttdoc">原子类型完整实现</div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_a2375821f24739770b4477ff9117aa987"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">neforce::file_watcher::is_watching</a></div><div class="ttdeci">bool is_watching() const noexcept</div><div class="ttdoc">检查是否正在监视</div><div class="ttdef"><b>定义</b> <a href="#l00119">file_watcher.hpp:119</a></div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_a2c3393d41909f30e01501e130fa29149"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a2c3393d41909f30e01501e130fa29149">neforce::file_watcher::start</a></div><div class="ttdeci">bool start(callback_t callback, file_watch_event events=file_watch_event::ALL)</div><div class="ttdoc">开始监视</div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_a70889175f0faa3f429e578fc7f708f84"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">neforce::file_watcher::watch_path</a></div><div class="ttdeci">const path &amp; watch_path() const noexcept</div><div class="ttdoc">获取监视的目录路径</div><div class="ttdef"><b>定义</b> <a href="#l00107">file_watcher.hpp:107</a></div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_a967d044a8f5d4e880c5a67fc1c5bee69"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">neforce::file_watcher::is_recursive</a></div><div class="ttdeci">bool is_recursive() const noexcept</div><div class="ttdoc">检查是否递归监视子目录</div><div class="ttdef"><b>定义</b> <a href="#l00125">file_watcher.hpp:125</a></div></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">using </span>callback_t = function&lt;void(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1path.html">path</a>&amp;, event)&gt;; </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_class" href="classneforce_1_1unique__ptr.html">unique_ptr&lt;impl&gt;</a> impl_;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">   63</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>(<a class="code hl_class" href="classneforce_1_1path.html">path</a> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">watch_path</a>, <span class="keywordtype">bool</span> recursive = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d">   70</a></span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d">~file_watcher</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp; operator=(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>(<a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp; operator=(<a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#aa9c91559f81f797de7afeb1f358dfd82">   88</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#aa9c91559f81f797de7afeb1f358dfd82">start</a>(callback_t callback, <a class="code hl_enumeration" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6">file_watcher::event</a> events = <a class="code hl_enumvalue" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">file_watcher::event::all</a>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0">   95</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0">stop</a>();</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">  101</a></span>    NEFORCE_NODISCARD <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1path.html">path</a>&amp; <a class="code hl_function" href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">watch_path</a>() const noexcept;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a11909cec3aea430517fdd0d02f7efa1f">  107</a></span>    NEFORCE_NODISCARD <a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>::<a class="code hl_enumeration" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6">event</a> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a11909cec3aea430517fdd0d02f7efa1f">current_events</a>() const noexcept;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">  113</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">is_watching</a>() const noexcept;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">  119</a></span>    NEFORCE_NODISCARD <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">is_recursive</a>() const noexcept;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#af5fff95c24b6bc258ec17e1636fb717d">  128</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#af5fff95c24b6bc258ec17e1636fb717d">update_watch</a>(<a class="code hl_function" href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">file_watcher</a>::<a class="code hl_enumeration" href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6">event</a> events);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2">  137</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2">update_recursive</a>(<span class="keywordtype">bool</span> recursive);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>};</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> <span class="comment">// File</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_FILE_FILE_WATCHER_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a11909cec3aea430517fdd0d02f7efa1f"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a11909cec3aea430517fdd0d02f7efa1f">neforce::file_watcher::current_events</a></div><div class="ttdeci">file_watcher::event current_events() const noexcept</div><div class="ttdoc">获取当前监视的事件类型</div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a2375821f24739770b4477ff9117aa987"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a2375821f24739770b4477ff9117aa987">neforce::file_watcher::is_watching</a></div><div class="ttdeci">bool is_watching() const noexcept</div><div class="ttdoc">检查是否正在监视</div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a70889175f0faa3f429e578fc7f708f84"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a70889175f0faa3f429e578fc7f708f84">neforce::file_watcher::watch_path</a></div><div class="ttdeci">const path &amp; watch_path() const noexcept</div><div class="ttdoc">获取监视的目录路径</div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a720afebc89a03bf1d2b57c42c95ba0c6"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6">neforce::file_watcher::event</a></div><div class="ttdeci">event</div><div class="ttdoc">文件监视事件枚举</div><div class="ttdef"><b>定义</b> <a href="#l00036">file_watcher.hpp:36</a></div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a720afebc89a03bf1d2b57c42c95ba0c6aa181a603769c1f98ad927e7367c7aa51">neforce::file_watcher::event::all</a></div><div class="ttdeci">@ all</div><div class="ttdoc">所有事件</div><div class="ttdef"><b>定义</b> <a href="#l00047">file_watcher.hpp:47</a></div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_a967d044a8f5d4e880c5a67fc1c5bee69"><div class="ttname"><a href="classneforce_1_1file__watcher.html#a967d044a8f5d4e880c5a67fc1c5bee69">neforce::file_watcher::is_recursive</a></div><div class="ttdeci">bool is_recursive() const noexcept</div><div class="ttdoc">检查是否递归监视子目录</div></div>
 <div class="ttc" id="aclassneforce_1_1file__watcher_html_aa05b35013594263d0e5a4318acfcc8a2"><div class="ttname"><a href="classneforce_1_1file__watcher.html#aa05b35013594263d0e5a4318acfcc8a2">neforce::file_watcher::update_recursive</a></div><div class="ttdeci">bool update_recursive(bool recursive)</div><div class="ttdoc">更新递归设置</div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_aa9c91559f81f797de7afeb1f358dfd82"><div class="ttname"><a href="classneforce_1_1file__watcher.html#aa9c91559f81f797de7afeb1f358dfd82">neforce::file_watcher::start</a></div><div class="ttdeci">bool start(callback_t callback, file_watcher::event events=file_watcher::event::all)</div><div class="ttdoc">开始监视</div></div>
 <div class="ttc" id="aclassneforce_1_1file__watcher_html_ab2933ac793915f7f9c5c190c94fde704"><div class="ttname"><a href="classneforce_1_1file__watcher.html#ab2933ac793915f7f9c5c190c94fde704">neforce::file_watcher::file_watcher</a></div><div class="ttdeci">file_watcher(path watch_path, bool recursive=false)</div><div class="ttdoc">构造函数</div></div>
 <div class="ttc" id="aclassneforce_1_1file__watcher_html_adfafb4dcdda9581581a471e9f2b557a0"><div class="ttname"><a href="classneforce_1_1file__watcher.html#adfafb4dcdda9581581a471e9f2b557a0">neforce::file_watcher::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdoc">停止监视</div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_ae26aa4341263de2f8af05af52e530522"><div class="ttname"><a href="classneforce_1_1file__watcher.html#ae26aa4341263de2f8af05af52e530522">neforce::file_watcher::update_watch</a></div><div class="ttdeci">bool update_watch(file_watch_event events)</div><div class="ttdoc">更新监视的事件类型</div></div>
 <div class="ttc" id="aclassneforce_1_1file__watcher_html_af05caf983aed91e2c9de9ad979f7450d"><div class="ttname"><a href="classneforce_1_1file__watcher.html#af05caf983aed91e2c9de9ad979f7450d">neforce::file_watcher::~file_watcher</a></div><div class="ttdeci">~file_watcher()</div><div class="ttdoc">析构函数</div></div>
-<div class="ttc" id="aclassneforce_1_1file__watcher_html_afff9ade76d5d213342ad6140808b0493"><div class="ttname"><a href="classneforce_1_1file__watcher.html#afff9ade76d5d213342ad6140808b0493">neforce::file_watcher::current_events</a></div><div class="ttdeci">file_watch_event current_events() const noexcept</div><div class="ttdoc">获取当前监视的事件类型</div><div class="ttdef"><b>定义</b> <a href="#l00113">file_watcher.hpp:113</a></div></div>
-<div class="ttc" id="aclassneforce_1_1function_html"><div class="ttname"><a href="classneforce_1_1function.html">neforce::function</a></div><div class="ttdoc">函数包装器主模板声明</div><div class="ttdef"><b>定义</b> <a href="functional_2function_8hpp_source.html#l00030">functional/function.hpp:30</a></div></div>
-<div class="ttc" id="aclassneforce_1_1mutex_html"><div class="ttname"><a href="classneforce_1_1mutex.html">neforce::mutex</a></div><div class="ttdoc">非递归互斥锁</div><div class="ttdef"><b>定义</b> <a href="mutex_8hpp_source.html#l00045">mutex.hpp:45</a></div></div>
+<div class="ttc" id="aclassneforce_1_1file__watcher_html_af5fff95c24b6bc258ec17e1636fb717d"><div class="ttname"><a href="classneforce_1_1file__watcher.html#af5fff95c24b6bc258ec17e1636fb717d">neforce::file_watcher::update_watch</a></div><div class="ttdeci">bool update_watch(file_watcher::event events)</div><div class="ttdoc">更新监视的事件类型</div></div>
 <div class="ttc" id="aclassneforce_1_1path_html"><div class="ttname"><a href="classneforce_1_1path.html">neforce::path</a></div><div class="ttdoc">文件路径类</div><div class="ttdef"><b>定义</b> <a href="path_8hpp_source.html#l00036">path.hpp:36</a></div></div>
-<div class="ttc" id="aclassneforce_1_1thread_html"><div class="ttname"><a href="classneforce_1_1thread.html">neforce::thread</a></div><div class="ttdoc">线程类</div><div class="ttdef"><b>定义</b> <a href="thread_8hpp_source.html#l00064">thread.hpp:64</a></div></div>
-<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00167">vector.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1unique__ptr_html"><div class="ttname"><a href="classneforce_1_1unique__ptr.html">neforce::unique_ptr</a></div><div class="ttdoc">独占智能指针</div><div class="ttdef"><b>定义</b> <a href="unique__ptr_8hpp_source.html#l00208">unique_ptr.hpp:208</a></div></div>
 <div class="ttc" id="afile__constants_8hpp_html"><div class="ttname"><a href="file__constants_8hpp.html">file_constants.hpp</a></div><div class="ttdoc">文件操作常量定义</div></div>
 <div class="ttc" id="afunctional_2function_8hpp_html"><div class="ttname"><a href="functional_2function_8hpp.html">function.hpp</a></div><div class="ttdoc">通用函数包装器</div></div>
-<div class="ttc" id="agroup___core_types_html_gaae6b483f5dbd1f5318336f6349ff6a6a"><div class="ttname"><a href="group___core_types.html#gaae6b483f5dbd1f5318336f6349ff6a6a">neforce::native_handle_type</a></div><div class="ttdeci">void * native_handle_type</div><div class="ttdoc">系统句柄类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00054">typeinfo/types.hpp:54</a></div></div>
-<div class="ttc" id="agroup___file_html_gaef1668c6bc60132ead74a495cef136dc"><div class="ttname"><a href="group___file.html#gaef1668c6bc60132ead74a495cef136dc">neforce::file_watch_event</a></div><div class="ttdeci">file_watch_event</div><div class="ttdoc">文件监视事件枚举</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00245">file_constants.hpp:245</a></div></div>
-<div class="ttc" id="agroup___file_html_ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d"><div class="ttname"><a href="group___file.html#ggaef1668c6bc60132ead74a495cef136dca5fb1f955b45e38e31789286a1790398d">neforce::file_watch_event::ALL</a></div><div class="ttdeci">@ ALL</div><div class="ttdoc">所有事件</div><div class="ttdef"><b>定义</b> <a href="file__constants_8hpp_source.html#l00251">file_constants.hpp:251</a></div></div>
-<div class="ttc" id="amutex_8hpp_html"><div class="ttname"><a href="mutex_8hpp.html">mutex.hpp</a></div><div class="ttdoc">互斥锁</div></div>
+<div class="ttc" id="agroup___coroutine_html_ggab73164e20082f882cc5335ef5d197fa4ae2fa538867c3830a859a5b17ab24644b"><div class="ttname"><a href="group___coroutine.html#ggab73164e20082f882cc5335ef5d197fa4ae2fa538867c3830a859a5b17ab24644b">neforce::frame_status::created</a></div><div class="ttdeci">@ created</div><div class="ttdoc">已创建</div><div class="ttdef"><b>定义</b> <a href="frame_8hpp_source.html#l00033">frame.hpp:33</a></div></div>
 <div class="ttc" id="apath_8hpp_html"><div class="ttname"><a href="path_8hpp.html">path.hpp</a></div><div class="ttdoc">文件路径类</div></div>
-<div class="ttc" id="astructneforce_1_1atomic_html"><div class="ttname"><a href="structneforce_1_1atomic.html">neforce::atomic</a></div><div class="ttdoc">通用原子类型模板</div><div class="ttdef"><b>定义</b> <a href="atomic_8hpp_source.html#l00034">atomic.hpp:34</a></div></div>
-<div class="ttc" id="athread_8hpp_html"><div class="ttname"><a href="thread_8hpp.html">thread.hpp</a></div><div class="ttdoc">线程管理类</div></div>
-<div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">动态大小数组容器</div></div>
+<div class="ttc" id="aunique__ptr_8hpp_html"><div class="ttname"><a href="unique__ptr_8hpp.html">unique_ptr.hpp</a></div><div class="ttdoc">独占智能指针</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
@@ -197,7 +201,7 @@ $(function(){initNavTree('file__watcher_8hpp_source.html','',''); });
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>file</b></li><li class="navelem"><a href="file__watcher_8hpp.html">file_watcher.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

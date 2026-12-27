@@ -1,0 +1,225 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: http3_protocol.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('http3__protocol_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">http3_protocol.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>HTTP/3 协议核心  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="flat__unordered__map_8hpp_source.html">NeForce/core/container/flat_unordered_map.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="functional_2function_8hpp_source.html">NeForce/core/functional/function.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="byte__reader_8hpp_source.html">NeForce/core/memory/byte_reader.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="unique__ptr_8hpp_source.html">NeForce/core/memory/unique_ptr.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="qpack_8hpp_source.html">NeForce/network/http/http3/qpack.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="quic__protocol_8hpp_source.html">NeForce/network/http/http3/quic_protocol.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+http3_protocol.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="http3__protocol_8hpp__incl.svg" width="3918" height="2395"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="http3__protocol_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fsettings" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fsettings"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http3__settings.html">neforce::http::http3_settings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 SETTINGS 参数  <a href="structneforce_1_1http_1_1http3__settings.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fframe" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fframe"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http3__frame.html">neforce::http::http3_frame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 帧  <a href="structneforce_1_1http_1_1http3__frame.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fframe_5Fcodec" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fframe_5Fcodec"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http3__frame__codec.html">neforce::http::http3_frame_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 帧与 SETTINGS 编解码  <a href="classneforce_1_1http_1_1http3__frame__codec.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Frequest_5Fhead" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Frequest_5Fhead"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http3__request__head.html">neforce::http::http3_request_head</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 请求/响应头字段  <a href="structneforce_1_1http_1_1http3__request__head.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fencoded_5Frequest" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fencoded_5Frequest"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1http_1_1http3__encoded__request.html">neforce::http::http3_encoded_request</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 请求编码结果  <a href="structneforce_1_1http_1_1http3__encoded__request.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fmessage_5Fcodec" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fmessage_5Fcodec"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http3__message__codec.html">neforce::http::http3_message_codec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 请求/响应字段段与正文编解码  <a href="classneforce_1_1http_1_1http3__message__codec.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fstream_5Fassembler" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fstream_5Fassembler"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http3__stream__assembler.html">neforce::http::http3_stream_assembler</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">QUIC 字节流到 HTTP/3 帧的增量重组器  <a href="classneforce_1_1http_1_1http3__stream__assembler.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Ahttp_3A_3Ahttp3_5Fsession" id="r_neforce_3A_3Ahttp_3A_3Ahttp3_5Fsession"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1http_1_1http3__session.html">neforce::http::http3_session</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 连接级流与消息状态  <a href="classneforce_1_1http_1_1http3__session.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:ga60970e0db5a69fc0d5bb0bcb7d48054e" id="r_ga60970e0db5a69fc0d5bb0bcb7d48054e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">neforce::http::http3_error</a> : uint64_t { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea7fa49f1a086c46bfc9e5f5fe279a82c0">http3_error::no_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea14b3f1aa3ae3d5a467072da8d5c2736d">http3_error::general_protocol_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea3d9fd48f8a61d2ef1bcabffb3e2c2336">http3_error::internal_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea6f4f752af1d3d432a64e2200f7691537">http3_error::stream_creation_error</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea8376b77896149b1aa08b5c319c4ca7aa">http3_error::closed_critical_stream</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054eac62481ab75d27f5670a55a5497a5010b">http3_error::frame_unexpected</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea4080e803926452cb85fbe0c7d3ba2419">http3_error::frame_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054eaa715cfd2cacd83ffe0e1acbe80fc155d">http3_error::excessive_load</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ead83d51c1e5c9fff87cf8578a67564acc">http3_error::id_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea0d9d7c325747d7f0b2a294067892310b">http3_error::settings_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea23bddac3882c3f5be3668b4fb2fa79d3">http3_error::missing_settings</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea56b0a9bee8433282a3ac825c56a33f1b">http3_error::request_rejected</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea09e447b4e8364a963ee6f7ff9fe53f08">http3_error::request_cancelled</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea66981c0963244425441383ade09af144">http3_error::request_incomplete</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea3b88c396feaa8d7ea9ef543c807fd633">http3_error::message_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea62c47ac85649a455d1586432e41880b0">http3_error::connect_error</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea7ce51f3b98f1f9e4457ca6ed4acd36c1">http3_error::version_fallback</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054eaaa7b4da5086b8e36172cb9a86b19f6ab">http3_error::qpack_decompression_failed</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054ea2c4e0ac5477fb95d24aed52a7ded25d4">http3_error::qpack_encoder_stream_error</a>
+, <a class="el" href="group___h_t_t_p3.html#gga60970e0db5a69fc0d5bb0bcb7d48054eaa25357c1396359ac8a3f6d42fc337c75">http3_error::qpack_decoder_stream_error</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga60970e0db5a69fc0d5bb0bcb7d48054e"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 错误码  <a href="group___h_t_t_p3.html#ga60970e0db5a69fc0d5bb0bcb7d48054e">更多...</a><br /></td></tr>
+<tr class="memitem:gaa59cb7dd8fa19d24355f44698929926a" id="r_gaa59cb7dd8fa19d24355f44698929926a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p3.html#gaa59cb7dd8fa19d24355f44698929926a">neforce::http::http3_stream_type</a> : uint64_t { <a class="el" href="group___h_t_t_p3.html#ggaa59cb7dd8fa19d24355f44698929926aafc5364bf9dbfa34954526becad136d4b">http3_stream_type::control</a>
+, <a class="el" href="group___h_t_t_p3.html#ggaa59cb7dd8fa19d24355f44698929926aa21a361d96e3e13f5f109748c2a9d2434">http3_stream_type::push</a>
+, <a class="el" href="group___h_t_t_p3.html#ggaa59cb7dd8fa19d24355f44698929926aa69cf4c7ca3b11d2d90366db22022178a">http3_stream_type::qpack_encoder</a>
+, <a class="el" href="group___h_t_t_p3.html#ggaa59cb7dd8fa19d24355f44698929926aa46735f009e487cf92ab93676e4805ae1">http3_stream_type::qpack_decoder</a>
+ }</td></tr>
+<tr class="memdesc:gaa59cb7dd8fa19d24355f44698929926a"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 单向流类型  <a href="group___h_t_t_p3.html#gaa59cb7dd8fa19d24355f44698929926a">更多...</a><br /></td></tr>
+<tr class="memitem:ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e" id="r_ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___h_t_t_p3.html#ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e">neforce::http::http3_frame_type</a> : uint64_t { <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea8d777f385d3dfec8815d20f7496026dc">http3_frame_type::data</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea4340fd73e75df7a9d9e45902a59ba3a4">http3_frame_type::headers</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea205755495ad87413afd6ce05649d364a">http3_frame_type::cancel_push</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea2e5d8aa3dfa8ef34ca5131d20f9dad51">http3_frame_type::settings</a>
+, <br />
+&#160;&#160;<a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8eaef52e7dd536183f7c7457e9cbe061c2e">http3_frame_type::push_promise</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea5e6fcb9c648d799cd888502c85db4b84">http3_frame_type::goaway</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8ea9cb0c27cd19375cc79894a8fab691639">http3_frame_type::max_push_id</a>
+, <a class="el" href="group___h_t_t_p3.html#gga8b28c5c2dea9a4f1bc8b887a8dbb3b8eaf0145ce9cb83656a0ac63f7e269aecdb">http3_frame_type::duplicate_push</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP/3 帧类型  <a href="group___h_t_t_p3.html#ga8b28c5c2dea9a4f1bc8b887a8dbb3b8e">更多...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>HTTP/3 协议核心 </p>
+<p>提供 HTTP/3 帧、SETTINGS、请求/响应字段段、流类型以及基于 QUIC 流的分帧与会话状态。 </p>
+
+<p class="definition">在文件 <a class="el" href="http3__protocol_8hpp_source.html">http3_protocol.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>http</b></li><li class="navelem"><b>http3</b></li><li class="navelem"><a href="http3__protocol_8hpp.html">http3_protocol.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

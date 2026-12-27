@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1http_1_1http__client__pool" kind="class" language="C++" prot="public">
+    <compoundname>neforce::http::http_client_pool</compoundname>
+    <includes refid="http__client__pool_8hpp" local="no">http_client_pool.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1http_1_1http__client__pool_1a224be6e704cb755ae8ac0fc365fa579f" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::http::http_client_pool::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::http::http_client_pool::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="165" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="165" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_client_pool::http_client_pool</definition>
+        <argsstring>(reactor &amp;ioc, size_t size, http_client::config config={})</argsstring>
+        <name>http_client_pool</name>
+        <qualifiedname>neforce::http::http_client_pool::http_client_pool</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ioc</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__client_1_1config" kindref="compound">http_client::config</ref></type>
+          <declname>config</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>按固定并发数创建默认配置连接池 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ioc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步 I/O 执行上下文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>每 host 最大连接数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="126" column="5"/>
+        <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1afc3054291e2365c2dcf0104a11a936ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_client_pool::http_client_pool</definition>
+        <argsstring>(reactor &amp;ioc, const http_client_pool_config &amp;pool_config, http_client::config config={})</argsstring>
+        <name>http_client_pool</name>
+        <qualifiedname>neforce::http::http_client_pool::http_client_pool</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> &amp;</type>
+          <declname>ioc</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__client__pool__config" kindref="compound">http_client_pool_config</ref> &amp;</type>
+          <declname>pool_config</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1http_1_1http__client_1_1config" kindref="compound">http_client::config</ref></type>
+          <declname>config</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>构造连接池 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ioc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>异步 I/O 执行上下文 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pool_config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>连接池与熔断配置 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>客户端配置 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="134" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a7e4dce5702f7407a2f49c1d7dac582fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_client_pool::~http_client_pool</definition>
+        <argsstring>()</argsstring>
+        <name>~http_client_pool</name>
+        <qualifiedname>neforce::http::http_client_pool::~http_client_pool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="136" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1ab6eeacc1f64c4507e117197802b00611" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_client_pool::http_client_pool</definition>
+        <argsstring>(const http_client_pool &amp;)=delete</argsstring>
+        <name>http_client_pool</name>
+        <qualifiedname>neforce::http::http_client_pool::http_client_pool</qualifiedname>
+        <param>
+          <type>const http_client_pool &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="138" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1aeca1e187830b3918d982b4db0947935a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" kindref="member">http_client_pool</ref> &amp;</type>
+        <definition>http_client_pool &amp; neforce::http::http_client_pool::operator=</definition>
+        <argsstring>(const http_client_pool &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_client_pool::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" kindref="member">http_client_pool</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="139" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a00c6d12ed819f164b605561251679677" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::http::http_client_pool::http_client_pool</definition>
+        <argsstring>(http_client_pool &amp;&amp;) noexcept=delete</argsstring>
+        <name>http_client_pool</name>
+        <qualifiedname>neforce::http::http_client_pool::http_client_pool</qualifiedname>
+        <param>
+          <type>http_client_pool &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="140" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1ad94c7eadbca8e732e0bec55ab6b3f25c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" kindref="member">http_client_pool</ref> &amp;</type>
+        <definition>http_client_pool &amp; neforce::http::http_client_pool::operator=</definition>
+        <argsstring>(http_client_pool &amp;&amp;) noexcept=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::http::http_client_pool::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" kindref="member">http_client_pool</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="141" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a6a6032cda76f4f2bf4e2a3d17c1122b6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__client__response" kindref="compound">http_client_response</ref></type>
+        <definition>http_client_response neforce::http::http_client_pool::request</definition>
+        <argsstring>(const http_client_request &amp;request)</argsstring>
+        <name>request</name>
+        <qualifiedname>neforce::http::http_client_pool::request</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1http_1_1http__client__request" kindref="compound">http_client_request</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>发送请求，5xx/传输失败计入熔断 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>request</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>响应，熔断或池满时返回 503 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="148" column="27"/>
+        <references refid="classneforce_1_1http_1_1http__client__pool_1a6a6032cda76f4f2bf4e2a3d17c1122b6">request</references>
+        <referencedby refid="classneforce_1_1http_1_1http__client__pool_1a6a6032cda76f4f2bf4e2a3d17c1122b6">request</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a3d9aea665ee55b062f40e3b1ae5e00fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::http_client_pool::prune</definition>
+        <argsstring>()</argsstring>
+        <name>prune</name>
+        <qualifiedname>neforce::http::http_client_pool::prune</qualifiedname>
+        <briefdescription>
+<para>淘汰所有 host 的过期空闲连接 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="153" column="10"/>
+        <references refid="classneforce_1_1http_1_1http__client__pool_1a3d9aea665ee55b062f40e3b1ae5e00fe">prune</references>
+        <referencedby refid="classneforce_1_1http_1_1http__client__pool_1a3d9aea665ee55b062f40e3b1ae5e00fe">prune</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a541a065130351ace5f22c324454cc695" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1http_1_1http__client__pool__stats" kindref="compound">http_client_pool_stats</ref></type>
+        <definition>http_client_pool_stats neforce::http::http_client_pool::stats</definition>
+        <argsstring>() const</argsstring>
+        <name>stats</name>
+        <qualifiedname>neforce::http::http_client_pool::stats</qualifiedname>
+        <briefdescription>
+<para>获取统计快照 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>统计 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="159" column="29"/>
+        <references refid="classneforce_1_1http_1_1http__client__pool_1a541a065130351ace5f22c324454cc695">stats</references>
+        <referencedby refid="classneforce_1_1http_1_1http__client__pool_1a541a065130351ace5f22c324454cc695">stats</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1http_1_1http__client__pool_1a8a606be104b75d07241a266e078b84b0" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___h_t_t_p_1ga547ae36cb4b1f7a5029fe2b6fb890c88" kindref="member">http_circuit_state</ref></type>
+        <definition>http_circuit_state neforce::http::http_client_pool::state</definition>
+        <argsstring>(const string &amp;host)</argsstring>
+        <name>state</name>
+        <qualifiedname>neforce::http::http_client_pool::state</qualifiedname>
+        <param>
+          <type>const <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="161" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>HTTP 客户端连接池 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>每个 host 独立维护空闲连接、连接上限与熔断状态。</para>
+<para><simplesect kind="note"><para>5xx 与传输异常计入熔断，4xx 视为成功 </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" line="118" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/http_client_pool.hpp" bodystart="118" bodyend="166"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a4bf17f800ebec3d94336ec506a301c5f" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>http_client_pool</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1afc3054291e2365c2dcf0104a11a936ee" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>http_client_pool</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1ab6eeacc1f64c4507e117197802b00611" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>http_client_pool</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a00c6d12ed819f164b605561251679677" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>http_client_pool</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a224be6e704cb755ae8ac0fc365fa579f" prot="private" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1aeca1e187830b3918d982b4db0947935a" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1ad94c7eadbca8e732e0bec55ab6b3f25c" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a3d9aea665ee55b062f40e3b1ae5e00fe" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>prune</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a6a6032cda76f4f2bf4e2a3d17c1122b6" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>request</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a8a606be104b75d07241a266e078b84b0" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>state</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a541a065130351ace5f22c324454cc695" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>stats</name></member>
+      <member refid="classneforce_1_1http_1_1http__client__pool_1a7e4dce5702f7407a2f49c1d7dac582fc" prot="public" virt="non-virtual"><scope>neforce::http::http_client_pool</scope><name>~http_client_pool</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

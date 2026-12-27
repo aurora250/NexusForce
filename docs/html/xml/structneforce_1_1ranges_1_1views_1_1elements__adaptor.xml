@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1elements__adaptor" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::elements_adaptor</compoundname>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; elements_adaptor&lt; N &gt; &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <templateparamlist>
       <param>
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <declname>N</declname>
         <defname>N</defname>
       </param>
@@ -17,12 +19,16 @@
         <name>operator()</name>
         <qualifiedname>neforce::ranges::views::elements_adaptor::operator()</qualifiedname>
         <briefdescription>
+<para>得到可管道闭包 </para>
         </briefdescription>
         <detaileddescription>
+<para><simplesect kind="return"><para><ref refid="structneforce_1_1ranges_1_1views_1_1elements__adaptor__closure" kindref="compound">elements_adaptor_closure&lt;N&gt;</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2124" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2124" bodyend="2124"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="690" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="690" bodyend="690"/>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1elements__adaptor_1a1a45df55119568ab5bbf20fd4d7f6847" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -42,22 +48,81 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>直接取出范围内每个元素的第 N 项 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>范围类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>支持 get&lt;N&gt; 类型范围的 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>第 N 项构成的 <ref refid="classneforce_1_1ranges_1_1element__view" kindref="compound">element_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2127" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2127" bodyend="2129"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="699" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="699" bodyend="701"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>elements 适配器，产生闭包或直接提取第 N 项 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要提取的元素下标 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="2123" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="2123" bodyend="2130"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; elements_adaptor&lt; N &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::elements_adaptor&lt; N &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1elements__adaptor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; elements_adaptor&lt; N &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::elements_adaptor&lt; N &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1elements__adaptor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="685" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="685" bodyend="702"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1elements__adaptor_1a272d076fadece81a4ce4ccad3ddab948" prot="public" virt="non-virtual"><scope>neforce::ranges::views::elements_adaptor</scope><name>operator()</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1elements__adaptor_1a1a45df55119568ab5bbf20fd4d7f6847" prot="public" virt="non-virtual"><scope>neforce::ranges::views::elements_adaptor</scope><name>operator()</name></member>
+      <member refid="structneforce_1_1ranges_1_1range__adaptor__closure_1a9f05abb95e3b1f7948665febc9932098" prot="protected" virt="non-virtual"><scope>neforce::ranges::views::elements_adaptor</scope><name>range_adaptor_closure</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

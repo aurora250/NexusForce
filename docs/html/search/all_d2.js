@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['险象指针_0',['险象指针',['../group___hazard_pointer.html',1,'']]]
+  ['通用哈希设施_0',['通用哈希设施',['../group___hash_generic.html',1,'']]]
 ];

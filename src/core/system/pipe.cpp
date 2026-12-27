@@ -392,7 +392,7 @@ bool named_pipe::create(const string& name, const bool nonblocking) {
 #endif
 }
 
-bool named_pipe::connect(const string& name, const int timeout_ms) {
+bool named_pipe::connect(const string& name, const milliseconds timeout) {
     if (!impl_) {
         return false;
     }
@@ -404,7 +404,7 @@ bool named_pipe::connect(const string& name, const int timeout_ms) {
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     const wstring full_name = LR"(\\.\pipe\)" + character::to_wstring(name.view());
-    const ::DWORD dw_timeout = (timeout_ms < 0) ? NMPWAIT_WAIT_FOREVER : static_cast<::DWORD>(timeout_ms);
+    const ::DWORD dw_timeout = (timeout.count() < 0) ? NMPWAIT_WAIT_FOREVER : static_cast<::DWORD>(timeout.count());
 
     if (::WaitNamedPipeW(full_name.data(), dw_timeout) == FALSE) {
         NEFORCE_THROW_EXCEPTION(pipe_exception("WaitNamedPipe failed"));

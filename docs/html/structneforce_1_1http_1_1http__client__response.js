@@ -8,13 +8,18 @@ var structneforce_1_1http_1_1http__client__response =
     [ "is_redirect", "structneforce_1_1http_1_1http__client__response.html#a42877272e6072f13f3d162b5050d3895", null ],
     [ "is_server_error", "structneforce_1_1http_1_1http__client__response.html#a6752a834a8de81a9bc7a71d1797af8ed", null ],
     [ "is_success", "structneforce_1_1http_1_1http__client__response.html#a1f1835a9600ea74a1a26d47efc465b2c", null ],
+    [ "set_header", "structneforce_1_1http_1_1http__client__response.html#a89af36f4df3cee40835777109805c633", null ],
     [ "body", "structneforce_1_1http_1_1http__client__response.html#a6f42015961ec463dfb3c9e01a05d84b3", null ],
     [ "chunked", "structneforce_1_1http_1_1http__client__response.html#a1248b0ff1a41526ae4ba845fdeb5f602", null ],
     [ "connect_time", "structneforce_1_1http_1_1http__client__response.html#ac9faf539b3438d7db747633ae4a40ea4", null ],
     [ "content_length", "structneforce_1_1http_1_1http__client__response.html#a3ddd1edc14e3982b9b7c12e950ce8ed9", null ],
     [ "cookies", "structneforce_1_1http_1_1http__client__response.html#ab1485067497ed074fc55d4bd20de3706", null ],
     [ "effective_url", "structneforce_1_1http_1_1http__client__response.html#abc8f9e44e867d98087596f36d9f1d907", null ],
-    [ "headers", "structneforce_1_1http_1_1http__client__response.html#af98d81b7b3a3cc9331e5b483df6ec522", null ],
+    [ "error", "structneforce_1_1http_1_1http__client__response.html#ab14a0b92310abbed26330e5846b1a2a4", null ],
+    [ "error_message", "structneforce_1_1http_1_1http__client__response.html#a78b000d80352327d7125dea5b00be3f3", null ],
+    [ "has_content_length", "structneforce_1_1http_1_1http__client__response.html#ad82ad26a4be8ad1aae5d0d426dc49e8f", null ],
+    [ "has_transfer_encoding", "structneforce_1_1http_1_1http__client__response.html#a0f6db0ebe1bfe7f9e3f2b39861c8cd27", null ],
+    [ "headers", "structneforce_1_1http_1_1http__client__response.html#af7192f0e2bf729b48a747b24673a6329", null ],
     [ "http_version_major", "structneforce_1_1http_1_1http__client__response.html#a165c615047c0b211b4baf9971cc7286f", null ],
     [ "http_version_minor", "structneforce_1_1http_1_1http__client__response.html#a10cb7c4de1d21d90f0129fc89769906c", null ],
     [ "receive_time", "structneforce_1_1http_1_1http__client__response.html#a2719fe40c8f9f3cc3741005ecba55c75", null ],
@@ -22,5 +27,7 @@ var structneforce_1_1http_1_1http__client__response =
     [ "send_time", "structneforce_1_1http_1_1http__client__response.html#a624039d5b83516fd488bd77c0f4380fc", null ],
     [ "status", "structneforce_1_1http_1_1http__client__response.html#a32984cf38b42e23f6cc5b406c0b73173", null ],
     [ "status_message", "structneforce_1_1http_1_1http__client__response.html#a2d1ef5e3dc0ee4262a098382e5f96239", null ],
-    [ "total_time", "structneforce_1_1http_1_1http__client__response.html#a6d1da12e292a3d7040e1f3be4712d206", null ]
+    [ "stream_completion", "structneforce_1_1http_1_1http__client__response.html#a09916ad8cc9eaa341a394ab15d440c69", null ],
+    [ "total_time", "structneforce_1_1http_1_1http__client__response.html#a6d1da12e292a3d7040e1f3be4712d206", null ],
+    [ "trailers", "structneforce_1_1http_1_1http__client__response.html#a0e7d8a5bfbefb76daaf955ba54b58890", null ]
 ];

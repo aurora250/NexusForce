@@ -142,7 +142,8 @@ namespace {
         return store_sequence({store_tlv(0x06, store_hex("2a864886f70d01010b")), store_tlv(0x05, {})});
     }
 
-    byte_vector store_certificate_with_subject(const byte_vector& subject, const byte_t serial = 0x02) {
+    byte_vector store_certificate_with_subject(const byte_vector& subject, const byte_t serial = 0x02,
+                                               const vector<byte_vector>& extensions = {}) {
         const byte_vector algorithm = store_algorithm();
         vector<byte_vector> parts;
         parts.push_back(store_tlv(0xA0, store_tlv(0x02, {0x02})));
@@ -153,6 +154,9 @@ namespace {
                 {store_tlv(0x17, store_ascii("261130221904Z")), store_tlv(0x17, store_ascii("361127221904Z"))}));
         parts.push_back(subject);
         parts.push_back(store_sequence({}));
+        if (!extensions.empty()) {
+            parts.push_back(store_tlv(0xA3, store_sequence(extensions)));
+        }
         return store_sequence({store_sequence(parts), algorithm, store_tlv(0x03, {0x00, 0x01, 0x02})});
     }
 
@@ -1144,4 +1148,177 @@ TEST(X509StoreTest, HandlesManyTrustedCandidatesAndDistrustCapacity) {
     const vector<x509_cert> chain_with_intermediate{*leaf, *intermediate};
     EXPECT_EQ(delta_store.verify(chain_with_intermediate, string_view(), 8, x509_purpose::any).error,
               x509_verify_error::invalid_chain);
+}
+
+TEST(X509StoreTest, RejectsInvalidWildcardSanPatterns) {
+    auto verify_pattern = [](const string_view pattern, const string_view host, const bool expected_ok) {
+        const byte_vector san = store_sequence({store_tlv(0x82, store_ascii(pattern))});
+        const byte_vector der = store_certificate_with_subject(store_sequence({}), 0x02,
+                                                               {store_crl_extension(store_hex("551d11"), san, false)});
+        const optional<x509_cert> certificate = x509_cert::parse(der.view());
+        ASSERT_TRUE(certificate.has_value());
+        x509_store store;
+        store.add_certificate(*certificate);
+        const vector<x509_cert> chain{*certificate};
+        const x509_verify_result result = store.verify(chain, host);
+        if (expected_ok) {
+            EXPECT_TRUE(result);
+        } else {
+            EXPECT_EQ(result.error, x509_verify_error::hostname_mismatch);
+        }
+    };
+    verify_pattern("a*.example.com", "a.example.com", false);
+    verify_pattern("*", "a", false);
+    verify_pattern("*x.example.com", "a.example.com", false);
+    verify_pattern("*.com", "a.com", false);
+    verify_pattern("*.example.com", "a.example.com", true);
+    verify_pattern("*.example.com", "b.a.example.com", false);
+}
+
+TEST(X509StoreTest, MatchesCrlDistributionPointExtensionAccessors) {
+    const byte_vector uri = store_ascii("http://crl.example.com/a.crl");
+    const byte_vector full_name = store_tlv(0xA0, store_tlv(0x86, uri));
+    const byte_vector distribution_point = store_tlv(0xA0, full_name);
+    const byte_vector cert_dp = store_sequence({store_sequence({distribution_point})});
+    const byte_vector idp_value = store_sequence({distribution_point});
+    const byte_vector idp_extension = store_crl_extension(store_hex("551d1c"), idp_value, true);
+    const byte_vector issuer = store_sequence({store_rdn(store_hex("550403"), "CRL Issuer")});
+    const optional<crl> idp =
+            crl::parse(store_crl_der(issuer, {0x01}, {idp_extension}, "261130221904Z", "361127221904Z").view());
+    ASSERT_TRUE(idp.has_value());
+
+    const auto cert_with_extensions = [](const vector<byte_vector>& extensions) {
+        return x509_cert::parse(store_certificate_with_subject(store_sequence({}), 0x02, extensions).view());
+    };
+    const optional<x509_cert> matching =
+            cert_with_extensions({store_crl_extension(store_hex("551d1f"), cert_dp, false)});
+    ASSERT_TRUE(matching.has_value());
+    EXPECT_TRUE(idp->applies_to(*matching));
+
+    const byte_vector other_uri = store_ascii("http://crl.example.com/other.crl");
+    const byte_vector other_dp =
+            store_sequence({store_sequence({store_tlv(0xA0, store_tlv(0xA0, store_tlv(0x86, other_uri)))})});
+    const optional<x509_cert> other = cert_with_extensions({store_crl_extension(store_hex("551d1f"), other_dp, false)});
+    ASSERT_TRUE(other.has_value());
+    EXPECT_FALSE(idp->applies_to(*other));
+
+    const optional<x509_cert> missing_extension = cert_with_extensions({});
+    ASSERT_TRUE(missing_extension.has_value());
+    EXPECT_FALSE(idp->applies_to(*missing_extension));
+
+    const byte_vector missing_name = store_sequence({store_sequence({})});
+    const optional<x509_cert> missing_name_cert =
+            cert_with_extensions({store_crl_extension(store_hex("551d1f"), missing_name, false)});
+    ASSERT_TRUE(missing_name_cert.has_value());
+    EXPECT_FALSE(idp->applies_to(*missing_name_cert));
+
+    const optional<x509_cert> duplicate_extension =
+            cert_with_extensions({store_crl_extension(store_hex("551d1f"), cert_dp, false),
+                                  store_crl_extension(store_hex("551d1f"), cert_dp, false)});
+    ASSERT_TRUE(duplicate_extension.has_value());
+    EXPECT_FALSE(idp->applies_to(*duplicate_extension));
+
+    const byte_vector relative_value = store_sequence({store_sequence({store_tlv(0xA0, store_tlv(0xA1, {}))})});
+    const optional<x509_cert> relative =
+            cert_with_extensions({store_crl_extension(store_hex("551d1f"), relative_value, false)});
+    ASSERT_TRUE(relative.has_value());
+    EXPECT_FALSE(idp->applies_to(*relative));
+
+    const byte_vector unsupported_value = store_sequence(
+            {store_sequence({store_tlv(0xA0, store_tlv(0xA0, store_tlv(0x82, store_ascii("example.com"))))})});
+    const optional<x509_cert> unsupported =
+            cert_with_extensions({store_crl_extension(store_hex("551d1f"), unsupported_value, false)});
+    ASSERT_TRUE(unsupported.has_value());
+    EXPECT_FALSE(idp->applies_to(*unsupported));
+}
+
+TEST(X509StoreTest, MissingFilesAndIncompletePemHeadersFailCleanly) {
+    x509_store store;
+    EXPECT_FALSE(store.load_file(coverage_temp_path("missing-cert.pem")));
+    EXPECT_FALSE(store.load_crl_file(coverage_temp_path("missing-crl.pem")));
+    EXPECT_FALSE(store.load_ocsp_response_file(coverage_temp_path("missing-ocsp.pem")));
+    EXPECT_EQ(store.size(), 0u);
+    EXPECT_EQ(store.crl_count(), 0u);
+    EXPECT_EQ(store.ocsp_response_count(), 0u);
+
+    const path cert_file = coverage_temp_path("incomplete-cert.pem");
+    const path crl_file = coverage_temp_path("incomplete-crl.pem");
+    const path ocsp_file = coverage_temp_path("incomplete-ocsp.pem");
+    ASSERT_TRUE(filesystem::create_and_write(cert_file, string("-----BEGIN CERTIFICATE-----\n")));
+    ASSERT_TRUE(filesystem::create_and_write(crl_file, string("-----BEGIN X509 CRL-----\n")));
+    ASSERT_TRUE(filesystem::create_and_write(ocsp_file, string("-----BEGIN OCSP RESPONSE-----\n")));
+    EXPECT_FALSE(store.load_file(cert_file));
+    EXPECT_FALSE(store.load_crl_file(crl_file));
+    EXPECT_FALSE(store.load_ocsp_response_file(ocsp_file));
+    EXPECT_EQ(store.size(), 0u);
+    EXPECT_EQ(store.crl_count(), 0u);
+    EXPECT_EQ(store.ocsp_response_count(), 0u);
+    static_cast<void>(filesystem::remove(cert_file));
+    static_cast<void>(filesystem::remove(crl_file));
+    static_cast<void>(filesystem::remove(ocsp_file));
+}
+
+TEST(X509StoreTest, HandlesHostnameViewsWithAdjacentCharactersOutsideTheView) {
+    const byte_vector san = store_sequence({store_tlv(0x82, store_ascii("abc"))});
+    const byte_vector der = store_certificate_with_subject(store_sequence({}), 0x02,
+                                                           {store_crl_extension(store_hex("551d11"), san, false)});
+    const optional<x509_cert> certificate = x509_cert::parse(der.view());
+    ASSERT_TRUE(certificate.has_value());
+    x509_store store;
+    store.add_certificate(*certificate);
+    string backing("abc:def");
+    const string_view hostname(backing.data(), 3);
+    const vector<x509_cert> chain{*certificate};
+    EXPECT_TRUE(store.verify(chain, hostname));
+}
+
+TEST(X509StoreTest, AllowsChainAtMaxDepthBoundary) {
+    const optional<x509_cert> root = veccrypto::load_cert("root_rsa");
+    const optional<x509_cert> intermediate = veccrypto::load_cert("inter_a");
+    const optional<x509_cert> leaf = veccrypto::load_cert("leaf_ok");
+    ASSERT_TRUE(root && intermediate && leaf);
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+    EXPECT_EQ(store.verify(chain, string_view(), 1, x509_purpose::any).error, x509_verify_error::ok);
+}
+
+TEST(X509StoreTest, PrefersOnlyStrictlyHigherNumberedDeltaCrl) {
+    const optional<x509_cert> root = read_fixture("ecc-dtls/ca.crt");
+    const optional<x509_cert> leaf = read_fixture("ecc-dtls/client-rsa.crt");
+    if (!root || !leaf) {
+        GTEST_SKIP() << "crypto fixture not found";
+    }
+    const byte_vector base_der =
+            store_hex("3081e0308187020101300a06082a8648ce3d040302301f311d301b06035504030c144e65466f7263652044544c"
+                      "532054657374204341170d3236313232353136333835335a170d3336313232323136333835335a3027302502"
+                      "141858f14513df65f356987e1951893958037a496d170d3236313232353136333835305aa00e300c300a0603"
+                      "551d140403020164300a06082a8648ce3d040302034800304502210095d010ee67bacb24f5e5e39715c6d195"
+                      "ebe5c44e391d3f9c8ffcaad9c930216702203403bf06acab355c002347134d9cec019b819a653b4bcee5dc9e"
+                      "e828afc6a799");
+    const byte_vector delta1_der =
+            store_hex("3081fe3081a5020101300a06082a8648ce3d040302301f311d301b06035504030c144e65466f726365204454"
+                      "4c532054657374204341170d3236313232353136333930335a170d3336313232323136333930335a30353033"
+                      "02141858f14513df65f356987e1951893958037a496d170d3236313232353136333835365a300c300a060355"
+                      "1d1504030a0108a01e301c300d0603551d1b0101ff0403020164300b0603551d140404020200c8300a06082a"
+                      "8648ce3d0403020348003045022100fa31a3ec85ddfacb013057d3ba37804c78c817536a29c968fb257c6e36"
+                      "67814f022067bb92ba3e4599fc9e4558f2698591282f413255c5e66e8b91fae023620dc3c3");
+    const byte_vector delta2_der =
+            store_hex("3081c6306e020101300a06082a8648ce3d040302301f311d301b06035504030c144e65466f7263652044544c"
+                      "532054657374204341170d3236313232353136333930355a170d3336313232323136333930355aa01e301c30"
+                      "0d0603551d1b0101ff0403020164300b0603551d140404020200c8300a06082a8648ce3d0403020348003045"
+                      "022100bbabfcf201645ad58c5f4e40d2d91ba73e5f7e58f7d330797dbdb8f753fab41a022011458ff377201"
+                      "e8e42147d825087ad19a2d05bcfde669fa4d2f19adff1bb355c");
+    const optional<crl> base = crl::parse(base_der.view());
+    const optional<crl> delta_one = crl::parse(delta1_der.view());
+    const optional<crl> delta_two = crl::parse(delta2_der.view());
+    ASSERT_TRUE(base && delta_one && delta_two);
+    x509_store store;
+    store.add_certificate(*root);
+    store.add_crl(*base);
+    store.add_crl(*delta_one);
+    store.add_crl(*delta_two);
+    store.set_revocation_mode(x509_revocation_mode::strict);
+    const vector<x509_cert> chain{*leaf};
+    EXPECT_EQ(store.verify(chain, string_view(), 8, x509_purpose::any).error, x509_verify_error::ok);
 }

@@ -1,0 +1,290 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: iota_view.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('iota__view_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">iota_view.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="iota__view_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_CORE_ITERATOR_RANGES_IOTA_VIEW_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_CORE_ITERATOR_RANGES_IOTA_VIEW_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="core_8hpp.html">NeForce/core/iterator/ranges/core.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifdef NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_RANGES__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html">   24</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a853e80f0b8cc2d8836f825e00f759c28">   26</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#a853e80f0b8cc2d8836f825e00f759c28">iterator_category</a> = <a class="code hl_struct" href="structneforce_1_1forward__iterator__tag.html">forward_iterator_tag</a>; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a29304c137132a3ce0963b1254e30b5b4">   27</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#a29304c137132a3ce0963b1254e30b5b4">value_type</a> = T;                           </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a0a5bd7e0e71012d1c1500cdbddceb7aa">   28</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#a0a5bd7e0e71012d1c1500cdbddceb7aa">difference_type</a> = <a class="code hl_typedef" href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">conditional_t&lt;is_integral_v&lt;T&gt;</a>, <a class="code hl_typedef" href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">conditional_t</a>&lt;<span class="keyword">sizeof</span>(T) &lt; <span class="keyword">sizeof</span>(<span class="keywordtype">int</span>), int, T&gt;,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                                          ptrdiff_t&gt;; </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#aef3cff1128639ce8b837d9c4cdacbd90">   30</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#aef3cff1128639ce8b837d9c4cdacbd90">pointer</a> = <span class="keyword">const</span> T*;                         </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a8fc650a466c9ec6c402f773b40f9641a">   31</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#a8fc650a466c9ec6c402f773b40f9641a">reference</a> = T;                              </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">   37</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a>() = <span class="keywordflow">default</span>;</div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a3510b22720a7e3461846bcb8ce69a50d">   42</a></span>    <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#a3510b22720a7e3461846bcb8ce69a50d">iota_iterator</a>(T value) :</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    value_(value) {}</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a586c9673d26ea70f2627d05c17846e4e">   49</a></span>    <span class="keyword">constexpr</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#a8fc650a466c9ec6c402f773b40f9641a">reference</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#a586c9673d26ea70f2627d05c17846e4e">operator*</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> value_; }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#aac00945401bd9cee38e5bf56e6c44163">   54</a></span>    <span class="keyword">constexpr</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__iterator.html#aef3cff1128639ce8b837d9c4cdacbd90">pointer</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#aac00945401bd9cee38e5bf56e6c44163">operator-&gt;</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> &amp;value_; }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#ad55f9b09246c56aa1d04088e827e490b">   60</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a>&amp; <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#ad55f9b09246c56aa1d04088e827e490b">operator++</a>() {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        ++value_;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a9ef3e2d697cbbcb062899dccb50451ce">   69</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#a9ef3e2d697cbbcb062899dccb50451ce">operator++</a>(<span class="keywordtype">int</span>) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keyword">auto</span> tmp = *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        ++value_;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">return</span> tmp;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#a215abe3dbd762bb2a61360e8ee79b38a">   80</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#a215abe3dbd762bb2a61360e8ee79b38a">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> value_ == other.value_; }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#ad110c7faeeb11d4ac6487066042e618a">   86</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#ad110c7faeeb11d4ac6487066042e618a">operator!=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a>&amp; other)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> value_ != other.value_; }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__iterator.html#aa8084367a080d641d0943696f938d488">   93</a></span>    <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#aa8084367a080d641d0943696f938d488">operator&lt;</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">iota_iterator</a>&amp; other) <span class="keyword">const</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keyword">requires</span> <a class="code hl_concept" href="conceptneforce_1_1totally__ordered.html">totally_ordered&lt;T&gt;</a></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> value_ &lt; other.value_;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    T value_{};</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>};</div>
+</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00108" data-start="{" data-end="};">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html">  108</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a> {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">bool</span> has_bound_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a> bound_iter_;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">  117</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>() noexcept = default;</div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#a78c2779fb211d40b00ab714090635280">  122</a></span>    constexpr explicit <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>(T bound) noexcept :</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    has_bound_(true),</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    bound_iter_(bound) {}</div>
+</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span></div>
+<div class="foldopen" id="foldopen00132" data-start="{" data-end="}">
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#a3ff2c2a978e77a0ac72cacb721ed054f">  132</a></span>    <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="classneforce_1_1ranges_1_1iota__sentinel.html#a3ff2c2a978e77a0ac72cacb721ed054f">operator==</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a>&amp; it, <span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>&amp; s) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">return</span> s.has_bound_ &amp;&amp; it == s.bound_iter_;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#a595ede1720b21c8fbf4afe0ee964bc51">  142</a></span>    <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="classneforce_1_1ranges_1_1iota__sentinel.html#a595ede1720b21c8fbf4afe0ee964bc51">operator!=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a>&amp; it, <span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>&amp; s) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> !(it == s); }</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#aa6be6f0d661077c8a51fee9c3626385f">  149</a></span>    <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="classneforce_1_1ranges_1_1iota__sentinel.html#aa6be6f0d661077c8a51fee9c3626385f">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>&amp; s, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a>&amp; it) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> it == s; }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__sentinel.html#ad26ab5a1bdfa31a58cb087ae13e252ba">  156</a></span>    <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="classneforce_1_1ranges_1_1iota__sentinel.html#ad26ab5a1bdfa31a58cb087ae13e252ba">operator!=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">iota_sentinel</a>&amp; s, <span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a>&amp; it) <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> !(it == s); }</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>};</div>
+</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00164" data-start="{" data-end="};">
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html">  164</a></span><span class="keyword">class </span><a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#ac97cbbdc979c8da3eaa09a1116b57920">iota_view</a> : <span class="keyword">public</span> <a class="code hl_struct" href="structneforce_1_1ranges_1_1view__base.html">view_base</a>&lt;iota_view&lt;T&gt;&gt; {</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#a92a4e9f5afd874cc899d7a7f400828b1">  166</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a92a4e9f5afd874cc899d7a7f400828b1">iterator</a> = <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__iterator.html">iota_iterator&lt;T&gt;</a>; </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">  167</a></span>    <span class="keyword">using </span><a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">sentinel</a> = <a class="code hl_class" href="classneforce_1_1ranges_1_1iota__sentinel.html">iota_sentinel&lt;T&gt;</a>; </div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#ac97cbbdc979c8da3eaa09a1116b57920">  172</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#ac97cbbdc979c8da3eaa09a1116b57920">iota_view</a>() = <span class="keywordflow">default</span>;</div>
+<div class="foldopen" id="foldopen00177" data-start="{" data-end="}">
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#a3e425a9dca9022d074b77ae1ede58984">  177</a></span>    <span class="keyword">constexpr</span> <span class="keyword">explicit</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#a3e425a9dca9022d074b77ae1ede58984">iota_view</a>(T start) :</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    start_(start) {}</div>
+</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
+<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#af6b9b8bc9bfbc764706e7d9aabb770e2">  184</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#af6b9b8bc9bfbc764706e7d9aabb770e2">iota_view</a>(T start, T bound) :</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    start_(start),</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    bound_(bound),</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    has_bound_(true) {}</div>
+</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#a5dca885954286b0054b10075228b6e60">  193</a></span>    <span class="keyword">constexpr</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a92a4e9f5afd874cc899d7a7f400828b1">iterator</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#a5dca885954286b0054b10075228b6e60">begin</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a92a4e9f5afd874cc899d7a7f400828b1">iterator</a>(start_); }</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="classneforce_1_1ranges_1_1iota__view.html#ad9ae3d8f9e1ba2e0fa2e4406eae7cb47">  198</a></span>    <span class="keyword">constexpr</span> <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">sentinel</a> <a class="code hl_function" href="classneforce_1_1ranges_1_1iota__view.html#ad9ae3d8f9e1ba2e0fa2e4406eae7cb47">end</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> has_bound_ ? <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">sentinel</a>(bound_) : <a class="code hl_typedef" href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">sentinel</a>(); }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    T start_{};</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    T bound_{};</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">bool</span> has_bound_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>};</div>
+</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>iota_view(T) -&gt; iota_view&lt;T&gt;;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>iota_view(T, T) -&gt; iota_view&lt;T&gt;;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> <span class="comment">// RangeViews</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>NEFORCE_END_RANGES__</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_STANDARD_20</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_CORE_ITERATOR_RANGES_IOTA_VIEW_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html">neforce::ranges::iota_iterator</a></div><div class="ttdoc">递增序列迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00024">iota_view.hpp:24</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a0a5bd7e0e71012d1c1500cdbddceb7aa"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a0a5bd7e0e71012d1c1500cdbddceb7aa">neforce::ranges::iota_iterator::difference_type</a></div><div class="ttdeci">conditional_t&lt; is_integral_v&lt; T &gt;, conditional_t&lt; sizeof(T)&lt; sizeof(int), int, T &gt;, ptrdiff_t &gt; difference_type</div><div class="ttdoc">差值类型</div><div class="ttdef"><b>定义</b> <a href="#l00028">iota_view.hpp:28</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a215abe3dbd762bb2a61360e8ee79b38a"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a215abe3dbd762bb2a61360e8ee79b38a">neforce::ranges::iota_iterator::operator==</a></div><div class="ttdeci">constexpr bool operator==(const iota_iterator &amp;other) const</div><div class="ttdoc">相等比较操作符</div><div class="ttdef"><b>定义</b> <a href="#l00080">iota_view.hpp:80</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a29304c137132a3ce0963b1254e30b5b4"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a29304c137132a3ce0963b1254e30b5b4">neforce::ranges::iota_iterator::value_type</a></div><div class="ttdeci">T value_type</div><div class="ttdoc">值类型</div><div class="ttdef"><b>定义</b> <a href="#l00027">iota_view.hpp:27</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a3510b22720a7e3461846bcb8ce69a50d"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a3510b22720a7e3461846bcb8ce69a50d">neforce::ranges::iota_iterator::iota_iterator</a></div><div class="ttdeci">constexpr iota_iterator(T value)</div><div class="ttdoc">构造函数</div><div class="ttdef"><b>定义</b> <a href="#l00042">iota_view.hpp:42</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a586c9673d26ea70f2627d05c17846e4e"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a586c9673d26ea70f2627d05c17846e4e">neforce::ranges::iota_iterator::operator*</a></div><div class="ttdeci">constexpr reference operator*() const</div><div class="ttdoc">解引用操作符</div><div class="ttdef"><b>定义</b> <a href="#l00049">iota_view.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a853e80f0b8cc2d8836f825e00f759c28"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a853e80f0b8cc2d8836f825e00f759c28">neforce::ranges::iota_iterator::iterator_category</a></div><div class="ttdeci">forward_iterator_tag iterator_category</div><div class="ttdoc">迭代器类别</div><div class="ttdef"><b>定义</b> <a href="#l00026">iota_view.hpp:26</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a8fc650a466c9ec6c402f773b40f9641a"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a8fc650a466c9ec6c402f773b40f9641a">neforce::ranges::iota_iterator::reference</a></div><div class="ttdeci">T reference</div><div class="ttdoc">引用类型</div><div class="ttdef"><b>定义</b> <a href="#l00031">iota_view.hpp:31</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_a9ef3e2d697cbbcb062899dccb50451ce"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#a9ef3e2d697cbbcb062899dccb50451ce">neforce::ranges::iota_iterator::operator++</a></div><div class="ttdeci">constexpr iota_iterator operator++(int)</div><div class="ttdoc">后置递增操作符</div><div class="ttdef"><b>定义</b> <a href="#l00069">iota_view.hpp:69</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_aa8084367a080d641d0943696f938d488"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#aa8084367a080d641d0943696f938d488">neforce::ranges::iota_iterator::operator&lt;</a></div><div class="ttdeci">constexpr bool operator&lt;(const iota_iterator &amp;other) const</div><div class="ttdoc">小于比较操作符</div><div class="ttdef"><b>定义</b> <a href="#l00093">iota_view.hpp:93</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_aac00945401bd9cee38e5bf56e6c44163"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#aac00945401bd9cee38e5bf56e6c44163">neforce::ranges::iota_iterator::operator-&gt;</a></div><div class="ttdeci">constexpr pointer operator-&gt;() const</div><div class="ttdoc">成员访问操作符</div><div class="ttdef"><b>定义</b> <a href="#l00054">iota_view.hpp:54</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_abe898d7ec0e07c5672bb20710b0235a1"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#abe898d7ec0e07c5672bb20710b0235a1">neforce::ranges::iota_iterator::iota_iterator</a></div><div class="ttdeci">constexpr iota_iterator()=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_ad110c7faeeb11d4ac6487066042e618a"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#ad110c7faeeb11d4ac6487066042e618a">neforce::ranges::iota_iterator::operator!=</a></div><div class="ttdeci">constexpr bool operator!=(const iota_iterator &amp;other) const</div><div class="ttdoc">不等比较操作符</div><div class="ttdef"><b>定义</b> <a href="#l00086">iota_view.hpp:86</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_ad55f9b09246c56aa1d04088e827e490b"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#ad55f9b09246c56aa1d04088e827e490b">neforce::ranges::iota_iterator::operator++</a></div><div class="ttdeci">constexpr iota_iterator &amp; operator++()</div><div class="ttdoc">前置递增操作符</div><div class="ttdef"><b>定义</b> <a href="#l00060">iota_view.hpp:60</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__iterator_html_aef3cff1128639ce8b837d9c4cdacbd90"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__iterator.html#aef3cff1128639ce8b837d9c4cdacbd90">neforce::ranges::iota_iterator::pointer</a></div><div class="ttdeci">const T * pointer</div><div class="ttdoc">指针类型</div><div class="ttdef"><b>定义</b> <a href="#l00030">iota_view.hpp:30</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html">neforce::ranges::iota_sentinel</a></div><div class="ttdoc">递增序列的哨兵类型</div><div class="ttdef"><b>定义</b> <a href="#l00108">iota_view.hpp:108</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html_a1df8a339047be6326f28209553f08eb0"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html#a1df8a339047be6326f28209553f08eb0">neforce::ranges::iota_sentinel::iota_sentinel</a></div><div class="ttdeci">constexpr iota_sentinel() noexcept=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html_a3ff2c2a978e77a0ac72cacb721ed054f"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html#a3ff2c2a978e77a0ac72cacb721ed054f">neforce::ranges::iota_sentinel::operator==</a></div><div class="ttdeci">friend constexpr bool operator==(const iota_iterator&lt; T &gt; &amp;it, const iota_sentinel &amp;s) noexcept</div><div class="ttdoc">迭代器与哨兵的相等比较</div><div class="ttdef"><b>定义</b> <a href="#l00132">iota_view.hpp:132</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html_a595ede1720b21c8fbf4afe0ee964bc51"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html#a595ede1720b21c8fbf4afe0ee964bc51">neforce::ranges::iota_sentinel::operator!=</a></div><div class="ttdeci">friend constexpr bool operator!=(const iota_iterator&lt; T &gt; &amp;it, const iota_sentinel &amp;s) noexcept</div><div class="ttdoc">迭代器与哨兵的不等比较</div><div class="ttdef"><b>定义</b> <a href="#l00142">iota_view.hpp:142</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html_aa6be6f0d661077c8a51fee9c3626385f"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html#aa6be6f0d661077c8a51fee9c3626385f">neforce::ranges::iota_sentinel::operator==</a></div><div class="ttdeci">friend constexpr bool operator==(const iota_sentinel &amp;s, const iota_iterator&lt; T &gt; &amp;it) noexcept</div><div class="ttdoc">哨兵与迭代器的相等比较</div><div class="ttdef"><b>定义</b> <a href="#l00149">iota_view.hpp:149</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__sentinel_html_ad26ab5a1bdfa31a58cb087ae13e252ba"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__sentinel.html#ad26ab5a1bdfa31a58cb087ae13e252ba">neforce::ranges::iota_sentinel::operator!=</a></div><div class="ttdeci">friend constexpr bool operator!=(const iota_sentinel &amp;s, const iota_iterator&lt; T &gt; &amp;it) noexcept</div><div class="ttdoc">哨兵与迭代器的不等比较</div><div class="ttdef"><b>定义</b> <a href="#l00156">iota_view.hpp:156</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_a3e425a9dca9022d074b77ae1ede58984"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#a3e425a9dca9022d074b77ae1ede58984">neforce::ranges::iota_view::iota_view</a></div><div class="ttdeci">constexpr iota_view(T start)</div><div class="ttdoc">构造无界递增序列视图</div><div class="ttdef"><b>定义</b> <a href="#l00177">iota_view.hpp:177</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_a47826f51072445a73342d9bf01bc119c"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#a47826f51072445a73342d9bf01bc119c">neforce::ranges::iota_view::sentinel</a></div><div class="ttdeci">iota_sentinel&lt; T &gt; sentinel</div><div class="ttdoc">哨兵类型</div><div class="ttdef"><b>定义</b> <a href="#l00167">iota_view.hpp:167</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_a5dca885954286b0054b10075228b6e60"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#a5dca885954286b0054b10075228b6e60">neforce::ranges::iota_view::begin</a></div><div class="ttdeci">constexpr iterator begin() const</div><div class="ttdoc">获取起始迭代器</div><div class="ttdef"><b>定义</b> <a href="#l00193">iota_view.hpp:193</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_a92a4e9f5afd874cc899d7a7f400828b1"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#a92a4e9f5afd874cc899d7a7f400828b1">neforce::ranges::iota_view::iterator</a></div><div class="ttdeci">iota_iterator&lt; T &gt; iterator</div><div class="ttdoc">迭代器类型</div><div class="ttdef"><b>定义</b> <a href="#l00166">iota_view.hpp:166</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_ac97cbbdc979c8da3eaa09a1116b57920"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#ac97cbbdc979c8da3eaa09a1116b57920">neforce::ranges::iota_view::iota_view</a></div><div class="ttdeci">constexpr iota_view()=default</div><div class="ttdoc">默认构造函数</div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_ad9ae3d8f9e1ba2e0fa2e4406eae7cb47"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#ad9ae3d8f9e1ba2e0fa2e4406eae7cb47">neforce::ranges::iota_view::end</a></div><div class="ttdeci">constexpr sentinel end() const</div><div class="ttdoc">获取哨兵</div><div class="ttdef"><b>定义</b> <a href="#l00198">iota_view.hpp:198</a></div></div>
+<div class="ttc" id="aclassneforce_1_1ranges_1_1iota__view_html_af6b9b8bc9bfbc764706e7d9aabb770e2"><div class="ttname"><a href="classneforce_1_1ranges_1_1iota__view.html#af6b9b8bc9bfbc764706e7d9aabb770e2">neforce::ranges::iota_view::iota_view</a></div><div class="ttdeci">constexpr iota_view(T start, T bound)</div><div class="ttdoc">构造有界递增序列视图</div><div class="ttdef"><b>定义</b> <a href="#l00184">iota_view.hpp:184</a></div></div>
+<div class="ttc" id="aconceptneforce_1_1totally__ordered_html"><div class="ttname"><a href="conceptneforce_1_1totally__ordered.html">neforce::totally_ordered</a></div><div class="ttdoc">检查类型是否完全有序</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00252">concepts.hpp:252</a></div></div>
+<div class="ttc" id="acore_8hpp_html"><div class="ttname"><a href="core_8hpp.html">core.hpp</a></div><div class="ttdoc">范围与视图的核心概念、管道操作符与适配器闭包</div></div>
+<div class="ttc" id="agroup___type_traits_utilities_html_gaa9ea3c80d957cac4f923264b29fddb54"><div class="ttname"><a href="group___type_traits_utilities.html#gaa9ea3c80d957cac4f923264b29fddb54">neforce::conditional_t</a></div><div class="ttdeci">typename conditional&lt; Test, T1, T2 &gt;::type conditional_t</div><div class="ttdoc">conditional的便捷别名</div><div class="ttdef"><b>定义</b> <a href="type__traits_8hpp_source.html#l00145">type_traits.hpp:145</a></div></div>
+<div class="ttc" id="astructneforce_1_1forward__iterator__tag_html"><div class="ttname"><a href="structneforce_1_1forward__iterator__tag.html">neforce::forward_iterator_tag</a></div><div class="ttdoc">前向迭代器标签</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00408">typeinfo/types.hpp:408</a></div></div>
+<div class="ttc" id="astructneforce_1_1ranges_1_1view__base_html"><div class="ttname"><a href="structneforce_1_1ranges_1_1view__base.html">neforce::ranges::view_base</a></div><div class="ttdoc">范围视图的基类模板</div><div class="ttdef"><b>定义</b> <a href="concepts_8hpp_source.html#l00438">concepts.hpp:438</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>iterator</b></li><li class="navelem"><b>ranges</b></li><li class="navelem"><a href="iota__view_8hpp.html">iota_view.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -20,6 +20,8 @@
 - HTTP 正向代理支持 Basic 认证，`http_client` 新增 `set_proxy_auth` / `clear_proxy_auth` 与带凭据的 `set_proxy` 重载，HTTP 代理请求和 HTTPS CONNECT 隧道都会发送 `Proxy-Authorization`。
 - HTTP 服务端新增 `set_pre_body_handler`，在请求行/头部解析完成后、`Expect: 100-continue` 和请求体读取前执行预处理/认证，可提前生成响应并关闭连接，异步 HTTP/1 配置下回退到同步路径。
 - SMTP `smtp_mime_message` 支持 RFC 5322 邮件组地址，新增 `smtp_mail_group` 与 `to_groups`/`cc_groups`/`bcc_groups`，支持组地址解析、格式化，并在 SMTP 信封中将组成员展开为 RCPT 收件人
+- SMTP 简单消息的 To/Cc 头按 RFC 5322 折行，修复大量收件人时单行超过 SMTP DATA 行限制被服务端拒绝的问题
+- 修复 `http2_connection::process_input` 使用不支持 `lock_quiet` 的 `lock` 类型导致的编译失败，改用 `unique_lock`
 - TLS 导出密钥材料，新增 `ssl_stream::export_keying_material` / `ssl_socket::export_keying_material`，按 RFC 8446 §7.5（TLS 1.3）与 RFC 5705（TLS 1.2）导出，并校验标签/上下文/长度边界
 - TLS OCSP stapling，新增 `ssl_context::enable_ocsp_stapling`、`set_ocsp_stapling_responses`/`set_ocsp_response` 与 `ssl_stream::peer_ocsp_responses`，支持 TLS 1.3 按证书链索引的 CertificateEntry 扩展、TLS 1.2 `CertificateStatus` 及严格响应校验
 - TLS 多证书凭据选择，`ssl_context` 新增 `add_certificate`/`add_certificate_memory`，服务端按 `signature_algorithms`/`signature_algorithms_cert` 选择兼容的证书链与私钥
@@ -335,6 +337,8 @@
 
 ### 🔧 Improvements
 
+- 仅在启用的可选依赖、测试或基准需要第三方库时自动选择 vcpkg 工具链，并按开关传递 manifest features；全部关闭时不再要求本地 vcpkg，可直接独立构建。
+- 将 `inner` 内部命名空间在 GCC/Clang 下默认标记为 hidden 可见性，减少消费者侧内部符号导出，同时保留显式 `NEFORCE_API` 导出。
 - Release 构建为库目标启用 LTO，静态库向消费者传递对应 LTO 链接选项，工具链不支持时自动跳过。
 - 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径。
 - 通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
@@ -342,7 +346,7 @@
 - logging 热路径深度优化，时间戳按秒缓存、未使用上下文时事件 `context` 为 `nullptr`、热路径状态位合并为单个原子量、sink 快照改为原子裸指针并延长旧快照生命周期、内置 sink 声明线程安全/可选无门控调用能力、同步日志复用线程局部格式化缓冲区。
 - 将 `log_sink::set_flush_interval()` 的间隔字段改为原子量，允许在输出过程中并发调整自动刷新间隔。
 - 优化 `log_formatter`，占位符类型预解析、直接追加输出、时间格式化固定缓冲、单 `{message}` 快速路径；通用 `format()` 增加简单 `{}` 与十进制整数快速路径。
-- `bigint` 改为严格恒定时间实现，固定公开宽度表示与循环，掩码化访问器/归约/mod_exp/mod_inverse，补充宽度不变性与差分回归测试
+- `bigint` 改为严格恒定时间实现，固定公开宽度表示与循环，掩码化访问器/归约/mod_exp/mod_inverse
 - TLS 1.2 客户端/服务端套件选择改为遵循 `ssl_context::set_cipher_list` 配置，并支持 SNI 严格语法校验、TLS 1.2 downgrade sentinel 与按失败原因映射 TLS alert
 - 有栈协程上下文切换改为寄存器传值 ABI，返回方式由 `ret` 改为帧内继续地址的间接跳转以避开跨栈返回地址预测失配；FP 控制寄存器仅在控制位不同时恢复以避开 `ldmxcsr` 流水线冲刷；`resume`/`suspend` 内联到头文件
 - FTP 回复解析严格校验三位码/`SP`/`-`、多行结束与行长行数上限；PASV 仅取端口并按控制连接对端重建数据地址，服务端 PORT/EPRT 增加防反弹校验；EPSV 严格校验分隔符；SIZE/REST 限定二进制模式；传输结束码收敛为 226/250；控制命令拒绝 CR/LF
@@ -653,6 +657,38 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 MSVC 下 `icomparable`、`ihashable`、`icollector`、`iarithmetic` 与 `ibinary` 的 CRTP 成员在推导条件 `noexcept` 时提前查找尚未完整的派生类、导致 `error_category`、日期时间及数值包装类型编译失败的问题；比较与运算语义以及派生类声明的 `noexcept` 契约保持不变。
+- 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
+- 修复 MSVC ARM64 未定义 `__ARM_NEON` 导致 SIMD 指针测试落入标量结构体路径后 16 字节向量复制被错误折叠的问题。
+- 修复 macOS 上 `byte_vector` 填充构造因 `uint64_t` 与多个整数重载产生歧义导致单元测试无法编译的问题。
+- 修复 FreeBSD GCC 原生构建中静态 libpq 未传播 OpenSSL 链接依赖、导致 NexusRsvp 等目标链接失败的问题。
+- 修复 Clang 19 在 AArch64 SVE 目标下对 `bigint`/`rsa` 自动向量化导致 RSA 验签与签名自检偶发失败的问题，AArch64 SVE 下禁用这两个文件的自动向量化（GCC 同步保守处理）。
+- 修复 DNS 消息与响应解析器解码 RDATA 域名时未限制在 RDATA 边界内的问题，SVCB/HTTPS 目标名、SIG/RRSIG 签名名以及 CNAME/NS/PTR/MX/SRV/NAPTR 等名称缺少终止符且报文后续字节为 `0x00` 时会越界读取，Debug 触发断言、Release 可能段错误，现统一在未压缩路径拒绝越过 RDATA 边界的名称。
+- 修复 `dns_resolver` 解析 CAA 记录空值时对 RDATA 末尾元素取地址导致 Debug 触发 vector 越界断言的问题，改为基于 RDATA 数据指针构造空值。
+- 修复 `dns_resolver` 的 DoH HTTP/1 `Content-Length` 处理，非法数值不再泄漏 `typecast_exception`，`0` 按合法长度处理，声明长度超过实际可用字节时按不完整响应返回解析错误，异步读取在对端提前关闭时按响应结束处理并由响应解析统一判定。
+- 修复同步 DoH HTTP/2 忽略 `exchange.failed()` 状态导致接受长度不匹配响应的问题，HTTP/2 头部的 `:status` 与 `content-length` 改为严格十进制解析，不再抛出非契约异常。
+- 修复 DNS 区域传送 TSIG 校验，根密钥名 `.` 的响应 TSIG variables 现规范编码为根名称，按 RFC 8945 接受长度不小于最小值的截断 MAC，同时保持常量时间前缀比较并拒绝过短、过长或被篡改的 MAC。
+- 修复 `dns_resolver` UDP 源端口轮换因在 pending 查询登记之后检查 `pending_queries_` 而永不触发的问题；并发查询登记时增加 query ID 碰撞检测与重新分配，避免高并发下覆盖已有 pending 查询。
+- 修复 RSA CRT 私钥运算将秘密素数传入公开 Montgomery 缓存查找、可能通过缓存前缀比较泄漏时序信息的问题，新增专用秘密模数 Montgomery 上下文，秘密素数不再进入线程本地公开缓存。
+- 修复 `reactor::async_submit` 的 connect 路径在取消槽已取消时仍发起连接、导致 FreeBSD 返回 `ECONNREFUSED` 而非 `operation_canceled` 的问题。
+- 修复 FreeBSD QEMU 上 WebSocket 控制帧队列溢出用例因逐帧写入被事件循环提前冲刷而不稳定触发的问题，同时调整 HTTP TLS 流空闲超时用例，在 arm64 TCG 下等待响应正文到达后再验证超时。
+- 修复 FreeBSD 上 TLS acceptor 预读 SNI 时，ClientHello 分片已到达但记录不完整仍反复读取同一前缀、导致回退默认上下文的问题；DTLS 1.2/1.3 应用数据写入按 FreeBSD 默认 UDP `maxdgram` 分片，避免大写入因 `EMSGSIZE` 失败。
+- 修复 TLS 1.2 服务端未回应 RFC 5746 `renegotiation_info` 导致 OpenSSL 3.5 默认客户端拒绝握手的问题。
+- 修复 TLS 1.3 会话恢复的 `resumption_master_secret` 未覆盖完整握手 transcript 导致与 OpenSSL/BoringSSL 互操作失败的 PSK binder 问题。
+- 修复 TLS 1.3 CertificateRequest 拒绝 OpenSSL 的 `compress_certificate` 扩展、以及服务端发送非空握手证书请求上下文导致 BoringSSL 解码失败的问题。
+- 修复 TLS 1.2/1.3 服务端在 ALPN 列表合法但无交集时未发送 `no_application_protocol` 告警的问题，并修复 TLS 1.3 服务端恢复会话时 `session_reused` 未同步的问题。
+- 修复 `datetime::to_RFC1123` 未将带时区时间转换为 UTC 的问题，保证西时区下的 HTTP 日期校验结果正确。
+- 修复 `stacktrace::current` 依赖构造调用帧数、在 ARM64 尾调用优化下漏掉直接调用者帧的问题，改为在 `current` 内直接捕获堆栈。
+- 修复 FreeBSD CI 测试未复制 `tests/resource` 导致用例缺少证书与向量数据的问题。
+- 修复 GCC C++14 + LTO 下匿名结构常量 `limb_count` 的 ODR 使用导致链接失败
+- 修复 TLS 服务端在并发握手时过早丢弃连接导致客户端随机 SSL EOF。
+- 修复向已断开 TLS 对端写入触发 SIGPIPE 终止进程。
+- 修复 h2c 升级响应在客户端前言就绪前发送造成的间歇性丢帧/超时。
+- 修复 HTTP/2 连接上限达到时 h2c 升级在发送 101 后直接断开的问题，现于升级前检查并回退为 HTTP/1.1。
+- 修复 QUIC 接收处理器尚未安装时排队的单向流 STREAM/FIN 在流回收后丢失的问题，避免 HTTP/3 对端关闭关键控制流时偶发漏报 H3_CLOSED_CRITICAL_STREAM。
+- 将 TLS 服务端并发握手待处理窗口提升至至少 256，避免高并发 TLS 客户端在压测下被随机丢弃。
+- 修复 GCC LTO 构建中的 `json_value`/`toml_value` 内联字符串构造拷贝长度按内联容量截断
+- 修复 DNS 同步 DoH 在 `doh_http2=true` 但服务端未协商 `h2` 时新建第二条 TLS 连接、触发服务端并发握手限制导致查询失败的问题，改为复用已建立的连接完成 HTTP/1.1 回退。
 - 修复 QUIC 控制帧与 flush_queue 瞬时失败错误断连、flush 节流、非阻塞 UDP 收发与测试 harness 超时丢包
 - `assert_stacktrace` 失败时显式终止进程，避免 Release 构建（NDEBUG）在 MSVC ARM64 下不终止导致死亡测试失败
 - Windows `socket_base::to_state` 对非法 UDP 状态返回 `unknown`
@@ -665,7 +701,7 @@
 - 修复 `list` 构造函数异常时头节点泄漏。
 - 修复 `atomic<shared_ptr>` CAS 失败时旧引用泄漏。
 - 修复 `sysinfo` 解析 `/etc/os-release` 的 `PRETTY_NAME` 空值或单字符引号时直接访问 `front()/back()` 的边界问题。
-- 修复 `process` 的 `chain()` 下游 EOF 阻塞、外部 stdin 的 `write_stdin()` 不可用、`stdin_data_` 写入提前退出子进程时 SIGPIPE/阻塞，以及标准描述符别名泄漏问题，并补充回归测试。
+- 修复 `process` 的 `chain()` 下游 EOF 阻塞、外部 stdin 的 `write_stdin()` 不可用、`stdin_data_` 写入提前退出子进程时 SIGPIPE/阻塞，以及标准描述符别名泄漏问题。
 - 修复 `daemon` 退出/异常路径未撤销自身信号订阅、子进程退出回调在持锁期间重入或阻塞的问题，改为回调/等待移出锁。
 - 修复 `io_queue` 发布 SQE 后提交失败的状态回滚、`close()` 与 submit/drain 的并发安全，以及用户 completion handler 抛异常导致剩余完成项丢失的问题。
 - 修复 `share_memory` 只读映射下 `lock()` 写 mutex、初始化等待无超时、`grow()` 在 `mremap` 失败后的半更新状态。
@@ -677,7 +713,7 @@
 - 修复 TLS 记录头与握手输入的严格校验，读取 5 字节记录头后立即校验版本与内容类型白名单。
 - 明文 HTTP/非 TLS 输入立即以 protocol_version/unexpected_message 告警失败，拒绝 ClientHello 前未知/意外记录类型。
 - TLS 1.2 客户端强制要求服务端 ChangeCipherSpec，不支持的 ClientHello/ServerHello 版本改用 protocol_version。
-- 修复 `smtp_mime_message::headers` 头字段名大小写敏感的问题，新增大小写不敏感比较器 `smtp_header_less`，使额外头部按 RFC 5322 以忽略大小写的方式查询与更新，并补充回归测试。
+- 修复 `smtp_mime_message::headers` 头字段名大小写敏感的问题，新增大小写不敏感比较器 `smtp_header_less`，使额外头部按 RFC 5322 以忽略大小写的方式查询与更新。
 - 修复 X.509 名称字段字符集处理，UTF8String、BMPString、UniversalString、PrintableString、IA5String、T61String 等严格解码为 UTF-8 输出，拒绝非法 UTF-8/UTF-16/UTF-32 与越界字符串。
 - 修复 CRL Distribution Points 与 Issuing Distribution Point 的 distributionPoint 名称匹配，匹配 URI/directoryName，缺失、重复、相对名称或不支持的 GeneralName 按 fail-closed 处理。
 - 修复 X.509 DN 比较，按 RFC 5280 §7.1 允许同一 RDN 内属性顺序无关，并对 DirectoryString 执行 ASCII 大小写与空白规范化，保留原始 DER 编码。
@@ -706,7 +742,7 @@
 - 修复 HTTP/1.1 服务端接受重复 `Transfer-Encoding: chunked` 的问题，对 `Expect: 100-continue` 与 WebSocket Upgrade 按 RFC 7230/9110 顺序先返回 100 Continue。
 - 修复 HTTP/3/QUIC 外部一致性缺陷，拒绝仅客户端可用的传输参数、校验初始源连接 ID、处理 QUIC 帧编码与包空间错误、流状态/流控错误、保留位、未发送包号 ACK、TLS 加密级错误，以及 HTTP/3 缺失伪首部、截断 SETTINGS、超长控制帧和编码器流中途关闭。
 - 修复 HTTP/2 对端 GOAWAY 后过早关闭连接、错误 PING 关闭时发送 RST 的问题。
-- 修复 HTTP/2 `PRIORITY` 帧绕过 `max_priority_nodes_` 限制导致优先级树节点无界增长，HEADERS 携带优先级时同时计入新流与占位依赖节点，并补充 PRIORITY 帧、依赖占位与 Rapid Reset 上限回归测试。
+- 修复 HTTP/2 `PRIORITY` 帧绕过 `max_priority_nodes_` 限制导致优先级树节点无界增长，HEADERS 携带优先级时同时计入新流与占位依赖节点。
 - 修复 Linux 上无超时 `futex_wait_until` 在值不匹配时错误返回 `false` 的问题，并为 `futex()` 补充 `NEFORCE_API` 导出
 - 修复 `request_validation_error` 用 C++20 聚合 `emplace_back` 构造导致 C++14/17 编译失败的问题，同时修复 DTLS 侧 `memory_view` 条件表达式在 C++14 下的类型不一致
 - 修复 `http_client_pool` 的 `mutex` 成员名遮蔽类型名导致的 GCC 编译错误
@@ -848,7 +884,7 @@
 - 修复 `http_router` 的 405 响应缺少 `Allow` 头：按实际注册的路由（含参数化与正则路由）汇总允许的方法
 - 修复 `http_router` 命中处理器但未显式设置状态码时仍返回默认 404 的问题：匹配成功先置为 `200 OK`，与示例和常见用法一致
 - 修复 `http_response` 重定向状态行不一致：非 3xx 状态码配合 `redirect_url` 时固定输出 `302 Found`，不再出现 `302 OK` 之类的状态码与原因短语错配
-- 修复重复调用 `crash_dump::install_handlers()` 后 `uninstall_handlers()` 无法恢复原始信号动作：第二次安装把自身处理器当作"先前动作"保存，卸载后处理器仍驻留，后续崩溃会以默认发布状态把 `nexusforce-<UTC时间>-<pid>.core` 写到进程工作目录；现仅在首次安装时保存 `sigaction`，新增"安装两次再卸载后子进程必须按默认动作被信号终止"的回归测试
+- 修复重复调用 `crash_dump::install_handlers()` 后 `uninstall_handlers()` 无法恢复原始信号动作：第二次安装把自身处理器当作"先前动作"保存，卸载后处理器仍驻留，后续崩溃会以默认发布状态把 `nexusforce-<UTC时间>-<pid>.core` 写到进程工作目录；现仅在首次安装时保存 `sigaction`
 - 修复 RISC-V Release 下图表 y 轴只剩 `0`：GCC 13 把该路径的 `power(10.0, n)` 错误内联（`base` 未初始化），`chart_nice_step()` 得到错误步长，`k` / `M` / `G` 紧凑标签失效；现改为在 `chart_nice_step()` 内用乘法循环生成 10 的幂
 - 修复 `virtual_thread` 关闭后无法重新启动：`shutdown()` 置位的关闭标志不再复位、已结束的工作线程句柄也未清理，再次 `initialize()` 时新工作线程一进入循环就退出，此后任何挂起的协程都不会被恢复；现由 `start_workers()` 复位关闭标志、`shutdown()` 清理线程句柄
 - 修复 `simd::memory_compare` 在 AVX2 路径上长度 ≥ 128 字节时把不同内存判为相等：四路比较结果用按位或合并，任意一路相等就会掩盖其余三路的差异，改为按位与；字符串比较、原子比较与差量扫描都受影响
@@ -1082,6 +1118,13 @@
 - async HTTP/1 读超时与停机快速关闭、升级连接计数归属、Redis 会话错误语义、会话绝对超时/周期轮换与 Cookie 属性强制、运行期 setter 冻结、访问/错误日志回调与解析错误指标、metrics Bearer 鉴权
 - HTTP/2 回调锁外派发与批响应内存上限、Retry-After HTTP-date 与重定向共享重试预算、结构化客户端错误、TLS 会话缓存端点数上限
 - 反向代理取消 token/后台空闲 reaper/负载均衡健康状态接入/CONNECT 语义、WebSocket TLS 残余缓冲 drain
+- 修复 HTTP/2 h2c 升级在客户端 preface 到达后于 `stream_mutex_` 持锁期间执行业务响应并 `join` writer 线程的问题，preface handler 移出连接锁执行，避免 Windows 高负载下升级请求超时/卡死。
+- 修复 `connection_accounting` 释放依赖析构导致的 `active_connections_` 滞留，新增幂等 `release()`，在 HTTP/2 close 回调触发时立即归还连接/每 IP 计数。
+- 修复 `health_check_filter` 在超时后 future 恰好 ready 仍判成功的问题，从线程创建前计时并把调度延迟计入 timeout，超时 fail-closed。
+- 修复 Windows 上 QUIC 客户端握手阶段使用阻塞 UDP 接收导致超时丢包的问题，`quic_udp_client::connect` 改为非阻塞轮询接收。
+- 修复 `http_server::session_manager` 清理线程在析构时可能丢失条件变量唤醒、以及会话过期/失效分类在两次加锁之间被并发修改导致误分类的问题，析构在 `cleanup_mutex_` 保护下更新退出标志，`http_session` 新增原子 `cleanup_state()` 判定供清理逻辑使用。
+- 修复 HTTP/2 客户端在等待服务端 SETTINGS 阶段遇到 GOAWAY 后对端关闭时异常逸出的问题，统一按 GOAWAY 失败结果返回响应；raw H2 测试 mock 改为半关闭并排空客户端帧，避免 Windows RST 丢弃 GOAWAY。
+- 修复 HTTP/1 TLS 流式响应空闲超时在截止时间临界点被误分类为失败的问题，TLS 读取超时/截止异常按超时判定，并为时钟粒度保留 1ms 容差。
 
 ### 📚 Documentation
 

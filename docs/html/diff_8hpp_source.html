@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: diff.hpp 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('diff_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">diff.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="diff_8hpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NEFORCE_TUI_DOM_DIFF_HPP__</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NEFORCE_TUI_DOM_DIFF_HPP__</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="element_8hpp.html">NeForce/tui/dom/element.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>NEFORCE_BEGIN_NAMESPACE__</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>NEFORCE_BEGIN_TUI__</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga2beb8e02c902de9f2a2689f5902b1942">   23</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___t_u_i.html#ga2beb8e02c902de9f2a2689f5902b1942">diff_kind</a> : <a class="code hl_typedef" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a5c18ef72771564b7f43c497dc507aeab">   24</a></span>    <a class="code hl_class" href="classneforce_1_1context.html">context</a>, </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab60ed88355ac3f6898fd8a7ab1734d06">   25</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab60ed88355ac3f6898fd8a7ab1734d06">added</a>,   </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab07286ebbb5bc7aa91cc3eaa8bc19711">   26</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab07286ebbb5bc7aa91cc3eaa8bc19711">removed</a>, </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a04390ea7bfc1081a553c36dc11b3c95a">   27</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a04390ea7bfc1081a553c36dc11b3c95a">hunk</a>,    </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ae9a23cbc455158951716b440c3d165e0">   28</a></span>    <a class="code hl_enumvalue" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ae9a23cbc455158951716b440c3d165e0">meta</a>,    </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>};</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__line.html">   34</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1diff__line.html">diff_line</a> {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__line.html#ab8bf565360112df7c16865273e596907">   35</a></span>    <a class="code hl_enumeration" href="group___t_u_i.html#ga2beb8e02c902de9f2a2689f5902b1942">diff_kind</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__line.html#ab8bf565360112df7c16865273e596907">kind</a> = <a class="code hl_enumvalue" href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a5c18ef72771564b7f43c497dc507aeab">diff_kind::context</a>; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__line.html#ab849f69184eff8658e4e24d622ce97b3">   36</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__line.html#ab849f69184eff8658e4e24d622ce97b3">text</a>;                         </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__line.html#ad734a3b96c3f62b92a356349b66caf3d">   37</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__line.html#ad734a3b96c3f62b92a356349b66caf3d">old_number</a> = 0;                  </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__line.html#a0430ac06591dfa246e392e2043b61230">   38</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__line.html#a0430ac06591dfa246e392e2043b61230">new_number</a> = 0;                  </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html">   44</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1diff__file.html">diff_file</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html#a8a7213387bd36d2df8028e039cf5da50">   45</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__file.html#a8a7213387bd36d2df8028e039cf5da50">header</a>;           </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html#a5fdf1086c5a9de61fbd723810559527d">   46</a></span>    <span class="keywordtype">string</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__file.html#a5fdf1086c5a9de61fbd723810559527d">path</a>;             </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html#aebdc33d170d1357019eacd89f65cb6b4">   47</a></span>    <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;diff_line&gt;</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__file.html#aebdc33d170d1357019eacd89f65cb6b4">lines</a>; </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html#a38c7b8b1e2d66aec5f52096c02f1258f">   48</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__file.html#a38c7b8b1e2d66aec5f52096c02f1258f">added</a> = 0;           </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__file.html#af7465d693e92047d0e9bf3ec09f34365">   49</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__file.html#af7465d693e92047d0e9bf3ec09f34365">removed</a> = 0;         </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html">   55</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structneforce_1_1tui_1_1diff__view__option.html">diff_view_option</a> {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ae5f9d3dbc94750144b6ca22bde17aacc">   56</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ae5f9d3dbc94750144b6ca22bde17aacc">width</a> = 0;                  </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ab0017be81da1e72eae87da7c0ac5e69c">   57</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ab0017be81da1e72eae87da7c0ac5e69c">show_gutter</a> = <span class="keyword">true</span>;        </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a3ddde1b615300a2a51fa29224844a080">   58</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a3ddde1b615300a2a51fa29224844a080">show_markers</a> = <span class="keyword">true</span>;       </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a7b3d2710598553042364b8d8cdf90ec1">   59</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a7b3d2710598553042364b8d8cdf90ec1">group_by_file</a> = <span class="keyword">true</span>;      </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#af91e45547ec4958b14252e8f655510aa">   60</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#af91e45547ec4958b14252e8f655510aa">collapse_hunk_after</a> = 0; </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a34a27fb9ba3799f7a6bc0953a676f3b1">   61</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a34a27fb9ba3799f7a6bc0953a676f3b1">background</a> = <span class="keyword">true</span>;         </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a0bd0655da640ca240c556d40fef56495">   62</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a0bd0655da640ca240c556d40fef56495">style</a>;               </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a8ff995ac75236cd3bbc01fe7b926961e">   63</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a8ff995ac75236cd3bbc01fe7b926961e">gutter_style</a>;        </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ad90ff67a69e7664ab1bcacd475eff673">   64</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ad90ff67a69e7664ab1bcacd475eff673">added_style</a>;         </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a8b7bcf3f49bd6376e412706506e1ac59">   65</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a8b7bcf3f49bd6376e412706506e1ac59">removed_style</a>;       </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#adf9ef10e3c92b4a5d6f69703b4a9e12a">   66</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#adf9ef10e3c92b4a5d6f69703b4a9e12a">header_style</a>;        </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ab8fc8b80582c36381b56f85149a6c376">   67</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ab8fc8b80582c36381b56f85149a6c376">band_style</a>;          </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ad09a43865ad600896fae3c7f2b542ace">   68</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ad09a43865ad600896fae3c7f2b542ace">side_by_side</a> = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a9c368b7c2690acd78eb7200b8bd5bdca">   69</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a9c368b7c2690acd78eb7200b8bd5bdca">split_min_width</a> = 110;      </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ab7dfb8e37cd176e8dc208aa82076df9e">   70</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ab7dfb8e37cd176e8dc208aa82076df9e">word_level</a> = <span class="keyword">false</span>;        </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#ad8e63d4277aa3fda7531d0d7f299ce11">   71</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#ad8e63d4277aa3fda7531d0d7f299ce11">word_added_style</a>;    </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="structneforce_1_1tui_1_1diff__view__option.html#a64f956fd4b77052c54f650a9fab44c5d">   72</a></span>    <a class="code hl_struct" href="structneforce_1_1tui_1_1style.html">tui::style</a> <a class="code hl_variable" href="structneforce_1_1tui_1_1diff__view__option.html#a64f956fd4b77052c54f650a9fab44c5d">word_removed_style</a>;  </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>};</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga3419af36f162fd142f0e4ae68be7c4c5">   83</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;diff_line&gt;</a> <a class="code hl_function" href="group___t_u_i.html#ga3419af36f162fd142f0e4ae68be7c4c5">parse_unified_diff</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> patch);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga1b1eb847664f14a4c4a2da7f2981566f">   90</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;diff_file&gt;</a> <a class="code hl_function" href="group___t_u_i.html#ga1b1eb847664f14a4c4a2da7f2981566f">parse_unified_diff_files</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> patch);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga5df0a27b1b113e287c806e8fddfea2b1">   98</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="group___t_u_i.html#ga5df0a27b1b113e287c806e8fddfea2b1">diff_view</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;diff_line&gt;</a>&amp; lines, <a class="code hl_struct" href="structneforce_1_1tui_1_1diff__view__option.html">diff_view_option</a> opt = {});</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="group___t_u_i.html#ga33e31ed95900f9bfa8b1c9f5daee810b">  106</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="group___t_u_i.html#ga5df0a27b1b113e287c806e8fddfea2b1">diff_view</a>(<a class="code hl_typedef" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> patch, <a class="code hl_struct" href="structneforce_1_1tui_1_1diff__view__option.html">diff_view_option</a> opt = {});</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="group___t_u_i.html#gaa88cc78adedfd7636624307b2fe9c0f8">  114</a></span>NEFORCE_API <a class="code hl_class" href="classneforce_1_1tui_1_1element.html">element</a> <a class="code hl_function" href="group___t_u_i.html#ga5df0a27b1b113e287c806e8fddfea2b1">diff_view</a>(<span class="keyword">const</span> <a class="code hl_class" href="classneforce_1_1vector.html">vector&lt;diff_file&gt;</a>&amp; files, <a class="code hl_struct" href="structneforce_1_1tui_1_1diff__view__option.html">diff_view_option</a> opt = {});</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> <span class="comment">// TUI</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>NEFORCE_END_TUI__</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>NEFORCE_END_NAMESPACE__</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor">#endif </span><span class="comment">// NEFORCE_TUI_DOM_DIFF_HPP__</span></div>
+<div class="ttc" id="aclassneforce_1_1context_html"><div class="ttname"><a href="classneforce_1_1context.html">neforce::context</a></div><div class="ttdoc">栈上下文</div><div class="ttdef"><b>定义</b> <a href="context_8hpp_source.html#l00055">context.hpp:55</a></div></div>
+<div class="ttc" id="aclassneforce_1_1tui_1_1element_html"><div class="ttname"><a href="classneforce_1_1tui_1_1element.html">neforce::tui::element</a></div><div class="ttdoc">虚拟UI元素</div><div class="ttdef"><b>定义</b> <a href="element_8hpp_source.html#l00049">element.hpp:49</a></div></div>
+<div class="ttc" id="aclassneforce_1_1vector_html"><div class="ttname"><a href="classneforce_1_1vector.html">neforce::vector</a></div><div class="ttdoc">动态大小数组容器</div><div class="ttdef"><b>定义</b> <a href="vector_8hpp_source.html#l00170">vector.hpp:170</a></div></div>
+<div class="ttc" id="aelement_8hpp_html"><div class="ttname"><a href="element_8hpp.html">element.hpp</a></div><div class="ttdoc">虚拟UI元素</div></div>
+<div class="ttc" id="agroup___core_types_html_ga98dc79b31c54d477c6cbfc90bbdb74bd"><div class="ttname"><a href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">neforce::uint8_t</a></div><div class="ttdeci">unsigned char uint8_t</div><div class="ttdoc">8位无符号整数类型</div><div class="ttdef"><b>定义</b> <a href="typeinfo_2types_8hpp_source.html#l00129">typeinfo/types.hpp:129</a></div></div>
+<div class="ttc" id="agroup___string_view_html_ga5a6e8b9da034ce8d4818231c4e005eff"><div class="ttname"><a href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">neforce::string_view</a></div><div class="ttdeci">basic_string_view&lt; char &gt; string_view</div><div class="ttdoc">字符字符串视图</div><div class="ttdef"><b>定义</b> <a href="string__view_8hpp_source.html#l00023">string_view.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga1b1eb847664f14a4c4a2da7f2981566f"><div class="ttname"><a href="group___t_u_i.html#ga1b1eb847664f14a4c4a2da7f2981566f">neforce::tui::parse_unified_diff_files</a></div><div class="ttdeci">vector&lt; diff_file &gt; parse_unified_diff_files(string_view patch)</div><div class="ttdoc">按文件解析 unified diff 文本</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga2beb8e02c902de9f2a2689f5902b1942"><div class="ttname"><a href="group___t_u_i.html#ga2beb8e02c902de9f2a2689f5902b1942">neforce::tui::diff_kind</a></div><div class="ttdeci">diff_kind</div><div class="ttdoc">差异行类型</div><div class="ttdef"><b>定义</b> <a href="#l00023">diff.hpp:23</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga3419af36f162fd142f0e4ae68be7c4c5"><div class="ttname"><a href="group___t_u_i.html#ga3419af36f162fd142f0e4ae68be7c4c5">neforce::tui::parse_unified_diff</a></div><div class="ttdeci">vector&lt; diff_line &gt; parse_unified_diff(string_view patch)</div><div class="ttdoc">解析 unified diff 文本</div></div>
+<div class="ttc" id="agroup___t_u_i_html_ga5df0a27b1b113e287c806e8fddfea2b1"><div class="ttname"><a href="group___t_u_i.html#ga5df0a27b1b113e287c806e8fddfea2b1">neforce::tui::diff_view</a></div><div class="ttdeci">element diff_view(const vector&lt; diff_line &gt; &amp;lines, diff_view_option opt={})</div><div class="ttdoc">渲染结构化差异</div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga2beb8e02c902de9f2a2689f5902b1942a04390ea7bfc1081a553c36dc11b3c95a"><div class="ttname"><a href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a04390ea7bfc1081a553c36dc11b3c95a">neforce::tui::diff_kind::hunk</a></div><div class="ttdeci">@ hunk</div><div class="ttdoc">区块头（@ -a,b +c,d @）</div><div class="ttdef"><b>定义</b> <a href="#l00027">diff.hpp:27</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga2beb8e02c902de9f2a2689f5902b1942a5c18ef72771564b7f43c497dc507aeab"><div class="ttname"><a href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942a5c18ef72771564b7f43c497dc507aeab">neforce::tui::diff_kind::context</a></div><div class="ttdeci">@ context</div><div class="ttdoc">上下文行</div><div class="ttdef"><b>定义</b> <a href="#l00024">diff.hpp:24</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga2beb8e02c902de9f2a2689f5902b1942ab07286ebbb5bc7aa91cc3eaa8bc19711"><div class="ttname"><a href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab07286ebbb5bc7aa91cc3eaa8bc19711">neforce::tui::diff_kind::removed</a></div><div class="ttdeci">@ removed</div><div class="ttdoc">删除行</div><div class="ttdef"><b>定义</b> <a href="#l00026">diff.hpp:26</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga2beb8e02c902de9f2a2689f5902b1942ab60ed88355ac3f6898fd8a7ab1734d06"><div class="ttname"><a href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ab60ed88355ac3f6898fd8a7ab1734d06">neforce::tui::diff_kind::added</a></div><div class="ttdeci">@ added</div><div class="ttdoc">新增行</div><div class="ttdef"><b>定义</b> <a href="#l00025">diff.hpp:25</a></div></div>
+<div class="ttc" id="agroup___t_u_i_html_gga2beb8e02c902de9f2a2689f5902b1942ae9a23cbc455158951716b440c3d165e0"><div class="ttname"><a href="group___t_u_i.html#gga2beb8e02c902de9f2a2689f5902b1942ae9a23cbc455158951716b440c3d165e0">neforce::tui::diff_kind::meta</a></div><div class="ttdeci">@ meta</div><div class="ttdoc">文件头等元信息</div><div class="ttdef"><b>定义</b> <a href="#l00028">diff.hpp:28</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html">neforce::tui::diff_file</a></div><div class="ttdoc">单个文件的差异</div><div class="ttdef"><b>定义</b> <a href="#l00044">diff.hpp:44</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html_a38c7b8b1e2d66aec5f52096c02f1258f"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html#a38c7b8b1e2d66aec5f52096c02f1258f">neforce::tui::diff_file::added</a></div><div class="ttdeci">int added</div><div class="ttdoc">新增行数</div><div class="ttdef"><b>定义</b> <a href="#l00048">diff.hpp:48</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html_a5fdf1086c5a9de61fbd723810559527d"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html#a5fdf1086c5a9de61fbd723810559527d">neforce::tui::diff_file::path</a></div><div class="ttdeci">string path</div><div class="ttdoc">新文件路径</div><div class="ttdef"><b>定义</b> <a href="#l00046">diff.hpp:46</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html_a8a7213387bd36d2df8028e039cf5da50"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html#a8a7213387bd36d2df8028e039cf5da50">neforce::tui::diff_file::header</a></div><div class="ttdeci">string header</div><div class="ttdoc">文件头原文（diff --git / --- / +++）</div><div class="ttdef"><b>定义</b> <a href="#l00045">diff.hpp:45</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html_aebdc33d170d1357019eacd89f65cb6b4"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html#aebdc33d170d1357019eacd89f65cb6b4">neforce::tui::diff_file::lines</a></div><div class="ttdeci">vector&lt; diff_line &gt; lines</div><div class="ttdoc">该文件的差异行（含 hunk 头）</div><div class="ttdef"><b>定义</b> <a href="#l00047">diff.hpp:47</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__file_html_af7465d693e92047d0e9bf3ec09f34365"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__file.html#af7465d693e92047d0e9bf3ec09f34365">neforce::tui::diff_file::removed</a></div><div class="ttdeci">int removed</div><div class="ttdoc">删除行数</div><div class="ttdef"><b>定义</b> <a href="#l00049">diff.hpp:49</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__line_html"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__line.html">neforce::tui::diff_line</a></div><div class="ttdoc">结构化差异行</div><div class="ttdef"><b>定义</b> <a href="#l00034">diff.hpp:34</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__line_html_a0430ac06591dfa246e392e2043b61230"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__line.html#a0430ac06591dfa246e392e2043b61230">neforce::tui::diff_line::new_number</a></div><div class="ttdeci">int new_number</div><div class="ttdoc">新文件行号，0 表示无</div><div class="ttdef"><b>定义</b> <a href="#l00038">diff.hpp:38</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__line_html_ab849f69184eff8658e4e24d622ce97b3"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__line.html#ab849f69184eff8658e4e24d622ce97b3">neforce::tui::diff_line::text</a></div><div class="ttdeci">string text</div><div class="ttdoc">行内容（不含前导标记）</div><div class="ttdef"><b>定义</b> <a href="#l00036">diff.hpp:36</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__line_html_ab8bf565360112df7c16865273e596907"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__line.html#ab8bf565360112df7c16865273e596907">neforce::tui::diff_line::kind</a></div><div class="ttdeci">diff_kind kind</div><div class="ttdoc">行类型</div><div class="ttdef"><b>定义</b> <a href="#l00035">diff.hpp:35</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__line_html_ad734a3b96c3f62b92a356349b66caf3d"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__line.html#ad734a3b96c3f62b92a356349b66caf3d">neforce::tui::diff_line::old_number</a></div><div class="ttdeci">int old_number</div><div class="ttdoc">旧文件行号，0 表示无</div><div class="ttdef"><b>定义</b> <a href="#l00037">diff.hpp:37</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html">neforce::tui::diff_view_option</a></div><div class="ttdoc">差异视图配置</div><div class="ttdef"><b>定义</b> <a href="#l00055">diff.hpp:55</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a0bd0655da640ca240c556d40fef56495"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a0bd0655da640ca240c556d40fef56495">neforce::tui::diff_view_option::style</a></div><div class="ttdeci">tui::style style</div><div class="ttdoc">基础样式</div><div class="ttdef"><b>定义</b> <a href="#l00062">diff.hpp:62</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a34a27fb9ba3799f7a6bc0953a676f3b1"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a34a27fb9ba3799f7a6bc0953a676f3b1">neforce::tui::diff_view_option::background</a></div><div class="ttdeci">bool background</div><div class="ttdoc">是否绘制整块背景带</div><div class="ttdef"><b>定义</b> <a href="#l00061">diff.hpp:61</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a3ddde1b615300a2a51fa29224844a080"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a3ddde1b615300a2a51fa29224844a080">neforce::tui::diff_view_option::show_markers</a></div><div class="ttdeci">bool show_markers</div><div class="ttdoc">是否显示 +/- 标记列</div><div class="ttdef"><b>定义</b> <a href="#l00058">diff.hpp:58</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a64f956fd4b77052c54f650a9fab44c5d"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a64f956fd4b77052c54f650a9fab44c5d">neforce::tui::diff_view_option::word_removed_style</a></div><div class="ttdeci">tui::style word_removed_style</div><div class="ttdoc">词级删除高亮样式，未设置时使用删除样式加粗</div><div class="ttdef"><b>定义</b> <a href="#l00072">diff.hpp:72</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a7b3d2710598553042364b8d8cdf90ec1"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a7b3d2710598553042364b8d8cdf90ec1">neforce::tui::diff_view_option::group_by_file</a></div><div class="ttdeci">bool group_by_file</div><div class="ttdoc">是否按文件分组并显示文件头</div><div class="ttdef"><b>定义</b> <a href="#l00059">diff.hpp:59</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a8b7bcf3f49bd6376e412706506e1ac59"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a8b7bcf3f49bd6376e412706506e1ac59">neforce::tui::diff_view_option::removed_style</a></div><div class="ttdeci">tui::style removed_style</div><div class="ttdoc">删除行样式</div><div class="ttdef"><b>定义</b> <a href="#l00065">diff.hpp:65</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a8ff995ac75236cd3bbc01fe7b926961e"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a8ff995ac75236cd3bbc01fe7b926961e">neforce::tui::diff_view_option::gutter_style</a></div><div class="ttdeci">tui::style gutter_style</div><div class="ttdoc">行号栏样式</div><div class="ttdef"><b>定义</b> <a href="#l00063">diff.hpp:63</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_a9c368b7c2690acd78eb7200b8bd5bdca"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#a9c368b7c2690acd78eb7200b8bd5bdca">neforce::tui::diff_view_option::split_min_width</a></div><div class="ttdeci">int split_min_width</div><div class="ttdoc">并排显示所需的最小宽度，窄于此值回退到统一视图</div><div class="ttdef"><b>定义</b> <a href="#l00069">diff.hpp:69</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ab0017be81da1e72eae87da7c0ac5e69c"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ab0017be81da1e72eae87da7c0ac5e69c">neforce::tui::diff_view_option::show_gutter</a></div><div class="ttdeci">bool show_gutter</div><div class="ttdoc">是否显示行号栏</div><div class="ttdef"><b>定义</b> <a href="#l00057">diff.hpp:57</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ab7dfb8e37cd176e8dc208aa82076df9e"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ab7dfb8e37cd176e8dc208aa82076df9e">neforce::tui::diff_view_option::word_level</a></div><div class="ttdeci">bool word_level</div><div class="ttdoc">是否启用词级差异高亮</div><div class="ttdef"><b>定义</b> <a href="#l00070">diff.hpp:70</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ab8fc8b80582c36381b56f85149a6c376"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ab8fc8b80582c36381b56f85149a6c376">neforce::tui::diff_view_option::band_style</a></div><div class="ttdeci">tui::style band_style</div><div class="ttdoc">背景带样式</div><div class="ttdef"><b>定义</b> <a href="#l00067">diff.hpp:67</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ad09a43865ad600896fae3c7f2b542ace"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ad09a43865ad600896fae3c7f2b542ace">neforce::tui::diff_view_option::side_by_side</a></div><div class="ttdeci">bool side_by_side</div><div class="ttdoc">是否并排显示旧行与新行</div><div class="ttdef"><b>定义</b> <a href="#l00068">diff.hpp:68</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ad8e63d4277aa3fda7531d0d7f299ce11"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ad8e63d4277aa3fda7531d0d7f299ce11">neforce::tui::diff_view_option::word_added_style</a></div><div class="ttdeci">tui::style word_added_style</div><div class="ttdoc">词级新增高亮样式，未设置时使用新增样式加粗</div><div class="ttdef"><b>定义</b> <a href="#l00071">diff.hpp:71</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ad90ff67a69e7664ab1bcacd475eff673"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ad90ff67a69e7664ab1bcacd475eff673">neforce::tui::diff_view_option::added_style</a></div><div class="ttdeci">tui::style added_style</div><div class="ttdoc">新增行样式</div><div class="ttdef"><b>定义</b> <a href="#l00064">diff.hpp:64</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_adf9ef10e3c92b4a5d6f69703b4a9e12a"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#adf9ef10e3c92b4a5d6f69703b4a9e12a">neforce::tui::diff_view_option::header_style</a></div><div class="ttdeci">tui::style header_style</div><div class="ttdoc">文件头样式</div><div class="ttdef"><b>定义</b> <a href="#l00066">diff.hpp:66</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_ae5f9d3dbc94750144b6ca22bde17aacc"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#ae5f9d3dbc94750144b6ca22bde17aacc">neforce::tui::diff_view_option::width</a></div><div class="ttdeci">int width</div><div class="ttdoc">宽度约束（0 表示由布局决定）</div><div class="ttdef"><b>定义</b> <a href="#l00056">diff.hpp:56</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1diff__view__option_html_af91e45547ec4958b14252e8f655510aa"><div class="ttname"><a href="structneforce_1_1tui_1_1diff__view__option.html#af91e45547ec4958b14252e8f655510aa">neforce::tui::diff_view_option::collapse_hunk_after</a></div><div class="ttdeci">size_t collapse_hunk_after</div><div class="ttdoc">单个 hunk 超过该行数时折叠中间部分，0 表示不折叠</div><div class="ttdef"><b>定义</b> <a href="#l00060">diff.hpp:60</a></div></div>
+<div class="ttc" id="astructneforce_1_1tui_1_1style_html"><div class="ttname"><a href="structneforce_1_1tui_1_1style.html">neforce::tui::style</a></div><div class="ttdoc">样式</div><div class="ttdef"><b>定义</b> <a href="style_8hpp_source.html#l00026">style.hpp:26</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>tui</b></li><li class="navelem"><b>dom</b></li><li class="navelem"><a href="diff_8hpp.html">diff.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

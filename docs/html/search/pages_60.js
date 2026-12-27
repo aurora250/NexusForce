@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['校验和算法_0',['校验和算法',['../group___i_c_m_p.html#checksum_algorithm',1,'']]]
+  ['有意不纳入的特性及原因_0',['有意不纳入的特性及原因',['../group___s_q_l.html#exclusions',1,'']]]
 ];

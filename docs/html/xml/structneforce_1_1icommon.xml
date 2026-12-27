@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1icommon" kind="struct" language="C++" prot="public">
     <compoundname>neforce::icommon</compoundname>
     <basecompoundref refid="structneforce_1_1icomparable" prot="public" virt="non-virtual">neforce::icomparable&lt; T &gt;</basecompoundref>
@@ -18,9 +18,9 @@
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator_type, size_type &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; neforce::standard_allocator, size_t &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator_type, pointer &gt;</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator_type, float &gt;</derivedcompoundref>
-    <derivedcompoundref refid="structneforce_1_1compressed__pair_3_01_if_empty_00_01_t_00_01false_01_4" prot="public" virt="non-virtual">neforce::compressed_pair&lt; IfEmpty, T, false &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; map_allocator, map_pointer &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1compressed__pair_3_01_if_empty_00_01_t_00_01false_01_4" prot="public" virt="non-virtual">neforce::compressed_pair&lt; IfEmpty, T, false &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator_type, float &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; allocator_type, size_t &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; Func, bool &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; Func, int &gt;</derivedcompoundref>
@@ -40,6 +40,10 @@
     <derivedcompoundref refid="structneforce_1_1ipackage" prot="public" virt="non-virtual">neforce::ipackage&lt; T, CharT &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; Key, T &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; const Key, T &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; size_t, iter_value_t&lt; BaseIter &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; size_t, iter_reference_t&lt; BaseIter &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; iter_value_t&lt; Iter1 &gt;, iter_value_t&lt; Iter2 &gt; &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structneforce_1_1pair" prot="public" virt="non-virtual">neforce::pair&lt; iter_reference_t&lt; Iter1 &gt;, iter_reference_t&lt; Iter2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classneforce_1_1basic__string" prot="public" virt="non-virtual">neforce::basic_string&lt; CharT, Traits, Alloc &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1compressed__pair" prot="public" virt="non-virtual">neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;</derivedcompoundref>
     <derivedcompoundref refid="structneforce_1_1ipackage" prot="public" virt="non-virtual">neforce::ipackage&lt; T, PackageT &gt;</derivedcompoundref>
@@ -65,7 +69,7 @@
 这是一个便利类，同时继承自icomparable和ihashable， 为派生类提供完整的比较和哈希支持。派生类需实现三个核心方法： equal_to(const T&amp;), less_than(const T&amp;) 和 to_hash()。 </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="54">
+      <node id="58">
         <label>neforce::basic_string&lt; CharT, Traits, Alloc &gt;</label>
         <link refid="classneforce_1_1basic__string"/>
         <childnode refid="1" relation="public-inheritance">
@@ -137,10 +141,10 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="58">
+      <node id="62">
         <label>neforce::character</label>
         <link refid="structneforce_1_1character"/>
-        <childnode refid="57" relation="public-inheritance">
+        <childnode refid="61" relation="public-inheritance">
         </childnode>
       </node>
       <node id="22">
@@ -161,7 +165,7 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="18">
+      <node id="20">
         <label>neforce::compressed_pair&lt; allocator_type, float &gt;</label>
         <link refid="structneforce_1_1compressed__pair"/>
         <childnode refid="1" relation="public-inheritance">
@@ -185,13 +189,13 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="55">
+      <node id="59">
         <label>neforce::compressed_pair&lt; IfEmpty, T, Compressed &gt;</label>
         <link refid="structneforce_1_1compressed__pair"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="20">
+      <node id="18">
         <label>neforce::compressed_pair&lt; map_allocator, map_pointer &gt;</label>
         <link refid="structneforce_1_1compressed__pair"/>
         <childnode refid="1" relation="public-inheritance">
@@ -227,34 +231,34 @@
         <childnode refid="50" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="57">
+      <node id="61">
         <label>neforce::icharacter&lt; character, char &gt;</label>
         <link refid="structneforce_1_1icharacter"/>
-        <childnode refid="56" relation="public-inheritance">
+        <childnode refid="60" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="63">
+      <node id="67">
         <label>neforce::icharacter&lt; u16character, char16_t &gt;</label>
         <link refid="structneforce_1_1icharacter"/>
-        <childnode refid="56" relation="public-inheritance">
+        <childnode refid="60" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="69">
+        <label>neforce::icharacter&lt; u32character, char32_t &gt;</label>
+        <link refid="structneforce_1_1icharacter"/>
+        <childnode refid="60" relation="public-inheritance">
         </childnode>
       </node>
       <node id="65">
-        <label>neforce::icharacter&lt; u32character, char32_t &gt;</label>
-        <link refid="structneforce_1_1icharacter"/>
-        <childnode refid="56" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="61">
         <label>neforce::icharacter&lt; u8character, char8_t &gt;</label>
         <link refid="structneforce_1_1icharacter"/>
-        <childnode refid="56" relation="public-inheritance">
+        <childnode refid="60" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="59">
+      <node id="63">
         <label>neforce::icharacter&lt; wcharacter, wchar_t &gt;</label>
         <link refid="structneforce_1_1icharacter"/>
-        <childnode refid="56" relation="public-inheritance">
+        <childnode refid="60" relation="public-inheritance">
         </childnode>
       </node>
       <node id="1">
@@ -303,7 +307,7 @@
         <childnode refid="24" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="56">
+      <node id="60">
         <label>neforce::ipackage&lt; T, PackageT &gt;</label>
         <link refid="structneforce_1_1ipackage"/>
         <childnode refid="1" relation="public-inheritance">
@@ -405,22 +409,46 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="64">
+      <node id="57">
+        <label>neforce::pair&lt; iter_reference_t&lt; Iter1 &gt;, iter_reference_t&lt; Iter2 &gt; &gt;</label>
+        <link refid="structneforce_1_1pair"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>neforce::pair&lt; iter_value_t&lt; Iter1 &gt;, iter_value_t&lt; Iter2 &gt; &gt;</label>
+        <link refid="structneforce_1_1pair"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="55">
+        <label>neforce::pair&lt; size_t, iter_reference_t&lt; BaseIter &gt; &gt;</label>
+        <link refid="structneforce_1_1pair"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>neforce::pair&lt; size_t, iter_value_t&lt; BaseIter &gt; &gt;</label>
+        <link refid="structneforce_1_1pair"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="68">
         <label>neforce::u16character</label>
         <link refid="structneforce_1_1u16character"/>
-        <childnode refid="63" relation="public-inheritance">
+        <childnode refid="67" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="70">
+        <label>neforce::u32character</label>
+        <link refid="structneforce_1_1u32character"/>
+        <childnode refid="69" relation="public-inheritance">
         </childnode>
       </node>
       <node id="66">
-        <label>neforce::u32character</label>
-        <link refid="structneforce_1_1u32character"/>
-        <childnode refid="65" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="62">
         <label>neforce::u8character</label>
         <link refid="structneforce_1_1u8character"/>
-        <childnode refid="61" relation="public-inheritance">
+        <childnode refid="65" relation="public-inheritance">
         </childnode>
       </node>
       <node id="41">
@@ -453,10 +481,10 @@
         <childnode refid="32" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="60">
+      <node id="64">
         <label>neforce::wcharacter</label>
         <link refid="structneforce_1_1wcharacter"/>
-        <childnode refid="59" relation="public-inheritance">
+        <childnode refid="63" relation="public-inheritance">
         </childnode>
       </node>
     </inheritancegraph>

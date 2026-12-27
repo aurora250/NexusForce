@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tui_1_1theme__catalog" kind="class" language="C++" prot="public">
+    <compoundname>neforce::tui::theme_catalog</compoundname>
+    <includes refid="theme_8hpp" local="no">theme.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1theme__catalog_1ad7aa81c1ebd81803c5eca9977da7acac" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref>, <ref refid="structneforce_1_1tui_1_1theme" kindref="compound">theme</ref> &gt; &gt;</type>
+        <definition>vector&lt;pair&lt;string, theme&gt; &gt; neforce::tui::theme_catalog::user_themes_</definition>
+        <argsstring></argsstring>
+        <name>user_themes_</name>
+        <qualifiedname>neforce::tui::theme_catalog::user_themes_</qualifiedname>
+        <briefdescription>
+<para>用户主题 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="146" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classneforce_1_1tui_1_1theme__catalog_1a79086e11572fb5fd1fb28e3439a1c969" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool neforce::tui::theme_catalog::terminal_light_</definition>
+        <argsstring></argsstring>
+        <name>terminal_light_</name>
+        <qualifiedname>neforce::tui::theme_catalog::terminal_light_</qualifiedname>
+        <briefdescription>
+<para>终端背景明暗 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="147" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" bodystart="147" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a9112117ed335ea8c7f470f04019fcabf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>theme_catalog &amp;</type>
+        <definition>static theme_catalog &amp; neforce::tui::theme_catalog::instance</definition>
+        <argsstring>()</argsstring>
+        <name>instance</name>
+        <qualifiedname>neforce::tui::theme_catalog::instance</qualifiedname>
+        <briefdescription>
+<para>获取全局实例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>目录实例 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="77" column="26"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a90950052ec52f94596370810ca29f415" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref> &gt;</type>
+        <definition>vector&lt; string &gt; neforce::tui::theme_catalog::names</definition>
+        <argsstring>() const</argsstring>
+        <name>names</name>
+        <qualifiedname>neforce::tui::theme_catalog::names</qualifiedname>
+        <briefdescription>
+<para>列出可用主题名 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>名称列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="83" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a715aeab54c70162927c8102cf0fb3f4a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1tui_1_1theme" kindref="compound">theme</ref> &gt;</type>
+        <definition>optional&lt; theme &gt; neforce::tui::theme_catalog::find</definition>
+        <argsstring>(string_view name) const</argsstring>
+        <name>find</name>
+        <qualifiedname>neforce::tui::theme_catalog::find</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>按名查找主题 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主题名（大小写不敏感） </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>主题，未找到返回 none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="90" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1acb45d743b7bc6e17e141e9f9fe5a053b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1tui_1_1theme" kindref="compound">theme</ref></type>
+        <definition>theme neforce::tui::theme_catalog::resolve</definition>
+        <argsstring>(string_view name) const</argsstring>
+        <name>resolve</name>
+        <qualifiedname>neforce::tui::theme_catalog::resolve</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>解析主题 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主题名 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>主题 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="97" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1ad695d87f04a22538b85649c67d795d70" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::theme_catalog::load_user_themes</definition>
+        <argsstring>(string_view directory)</argsstring>
+        <name>load_user_themes</name>
+        <qualifiedname>neforce::tui::theme_catalog::load_user_themes</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>directory</declname>
+        </param>
+        <briefdescription>
+<para>加载目录下的用户主题 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>directory</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目录路径 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>至少成功加载一个返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="104" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a761b4b5ebd32d4423444098852e41d49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::theme_catalog::register_theme</definition>
+        <argsstring>(string_view json)</argsstring>
+        <name>register_theme</name>
+        <qualifiedname>neforce::tui::theme_catalog::register_theme</qualifiedname>
+        <param>
+          <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+          <declname>json</declname>
+        </param>
+        <briefdescription>
+<para>从 JSON 文档注册用户主题 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>json</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主题文档 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回 true</para>
+</simplesect>
+文档格式： <programlisting filename=".json"><codeline><highlight class="normal">{<sp/>&quot;name&quot;:<sp/>&quot;sakura&quot;,<sp/>&quot;base&quot;:<sp/>&quot;dark&quot;,<sp/>&quot;colors&quot;:<sp/>{<sp/>&quot;accent&quot;:<sp/>&quot;#FF9EC7&quot;<sp/>}<sp/>}</highlight></codeline>
+</programlisting></para>
+<para><computeroutput>base</computeroutput> 必须是内置调色板名；未知颜色键与非法颜色值被忽略。 </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="118" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a59947a854ee45892d317eb46cafab2dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::theme_catalog::clear_user_themes</definition>
+        <argsstring>()</argsstring>
+        <name>clear_user_themes</name>
+        <qualifiedname>neforce::tui::theme_catalog::clear_user_themes</qualifiedname>
+        <briefdescription>
+<para>清除全部用户主题 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a3836c32bd380c9d41404cd083a0d4aed" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::tui::theme_catalog::set_terminal_light</definition>
+        <argsstring>(bool light) noexcept</argsstring>
+        <name>set_terminal_light</name>
+        <qualifiedname>neforce::tui::theme_catalog::set_terminal_light</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>light</declname>
+        </param>
+        <briefdescription>
+<para>设置终端背景是否偏亮 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>light</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>浅色背景传 true </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="129" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1aa669e4fc7aa76a5b268b18d0376737be" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tui::theme_catalog::terminal_light</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>terminal_light</name>
+        <qualifiedname>neforce::tui::theme_catalog::terminal_light</qualifiedname>
+        <briefdescription>
+<para>终端背景是否偏亮 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>偏亮返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="135" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" bodystart="135" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a779679832ada361a361e6ea1e814747b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::tui::theme_catalog::user_theme_count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>user_theme_count</name>
+        <qualifiedname>neforce::tui::theme_catalog::user_theme_count</qualifiedname>
+        <briefdescription>
+<para>当前用户主题数量 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>数量 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="141" column="13" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" bodystart="141" bodyend="141"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tui_1_1theme__catalog_1a5bd46e0cceede8106d61688c5ca0328c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tui::theme_catalog::theme_catalog</definition>
+        <argsstring>()=default</argsstring>
+        <name>theme_catalog</name>
+        <qualifiedname>neforce::tui::theme_catalog::theme_catalog</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="144" column="5"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>主题目录 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>汇总内置调色板与用户主题，并解析 <computeroutput>auto</computeroutput> 伪主题， 依据终端背景明暗在 <computeroutput>light</computeroutput> 与 <computeroutput>dark</computeroutput> 之间选择。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" line="71" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/tui/dom/theme.hpp" bodystart="71" bodyend="148"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a59947a854ee45892d317eb46cafab2dd" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>clear_user_themes</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a715aeab54c70162927c8102cf0fb3f4a" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>find</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a9112117ed335ea8c7f470f04019fcabf" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>instance</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1ad695d87f04a22538b85649c67d795d70" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>load_user_themes</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a90950052ec52f94596370810ca29f415" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>names</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a761b4b5ebd32d4423444098852e41d49" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>register_theme</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1acb45d743b7bc6e17e141e9f9fe5a053b" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>resolve</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a3836c32bd380c9d41404cd083a0d4aed" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>set_terminal_light</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1aa669e4fc7aa76a5b268b18d0376737be" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>terminal_light</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a79086e11572fb5fd1fb28e3439a1c969" prot="private" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>terminal_light_</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a5bd46e0cceede8106d61688c5ca0328c" prot="private" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>theme_catalog</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1a779679832ada361a361e6ea1e814747b" prot="public" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>user_theme_count</name></member>
+      <member refid="classneforce_1_1tui_1_1theme__catalog_1ad7aa81c1ebd81803c5eca9977da7acac" prot="private" virt="non-virtual"><scope>neforce::tui::theme_catalog</scope><name>user_themes_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,1802 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1system__signal" kind="class" language="C++" prot="public">
+    <compoundname>neforce::system_signal</compoundname>
+    <includes refid="signal_8hpp" local="no">signal.hpp</includes>
+    <innerclass refid="structneforce_1_1system__signal_1_1notification" prot="public">neforce::system_signal::notification</innerclass>
+    <innerclass refid="structneforce_1_1system__signal_1_1notification__result" prot="private">neforce::system_signal::notification_result</innerclass>
+    <innerclass refid="structneforce_1_1system__signal_1_1pending__notification" prot="private">neforce::system_signal::pending_notification</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref></type>
+        <name>signal</name>
+        <qualifiedname>neforce::system_signal::signal</qualifiedname>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a1459e53d3fbaa95cebaf90860dd7a259" prot="public">
+          <name>terminate</name>
+          <briefdescription>
+<para>请求终止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a534735884d341071762ede7af01c53e8" prot="public">
+          <name>kill</name>
+          <briefdescription>
+<para>强制终止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a2414c252176310b2c04547257948c7b7" prot="public">
+          <name>interrupt</name>
+          <briefdescription>
+<para>中断 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315adbd73c2b545209688ed794c0d5413d5a" prot="public">
+          <name>quit</name>
+          <briefdescription>
+<para>退出 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315ad5f372ca312caa5da433b9da56e03762" prot="public">
+          <name>hangup</name>
+          <briefdescription>
+<para>挂断 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315aef399b2d446bb37b7c32ad2cc1b6045b" prot="public">
+          <name>stop</name>
+          <briefdescription>
+<para>暂停 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a69f2afc2390cec954f7c208b07212d39" prot="public">
+          <name>resume</name>
+          <briefdescription>
+<para>继续 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a24c9e15e52afc47c225b757e7bee1f9d" prot="public">
+          <name>user1</name>
+          <briefdescription>
+<para>用户信号 1 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a7e58d63b60197ceb55a1c487989a3720" prot="public">
+          <name>user2</name>
+          <briefdescription>
+<para>用户信号 2 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a5bb94a1c12413a2e5d14deabab29f2aa" prot="public">
+          <name>abort</name>
+          <briefdescription>
+<para>中止 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a47c94d7614bdb0c6076ce9f07be98910" prot="public">
+          <name>illegal_instr</name>
+          <briefdescription>
+<para>非法指令 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a387f7c620a256fdffcec74c1e7181a2a" prot="public">
+          <name>floating_point</name>
+          <briefdescription>
+<para>浮点异常 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a27cba5ec59c1c744222963a66cbfeb29" prot="public">
+          <name>segment_fault</name>
+          <briefdescription>
+<para>段错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a76721a72561b5b05b9f3fe74f2fb2f06" prot="public">
+          <name>bus_error</name>
+          <briefdescription>
+<para>总线错误 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315afa7746d2042db80cda761b9df14d169d" prot="public">
+          <name>pipe_broken</name>
+          <briefdescription>
+<para>管道破裂 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a6486b4e98228b83d4b13d54febe5f170" prot="public">
+          <name>alarm</name>
+          <briefdescription>
+<para>定时器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315aca97f68cf88e0d3b9c652c05c7619575" prot="public">
+          <name>trap</name>
+          <briefdescription>
+<para>调试陷阱 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a1b7d5726533ab525a8760351e9b5e415" prot="public">
+          <name>child</name>
+          <briefdescription>
+<para>子进程状态变化 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a618403cb769145797a29df601ec30d46" prot="public">
+          <name>terminal_stop</name>
+          <briefdescription>
+<para>终端暂停 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315ad2a98820b9de91a392bfdb4d81315e19" prot="public">
+          <name>terminal_input</name>
+          <briefdescription>
+<para>后台读终端 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a0356b5d58b4d86a21eb202d5fb9ebbfa" prot="public">
+          <name>terminal_output</name>
+          <briefdescription>
+<para>后台写终端 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a8ff271ce9de4cf5ecd3c917d2515342f" prot="public">
+          <name>urgent</name>
+          <briefdescription>
+<para>紧急数据 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a7e09a7136f8f588090dc79364542ed75" prot="public">
+          <name>cpu_limit</name>
+          <briefdescription>
+<para>CPU 时间限制 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a1006f329c11b766c040e9a753ef2097e" prot="public">
+          <name>file_limit</name>
+          <briefdescription>
+<para>文件大小限制 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315ac3c6681439c909c1d4d4fbd896113b65" prot="public">
+          <name>virtual_alarm</name>
+          <briefdescription>
+<para>虚拟定时器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a3cdda3e94e1b3dfd218a9d60b8139968" prot="public">
+          <name>profiling</name>
+          <briefdescription>
+<para>性能分析定时器 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a09724b2f118816165fcaf587752ce81b" prot="public">
+          <name>window_change</name>
+          <briefdescription>
+<para>窗口大小变化 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315af98ed07a4d5f50f7de1410d905f1477f" prot="public">
+          <name>io</name>
+          <briefdescription>
+<para>异步 I/O </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315a62cd275989e78ee56a81f0265a87562e" prot="public">
+          <name>power</name>
+          <briefdescription>
+<para>电源故障 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315aeaa195501a11cc43f7d7bd2a86ef2b14" prot="public">
+          <name>bad_syscall</name>
+          <briefdescription>
+<para>错误系统调用 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>可发送系统信号 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="60" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="60" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="enum" id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" prot="public" static="no" strong="yes">
+        <type><ref refid="group___core_types_1gaa0af497ed9ed410d4c911b409653515a" kindref="member">int32_t</ref></type>
+        <name>event</name>
+        <qualifiedname>neforce::system_signal::event</qualifiedname>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa00338e7c352badf3f2b3f82100a4d4a1" prot="public">
+          <name>ctrl_break</name>
+          <initializer>= 1000</initializer>
+          <briefdescription>
+<para>Ctrl+Break </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa716f6b30598ba30945d84485e61c1027" prot="public">
+          <name>close</name>
+          <initializer>= 1001</initializer>
+          <briefdescription>
+<para>关闭控制台窗口 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa92c0ff1cdacfd222da400745284379eb" prot="public">
+          <name>logoff</name>
+          <initializer>= 1002</initializer>
+          <briefdescription>
+<para>用户注销 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa5924f03a95ee6f7277e5bdd1e81b8fdc" prot="public">
+          <name>shutdown</name>
+          <initializer>= 1003</initializer>
+          <briefdescription>
+<para>系统关机 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa90272dda245ae1fb3cf197e91a8689dc" prot="public">
+          <name>timeout</name>
+          <initializer>= 2000</initializer>
+          <briefdescription>
+<para>超时事件 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aa2f84d022d3cb11bc39d41dc987a2fb1b" prot="public">
+          <name>custom_1</name>
+          <initializer>= 2001</initializer>
+          <briefdescription>
+<para>自定义事件 1 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aac17fe3b25088a9163bdeea5a522f735f" prot="public">
+          <name>custom_2</name>
+          <initializer>= 2002</initializer>
+          <briefdescription>
+<para>自定义事件 2 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372aaf24b31e68a93b6f9412dff041e086e3b" prot="public">
+          <name>force_exit</name>
+          <initializer>= 9999</initializer>
+          <briefdescription>
+<para>强制退出事件 </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>事件枚举 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="97" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="97" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" prot="public" static="no">
+        <type>function&lt; bool(<ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref>, void *)&gt;</type>
+        <definition>using neforce::system_signal::notification_handler = function&lt;bool(notification, void*)&gt;</definition>
+        <argsstring></argsstring>
+        <name>notification_handler</name>
+        <qualifiedname>neforce::system_signal::notification_handler</qualifiedname>
+        <briefdescription>
+<para>通知处理函数类型 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>notification</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>收到的通知 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>context</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文指针 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true 继续运行；false 请求退出 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="207" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="207" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1system__signal_1a6e3e69cceee73dd9a3f0a97efb8886ca" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1unique__ptr" kindref="compound">unique_ptr</ref>&lt; impl &gt;</type>
+        <definition>unique_ptr&lt;impl&gt; neforce::system_signal::impl_</definition>
+        <argsstring></argsstring>
+        <name>impl_</name>
+        <qualifiedname>neforce::system_signal::impl_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="236" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="236" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classneforce_1_1system__signal_1a6900f57dd011c35fa5004af1ca793a1a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class signal_guard</definition>
+        <argsstring></argsstring>
+        <name>signal_guard</name>
+        <qualifiedname>neforce::system_signal::signal_guard</qualifiedname>
+        <param>
+          <type>signal_guard</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="238" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="238" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a089c032b0177810f09c78c4b7a6e62cc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::system_signal::system_signal</definition>
+        <argsstring>()</argsstring>
+        <name>system_signal</name>
+        <qualifiedname>neforce::system_signal::system_signal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="240" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a8d06418e4d64dbff5b2cd82fa9b0bb21" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::add_guard_ref</definition>
+        <argsstring>()</argsstring>
+        <name>add_guard_ref</name>
+        <qualifiedname>neforce::system_signal::add_guard_ref</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="242" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1af7987557c211c2e372db1848dfa55dc4" prot="private" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::remove_guard_ref</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>remove_guard_ref</name>
+        <qualifiedname>neforce::system_signal::remove_guard_ref</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="243" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a20d73687730600ab6efb940cdc7d4ca0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::initialize</definition>
+        <argsstring>()</argsstring>
+        <name>initialize</name>
+        <qualifiedname>neforce::system_signal::initialize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="245" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aa3dbd6037f1486829bd7ea4fa248b4be" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::cleanup</definition>
+        <argsstring>()</argsstring>
+        <name>cleanup</name>
+        <qualifiedname>neforce::system_signal::cleanup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="246" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a1c2f0be97eea8b0c8acbd832d4f522d6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::signal_thread_func</definition>
+        <argsstring>()</argsstring>
+        <name>signal_thread_func</name>
+        <qualifiedname>neforce::system_signal::signal_thread_func</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="248" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aedd0b7733cba1287852eaf659073030c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::timeout_monitor_thread</definition>
+        <argsstring>()</argsstring>
+        <name>timeout_monitor_thread</name>
+        <qualifiedname>neforce::system_signal::timeout_monitor_thread</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="249" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1acfb18f49e68050c750785ad13e5e82c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::install_signal_handler</definition>
+        <argsstring>(int native_signal)</argsstring>
+        <name>install_signal_handler</name>
+        <qualifiedname>neforce::system_signal::install_signal_handler</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>native_signal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="251" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ae5ce928800f0647ab1e8455120290dd1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::restore_signal_handler</definition>
+        <argsstring>(int native_signal)</argsstring>
+        <name>restore_signal_handler</name>
+        <qualifiedname>neforce::system_signal::restore_signal_handler</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>native_signal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="252" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a1a29a2459abd972c41762b3bba7a7402" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::restore_all_signal_handlers</definition>
+        <argsstring>()</argsstring>
+        <name>restore_all_signal_handlers</name>
+        <qualifiedname>neforce::system_signal::restore_all_signal_handlers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="253" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a10b9683b8abb07d416a5b4394c5aeafd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::process_notification</definition>
+        <argsstring>(const notification &amp;value, void *context)</argsstring>
+        <name>process_notification</name>
+        <qualifiedname>neforce::system_signal::process_notification</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="255" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a3184e99fbda5fdabb30a5ce7b253c945" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::trigger_force_exit</definition>
+        <argsstring>()</argsstring>
+        <name>trigger_force_exit</name>
+        <qualifiedname>neforce::system_signal::trigger_force_exit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="256" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a029e0c6f6512a2e06a4ef57665b49419" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>notification_result</type>
+        <definition>notification_result neforce::system_signal::wait_for_notification_internal</definition>
+        <argsstring>(milliseconds timeout=milliseconds{-1})</argsstring>
+        <name>wait_for_notification_internal</name>
+        <qualifiedname>neforce::system_signal::wait_for_notification_internal</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>{-1}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="257" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a540acc4ba08ff106af7fcbf2217e3661" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::enqueue_notification_nolock</definition>
+        <argsstring>(const notification &amp;value, void *context)</argsstring>
+        <name>enqueue_notification_nolock</name>
+        <qualifiedname>neforce::system_signal::enqueue_notification_nolock</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="258" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ac99a7d124ffb31364ac070e697086e86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::system_signal::system_signal</definition>
+        <argsstring>(const system_signal &amp;)=delete</argsstring>
+        <name>system_signal</name>
+        <qualifiedname>neforce::system_signal::system_signal</qualifiedname>
+        <param>
+          <type>const system_signal &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="261" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ad28313dd8e6e129cc450328459c1f05c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>system_signal &amp;</type>
+        <definition>system_signal &amp; neforce::system_signal::operator=</definition>
+        <argsstring>(const system_signal &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::system_signal::operator=</qualifiedname>
+        <param>
+          <type>const system_signal &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="262" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aa3af1edc823549e665dea3b7ceebd761" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::system_signal::system_signal</definition>
+        <argsstring>(const system_signal &amp;&amp;)=delete</argsstring>
+        <name>system_signal</name>
+        <qualifiedname>neforce::system_signal::system_signal</qualifiedname>
+        <param>
+          <type>const system_signal &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="263" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aa10060f5a14fbb1a639440092f37006e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>system_signal &amp;</type>
+        <definition>system_signal &amp; neforce::system_signal::operator=</definition>
+        <argsstring>(const system_signal &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>neforce::system_signal::operator=</qualifiedname>
+        <param>
+          <type>const system_signal &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="264" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a15f8c5c3e95f4909ccb52b04e49b29de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>neforce::system_signal::~system_signal</definition>
+        <argsstring>()</argsstring>
+        <name>~system_signal</name>
+        <qualifiedname>neforce::system_signal::~system_signal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="266" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::subscribe</definition>
+        <argsstring>(signal sig, notification_handler handler)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>neforce::system_signal::subscribe</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" kindref="member">notification_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>订阅系统信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>系统信号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>handler 为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="337" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147">subscribe</references>
+        <referencedby refid="classneforce_1_1system__signal_1a921c080ea15a7666fd06739b0023233e">subscribe</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1a5625e0e50340652a59f8faee7da84a15">subscribe</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1aceb14e4219274d69faa1ba3b82acf8a4">subscribe</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147">subscribe</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a5625e0e50340652a59f8faee7da84a15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::subscribe</definition>
+        <argsstring>(const vector&lt; signal &gt; &amp;signals, const notification_handler &amp;handler)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>neforce::system_signal::subscribe</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref> &gt; &amp;</type>
+          <declname>signals</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" kindref="member">notification_handler</ref> &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>批量订阅系统信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>signals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>系统信号列表 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="344" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147">subscribe</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aceb14e4219274d69faa1ba3b82acf8a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::subscribe</definition>
+        <argsstring>(event event, notification_handler handler)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>neforce::system_signal::subscribe</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" kindref="member">event</ref></type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" kindref="member">notification_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>订阅本地事件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structneforce_1_1system__exception" kindref="compound">system_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>handler 为空时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="352" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147">subscribe</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a921c080ea15a7666fd06739b0023233e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::subscribe</definition>
+        <argsstring>(const vector&lt; event &gt; &amp;events, const notification_handler &amp;handler)</argsstring>
+        <name>subscribe</name>
+        <qualifiedname>neforce::system_signal::subscribe</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" kindref="member">event</ref> &gt; &amp;</type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" kindref="member">notification_handler</ref> &amp;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>批量订阅本地事件 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>events</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地事件列表 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>处理函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="359" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147">subscribe</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a2874cae3c3c34249661433171f29fe6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::unsubscribe</definition>
+        <argsstring>(signal sig)</argsstring>
+        <name>unsubscribe</name>
+        <qualifiedname>neforce::system_signal::unsubscribe</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <briefdescription>
+<para>取消系统信号订阅 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>系统信号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="365" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a2874cae3c3c34249661433171f29fe6f">unsubscribe</references>
+        <referencedby refid="classneforce_1_1system__signal_1abcc0f83d46cac7f93a2f5c8f5c7754a7">unsubscribe</referencedby>
+        <referencedby refid="classneforce_1_1system__signal_1a2874cae3c3c34249661433171f29fe6f">unsubscribe</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1abcc0f83d46cac7f93a2f5c8f5c7754a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::unsubscribe</definition>
+        <argsstring>(event event)</argsstring>
+        <name>unsubscribe</name>
+        <qualifiedname>neforce::system_signal::unsubscribe</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" kindref="member">event</ref></type>
+          <declname>event</declname>
+        </param>
+        <briefdescription>
+<para>取消本地事件订阅 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="371" column="10"/>
+        <references refid="classneforce_1_1system__signal_1a2874cae3c3c34249661433171f29fe6f">unsubscribe</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a105e46ee343515195fda7a75d8b1ffec" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &gt;</type>
+        <definition>optional&lt; notification &gt; neforce::system_signal::wait_for_notification</definition>
+        <argsstring>(milliseconds timeout=milliseconds{-1})</argsstring>
+        <name>wait_for_notification</name>
+        <qualifiedname>neforce::system_signal::wait_for_notification</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>{-1}</defval>
+        </param>
+        <briefdescription>
+<para>等待接收侧通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时时间，-1 表示无限等待 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>收到的通知；超时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="378" column="15"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+        <references refid="classneforce_1_1system__signal_1a105e46ee343515195fda7a75d8b1ffec">wait_for_notification</references>
+        <referencedby refid="classneforce_1_1system__signal_1a105e46ee343515195fda7a75d8b1ffec">wait_for_notification</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ab0ea38fc36226578e1551ec84814ce7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::enqueue_signal</definition>
+        <argsstring>(signal sig, void *context=nullptr)</argsstring>
+        <name>enqueue_signal</name>
+        <qualifiedname>neforce::system_signal::enqueue_signal</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>将系统信号通知投递到当前进程队列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>系统信号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>context</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>不向操作系统发送真实信号 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="386" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ab68ef8500668f501569794a1efca5023" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::enqueue_event</definition>
+        <argsstring>(event event, void *context=nullptr)</argsstring>
+        <name>enqueue_event</name>
+        <qualifiedname>neforce::system_signal::enqueue_event</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" kindref="member">event</ref></type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>将本地事件投递到当前进程队列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>context</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>上下文数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="393" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a10da89c084e0d15abb677b69b435471e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::set_force_exit_timeout</definition>
+        <argsstring>(milliseconds timeout)</argsstring>
+        <name>set_force_exit_timeout</name>
+        <qualifiedname>neforce::system_signal::set_force_exit_timeout</qualifiedname>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>timeout</declname>
+        </param>
+        <briefdescription>
+<para>设置强制退出超时时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timeout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>超时时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="399" column="10"/>
+        <references refid="group___coroutine_1ga47e7537834b2416e95fd9d3777c30022" compoundref="compose_8hpp" startline="355" endline="380">neforce::timeout</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1af01c38ae78b09895b2acd17b16d27158" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::start_monitoring</definition>
+        <argsstring>()</argsstring>
+        <name>start_monitoring</name>
+        <qualifiedname>neforce::system_signal::start_monitoring</qualifiedname>
+        <briefdescription>
+<para>启动信号监控 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="404" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a680b43ce3b2a3f38937c2590534c2bb5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::stop_monitoring</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>stop_monitoring</name>
+        <qualifiedname>neforce::system_signal::stop_monitoring</qualifiedname>
+        <briefdescription>
+<para>停止信号监控 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="409" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aff4b1d8345c9d1e975edfb4534387cb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::system_signal::reset_force</definition>
+        <argsstring>()</argsstring>
+        <name>reset_force</name>
+        <qualifiedname>neforce::system_signal::reset_force</qualifiedname>
+        <briefdescription>
+<para>强制重置信号管理器状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>生产环境中不应使用此方法。 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="415" column="10"/>
+        <references refid="classneforce_1_1system__signal_1aff4b1d8345c9d1e975edfb4534387cb1">reset_force</references>
+        <referencedby refid="classneforce_1_1system__signal_1aff4b1d8345c9d1e975edfb4534387cb1">reset_force</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a1d32ffefd9c8df28179dac991a6f3c17" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::system_signal::is_running</definition>
+        <argsstring>() const</argsstring>
+        <name>is_running</name>
+        <qualifiedname>neforce::system_signal::is_running</qualifiedname>
+        <briefdescription>
+<para>检查是否正在运行 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>正在运行返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="421" column="11"/>
+        <references refid="classneforce_1_1system__signal_1a1d32ffefd9c8df28179dac991a6f3c17">is_running</references>
+        <referencedby refid="classneforce_1_1system__signal_1a1d32ffefd9c8df28179dac991a6f3c17">is_running</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a2f428acf25abe3b01d698eab3dbe7c77" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>system_signal &amp;</type>
+        <definition>static system_signal &amp; neforce::system_signal::instance</definition>
+        <argsstring>()</argsstring>
+        <name>instance</name>
+        <qualifiedname>neforce::system_signal::instance</qualifiedname>
+        <briefdescription>
+<para>获取单例实例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>信号管理器实例引用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="272" column="26"/>
+        <referencedby refid="classneforce_1_1signal__guard_1ab1a26e8529f2a80a8441e1338591ca72" compoundref="signal_8hpp" startline="488" endline="488">neforce::signal_guard::signal_guard</referencedby>
+        <referencedby refid="classneforce_1_1signal__guard_1afc47530b18879c0a0f9c84d9ef807e08" compoundref="signal_8hpp" startline="495" endline="495">neforce::signal_guard::~signal_guard</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a4762aab0d32916f0ecfda982ba777dab" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::can_send</definition>
+        <argsstring>(signal sig) noexcept</argsstring>
+        <name>can_send</name>
+        <qualifiedname>neforce::system_signal::can_send</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <briefdescription>
+<para>查询当前平台是否支持向进程发送指定信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送侧系统信号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>支持返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="279" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a21a8055596ed7295fbedb1b9c1abf6b1" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void neforce::system_signal::set_chain_existing_handlers</definition>
+        <argsstring>(bool enabled) noexcept</argsstring>
+        <name>set_chain_existing_handlers</name>
+        <qualifiedname>neforce::system_signal::set_chain_existing_handlers</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enabled</declname>
+        </param>
+        <briefdescription>
+<para>设置是否链式调用订阅前已有的信号处理器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>enabled</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否启用 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>默认启用；仅对订阅前安装的自定义 POSIX handler 生效 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="286" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1abea35f75ab9cafe21b1b1aac3aae1d82" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::chain_existing_handlers</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>chain_existing_handlers</name>
+        <qualifiedname>neforce::system_signal::chain_existing_handlers</qualifiedname>
+        <briefdescription>
+<para>查询是否启用信号处理器链式调用 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是否启用 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="292" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a3e5af7f147eed75b512ea80a184d1d45" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::send_to_process</definition>
+        <argsstring>(int process_id, signal sig) noexcept</argsstring>
+        <name>send_to_process</name>
+        <qualifiedname>neforce::system_signal::send_to_process</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>process_id</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <briefdescription>
+<para>向目标进程发送发送侧系统信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>process_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标进程 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送侧系统信号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="300" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a3e5af7f147eed75b512ea80a184d1d45">send_to_process</references>
+        <referencedby refid="classneforce_1_1system__signal_1a3e5af7f147eed75b512ea80a184d1d45">send_to_process</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a0dca7dc39ea4dce5d76e24e0bccbb9e4" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>static string_view neforce::system_signal::signal_name</definition>
+        <argsstring>(signal sig) noexcept</argsstring>
+        <name>signal_name</name>
+        <qualifiedname>neforce::system_signal::signal_name</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <briefdescription>
+<para>获取发送侧信号名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送侧系统信号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不含 SIG 前缀的名称，如 &quot;TERM&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="307" column="25"/>
+        <references refid="classneforce_1_1system__signal_1a0dca7dc39ea4dce5d76e24e0bccbb9e4">signal_name</references>
+        <referencedby refid="classneforce_1_1system__signal_1a0dca7dc39ea4dce5d76e24e0bccbb9e4">signal_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a0ab3900712b6e635c2a065675a81357c" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int neforce::system_signal::signal_number</definition>
+        <argsstring>(signal sig) noexcept</argsstring>
+        <name>signal_number</name>
+        <qualifiedname>neforce::system_signal::signal_number</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref></type>
+          <declname>sig</declname>
+        </param>
+        <briefdescription>
+<para>获取发送侧信号的原生编号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sig</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>发送侧系统信号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>POSIX 原生信号编号 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="314" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a0ab3900712b6e635c2a065675a81357c">signal_number</references>
+        <referencedby refid="classneforce_1_1system__signal_1a0ab3900712b6e635c2a065675a81357c">signal_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a5c05960eba64e558d3263758e1edd1ed" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref> &gt;</type>
+        <definition>static optional&lt; signal &gt; neforce::system_signal::signal_from_number</definition>
+        <argsstring>(int native_signal) noexcept</argsstring>
+        <name>signal_from_number</name>
+        <qualifiedname>neforce::system_signal::signal_from_number</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>native_signal</declname>
+        </param>
+        <briefdescription>
+<para>从原生编号创建发送侧信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>native_signal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原生信号编号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>可发送信号；未知编号返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="321" column="22"/>
+        <references refid="classneforce_1_1system__signal_1a5c05960eba64e558d3263758e1edd1ed">signal_from_number</references>
+        <referencedby refid="classneforce_1_1system__signal_1a5c05960eba64e558d3263758e1edd1ed">signal_from_number</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a07153b11cacee609d2b26e81382ce09f" prot="public" static="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::send_native</definition>
+        <argsstring>(native_id_type process_id, int native_signal) noexcept</argsstring>
+        <name>send_native</name>
+        <qualifiedname>neforce::system_signal::send_native</qualifiedname>
+        <param>
+          <type><ref refid="group___core_types_1gaa59f3aa741ef58a06c6ea839bcaf0308" kindref="member">native_id_type</ref></type>
+          <declname>process_id</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>native_signal</declname>
+        </param>
+        <briefdescription>
+<para>向目标进程发送平台原生信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>process_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>目标进程 ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>native_signal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原生信号编号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>发送成功返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="329" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a07153b11cacee609d2b26e81382ce09f">send_native</references>
+        <referencedby refid="classneforce_1_1system__signal_1a07153b11cacee609d2b26e81382ce09f">send_native</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a8d102a7b6649ad742b2fa99b70915825" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::block_signals</definition>
+        <argsstring>(const vector&lt; signal &gt; &amp;signals)</argsstring>
+        <name>block_signals</name>
+        <qualifiedname>neforce::system_signal::block_signals</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref> &gt; &amp;</type>
+          <declname>signals</declname>
+        </param>
+        <briefdescription>
+<para>阻塞发送侧信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>signals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要阻塞的发送侧信号集合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否成功 </para>
+</simplesect>
+<simplesect kind="note"><para>仅 Linux 支持 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="429" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a8d102a7b6649ad742b2fa99b70915825">block_signals</references>
+        <referencedby refid="classneforce_1_1system__signal_1a8d102a7b6649ad742b2fa99b70915825">block_signals</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a7b805bd8b570f0053f7eca404bc8317c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::unblock_signals</definition>
+        <argsstring>(const vector&lt; signal &gt; &amp;signals)</argsstring>
+        <name>unblock_signals</name>
+        <qualifiedname>neforce::system_signal::unblock_signals</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" kindref="member">signal</ref> &gt; &amp;</type>
+          <declname>signals</declname>
+        </param>
+        <briefdescription>
+<para>解除阻塞发送侧信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>signals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要解除阻塞的发送侧信号集合 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否成功 </para>
+</simplesect>
+<simplesect kind="note"><para>仅 Linux 支持 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="437" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a7b805bd8b570f0053f7eca404bc8317c">unblock_signals</references>
+        <referencedby refid="classneforce_1_1system__signal_1a7b805bd8b570f0053f7eca404bc8317c">unblock_signals</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1abb25b7df70b9fa84824828a7dec32269" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool neforce::system_signal::is_native_notification</definition>
+        <argsstring>(const notification &amp;value) noexcept</argsstring>
+        <name>is_native_notification</name>
+        <qualifiedname>neforce::system_signal::is_native_notification</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>判断通知是否对应平台原生信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>通知 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>是否为平台原生信号 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="444" column="18"/>
+        <references refid="classneforce_1_1system__signal_1abb25b7df70b9fa84824828a7dec32269">is_native_notification</references>
+        <referencedby refid="classneforce_1_1system__signal_1abb25b7df70b9fa84824828a7dec32269">is_native_notification</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1aef2328eed03b665bb4934b9e307f4b04" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &gt;</type>
+        <definition>static optional&lt; notification &gt; neforce::system_signal::notification_from_native</definition>
+        <argsstring>(int native_signal) noexcept</argsstring>
+        <name>notification_from_native</name>
+        <qualifiedname>neforce::system_signal::notification_from_native</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>native_signal</declname>
+        </param>
+        <briefdescription>
+<para>从平台原生信号创建通知 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>native_signal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>原生信号编号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>系统信号或控制台事件通知；未知编号返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="451" column="22"/>
+        <references refid="classneforce_1_1system__signal_1aef2328eed03b665bb4934b9e307f4b04">notification_from_native</references>
+        <referencedby refid="classneforce_1_1system__signal_1aef2328eed03b665bb4934b9e307f4b04">notification_from_native</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a7c179f99d764830dbfc5335100f1952e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int neforce::system_signal::notification_to_native</definition>
+        <argsstring>(const notification &amp;value) noexcept</argsstring>
+        <name>notification_to_native</name>
+        <qualifiedname>neforce::system_signal::notification_to_native</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>将通知转换为平台原生信号 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>通知 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>平台原生编号；本地事件返回 -1 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="458" column="17"/>
+        <references refid="classneforce_1_1system__signal_1a7c179f99d764830dbfc5335100f1952e">notification_to_native</references>
+        <referencedby refid="classneforce_1_1system__signal_1a7c179f99d764830dbfc5335100f1952e">notification_to_native</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1a2561466b87bf06ded5881df429b223eb" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>static string_view neforce::system_signal::event_name</definition>
+        <argsstring>(event event) noexcept</argsstring>
+        <name>event_name</name>
+        <qualifiedname>neforce::system_signal::event_name</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" kindref="member">event</ref></type>
+          <declname>event</declname>
+        </param>
+        <briefdescription>
+<para>获取本地事件名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地事件 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>事件名称，如 &quot;TIMEOUT&quot; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="465" column="25"/>
+        <references refid="classneforce_1_1system__signal_1a2561466b87bf06ded5881df429b223eb">event_name</references>
+        <referencedby refid="classneforce_1_1system__signal_1a2561466b87bf06ded5881df429b223eb">event_name</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1system__signal_1ae2c6962b21aae6bd5a5347e74dbd92da" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___string_view_1ga5a6e8b9da034ce8d4818231c4e005eff" kindref="member">string_view</ref></type>
+        <definition>static string_view neforce::system_signal::notification_name</definition>
+        <argsstring>(const notification &amp;value) noexcept</argsstring>
+        <name>notification_name</name>
+        <qualifiedname>neforce::system_signal::notification_name</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>获取通知名称 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>通知 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>系统信号名称或本地事件名称 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="472" column="25"/>
+        <references refid="classneforce_1_1system__signal_1ae2c6962b21aae6bd5a5347e74dbd92da">notification_name</references>
+        <referencedby refid="classneforce_1_1system__signal_1ae2c6962b21aae6bd5a5347e74dbd92da">notification_name</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>系统信号 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>统一管理操作系统的信号处理，提供安全的分发机制。</para>
+<para>特性：<itemizedlist>
+<listitem><para>异步信号安全</para>
+</listitem><listitem><para>线程安全</para>
+</listitem><listitem><para>信号队列与超时清理</para>
+</listitem><listitem><para>自定义事件与强制退出</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>Windows 仅支持向进程发送 terminate/kill </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="54" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="54" bodyend="473"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1system__signal_1a8d06418e4d64dbff5b2cd82fa9b0bb21" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>add_guard_ref</name></member>
+      <member refid="classneforce_1_1system__signal_1a8d102a7b6649ad742b2fa99b70915825" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>block_signals</name></member>
+      <member refid="classneforce_1_1system__signal_1a4762aab0d32916f0ecfda982ba777dab" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>can_send</name></member>
+      <member refid="classneforce_1_1system__signal_1abea35f75ab9cafe21b1b1aac3aae1d82" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>chain_existing_handlers</name></member>
+      <member refid="classneforce_1_1system__signal_1aa3dbd6037f1486829bd7ea4fa248b4be" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>cleanup</name></member>
+      <member refid="classneforce_1_1system__signal_1ab68ef8500668f501569794a1efca5023" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>enqueue_event</name></member>
+      <member refid="classneforce_1_1system__signal_1a540acc4ba08ff106af7fcbf2217e3661" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>enqueue_notification_nolock</name></member>
+      <member refid="classneforce_1_1system__signal_1ab0ea38fc36226578e1551ec84814ce7f" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>enqueue_signal</name></member>
+      <member refid="classneforce_1_1system__signal_1a72e9b42aab7a382f6b869f78b85c372a" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>event</name></member>
+      <member refid="classneforce_1_1system__signal_1a2561466b87bf06ded5881df429b223eb" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>event_name</name></member>
+      <member refid="classneforce_1_1system__signal_1a6e3e69cceee73dd9a3f0a97efb8886ca" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>impl_</name></member>
+      <member refid="classneforce_1_1system__signal_1a20d73687730600ab6efb940cdc7d4ca0" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>initialize</name></member>
+      <member refid="classneforce_1_1system__signal_1acfb18f49e68050c750785ad13e5e82c4" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>install_signal_handler</name></member>
+      <member refid="classneforce_1_1system__signal_1a2f428acf25abe3b01d698eab3dbe7c77" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>instance</name></member>
+      <member refid="classneforce_1_1system__signal_1abb25b7df70b9fa84824828a7dec32269" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>is_native_notification</name></member>
+      <member refid="classneforce_1_1system__signal_1a1d32ffefd9c8df28179dac991a6f3c17" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>is_running</name></member>
+      <member refid="classneforce_1_1system__signal_1aef2328eed03b665bb4934b9e307f4b04" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>notification_from_native</name></member>
+      <member refid="classneforce_1_1system__signal_1a3e2fb90e3e0f6433abec10e6c99e1087" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>notification_handler</name></member>
+      <member refid="classneforce_1_1system__signal_1ae2c6962b21aae6bd5a5347e74dbd92da" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>notification_name</name></member>
+      <member refid="classneforce_1_1system__signal_1a7c179f99d764830dbfc5335100f1952e" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>notification_to_native</name></member>
+      <member refid="classneforce_1_1system__signal_1ad28313dd8e6e129cc450328459c1f05c" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1system__signal_1aa10060f5a14fbb1a639440092f37006e" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>operator=</name></member>
+      <member refid="classneforce_1_1system__signal_1a10b9683b8abb07d416a5b4394c5aeafd" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>process_notification</name></member>
+      <member refid="classneforce_1_1system__signal_1af7987557c211c2e372db1848dfa55dc4" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>remove_guard_ref</name></member>
+      <member refid="classneforce_1_1system__signal_1aff4b1d8345c9d1e975edfb4534387cb1" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>reset_force</name></member>
+      <member refid="classneforce_1_1system__signal_1a1a29a2459abd972c41762b3bba7a7402" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>restore_all_signal_handlers</name></member>
+      <member refid="classneforce_1_1system__signal_1ae5ce928800f0647ab1e8455120290dd1" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>restore_signal_handler</name></member>
+      <member refid="classneforce_1_1system__signal_1a07153b11cacee609d2b26e81382ce09f" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>send_native</name></member>
+      <member refid="classneforce_1_1system__signal_1a3e5af7f147eed75b512ea80a184d1d45" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>send_to_process</name></member>
+      <member refid="classneforce_1_1system__signal_1a21a8055596ed7295fbedb1b9c1abf6b1" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>set_chain_existing_handlers</name></member>
+      <member refid="classneforce_1_1system__signal_1a10da89c084e0d15abb677b69b435471e" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>set_force_exit_timeout</name></member>
+      <member refid="classneforce_1_1system__signal_1a5611cdb171ec16c739aa3db65e3c7315" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>signal</name></member>
+      <member refid="classneforce_1_1system__signal_1a5c05960eba64e558d3263758e1edd1ed" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>signal_from_number</name></member>
+      <member refid="classneforce_1_1system__signal_1a0dca7dc39ea4dce5d76e24e0bccbb9e4" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>signal_name</name></member>
+      <member refid="classneforce_1_1system__signal_1a0ab3900712b6e635c2a065675a81357c" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>signal_number</name></member>
+      <member refid="classneforce_1_1system__signal_1a1c2f0be97eea8b0c8acbd832d4f522d6" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>signal_thread_func</name></member>
+      <member refid="classneforce_1_1system__signal_1af01c38ae78b09895b2acd17b16d27158" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>start_monitoring</name></member>
+      <member refid="classneforce_1_1system__signal_1a680b43ce3b2a3f38937c2590534c2bb5" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>stop_monitoring</name></member>
+      <member refid="classneforce_1_1system__signal_1a63b14351d494baf1513087a85308d147" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>subscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1a5625e0e50340652a59f8faee7da84a15" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>subscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1aceb14e4219274d69faa1ba3b82acf8a4" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>subscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1a921c080ea15a7666fd06739b0023233e" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>subscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1a089c032b0177810f09c78c4b7a6e62cc" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>system_signal</name></member>
+      <member refid="classneforce_1_1system__signal_1ac99a7d124ffb31364ac070e697086e86" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>system_signal</name></member>
+      <member refid="classneforce_1_1system__signal_1aa3af1edc823549e665dea3b7ceebd761" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>system_signal</name></member>
+      <member refid="classneforce_1_1system__signal_1aedd0b7733cba1287852eaf659073030c" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>timeout_monitor_thread</name></member>
+      <member refid="classneforce_1_1system__signal_1a3184e99fbda5fdabb30a5ce7b253c945" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>trigger_force_exit</name></member>
+      <member refid="classneforce_1_1system__signal_1a7b805bd8b570f0053f7eca404bc8317c" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>unblock_signals</name></member>
+      <member refid="classneforce_1_1system__signal_1a2874cae3c3c34249661433171f29fe6f" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>unsubscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1abcc0f83d46cac7f93a2f5c8f5c7754a7" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>unsubscribe</name></member>
+      <member refid="classneforce_1_1system__signal_1a105e46ee343515195fda7a75d8b1ffec" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>wait_for_notification</name></member>
+      <member refid="classneforce_1_1system__signal_1a029e0c6f6512a2e06a4ef57665b49419" prot="private" virt="non-virtual"><scope>neforce::system_signal</scope><name>wait_for_notification_internal</name></member>
+      <member refid="classneforce_1_1system__signal_1a15f8c5c3e95f4909ccb52b04e49b29de" prot="public" virt="non-virtual"><scope>neforce::system_signal</scope><name>~system_signal</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

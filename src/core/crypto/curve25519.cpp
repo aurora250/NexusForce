@@ -29,25 +29,18 @@ namespace {
                                       0xa2, 0xde, 0xf9, 0xde, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10};
 
-    const bigint& field_modulus() {
-        static const bigint value = bigint(1).shl(255).sub(bigint(19));
-        return value;
-    }
+    const bigint FIELD_MODULUS = bigint(1).shl(255).sub(bigint(19));
+    const bigint GROUP_ORDER = bigint::from_bytes({ORDER_L_BYTES, 32}, false);
+    const bigint FIELD_D = bigint::from_bytes({FIELD_D_BYTES, 32});
+    const bigint FIELD_SQRT_M1 = bigint::from_bytes({FIELD_SQRTM1_BYTES, 32});
 
-    const bigint& group_order() {
-        static const bigint value = bigint::from_bytes({ORDER_L_BYTES, 32}, false);
-        return value;
-    }
+    const bigint& field_modulus() { return FIELD_MODULUS; }
 
-    const bigint& field_d() {
-        static const bigint value = bigint::from_bytes({FIELD_D_BYTES, 32});
-        return value;
-    }
+    const bigint& group_order() { return GROUP_ORDER; }
 
-    const bigint& field_sqrt_m1() {
-        static const bigint value = bigint::from_bytes({FIELD_SQRTM1_BYTES, 32});
-        return value;
-    }
+    const bigint& field_d() { return FIELD_D; }
+
+    const bigint& field_sqrt_m1() { return FIELD_SQRT_M1; }
 
     void set25519(gf& out, const gf& value) {
         for (int i = 0; i < 16; ++i) {
@@ -261,7 +254,7 @@ namespace {
             x = modulus.mod_sub(x, modulus);
         }
 
-        byte_vector x_bytes = x.to_bytes(32, false);
+        byte_vector x_bytes = x.to_fixed_bytes(32, false);
         unpack25519(p[0], x_bytes.data());
         unpack25519(p[1], y_bytes);
         set25519(p[2], GF_ONE);
@@ -272,7 +265,7 @@ namespace {
     void scalar_reduce(byte_t out[32], const byte_t in[64]) {
         const bigint scalar = bigint::from_bytes({in, 64}, false);
         const bigint reduced = scalar.mod(group_order());
-        const byte_vector bytes = reduced.to_bytes(32, false);
+        const byte_vector bytes = reduced.to_fixed_bytes(32, false);
         for (size_t i = 0; i < 32; ++i) {
             out[i] = bytes[i];
         }
@@ -370,9 +363,15 @@ x25519_public_key x25519::exchange(const x25519_private_key& private_key, const 
     x25519_public_key output{};
     pack25519(output.data(), result);
     constexpr byte_t zero[32] = {0};
+
+    // RFC 7748 section 6.1 requires rejecting all-zero shared secrets.
+    // Every low-order peer point yields zero for every clamped private scalar,
+    // so for honest keys this rejection is determined by the public peer point rather than by private-key material.
+    // The rejection is retained because removing it would make low-order peer keys produce an all-zero shared secret.
     if (constant_time_equal(output.data(), zero, 32)) {
         NEFORCE_THROW_EXCEPTION(value_exception("X25519 produced an all-zero shared secret"));
     }
+
     return output;
 }
 
@@ -467,7 +466,7 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
     const bigint a = bigint::from_bytes({scalar, 32}, false);
     const bigint r = bigint::from_bytes({nonce, 32}, false);
     const bigint s = r.add(k.mod_mul(a, order)).mod(order);
-    const byte_vector s_bytes = s.to_bytes(32, false);
+    const byte_vector s_bytes = s.to_fixed_bytes(32, false);
 
     array<byte_t, 64> signature{};
     for (size_t i = 0; i < 32; ++i) {

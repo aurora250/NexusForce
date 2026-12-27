@@ -2713,3 +2713,204 @@ TEST(Http2SettingsStandards, RemoteSettingsFrameAndWindowBounds) {
                       {{http2_settings_id::max_frame_size, static_cast<uint32_t>(http2_max_max_frame_size.bytes())}}),
               http2_error::no_error);
 }
+
+TEST(HpackStandards, IntegerContinuationAndTruncatedBlocks) {
+    hpack_encoder encoder(4_KB);
+    const string long_value(20000, 'x');
+    const auto encoded = encoder.encode({{"x-long", long_value}});
+    ASSERT_GT(encoded.size(), 128u);
+
+    hpack_decoder decoder(4_KB);
+    hpack_error error = hpack_error::none;
+    vector<hpack_header_field> fields;
+    ASSERT_TRUE(decoder.decode(encoded.data(), encoded.size(), fields, error));
+    EXPECT_EQ(error, hpack_error::none);
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].value, long_value);
+
+    for (const byte_vector& block: {byte_vector{0x40}, byte_vector{0x3F}, byte_vector{0x00}}) {
+        hpack_decoder truncated(4_KB);
+        error = hpack_error::none;
+        fields.clear();
+        EXPECT_FALSE(truncated.decode(block.data(), block.size(), fields, error));
+        EXPECT_EQ(error, hpack_error::truncated);
+    }
+}
+
+
+TEST(HpackStandards, EncoderNameIndexAndDynamicEvictionBoundaries) {
+    hpack_encoder encoder(64_B);
+    hpack_decoder decoder(64_B);
+    const auto first = encoder.encode({{"x-name", "one"}});
+    hpack_error error = hpack_error::none;
+    vector<hpack_header_field> fields;
+    ASSERT_TRUE(decoder.decode(first.data(), first.size(), fields, error));
+    ASSERT_EQ(fields.size(), 1u);
+
+    const auto second = encoder.encode({{"x-name", "two"}});
+    fields.clear();
+    ASSERT_TRUE(decoder.decode(second.data(), second.size(), fields, error));
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].value, "two");
+
+    const string oversized(1024, 'z');
+    const auto third = encoder.encode({{"x-large", oversized}});
+    fields.clear();
+    ASSERT_TRUE(decoder.decode(third.data(), third.size(), fields, error));
+    ASSERT_EQ(fields.size(), 1u);
+    EXPECT_EQ(fields[0].value, oversized);
+    EXPECT_EQ(encoder.table_size(), 0u);
+    EXPECT_EQ(decoder.table_size(), 0u);
+
+    encoder.set_max_table_size(byte_size{});
+    encoder.set_max_table_size(byte_size{});
+    const auto update = encoder.encode({{"x-name", "three"}});
+    ASSERT_FALSE(update.empty());
+    EXPECT_EQ(update[0], 0x20);
+}
+
+TEST(Http2PriorityTree, EmptyExclusiveAndRemoveBoundaries) {
+    http2_priority_tree tree;
+    EXPECT_FALSE(tree.update(0, http2_priority{0, 15, false}));
+    EXPECT_FALSE(tree.update(1, http2_priority{1, 15, false}));
+    EXPECT_FALSE(tree.remove(0));
+    EXPECT_FALSE(tree.remove(99));
+    EXPECT_TRUE(tree.update(5, http2_priority{0, 10, true}));
+    EXPECT_EQ(tree.parent(5), 0u);
+    EXPECT_EQ(tree.effective_weight(5), 11u);
+    EXPECT_EQ(tree.size(), 1u);
+    EXPECT_EQ(tree.priority_order(), vector<uint32_t>({5}));
+
+    EXPECT_TRUE(tree.update(7, http2_priority{5, 20, true}));
+    EXPECT_TRUE(tree.update(9, http2_priority{5, 30, false}));
+    EXPECT_TRUE(tree.remove(5));
+    EXPECT_EQ(tree.parent(7), 0u);
+    EXPECT_EQ(tree.parent(9), 0u);
+    tree.clear();
+    EXPECT_EQ(tree.size(), 0u);
+    EXPECT_TRUE(tree.priority_order().empty());
+}
+
+TEST_F(Http2FrameEncodeTest, EncodesAllFlagCombinationsAndFrameKinds) {
+    http2_data_frame data;
+    data.stream_id = 1;
+    data.data = {byte_t{1}, byte_t{2}};
+    data.pad_length = 3;
+    data.end_stream = true;
+    const auto data_bytes = http2_framer::encode_data_frame(data);
+    ASSERT_EQ(data_bytes.size(), 9u + 1u + 2u + 3u);
+    EXPECT_EQ(data_bytes[3], static_cast<byte_t>(http2_frame_type::data));
+    EXPECT_EQ(data_bytes[4], static_cast<byte_t>(http2_flag::padded | http2_flag::end_stream));
+
+    http2_headers_frame headers;
+    headers.stream_id = 1;
+    headers.header_block = {byte_t{0x82}};
+    headers.pad_length = 2;
+    headers.end_stream = true;
+    headers.end_headers = true;
+    headers.has_priority = true;
+    headers.priority = http2_priority{0, 15, true};
+    const auto header_bytes = http2_framer::encode_headers_frame(headers);
+    ASSERT_EQ(header_bytes.size(), 9u + 1u + 5u + 1u + 2u);
+    EXPECT_EQ(header_bytes[3], static_cast<byte_t>(http2_frame_type::headers));
+    EXPECT_EQ(header_bytes[4], static_cast<byte_t>(http2_flag::end_stream | http2_flag::end_headers |
+                                                   http2_flag::priority | http2_flag::padded));
+
+    http2_push_promise_frame push;
+    push.stream_id = 1;
+    push.promised_stream_id = 2;
+    push.header_block = {byte_t{0x82}};
+    push.pad_length = 1;
+    push.end_headers = true;
+    EXPECT_FALSE(http2_framer::encode_push_promise_frame(push).empty());
+
+    http2_continuation_frame continuation;
+    continuation.stream_id = 1;
+    continuation.header_block = {byte_t{0x82}};
+    continuation.end_headers = true;
+    EXPECT_FALSE(http2_framer::encode_continuation_frame(continuation).empty());
+
+    http2_rst_stream_frame rst;
+    rst.stream_id = 1;
+    rst.error_code = http2_error::cancel;
+    EXPECT_FALSE(http2_framer::encode_rst_stream_frame(rst).empty());
+
+    http2_window_update_frame window;
+    window.stream_id = 1;
+    window.window_size_increment = 1_B;
+    EXPECT_FALSE(http2_framer::encode_window_update_frame(window).empty());
+
+    http2_ping_frame ping;
+    ping.opaque_data = 0x0102030405060708ULL;
+    ping.ack = true;
+    EXPECT_FALSE(http2_framer::encode_ping_frame(ping).empty());
+}
+
+TEST(Http2SettingsStandards, ApplyRemoteSettingsRejectsBothFrameSizeExtremes) {
+    http2_settings settings;
+    http2_settings_frame frame;
+    frame.entries = {{http2_settings_id::max_frame_size, 1}, {http2_settings_id::max_frame_size, 0x7FFFFFFFU}};
+    settings.apply_remote_settings(frame);
+    EXPECT_EQ(settings.max_frame_size(), http2_max_frame_size);
+}
+
+TEST(Http2StreamStandards, RemoteWindowConsumeBoundaryAndThresholds) {
+    http2_stream stream(1);
+    const auto initial = stream.remote_window();
+    stream.consume_remote_window(initial);
+    EXPECT_EQ(stream.remote_window().bytes(), 0u);
+    stream.consume_remote_window(1_B);
+    EXPECT_EQ(stream.remote_window().bytes(), 0u);
+
+    http2_stream local(3);
+    const auto local_initial = local.local_window();
+    local.consume_local_window(local_initial);
+    EXPECT_EQ(local.local_window().bytes(), 0u);
+    local.consume_local_window(1_B);
+    EXPECT_EQ(local.local_window().bytes(), 0u);
+
+    http2_stream closed(5);
+    closed.close();
+    EXPECT_TRUE(closed.is_closed());
+    EXPECT_FALSE(closed.can_send_headers());
+}
+
+TEST(HpackStandards, NeverIndexedAndWithoutIndexingLiterals) {
+    for (const byte_vector& block: {byte_vector{0x10, 0x01, 'x', 0x01, 'y'}, byte_vector{0x00, 0x01, 'x', 0x01, 'y'}}) {
+        hpack_decoder decoder(4_KB);
+        hpack_error error = hpack_error::none;
+        vector<hpack_header_field> fields;
+        ASSERT_TRUE(decoder.decode(block.data(), block.size(), fields, error));
+        ASSERT_EQ(fields.size(), 1u);
+        EXPECT_EQ(fields[0].name, "x");
+        EXPECT_EQ(fields[0].value, "y");
+        EXPECT_EQ(decoder.table_size(), 0u);
+    }
+}
+
+TEST(Http2PriorityTree, EqualWeightTieOrdersByStreamId) {
+    http2_priority_tree tree;
+    tree.update(1, http2_priority{0, 15, false});
+    tree.update(2, http2_priority{0, 15, false});
+    tree.update(3, http2_priority{1, 15, false});
+    EXPECT_EQ(tree.priority_order(), vector<uint32_t>({1, 3, 2}));
+}
+
+TEST(HpackStandards, IndexedNameLiteralWithTruncatedValueRejected) {
+    hpack_decoder decoder(4_KB);
+    hpack_error error = hpack_error::none;
+    vector<hpack_header_field> fields;
+    const byte_vector block{0x41};
+    EXPECT_FALSE(decoder.decode(block.data(), block.size(), fields, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+}
+
+TEST(HpackErrorPaths, WithoutIndexingTruncatedNameIndexRejected) {
+    hpack_decoder decoder(4_KB);
+    hpack_error error = hpack_error::none;
+    vector<hpack_header_field> fields;
+    const byte_vector block{0x0F};
+    EXPECT_FALSE(decoder.decode(block.data(), block.size(), fields, error));
+    EXPECT_EQ(error, hpack_error::truncated);
+    EXPECT_TRUE(decoder.has_error());
+}

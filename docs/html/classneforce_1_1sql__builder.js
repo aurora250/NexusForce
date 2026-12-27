@@ -79,7 +79,7 @@ var classneforce_1_1sql__builder =
     [ "operator=", "classneforce_1_1sql__builder.html#a77b876554c9e0aa0ef53b8be42fa2d63", null ],
     [ "operator=", "classneforce_1_1sql__builder.html#a1660dd4ded2683bbf326e0953cc5fff2", null ],
     [ "or_where", "classneforce_1_1sql__builder.html#ab37893d9ab045d4816d140898ad1d5d0", null ],
-    [ "order_by", "classneforce_1_1sql__builder.html#a8e6dc1568b5b6c76b4c7f77d2b48564a", null ],
+    [ "order_by", "classneforce_1_1sql__builder.html#a4b4c535a7b7863b4027fca784f19b0cc", null ],
     [ "order_by_asc", "classneforce_1_1sql__builder.html#a202f15a26121de6967f568468eb677e9", null ],
     [ "order_by_desc", "classneforce_1_1sql__builder.html#a3033a0130a25ed3405a125953502d4ce", null ],
     [ "page", "classneforce_1_1sql__builder.html#a3ff35e70de1a1f1743135062a6741c02", null ],

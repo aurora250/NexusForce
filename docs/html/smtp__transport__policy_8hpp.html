@@ -1,0 +1,221 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: smtp_transport_policy.hpp 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('smtp__transport__policy_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">smtp_transport_policy.hpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>SMTP 传输安全策略  
+<a href="#details">更多...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="reactor_8hpp_source.html">NeForce/core/async/execution/reactor.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="map_8hpp_source.html">NeForce/core/container/map.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="x509_8hpp_source.html">NeForce/core/crypto/x509.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dns__resolver_8hpp_source.html">NeForce/network/dns/dns_resolver.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+smtp_transport_policy.hpp 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="smtp__transport__policy_8hpp__incl.svg" width="4952" height="1488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="smtp__transport__policy_8hpp_source.html">浏览该文件的源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fpolicy" id="r_neforce_3A_3Amta_5Fsts_5Fpolicy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__policy.html">neforce::mta_sts_policy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略  <a href="structneforce_1_1mta__sts__policy.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Ftxt_5Frecord" id="r_neforce_3A_3Amta_5Fsts_5Ftxt_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__txt__record.html">neforce::mta_sts_txt_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">_mta-sts.&lt;domain&gt; TXT 记录中的版本与策略标识  <a href="structneforce_1_1mta__sts__txt__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fhttp_5Fresponse" id="r_neforce_3A_3Amta_5Fsts_5Fhttp_5Fresponse"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__http__response.html">neforce::mta_sts_http_response</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">注入式 HTTP 结果  <a href="structneforce_1_1mta__sts__http__response.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fresult" id="r_neforce_3A_3Amta_5Fsts_5Fresult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1mta__sts__result.html">neforce::mta_sts_result</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略结果  <a href="structneforce_1_1mta__sts__result.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Amta_5Fsts_5Fresolver" id="r_neforce_3A_3Amta_5Fsts_5Fresolver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1mta__sts__resolver.html">neforce::mta_sts_resolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略解析器与内存缓存  <a href="classneforce_1_1mta__sts__resolver.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Ftlsa_5Frecord" id="r_neforce_3A_3Adane_5Ftlsa_5Frecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dane__tlsa__record.html">neforce::dane_tlsa_record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLSA 记录  <a href="structneforce_1_1dane__tlsa__record.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Fpolicy" id="r_neforce_3A_3Adane_5Fpolicy"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1dane__policy.html">neforce::dane_policy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE 校验结果  <a href="structneforce_1_1dane__policy.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:neforce_3A_3Adane_5Fchecker" id="r_neforce_3A_3Adane_5Fchecker"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1dane__checker.html">neforce::dane_checker</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE TLSA 证书检查器  <a href="classneforce_1_1dane__checker.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:gae1fd57923546404b9dcecc18014f29f4" id="r_gae1fd57923546404b9dcecc18014f29f4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#gae1fd57923546404b9dcecc18014f29f4">neforce::mta_sts_mode</a> : uint8_t { <a class="el" href="group___s_m_t_p.html#ggae1fd57923546404b9dcecc18014f29f4a334c4a4c42fdb79d7ebc3e73b517e6f8">mta_sts_mode::none</a>
+, <a class="el" href="group___s_m_t_p.html#ggae1fd57923546404b9dcecc18014f29f4aae2b1fca515949e5d54fb22b8ed95575">mta_sts_mode::testing</a>
+, <a class="el" href="group___s_m_t_p.html#ggae1fd57923546404b9dcecc18014f29f4a99c25911a5c787824b7a197b11b9fcfe">mta_sts_mode::enforce</a>
+ }</td></tr>
+<tr class="memdesc:gae1fd57923546404b9dcecc18014f29f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略模式  <a href="group___s_m_t_p.html#gae1fd57923546404b9dcecc18014f29f4">更多...</a><br /></td></tr>
+<tr class="memitem:ga5f8c4abdb5eb4e4015c081f817908630" id="r_ga5f8c4abdb5eb4e4015c081f817908630"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga5f8c4abdb5eb4e4015c081f817908630">neforce::mta_sts_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a444bcb3a3fcf8389296c49467f27e1d6">mta_sts_status::ok</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630ad127767c98ad4b2df5e1ced8f906ee09">mta_sts_status::no_record</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a11511a7f531c8b4ab42e5d1791944770">mta_sts_status::invalid_record</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a25b125de547b09f70657f60cd6cb43c5">mta_sts_status::dns_error</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630aee7e5eb725cc692b8cc6ca05fe7dabaf">mta_sts_status::fetch_error</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630aa2760037c04e2b18c556ad7e7008d684">mta_sts_status::insecure_redirect</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a7a45a1d1bfe36a2c1205fbd1b450d80a">mta_sts_status::too_large</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a90272dda245ae1fb3cf197e91a8689dc">mta_sts_status::timeout</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a1715293699ab902da03374aa9b6d4da1">mta_sts_status::invalid_policy</a>
+, <a class="el" href="group___s_m_t_p.html#gga5f8c4abdb5eb4e4015c081f817908630a512ee28f590e614883da65ee3a5c5d73">mta_sts_status::too_many_redirects</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga5f8c4abdb5eb4e4015c081f817908630"><td class="mdescLeft">&#160;</td><td class="mdescRight">MTA-STS 策略结果状态  <a href="group___s_m_t_p.html#ga5f8c4abdb5eb4e4015c081f817908630">更多...</a><br /></td></tr>
+<tr class="memitem:ga27ff9bcf634e64a7568b7740272bfb39" id="r_ga27ff9bcf634e64a7568b7740272bfb39"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga27ff9bcf634e64a7568b7740272bfb39">neforce::dane_status</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a334c4a4c42fdb79d7ebc3e73b517e6f8">dane_status::none</a>
+, <a class="el" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39ac7a6002549b0ff54324ecce62cd9ab6d">dane_status::insecure</a>
+, <a class="el" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39a9f7d0ee82b6a6ca7ddeae841f3253059">dane_status::valid</a>
+, <a class="el" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39afedb2d84cafe20862cb4399751a8a7e3">dane_status::invalid</a>
+, <br />
+&#160;&#160;<a class="el" href="group___s_m_t_p.html#gga27ff9bcf634e64a7568b7740272bfb39aaa55126724fd1ef8e94cf2a81ae9d8f9">dane_status::temperror</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga27ff9bcf634e64a7568b7740272bfb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">DANE TLSA 校验结果状态  <a href="group___s_m_t_p.html#ga27ff9bcf634e64a7568b7740272bfb39">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga2fb363c55d968f9e5494de9c4d861168" id="r_ga2fb363c55d968f9e5494de9c4d861168"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group___s_m_t_p.html#ga2fb363c55d968f9e5494de9c4d861168">neforce::permits</a> (const <a class="el" href="structneforce_1_1mta__sts__policy.html">mta_sts_policy</a> &amp;policy, <a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> mx_host)</td></tr>
+<tr class="memdesc:ga2fb363c55d968f9e5494de9c4d861168"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 MX 主机是否被 MTA-STS 策略允许  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>SMTP 传输安全策略 </p>
+<p>在 SMTP 投递链路上提供基于域名发布策略的传输层安全提升， 收件域通过 DNS 与 HTTPS 发布 MTA-STS 策略，或通过 DNS 发布 DANE TLSA 记录， 发送方在建立 TLS 后用本模块校验目标 MX 主机是否满足策略要求。</p>
+<h1 class="doxsection"><a class="anchor" id="smtp_transport_policy_standards"></a>
+对齐的国际标准</h1>
+<ul>
+<li>**RFC 8461**：SMTP MTA Strict Transport Security (MTA-STS) <a href="https://www.rfc-editor.org/rfc/rfc8461.html">https://www.rfc-editor.org/rfc/rfc8461.html</a></li>
+<li>**RFC 8460**：SMTP TLS Reporting (TLS-RPT) <a href="https://www.rfc-editor.org/rfc/rfc8460.html">https://www.rfc-editor.org/rfc/rfc8460.html</a></li>
+<li>**RFC 7672**：SMTP Security via Opportunistic DNS-Based Authentication of Named Entities (DANE) <a href="https://www.rfc-editor.org/rfc/rfc7672.html">https://www.rfc-editor.org/rfc/rfc7672.html</a></li>
+<li>**RFC 6698**：The DNS-Based Authentication of Named Entities (DANE) TLSA Protocol <a href="https://www.rfc-editor.org/rfc/rfc6698.html">https://www.rfc-editor.org/rfc/rfc6698.html</a></li>
+<li>**RFC 7671**：DANE Updates and Guidelines <a href="https://www.rfc-editor.org/rfc/rfc7671.html">https://www.rfc-editor.org/rfc/rfc7671.html</a> </li>
+</ul>
+
+<p class="definition">在文件 <a class="el" href="smtp__transport__policy_8hpp_source.html">smtp_transport_policy.hpp</a> 中定义.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>network</b></li><li class="navelem"><b>smtp</b></li><li class="navelem"><a href="smtp__transport__policy_8hpp.html">smtp_transport_policy.hpp</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

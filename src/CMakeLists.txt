@@ -390,6 +390,19 @@ if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONT
             PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:Debug>:/Od>$<$<NOT:$<CONFIG:Debug>>:/O1>")
 endif()
 
+# Clang 19 的 SVE 自动向量化会错误编译 bigint/rsa 定长常数时间循环，关闭这两个文件的向量化；
+# GCC 同目标同样保守关闭。
+if(NOT APPLE AND
+        ((CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU") OR
+         CMAKE_CXX_COMPILER_ID STREQUAL "GNU") AND
+        CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$" AND
+        NEXUSFORCE_SIMD_LEVEL MATCHES "^SVE")
+    set_source_files_properties(
+            ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/bigint.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/rsa.cpp
+            PROPERTIES COMPILE_OPTIONS "-fno-vectorize;-fno-slp-vectorize")
+endif()
+
 # 按模块拆分源文件
 set(NEXUSFORCE_MODULES core logging db compress network plugin tui)
 

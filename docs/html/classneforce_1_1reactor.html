@@ -1,0 +1,1104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::reactor类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1reactor.html','','classneforce_1_1reactor-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::reactor类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___i_o_context.html">IO上下文</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>统一异步操作核心  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="reactor_8hpp_source.html">reactor.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:options" id="r_options"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1reactor_1_1options.html">options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件循环配置  <a href="structneforce_1_1reactor_1_1options.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:executor" id="r_executor"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1reactor_1_1executor.html">executor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">reactor 的执行器句柄  <a href="classneforce_1_1reactor_1_1executor.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:work" id="r_work"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1reactor_1_1work.html">work</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">阻止 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea" title="单线程阻塞驱动事件循环">reactor::run()</a> 提前退出的守卫  <a href="classneforce_1_1reactor_1_1work.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:aa1f787a2b8e8a9ac05a63af040977845" id="r_aa1f787a2b8e8a9ac05a63af040977845"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845">backend</a> { <a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845acee059a84dc4bd66b41dbec1a7047a2f">readiness</a>
+, <a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845a5bfc897d17a3b6c9efc35f3f85c8342d">completion</a>
+ }</td></tr>
+<tr class="memdesc:aa1f787a2b8e8a9ac05a63af040977845"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件循环后端类型  <a href="#aa1f787a2b8e8a9ac05a63af040977845">更多...</a><br /></td></tr>
+<tr class="memitem:ad7b99ca9d4d4ff1a023054ee05af136d" id="r_ad7b99ca9d4d4ff1a023054ee05af136d"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ad7b99ca9d4d4ff1a023054ee05af136d">fd_callback</a></td></tr>
+<tr class="memdesc:ad7b99ca9d4d4ff1a023054ee05af136d"><td class="mdescLeft">&#160;</td><td class="mdescRight">描述符事件回调  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac4ba52d21ea6117ed22c0e452a32ef04" id="r_ac4ba52d21ea6117ed22c0e452a32ef04"><td class="memItemLeft"><a id="ac4ba52d21ea6117ed22c0e452a32ef04" name="ac4ba52d21ea6117ed22c0e452a32ef04"></a>
+&#160;</td><td class="memItemRight"><b>reactor</b> ()</td></tr>
+<tr class="memdesc:ac4ba52d21ea6117ed22c0e452a32ef04"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造 reactor <br /></td></tr>
+<tr class="memitem:a787117f8a94b02e3a21a8e0427592126" id="r_a787117f8a94b02e3a21a8e0427592126"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a787117f8a94b02e3a21a8e0427592126">reactor</a> (const <a class="el" href="structneforce_1_1reactor_1_1options.html">options</a> &amp;opts)</td></tr>
+<tr class="memdesc:a787117f8a94b02e3a21a8e0427592126"><td class="mdescLeft">&#160;</td><td class="mdescRight">按配置构造 reactor  <br /></td></tr>
+<tr class="memitem:a70033c7dac5c79918b0a631d16f84089" id="r_a70033c7dac5c79918b0a631d16f84089"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a70033c7dac5c79918b0a631d16f84089">~reactor</a> ()</td></tr>
+<tr class="memdesc:a70033c7dac5c79918b0a631d16f84089"><td class="mdescLeft">&#160;</td><td class="mdescRight">析构  <br /></td></tr>
+<tr class="memitem:ab775c9b673365c54d0de1dc63071ec57" id="r_ab775c9b673365c54d0de1dc63071ec57"><td class="memItemLeft"><a id="ab775c9b673365c54d0de1dc63071ec57" name="ab775c9b673365c54d0de1dc63071ec57"></a>
+<a class="el" href="classneforce_1_1reactor_1_1executor.html">executor</a>&#160;</td><td class="memItemRight"><b>get_executor</b> () noexcept</td></tr>
+<tr class="memdesc:ab775c9b673365c54d0de1dc63071ec57"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取默认执行器 <br /></td></tr>
+<tr class="memitem:a881f069b3b6b2d4d032fbc6aac0737d0" id="r_a881f069b3b6b2d4d032fbc6aac0737d0"><td class="memItemLeft"><a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845">backend</a>&#160;</td><td class="memItemRight"><a class="el" href="#a881f069b3b6b2d4d032fbc6aac0737d0">kind</a> () const noexcept</td></tr>
+<tr class="memdesc:a881f069b3b6b2d4d032fbc6aac0737d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询后端类型  <br /></td></tr>
+<tr class="memitem:af6f86af9df6f83b4a35331907f18e481" id="r_af6f86af9df6f83b4a35331907f18e481"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#af6f86af9df6f83b4a35331907f18e481">batch</a> () const noexcept</td></tr>
+<tr class="memdesc:af6f86af9df6f83b4a35331907f18e481"><td class="mdescLeft">&#160;</td><td class="mdescRight">单轮最多处理的事件数  <br /></td></tr>
+<tr class="memitem:a5386f87f66f15f3f246dc4fc60bbf4c7" id="r_a5386f87f66f15f3f246dc4fc60bbf4c7"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a5386f87f66f15f3f246dc4fc60bbf4c7">buffer_pool_size</a> () const noexcept</td></tr>
+<tr class="memdesc:a5386f87f66f15f3f246dc4fc60bbf4c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册缓冲槽数量  <br /></td></tr>
+<tr class="memitem:ac6035d76cc1a5961ae2ccef299c4cfbd" id="r_ac6035d76cc1a5961ae2ccef299c4cfbd"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac6035d76cc1a5961ae2ccef299c4cfbd">completion_pending</a> () const noexcept</td></tr>
+<tr class="memdesc:ac6035d76cc1a5961ae2ccef299c4cfbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询 completion 后端尚未收割的操作数  <br /></td></tr>
+<tr class="memitem:a0e6656515c8a06f00bc8e5f1ff66c9f2" id="r_a0e6656515c8a06f00bc8e5f1ff66c9f2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0e6656515c8a06f00bc8e5f1ff66c9f2">has_registered_buffers</a> () const noexcept</td></tr>
+<tr class="memdesc:a0e6656515c8a06f00bc8e5f1ff66c9f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查注册缓冲是否已提交到内核  <br /></td></tr>
+<tr class="memitem:a7ff7244b5a928ea42d915526f4928344" id="r_a7ff7244b5a928ea42d915526f4928344"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7ff7244b5a928ea42d915526f4928344">running_in_this_thread</a> () const noexcept</td></tr>
+<tr class="memdesc:a7ff7244b5a928ea42d915526f4928344"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查当前线程是否在该事件循环中  <br /></td></tr>
+<tr class="memitem:a041fd77f864290597e6a434d66323402" id="r_a041fd77f864290597e6a434d66323402"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a041fd77f864290597e6a434d66323402">post</a> (function&lt; void()&gt; handler)</td></tr>
+<tr class="memdesc:a041fd77f864290597e6a434d66323402"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 handler 投递到队列末尾  <br /></td></tr>
+<tr class="memitem:abcff982c6312bb30d15c8afb79f106c8" id="r_abcff982c6312bb30d15c8afb79f106c8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abcff982c6312bb30d15c8afb79f106c8">dispatch</a> (function&lt; void()&gt; handler)</td></tr>
+<tr class="memdesc:abcff982c6312bb30d15c8afb79f106c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">若当前在 reactor 线程上则立即执行 handler，否则 post  <br /></td></tr>
+<tr class="memitem:a51fd837cfc41dc9135cf355741cc5606" id="r_a51fd837cfc41dc9135cf355741cc5606"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a51fd837cfc41dc9135cf355741cc5606">work_started</a> () noexcept</td></tr>
+<tr class="memdesc:a51fd837cfc41dc9135cf355741cc5606"><td class="mdescLeft">&#160;</td><td class="mdescRight">登记一项未完成的异步操作  <br /></td></tr>
+<tr class="memitem:a012a116037b2d4534ef45206537317da" id="r_a012a116037b2d4534ef45206537317da"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a012a116037b2d4534ef45206537317da">work_finished</a> () noexcept</td></tr>
+<tr class="memdesc:a012a116037b2d4534ef45206537317da"><td class="mdescLeft">&#160;</td><td class="mdescRight">标记一项异步操作已完成  <br /></td></tr>
+<tr class="memitem:a200e44057c36ae2561b1c06804d43fea" id="r_a200e44057c36ae2561b1c06804d43fea"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a200e44057c36ae2561b1c06804d43fea">run</a> ()</td></tr>
+<tr class="memdesc:a200e44057c36ae2561b1c06804d43fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">单线程阻塞驱动事件循环  <br /></td></tr>
+<tr class="memitem:aa652befa74a577fce5ac222fb6a8f71f" id="r_aa652befa74a577fce5ac222fb6a8f71f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa652befa74a577fce5ac222fb6a8f71f">run_pool</a> (size_t n)</td></tr>
+<tr class="memdesc:aa652befa74a577fce5ac222fb6a8f71f"><td class="mdescLeft">&#160;</td><td class="mdescRight">多线程并发驱动事件循环  <br /></td></tr>
+<tr class="memitem:a960ff771f11b7d4eeba625a9ebf9c3af" id="r_a960ff771f11b7d4eeba625a9ebf9c3af"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a960ff771f11b7d4eeba625a9ebf9c3af">run_one</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> timeout=<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>{-1})</td></tr>
+<tr class="memdesc:a960ff771f11b7d4eeba625a9ebf9c3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待并执行一个就绪的 handler  <br /></td></tr>
+<tr class="memitem:aedc454e298e22960d52eb0be0f9cec61" id="r_aedc454e298e22960d52eb0be0f9cec61"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aedc454e298e22960d52eb0be0f9cec61">poll</a> ()</td></tr>
+<tr class="memdesc:aedc454e298e22960d52eb0be0f9cec61"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行所有已就绪的 handler 后立即返回  <br /></td></tr>
+<tr class="memitem:adbf3bdd7e3a5febb36f8b1fd83f3fae2" id="r_adbf3bdd7e3a5febb36f8b1fd83f3fae2"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#adbf3bdd7e3a5febb36f8b1fd83f3fae2">poll_one</a> ()</td></tr>
+<tr class="memdesc:adbf3bdd7e3a5febb36f8b1fd83f3fae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">非阻塞单次轮询  <br /></td></tr>
+<tr class="memitem:af713748356c85d1b33248241c47b0a1a" id="r_af713748356c85d1b33248241c47b0a1a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af713748356c85d1b33248241c47b0a1a">stop</a> ()</td></tr>
+<tr class="memdesc:af713748356c85d1b33248241c47b0a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止事件循环  <br /></td></tr>
+<tr class="memitem:a48e3c81a7fb12fd8cc96e319aa7b391f" id="r_a48e3c81a7fb12fd8cc96e319aa7b391f"><td class="memItemLeft"><a id="a48e3c81a7fb12fd8cc96e319aa7b391f" name="a48e3c81a7fb12fd8cc96e319aa7b391f"></a>
+bool&#160;</td><td class="memItemRight"><b>stopped</b> () const noexcept</td></tr>
+<tr class="memdesc:a48e3c81a7fb12fd8cc96e319aa7b391f"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否已停止 <br /></td></tr>
+<tr class="memitem:a748a6c400fd2fe58d5c2554594678503" id="r_a748a6c400fd2fe58d5c2554594678503"><td class="memItemLeft"><a id="a748a6c400fd2fe58d5c2554594678503" name="a748a6c400fd2fe58d5c2554594678503"></a>
+void&#160;</td><td class="memItemRight"><b>restart</b> ()</td></tr>
+<tr class="memdesc:a748a6c400fd2fe58d5c2554594678503"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置停止标志，允许再次 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea" title="单线程阻塞驱动事件循环">run()</a> <br /></td></tr>
+<tr class="memitem:a15e0e96f743437175d1094549a6d3fe4" id="r_a15e0e96f743437175d1094549a6d3fe4"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a15e0e96f743437175d1094549a6d3fe4">drain</a> ()</td></tr>
+<tr class="memdesc:a15e0e96f743437175d1094549a6d3fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">排空已排队的工作后停止  <br /></td></tr>
+<tr class="memitem:aea5a5b7417cd66b1ae89ea39ae4d441f" id="r_aea5a5b7417cd66b1ae89ea39ae4d441f"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer</a> (<a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a> delay, function&lt; void()&gt; handler)</td></tr>
+<tr class="memdesc:aea5a5b7417cd66b1ae89ea39ae4d441f"><td class="mdescLeft">&#160;</td><td class="mdescRight">调度一次性定时器  <br /></td></tr>
+<tr class="memitem:a58aa0b873198f15014f4c7f0733f4513" id="r_a58aa0b873198f15014f4c7f0733f4513"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a58aa0b873198f15014f4c7f0733f4513">cancel_timer</a> (size_t timer_id)</td></tr>
+<tr class="memdesc:a58aa0b873198f15014f4c7f0733f4513"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消待执行的定时器  <br /></td></tr>
+<tr class="memitem:a3a2a6bec0d9dcf19d6d4540997f60a28" id="r_a3a2a6bec0d9dcf19d6d4540997f60a28"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3a2a6bec0d9dcf19d6d4540997f60a28">add_fd</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd, <a class="el" href="group___i_o_context.html#ga776d7096eec3221c481727238cfecb5b">epoll_event</a> events, <a class="el" href="#ad7b99ca9d4d4ff1a023054ee05af136d">fd_callback</a> cb, bool edge_triggered=true)</td></tr>
+<tr class="memdesc:a3a2a6bec0d9dcf19d6d4540997f60a28"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册 fd 进行事件监控  <br /></td></tr>
+<tr class="memitem:a7079d0a08dd1d91246ffe99984b29547" id="r_a7079d0a08dd1d91246ffe99984b29547"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7079d0a08dd1d91246ffe99984b29547">mod_fd</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd, <a class="el" href="group___i_o_context.html#ga776d7096eec3221c481727238cfecb5b">epoll_event</a> events, bool edge_triggered=true)</td></tr>
+<tr class="memdesc:a7079d0a08dd1d91246ffe99984b29547"><td class="mdescLeft">&#160;</td><td class="mdescRight">修改已注册 fd 的事件掩码  <br /></td></tr>
+<tr class="memitem:a4b77f959aed3f9275bb1814034b651ac" id="r_a4b77f959aed3f9275bb1814034b651ac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4b77f959aed3f9275bb1814034b651ac">remove_fd</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> fd)</td></tr>
+<tr class="memdesc:a4b77f959aed3f9275bb1814034b651ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消 fd 的事件监控  <br /></td></tr>
+<tr class="memitem:aeac5f379144066f1b842fa53d10901cc" id="r_aeac5f379144066f1b842fa53d10901cc"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="group___i_o_context.html#gaa167c80bd407f14f2304f6098df2f5f2">io_event</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aeac5f379144066f1b842fa53d10901cc">async_wait</a> (<a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a> handle, <a class="el" href="group___i_o_context.html#gaa167c80bd407f14f2304f6098df2f5f2">io_event</a> interest, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:aeac5f379144066f1b842fa53d10901cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">等待句柄就绪  <br /></td></tr>
+<tr class="memitem:ad747c581b409312a7f6a03f48ff80939" id="r_ad747c581b409312a7f6a03f48ff80939"><td class="memItemLeft"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad747c581b409312a7f6a03f48ff80939">async_submit</a> (<a class="el" href="structneforce_1_1io__request.html">io_request</a> request, <a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a> slot)</td></tr>
+<tr class="memdesc:ad747c581b409312a7f6a03f48ff80939"><td class="mdescLeft">&#160;</td><td class="mdescRight">以完成语义提交一次 I/O  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:abf83956eb21b86ec8c04e217eb8b1c12" id="r_abf83956eb21b86ec8c04e217eb8b1c12"><td class="memItemLeft"><a id="abf83956eb21b86ec8c04e217eb8b1c12" name="abf83956eb21b86ec8c04e217eb8b1c12"></a>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>buffer_block_size</b></td></tr>
+<tr class="memdesc:abf83956eb21b86ec8c04e217eb8b1c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册缓冲槽的单块大小 <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>统一异步操作核心 </p>
+<p>合并 I/O 多路复用、定时器管理和工作投递。</p>
+<p>使用示例： </p><div class="fragment"><div class="line"><a class="code hl_function" href="#ac4ba52d21ea6117ed22c0e452a32ef04">reactor</a> ctx;</div>
+<div class="line">ctx.<a class="code hl_function" href="#a041fd77f864290597e6a434d66323402">post</a>([] { <a class="code hl_function" href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">println</a>(<span class="stringliteral">&quot;async work&quot;</span>); });</div>
+<div class="line">ctx.<a class="code hl_function" href="#aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer</a>(1000, [] { <a class="code hl_function" href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">println</a>(<span class="stringliteral">&quot;1 second later&quot;</span>); });</div>
+<div class="line">ctx.<a class="code hl_function" href="#a200e44057c36ae2561b1c06804d43fea">run</a>(); <span class="comment">// 驱动事件循环</span></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html_a041fd77f864290597e6a434d66323402"><div class="ttname"><a href="#a041fd77f864290597e6a434d66323402">neforce::reactor::post</a></div><div class="ttdeci">void post(function&lt; void()&gt; handler)</div><div class="ttdoc">将 handler 投递到队列末尾</div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html_a200e44057c36ae2561b1c06804d43fea"><div class="ttname"><a href="#a200e44057c36ae2561b1c06804d43fea">neforce::reactor::run</a></div><div class="ttdeci">size_t run()</div><div class="ttdoc">单线程阻塞驱动事件循环</div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html_ac4ba52d21ea6117ed22c0e452a32ef04"><div class="ttname"><a href="#ac4ba52d21ea6117ed22c0e452a32ef04">neforce::reactor::reactor</a></div><div class="ttdeci">reactor()</div><div class="ttdoc">构造 reactor</div></div>
+<div class="ttc" id="aclassneforce_1_1reactor_html_aea5a5b7417cd66b1ae89ea39ae4d441f"><div class="ttname"><a href="#aea5a5b7417cd66b1ae89ea39ae4d441f">neforce::reactor::schedule_timer</a></div><div class="ttdeci">size_t schedule_timer(milliseconds delay, function&lt; void()&gt; handler)</div><div class="ttdoc">调度一次性定时器</div></div>
+<div class="ttc" id="agroup___console_i_o_html_ga9c4e1ac58957b1892c3091006222f66b"><div class="ttname"><a href="group___console_i_o.html#ga9c4e1ac58957b1892c3091006222f66b">neforce::println</a></div><div class="ttdeci">void println(Args &amp;&amp;... args)</div><div class="ttdoc">打印多个值并换行</div><div class="ttdef"><b>定义</b> <a href="console_8hpp_source.html#l00742">console.hpp:742</a></div></div>
+</div><!-- fragment --> 
+<p class="definition">在文件 <a class="el" href="reactor_8hpp_source.html">reactor.hpp</a> 第 <a class="el" href="reactor_8hpp_source.html#l00108">108</a> 行定义.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">成员类型定义说明</h2>
+<a id="ad7b99ca9d4d4ff1a023054ee05af136d" name="ad7b99ca9d4d4ff1a023054ee05af136d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7b99ca9d4d4ff1a023054ee05af136d">&#9670;&#160;</a></span>fd_callback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ad7b99ca9d4d4ff1a023054ee05af136d">neforce::reactor::fd_callback</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>描述符事件回调 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>socket 句柄 </td></tr>
+    <tr><td class="paramname">events</td><td>epoll 事件 </td></tr>
+    <tr><td class="paramname">ec</td><td>错误码 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="reactor_8hpp_source.html">reactor.hpp</a> 第 <a class="el" href="reactor_8hpp_source.html#l00116">116</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="aa1f787a2b8e8a9ac05a63af040977845" name="aa1f787a2b8e8a9ac05a63af040977845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1f787a2b8e8a9ac05a63af040977845">&#9670;&#160;</a></span>backend</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845">neforce::reactor::backend</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>事件循环后端类型 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aa1f787a2b8e8a9ac05a63af040977845acee059a84dc4bd66b41dbec1a7047a2f" name="aa1f787a2b8e8a9ac05a63af040977845acee059a84dc4bd66b41dbec1a7047a2f"></a>readiness&#160;</td><td class="fielddoc"><p>epoll/kqueue 就绪模型 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aa1f787a2b8e8a9ac05a63af040977845a5bfc897d17a3b6c9efc35f3f85c8342d" name="aa1f787a2b8e8a9ac05a63af040977845a5bfc897d17a3b6c9efc35f3f85c8342d"></a>completion&#160;</td><td class="fielddoc"><p>io_uring/IOCP 完成模型 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="reactor_8hpp_source.html">reactor.hpp</a> 第 <a class="el" href="reactor_8hpp_source.html#l00125">125</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="a787117f8a94b02e3a21a8e0427592126" name="a787117f8a94b02e3a21a8e0427592126"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a787117f8a94b02e3a21a8e0427592126">&#9670;&#160;</a></span>reactor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::reactor::reactor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structneforce_1_1reactor_1_1options.html">options</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>opts</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按配置构造 reactor </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">opts</td><td>配置 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a70033c7dac5c79918b0a631d16f84089" name="a70033c7dac5c79918b0a631d16f84089"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70033c7dac5c79918b0a631d16f84089">&#9670;&#160;</a></span>~reactor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::reactor::~reactor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>析构 </p>
+<p>自动 stop 并释放资源 </p>
+
+<p class="reference">引用了 <a class="el" href="#ac4ba52d21ea6117ed22c0e452a32ef04">reactor()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a3a2a6bec0d9dcf19d6d4540997f60a28" name="a3a2a6bec0d9dcf19d6d4540997f60a28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a2a6bec0d9dcf19d6d4540997f60a28">&#9670;&#160;</a></span>add_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::add_fd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_o_context.html#ga776d7096eec3221c481727238cfecb5b">epoll_event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ad7b99ca9d4d4ff1a023054ee05af136d">fd_callback</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>edge_triggered</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>注册 fd 进行事件监控 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>要监控的文件描述符 </td></tr>
+    <tr><td class="paramname">events</td><td><a class="el" href="group___i_o_context.html#ga776d7096eec3221c481727238cfecb5b" title="epoll 事件标志">epoll_event</a> 事件 </td></tr>
+    <tr><td class="paramname">cb</td><td>事件就绪时的回调 </td></tr>
+    <tr><td class="paramname">edge_triggered</td><td>是否使用边缘触发模式，默认 true </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a3a2a6bec0d9dcf19d6d4540997f60a28">add_fd()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a3a2a6bec0d9dcf19d6d4540997f60a28">add_fd()</a>.</p>
+
+</div>
+</div>
+<a id="ad747c581b409312a7f6a03f48ff80939" name="ad747c581b409312a7f6a03f48ff80939"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad747c581b409312a7f6a03f48ff80939">&#9670;&#160;</a></span>async_submit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; size_t &gt; &gt; neforce::reactor::async_submit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structneforce_1_1io__request.html">io_request</a></td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>以完成语义提交一次 I/O </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>请求 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>完成的字节数；accept 返回新句柄 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">neforce::data()</a> , 以及 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+
+</div>
+</div>
+<a id="aeac5f379144066f1b842fa53d10901cc" name="aeac5f379144066f1b842fa53d10901cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeac5f379144066f1b842fa53d10901cc">&#9670;&#160;</a></span>async_wait()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1task.html">task</a>&lt; <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14">result</a>&lt; <a class="el" href="group___i_o_context.html#gaa167c80bd407f14f2304f6098df2f5f2">io_event</a> &gt; &gt; neforce::reactor::async_wait </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>handle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_o_context.html#gaa167c80bd407f14f2304f6098df2f5f2">io_event</a></td>          <td class="paramname"><span class="paramname"><em>interest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1cancellation__slot.html">cancellation_slot</a></td>          <td class="paramname"><span class="paramname"><em>slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>等待句柄就绪 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>句柄 </td></tr>
+    <tr><td class="paramname">interest</td><td>关注的事件 </td></tr>
+    <tr><td class="paramname">slot</td><td>取消槽 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>就绪的事件</dd></dl>
+<p>完成或取消后自动注销 fd。 </p>
+
+</div>
+</div>
+<a id="af6f86af9df6f83b4a35331907f18e481" name="af6f86af9df6f83b4a35331907f18e481"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f86af9df6f83b4a35331907f18e481">&#9670;&#160;</a></span>batch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::batch </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>单轮最多处理的事件数 </p>
+<dl class="section return"><dt>返回</dt><dd>批量上限 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#af6f86af9df6f83b4a35331907f18e481">batch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#af6f86af9df6f83b4a35331907f18e481">batch()</a>.</p>
+
+</div>
+</div>
+<a id="a5386f87f66f15f3f246dc4fc60bbf4c7" name="a5386f87f66f15f3f246dc4fc60bbf4c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5386f87f66f15f3f246dc4fc60bbf4c7">&#9670;&#160;</a></span>buffer_pool_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::buffer_pool_size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册缓冲槽数量 </p>
+<dl class="section return"><dt>返回</dt><dd>缓冲槽数量 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a5386f87f66f15f3f246dc4fc60bbf4c7">buffer_pool_size()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a5386f87f66f15f3f246dc4fc60bbf4c7">buffer_pool_size()</a>.</p>
+
+</div>
+</div>
+<a id="a58aa0b873198f15014f4c7f0733f4513" name="a58aa0b873198f15014f4c7f0733f4513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58aa0b873198f15014f4c7f0733f4513">&#9670;&#160;</a></span>cancel_timer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::reactor::cancel_timer </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>timer_id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取消待执行的定时器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timer_id</td><td><a class="el" href="#aea5a5b7417cd66b1ae89ea39ae4d441f" title="调度一次性定时器">schedule_timer()</a> 返回的 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>找到并取消返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a58aa0b873198f15014f4c7f0733f4513">cancel_timer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a58aa0b873198f15014f4c7f0733f4513">cancel_timer()</a>.</p>
+
+</div>
+</div>
+<a id="ac6035d76cc1a5961ae2ccef299c4cfbd" name="ac6035d76cc1a5961ae2ccef299c4cfbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6035d76cc1a5961ae2ccef299c4cfbd">&#9670;&#160;</a></span>completion_pending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::completion_pending </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询 completion 后端尚未收割的操作数 </p>
+<dl class="section return"><dt>返回</dt><dd>未完成操作数，readiness 后端恒为 0 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#ac6035d76cc1a5961ae2ccef299c4cfbd">completion_pending()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac6035d76cc1a5961ae2ccef299c4cfbd">completion_pending()</a>.</p>
+
+</div>
+</div>
+<a id="abcff982c6312bb30d15c8afb79f106c8" name="abcff982c6312bb30d15c8afb79f106c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcff982c6312bb30d15c8afb79f106c8">&#9670;&#160;</a></span>dispatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::dispatch </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>若当前在 reactor 线程上则立即执行 handler，否则 post </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>要执行的回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#abcff982c6312bb30d15c8afb79f106c8">dispatch()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#abcff982c6312bb30d15c8afb79f106c8">dispatch()</a>.</p>
+
+</div>
+</div>
+<a id="a15e0e96f743437175d1094549a6d3fe4" name="a15e0e96f743437175d1094549a6d3fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15e0e96f743437175d1094549a6d3fe4">&#9670;&#160;</a></span>drain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::drain </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>排空已排队的工作后停止 </p>
+<dl class="section return"><dt>返回</dt><dd>执行的 handler 数量 </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>只处理已排队的工作，不等待 fd 事件。 </dd>
+<dd>
+应在没有线程运行事件循环时调用。 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a15e0e96f743437175d1094549a6d3fe4">drain()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a15e0e96f743437175d1094549a6d3fe4">drain()</a>.</p>
+
+</div>
+</div>
+<a id="a0e6656515c8a06f00bc8e5f1ff66c9f2" name="a0e6656515c8a06f00bc8e5f1ff66c9f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e6656515c8a06f00bc8e5f1ff66c9f2">&#9670;&#160;</a></span>has_registered_buffers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::reactor::has_registered_buffers </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查注册缓冲是否已提交到内核 </p>
+<dl class="section return"><dt>返回</dt><dd>已注册返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a0e6656515c8a06f00bc8e5f1ff66c9f2">has_registered_buffers()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a0e6656515c8a06f00bc8e5f1ff66c9f2">has_registered_buffers()</a>.</p>
+
+</div>
+</div>
+<a id="a881f069b3b6b2d4d032fbc6aac0737d0" name="a881f069b3b6b2d4d032fbc6aac0737d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a881f069b3b6b2d4d032fbc6aac0737d0">&#9670;&#160;</a></span>kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aa1f787a2b8e8a9ac05a63af040977845">backend</a> neforce::reactor::kind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询后端类型 </p>
+<dl class="section return"><dt>返回</dt><dd>后端类型 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a881f069b3b6b2d4d032fbc6aac0737d0">kind()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a881f069b3b6b2d4d032fbc6aac0737d0">kind()</a>.</p>
+
+</div>
+</div>
+<a id="a7079d0a08dd1d91246ffe99984b29547" name="a7079d0a08dd1d91246ffe99984b29547"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7079d0a08dd1d91246ffe99984b29547">&#9670;&#160;</a></span>mod_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::mod_fd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_o_context.html#ga776d7096eec3221c481727238cfecb5b">epoll_event</a></td>          <td class="paramname"><span class="paramname"><em>events</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>edge_triggered</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>修改已注册 fd 的事件掩码 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>已注册的文件描述符 </td></tr>
+    <tr><td class="paramname">events</td><td>新的事件掩码 </td></tr>
+    <tr><td class="paramname">edge_triggered</td><td>是否使用边缘触发模式，默认 true </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a7079d0a08dd1d91246ffe99984b29547">mod_fd()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7079d0a08dd1d91246ffe99984b29547">mod_fd()</a>.</p>
+
+</div>
+</div>
+<a id="aedc454e298e22960d52eb0be0f9cec61" name="aedc454e298e22960d52eb0be0f9cec61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc454e298e22960d52eb0be0f9cec61">&#9670;&#160;</a></span>poll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::poll </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>执行所有已就绪的 handler 后立即返回 </p>
+<dl class="section return"><dt>返回</dt><dd>执行的 handler 数量 </dd></dl>
+
+</div>
+</div>
+<a id="adbf3bdd7e3a5febb36f8b1fd83f3fae2" name="adbf3bdd7e3a5febb36f8b1fd83f3fae2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbf3bdd7e3a5febb36f8b1fd83f3fae2">&#9670;&#160;</a></span>poll_one()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::poll_one </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>非阻塞单次轮询 </p>
+<dl class="section return"><dt>返回</dt><dd>执行的 handler 数量 </dd></dl>
+
+</div>
+</div>
+<a id="a041fd77f864290597e6a434d66323402" name="a041fd77f864290597e6a434d66323402"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a041fd77f864290597e6a434d66323402">&#9670;&#160;</a></span>post()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::post </td>
+          <td>(</td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>将 handler 投递到队列末尾 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handler</td><td>要执行的回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a041fd77f864290597e6a434d66323402">post()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a041fd77f864290597e6a434d66323402">post()</a>.</p>
+
+</div>
+</div>
+<a id="a4b77f959aed3f9275bb1814034b651ac" name="a4b77f959aed3f9275bb1814034b651ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b77f959aed3f9275bb1814034b651ac">&#9670;&#160;</a></span>remove_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::remove_fd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga0bba73620340c4784419a6cad108552b">native_socket_type</a></td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>取消 fd 的事件监控 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>已注册的文件描述符 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a4b77f959aed3f9275bb1814034b651ac">remove_fd()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a4b77f959aed3f9275bb1814034b651ac">remove_fd()</a>.</p>
+
+</div>
+</div>
+<a id="a200e44057c36ae2561b1c06804d43fea" name="a200e44057c36ae2561b1c06804d43fea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a200e44057c36ae2561b1c06804d43fea">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::run </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>单线程阻塞驱动事件循环 </p>
+<dl class="section return"><dt>返回</dt><dd>执行的 handler 数量</dd></dl>
+<p>循环直到 <a class="el" href="#af713748356c85d1b33248241c47b0a1a" title="停止事件循环">stop()</a> 被调用且无待处理工作。</p>
+<dl class="section note"><dt>注解</dt><dd>若需防止提前退出，使用 <a class="el" href="classneforce_1_1reactor_1_1work.html" title="阻止 reactor::run() 提前退出的守卫">reactor::work</a> </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea">run()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea">run()</a>.</p>
+
+</div>
+</div>
+<a id="a960ff771f11b7d4eeba625a9ebf9c3af" name="a960ff771f11b7d4eeba625a9ebf9c3af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a960ff771f11b7d4eeba625a9ebf9c3af">&#9670;&#160;</a></span>run_one()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::run_one </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>timeout</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a>{-1}</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>等待并执行一个就绪的 handler </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timeout</td><td>最大等待时间，-1 表示无限等待 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>执行的 handler 数量（0 或 1） </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>依赖外部事件而尚未登记工作的场景，应使用 <a class="el" href="classneforce_1_1reactor_1_1work.html" title="阻止 reactor::run() 提前退出的守卫">reactor::work</a> 守卫或先调用 <a class="el" href="#a51fd837cfc41dc9135cf355741cc5606" title="登记一项未完成的异步操作">work_started()</a> </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a960ff771f11b7d4eeba625a9ebf9c3af">run_one()</a> , 以及 <a class="el" href="compose_8hpp_source.html#l00355">neforce::timeout()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a960ff771f11b7d4eeba625a9ebf9c3af">run_one()</a>.</p>
+
+</div>
+</div>
+<a id="aa652befa74a577fce5ac222fb6a8f71f" name="aa652befa74a577fce5ac222fb6a8f71f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa652befa74a577fce5ac222fb6a8f71f">&#9670;&#160;</a></span>run_pool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::run_pool </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>多线程并发驱动事件循环 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>线程数</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>启动 n 个线程同时调用 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea" title="单线程阻塞驱动事件循环">run()</a>。 </p>
+
+<p class="reference">引用了 <a class="el" href="#aa652befa74a577fce5ac222fb6a8f71f">run_pool()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aa652befa74a577fce5ac222fb6a8f71f">run_pool()</a>.</p>
+
+</div>
+</div>
+<a id="a7ff7244b5a928ea42d915526f4928344" name="a7ff7244b5a928ea42d915526f4928344"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ff7244b5a928ea42d915526f4928344">&#9670;&#160;</a></span>running_in_this_thread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::reactor::running_in_this_thread </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查当前线程是否在该事件循环中 </p>
+<dl class="section return"><dt>返回</dt><dd>是返回 true </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a7ff7244b5a928ea42d915526f4928344">running_in_this_thread()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a7ff7244b5a928ea42d915526f4928344">running_in_this_thread()</a>.</p>
+
+</div>
+</div>
+<a id="aea5a5b7417cd66b1ae89ea39ae4d441f" name="aea5a5b7417cd66b1ae89ea39ae4d441f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea5a5b7417cd66b1ae89ea39ae4d441f">&#9670;&#160;</a></span>schedule_timer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::reactor::schedule_timer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#gaa97729fe53f9bafafb607a9e01cf1fa4">milliseconds</a></td>          <td class="paramname"><span class="paramname"><em>delay</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">function&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>handler</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>调度一次性定时器 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">delay</td><td>延迟毫秒数 </td></tr>
+    <tr><td class="paramname">handler</td><td>到期时执行的回调 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>定时器 ID，可用于 <a class="el" href="#a58aa0b873198f15014f4c7f0733f4513" title="取消待执行的定时器">cancel_timer()</a> </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#aea5a5b7417cd66b1ae89ea39ae4d441f">schedule_timer()</a>.</p>
+
+</div>
+</div>
+<a id="af713748356c85d1b33248241c47b0a1a" name="af713748356c85d1b33248241c47b0a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af713748356c85d1b33248241c47b0a1a">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::stop </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>停止事件循环 </p>
+<p>设置停止标志并唤醒 <a class="el" href="#a200e44057c36ae2561b1c06804d43fea" title="单线程阻塞驱动事件循环">run()</a>。正在执行的 handler 会完成，不再启动新的迭代。 </p>
+
+</div>
+</div>
+<a id="a012a116037b2d4534ef45206537317da" name="a012a116037b2d4534ef45206537317da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a012a116037b2d4534ef45206537317da">&#9670;&#160;</a></span>work_finished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::work_finished </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>标记一项异步操作已完成 </p>
+<dl class="section note"><dt>注解</dt><dd>必须与 <a class="el" href="#a51fd837cfc41dc9135cf355741cc5606" title="登记一项未完成的异步操作">work_started()</a> 严格配对，且每次配对只对应一项操作。 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a012a116037b2d4534ef45206537317da">work_finished()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="reactor_8hpp_source.html#l00423">neforce::reactor::executor::acquire_work()</a> , 以及 <a class="el" href="#a012a116037b2d4534ef45206537317da">work_finished()</a>.</p>
+
+</div>
+</div>
+<a id="a51fd837cfc41dc9135cf355741cc5606" name="a51fd837cfc41dc9135cf355741cc5606"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51fd837cfc41dc9135cf355741cc5606">&#9670;&#160;</a></span>work_started()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void neforce::reactor::work_started </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>登记一项未完成的异步操作 </p>
+<dl class="section note"><dt>注解</dt><dd>必须与 <a class="el" href="#a012a116037b2d4534ef45206537317da" title="标记一项异步操作已完成">work_finished()</a> 严格配对，且每次配对只对应一项操作。 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a51fd837cfc41dc9135cf355741cc5606">work_started()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#a51fd837cfc41dc9135cf355741cc5606">work_started()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="reactor_8hpp_source.html">reactor.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1reactor.html">reactor</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

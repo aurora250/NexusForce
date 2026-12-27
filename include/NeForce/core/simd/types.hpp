@@ -24,7 +24,7 @@
 #elif defined(NEFORCE_SIMD_RVV)
 #    include <riscv_vector.h>
 #endif
-#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_X86)
+#if defined(NEFORCE_COMPILER_MSVC) && (defined(NEFORCE_ARCH_X86) || defined(NEFORCE_ARCH_ARM))
 #    include <intrin.h>
 #endif
 

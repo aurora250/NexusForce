@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::http::http2_flow_control类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1http_1_1http2__flow__control.html','','classneforce_1_1http_1_1http2__flow__control-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1http_1_1http2__flow__control.html','','classneforce_1_1http_1_1http2__flow__control-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1http2__flow__control.html','',
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::http::http2_flow_control类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::http::http2_flow_control类 参考<div class="ingroups"><a class="el" href="group___h_t_t_p.html">HTTP</a> &raquo; <a class="el" href="group___h_t_t_p2.html">HTTP/2</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -97,12 +118,201 @@ $(function(){initNavTree('classneforce_1_1http_1_1http2__flow__control.html','',
  <a href="#details">更多...</a></p>
 
 <p><code>#include &lt;<a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a7e1fe4bd2842d436a2b2df0f1fdfea1b" id="r_a7e1fe4bd2842d436a2b2df0f1fdfea1b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7e1fe4bd2842d436a2b2df0f1fdfea1b">set_initial_window</a> (<a class="el" href="classneforce_1_1byte__size.html">byte_size</a> size) noexcept</td></tr>
+<tr class="memdesc:a7e1fe4bd2842d436a2b2df0f1fdfea1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置新流的初始窗口  <br /></td></tr>
+<tr class="memitem:ac85a34746b3a5536d49ac57821405e9e" id="r_ac85a34746b3a5536d49ac57821405e9e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac85a34746b3a5536d49ac57821405e9e">can_send</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id, <a class="el" href="classneforce_1_1byte__size.html">byte_size</a> amount) const</td></tr>
+<tr class="memdesc:ac85a34746b3a5536d49ac57821405e9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查当前窗口是否允许发送指定字节数  <br /></td></tr>
+<tr class="memitem:a039df5cd59321af8d2b4fb1c5015689a" id="r_a039df5cd59321af8d2b4fb1c5015689a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a039df5cd59321af8d2b4fb1c5015689a">consume</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id, <a class="el" href="classneforce_1_1byte__size.html">byte_size</a> amount)</td></tr>
+<tr class="memdesc:a039df5cd59321af8d2b4fb1c5015689a"><td class="mdescLeft">&#160;</td><td class="mdescRight">消费窗口  <br /></td></tr>
+<tr class="memitem:a848609fa4160e9c7df0e104d72027075" id="r_a848609fa4160e9c7df0e104d72027075"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a848609fa4160e9c7df0e104d72027075">add_window</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id, <a class="el" href="classneforce_1_1byte__size.html">byte_size</a> amount)</td></tr>
+<tr class="memdesc:a848609fa4160e9c7df0e104d72027075"><td class="mdescLeft">&#160;</td><td class="mdescRight">增加窗口 WINDOW_UPDATE  <br /></td></tr>
+<tr class="memitem:af449a06a351cc26b2e2852687aad2ca7" id="r_af449a06a351cc26b2e2852687aad2ca7"><td class="memItemLeft"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><a class="el" href="#af449a06a351cc26b2e2852687aad2ca7">window</a> (<a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> stream_id) const</td></tr>
+<tr class="memdesc:af449a06a351cc26b2e2852687aad2ca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取流级可用窗口  <br /></td></tr>
+<tr class="memitem:aadf0777d27f1d2c7745a82ccaad60f27" id="r_aadf0777d27f1d2c7745a82ccaad60f27"><td class="memItemLeft"><a id="aadf0777d27f1d2c7745a82ccaad60f27" name="aadf0777d27f1d2c7745a82ccaad60f27"></a>
+<a class="el" href="classneforce_1_1byte__size.html">byte_size</a>&#160;</td><td class="memItemRight"><b>connection_window</b> () const noexcept</td></tr>
+<tr class="memdesc:aadf0777d27f1d2c7745a82ccaad60f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接级流控窗口 <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>HTTP/2 流量控制器 </p>
-<p>管理连接级和流级的发送窗口。 WINDOW_UPDATE 帧增加窗口，DATA 发送消费窗口。 </p>
+<dl class="section note"><dt>注解</dt><dd>连接分别持有发送方向与接收方向的实例，二者不得共用 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00435">435</a> 行定义.</p>
-</div><hr/>该类的文档由以下文件生成:<ul>
+<p class="definition">在文件 <a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a> 第 <a class="el" href="http2__protocol_8hpp_source.html#l00764">764</a> 行定义.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="a848609fa4160e9c7df0e104d72027075" name="a848609fa4160e9c7df0e104d72027075"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a848609fa4160e9c7df0e104d72027075">&#9670;&#160;</a></span>add_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_flow_control::add_window </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>增加窗口 WINDOW_UPDATE </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+    <tr><td class="paramname">amount</td><td>增量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，增量为 0 或结果超过 2^31-1 时返回 false </dd></dl>
+
+</div>
+</div>
+<a id="ac85a34746b3a5536d49ac57821405e9e" name="ac85a34746b3a5536d49ac57821405e9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac85a34746b3a5536d49ac57821405e9e">&#9670;&#160;</a></span>can_send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_flow_control::can_send </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查当前窗口是否允许发送指定字节数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+    <tr><td class="paramname">amount</td><td>字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>连接级与流级窗口均足够返回 true </dd></dl>
+
+</div>
+</div>
+<a id="a039df5cd59321af8d2b4fb1c5015689a" name="a039df5cd59321af8d2b4fb1c5015689a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a039df5cd59321af8d2b4fb1c5015689a">&#9670;&#160;</a></span>consume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_flow_control::consume </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>amount</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>消费窗口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+    <tr><td class="paramname">amount</td><td>字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，窗口不足时返回 false </dd></dl>
+
+</div>
+</div>
+<a id="a7e1fe4bd2842d436a2b2df0f1fdfea1b" name="a7e1fe4bd2842d436a2b2df0f1fdfea1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e1fe4bd2842d436a2b2df0f1fdfea1b">&#9670;&#160;</a></span>set_initial_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool neforce::http::http2_flow_control::set_initial_window </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a></td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>设置新流的初始窗口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">size</td><td>新的初始窗口大小 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>调整成功返回 true，既有流窗口加上差值后超过 2^31-1 时返回 false </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00292">neforce::size()</a>.</p>
+
+</div>
+</div>
+<a id="af449a06a351cc26b2e2852687aad2ca7" name="af449a06a351cc26b2e2852687aad2ca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af449a06a351cc26b2e2852687aad2ca7">&#9670;&#160;</a></span>window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1byte__size.html">byte_size</a> neforce::http::http2_flow_control::window </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>stream_id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取流级可用窗口 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream_id</td><td>流 ID </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>可发送字节数，窗口为负时返回 0 </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
 <li><a class="el" href="http2__protocol_8hpp_source.html">http2_protocol.hpp</a></li>
 </ul>
 </div><!-- contents -->
@@ -119,7 +329,7 @@ $(function(){initNavTree('classneforce_1_1http_1_1http2__flow__control.html','',
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><b>http</b></li><li class="navelem"><a href="classneforce_1_1http_1_1http2__flow__control.html">http2_flow_control</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -1,0 +1,343 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: neforce::dns_trust_anchor_store类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1dns__trust__anchor__store.html','','classneforce_1_1dns__trust__anchor__store-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">neforce::dns_trust_anchor_store类 参考<div class="ingroups"><a class="el" href="group___d_n_s.html">DNS</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>信任锚状态机  
+ <a href="#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dnssec_8hpp_source.html">dnssec.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a1421e189e37bcd5976cf2770df463e3a" id="r_a1421e189e37bcd5976cf2770df463e3a"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a1421e189e37bcd5976cf2770df463e3a">anchor_state</a> : uint8_t { <a class="el" href="#a1421e189e37bcd5976cf2770df463e3aa4cec9a9b74d05916b2289aa29483f673">add_pending</a>
+, <a class="el" href="#a1421e189e37bcd5976cf2770df463e3aa9f7d0ee82b6a6ca7ddeae841f3253059">valid</a>
+, <a class="el" href="#a1421e189e37bcd5976cf2770df463e3aab19ea19deb3cbbcaddaa8d73004e8e85">remove_pending</a>
+, <a class="el" href="#a1421e189e37bcd5976cf2770df463e3aab07286ebbb5bc7aa91cc3eaa8bc19711">removed</a>
+ }</td></tr>
+<tr class="memdesc:a1421e189e37bcd5976cf2770df463e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">信任锚状态  <a href="#a1421e189e37bcd5976cf2770df463e3a">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aa34bf901c7a89114ab3a4df23863567b" id="r_aa34bf901c7a89114ab3a4df23863567b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa34bf901c7a89114ab3a4df23863567b">dns_trust_anchor_store</a> (<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a> holddown=<a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>{30U *24U *60U *60U}, <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt; anchors={})</td></tr>
+<tr class="memdesc:aa34bf901c7a89114ab3a4df23863567b"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
+<tr class="memitem:ae3c5393107245d1acd4f1a32458bbb4c" id="r_ae3c5393107245d1acd4f1a32458bbb4c"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae3c5393107245d1acd4f1a32458bbb4c">observe</a> (const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt; &amp;dnskey_rrset, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> now)</td></tr>
+<tr class="memdesc:ae3c5393107245d1acd4f1a32458bbb4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">观察一次 DNSKEY RRset  <br /></td></tr>
+<tr class="memitem:aa32e6765660ad1b34bc032efbc0dc737" id="r_aa32e6765660ad1b34bc032efbc0dc737"><td class="memItemLeft"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa32e6765660ad1b34bc032efbc0dc737">anchors</a> () const</td></tr>
+<tr class="memdesc:aa32e6765660ad1b34bc032efbc0dc737"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前有效锚  <br /></td></tr>
+<tr class="memitem:a9f863c6293ec670e080fc71ed001f10a" id="r_a9f863c6293ec670e080fc71ed001f10a"><td class="memItemLeft"><a class="el" href="#a1421e189e37bcd5976cf2770df463e3a">anchor_state</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9f863c6293ec670e080fc71ed001f10a">state_for</a> (<a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a> key_tag, <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a> algorithm) const</td></tr>
+<tr class="memdesc:a9f863c6293ec670e080fc71ed001f10a"><td class="mdescLeft">&#160;</td><td class="mdescRight">查询指定密钥的状态  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>信任锚状态机 </p>
+<p>跟踪 DNSKEY 信任锚的 add/remove hold-down 状态。 观察到的 SEP+ZONE 密钥在连续 hold-down 后转为有效锚，带 REVOKE 位的有效锚在 remove hold-down 后移除。 </p>
+
+<p class="definition">在文件 <a class="el" href="dnssec_8hpp_source.html">dnssec.hpp</a> 第 <a class="el" href="dnssec_8hpp_source.html#l00110">110</a> 行定义.</p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">成员枚举类型说明</h2>
+<a id="a1421e189e37bcd5976cf2770df463e3a" name="a1421e189e37bcd5976cf2770df463e3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1421e189e37bcd5976cf2770df463e3a">&#9670;&#160;</a></span>anchor_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a1421e189e37bcd5976cf2770df463e3a">neforce::dns_trust_anchor_store::anchor_state</a> : <a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>信任锚状态 </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a1421e189e37bcd5976cf2770df463e3aa4cec9a9b74d05916b2289aa29483f673" name="a1421e189e37bcd5976cf2770df463e3aa4cec9a9b74d05916b2289aa29483f673"></a>add_pending&#160;</td><td class="fielddoc"><p>等待加入 hold-down </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1421e189e37bcd5976cf2770df463e3aa9f7d0ee82b6a6ca7ddeae841f3253059" name="a1421e189e37bcd5976cf2770df463e3aa9f7d0ee82b6a6ca7ddeae841f3253059"></a>valid&#160;</td><td class="fielddoc"><p>有效信任锚 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1421e189e37bcd5976cf2770df463e3aab19ea19deb3cbbcaddaa8d73004e8e85" name="a1421e189e37bcd5976cf2770df463e3aab19ea19deb3cbbcaddaa8d73004e8e85"></a>remove_pending&#160;</td><td class="fielddoc"><p>等待撤销 hold-down </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a1421e189e37bcd5976cf2770df463e3aab07286ebbb5bc7aa91cc3eaa8bc19711" name="a1421e189e37bcd5976cf2770df463e3aab07286ebbb5bc7aa91cc3eaa8bc19711"></a>removed&#160;</td><td class="fielddoc"><p>已移除 </p>
+</td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="dnssec_8hpp_source.html">dnssec.hpp</a> 第 <a class="el" href="dnssec_8hpp_source.html#l00116">116</a> 行定义.</p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
+<a id="aa34bf901c7a89114ab3a4df23863567b" name="aa34bf901c7a89114ab3a4df23863567b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa34bf901c7a89114ab3a4df23863567b">&#9670;&#160;</a></span>dns_trust_anchor_store()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::dns_trust_anchor_store::dns_trust_anchor_store </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a></td>          <td class="paramname"><span class="paramname"><em>holddown</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group___duration.html#ga8254730759b00eba24c4a01b0c8e10c3">seconds</a>{30U&#160;*24U&#160;*60U&#160;*60U}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>anchors</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">holddown</td><td>hold-down 时长，默认 30 天 </td></tr>
+    <tr><td class="paramname">anchors</td><td>初始 DS/DNSKEY 信任锚 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
+<a id="aa32e6765660ad1b34bc032efbc0dc737" name="aa32e6765660ad1b34bc032efbc0dc737"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa32e6765660ad1b34bc032efbc0dc737">&#9670;&#160;</a></span>anchors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt; neforce::dns_trust_anchor_store::anchors </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>获取当前有效锚 </p>
+<dl class="section return"><dt>返回</dt><dd>DS/DNSKEY 记录列表 </dd></dl>
+
+</div>
+</div>
+<a id="ae3c5393107245d1acd4f1a32458bbb4c" name="ae3c5393107245d1acd4f1a32458bbb4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3c5393107245d1acd4f1a32458bbb4c">&#9670;&#160;</a></span>observe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt; neforce::dns_trust_anchor_store::observe </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classneforce_1_1vector.html">vector</a>&lt; <a class="el" href="structneforce_1_1dns__record.html">dns_record</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>dnskey_rrset</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>now</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>观察一次 DNSKEY RRset </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dnskey_rrset</td><td>根区 DNSKEY RRset </td></tr>
+    <tr><td class="paramname">now</td><td>当前 Unix 时间戳 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>当前有效锚 </dd></dl>
+
+</div>
+</div>
+<a id="a9f863c6293ec670e080fc71ed001f10a" name="a9f863c6293ec670e080fc71ed001f10a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f863c6293ec670e080fc71ed001f10a">&#9670;&#160;</a></span>state_for()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a1421e189e37bcd5976cf2770df463e3a">anchor_state</a> neforce::dns_trust_anchor_store::state_for </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#gabca631c03e4d34e2e77587fc66d05f52">uint16_t</a></td>          <td class="paramname"><span class="paramname"><em>key_tag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga98dc79b31c54d477c6cbfc90bbdb74bd">uint8_t</a></td>          <td class="paramname"><span class="paramname"><em>algorithm</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>查询指定密钥的状态 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key_tag</td><td>密钥标签 </td></tr>
+    <tr><td class="paramname">algorithm</td><td>算法 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>锚状态，未知密钥返回 removed </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li><a class="el" href="dnssec_8hpp_source.html">dnssec.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1dns__trust__anchor__store.html">dns_trust_anchor_store</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

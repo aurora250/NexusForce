@@ -2,6 +2,7 @@ var this__thread_8hpp =
 [
     [ "neforce::cpu_times", "structneforce_1_1cpu__times.html", "structneforce_1_1cpu__times" ],
     [ "neforce::this_thread::affinity", "group___thread.html#ga1d6257f328be0eef7a1266323e8182fb", null ],
+    [ "neforce::this_thread::bind_core", "group___thread.html#gae1d45c1e6d301bc89dd711d615443d98", null ],
     [ "neforce::this_thread::cpu_time", "group___thread.html#ga1469e44dade7587ae9a0b8eeb44a0fea", null ],
     [ "neforce::this_thread::current_cpu", "group___thread.html#ga3f5f18dd9f9aef77501ba561fef1e49a", null ],
     [ "neforce::this_thread::priority", "group___thread.html#gab04be946716641ba33e2fdffa03445ae", null ],

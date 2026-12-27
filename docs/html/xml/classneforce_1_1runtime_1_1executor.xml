@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1runtime_1_1executor" kind="class" language="C++" prot="public">
+    <compoundname>neforce::runtime::executor</compoundname>
+    <includes refid="runtime_8hpp" local="no">runtime.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1runtime_1_1executor_1aa9db305c9dcce5fd3affbcfdb7ae9cc0" prot="private" static="no" mutable="no">
+        <type>runtime *</type>
+        <definition>runtime* neforce::runtime::executor::owner_</definition>
+        <argsstring></argsstring>
+        <name>owner_</name>
+        <qualifiedname>neforce::runtime::executor::owner_</qualifiedname>
+        <briefdescription>
+<para>运行时 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="112" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="112" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::runtime::executor::executor</definition>
+        <argsstring>(runtime &amp;owner) noexcept</argsstring>
+        <name>executor</name>
+        <qualifiedname>neforce::runtime::executor::executor</qualifiedname>
+        <param>
+          <type>runtime &amp;</type>
+          <declname>owner</declname>
+        </param>
+        <briefdescription>
+<para>构造执行器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>owner</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>运行时 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="56" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="56" bodyend="57"/>
+        <referencedby refid="classneforce_1_1runtime_1_1executor_1a6bccf462262df14ba9c1fee32d393f95" compoundref="runtime_8hpp" startline="109" endline="109">operator!=</referencedby>
+        <referencedby refid="classneforce_1_1runtime_1_1executor_1ae54d53e019d786f4b6c1a5783fecb9a2" compoundref="runtime_8hpp" startline="102" endline="102">operator==</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1a92644e9caa570ce528bd7a49af3957ee" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::executor::execute</definition>
+        <argsstring>(function&lt; void()&gt; handler) const</argsstring>
+        <name>execute</name>
+        <qualifiedname>neforce::runtime::executor::execute</qualifiedname>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>投递 handler 到工作线程 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="65" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="65" bodyend="68"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1a588f21c7bdb3ae72b1c451257930a50f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::executor::schedule_at</definition>
+        <argsstring>(time_point&lt; steady_clock &gt; when, function&lt; void()&gt; handler) const</argsstring>
+        <name>schedule_at</name>
+        <qualifiedname>neforce::runtime::executor::schedule_at</qualifiedname>
+        <param>
+          <type><ref refid="structneforce_1_1time__point" kindref="compound">time_point</ref>&lt; <ref refid="structneforce_1_1steady__clock" kindref="compound">steady_clock</ref> &gt;</type>
+          <declname>when</declname>
+        </param>
+        <param>
+          <type>function&lt; void()&gt;</type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+<para>在指定时间点投递 handler </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>when</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>绝对时间点 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>handler</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要执行的回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>接受返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="77" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1a3bdd265a15f882d3e991f9e392e2156d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::executor::running_in_this_thread</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>running_in_this_thread</name>
+        <qualifiedname>neforce::runtime::executor::running_in_this_thread</qualifiedname>
+        <briefdescription>
+<para>检查当前线程是否为运行时工作线程 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>是返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="83" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="83" bodyend="83"/>
+        <references refid="group___thread_1ga2656590bd84d79d876899536ede35501">neforce::get_worker_context</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1adf0c1cd0e49f5e857186d73d384414a0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1reactor" kindref="compound">reactor</ref> *</type>
+        <definition>reactor * neforce::runtime::executor::context</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::runtime::executor::context</qualifiedname>
+        <briefdescription>
+<para>获取关联的事件循环 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>事件循环指针 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="89" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="89" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1a85273b7b29e657c9019c6ba1ded37a82" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classneforce_1_1work__handle" kindref="compound">work_handle</ref></type>
+        <definition>work_handle neforce::runtime::executor::acquire_work</definition>
+        <argsstring>() const</argsstring>
+        <name>acquire_work</name>
+        <qualifiedname>neforce::runtime::executor::acquire_work</qualifiedname>
+        <briefdescription>
+<para>获取存活计数句柄 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>RAII 句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="95" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="95" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1ae54d53e019d786f4b6c1a5783fecb9a2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::executor::operator==</definition>
+        <argsstring>(const executor &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>neforce::runtime::executor::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" kindref="member">executor</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>相等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>同一运行时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="102" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="102" bodyend="102"/>
+        <references refid="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" compoundref="runtime_8hpp" startline="56" endline="57">executor</references>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1runtime_1_1executor_1a6bccf462262df14ba9c1fee32d393f95" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::runtime::executor::operator!=</definition>
+        <argsstring>(const executor &amp;other) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>neforce::runtime::executor::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" kindref="member">executor</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>不等比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>另一执行器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>不相等返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="109" column="15" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="109" bodyend="109"/>
+        <references refid="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" compoundref="runtime_8hpp" startline="56" endline="57">executor</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>运行时执行器 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" line="50" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/execution/runtime.hpp" bodystart="50" bodyend="113"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1runtime_1_1executor_1a85273b7b29e657c9019c6ba1ded37a82" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>acquire_work</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1adf0c1cd0e49f5e857186d73d384414a0" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>context</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1a92644e9caa570ce528bd7a49af3957ee" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>execute</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1aff19dcbfeb2b22587e0a5d935cd3b684" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>executor</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1a6bccf462262df14ba9c1fee32d393f95" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>operator!=</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1ae54d53e019d786f4b6c1a5783fecb9a2" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>operator==</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1aa9db305c9dcce5fd3affbcfdb7ae9cc0" prot="private" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>owner_</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1a3bdd265a15f882d3e991f9e392e2156d" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>running_in_this_thread</name></member>
+      <member refid="classneforce_1_1runtime_1_1executor_1a588f21c7bdb3ae72b1c451257930a50f" prot="public" virt="non-virtual"><scope>neforce::runtime::executor</scope><name>schedule_at</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

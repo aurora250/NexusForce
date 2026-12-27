@@ -1,0 +1,829 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NexusForce: 非加密哈希</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
+   </div>
+   <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('group___hash_fast.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">非加密哈希 <div class="ingroups"><a class="el" href="group___hash.html">哈希</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>面向哈希表、布隆过滤器与数据校验的快速非加密哈希算法。  
+<a href="#details">更多...</a></p>
+<div class="dynheader">
+非加密哈希 的协作图:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="group___hash_fast.svg" width="248" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:neforce_3A_3Amurmur_5Fhash" id="r_neforce_3A_3Amurmur_5Fhash"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structneforce_1_1murmur__hash.html">neforce::murmur_hash</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MurmurHash_x64的128位哈希结果容器  <a href="structneforce_1_1murmur__hash.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ga389cf9300b3eddfe51d334119871d8b9" id="r_ga389cf9300b3eddfe51d334119871d8b9"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga389cf9300b3eddfe51d334119871d8b9">neforce::city_hash64</a> (const void *key, size_t len) noexcept</td></tr>
+<tr class="memdesc:ga389cf9300b3eddfe51d334119871d8b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">CityHash64 哈希算法  <br /></td></tr>
+<tr class="memitem:gae074a95c95df505bfe3cdaeaf794bebe" id="r_gae074a95c95df505bfe3cdaeaf794bebe"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#gae074a95c95df505bfe3cdaeaf794bebe">neforce::DJB2_hash</a> (const char *str, const size_t len) noexcept</td></tr>
+<tr class="memdesc:gae074a95c95df505bfe3cdaeaf794bebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">DJB2哈希算法  <br /></td></tr>
+<tr class="memitem:ga130c17e0f92f94cbde4e4e7b1dee2d14" id="r_ga130c17e0f92f94cbde4e4e7b1dee2d14"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga130c17e0f92f94cbde4e4e7b1dee2d14">neforce::fnv_hash64</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *first, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga130c17e0f92f94cbde4e4e7b1dee2d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV-1a 64位 哈希算法  <br /></td></tr>
+<tr class="memitem:ga86c2dac8262244c2e460c4be22077689" id="r_ga86c2dac8262244c2e460c4be22077689"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga86c2dac8262244c2e460c4be22077689">neforce::fnv_hash32</a> (const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *first, const size_t count) noexcept</td></tr>
+<tr class="memdesc:ga86c2dac8262244c2e460c4be22077689"><td class="mdescLeft">&#160;</td><td class="mdescRight">FNV-1a 32位 哈希算法  <br /></td></tr>
+<tr class="memitem:gab7bbdae862950c3859245e1ef9082efa" id="r_gab7bbdae862950c3859245e1ef9082efa"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gab7bbdae862950c3859245e1ef9082efa template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#gab7bbdae862950c3859245e1ef9082efa">neforce::fnv_hash_integer</a> (const T value) noexcept</td></tr>
+<tr class="memdesc:gab7bbdae862950c3859245e1ef9082efa"><td class="mdescLeft">&#160;</td><td class="mdescRight">整数类型的FNV哈希  <br /></td></tr>
+<tr class="memitem:ga0e6bd4376af69c690f6418cea6d00913" id="r_ga0e6bd4376af69c690f6418cea6d00913"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
+<tr class="memitem:ga0e6bd4376af69c690f6418cea6d00913 template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0e6bd4376af69c690f6418cea6d00913">neforce::fnv_hash_string64</a> (const CharT *str, const size_t len) noexcept</td></tr>
+<tr class="memdesc:ga0e6bd4376af69c690f6418cea6d00913"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串类型的 FNV 64位 哈希  <br /></td></tr>
+<tr class="memitem:gadf8aeaf96dd864a1af5d079167050e83" id="r_gadf8aeaf96dd864a1af5d079167050e83"><td class="memTemplParams" colspan="2">template&lt;typename CharT&gt; </td></tr>
+<tr class="memitem:gadf8aeaf96dd864a1af5d079167050e83 template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#gadf8aeaf96dd864a1af5d079167050e83">neforce::fnv_hash_string32</a> (const CharT *str, const size_t len) noexcept</td></tr>
+<tr class="memdesc:gadf8aeaf96dd864a1af5d079167050e83"><td class="mdescLeft">&#160;</td><td class="mdescRight">字符串类型的 FNV 32位 哈希  <br /></td></tr>
+<tr class="memitem:ga5e4acc54f98ff804f234bf2051f4f4de" id="r_ga5e4acc54f98ff804f234bf2051f4f4de"><td class="memItemLeft"><a class="el" href="structneforce_1_1murmur__hash.html">murmur_hash</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga5e4acc54f98ff804f234bf2051f4f4de">neforce::murmur_hash64</a> (const void *key, size_t len, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> seed) noexcept</td></tr>
+<tr class="memdesc:ga5e4acc54f98ff804f234bf2051f4f4de"><td class="mdescLeft">&#160;</td><td class="mdescRight">MurmurHash3_x64_128算法  <br /></td></tr>
+<tr class="memitem:ga59ff6b12908ad9f7638c7714cd9507a3" id="r_ga59ff6b12908ad9f7638c7714cd9507a3"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga59ff6b12908ad9f7638c7714cd9507a3">neforce::murmur_hash32</a> (const void *key, size_t len, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> seed) noexcept</td></tr>
+<tr class="memdesc:ga59ff6b12908ad9f7638c7714cd9507a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">MurmurHash3_x86_32算法  <br /></td></tr>
+<tr class="memitem:ga8520304aa6d2212625d2f80bf3c83fc7" id="r_ga8520304aa6d2212625d2f80bf3c83fc7"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga8520304aa6d2212625d2f80bf3c83fc7">neforce::wyhash</a> (const void *key, size_t len, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> seed) noexcept</td></tr>
+<tr class="memdesc:ga8520304aa6d2212625d2f80bf3c83fc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">wyhash 哈希算法  <br /></td></tr>
+<tr class="memitem:ga654eebd13fac3d583c859c20f79cac1c" id="r_ga654eebd13fac3d583c859c20f79cac1c"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga654eebd13fac3d583c859c20f79cac1c">neforce::XXH32</a> (const void *input, size_t len, <a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> seed=0) noexcept</td></tr>
+<tr class="memdesc:ga654eebd13fac3d583c859c20f79cac1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">XXH32 哈希算法  <br /></td></tr>
+<tr class="memitem:ga78fcbfa4542424810750fc62137a3579" id="r_ga78fcbfa4542424810750fc62137a3579"><td class="memItemLeft">constexpr <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga78fcbfa4542424810750fc62137a3579">neforce::XXH64</a> (const void *input, size_t len, <a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> seed=0) noexcept</td></tr>
+<tr class="memdesc:ga78fcbfa4542424810750fc62137a3579"><td class="mdescLeft">&#160;</td><td class="mdescRight">XXH64 哈希算法  <br /></td></tr>
+<tr class="memitem:gadea5654d5b5c346a1c3169534a62941f" id="r_gadea5654d5b5c346a1c3169534a62941f"><td class="memItemLeft"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#gadea5654d5b5c346a1c3169534a62941f">neforce::XXH3_64</a> (const void *data, size_t len) noexcept</td></tr>
+<tr class="memdesc:gadea5654d5b5c346a1c3169534a62941f"><td class="mdescLeft">&#160;</td><td class="mdescRight">XXH3_64bits 哈希算法  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
+<div class="textblock"><p>面向哈希表、布隆过滤器与数据校验的快速非加密哈希算法。 </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">函数说明</h2>
+<a id="ga389cf9300b3eddfe51d334119871d8b9" name="ga389cf9300b3eddfe51d334119871d8b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga389cf9300b3eddfe51d334119871d8b9">&#9670;&#160;</a></span>city_hash64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::city_hash64 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>CityHash64 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>输入数据指针 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>64 位哈希值</dd></dl>
+<p>Google CityHash 是一种非加密哈希算法，专为字符串哈希优化。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ga389cf9300b3eddfe51d334119871d8b9">city_hash64()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga389cf9300b3eddfe51d334119871d8b9">city_hash64()</a>.</p>
+
+</div>
+</div>
+<a id="gae074a95c95df505bfe3cdaeaf794bebe" name="gae074a95c95df505bfe3cdaeaf794bebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae074a95c95df505bfe3cdaeaf794bebe">&#9670;&#160;</a></span>DJB2_hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::DJB2_hash </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>DJB2哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>字符串指针 </td></tr>
+    <tr><td class="paramname">len</td><td>字符串长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>计算出的哈希值</dd></dl>
+<p>DJB2是一种非加密哈希算法，具有以下特点：</p><ol type="1">
+<li>实现简单</li>
+<li>速度快</li>
+<li>分布均匀</li>
+</ol>
+<p>但在某些特殊情况下仍可能出现哈希冲突。 </p>
+
+<p class="definition">在文件 <a class="el" href="djb2_8hpp_source.html">djb2.hpp</a> 第 <a class="el" href="djb2_8hpp_source.html#l00030">30</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="djb2_8hpp_source.html#l00030">DJB2_hash()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="djb2_8hpp_source.html#l00030">DJB2_hash()</a>.</p>
+
+</div>
+</div>
+<a id="ga86c2dac8262244c2e460c4be22077689" name="ga86c2dac8262244c2e460c4be22077689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga86c2dac8262244c2e460c4be22077689">&#9670;&#160;</a></span>fnv_hash32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::fnv_hash32 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>FNV-1a 32位 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>数据的起始字节指针 </td></tr>
+    <tr><td class="paramname">count</td><td>数据的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>计算出的哈希值 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fnv_8hpp_source.html">fnv.hpp</a> 第 <a class="el" href="fnv_8hpp_source.html#l00043">43</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="fnv_8hpp_source.html#l00043">fnv_hash32()</a>, <a class="el" href="constants_8hpp_source.html#l00248">neforce::constants::fnv_offset_basis32</a> , 以及 <a class="el" href="constants_8hpp_source.html#l00253">neforce::constants::fnv_prime32</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fnv_8hpp_source.html#l00043">fnv_hash32()</a>.</p>
+
+</div>
+</div>
+<a id="ga130c17e0f92f94cbde4e4e7b1dee2d14" name="ga130c17e0f92f94cbde4e4e7b1dee2d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga130c17e0f92f94cbde4e4e7b1dee2d14">&#9670;&#160;</a></span>fnv_hash64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::fnv_hash64 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="group___core_types.html#ga146242c39a2b187142d7b3ca35872740">byte_t</a> *</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>FNV-1a 64位 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">first</td><td>数据的起始字节指针 </td></tr>
+    <tr><td class="paramname">count</td><td>数据的字节数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>计算出的哈希值</dd></dl>
+<p>FNV（Fowler-Noll-Vo）是一种非加密哈希算法，具有：</p><ol type="1">
+<li>良好的雪崩效应（avalanche effect）</li>
+<li>较低的碰撞率</li>
+<li>实现简单高效 </li>
+</ol>
+
+<p class="definition">在文件 <a class="el" href="fnv_8hpp_source.html">fnv.hpp</a> 第 <a class="el" href="fnv_8hpp_source.html#l00028">28</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="search_8hpp_source.html#l00391">count()</a>, <a class="el" href="fnv_8hpp_source.html#l00028">fnv_hash64()</a>, <a class="el" href="constants_8hpp_source.html#l00238">neforce::constants::fnv_offset_basis64</a> , 以及 <a class="el" href="constants_8hpp_source.html#l00243">neforce::constants::fnv_prime64</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fnv_8hpp_source.html#l00028">fnv_hash64()</a>, <a class="el" href="thread_8hpp_source.html#l00093">neforce::thread::id::to_hash()</a> , 以及 <a class="el" href="classneforce_1_1uuid.html#acbbfea5c00c6327c2919e1fc9094eb00">neforce::uuid::v7()</a>.</p>
+
+</div>
+</div>
+<a id="gab7bbdae862950c3859245e1ef9082efa" name="gab7bbdae862950c3859245e1ef9082efa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab7bbdae862950c3859245e1ef9082efa">&#9670;&#160;</a></span>fnv_hash_integer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::fnv_hash_integer </td>
+          <td>(</td>
+          <td class="paramtype">const T</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>整数类型的FNV哈希 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>整数类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>要哈希的整数值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>整数的哈希值 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fnv_8hpp_source.html">fnv.hpp</a> 第 <a class="el" href="fnv_8hpp_source.html#l00059">59</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fnv_8hpp_source.html#l00059">fnv_hash_integer()</a>, <a class="el" href="constants_8hpp_source.html#l00238">neforce::constants::fnv_offset_basis64</a>, <a class="el" href="constants_8hpp_source.html#l00243">neforce::constants::fnv_prime64</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fnv_8hpp_source.html#l00059">fnv_hash_integer()</a>.</p>
+
+</div>
+</div>
+<a id="gadf8aeaf96dd864a1af5d079167050e83" name="gadf8aeaf96dd864a1af5d079167050e83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf8aeaf96dd864a1af5d079167050e83">&#9670;&#160;</a></span>fnv_hash_string32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::fnv_hash_string32 </td>
+          <td>(</td>
+          <td class="paramtype">const CharT *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>字符串类型的 FNV 32位 哈希 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">CharT</td><td>字符类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>字符串指针 </td></tr>
+    <tr><td class="paramname">len</td><td>字符串长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>字符串的哈希值 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fnv_8hpp_source.html">fnv.hpp</a> 第 <a class="el" href="fnv_8hpp_source.html#l00098">98</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fnv_8hpp_source.html#l00098">fnv_hash_string32()</a>, <a class="el" href="constants_8hpp_source.html#l00248">neforce::constants::fnv_offset_basis32</a>, <a class="el" href="constants_8hpp_source.html#l00253">neforce::constants::fnv_prime32</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fnv_8hpp_source.html#l00098">fnv_hash_string32()</a>.</p>
+
+</div>
+</div>
+<a id="ga0e6bd4376af69c690f6418cea6d00913" name="ga0e6bd4376af69c690f6418cea6d00913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0e6bd4376af69c690f6418cea6d00913">&#9670;&#160;</a></span>fnv_hash_string64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t neforce::fnv_hash_string64 </td>
+          <td>(</td>
+          <td class="paramtype">const CharT *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>字符串类型的 FNV 64位 哈希 </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">CharT</td><td>字符类型 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>字符串指针 </td></tr>
+    <tr><td class="paramname">len</td><td>字符串长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>字符串的哈希值 </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="fnv_8hpp_source.html">fnv.hpp</a> 第 <a class="el" href="fnv_8hpp_source.html#l00079">79</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="fnv_8hpp_source.html#l00079">fnv_hash_string64()</a>, <a class="el" href="constants_8hpp_source.html#l00238">neforce::constants::fnv_offset_basis64</a>, <a class="el" href="constants_8hpp_source.html#l00243">neforce::constants::fnv_prime64</a> , 以及 <a class="el" href="type__traits_8hpp_source.html#l00037">neforce::integral_constant&lt; bool, Value &gt;::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="fnv_8hpp_source.html#l00079">fnv_hash_string64()</a> , 以及 <a class="el" href="reflect_2any_8hpp_source.html#l00061">neforce::reflect::type_id_for()</a>.</p>
+
+</div>
+</div>
+<a id="ga59ff6b12908ad9f7638c7714cd9507a3" name="ga59ff6b12908ad9f7638c7714cd9507a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga59ff6b12908ad9f7638c7714cd9507a3">&#9670;&#160;</a></span>murmur_hash32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::murmur_hash32 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>MurmurHash3_x86_32算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>要哈希的数据 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+    <tr><td class="paramname">seed</td><td>哈希种子 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>32位哈希结果</dd></dl>
+<p>MurmurHash3 的 32 位版本，产生 32 位哈希值。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ga59ff6b12908ad9f7638c7714cd9507a3">murmur_hash32()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga59ff6b12908ad9f7638c7714cd9507a3">murmur_hash32()</a>.</p>
+
+</div>
+</div>
+<a id="ga5e4acc54f98ff804f234bf2051f4f4de" name="ga5e4acc54f98ff804f234bf2051f4f4de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5e4acc54f98ff804f234bf2051f4f4de">&#9670;&#160;</a></span>murmur_hash64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structneforce_1_1murmur__hash.html">murmur_hash</a> neforce::murmur_hash64 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>MurmurHash3_x64_128算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>要哈希的数据 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+    <tr><td class="paramname">seed</td><td>哈希种子 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>128位哈希结果</dd></dl>
+<p>MurmurHash是一种非加密哈希算法，具有：</p><ol type="1">
+<li>速度快</li>
+<li>碰撞率低</li>
+<li>可自定义种子</li>
+</ol>
+<p>MurmurHash3 的 64 位版本，产生 128 位哈希值。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ga5e4acc54f98ff804f234bf2051f4f4de">murmur_hash64()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga5e4acc54f98ff804f234bf2051f4f4de">murmur_hash64()</a>.</p>
+
+</div>
+</div>
+<a id="ga8520304aa6d2212625d2f80bf3c83fc7" name="ga8520304aa6d2212625d2f80bf3c83fc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8520304aa6d2212625d2f80bf3c83fc7">&#9670;&#160;</a></span>wyhash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::wyhash </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>wyhash 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>输入数据指针 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+    <tr><td class="paramname">seed</td><td>种子值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>64 位哈希值</dd></dl>
+<p>wyhash（Wang Yi's hash）是一种现代非加密哈希算法， 在 SMHasher 测试套件中表现优异，适合哈希表等场景。 </p>
+
+<p class="reference">引用了 <a class="el" href="#ga8520304aa6d2212625d2f80bf3c83fc7">wyhash()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ga8520304aa6d2212625d2f80bf3c83fc7">wyhash()</a>.</p>
+
+</div>
+</div>
+<a id="ga654eebd13fac3d583c859c20f79cac1c" name="ga654eebd13fac3d583c859c20f79cac1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga654eebd13fac3d583c859c20f79cac1c">&#9670;&#160;</a></span>XXH32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a> neforce::XXH32 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>input</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga4d7d3599901e73c7d6bf65a66e80b534">uint32_t</a></td>          <td class="paramname"><span class="paramname"><em>seed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>XXH32 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">input</td><td>输入数据指针 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+    <tr><td class="paramname">seed</td><td>种子值，默认为 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>32 位哈希值</dd></dl>
+<p>xxHash 是一种极速非加密哈希算法，XXH32 是其 32 位版本。 适用于哈希表、数据校验等非安全场景。 </p>
+
+<p class="definition">在文件 <a class="el" href="xxhash_8hpp_source.html">xxhash.hpp</a> 第 <a class="el" href="xxhash_8hpp_source.html#l00034">34</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="endian_8hpp_source.html#l00259">neforce::endian::read_le32()</a>, <a class="el" href="bit_8hpp_source.html#l00340">rotate_l32()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00034">XXH32()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="basic__string_8hpp_source.html#l02825">neforce::basic_string&lt; char &gt;::to_hash()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l01131">neforce::basic_string_view&lt; typename Traits::char_type, Traits &gt;::to_hash()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00034">XXH32()</a>.</p>
+
+</div>
+</div>
+<a id="gadea5654d5b5c346a1c3169534a62941f" name="gadea5654d5b5c346a1c3169534a62941f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadea5654d5b5c346a1c3169534a62941f">&#9670;&#160;</a></span>XXH3_64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::XXH3_64 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>XXH3_64bits 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>输入数据指针 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>64 位哈希值</dd></dl>
+<p>XXH3 是 xxHash 系列的最新版本，在 64 位平台上速度极快，适合大数据量哈希。 </p>
+
+<p class="reference">引用了 <a class="el" href="type__erase_8hpp_source.html#l00395">data()</a> , 以及 <a class="el" href="#gadea5654d5b5c346a1c3169534a62941f">XXH3_64()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#gadea5654d5b5c346a1c3169534a62941f">XXH3_64()</a>.</p>
+
+</div>
+</div>
+<a id="ga78fcbfa4542424810750fc62137a3579" name="ga78fcbfa4542424810750fc62137a3579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga78fcbfa4542424810750fc62137a3579">&#9670;&#160;</a></span>XXH64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a> neforce::XXH64 </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>input</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___core_types.html#ga33de6a1cba865b86a4bc63036a465c0f">uint64_t</a></td>          <td class="paramname"><span class="paramname"><em>seed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>XXH64 哈希算法 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">input</td><td>输入数据指针 </td></tr>
+    <tr><td class="paramname">len</td><td>数据长度 </td></tr>
+    <tr><td class="paramname">seed</td><td>种子值，默认为 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>64 位哈希值</dd></dl>
+<p>xxHash 的 64 位版本，适合中等到大型数据的哈希。 在 64 位平台上速度极快。 </p>
+
+<p class="definition">在文件 <a class="el" href="xxhash_8hpp_source.html">xxhash.hpp</a> 第 <a class="el" href="xxhash_8hpp_source.html#l00096">96</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="endian_8hpp_source.html#l00259">neforce::endian::read_le32()</a>, <a class="el" href="endian_8hpp_source.html#l00269">neforce::endian::read_le64()</a>, <a class="el" href="bit_8hpp_source.html#l00359">rotate_l64()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00096">XXH64()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="basic__string_8hpp_source.html#l02825">neforce::basic_string&lt; char &gt;::to_hash()</a>, <a class="el" href="basic__string__view_8hpp_source.html#l01131">neforce::basic_string_view&lt; typename Traits::char_type, Traits &gt;::to_hash()</a> , 以及 <a class="el" href="xxhash_8hpp_source.html#l00096">XXH64()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

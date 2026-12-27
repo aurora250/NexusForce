@@ -7,7 +7,7 @@ var classneforce_1_1normal__iterator =
     [ "reference", "classneforce_1_1normal__iterator.html#a29162ff5cb697db7c937373bc2fbf6ce", null ],
     [ "value_type", "classneforce_1_1normal__iterator.html#a754ea8a5b55a988e4edb76e2f1fa93c1", null ],
     [ "normal_iterator", "classneforce_1_1normal__iterator.html#a191b68815c9e0f66af4a3d1d75f2846b", null ],
-    [ "normal_iterator", "classneforce_1_1normal__iterator.html#add3917ffcc4bea2b0b211ed72fe89e3a", null ],
+    [ "normal_iterator", "classneforce_1_1normal__iterator.html#a4782b11c780bc60d0107c242766e1ae0", null ],
     [ "normal_iterator", "classneforce_1_1normal__iterator.html#ae1f50db534b1b31e85bdbbdd3ab7a9da", null ],
     [ "base", "classneforce_1_1normal__iterator.html#a06667e185775f693d23f343d1ac57151", null ],
     [ "operator*", "classneforce_1_1normal__iterator.html#a57470214c27e88e2d21c6126ce082c31", null ],

@@ -750,9 +750,9 @@ string sys_console::password(const string_view prompt, const char mask, const bo
     return password;
 }
 
-void sys_console::set_color(const integer32& color) {
+void sys_console::set_color(const int color) {
     lock<mutex> lock(mutex_);
-    print_string_unsafe("\033[" + color.to_string() + "m");
+    print_string_unsafe("\033[" + to_string(color) + "m");
 }
 
 void sys_console::set_color(const color& color, const bool use_256_color) {
@@ -870,9 +870,9 @@ string sys_console::parse_clipboard_response(const string_view buffer, size_t* c
     return base64_decode(payload);
 }
 
-string sys_console::read_clipboard(const int timeout_ms) {
+string sys_console::read_clipboard(const milliseconds timeout) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    (void) timeout_ms;
+    (void) timeout;
     return get_windows_clipboard();
 #else
     if (::isatty(in_) != 1) {
@@ -904,7 +904,7 @@ string sys_console::read_clipboard(const int timeout_ms) {
 
     string collected;
     string decoded;
-    const auto deadline = steady_clock::now() + milliseconds(timeout_ms);
+    const auto deadline = steady_clock::now() + timeout;
 
     while (steady_clock::now() < deadline) {
         ::pollfd entry{};

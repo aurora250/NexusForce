@@ -27,8 +27,8 @@ void redis_rate_limiter_filter::set_transport(shared_ptr<redis_transport> transp
 
 string redis_rate_limiter_filter::lua_script() { return script; }
 
-vector<string> redis_rate_limiter_filter::build_eval_args(const string_view key, const string_view window_ms) {
-    return {"EVAL", lua_script(), "1", string(key.data(), key.size()), string(window_ms)};
+vector<string> redis_rate_limiter_filter::build_eval_args(const string_view key, const string_view window) {
+    return {"EVAL", lua_script(), "1", string(key.data(), key.size()), string(window)};
 }
 
 string redis_rate_limiter_filter::build_key(const http_request& request) const {
@@ -75,30 +75,36 @@ shared_ptr<redis_transport> redis_rate_limiter_filter::make_redirect_transport(c
     return transport;
 }
 
-bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& current, int64_t& ttl_ms) {
+bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& current, milliseconds& ttl) {
     // TODO: P2 move Redis EVAL and connection establishment out of this global mutex with a pooled client;
     // slow Redis currently serializes every request on this filter.
     lock<mutex> lk(mutex_);
     struct slow_io_guard {
-        int64_t started_ms{0};
-        int64_t threshold_ms{0};
+        milliseconds started{0};
+        milliseconds threshold{0};
         atomic<bool>* warned{nullptr};
+
         ~slow_io_guard() {
-            if (warned == nullptr || threshold_ms <= 0) {
-                return;
-            }
-            const int64_t elapsed = time_cast<milliseconds>(steady_clock::now().since_epoch()).count() - started_ms;
-            if (elapsed >= threshold_ms && !warned->load()) {
-                warned->store(true);
-                eprintln("[WARN] redis_rate_limiter: Redis connect/EVAL exceeded ", threshold_ms, " ms (elapsed ",
-                         elapsed,
-                         " ms). Check Redis latency/timeout or inject a transport with a shorter socket timeout.");
+            try {
+                if (warned == nullptr || threshold.count() <= 0) {
+                    return;
+                }
+                const milliseconds elapsed = steady_clock::now_milliseconds() - started;
+                if (elapsed >= threshold && !warned->load()) {
+                    warned->store(true);
+                    eprintfln("[WARN] redis_rate_limiter: Redis connect/EVAL exceeded {} ms (elapsed {} ms). "
+                              "Check Redis latency/timeout or inject a transport with a shorter socket timeout.",
+                              threshold.count(), elapsed.count());
+                }
+                // NOLINTNEXTLINE(bugprone-empty-catch)
+            } catch (...) {
+                // ignore
             }
         }
     };
     slow_io_guard io_guard;
-    io_guard.started_ms = time_cast<milliseconds>(steady_clock::now().since_epoch()).count();
-    io_guard.threshold_ms = options_.slow_io_warning_threshold.count();
+    io_guard.started = steady_clock::now_milliseconds();
+    io_guard.threshold = options_.slow_io_warning_threshold;
     io_guard.warned = &slow_io_warned_;
     if (!transport_) {
         return false;
@@ -129,7 +135,7 @@ bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& curren
             reply.element(0).type == redis_reply_type::integer_value &&
             reply.element(1).type == redis_reply_type::integer_value) {
             current = reply.element(0).number;
-            ttl_ms = reply.element(1).number;
+            ttl = reply.element(1).number;
             return true;
         }
         if (!reply.is_error()) {
@@ -150,7 +156,7 @@ bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& curren
                 reply.element(0).type == redis_reply_type::integer_value &&
                 reply.element(1).type == redis_reply_type::integer_value) {
                 current = reply.element(0).number;
-                ttl_ms = reply.element(1).number;
+                ttl = reply.element(1).number;
                 return true;
             }
             if (!reply.is_error()) {
@@ -171,7 +177,7 @@ bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& curren
                     reply.element(0).type == redis_reply_type::integer_value &&
                     reply.element(1).type == redis_reply_type::integer_value) {
                     current = reply.element(0).number;
-                    ttl_ms = reply.element(1).number;
+                    ttl = reply.element(1).number;
                     return true;
                 }
                 return false;
@@ -184,13 +190,13 @@ bool redis_rate_limiter_filter::consume_redis(const string& key, int64_t& curren
 }
 
 void redis_rate_limiter_filter::apply_headers(http_response& response, const uint64_t limit, const uint64_t remaining,
-                                              const uint64_t reset_seconds) const {
+                                              const seconds reset) const {
     if (!options_.emit_rate_limit_headers) {
         return;
     }
     response.set_header("X-RateLimit-Limit", to_string(limit));
     response.set_header("X-RateLimit-Remaining", to_string(remaining));
-    response.set_header("X-RateLimit-Reset", to_string(reset_seconds));
+    response.set_header("X-RateLimit-Reset", to_string(reset.count()));
 }
 
 bool redis_rate_limiter_filter::apply_fallback(const string& key, http_response& response) {
@@ -201,17 +207,17 @@ bool redis_rate_limiter_filter::apply_fallback(const string& key, http_response&
         response.set_header("X-RateLimit-Fallback", "1");
     }
     if (!allowed) {
-        const uint64_t retry_after = state.retry_after_seconds > 0 ? state.retry_after_seconds : 1;
+        const seconds retry_after = state.retry_after.count() > 0 ? state.retry_after : 1;
         response.status = http_status::too_many_requests;
         response.status_message = "Too Many Requests";
         response.set_content_type(http_content::PLAIN_TEXT());
         response.body = "Rate limit exceeded. Please try again later.";
-        response.set_header(http_key::Retry_After(), to_string(retry_after));
+        response.set_header(http_key::Retry_After(), to_string(retry_after.count()));
         apply_headers(response, static_cast<uint64_t>(state.limit), 0, retry_after);
         return false;
     }
     apply_headers(response, static_cast<uint64_t>(state.limit), static_cast<uint64_t>(state.remaining),
-                  state.retry_after_seconds);
+                  state.retry_after);
     return true;
 }
 
@@ -245,27 +251,27 @@ bool redis_rate_limiter_filter::pre_filter(http_request& request, http_response&
     const string key = build_key(request);
 
     int64_t current = 0;
-    int64_t ttl_ms = 0;
-    if (!consume_redis(key, current, ttl_ms)) {
+    milliseconds ttl = 0;
+    if (!consume_redis(key, current, ttl)) {
         return apply_failure_policy(key, response);
     }
 
     const uint64_t limit = options_.limit;
     const uint64_t consumed = current < 0 ? 0 : static_cast<uint64_t>(current);
     const uint64_t remaining = consumed >= limit ? 0 : limit - consumed;
-    const uint64_t reset_seconds = ttl_ms > 0 ? (static_cast<uint64_t>(ttl_ms) + 999U) / 1000U : 1U;
+    const seconds reset = ttl.count() > 0 ? time_cast<seconds>(ttl + milliseconds{999}) : 1;
 
     if (consumed > limit) {
         response.status = http_status::too_many_requests;
         response.status_message = "Too Many Requests";
         response.set_content_type(http_content::PLAIN_TEXT());
         response.body = "Rate limit exceeded. Please try again later.";
-        response.set_header(http_key::Retry_After(), to_string(reset_seconds));
-        apply_headers(response, limit, 0, reset_seconds);
+        response.set_header(http_key::Retry_After(), to_string(reset.count()));
+        apply_headers(response, limit, 0, reset);
         return false;
     }
 
-    apply_headers(response, limit, remaining, reset_seconds);
+    apply_headers(response, limit, remaining, reset);
     return true;
 }
 

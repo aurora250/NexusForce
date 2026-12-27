@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1system__signal_1_1pending__notification" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::system_signal::pending_notification</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1system__signal_1_1pending__notification_1a4119125cd7c912637d4c4193713df559" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref></type>
+        <definition>notification neforce::system_signal::pending_notification::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>neforce::system_signal::pending_notification::value</qualifiedname>
+        <briefdescription>
+<para>通知 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="225" column="22" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1system__signal_1_1pending__notification_1acc3f13d505a75940e6a99b4fcc338cbd" prot="public" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* neforce::system_signal::pending_notification::context</definition>
+        <argsstring></argsstring>
+        <name>context</name>
+        <qualifiedname>neforce::system_signal::pending_notification::context</qualifiedname>
+        <briefdescription>
+<para>上下文数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="226" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1system__signal_1_1pending__notification_1a17458b9657879817a95ec71b48feeb13" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::system_signal::pending_notification::timestamp</definition>
+        <argsstring></argsstring>
+        <name>timestamp</name>
+        <qualifiedname>neforce::system_signal::pending_notification::timestamp</qualifiedname>
+        <briefdescription>
+<para>时间戳 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="227" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="227" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1system__signal_1_1pending__notification_1a334bafa290fe63f9ee0285ab4a6e76a8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::system_signal::pending_notification::pending_notification</definition>
+        <argsstring>(const notification value, void *context, const steady_clock::time_point timestamp)</argsstring>
+        <name>pending_notification</name>
+        <qualifiedname>neforce::system_signal::pending_notification::pending_notification</qualifiedname>
+        <param>
+          <type>const <ref refid="structneforce_1_1system__signal_1_1notification" kindref="compound">notification</ref></type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+          <declname>timestamp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="229" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="229" bodyend="232"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>待处理通知 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::system_signal::notification</label>
+        <link refid="structneforce_1_1system__signal_1_1notification"/>
+      </node>
+      <node id="1">
+        <label>neforce::system_signal::pending_notification</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>value</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>timestamp</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" line="224" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/system/signal.hpp" bodystart="224" bodyend="233"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1system__signal_1_1pending__notification_1acc3f13d505a75940e6a99b4fcc338cbd" prot="public" virt="non-virtual"><scope>neforce::system_signal::pending_notification</scope><name>context</name></member>
+      <member refid="structneforce_1_1system__signal_1_1pending__notification_1a334bafa290fe63f9ee0285ab4a6e76a8" prot="public" virt="non-virtual"><scope>neforce::system_signal::pending_notification</scope><name>pending_notification</name></member>
+      <member refid="structneforce_1_1system__signal_1_1pending__notification_1a17458b9657879817a95ec71b48feeb13" prot="public" virt="non-virtual"><scope>neforce::system_signal::pending_notification</scope><name>timestamp</name></member>
+      <member refid="structneforce_1_1system__signal_1_1pending__notification_1a4119125cd7c912637d4c4193713df559" prot="public" virt="non-virtual"><scope>neforce::system_signal::pending_notification</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

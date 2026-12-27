@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1dns__cache_1_1entry" kind="struct" language="C++" prot="private">
+    <compoundname>neforce::dns_cache::entry</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1dns__cache_1_1entry_1a6c9e70a5dbad892e331c59184cea411d" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1dns__query__result" kindref="compound">dns_query_result</ref></type>
+        <definition>dns_query_result neforce::dns_cache::entry::result</definition>
+        <argsstring></argsstring>
+        <name>result</name>
+        <qualifiedname>neforce::dns_cache::entry::result</qualifiedname>
+        <briefdescription>
+<para>查询结果 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" line="84" column="26" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__cache_1_1entry_1ad17569c950b476c32a1a8899563fb558" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1steady__clock_1a571235516977f769fec5e0eaaf49e077" kindref="member">steady_clock::time_point</ref></type>
+        <definition>steady_clock::time_point neforce::dns_cache::entry::inserted_at</definition>
+        <argsstring></argsstring>
+        <name>inserted_at</name>
+        <qualifiedname>neforce::dns_cache::entry::inserted_at</qualifiedname>
+        <briefdescription>
+<para>写入时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" line="85" column="34" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__cache_1_1entry_1a76e252628f34386d78016d0c94d13624" prot="public" static="no" mutable="no">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::dns_cache::entry::ttl</definition>
+        <argsstring></argsstring>
+        <name>ttl</name>
+        <qualifiedname>neforce::dns_cache::entry::ttl</qualifiedname>
+        <briefdescription>
+<para>生效 TTL </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" line="86" column="17" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" bodystart="86" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="variable" id="structneforce_1_1dns__cache_1_1entry_1a03b43d0a0535251ab6898c287069a954" prot="public" static="no" mutable="no">
+        <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
+        <definition>string neforce::dns_cache::entry::ecs_scope</definition>
+        <argsstring></argsstring>
+        <name>ecs_scope</name>
+        <qualifiedname>neforce::dns_cache::entry::ecs_scope</qualifiedname>
+        <briefdescription>
+<para>ECS 作用域，空表示未指定 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" line="87" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" bodystart="87" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>缓存条目内部结构 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="11">
+        <label>neforce::basic_string&lt; char &gt;</label>
+        <link refid="classneforce_1_1basic__string"/>
+        <childnode refid="12" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>neforce::dns_cache::entry</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>result</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>inserted_at</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>ttl</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>ecs_scope</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>neforce::dns_query_result</label>
+        <link refid="structneforce_1_1dns__query__result"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>additional</edgelabel>
+          <edgelabel>answers</edgelabel>
+          <edgelabel>authorities</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>query_time</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>edns_options</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>neforce::duration&lt; int64_t &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="6">
+        <label>neforce::duration&lt; int64_t, milli &gt;</label>
+        <link refid="structneforce_1_1duration"/>
+      </node>
+      <node id="8">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>neforce::icollector&lt; T &gt;</label>
+        <link refid="structneforce_1_1icollector"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>neforce::icommon&lt; T &gt;</label>
+        <link refid="structneforce_1_1icommon"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>neforce::icomparable&lt; T &gt;</label>
+        <link refid="structneforce_1_1icomparable"/>
+      </node>
+      <node id="13">
+        <label>neforce::ihashable&lt; T &gt;</label>
+        <link refid="structneforce_1_1ihashable"/>
+      </node>
+      <node id="9">
+        <label>neforce::time_point&lt; steady_clock &gt;</label>
+        <link refid="structneforce_1_1time__point"/>
+      </node>
+      <node id="7">
+        <label>neforce::vector&lt; neforce::dns_edns_option &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>neforce::vector&lt; neforce::dns_record &gt;</label>
+        <link refid="classneforce_1_1vector"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" line="83" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/dns/dns_cache.hpp" bodystart="83" bodyend="88"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1dns__cache_1_1entry_1a03b43d0a0535251ab6898c287069a954" prot="public" virt="non-virtual"><scope>neforce::dns_cache::entry</scope><name>ecs_scope</name></member>
+      <member refid="structneforce_1_1dns__cache_1_1entry_1ad17569c950b476c32a1a8899563fb558" prot="public" virt="non-virtual"><scope>neforce::dns_cache::entry</scope><name>inserted_at</name></member>
+      <member refid="structneforce_1_1dns__cache_1_1entry_1a6c9e70a5dbad892e331c59184cea411d" prot="public" virt="non-virtual"><scope>neforce::dns_cache::entry</scope><name>result</name></member>
+      <member refid="structneforce_1_1dns__cache_1_1entry_1a76e252628f34386d78016d0c94d13624" prot="public" virt="non-virtual"><scope>neforce::dns_cache::entry</scope><name>ttl</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

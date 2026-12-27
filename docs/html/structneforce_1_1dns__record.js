@@ -1,21 +1,40 @@
 var structneforce_1_1dns__record =
 [
     [ "raw", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435", [
+      [ "RAW_RR", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435af9bcb8c04a23b034b5b570a6d5eee0e1", null ],
       [ "A", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a11bd410cd63d9f8323566189cc4af2ee", null ],
       [ "NS", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9fd6696cac7c9d4037c2cd61155efc23", null ],
       [ "CNAME", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a7777541bc446baafd900e56be271dfde", null ],
       [ "SOA", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a556ecbc1c46f94488afd231e78be0695", null ],
       [ "PTR", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a92d1e6055a192028d9d483d9b30bdb72", null ],
+      [ "HINFO", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435ae65c2549610725a29d3017a8de0a807a", null ],
       [ "MX", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a3c664fd85387cbca373c05db3e988d05", null ],
       [ "TXT", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a9a05a2060cdedb3db6fc2e7b12c78cfe", null ],
+      [ "SIG", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a33b6c34a8625daba60c02bcc869ca028", null ],
       [ "AAAA", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a1bfb5bacebcce15040018f3ccf5d58e3", null ],
-      [ "SRV", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435aad8480a7b1c42012aa57e8de759a74b0", null ]
+      [ "SRV", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435aad8480a7b1c42012aa57e8de759a74b0", null ],
+      [ "NAPTR", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a5f374e999746b950bb3884d2287b253e", null ],
+      [ "DS", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a0234bbfb21acae413f1ac4060db84793", null ],
+      [ "SSHFP", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a31f00cfc512d533f6009fdbb73ea66ae", null ],
+      [ "RRSIG", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a4ab156fb32e6a52cc2356e5cf87c0ad6", null ],
+      [ "NSEC", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a0098ca0d04950a3e0eb64caa825a85a0", null ],
+      [ "DNSKEY", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a2f4603c43438398cd683cbdedef16c6e", null ],
+      [ "NSEC3", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a89bb61cfa4ab47923319f680c3fa646c", null ],
+      [ "NSEC3PARAM", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a3a337cd5d51df1478887aacee54475fe", null ],
+      [ "TLSA", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435aecf21dc5ed9343bf6d9fffaf07f43e1a", null ],
+      [ "SVCB", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a4a6f2510c329944ca2c694f0762dd907", null ],
+      [ "HTTPS", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a93515963f183aa45a79bfeaaffb79f5d", null ],
+      [ "ANY", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a03c158f1bde458e9be6dbb473e7d796b", null ],
+      [ "URI", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435ad29e64e435a046126ef96a633beeb0f2", null ],
+      [ "CAA", "structneforce_1_1dns__record.html#a03c1de9f39f60c8ee0e065f5d10fd435a225e7e414200acafa1da0500dd4f725a", null ]
     ] ],
-    [ "dns_record", "structneforce_1_1dns__record.html#a8c34354dec050aca18e755d1cf621c46", null ],
-    [ "dns_record", "structneforce_1_1dns__record.html#afa067f0d368172495c81d231743a14fb", null ],
+    [ "dns_record", "structneforce_1_1dns__record.html#aa65c106aeee214310fe28063b5bfcad6", null ],
+    [ "effective_type", "structneforce_1_1dns__record.html#a4958f6fcde9640f3e830c135267cb2c6", null ],
     [ "class_type", "structneforce_1_1dns__record.html#aeac4b605209bdb3a5a70897d15f4e165", null ],
     [ "data", "structneforce_1_1dns__record.html#a8b8fb17c9fc80622a7005225a7ea867b", null ],
     [ "name", "structneforce_1_1dns__record.html#ac087666e1c452a42a79960c62a88407a", null ],
-    [ "ttl", "structneforce_1_1dns__record.html#a82660a9363319aaadeec407152f69778", null ],
-    [ "type", "structneforce_1_1dns__record.html#a45e5bd9d30fd495a6825cbe5ef163adf", null ]
+    [ "rdata", "structneforce_1_1dns__record.html#a842dbf788aeb68982e976e430a9ca67d", null ],
+    [ "ttl", "structneforce_1_1dns__record.html#a9bb9dae4a668849dffdcbc086c59e66f", null ],
+    [ "type", "structneforce_1_1dns__record.html#a45e5bd9d30fd495a6825cbe5ef163adf", null ],
+    [ "wire_type", "structneforce_1_1dns__record.html#a691fbe73afa04f63356c7e4d2c5629f0", null ]
 ];

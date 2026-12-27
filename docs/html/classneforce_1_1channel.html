@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::channel&lt; T &gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1channel.html','','classneforce_1_1channel-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1channel.html','','classneforce_1_1channel-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -89,7 +110,7 @@ $(function(){initNavTree('classneforce_1_1channel.html','','classneforce_1_1chan
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">neforce::channel&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___channel.html">消息通道</a></div></div></div>
+  <div class="headertitle"><div class="title">neforce::channel&lt; T &gt; 模板类 参考<div class="ingroups"><a class="el" href="group___async_components.html">异步组件</a> &raquo; <a class="el" href="group___channel.html">消息通道</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -98,9 +119,16 @@ $(function(){initNavTree('classneforce_1_1channel.html','','classneforce_1_1chan
 
 <p><code>#include &lt;<a class="el" href="channel_8hpp_source.html">channel.hpp</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:read_5Fawaiter" id="r_read_5Fawaiter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1channel_1_1read__awaiter.html">read_awaiter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程读等待器  <a href="classneforce_1_1channel_1_1read__awaiter.html#details">更多...</a><br /></td></tr>
+<tr class="memitem:write_5Fawaiter" id="r_write_5Fawaiter"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classneforce_1_1channel_1_1write__awaiter.html">write_awaiter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程写等待器  <a href="classneforce_1_1channel_1_1write__awaiter.html#details">更多...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a598d731e1bd7c13fac998f9f3d1c53fa" id="r_a598d731e1bd7c13fac998f9f3d1c53fa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a> (<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> capacity=<a class="el" href="#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a>)</td></tr>
+<tr class="memitem:a598d731e1bd7c13fac998f9f3d1c53fa" id="r_a598d731e1bd7c13fac998f9f3d1c53fa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a598d731e1bd7c13fac998f9f3d1c53fa">channel</a> (size_t capacity=<a class="el" href="#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a>)</td></tr>
 <tr class="memdesc:a598d731e1bd7c13fac998f9f3d1c53fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数  <br /></td></tr>
 <tr class="memitem:a7b8ecd5e83a5799f654e6a9719ba7832" id="r_a7b8ecd5e83a5799f654e6a9719ba7832"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7b8ecd5e83a5799f654e6a9719ba7832">try_write</a> (T value)</td></tr>
 <tr class="memdesc:a7b8ecd5e83a5799f654e6a9719ba7832"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试发送消息（非阻塞）  <br /></td></tr>
@@ -110,19 +138,35 @@ Public 成员函数</h2></td></tr>
 <tr class="memdesc:a7adaaf6ab1ccbe48b3d7dc1172dfaf0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试读取消息（非阻塞）  <br /></td></tr>
 <tr class="memitem:a096c8dde9767ab01c4bdc83213bd9130" id="r_a096c8dde9767ab01c4bdc83213bd9130"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a096c8dde9767ab01c4bdc83213bd9130">read</a> (T &amp;out)</td></tr>
 <tr class="memdesc:a096c8dde9767ab01c4bdc83213bd9130"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取消息（阻塞直到有数据或通道关闭）  <br /></td></tr>
-<tr class="memitem:ad339ddd5118594bf8710e7a0049aea4c" id="r_ad339ddd5118594bf8710e7a0049aea4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad339ddd5118594bf8710e7a0049aea4c">close</a> ()</td></tr>
-<tr class="memdesc:ad339ddd5118594bf8710e7a0049aea4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭通道  <br /></td></tr>
-<tr class="memitem:a38b396a73521135ecc7b636f2d2ee7e3" id="r_a38b396a73521135ecc7b636f2d2ee7e3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a38b396a73521135ecc7b636f2d2ee7e3">is_closed</a> () const noexcept</td></tr>
-<tr class="memdesc:a38b396a73521135ecc7b636f2d2ee7e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查通道是否已关闭  <br /></td></tr>
-<tr class="memitem:af140a5871fc486ef653dd96b5680ab6a" id="r_af140a5871fc486ef653dd96b5680ab6a"><td class="memItemLeft"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af140a5871fc486ef653dd96b5680ab6a">size</a> () const noexcept</td></tr>
-<tr class="memdesc:af140a5871fc486ef653dd96b5680ab6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前缓冲消息数量  <br /></td></tr>
-<tr class="memitem:aac2bc4d6d65fe46a6b1092e0edb69d61" id="r_aac2bc4d6d65fe46a6b1092e0edb69d61"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aac2bc4d6d65fe46a6b1092e0edb69d61">empty</a> () const noexcept</td></tr>
-<tr class="memdesc:aac2bc4d6d65fe46a6b1092e0edb69d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查缓冲区是否为空  <br /></td></tr>
+<tr class="memitem:a2ab046b8bec66a5cc2840f28a53cd955" id="r_a2ab046b8bec66a5cc2840f28a53cd955"><td class="memItemLeft"><a id="a2ab046b8bec66a5cc2840f28a53cd955" name="a2ab046b8bec66a5cc2840f28a53cd955"></a>
+void&#160;</td><td class="memItemRight"><b>close</b> () noexcept</td></tr>
+<tr class="memdesc:a2ab046b8bec66a5cc2840f28a53cd955"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭通道 <br /></td></tr>
+<tr class="memitem:a38b396a73521135ecc7b636f2d2ee7e3" id="r_a38b396a73521135ecc7b636f2d2ee7e3"><td class="memItemLeft"><a id="a38b396a73521135ecc7b636f2d2ee7e3" name="a38b396a73521135ecc7b636f2d2ee7e3"></a>
+bool&#160;</td><td class="memItemRight"><b>is_closed</b> () const noexcept</td></tr>
+<tr class="memdesc:a38b396a73521135ecc7b636f2d2ee7e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查通道是否已关闭 <br /></td></tr>
+<tr class="memitem:af140a5871fc486ef653dd96b5680ab6a" id="r_af140a5871fc486ef653dd96b5680ab6a"><td class="memItemLeft"><a id="af140a5871fc486ef653dd96b5680ab6a" name="af140a5871fc486ef653dd96b5680ab6a"></a>
+size_t&#160;</td><td class="memItemRight"><b>size</b> () const noexcept</td></tr>
+<tr class="memdesc:af140a5871fc486ef653dd96b5680ab6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前缓冲消息数量 <br /></td></tr>
+<tr class="memitem:aac2bc4d6d65fe46a6b1092e0edb69d61" id="r_aac2bc4d6d65fe46a6b1092e0edb69d61"><td class="memItemLeft"><a id="aac2bc4d6d65fe46a6b1092e0edb69d61" name="aac2bc4d6d65fe46a6b1092e0edb69d61"></a>
+bool&#160;</td><td class="memItemRight"><b>empty</b> () const noexcept</td></tr>
+<tr class="memdesc:aac2bc4d6d65fe46a6b1092e0edb69d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查缓冲区是否为空 <br /></td></tr>
+<tr class="memitem:a5c14b14b25f7ccb86f4a0809e5b76c2a" id="r_a5c14b14b25f7ccb86f4a0809e5b76c2a"><td class="memItemLeft"><a class="el" href="classneforce_1_1channel_1_1read__awaiter.html">read_awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c14b14b25f7ccb86f4a0809e5b76c2a">async_read</a> ()</td></tr>
+<tr class="memdesc:a5c14b14b25f7ccb86f4a0809e5b76c2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程读取  <br /></td></tr>
+<tr class="memitem:a2e36eb8ba340be39025c2a35345a39b8" id="r_a2e36eb8ba340be39025c2a35345a39b8"><td class="memItemLeft"><a class="el" href="classneforce_1_1channel_1_1write__awaiter.html">write_awaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2e36eb8ba340be39025c2a35345a39b8">async_write</a> (T value)</td></tr>
+<tr class="memdesc:a2e36eb8ba340be39025c2a35345a39b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">协程写入  <br /></td></tr>
+<tr class="memitem:a36806eeb9f40c1de7acab6588056ccc8" id="r_a36806eeb9f40c1de7acab6588056ccc8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36806eeb9f40c1de7acab6588056ccc8">register_reader</a> (inner::channel_read_node&lt; T &gt; *node)</td></tr>
+<tr class="memdesc:a36806eeb9f40c1de7acab6588056ccc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册读节点  <br /></td></tr>
+<tr class="memitem:a3a480a58755e52e7b8bf36d943508378" id="r_a3a480a58755e52e7b8bf36d943508378"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a480a58755e52e7b8bf36d943508378">register_writer</a> (inner::channel_write_node&lt; T &gt; *node)</td></tr>
+<tr class="memdesc:a3a480a58755e52e7b8bf36d943508378"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册写节点  <br /></td></tr>
+<tr class="memitem:aacd0445749b5dee87a099eeed693275c" id="r_aacd0445749b5dee87a099eeed693275c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aacd0445749b5dee87a099eeed693275c">remove_reader</a> (inner::channel_read_node&lt; T &gt; *node) noexcept</td></tr>
+<tr class="memdesc:aacd0445749b5dee87a099eeed693275c"><td class="mdescLeft">&#160;</td><td class="mdescRight">从读队列移除节点  <br /></td></tr>
+<tr class="memitem:a9e2858ee1f1f54c6f3c3c6a7c85771c9" id="r_a9e2858ee1f1f54c6f3c3c6a7c85771c9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9e2858ee1f1f54c6f3c3c6a7c85771c9">remove_writer</a> (inner::channel_write_node&lt; T &gt; *node) noexcept</td></tr>
+<tr class="memdesc:a9e2858ee1f1f54c6f3c3c6a7c85771c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">从写队列移除节点  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 静态 Public 属性</h2></td></tr>
 <tr class="memitem:ae6322a7c1e24181c2d4e14cd95955c1a" id="r_ae6322a7c1e24181c2d4e14cd95955c1a"><td class="memItemLeft"><a id="ae6322a7c1e24181c2d4e14cd95955c1a" name="ae6322a7c1e24181c2d4e14cd95955c1a"></a>
-static constexpr <a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&#160;</td><td class="memItemRight"><b>capacity_max</b> = <a class="el" href="classneforce_1_1numeric__traits.html">numeric_traits</a>&lt;<a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a>&gt;<a class="el" href="group___compare_algorithms.html#gacc7ec6cd2134fb437b992f481b7e5057">::max</a>()</td></tr>
+static constexpr size_t&#160;</td><td class="memItemRight"><b>capacity_max</b></td></tr>
 <tr class="memdesc:ae6322a7c1e24181c2d4e14cd95955c1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">最大容量常量 <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
@@ -134,10 +178,9 @@ class neforce::channel&lt; T &gt;</div><p>有限容量的 CSP 消息通道 </p>
   </table>
   </dd>
 </dl>
-<p>支持多生产者/多消费者的线程安全消息通道。 容量为 0 表示无缓冲（同步握手），capacity_max 表示无上限。</p>
-<dl class="section note"><dt>注解</dt><dd>容量耗尽时写入阻塞，无数据时读取阻塞。 </dd></dl>
+<p>容量为 0 表示无缓冲（同步握手），capacity_max 表示无上限。 关闭后新操作返回 broken_pipe，已挂起的等待者以 operation_canceled 唤醒。 </p>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00034">34</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00093">93</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a598d731e1bd7c13fac998f9f3d1c53fa" name="a598d731e1bd7c13fac998f9f3d1c53fa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a598d731e1bd7c13fac998f9f3d1c53fa">&#9670;&#160;</a></span>channel()</h2>
@@ -153,7 +196,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::channel </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a></td>          <td class="paramname"><span class="paramname"><em>capacity</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a></span></td><td>)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>capacity</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ae6322a7c1e24181c2d4e14cd95955c1a">capacity_max</a></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -171,22 +214,16 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="exception"><dt>异常</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1value__exception.html" title="变量处理异常">value_exception</a></td><td><a class="el" href="#ae6322a7c1e24181c2d4e14cd95955c1a" title="最大容量常量">capacity_max</a> 容量不合法时抛出 </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00048">48</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00482">482</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="channel_8hpp_source.html#l00057">capacity_max</a>.</p>
+<p class="reference">引用了 <a class="el" href="channel_8hpp_source.html#l00098">capacity_max</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">成员函数说明</h2>
-<a id="ad339ddd5118594bf8710e7a0049aea4c" name="ad339ddd5118594bf8710e7a0049aea4c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad339ddd5118594bf8710e7a0049aea4c">&#9670;&#160;</a></span>close()</h2>
+<a id="a5c14b14b25f7ccb86f4a0809e5b76c2a" name="a5c14b14b25f7ccb86f4a0809e5b76c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c14b14b25f7ccb86f4a0809e5b76c2a">&#9670;&#160;</a></span>async_read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -197,7 +234,7 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::close </td>
+          <td class="memname"><a class="el" href="classneforce_1_1channel_1_1read__awaiter.html">read_awaiter</a> <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::async_read </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -210,15 +247,15 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>关闭通道 </p>
-<p>关闭后不再接受新消息，唤醒所有等待的读写线程。 已缓冲的数据仍可读取。 </p>
+<p>协程读取 </p>
+<dl class="section return"><dt>返回</dt><dd>读等待器，结果类型为 <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14" title="协程结果类型">result&lt;T&gt;</a> </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00134">134</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00673">673</a> 行定义.</p>
 
 </div>
 </div>
-<a id="aac2bc4d6d65fe46a6b1092e0edb69d61" name="aac2bc4d6d65fe46a6b1092e0edb69d61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac2bc4d6d65fe46a6b1092e0edb69d61">&#9670;&#160;</a></span>empty()</h2>
+<a id="a2e36eb8ba340be39025c2a35345a39b8" name="a2e36eb8ba340be39025c2a35345a39b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e36eb8ba340be39025c2a35345a39b8">&#9670;&#160;</a></span>async_write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,55 +266,31 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::empty </td>
+          <td class="memname"><a class="el" href="classneforce_1_1channel_1_1write__awaiter.html">write_awaiter</a> <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::async_write </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>检查缓冲区是否为空 </p>
-<dl class="section return"><dt>返回</dt><dd>为空返回 true </dd></dl>
+<p>协程写入 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>待写入的值 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>写等待器，结果类型为 <a class="el" href="group___coroutine.html#ga40d1af08f5dcd924d9f0953cde5c6d14" title="协程结果类型">result&lt;void&gt;</a> </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00162">162</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00680">680</a> 行定义.</p>
 
-</div>
-</div>
-<a id="a38b396a73521135ecc7b636f2d2ee7e3" name="a38b396a73521135ecc7b636f2d2ee7e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38b396a73521135ecc7b636f2d2ee7e3">&#9670;&#160;</a></span>is_closed()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::is_closed </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>检查通道是否已关闭 </p>
-<dl class="section return"><dt>返回</dt><dd>已关闭返回 true </dd></dl>
-
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00144">144</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -313,16 +326,16 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>读取成功返回 true，通道关闭且无数据返回 false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，关闭且无数据返回 false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00116">116</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00591">591</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="optional_8hpp_source.html#l00483">neforce::optional&lt; T &gt;::has_value()</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="reactor_8hpp_source.html#l00046">out</a>.</p>
 
 </div>
 </div>
-<a id="af140a5871fc486ef653dd96b5680ab6a" name="af140a5871fc486ef653dd96b5680ab6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af140a5871fc486ef653dd96b5680ab6a">&#9670;&#160;</a></span>size()</h2>
+<a id="a36806eeb9f40c1de7acab6588056ccc8" name="a36806eeb9f40c1de7acab6588056ccc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36806eeb9f40c1de7acab6588056ccc8">&#9670;&#160;</a></span>register_reader()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -333,23 +346,145 @@ template&lt;typename T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="group___platform_dependent_types.html#ga31f116430081a5b50d607a7dc714b717">size_t</a> <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::size </td>
+          <td class="memname">bool <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::register_reader </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
+          <td class="paramtype">inner::channel_read_node&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>当前缓冲消息数量 </p>
-<dl class="section return"><dt>返回</dt><dd>消息数量 </dd></dl>
+<p>注册读节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>读节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已同步投递返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00153">153</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00687">687</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="a3a480a58755e52e7b8bf36d943508378" name="a3a480a58755e52e7b8bf36d943508378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a480a58755e52e7b8bf36d943508378">&#9670;&#160;</a></span>register_writer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::register_writer </td>
+          <td>(</td>
+          <td class="paramtype">inner::channel_write_node&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册写节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>写节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>已同步写入返回 true </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00724">724</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="errc_8hpp_source.html#l00045">broken_pipe</a>, <a class="el" href="task_8hpp_source.html#l00080">neforce::make_error_code()</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
+
+</div>
+</div>
+<a id="aacd0445749b5dee87a099eeed693275c" name="aacd0445749b5dee87a099eeed693275c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd0445749b5dee87a099eeed693275c">&#9670;&#160;</a></span>remove_reader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::remove_reader </td>
+          <td>(</td>
+          <td class="paramtype">inner::channel_read_node&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从读队列移除节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>读节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00773">773</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9e2858ee1f1f54c6f3c3c6a7c85771c9" name="a9e2858ee1f1f54c6f3c3c6a7c85771c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e2858ee1f1f54c6f3c3c6a7c85771c9">&#9670;&#160;</a></span>remove_writer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classneforce_1_1channel.html">neforce::channel</a>&lt; T &gt;::remove_writer </td>
+          <td>(</td>
+          <td class="paramtype">inner::channel_write_node&lt; T &gt; *</td>          <td class="paramname"><span class="paramname"><em>node</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从写队列移除节点 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>写节点 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00787">787</a> 行定义.</p>
 
 </div>
 </div>
@@ -385,11 +520,11 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>读取成功返回 true，通道空或关闭且无数据返回 false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00100">100</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00566">566</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="optional_8hpp_source.html#l00483">neforce::optional&lt; T &gt;::has_value()</a>, <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a> , 以及 <a class="el" href="reactor_8hpp_source.html#l00046">out</a>.</p>
 
 </div>
 </div>
@@ -425,11 +560,11 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，通道已满或已关闭返回 false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，通道已满、已关闭或无缓冲时返回 false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00064">64</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00493">493</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -465,11 +600,11 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>发送成功返回 true，通道关闭返回 false </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>成功返回 true，通道关闭或消息入队失败返回 false </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00082">82</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="channel_8hpp_source.html">channel.hpp</a> 第 <a class="el" href="channel_8hpp_source.html#l00521">521</a> 行定义.</p>
 
-<p class="reference">引用了 <a class="el" href="shift_8hpp_source.html#l00312">neforce::move()</a>.</p>
+<p class="reference">引用了 <a class="el" href="file__constants_8hpp_source.html#l00190">current</a>, <a class="el" href="memory__order_8hpp_source.html#l00176">neforce::memory_order_acquire</a>, <a class="el" href="memory__order_8hpp_source.html#l00172">neforce::memory_order_relaxed</a>, <a class="el" href="memory__order_8hpp_source.html#l00178">neforce::memory_order_release</a> , 以及 <a class="el" href="shift_8hpp_source.html#l00347">neforce::move()</a>.</p>
 
 </div>
 </div>
@@ -490,7 +625,7 @@ template&lt;typename T&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1channel.html">channel</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

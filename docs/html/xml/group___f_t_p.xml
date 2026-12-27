@@ -1,0 +1,1048 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___f_t_p" kind="group">
+    <compoundname>FTP</compoundname>
+    <title>FTP</title>
+    <innerclass refid="classneforce_1_1ftp__client" prot="public">neforce::ftp_client</innerclass>
+    <innerclass refid="classneforce_1_1ftp__data__channel" prot="public">neforce::ftp_data_channel</innerclass>
+    <innerclass refid="classneforce_1_1ftp__data__listener" prot="public">neforce::ftp_data_listener</innerclass>
+    <innerclass refid="structneforce_1_1ftp__list__entry" prot="public">neforce::ftp_list_entry</innerclass>
+    <innerclass refid="structneforce_1_1ftp__response" prot="public">neforce::ftp_response</innerclass>
+    <innerclass refid="classneforce_1_1ftp__response__parser" prot="public">neforce::ftp_response_parser</innerclass>
+    <innerclass refid="structneforce_1_1ftp__tls__info" prot="public">neforce::ftp_tls_info</innerclass>
+    <innerclass refid="structneforce_1_1ftp__command" prot="public">neforce::ftp_command</innerclass>
+    <innerclass refid="classneforce_1_1ftp__server" prot="public">neforce::ftp_server</innerclass>
+    <innerclass refid="classneforce_1_1ftp__session" prot="public">neforce::ftp_session</innerclass>
+    <innerclass refid="classneforce_1_1ftp__socket" prot="public">neforce::ftp_socket</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___f_t_p_1ga7dd8f3d74d51f40b226ecdd908a5b925" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; ports &gt;</type>
+        <definition>optional&lt; ports &gt; neforce::parse_pasv_port</definition>
+        <argsstring>(string_view message)</argsstring>
+        <name>parse_pasv_port</name>
+        <qualifiedname>neforce::parse_pasv_port</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>解析 PASV 回复中的端口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>227 回复文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回端口，格式非法返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="154" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="154" declcolumn="12"/>
+        <references refid="group___f_t_p_1ga7dd8f3d74d51f40b226ecdd908a5b925">neforce::parse_pasv_port</references>
+        <referencedby refid="group___f_t_p_1ga7dd8f3d74d51f40b226ecdd908a5b925">neforce::parse_pasv_port</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1gab31ff2fea9229678007ee71063c5fb88" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>optional&lt; ports &gt;</type>
+        <definition>optional&lt; ports &gt; neforce::parse_epsv_port</definition>
+        <argsstring>(string_view message)</argsstring>
+        <name>parse_epsv_port</name>
+        <qualifiedname>neforce::parse_epsv_port</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>解析 EPSV 回复中的端口 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>229 回复文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回端口，格式非法返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="161" column="12" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="161" declcolumn="12"/>
+        <references refid="group___f_t_p_1gab31ff2fea9229678007ee71063c5fb88">neforce::parse_epsv_port</references>
+        <referencedby refid="group___f_t_p_1gab31ff2fea9229678007ee71063c5fb88">neforce::parse_epsv_port</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1gafeacd1ee4f8747cd680f960f8014d195" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::format_port_argument</definition>
+        <argsstring>(const ip_address &amp;address, ports port)</argsstring>
+        <name>format_port_argument</name>
+        <qualifiedname>neforce::format_port_argument</qualifiedname>
+        <param>
+          <type>const ip_address &amp;</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>ports</type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+<para>构造 PORT 命令参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>h1,h2,h3,h4,p1,p2</computeroutput> </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structftp__exception" kindref="compound">ftp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>地址不是 IPv4 或端口无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="170" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="170" declcolumn="10"/>
+        <references refid="group___f_t_p_1gafeacd1ee4f8747cd680f960f8014d195">neforce::format_port_argument</references>
+        <referencedby refid="group___f_t_p_1gafeacd1ee4f8747cd680f960f8014d195">neforce::format_port_argument</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1gadc9c2101b5341947ca001c77b608edcb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::format_eprt_argument</definition>
+        <argsstring>(const ip_address &amp;address, ports port)</argsstring>
+        <name>format_eprt_argument</name>
+        <qualifiedname>neforce::format_eprt_argument</qualifiedname>
+        <param>
+          <type>const ip_address &amp;</type>
+          <declname>address</declname>
+        </param>
+        <param>
+          <type>ports</type>
+          <declname>port</declname>
+        </param>
+        <briefdescription>
+<para>构造 EPRT 命令参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地地址 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>port</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地端口 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>|1|a.b.c.d|port|</computeroutput> 或 <computeroutput>|2|ipv6|port|</computeroutput> </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structftp__exception" kindref="compound">ftp_exception</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>端口无效时抛出 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="179" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="179" declcolumn="10"/>
+        <references refid="group___f_t_p_1gadc9c2101b5341947ca001c77b608edcb">neforce::format_eprt_argument</references>
+        <referencedby refid="group___f_t_p_1gadc9c2101b5341947ca001c77b608edcb">neforce::format_eprt_argument</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1gad1fca3bfa285d9d38c0c262cc2c440b2" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::parse_port_argument</definition>
+        <argsstring>(string_view argument, ip_address &amp;address)</argsstring>
+        <name>parse_port_argument</name>
+        <qualifiedname>neforce::parse_port_argument</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>argument</declname>
+        </param>
+        <param>
+          <type>ip_address &amp;</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+<para>解析 PORT 命令参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>命令参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="187" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="187" declcolumn="8"/>
+        <references refid="group___f_t_p_1gad1fca3bfa285d9d38c0c262cc2c440b2">neforce::parse_port_argument</references>
+        <referencedby refid="group___f_t_p_1gad1fca3bfa285d9d38c0c262cc2c440b2">neforce::parse_port_argument</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga0a2ab3d68959a6da147f6c7495862cf4" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::parse_eprt_argument</definition>
+        <argsstring>(string_view argument, ip_address &amp;address)</argsstring>
+        <name>parse_eprt_argument</name>
+        <qualifiedname>neforce::parse_eprt_argument</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>argument</declname>
+        </param>
+        <param>
+          <type>ip_address &amp;</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+<para>解析 EPRT 命令参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>命令参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>address</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出地址 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" line="195" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_data_channel.hpp" declline="195" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga0a2ab3d68959a6da147f6c7495862cf4">neforce::parse_eprt_argument</references>
+        <referencedby refid="group___f_t_p_1ga0a2ab3d68959a6da147f6c7495862cf4">neforce::parse_eprt_argument</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga6c78680b193d73112d36a689222919f9" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ftp_list_entry</type>
+        <definition>ftp_list_entry neforce::parse_list_line</definition>
+        <argsstring>(string_view line)</argsstring>
+        <name>parse_list_line</name>
+        <qualifiedname>neforce::parse_list_line</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>line</declname>
+        </param>
+        <briefdescription>
+<para>解析一行 LIST 输出 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>不含 CRLF 的一行 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>目录项；空行或无法识别时 name 为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" line="44" column="18" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" declline="44" declcolumn="18"/>
+        <references refid="group___f_t_p_1ga6c78680b193d73112d36a689222919f9">neforce::parse_list_line</references>
+        <referencedby refid="group___f_t_p_1ga6c78680b193d73112d36a689222919f9">neforce::parse_list_line</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga4485bcee2a03afa8b4586f62cccbaa4b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>vector&lt; ftp_list_entry &gt;</type>
+        <definition>vector&lt; ftp_list_entry &gt; neforce::parse_list</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>parse_list</name>
+        <qualifiedname>neforce::parse_list</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>解析完整 LIST 数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据连接内容 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>目录项列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" line="51" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" declline="51" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___f_t_p_1ga4485bcee2a03afa8b4586f62cccbaa4b">neforce::parse_list</references>
+        <referencedby refid="group___f_t_p_1ga4485bcee2a03afa8b4586f62cccbaa4b">neforce::parse_list</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga5c457190a0d43075b2591595fb15e3eb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>vector&lt; string &gt;</type>
+        <definition>vector&lt; string &gt; neforce::parse_nlst</definition>
+        <argsstring>(string_view data)</argsstring>
+        <name>parse_nlst</name>
+        <qualifiedname>neforce::parse_nlst</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>解析完整 NLST 数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据连接内容 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>名称列表 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" line="58" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" declline="58" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___f_t_p_1ga5c457190a0d43075b2591595fb15e3eb">neforce::parse_nlst</references>
+        <referencedby refid="group___f_t_p_1ga5c457190a0d43075b2591595fb15e3eb">neforce::parse_nlst</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga7c38adc14e28122a9faf19b034107dfe" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ftp_list_entry</type>
+        <definition>ftp_list_entry neforce::parse_mlsx_line</definition>
+        <argsstring>(string_view line)</argsstring>
+        <name>parse_mlsx_line</name>
+        <qualifiedname>neforce::parse_mlsx_line</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>line</declname>
+        </param>
+        <briefdescription>
+<para>解析一行 MLSx 数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>形如 <computeroutput>type=<ref refid="classneforce_1_1file" kindref="compound">file</ref>;<ref refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" kindref="member">size</ref>=123; name</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>目录项，格式非法时 name 为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" line="65" column="18" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" declline="65" declcolumn="18"/>
+        <references refid="group___f_t_p_1ga7c38adc14e28122a9faf19b034107dfe">neforce::parse_mlsx_line</references>
+        <referencedby refid="group___f_t_p_1ga7c38adc14e28122a9faf19b034107dfe">neforce::parse_mlsx_line</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga4ca8d1fd4c21e5e99247c07e117253e6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ftp_list_entry</type>
+        <definition>ftp_list_entry neforce::parse_mlst_response</definition>
+        <argsstring>(const ftp_response &amp;response)</argsstring>
+        <name>parse_mlst_response</name>
+        <qualifiedname>neforce::parse_mlst_response</qualifiedname>
+        <param>
+          <type>const ftp_response &amp;</type>
+          <declname>response</declname>
+        </param>
+        <briefdescription>
+<para>从 MLST 回复中解析目录项 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>response</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>250 回复 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>目录项，回复中没有 fact 行时 name 为空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" line="72" column="18" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_list_parser.hpp" declline="72" declcolumn="18"/>
+        <references refid="group___f_t_p_1ga4ca8d1fd4c21e5e99247c07e117253e6">neforce::parse_mlst_response</references>
+        <referencedby refid="group___f_t_p_1ga4ca8d1fd4c21e5e99247c07e117253e6">neforce::parse_mlst_response</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga76a9e68d1357e2e7f096060150bf8a3b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_positive_preliminary</definition>
+        <argsstring>(int code) noexcept</argsstring>
+        <name>is_positive_preliminary</name>
+        <qualifiedname>neforce::is_positive_preliminary</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>是否为肯定预备回复（1xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>1xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="47" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="47" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga76a9e68d1357e2e7f096060150bf8a3b">neforce::is_positive_preliminary</references>
+        <referencedby refid="group___f_t_p_1ga76a9e68d1357e2e7f096060150bf8a3b">neforce::is_positive_preliminary</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga2736b1d35c1d0d1da37ba525a50fb8a7" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_positive_completion</definition>
+        <argsstring>(int code) noexcept</argsstring>
+        <name>is_positive_completion</name>
+        <qualifiedname>neforce::is_positive_completion</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>是否为肯定完成回复（2xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>2xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="54" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="54" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga2736b1d35c1d0d1da37ba525a50fb8a7">neforce::is_positive_completion</references>
+        <referencedby refid="group___f_t_p_1ga2736b1d35c1d0d1da37ba525a50fb8a7">neforce::is_positive_completion</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga4d179529475e056a74d6fa716ec89010" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_intermediate</definition>
+        <argsstring>(int code) noexcept</argsstring>
+        <name>is_intermediate</name>
+        <qualifiedname>neforce::is_intermediate</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>是否为中间回复（3xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>3xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="61" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="61" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga4d179529475e056a74d6fa716ec89010">neforce::is_intermediate</references>
+        <referencedby refid="group___f_t_p_1ga4d179529475e056a74d6fa716ec89010">neforce::is_intermediate</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1gaedfe0b3f9eb5449e2e7d6092c644df19" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_transient_negative</definition>
+        <argsstring>(int code) noexcept</argsstring>
+        <name>is_transient_negative</name>
+        <qualifiedname>neforce::is_transient_negative</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>是否为暂时否定回复（4xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>4xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="68" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="68" declcolumn="8"/>
+        <references refid="group___f_t_p_1gaedfe0b3f9eb5449e2e7d6092c644df19">neforce::is_transient_negative</references>
+        <referencedby refid="group___f_t_p_1gaedfe0b3f9eb5449e2e7d6092c644df19">neforce::is_transient_negative</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga89eb74dfe87483a18b5d472bf243909d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_permanent_negative</definition>
+        <argsstring>(int code) noexcept</argsstring>
+        <name>is_permanent_negative</name>
+        <qualifiedname>neforce::is_permanent_negative</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>code</declname>
+        </param>
+        <briefdescription>
+<para>是否为永久否定回复（5xx） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复码 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>5xx 返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="75" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="75" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga89eb74dfe87483a18b5d472bf243909d">neforce::is_permanent_negative</references>
+        <referencedby refid="group___f_t_p_1ga89eb74dfe87483a18b5d472bf243909d">neforce::is_permanent_negative</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga0c456bf433a721ca00db6cc942fd679b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::is_valid_utf8</definition>
+        <argsstring>(string_view text) noexcept</argsstring>
+        <name>is_valid_utf8</name>
+        <qualifiedname>neforce::is_valid_utf8</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>校验 UTF-8 字节序列 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待校验文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>合法返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="213" column="8" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="213" declcolumn="8"/>
+        <references refid="group___f_t_p_1ga0c456bf433a721ca00db6cc942fd679b">neforce::is_valid_utf8</references>
+        <referencedby refid="group___f_t_p_1ga0c456bf433a721ca00db6cc942fd679b">neforce::is_valid_utf8</referencedby>
+        <referencedby refid="classneforce_1_1smtp__socket_1aebc059d5f8487f6874c43a182abcce55">neforce::smtp_socket::tls_version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga1cda094537ece8d031cf6b4002c0f861" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::parse_pwd_path</definition>
+        <argsstring>(string_view message)</argsstring>
+        <name>parse_pwd_path</name>
+        <qualifiedname>neforce::parse_pwd_path</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+<para>解析 PWD/257 回复中的带引号路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>message</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回复文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>已处理双写引号的路径，无引号时返回原文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="220" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="220" declcolumn="10"/>
+        <references refid="group___f_t_p_1ga1cda094537ece8d031cf6b4002c0f861">neforce::parse_pwd_path</references>
+        <referencedby refid="group___f_t_p_1ga1cda094537ece8d031cf6b4002c0f861">neforce::parse_pwd_path</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga55b5d4a781fa86bf9b4b85b9826ca1f8" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::netascii_to_local</definition>
+        <argsstring>(string_view data, bool windows_newline)</argsstring>
+        <name>netascii_to_local</name>
+        <qualifiedname>neforce::netascii_to_local</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>windows_newline</declname>
+        </param>
+        <briefdescription>
+<para>将 NVT-ASCII 数据转换为本地文本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>网络字节 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>windows_newline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否输出 CRLF 行尾 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>本地文本 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="228" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="228" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___f_t_p_1ga55b5d4a781fa86bf9b4b85b9826ca1f8">neforce::netascii_to_local</references>
+        <referencedby refid="group___f_t_p_1ga55b5d4a781fa86bf9b4b85b9826ca1f8">neforce::netascii_to_local</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___f_t_p_1ga372bd736e5f58c66325661689b68510c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>string</type>
+        <definition>string neforce::local_to_netascii</definition>
+        <argsstring>(string_view data, bool windows_newline)</argsstring>
+        <name>local_to_netascii</name>
+        <qualifiedname>neforce::local_to_netascii</qualifiedname>
+        <param>
+          <type>string_view</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>windows_newline</declname>
+        </param>
+        <briefdescription>
+<para>将本地文本转换为 NVT-ASCII 数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>本地文本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>windows_newline</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入是否使用 CRLF 行尾 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>网络字节 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" line="236" column="10" declfile="D:/Workspace/NexusForce/include/NeForce/network/ftp/ftp_protocol.hpp" declline="236" declcolumn="10"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="group___f_t_p_1ga372bd736e5f58c66325661689b68510c">neforce::local_to_netascii</references>
+        <referencedby refid="group___f_t_p_1ga372bd736e5f58c66325661689b68510c">neforce::local_to_netascii</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>文件传输协议 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>本模块提供 FTP/FTPS 客户端、服务端会话、控制连接解析、主动/被动数据 连接、目录列表解析与 TLS 数据通道复用。</para>
+<sect1 id="group___f_t_p_1ftp_standards">
+<title>遵循的国际标准</title><para><bold>核心协议：</bold><itemizedlist>
+<listitem><para>**IETF RFC 959 / STD 9**：File Transfer Protocol <ulink url="https://www.rfc-editor.org/rfc/rfc959.html">https://www.rfc-editor.org/rfc/rfc959.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 1123 §4.1.2**：FTP 主机要求与实现澄清 <ulink url="https://www.rfc-editor.org/rfc/rfc1123.html">https://www.rfc-editor.org/rfc/rfc1123.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para><bold>安全扩展：</bold><itemizedlist>
+<listitem><para>**IETF RFC 2228**：FTP Security Extensions（AUTH/ADAT/PBSZ/PROT/CCC/MIC/CONF/ENC） <ulink url="https://www.rfc-editor.org/rfc/rfc2228.html">https://www.rfc-editor.org/rfc/rfc2228.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 4217**：Securing FTP with TLS（AUTH TLS/PBSZ/PROT/CCC） <ulink url="https://www.rfc-editor.org/rfc/rfc4217.html">https://www.rfc-editor.org/rfc/rfc4217.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 2577**：FTP Security Considerations（PASV/PORT 反弹防护） <ulink url="https://www.rfc-editor.org/rfc/rfc2577.html">https://www.rfc-editor.org/rfc/rfc2577.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para><bold>扩展命令：</bold><itemizedlist>
+<listitem><para>**IETF RFC 2389**：Feature negotiation mechanism（FEAT） <ulink url="https://www.rfc-editor.org/rfc/rfc2389.html">https://www.rfc-editor.org/rfc/rfc2389.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 2428**：FTP Extensions for IPv6 and NATs（EPRT/EPSV） <ulink url="https://www.rfc-editor.org/rfc/rfc2428.html">https://www.rfc-editor.org/rfc/rfc2428.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 2640**：Internationalization of the File Transfer Protocol（UTF-8） <ulink url="https://www.rfc-editor.org/rfc/rfc2640.html">https://www.rfc-editor.org/rfc/rfc2640.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 3659**：Extensions to FTP（SIZE/MDTM/MLST/MLSD/REST STREAM/TVFS） <ulink url="https://www.rfc-editor.org/rfc/rfc3659.html">https://www.rfc-editor.org/rfc/rfc3659.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 7151**：File Transfer Protocol HOST Command（HOST/CLNT） <ulink url="https://www.rfc-editor.org/rfc/rfc7151.html">https://www.rfc-editor.org/rfc/rfc7151.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para><bold>注册表与信息性文档：</bold><itemizedlist>
+<listitem><para><bold>IETF RFC 5797**：FTP Command and Extension Registry <ulink url="https://www.rfc-editor.org/rfc/rfc5797.html">https://www.rfc-editor.org/rfc/rfc5797.html</ulink></bold></para>
+</listitem><listitem><para><bold>**IANA FTP Command Registry</bold> <ulink url="https://www.iana.org/assignments/ftp-commands/ftp-commands.xhtml">https://www.iana.org/assignments/ftp-commands/ftp-commands.xhtml</ulink></para>
+</listitem><listitem><para><bold>IANA FTP Reply Codes</bold> <ulink url="https://www.iana.org/assignments/ftp-replies/ftp-replies.xhtml">https://www.iana.org/assignments/ftp-replies/ftp-replies.xhtml</ulink></para>
+</listitem><listitem><para>**IETF RFC 1635**：How to Use Anonymous FTP（匿名登录约定） <ulink url="https://www.rfc-editor.org/rfc/rfc1635.html">https://www.rfc-editor.org/rfc/rfc1635.html</ulink></para>
+</listitem><listitem><para>**IETF RFC 1738 §3.2**：FTP URL 语法 <ulink url="https://www.rfc-editor.org/rfc/rfc1738.html">https://www.rfc-editor.org/rfc/rfc1738.html</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___f_t_p_1ftp_reply_categories">
+<title>回复码分类</title><para>根据 RFC 959 §4.2，三位回复码的第一位表示类别：</para>
+<para><table rows="6" cols="4"><row>
+<entry thead="yes"><para>类别  </para>
+</entry><entry thead="yes"><para>范围  </para>
+</entry><entry thead="yes"><para>含义  </para>
+</entry><entry thead="yes"><para>典型回复码  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>1xx  </para>
+</entry><entry thead="no"><para>100–199  </para>
+</entry><entry thead="no"><para>肯定预备回复  </para>
+</entry><entry thead="no"><para>125、150  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>2xx  </para>
+</entry><entry thead="no"><para>200–299  </para>
+</entry><entry thead="no"><para>肯定完成回复  </para>
+</entry><entry thead="no"><para>200、220、226、230、257  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>3xx  </para>
+</entry><entry thead="no"><para>300–399  </para>
+</entry><entry thead="no"><para>中间回复  </para>
+</entry><entry thead="no"><para>331、332、350  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>4xx  </para>
+</entry><entry thead="no"><para>400–499  </para>
+</entry><entry thead="no"><para>暂时否定回复  </para>
+</entry><entry thead="no"><para>421、425、426、450、451、452  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>5xx  </para>
+</entry><entry thead="no"><para>500–599  </para>
+</entry><entry thead="no"><para>永久否定回复  </para>
+</entry><entry thead="no"><para>500、501、502、503、530、550、552、553、554  </para>
+</entry></row>
+</table>
+</para>
+<para>多行回复使用 <computeroutput>code-</computeroutput> 起始、<computeroutput>code </computeroutput> 结束；本库解析器同时拒绝 100 以下、 600 以上、非数字回复码与超长/超行数回复。</para>
+</sect1>
+<sect1 id="group___f_t_p_1ftp_commands">
+<title>命令覆盖</title><para>依据 RFC 959 §4.1.1、RFC 2228、RFC 2389、RFC 2428、RFC 3659 与 RFC 4217：</para>
+<para><table rows="20" cols="5"><row>
+<entry thead="yes"><para>命令  </para>
+</entry><entry thead="yes"><para>标准引用  </para>
+</entry><entry thead="yes"><para>客户端  </para>
+</entry><entry thead="yes"><para>服务端  </para>
+</entry><entry thead="yes"><para>说明  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>USER/PASS/ACCT  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>登录与账户  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>CWD/CDUP/PWD/MKD/RMD  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>目录操作  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>DELE/RNFR/RNTO  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>文件删除与重命名  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>TYPE  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1/§3.1.1  </para>
+</entry><entry thead="no"><para>A/I  </para>
+</entry><entry thead="no"><para>A/I  </para>
+</entry><entry thead="no"><para>E/L 返回 504  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>MODE/STRU  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>无  </para>
+</entry><entry thead="no"><para>S/F  </para>
+</entry><entry thead="no"><para>其他值返回 504  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>PORT/EPRT  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1、RFC 2428  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>主动模式，服务端防反弹  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>PASV/EPSV  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1、RFC 2428  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>被动模式，客户端仅取端口  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>RETR/STOR/APPE  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>文件传输；STOU 未实现  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>REST  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1、RFC 3659  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>仅二进制模式  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>LIST/NLST  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>非标准格式，优先 MLSD  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>SIZE/MDTM  </para>
+</entry><entry thead="no"><para>RFC 3659 §4/§3  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>SIZE 仅二进制模式  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>MLST/MLSD  </para>
+</entry><entry thead="no"><para>RFC 3659 §7/§8  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>机器可解析列表  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>FEAT  </para>
+</entry><entry thead="no"><para>RFC 2389  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>特性协商  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>SYST/NOOP  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>状态与空操作  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>STAT/HELP  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>无  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>状态与帮助  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>ABOR/ALLO/REIN/SMNT/SITE  </para>
+</entry><entry thead="no"><para>RFC 959 §4.1.1  </para>
+</entry><entry thead="no"><para>无  </para>
+</entry><entry thead="no"><para>ABOR/ALLO/REIN；SITE/SMNT 502  </para>
+</entry><entry thead="no"><para>传输中中止未实现  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>AUTH/PBSZ/PROT/CCC  </para>
+</entry><entry thead="no"><para>RFC 2228、RFC 4217  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>CCC 已实现；ADAT/MIC/CONF/ENC 未实现  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>OPTS UTF8  </para>
+</entry><entry thead="no"><para>RFC 2640  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>有  </para>
+</entry><entry thead="no"><para>显式激活/关闭 UTF-8 路径  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>HOST/CLNT  </para>
+</entry><entry thead="no"><para>RFC 7151  </para>
+</entry><entry thead="no"><para>无  </para>
+</entry><entry thead="no"><para>CLNT 200；HOST 504  </para>
+</entry><entry thead="no"><para>虚拟主机未实现  </para>
+</entry></row>
+</table>
+</para>
+</sect1>
+<sect1 id="group___f_t_p_1ftp_data_connections">
+<title>数据连接</title><para><itemizedlist>
+<listitem><para>**主动模式**：RFC 959 PORT（IPv4）与 RFC 2428 EPRT（IPv4/IPv6）。</para>
+</listitem><listitem><para>**被动模式**：RFC 959 PASV（IPv4）与 RFC 2428 EPSV（IPv4/IPv6）。</para>
+</listitem><listitem><para>**反弹防护**：RFC 2577——客户端 PASV 仅使用服务器返回的端口，数据地址由 控制连接对端重建；服务端 PORT/EPRT 要求目标 IP 等于控制连接对端 IP。</para>
+</listitem><listitem><para>**TLS 数据通道**：RFC 4217 §3.3——数据连接复用控制连接 TLS 会话。</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___f_t_p_1ftp_transfer_representation">
+<title>传输表示</title><para><itemizedlist>
+<listitem><para>**TYPE I**：8 位二进制，字节原样传输。</para>
+</listitem><listitem><para>**TYPE A**：NVT-ASCII，按 RFC 959 §3.1.1 使用 CRLF 表示换行、CR NUL 表示字面回车；本库在客户端与服务端双向转换。</para>
+</listitem><listitem><para>**MODE S**：流模式；**STRU F**：文件结构。MODE B/C、STRU R/P、TYPE E/L 未实现并返回 504。</para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___f_t_p_1ftp_security_extensions">
+<title>安全扩展</title><para><itemizedlist>
+<listitem><para><bold>AUTH TLS**：显式 FTPS 控制连接升级；**隐式 TLS</bold> 通常使用 990 端口。</para>
+</listitem><listitem><para>**PBSZ 0 / PROT C/P**：数据连接保护级别协商。</para>
+</listitem><listitem><para>**CCC**：清除控制连接 TLS 并切回明文，同时保留已协商的 PROT P 数据保护。</para>
+</listitem><listitem><para>**客户端证书**：服务端可通过 <computeroutput>require_client_certificate</computeroutput> 强制验证。</para>
+</listitem><listitem><para>**TLS 会话复用**：数据通道导入控制连接会话，满足常见 FTPS 服务端要求。</para>
+</listitem><listitem><para>**未实现**：RFC 2228 的 ADAT、MIC、CONF、ENC。</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc959.html">https://www.rfc-editor.org/rfc/rfc959.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc1123.html">https://www.rfc-editor.org/rfc/rfc1123.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc2228.html">https://www.rfc-editor.org/rfc/rfc2228.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc2389.html">https://www.rfc-editor.org/rfc/rfc2389.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc2428.html">https://www.rfc-editor.org/rfc/rfc2428.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc2577.html">https://www.rfc-editor.org/rfc/rfc2577.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc2640.html">https://www.rfc-editor.org/rfc/rfc2640.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc3659.html">https://www.rfc-editor.org/rfc/rfc3659.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc4217.html">https://www.rfc-editor.org/rfc/rfc4217.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc5797.html">https://www.rfc-editor.org/rfc/rfc5797.html</ulink> </para>
+</simplesect>
+<simplesect kind="see"><para><ulink url="https://www.rfc-editor.org/rfc/rfc7151.html">https://www.rfc-editor.org/rfc/rfc7151.html</ulink></para>
+</simplesect>
+</para>
+</sect1>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

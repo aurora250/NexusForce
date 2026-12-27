@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1thread" kind="class" language="C++" prot="public">
     <compoundname>neforce::thread</compoundname>
     <includes refid="thread_8hpp" local="no">thread.hpp</includes>
@@ -53,15 +53,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="183" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="183" bodyend="188"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="158" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="158" bodyend="163"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" prot="public" static="no">
-        <type>::HANDLE</type>
+      <memberdef kind="typedef" id="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" prot="public" static="no">
+        <type>void *</type>
         <definition>using neforce::thread::native_handle_type = 
 
-::HANDLE</definition>
+void*</definition>
         <argsstring></argsstring>
         <name>native_handle_type</name>
         <qualifiedname>neforce::thread::native_handle_type</qualifiedname>
@@ -72,17 +72,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="255" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="255" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="228" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="228" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classneforce_1_1thread_1a03f6fd60824c64b968fbdadcb118891b" prot="private" static="no" mutable="no">
-        <type><ref refid="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" kindref="member">native_handle_type</ref></type>
+        <type><ref refid="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" kindref="member">native_handle_type</ref></type>
         <definition>native_handle_type neforce::thread::handle_</definition>
         <argsstring></argsstring>
         <name>handle_</name>
         <qualifiedname>neforce::thread::handle_</qualifiedname>
-        <initializer>{}</initializer>
         <briefdescription>
 <para>线程句柄 </para>
         </briefdescription>
@@ -90,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="263" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="263" bodyend="263"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="236" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="236" bodyend="236"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1thread_1a90a6186f27852d2452d50d5be5442f8d" prot="private" static="no" mutable="no">
         <type><ref refid="structneforce_1_1thread_1_1id" kindref="compound">id</ref></type>
@@ -98,7 +97,6 @@
         <argsstring></argsstring>
         <name>id_</name>
         <qualifiedname>neforce::thread::id_</qualifiedname>
-        <initializer>{0}</initializer>
         <briefdescription>
 <para>线程ID </para>
         </briefdescription>
@@ -106,7 +104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="264" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="264" bodyend="264"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="237" column="8" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="237" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classneforce_1_1thread_1afb56d27e623e7ef361534331fc4fee54" prot="private" static="no" mutable="no">
         <type>state</type>
@@ -114,7 +112,6 @@
         <argsstring></argsstring>
         <name>state_</name>
         <qualifiedname>neforce::thread::state_</qualifiedname>
-        <initializer>= NOT_A_THREAD</initializer>
         <briefdescription>
 <para>线程状态 </para>
         </briefdescription>
@@ -122,7 +119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="265" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="265" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="238" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="238" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -142,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="268" column="35"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="241" column="35"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -162,7 +159,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="273" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="246" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a576f36ad0f3c95098a75f93303307f6f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -185,7 +182,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="276" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="276" bodyend="279"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="249" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="249" bodyend="252"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -203,13 +200,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="287" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="260" column="5"/>
         <references refid="group___type_traits_utilities_1gaa8a9c7168b974b877ec67d99e9bf5d8c" compoundref="type__traits_8hpp" startline="188">neforce::is_same_v</references>
         <references refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</references>
         <referencedby refid="classneforce_1_1thread_1a0bc4b801f7ba4daea890e9dd88c0ebbb">operator=</referencedby>
         <referencedby refid="classneforce_1_1thread_1af20416b8536901ae14b18e2860453b67">swap</referencedby>
         <referencedby refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</referencedby>
-        <referencedby refid="classneforce_1_1thread_1ad2aef8c583824307422c2501c31fe479" compoundref="thread_8hpp" startline="302" endline="307">thread</referencedby>
+        <referencedby refid="classneforce_1_1thread_1ad2aef8c583824307422c2501c31fe479" compoundref="thread_8hpp" startline="275" endline="280">thread</referencedby>
         <referencedby refid="classneforce_1_1thread_1aa3b9b9ee48c6d628867ec373b99a7baf">thread</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1ad2aef8c583824307422c2501c31fe479" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
@@ -294,11 +291,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="302" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="302" bodyend="307"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="275" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="275" bodyend="280"/>
         <references refid="group___tuple_1ga9bdada483ccc40dfa86524d0a621734e" compoundref="apply_8hpp" startline="63" endline="66">neforce::apply</references>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="750" endline="753">neforce::make_tuple</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
         <references refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a169622164930d337f7ae95912c5d031a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -316,7 +314,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="309" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="282" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1aedbcfdb0105f463eff8133230b67c850" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514" kindref="member">thread</ref> &amp;</type>
@@ -333,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="310" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="283" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1aa3b9b9ee48c6d628867ec373b99a7baf" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -362,7 +360,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="316" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="289" column="5"/>
         <references refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a0bc4b801f7ba4daea890e9dd88c0ebbb" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
@@ -394,7 +392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="323" column="12"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="296" column="12"/>
         <references refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a4dc8ed803227b85c93081d5908d5c37d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -413,7 +411,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="329" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="302" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a8cfa6a683380af42d45e1b39dc6eec51" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -490,11 +488,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="340" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="340" bodyend="349"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="313" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="313" bodyend="322"/>
         <references refid="group___tuple_1ga9bdada483ccc40dfa86524d0a621734e" compoundref="apply_8hpp" startline="63" endline="66">neforce::apply</references>
         <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
-        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="750" endline="753">neforce::make_tuple</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___logging_1ggaa3ca4d0ed3cceac4749571e13edcd5d1a7df4935f4a5a2865191ef74f64df8754" compoundref="log__formatter_8hpp" startline="33">func</references>
+        <references refid="group___tuple_1gac9c85283cadcb5ea85eb63f853f53f48" compoundref="tuple_8hpp" startline="751" endline="754">neforce::make_tuple</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a1f0bda8bdc2480909ab0ec56e3631e0e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="structneforce_1_1thread_1_1id" kindref="compound">id</ref></type>
@@ -512,10 +511,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="355" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="355" bodyend="355"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="328" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="328" bodyend="328"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a15e5f425637be11adaf3d9a9d5c60c5b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
-        <type><ref refid="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" kindref="member">native_handle_type</ref></type>
+        <type><ref refid="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" kindref="member">native_handle_type</ref></type>
         <definition>native_handle_type neforce::thread::native_handle</definition>
         <argsstring>() const noexcept</argsstring>
         <name>native_handle</name>
@@ -530,7 +529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="361" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="361" bodyend="361"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="334" column="25" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="334" bodyend="334"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1af0993727a0e06b67ccf3b662a9d1b06c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -548,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="369" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="369" bodyend="369"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="342" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="342" bodyend="342"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1aec8f9b77df2b4b56b972fa692ddd7f48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -573,7 +572,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="377" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="350" column="10"/>
+        <referencedby refid="group___runtime_1gaf019a4278b1f7d7c1c788d90cac89521" compoundref="runtime_8hpp" startline="192" endline="219">neforce::sync_wait</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1acd9eb858d224d8c2b59a7614e8b5f8ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -598,7 +598,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="385" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="358" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1ad56188d6feaa4a84fb36e3183b8518d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -638,9 +638,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="393" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="366" column="10"/>
         <references refid="classneforce_1_1thread_1a395d871236ced87510463b114d606dae">name</references>
-        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="484" endline="484">neforce::this_thread::set_name</referencedby>
+        <referencedby refid="group___thread_1ga58f1d95d1ae38407d4286c076002ff77" compoundref="thread_8hpp" startline="457" endline="457">neforce::this_thread::set_name</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a395d871236ced87510463b114d606dae" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -653,7 +653,7 @@
           <declname>buffer</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -683,9 +683,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="401" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="374" column="10"/>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
-        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="475" endline="477">neforce::this_thread::name</referencedby>
+        <referencedby refid="group___thread_1gae22491028626239a3fd9b668cbe8fcae" compoundref="thread_8hpp" startline="448" endline="450">neforce::this_thread::name</referencedby>
         <referencedby refid="classneforce_1_1thread_1ad56188d6feaa4a84fb36e3183b8518d1">set_name</referencedby>
         <referencedby refid="classneforce_1_1thread_1af6f8a904053b61aa14c229bae8b38dd9">set_name</referencedby>
       </memberdef>
@@ -716,7 +716,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="407" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="380" column="10"/>
         <references refid="classneforce_1_1thread_1abd008fb811a2eaf1ce86eca9a9eea514">thread</references>
       </memberdef>
     </sectiondef>
@@ -728,7 +728,7 @@
         <name>set_name</name>
         <qualifiedname>neforce::thread::set_name</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" kindref="member">native_handle_type</ref></type>
+          <type><ref refid="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" kindref="member">native_handle_type</ref></type>
           <declname>handle</declname>
         </param>
         <param>
@@ -762,7 +762,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="415" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="388" column="17"/>
         <references refid="classneforce_1_1thread_1a395d871236ced87510463b114d606dae">name</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1thread_1a5560043c658c924610bf7aa12a0b2ecb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -772,7 +772,7 @@
         <name>name</name>
         <qualifiedname>neforce::thread::name</qualifiedname>
         <param>
-          <type><ref refid="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" kindref="member">native_handle_type</ref></type>
+          <type><ref refid="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" kindref="member">native_handle_type</ref></type>
           <declname>handle</declname>
         </param>
         <param>
@@ -780,7 +780,7 @@
           <declname>buffer</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>size</declname>
         </param>
         <briefdescription>
@@ -818,7 +818,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="424" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="397" column="17"/>
         <references refid="group___type_erasure_functions_1ga69955a26617401117eaf53fa82162e2b" compoundref="type__erase_8hpp" startline="292" endline="294">neforce::size</references>
       </memberdef>
     </sectiondef>
@@ -828,7 +828,7 @@
     <detaileddescription>
 <para>提供跨平台的线程管理功能，支持线程创建、等待、分离、ID获取等操作。 线程对象可移动但不可复制。 </para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" line="64" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/async/thread.hpp" bodystart="64" bodyend="425"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" line="41" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/thread/thread.hpp" bodystart="41" bodyend="398"/>
     <listofallmembers>
       <member refid="classneforce_1_1thread_1acc009f2d2b098d1e4a4e684dff79e1c1a34d27e6e2f305f9cbc230cb3be9569de" prot="private" virt="non-virtual"><scope>neforce::thread</scope><name>CREATED</name></member>
       <member refid="classneforce_1_1thread_1acd9eb858d224d8c2b59a7614e8b5f8ed" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>detach</name></member>
@@ -842,7 +842,7 @@
       <member refid="classneforce_1_1thread_1a395d871236ced87510463b114d606dae" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>name</name></member>
       <member refid="classneforce_1_1thread_1a5560043c658c924610bf7aa12a0b2ecb" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>name</name></member>
       <member refid="classneforce_1_1thread_1a15e5f425637be11adaf3d9a9d5c60c5b" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>native_handle</name></member>
-      <member refid="classneforce_1_1thread_1a4ba82f3bf519dd09aa63143b91ffbbec" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>native_handle_type</name></member>
+      <member refid="classneforce_1_1thread_1a3a29978d839c54c27d46c6d4e03aaa47" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>native_handle_type</name></member>
       <member refid="classneforce_1_1thread_1acc009f2d2b098d1e4a4e684dff79e1c1a3913adb7912c7f8b1bd999369b13b742" prot="private" virt="non-virtual"><scope>neforce::thread</scope><name>NOT_A_THREAD</name></member>
       <member refid="classneforce_1_1thread_1aedbcfdb0105f463eff8133230b67c850" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>operator=</name></member>
       <member refid="classneforce_1_1thread_1a0bc4b801f7ba4daea890e9dd88c0ebbb" prot="public" virt="non-virtual"><scope>neforce::thread</scope><name>operator=</name></member>

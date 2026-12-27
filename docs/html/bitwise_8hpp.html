@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: bitwise.hpp 文件参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('bitwise_8hpp.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('bitwise_8hpp.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,48 +116,17 @@ $(function(){initNavTree('bitwise_8hpp.html','',''); });
 
 <p>跨平台 SIMD 位运算  
 <a href="#details">更多...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="simd_2types_8hpp_source.html">NeForce/core/simd/types.hpp</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;NeForce/core/simd/arch/x86/bitwise.hpp&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/arch/arm/bitwise.hpp&quot;</code><br />
+<code>#include &quot;<a class="el" href="arch_2riscv_2bitwise_8hpp_source.html">NeForce/core/simd/arch/riscv/bitwise.hpp</a>&quot;</code><br />
+<code>#include &quot;NeForce/core/simd/arch/loongarch/bitwise.hpp&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 bitwise.hpp 的引用(Include)关系图:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="bitwise_8hpp__incl.svg" width="290" height="384"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="bitwise_8hpp__incl.svg" width="728" height="656"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="bitwise_8hpp_source.html">浏览该文件的源代码.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
-函数</h2></td></tr>
-<tr class="memitem:ga5c8f817bfdd41e91d544a024fb2ce13d" id="r_ga5c8f817bfdd41e91d544a024fb2ce13d"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga5c8f817bfdd41e91d544a024fb2ce13d">neforce::simd::bit_and</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> a, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga5c8f817bfdd41e91d544a024fb2ce13d"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位与  <br /></td></tr>
-<tr class="memitem:gaa32a9f26b9f22692c768af72a0e9fa70" id="r_gaa32a9f26b9f22692c768af72a0e9fa70"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa32a9f26b9f22692c768af72a0e9fa70">neforce::simd::bit_or</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> a, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> b) noexcept</td></tr>
-<tr class="memdesc:gaa32a9f26b9f22692c768af72a0e9fa70"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位或  <br /></td></tr>
-<tr class="memitem:ga0927cb19883cca7480d7e07e2229334c" id="r_ga0927cb19883cca7480d7e07e2229334c"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga0927cb19883cca7480d7e07e2229334c">neforce::simd::bit_xor</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> a, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga0927cb19883cca7480d7e07e2229334c"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位异或  <br /></td></tr>
-<tr class="memitem:ga6cd2bf2dd5a7f6785e7370db545ffef3" id="r_ga6cd2bf2dd5a7f6785e7370db545ffef3"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga6cd2bf2dd5a7f6785e7370db545ffef3">neforce::simd::bit_not</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga6cd2bf2dd5a7f6785e7370db545ffef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位取反  <br /></td></tr>
-<tr class="memitem:ga05dabcf3c667e889b84fec87b90cdf62" id="r_ga05dabcf3c667e889b84fec87b90cdf62"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga05dabcf3c667e889b84fec87b90cdf62">neforce::simd::bit_andnot</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> a, <a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga05dabcf3c667e889b84fec87b90cdf62"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位与非  <br /></td></tr>
-<tr class="memitem:ga801a6370e1d3b7f021b3615d7a003324" id="r_ga801a6370e1d3b7f021b3615d7a003324"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga801a6370e1d3b7f021b3615d7a003324">neforce::simd::bit_and</a> (<a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> a, <a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga801a6370e1d3b7f021b3615d7a003324"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位与（256-bit）  <br /></td></tr>
-<tr class="memitem:gaa59c93aebc97b55bd5c75cf7e3b40f32" id="r_gaa59c93aebc97b55bd5c75cf7e3b40f32"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa59c93aebc97b55bd5c75cf7e3b40f32">neforce::simd::bit_or</a> (<a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> a, <a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> b) noexcept</td></tr>
-<tr class="memdesc:gaa59c93aebc97b55bd5c75cf7e3b40f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位或（256-bit）  <br /></td></tr>
-<tr class="memitem:ga15da014275d097dcf95e28495fb11b3f" id="r_ga15da014275d097dcf95e28495fb11b3f"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga15da014275d097dcf95e28495fb11b3f">neforce::simd::bit_xor</a> (<a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> a, <a class="el" href="group___s_i_m_d.html#ga36ddb548398ae3dc5477eabc7c4facf6">vec256_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga15da014275d097dcf95e28495fb11b3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位异或（256-bit）  <br /></td></tr>
-<tr class="memitem:ga0f71d50cbf63281dfc47e17882d54b68" id="r_ga0f71d50cbf63281dfc47e17882d54b68"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga0f71d50cbf63281dfc47e17882d54b68">neforce::simd::bit_and</a> (<a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> a, <a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga0f71d50cbf63281dfc47e17882d54b68"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位与（512-bit）  <br /></td></tr>
-<tr class="memitem:ga14cf129debaa5f853d5b0183a28b073b" id="r_ga14cf129debaa5f853d5b0183a28b073b"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga14cf129debaa5f853d5b0183a28b073b">neforce::simd::bit_or</a> (<a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> a, <a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> b) noexcept</td></tr>
-<tr class="memdesc:ga14cf129debaa5f853d5b0183a28b073b"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位或（512-bit）  <br /></td></tr>
-<tr class="memitem:gaa203c94cf08dd2d05ee3cb27ad08a742" id="r_gaa203c94cf08dd2d05ee3cb27ad08a742"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gaa203c94cf08dd2d05ee3cb27ad08a742">neforce::simd::bit_xor</a> (<a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> a, <a class="el" href="group___s_i_m_d.html#ga544eea78d226cbd1b5ce43ca5101cbcc">vec512_t</a> b) noexcept</td></tr>
-<tr class="memdesc:gaa203c94cf08dd2d05ee3cb27ad08a742"><td class="mdescLeft">&#160;</td><td class="mdescRight">按位异或（512-bit）  <br /></td></tr>
-<tr class="memitem:gac71984a5f6a0da5ef416ae7d18be2b97" id="r_gac71984a5f6a0da5ef416ae7d18be2b97"><td class="memTemplParams" colspan="2">template&lt;int Bytes&gt; </td></tr>
-<tr class="memitem:gac71984a5f6a0da5ef416ae7d18be2b97 template"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gac71984a5f6a0da5ef416ae7d18be2b97">neforce::simd::shift_left_bytes</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:gac71984a5f6a0da5ef416ae7d18be2b97"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 128-bit 向量按字节左移  <br /></td></tr>
-<tr class="memitem:gae97342fc1ba4ea59cae263ff2263b3d2" id="r_gae97342fc1ba4ea59cae263ff2263b3d2"><td class="memTemplParams" colspan="2">template&lt;int Bytes&gt; </td></tr>
-<tr class="memitem:gae97342fc1ba4ea59cae263ff2263b3d2 template"><td class="memItemLeft"><a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a>&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#gae97342fc1ba4ea59cae263ff2263b3d2">neforce::simd::shift_right_bytes</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:gae97342fc1ba4ea59cae263ff2263b3d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 128-bit 向量按字节右移  <br /></td></tr>
-<tr class="memitem:ga203f23f8b33802239e45bc29facd8cb4" id="r_ga203f23f8b33802239e45bc29facd8cb4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="group___s_i_m_d.html#ga203f23f8b33802239e45bc29facd8cb4">neforce::simd::popcount</a> (<a class="el" href="group___s_i_m_d.html#ga0ebf766978a7e2e91cd299bad0fd8c18">vec128_t</a> v) noexcept</td></tr>
-<tr class="memdesc:ga203f23f8b33802239e45bc29facd8cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">统计 128-bit 向量中置位比特总数  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>跨平台 SIMD 位运算 </p>
 <p>提供按位与/或/异或/非、移位及 popcount 操作。 </p>
@@ -156,7 +146,7 @@ bitwise.hpp 的引用(Include)关系图:</div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>include</b></li><li class="navelem"><b>NeForce</b></li><li class="navelem"><b>core</b></li><li class="navelem"><b>simd</b></li><li class="navelem"><a href="bitwise_8hpp.html">bitwise.hpp</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

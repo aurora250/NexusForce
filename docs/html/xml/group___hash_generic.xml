@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___hash_generic" kind="group">
+    <compoundname>HashGeneric</compoundname>
+    <title>通用哈希设施</title>
+    <innerclass refid="structneforce_1_1hash_3_01coroutine__handle_3_01_promise_01_4_01_4" prot="public">neforce::hash&lt; coroutine_handle&lt; Promise &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1hash" prot="public">neforce::hash</innerclass>
+    <innerclass refid="structneforce_1_1hash_3_01_t_01_5_01_4" prot="public">neforce::hash&lt; T * &gt;</innerclass>
+    <innerclass refid="structneforce_1_1hash_3_01_t_00_01enable__if__t_3_01is__enum__v_3_01_t_01_4_01_4_01_4" prot="public">neforce::hash&lt; T, enable_if_t&lt; is_enum_v&lt; T &gt; &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1is__nothrow__hashable" prot="public">neforce::is_nothrow_hashable</innerclass>
+    <innerclass refid="structneforce_1_1is__nothrow__hashable_3_01_key_00_01void__t_3_01decltype_07___n_e_f_o_r_c_e_01h754469fc995f6a446e22378cac7f6055" prot="public">neforce::is_nothrow_hashable&lt; Key, void_t&lt; decltype(_NEFORCE hash&lt; Key &gt;{}(_NEFORCE declval&lt; const Key &amp; &gt;()))&gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1is__hash" prot="public">neforce::is_hash</innerclass>
+    <innerclass refid="structneforce_1_1is__hash_3_01_func_00_01_arg_00_01enable__if__t_3_01is__convertible_3_01decltypc5f130081c6e8c72bcf15b2ecd7c044e" prot="public">neforce::is_hash&lt; Func, Arg, enable_if_t&lt; is_convertible&lt; decltype(_NEFORCE declval&lt; Func &gt;()(_NEFORCE declval&lt; Arg &gt;())), size_t &gt;::value &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1hash_3_01_t_00_01enable__if__t_3_01is__base__of_3_01ihashable_3_01_t_01_4_00_01_t_01_4_1_1value_01_4_01_4" prot="public">neforce::hash&lt; T, enable_if_t&lt; is_base_of&lt; ihashable&lt; T &gt;, T &gt;::value &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1hash_3_01shared__ptr_3_01_t_01_4_01_4" prot="public">neforce::hash&lt; shared_ptr&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structneforce_1_1hash_3_01unique__ptr_3_01_t_00_01_deleter_01_4_01_4" prot="public">neforce::hash&lt; unique_ptr&lt; T, Deleter &gt; &gt;</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group___hash_generic_1ga7ea8f115ab6d04bdf9dfee8147e64920" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename Key</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::is_nothrow_hashable_v</definition>
+        <argsstring></argsstring>
+        <name>is_nothrow_hashable_v</name>
+        <qualifiedname>neforce::is_nothrow_hashable_v</qualifiedname>
+        <briefdescription>
+<para>is_nothrow_hashable的便捷变量模板 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" line="178" column="23" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" bodystart="178" bodyend="-1"/>
+        <referencedby refid="classneforce_1_1hashtable_1afa24d6c5f6ed16baba9e97651f051cd2" compoundref="hashtable_8hpp" startline="1277" endline="1279">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::bucket_index</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1afaca751e5df91ea5f9eb33bfe5f3acd7" compoundref="hashtable_8hpp" startline="1660" endline="1662">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::contains</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a379bb40cdd2b84010bb7f57f395cbe76" compoundref="hashtable_8hpp" startline="1638" endline="1653">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::count</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1aeb38963838854c714756ec915681de28" compoundref="hashtable_8hpp" startline="1558" endline="1560">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a799119ba67274882f189c59643aaf891" compoundref="hashtable_8hpp" startline="1515" endline="1532">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a234eb2157731ca53f2e7af0ed42f1a5e" compoundref="hashtable_8hpp" startline="1482" endline="1508">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a65cdc6fa5b9c363cbd2af3f82a957d2c" compoundref="hashtable_8hpp" startline="1568" endline="1571">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a2a1c2e3c31005b8c125fdcc74a5ff234" compoundref="hashtable_8hpp" startline="1540" endline="1551">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::erase</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a926e62481251dd424a2f24a2ae27f3db" compoundref="hashtable_8hpp" startline="1617" endline="1631">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::find</referencedby>
+        <referencedby refid="classneforce_1_1hashtable_1a7b1c7657a926eb20ddc7903834fcf520" compoundref="hashtable_8hpp" startline="1596" endline="1610">neforce::hashtable&lt; pair&lt; const Key, T &gt;, Key, HashFcn, select1st&lt; pair&lt; const Key, T &gt; &gt;, EqualKey, Alloc &gt;::find</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="group___hash_generic_1gad62b756a7e689b3a64960d0c17684c53" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+          <param>
+            <type>typename Arg</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::is_hash_v</definition>
+        <argsstring></argsstring>
+        <name>is_hash_v</name>
+        <qualifiedname>neforce::is_hash_v</qualifiedname>
+        <briefdescription>
+<para>is_hash的便捷变量模板 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" line="203" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" bodystart="203" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group___hash_generic_1gafbc53cc698747c7d2e94e2e1b435ed88" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t neforce::low_level_hash</definition>
+        <argsstring>(size_t x) noexcept</argsstring>
+        <name>low_level_hash</name>
+        <qualifiedname>neforce::low_level_hash</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>快速位混合哈希函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>混合后的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" line="59" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" bodystart="59" bodyend="77"/>
+        <references refid="group___hash_generic_1gafbc53cc698747c7d2e94e2e1b435ed88" compoundref="hash_8hpp" startline="59" endline="77">neforce::low_level_hash</references>
+        <referencedby refid="group___hash_generic_1gafbc53cc698747c7d2e94e2e1b435ed88" compoundref="hash_8hpp" startline="59" endline="77">neforce::low_level_hash</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_generic_1ga71730e60c81ce4df9291118ffa877536" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void neforce::hash_combine</definition>
+        <argsstring>(size_t &amp;seed, const T &amp;value) noexcept</argsstring>
+        <name>hash_combine</name>
+        <qualifiedname>neforce::hash_combine</qualifiedname>
+        <param>
+          <type>size_t &amp;</type>
+          <declname>seed</declname>
+        </param>
+        <param>
+          <type>const T &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>混合两个哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>种子哈希值（累加） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要混合的值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" line="129" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" bodystart="129" bodyend="131"/>
+        <references refid="group___hash_generic_1ga71730e60c81ce4df9291118ffa877536" compoundref="hash_8hpp" startline="129" endline="131">neforce::hash_combine</references>
+        <referencedby refid="group___hash_generic_1ga71730e60c81ce4df9291118ffa877536" compoundref="hash_8hpp" startline="129" endline="131">neforce::hash_combine</referencedby>
+        <referencedby refid="group___hash_generic_1ga7b20f36f30c6dde054b9bb09b7dfb589" compoundref="hash_8hpp" startline="140" endline="145">neforce::hash_combine_all</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="group___hash_generic_1ga7b20f36f30c6dde054b9bb09b7dfb589" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Types</declname>
+            <defname>Types</defname>
+          </param>
+        </templateparamlist>
+        <type>size_t</type>
+        <definition>size_t neforce::hash_combine_all</definition>
+        <argsstring>(const Types &amp;... values) noexcept</argsstring>
+        <name>hash_combine_all</name>
+        <qualifiedname>neforce::hash_combine_all</qualifiedname>
+        <param>
+          <type>const Types &amp;...</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>混合多个哈希值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>值类型包 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>要混合的多个值 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>组合后的哈希值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" line="140" column="18" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/hash/hash.hpp" bodystart="140" bodyend="145"/>
+        <references refid="group___hash_generic_1ga71730e60c81ce4df9291118ffa877536" compoundref="hash_8hpp" startline="129" endline="131">neforce::hash_combine</references>
+        <references refid="group___hash_generic_1ga7b20f36f30c6dde054b9bb09b7dfb589" compoundref="hash_8hpp" startline="140" endline="145">neforce::hash_combine_all</references>
+        <referencedby refid="group___hash_generic_1ga7b20f36f30c6dde054b9bb09b7dfb589" compoundref="hash_8hpp" startline="140" endline="145">neforce::hash_combine_all</referencedby>
+        <referencedby refid="structneforce_1_1pair_1a47fcf82a3cdc3ce3422c3b877980c047" compoundref="pair_8hpp" startline="440" endline="440">neforce::pair&lt; Key, T &gt;::to_hash</referencedby>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>hash 函数对象、哈希组合工具与可哈希性 traits。 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

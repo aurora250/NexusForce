@@ -1,0 +1,593 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="classneforce_1_1tls__session" kind="class" language="C++" prot="public">
+    <compoundname>neforce::tls_session</compoundname>
+    <includes refid="tls__session_8hpp" local="no">tls_session.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classneforce_1_1tls__session_1aa9ba31482b7dd50040b514875a178832" prot="private" static="no" mutable="no">
+        <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const <ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref> &gt;</type>
+        <definition>shared_ptr&lt;const data&gt; neforce::tls_session::data_</definition>
+        <argsstring></argsstring>
+        <name>data_</name>
+        <qualifiedname>neforce::tls_session::data_</qualifiedname>
+        <briefdescription>
+<para>不可变会话数据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="150" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tls_session::tls_session</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>tls_session</name>
+        <qualifiedname>neforce::tls_session::tls_session</qualifiedname>
+        <briefdescription>
+<para>构造空会话 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="31" column="5"/>
+        <references refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a">tls_session</references>
+        <referencedby refid="classneforce_1_1tls__session_1a2e5c0fdba466c7d095bc000d2ee7ffb4">deserialize</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a">tls_session</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a974cc3af5456e6367c9a5a60e380229c">with_peer_certificates</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a577bd20a8f66bf84ebb9a29f86a2fcc3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tls_session::is_valid</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_valid</name>
+        <qualifiedname>neforce::tls_session::is_valid</qualifiedname>
+        <briefdescription>
+<para>检查会话是否非空 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="56" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1aa5d8f6268c8444ae005398c1e97d7e3a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tls_session::resumable</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>resumable</name>
+        <qualifiedname>neforce::tls_session::resumable</qualifiedname>
+        <briefdescription>
+<para>检查会话当前是否可恢复 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话非空且未过期时返回 true </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="62" column="11"/>
+        <references refid="classneforce_1_1tls__session_1aa5d8f6268c8444ae005398c1e97d7e3a">resumable</references>
+        <referencedby refid="classneforce_1_1tls__session_1aa5d8f6268c8444ae005398c1e97d7e3a">resumable</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1abb95ed6ceec7d88e24a7d8b0c2e6813f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+        <definition>tls_version neforce::tls_session::version</definition>
+        <argsstring>() const</argsstring>
+        <name>version</name>
+        <qualifiedname>neforce::tls_session::version</qualifiedname>
+        <briefdescription>
+<para>获取协商的协议版本 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="67" column="18"/>
+        <references refid="classneforce_1_1tls__session_1abb95ed6ceec7d88e24a7d8b0c2e6813f">version</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1abb95ed6ceec7d88e24a7d8b0c2e6813f">version</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1aa0a5fa4c503ede22a76cfe077e0ce92d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___s_s_l_1ga12743234be1d144b0dc6f43589830546" kindref="member">tls_cipher_suite</ref></type>
+        <definition>tls_cipher_suite neforce::tls_session::cipher_suite</definition>
+        <argsstring>() const</argsstring>
+        <name>cipher_suite</name>
+        <qualifiedname>neforce::tls_session::cipher_suite</qualifiedname>
+        <briefdescription>
+<para>获取协商的密码套件 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="72" column="23"/>
+        <references refid="classneforce_1_1tls__session_1aa0a5fa4c503ede22a76cfe077e0ce92d">cipher_suite</references>
+        <referencedby refid="classneforce_1_1tls__session_1aa0a5fa4c503ede22a76cfe077e0ce92d">cipher_suite</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a21f981c04f375c3a3bd7e2bb7c9a5e9f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::tls_session::id</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>id</name>
+        <qualifiedname>neforce::tls_session::id</qualifiedname>
+        <briefdescription>
+<para>获取会话标识 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="77" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1ab8641d4d44ec7f1af8b960029bd6f850" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::tls_session::secret</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>secret</name>
+        <qualifiedname>neforce::tls_session::secret</qualifiedname>
+        <briefdescription>
+<para>获取主密钥或 PSK </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>返回内容属于敏感数据，调用方不得记录或长期保存 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="83" column="22"/>
+        <references refid="classneforce_1_1tls__session_1ab8641d4d44ec7f1af8b960029bd6f850">secret</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1ab8641d4d44ec7f1af8b960029bd6f850">secret</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1ac2f7c51e0129c85f12f580a5c197456c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::tls_session::ticket</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ticket</name>
+        <qualifiedname>neforce::tls_session::ticket</qualifiedname>
+        <briefdescription>
+<para>获取会话票据 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="88" column="22"/>
+        <references refid="classneforce_1_1tls__session_1ac2f7c51e0129c85f12f580a5c197456c">ticket</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1ac2f7c51e0129c85f12f580a5c197456c">ticket</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a0529bec99db6d19e5c8158df1e4d3382" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::tls_session::extended_master_secret</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>extended_master_secret</name>
+        <qualifiedname>neforce::tls_session::extended_master_secret</qualifiedname>
+        <briefdescription>
+<para>是否使用 RFC 7627 扩展主密钥 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="93" column="11"/>
+        <references refid="classneforce_1_1tls__session_1a0529bec99db6d19e5c8158df1e4d3382">extended_master_secret</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a0529bec99db6d19e5c8158df1e4d3382">extended_master_secret</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a4a1ea65c6598ad492f0c73c097d13f4b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+        <definition>milliseconds neforce::tls_session::age_add</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>age_add</name>
+        <qualifiedname>neforce::tls_session::age_add</qualifiedname>
+        <briefdescription>
+<para>获取票据年龄混淆值 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>RFC 8446 定义的 ticket_age_add，非票据会话返回 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="99" column="19"/>
+        <references refid="classneforce_1_1tls__session_1a4a1ea65c6598ad492f0c73c097d13f4b">age_add</references>
+        <referencedby refid="classneforce_1_1tls__session_1a4a1ea65c6598ad492f0c73c097d13f4b">age_add</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a050d5f161f5be7a85219f5752ff243ea" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+        <definition>const_byte_view neforce::tls_session::client_certificate_fingerprint</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>client_certificate_fingerprint</name>
+        <qualifiedname>neforce::tls_session::client_certificate_fingerprint</qualifiedname>
+        <briefdescription>
+<para>获取建链时客户端证书叶子 DER 的 SHA-256 指纹 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>32 字节指纹，建链时未使用客户端证书返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="105" column="22"/>
+        <references refid="classneforce_1_1tls__session_1a050d5f161f5be7a85219f5752ff243ea">client_certificate_fingerprint</references>
+        <referencedby refid="classneforce_1_1tls__session_1a050d5f161f5be7a85219f5752ff243ea">client_certificate_fingerprint</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1af02ac4256ad41596bde7bcb3d201ec4b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &gt; &amp;</type>
+        <definition>const vector&lt; byte_vector &gt; &amp; neforce::tls_session::peer_certificates</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>peer_certificates</name>
+        <qualifiedname>neforce::tls_session::peer_certificates</qualifiedname>
+        <briefdescription>
+<para>获取建链时保存的对端证书链 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>按 DER 编码保存的证书链，空会话或无对端证书返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="111" column="19"/>
+        <references refid="classneforce_1_1tls__session_1af02ac4256ad41596bde7bcb3d201ec4b">peer_certificates</references>
+        <referencedby refid="classneforce_1_1tls__session_1af02ac4256ad41596bde7bcb3d201ec4b">peer_certificates</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a974cc3af5456e6367c9a5a60e380229c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a" kindref="member">tls_session</ref></type>
+        <definition>tls_session neforce::tls_session::with_peer_certificates</definition>
+        <argsstring>(const vector&lt; byte_vector &gt; &amp;certificates) const</argsstring>
+        <name>with_peer_certificates</name>
+        <qualifiedname>neforce::tls_session::with_peer_certificates</qualifiedname>
+        <param>
+          <type>const <ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref> &gt; &amp;</type>
+          <declname>certificates</declname>
+        </param>
+        <briefdescription>
+<para>返回附带对端证书链的会话副本 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>certificates</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>按 DER 编码保存的对端证书链 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>附带证书链的会话，证书数量或大小非法时返回空会话 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="118" column="18"/>
+        <references refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a">tls_session</references>
+        <references refid="classneforce_1_1tls__session_1a974cc3af5456e6367c9a5a60e380229c">with_peer_certificates</references>
+        <referencedby refid="classneforce_1_1tls__session_1a974cc3af5456e6367c9a5a60e380229c">with_peer_certificates</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a676b8c7911dc17e8032d298512d0a9b0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::tls_session::created</definition>
+        <argsstring>() const</argsstring>
+        <name>created</name>
+        <qualifiedname>neforce::tls_session::created</qualifiedname>
+        <briefdescription>
+<para>获取创建时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="123" column="31"/>
+        <references refid="classneforce_1_1tls__session_1a676b8c7911dc17e8032d298512d0a9b0">created</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a676b8c7911dc17e8032d298512d0a9b0">created</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a11d502820b79b37314cc1ee7157abe63" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+        <definition>seconds neforce::tls_session::lifetime</definition>
+        <argsstring>() const</argsstring>
+        <name>lifetime</name>
+        <qualifiedname>neforce::tls_session::lifetime</qualifiedname>
+        <briefdescription>
+<para>获取有效期 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="128" column="14"/>
+        <references refid="classneforce_1_1tls__session_1a11d502820b79b37314cc1ee7157abe63">lifetime</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+        <referencedby refid="classneforce_1_1tls__session_1a11d502820b79b37314cc1ee7157abe63">lifetime</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1ab78ebdd1e4b550b771b99e9f66dd8a7f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+        <definition>system_clock::time_point neforce::tls_session::expires</definition>
+        <argsstring>() const</argsstring>
+        <name>expires</name>
+        <qualifiedname>neforce::tls_session::expires</qualifiedname>
+        <briefdescription>
+<para>获取过期时间 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="133" column="31"/>
+        <references refid="classneforce_1_1tls__session_1ab78ebdd1e4b550b771b99e9f66dd8a7f">expires</references>
+        <referencedby refid="classneforce_1_1tls__session_1ab78ebdd1e4b550b771b99e9f66dd8a7f">expires</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1ae0fad2c9577e74d51370f49d3ee74262" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="group___container_1ga334b1ea628395ee46f944d7eacc50543" kindref="member">byte_vector</ref></type>
+        <definition>byte_vector neforce::tls_session::serialize</definition>
+        <argsstring>() const</argsstring>
+        <name>serialize</name>
+        <qualifiedname>neforce::tls_session::serialize</qualifiedname>
+        <briefdescription>
+<para>序列化为稳定二进制格式 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>会话序列化数据，空会话返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="139" column="18"/>
+        <references refid="classneforce_1_1tls__session_1ae0fad2c9577e74d51370f49d3ee74262">serialize</references>
+        <referencedby refid="classneforce_1_1tls__session_1ae0fad2c9577e74d51370f49d3ee74262">serialize</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a" kindref="member">tls_session</ref> &gt;</type>
+        <definition>static optional&lt; tls_session &gt; neforce::tls_session::create</definition>
+        <argsstring>(tls_version version, tls_cipher_suite suite, const_byte_view id, const_byte_view secret, const_byte_view ticket, system_clock::time_point created, seconds lifetime, bool extended_master_secret=false, milliseconds age_add=milliseconds{0}, const_byte_view client_certificate_fingerprint=const_byte_view())</argsstring>
+        <name>create</name>
+        <qualifiedname>neforce::tls_session::create</qualifiedname>
+        <param>
+          <type><ref refid="group___s_s_l_1ga18504448b938337cdb1caf83650bca2c" kindref="member">tls_version</ref></type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type><ref refid="group___s_s_l_1ga12743234be1d144b0dc6f43589830546" kindref="member">tls_cipher_suite</ref></type>
+          <declname>suite</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>secret</declname>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>ticket</declname>
+        </param>
+        <param>
+          <type><ref refid="structneforce_1_1system__clock_1aedace2ff398931d352203dda880cf57d" kindref="member">system_clock::time_point</ref></type>
+          <declname>created</declname>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1ga8254730759b00eba24c4a01b0c8e10c3" kindref="member">seconds</ref></type>
+          <declname>lifetime</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>extended_master_secret</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref></type>
+          <declname>age_add</declname>
+          <defval><ref refid="group___duration_1gaa97729fe53f9bafafb607a9e01cf1fa4" kindref="member">milliseconds</ref>{0}</defval>
+        </param>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>client_certificate_fingerprint</declname>
+          <defval><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref>()</defval>
+        </param>
+        <briefdescription>
+<para>创建会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>协商的协议版本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>suite</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>协商的密码套件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话标识 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>secret</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>主密钥或 PSK（1-64 字节） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ticket</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>会话票据（最多 65535 字节） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>created</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>创建时间 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>lifetime</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>有效期，必须为正数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>extended_master_secret</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>是否使用 RFC 7627 扩展主密钥 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>age_add</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>票据年龄混淆值，TLS 1.2 会话可置 0 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>client_certificate_fingerprint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>建链时客户端证书叶子 DER 的 SHA-256 指纹，无客户端证书时为空 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>参数合法时返回会话，否则返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="48" column="5"/>
+        <references refid="classneforce_1_1tls__session_1a4a1ea65c6598ad492f0c73c097d13f4b">age_add</references>
+        <references refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</references>
+        <references refid="classneforce_1_1tls__session_1a676b8c7911dc17e8032d298512d0a9b0">created</references>
+        <references refid="classneforce_1_1tls__session_1a0529bec99db6d19e5c8158df1e4d3382">extended_master_secret</references>
+        <references refid="classneforce_1_1tls__session_1a11d502820b79b37314cc1ee7157abe63">lifetime</references>
+        <references refid="classneforce_1_1tls__session_1ab8641d4d44ec7f1af8b960029bd6f850">secret</references>
+        <references refid="classneforce_1_1tls__session_1ac2f7c51e0129c85f12f580a5c197456c">ticket</references>
+        <references refid="classneforce_1_1tls__session_1abb95ed6ceec7d88e24a7d8b0c2e6813f">version</references>
+        <referencedby refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff">create</referencedby>
+      </memberdef>
+      <memberdef kind="function" id="classneforce_1_1tls__session_1a2e5c0fdba466c7d095bc000d2ee7ffb4" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classneforce_1_1optional" kindref="compound">optional</ref>&lt; <ref refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a" kindref="member">tls_session</ref> &gt;</type>
+        <definition>static optional&lt; tls_session &gt; neforce::tls_session::deserialize</definition>
+        <argsstring>(const_byte_view data)</argsstring>
+        <name>deserialize</name>
+        <qualifiedname>neforce::tls_session::deserialize</qualifiedname>
+        <param>
+          <type><ref refid="group___memory_view_1gacb67d3d4fb8c72b8b3ab8fc0583206b2" kindref="member">const_byte_view</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>从序列化数据恢复会话 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>序列化数据 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>格式、长度或校验和非法时返回空 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="146" column="22"/>
+        <references refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" compoundref="type__erase_8hpp" startline="395" endline="397">neforce::data</references>
+        <references refid="classneforce_1_1tls__session_1a2e5c0fdba466c7d095bc000d2ee7ffb4">deserialize</references>
+        <references refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a">tls_session</references>
+        <referencedby refid="classneforce_1_1tls__session_1a2e5c0fdba466c7d095bc000d2ee7ffb4">deserialize</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classneforce_1_1tls__session_1ad7ea1aab53fcd93d276b0e68769f7bec" prot="private" static="no" const="no" explicit="yes" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>neforce::tls_session::tls_session</definition>
+        <argsstring>(shared_ptr&lt; const data &gt; value) noexcept</argsstring>
+        <name>tls_session</name>
+        <qualifiedname>neforce::tls_session::tls_session</qualifiedname>
+        <param>
+          <type><ref refid="classneforce_1_1shared__ptr" kindref="compound">shared_ptr</ref>&lt; const <ref refid="group___type_erasure_functions_1ga897be37123f1690ffa096c58a510dbbe" kindref="member">data</ref> &gt;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="152" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>不可变 TLS 会话 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>用于 TLS 1.2 SessionId 与 TLS 1.3 会话票据的缓存和持久化。 </para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" line="26" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/ssl/tls/tls_session.hpp" bodystart="26" bodyend="153"/>
+    <listofallmembers>
+      <member refid="classneforce_1_1tls__session_1a4a1ea65c6598ad492f0c73c097d13f4b" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>age_add</name></member>
+      <member refid="classneforce_1_1tls__session_1aa0a5fa4c503ede22a76cfe077e0ce92d" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>cipher_suite</name></member>
+      <member refid="classneforce_1_1tls__session_1a050d5f161f5be7a85219f5752ff243ea" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>client_certificate_fingerprint</name></member>
+      <member refid="classneforce_1_1tls__session_1a9271e32e2bd0a1463b7e1ed9e6168cff" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>create</name></member>
+      <member refid="classneforce_1_1tls__session_1a676b8c7911dc17e8032d298512d0a9b0" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>created</name></member>
+      <member refid="classneforce_1_1tls__session_1aa9ba31482b7dd50040b514875a178832" prot="private" virt="non-virtual"><scope>neforce::tls_session</scope><name>data_</name></member>
+      <member refid="classneforce_1_1tls__session_1a2e5c0fdba466c7d095bc000d2ee7ffb4" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>deserialize</name></member>
+      <member refid="classneforce_1_1tls__session_1ab78ebdd1e4b550b771b99e9f66dd8a7f" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>expires</name></member>
+      <member refid="classneforce_1_1tls__session_1a0529bec99db6d19e5c8158df1e4d3382" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>extended_master_secret</name></member>
+      <member refid="classneforce_1_1tls__session_1a21f981c04f375c3a3bd7e2bb7c9a5e9f" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>id</name></member>
+      <member refid="classneforce_1_1tls__session_1a577bd20a8f66bf84ebb9a29f86a2fcc3" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>is_valid</name></member>
+      <member refid="classneforce_1_1tls__session_1a11d502820b79b37314cc1ee7157abe63" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>lifetime</name></member>
+      <member refid="classneforce_1_1tls__session_1af02ac4256ad41596bde7bcb3d201ec4b" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>peer_certificates</name></member>
+      <member refid="classneforce_1_1tls__session_1aa5d8f6268c8444ae005398c1e97d7e3a" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>resumable</name></member>
+      <member refid="classneforce_1_1tls__session_1ab8641d4d44ec7f1af8b960029bd6f850" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>secret</name></member>
+      <member refid="classneforce_1_1tls__session_1ae0fad2c9577e74d51370f49d3ee74262" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>serialize</name></member>
+      <member refid="classneforce_1_1tls__session_1ac2f7c51e0129c85f12f580a5c197456c" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>ticket</name></member>
+      <member refid="classneforce_1_1tls__session_1a423d7990cee51e99221ba769adab882a" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>tls_session</name></member>
+      <member refid="classneforce_1_1tls__session_1ad7ea1aab53fcd93d276b0e68769f7bec" prot="private" virt="non-virtual"><scope>neforce::tls_session</scope><name>tls_session</name></member>
+      <member refid="classneforce_1_1tls__session_1abb95ed6ceec7d88e24a7d8b0c2e6813f" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>version</name></member>
+      <member refid="classneforce_1_1tls__session_1a974cc3af5456e6367c9a5a60e380229c" prot="public" virt="non-virtual"><scope>neforce::tls_session</scope><name>with_peer_certificates</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

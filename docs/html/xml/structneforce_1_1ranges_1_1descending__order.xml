@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1ranges_1_1descending__order" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::ranges::descending_order</compoundname>
+    <includes refid="order__by__view_8hpp" local="no">order_by_view.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Cmp</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1ranges_1_1descending__order_1a9e828bb7bef9d956ddd796b269a1bde4" prot="public" static="no" mutable="no">
+        <type>Cmp</type>
+        <definition>Cmp neforce::ranges::descending_order&lt; Cmp &gt;::cmp</definition>
+        <argsstring></argsstring>
+        <name>cmp</name>
+        <qualifiedname>neforce::ranges::descending_order::cmp</qualifiedname>
+        <briefdescription>
+<para>被包装的比较器 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="29" column="9" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="29" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1descending__order_1a56e246b9d61999db7355eb5cf6d3a634" compoundref="order__by__view_8hpp" startline="35" endline="36">neforce::ranges::descending_order&lt; Cmp &gt;::descending_order</referencedby>
+        <referencedby refid="structneforce_1_1ranges_1_1descending__order_1a32adcaabe01cfe7e0a82887d59154833" compoundref="order__by__view_8hpp" startline="47" endline="49">neforce::ranges::descending_order&lt; Cmp &gt;::operator()</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1descending__order_1a56e246b9d61999db7355eb5cf6d3a634" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>neforce::ranges::descending_order&lt; Cmp &gt;::descending_order</definition>
+        <argsstring>(Cmp comparator)</argsstring>
+        <name>descending_order</name>
+        <qualifiedname>neforce::ranges::descending_order::descending_order</qualifiedname>
+        <param>
+          <type>Cmp</type>
+          <declname>comparator</declname>
+        </param>
+        <briefdescription>
+<para>构造反序比较器 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>comparator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被包装的比较器 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="35" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="35" bodyend="36"/>
+        <references refid="structneforce_1_1ranges_1_1descending__order_1a9e828bb7bef9d956ddd796b269a1bde4" compoundref="order__by__view_8hpp" startline="29">neforce::ranges::descending_order&lt; Cmp &gt;::cmp</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1ranges_1_1descending__order_1a32adcaabe01cfe7e0a82887d59154833" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename U</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool neforce::ranges::descending_order&lt; Cmp &gt;::operator()</definition>
+        <argsstring>(const T &amp;lhs, const U &amp;rhs) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>neforce::ranges::descending_order::operator()</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const U &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>反序比较 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数类型 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>左操作数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>右操作数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>交换参数后用被包装比较器比较的结果 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="47" column="21" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="47" bodyend="49"/>
+        <references refid="structneforce_1_1ranges_1_1descending__order_1a9e828bb7bef9d956ddd796b269a1bde4" compoundref="order__by__view_8hpp" startline="29">neforce::ranges::descending_order&lt; Cmp &gt;::cmp</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>反序比较器适配器 </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Cmp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>被包装的比较器类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" line="28" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/order_by_view.hpp" bodystart="28" bodyend="50"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1ranges_1_1descending__order_1a9e828bb7bef9d956ddd796b269a1bde4" prot="public" virt="non-virtual"><scope>neforce::ranges::descending_order</scope><name>cmp</name></member>
+      <member refid="structneforce_1_1ranges_1_1descending__order_1a56e246b9d61999db7355eb5cf6d3a634" prot="public" virt="non-virtual"><scope>neforce::ranges::descending_order</scope><name>descending_order</name></member>
+      <member refid="structneforce_1_1ranges_1_1descending__order_1a32adcaabe01cfe7e0a82887d59154833" prot="public" virt="non-virtual"><scope>neforce::ranges::descending_order</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

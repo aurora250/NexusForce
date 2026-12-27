@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1shared__mutex.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1shared__mutex.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -95,16 +116,16 @@ $(function(){initNavTree('classneforce_1_1shared__mutex.html','',''); });
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a2cb1903290dc824d963d3d16ba4e822b">lock</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#af4a46e00135ef78bbde5a58118496024">lock_shared</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a76ffd3ed4509c5a015b682a7d290d316">lock</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a5943c814e540dc60c062425265115d8d">lock_shared</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#aee3b810ed8911b5688c0b5474a653dec">native_handle</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#ac46798dfc2311466e365d33592d27780">native_handle</a>() const noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#ab39c13207214f1984c5ae10649fd4233">native_handle_type</a> typedef</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a5e2c44aa6ff8fd3f98b5a9374321a2bb">shared_mutex</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a40f73b67aea8b42ba07fa118850dd601">shared_mutex</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a65430c30a69236174f36152ad421678f">try_lock</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a2dd7b18aee4fa838a762ff42d62cfe45">try_lock_shared</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a457e2a219ab3fe0f16c70c994519a1ea">unlock</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a18274b742d4fed223165b3fc5d16377a">unlock_shared</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a61dce379806e0dd1bbfd905c924bf53a">unlock</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#aca516592d2bb5bec8fa2aa4304d19e25">unlock_shared</a>() noexcept</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html#a152c87e714a60279da4e7a1afe81b6db">~shared_mutex</a>()</td><td class="entry"><a class="el" href="classneforce_1_1shared__mutex.html">neforce::shared_mutex</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
@@ -112,7 +133,7 @@ $(function(){initNavTree('classneforce_1_1shared__mutex.html','',''); });
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

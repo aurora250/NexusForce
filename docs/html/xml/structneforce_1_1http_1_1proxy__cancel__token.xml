@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="structneforce_1_1http_1_1proxy__cancel__token" kind="struct" language="C++" prot="public">
+    <compoundname>neforce::http::proxy_cancel_token</compoundname>
+    <includes refid="reverse__proxy_8hpp" local="no">reverse_proxy.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structneforce_1_1http_1_1proxy__cancel__token_1a5a2a343c0c4af464da38bed851e6536d" prot="public" static="no" mutable="no">
+        <type><ref refid="structneforce_1_1atomic" kindref="compound">atomic</ref>&lt; bool &gt;</type>
+        <definition>atomic&lt;bool&gt; neforce::http::proxy_cancel_token::cancelled</definition>
+        <argsstring></argsstring>
+        <name>cancelled</name>
+        <qualifiedname>neforce::http::proxy_cancel_token::cancelled</qualifiedname>
+        <briefdescription>
+<para>是否已请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="35" column="12" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="35" bodyend="35"/>
+        <referencedby refid="structneforce_1_1http_1_1proxy__cancel__token_1a2da48511e1b37446f3c8b9f393ae9aca" compoundref="reverse__proxy_8hpp" startline="40" endline="40">cancel</referencedby>
+        <referencedby refid="structneforce_1_1http_1_1proxy__cancel__token_1a7bafbe4e61d5a5d02c8c895f2ad63678" compoundref="reverse__proxy_8hpp" startline="45" endline="45">is_cancelled</referencedby>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structneforce_1_1http_1_1proxy__cancel__token_1a2da48511e1b37446f3c8b9f393ae9aca" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void neforce::http::proxy_cancel_token::cancel</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>cancel</name>
+        <qualifiedname>neforce::http::proxy_cancel_token::cancel</qualifiedname>
+        <briefdescription>
+<para>请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="40" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="40" bodyend="40"/>
+        <references refid="structneforce_1_1http_1_1proxy__cancel__token_1a5a2a343c0c4af464da38bed851e6536d" compoundref="reverse__proxy_8hpp" startline="35" endline="35">cancelled</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+      </memberdef>
+      <memberdef kind="function" id="structneforce_1_1http_1_1proxy__cancel__token_1a7bafbe4e61d5a5d02c8c895f2ad63678" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool neforce::http::proxy_cancel_token::is_cancelled</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_cancelled</name>
+        <qualifiedname>neforce::http::proxy_cancel_token::is_cancelled</qualifiedname>
+        <briefdescription>
+<para>是否已请求取消 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="45" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="45" bodyend="45"/>
+        <references refid="structneforce_1_1http_1_1proxy__cancel__token_1a5a2a343c0c4af464da38bed851e6536d" compoundref="reverse__proxy_8hpp" startline="35" endline="35">cancelled</references>
+        <references refid="group___memory_order_1gaf2fa121cd3849278f261b2c04fdf90a8" compoundref="memory__order_8hpp" startline="172">neforce::memory_order_relaxed</references>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>反向代理请求取消令牌 </para>
+    </briefdescription>
+    <detaileddescription>
+<para>可放入 http_request::context，在连接池排队等待和发送前后检查， 用于把客户端断连/超时等生命周期信号传递给代理。 </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::atomic&lt; bool &gt;</label>
+        <link refid="structneforce_1_1atomic_3_01bool_01_4"/>
+      </node>
+      <node id="1">
+        <label>neforce::http::proxy_cancel_token</label>
+        <link refid="structneforce_1_1http_1_1proxy__cancel__token"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>cancelled</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" line="34" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/network/http/proxy/reverse_proxy.hpp" bodystart="34" bodyend="46"/>
+    <listofallmembers>
+      <member refid="structneforce_1_1http_1_1proxy__cancel__token_1a2da48511e1b37446f3c8b9f393ae9aca" prot="public" virt="non-virtual"><scope>neforce::http::proxy_cancel_token</scope><name>cancel</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__cancel__token_1a5a2a343c0c4af464da38bed851e6536d" prot="public" virt="non-virtual"><scope>neforce::http::proxy_cancel_token</scope><name>cancelled</name></member>
+      <member refid="structneforce_1_1http_1_1proxy__cancel__token_1a7bafbe4e61d5a5d02c8c895f2ad63678" prot="public" virt="non-virtual"><scope>neforce::http::proxy_cancel_token</scope><name>is_cancelled</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

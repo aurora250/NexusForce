@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build the target dependencies required by the macOS cross build:
+# Build the target dependencies (zlib and GTest) required by the macOS cross build:
 #
 # The output prefix defaults to <repo>/build-macos-deps for arm64 and
 # <repo>/build-macos-deps-x86_64 for x86_64.
@@ -23,12 +23,10 @@ ARCH="${NEXUSFORCE_MACOS_ARCH:-arm64}"
 case "${ARCH}" in
     arm64)
         TRIPLE="arm64-apple-darwin25.5"
-        OPENSSL_TARGET="darwin64-arm64-cc"
         DEPS_DEFAULT="${ROOT}/build-macos-deps"
         ;;
     x86_64)
         TRIPLE="x86_64-apple-darwin25.5"
-        OPENSSL_TARGET="darwin64-x86_64-cc"
         DEPS_DEFAULT="${ROOT}/build-macos-deps-x86_64"
         ;;
     *)
@@ -38,7 +36,6 @@ case "${ARCH}" in
 esac
 DEPS="${1:-${DEPS_DEFAULT}}"
 SRC_DIR="${ROOT}/build-macos-deps-src-${ARCH}"
-OPENSSL_VERSION="3.6.1"
 ZLIB_VERSION="1.3.1"
 GTEST_VERSION="1.17.0"
 DEPLOYMENT_TARGET="${NEXUSFORCE_MACOS_DEPLOYMENT_TARGET:-11.0}"
@@ -107,29 +104,16 @@ fetch() {
     curl -fL --retry 3 -o "${SRC_DIR}/${name}" "${url}"
 }
 
-fetch "openssl-openssl-openssl-${OPENSSL_VERSION}.tar.gz" \
-    "https://github.com/openssl/openssl/releases/download/openssl-${OPENSSL_VERSION}/openssl-${OPENSSL_VERSION}.tar.gz"
 fetch "madler-zlib-v${ZLIB_VERSION}.tar.gz" \
     "https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz"
 fetch "google-googletest-v${GTEST_VERSION}.tar.gz" \
     "https://github.com/google/googletest/archive/refs/tags/v${GTEST_VERSION}.tar.gz"
 
-rm -rf "${SRC_DIR}/openssl" "${SRC_DIR}/zlib" "${SRC_DIR}/googletest"
-mkdir -p "${SRC_DIR}/openssl" "${SRC_DIR}/zlib" "${SRC_DIR}/googletest"
-tar -xzf "${SRC_DIR}/openssl-openssl-openssl-${OPENSSL_VERSION}.tar.gz" -C "${SRC_DIR}/openssl" --strip-components=1
+rm -rf "${SRC_DIR}/zlib" "${SRC_DIR}/googletest"
+mkdir -p "${SRC_DIR}/zlib" "${SRC_DIR}/googletest"
 
 tar -xzf "${SRC_DIR}/madler-zlib-v${ZLIB_VERSION}.tar.gz" -C "${SRC_DIR}/zlib" --strip-components=1
 tar -xzf "${SRC_DIR}/google-googletest-v${GTEST_VERSION}.tar.gz" -C "${SRC_DIR}/googletest" --strip-components=1
-
-echo "building OpenSSL ${OPENSSL_VERSION} for ${TRIPLE}"
-(
-    cd "${SRC_DIR}/openssl"
-    CC="${WORK}/macos-clang" CXX="${WORK}/macos-clang++" \
-        ./Configure "${OPENSSL_TARGET}" no-shared no-module no-tests no-apps \
-        --prefix="${DEPS}" --openssldir="${DEPS}/ssl"
-    make -j"${JOBS}"
-    make install_sw
-)
 
 echo "building zlib ${ZLIB_VERSION} for ${TRIPLE}"
 cmake -S "${SRC_DIR}/zlib" -B "${SRC_DIR}/zlib/build" -G Ninja \
@@ -165,7 +149,7 @@ cmake -S "${SRC_DIR}/googletest" -B "${SRC_DIR}/googletest/build" -G Ninja \
 cmake --build "${SRC_DIR}/googletest/build" -j"${JOBS}"
 cmake --install "${SRC_DIR}/googletest/build"
 
-# OpenSSL installs GNU archives; cctools' ld64 rejects their long-name table.
+# GNU archives carry a long-name table that cctools' ld64 rejects; repack them with the target ar.
 for archive in "${DEPS}"/lib/*.a; do
     [ -e "${archive}" ] || continue
     repack="${WORK}/repack-$(basename "${archive}" .a)"

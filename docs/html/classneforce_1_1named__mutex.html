@@ -3,12 +3,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.16.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>NexusForce: neforce::named_mutex类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">NexusForce<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">NexusForce<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">A rigorously engineered full-stack C++ backend library.</div>
   </td>
@@ -35,22 +35,47 @@
 </table>
 </div>
 <!-- end header part -->
-<!-- 制作者 Doxygen 1.16.0 -->
+<!-- 制作者 Doxygen 1.18.0 -->
 <script type="text/javascript">
-var searchBox = new SearchBox("searchBox", "search/",'.html');
+let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
-$(function() { codefold.init(); });
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-$(function() {
-  initMenu('',true,false,'search.php','搜索',true);
-  $(function() { init_search(); });
-});
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -58,20 +83,16 @@ $(function() {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('classneforce_1_1named__mutex.html','','classneforce_1_1named__mutex-members'); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classneforce_1_1named__mutex.html','','classneforce_1_1named__mutex-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -100,17 +121,15 @@ $(function(){initNavTree('classneforce_1_1named__mutex.html','','classneforce_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:aadf730083b09e7ee20e152562f320143" id="r_aadf730083b09e7ee20e152562f320143"><td class="memItemLeft"><a id="aadf730083b09e7ee20e152562f320143" name="aadf730083b09e7ee20e152562f320143"></a>
-&#160;</td><td class="memItemRight"><b>named_mutex</b> () noexcept=default</td></tr>
-<tr class="memdesc:aadf730083b09e7ee20e152562f320143"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
-<tr class="memitem:a4cfa7deed4f1b9e7c76efe22c3d22c0f" id="r_a4cfa7deed4f1b9e7c76efe22c3d22c0f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">named_mutex</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;<a class="el" href="#a70524de253c2e95b2594e3d86a10bb7a">name</a>, bool create=false)</td></tr>
+<tr class="memitem:a454577c7eb1809eeb543cb07261d966e" id="r_a454577c7eb1809eeb543cb07261d966e"><td class="memItemLeft"><a id="a454577c7eb1809eeb543cb07261d966e" name="a454577c7eb1809eeb543cb07261d966e"></a>
+&#160;</td><td class="memItemRight"><b>named_mutex</b> () noexcept</td></tr>
+<tr class="memdesc:a454577c7eb1809eeb543cb07261d966e"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数 <br /></td></tr>
+<tr class="memitem:a4cfa7deed4f1b9e7c76efe22c3d22c0f" id="r_a4cfa7deed4f1b9e7c76efe22c3d22c0f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">named_mutex</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name, bool create=false)</td></tr>
 <tr class="memdesc:a4cfa7deed4f1b9e7c76efe22c3d22c0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数，创建或打开命名互斥锁  <br /></td></tr>
-<tr class="memitem:acaff27b4cc2f844ba25aff38ca40a424" id="r_acaff27b4cc2f844ba25aff38ca40a424"><td class="memItemLeft"><a id="acaff27b4cc2f844ba25aff38ca40a424" name="acaff27b4cc2f844ba25aff38ca40a424"></a>
-&#160;</td><td class="memItemRight"><b>named_mutex</b> (named_mutex &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:acaff27b4cc2f844ba25aff38ca40a424"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数 <br /></td></tr>
-<tr class="memitem:a4bdeaaf699fe9d9c986b4d038ccffe0c" id="r_a4bdeaaf699fe9d9c986b4d038ccffe0c"><td class="memItemLeft"><a id="a4bdeaaf699fe9d9c986b4d038ccffe0c" name="a4bdeaaf699fe9d9c986b4d038ccffe0c"></a>
-<a class="el" href="#aadf730083b09e7ee20e152562f320143">named_mutex</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#aadf730083b09e7ee20e152562f320143">named_mutex</a> &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:a4bdeaaf699fe9d9c986b4d038ccffe0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符 <br /></td></tr>
+<tr class="memitem:acaff27b4cc2f844ba25aff38ca40a424" id="r_acaff27b4cc2f844ba25aff38ca40a424"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acaff27b4cc2f844ba25aff38ca40a424">named_mutex</a> (named_mutex &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:acaff27b4cc2f844ba25aff38ca40a424"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动构造函数  <br /></td></tr>
+<tr class="memitem:a4bdeaaf699fe9d9c986b4d038ccffe0c" id="r_a4bdeaaf699fe9d9c986b4d038ccffe0c"><td class="memItemLeft"><a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4bdeaaf699fe9d9c986b4d038ccffe0c">operator=</a> (<a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a4bdeaaf699fe9d9c986b4d038ccffe0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动赋值运算符  <br /></td></tr>
 <tr class="memitem:afa8074013e536f7e619ed73a80a6d84e" id="r_afa8074013e536f7e619ed73a80a6d84e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa8074013e536f7e619ed73a80a6d84e">lock</a> ()</td></tr>
 <tr class="memdesc:afa8074013e536f7e619ed73a80a6d84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取互斥锁  <br /></td></tr>
 <tr class="memitem:a8c47f60e873ba302e34440733454e919" id="r_a8c47f60e873ba302e34440733454e919"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8c47f60e873ba302e34440733454e919">try_lock</a> ()</td></tr>
@@ -118,24 +137,24 @@ Public 成员函数</h2></td></tr>
 <tr class="memitem:aa775c75b992f5cd3ff6e46c06542458b" id="r_aa775c75b992f5cd3ff6e46c06542458b"><td class="memItemLeft"><a id="aa775c75b992f5cd3ff6e46c06542458b" name="aa775c75b992f5cd3ff6e46c06542458b"></a>
 void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 <tr class="memdesc:aa775c75b992f5cd3ff6e46c06542458b"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放互斥锁 <br /></td></tr>
-<tr class="memitem:a70524de253c2e95b2594e3d86a10bb7a" id="r_a70524de253c2e95b2594e3d86a10bb7a"><td class="memItemLeft">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a70524de253c2e95b2594e3d86a10bb7a">name</a> () const noexcept</td></tr>
-<tr class="memdesc:a70524de253c2e95b2594e3d86a10bb7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取互斥锁名称  <br /></td></tr>
+<tr class="memitem:ac1941d212e87a786bec58ff5cd8f9c7c" id="r_ac1941d212e87a786bec58ff5cd8f9c7c"><td class="memItemLeft"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac1941d212e87a786bec58ff5cd8f9c7c">name</a> () const noexcept</td></tr>
+<tr class="memdesc:ac1941d212e87a786bec58ff5cd8f9c7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取互斥锁名称  <br /></td></tr>
 <tr class="memitem:ac655e3716681cf8428194a6002d88b27" id="r_ac655e3716681cf8428194a6002d88b27"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac655e3716681cf8428194a6002d88b27">is_valid</a> () const noexcept</td></tr>
 <tr class="memdesc:ac655e3716681cf8428194a6002d88b27"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查是否有效  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 静态 Public 成员函数</h2></td></tr>
-<tr class="memitem:af07164dc9fb3375d7654bb54cbe12a60" id="r_af07164dc9fb3375d7654bb54cbe12a60"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;<a class="el" href="#a70524de253c2e95b2594e3d86a10bb7a">name</a>)</td></tr>
+<tr class="memitem:af07164dc9fb3375d7654bb54cbe12a60" id="r_af07164dc9fb3375d7654bb54cbe12a60"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove</a> (const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp;name)</td></tr>
 <tr class="memdesc:af07164dc9fb3375d7654bb54cbe12a60"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除命名互斥锁  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">详细描述</h2>
 <div class="textblock"><p>命名互斥锁 </p>
 <p>提供独立的跨进程命名互斥锁，可与共享内存解耦使用。 </p>
 
-<p class="definition">在文件 <a class="el" href="named__mutex_8hpp_source.html">named_mutex.hpp</a> 第 <a class="el" href="named__mutex_8hpp_source.html#l00033">33</a> 行定义.</p>
+<p class="definition">在文件 <a class="el" href="named__mutex_8hpp_source.html">named_mutex.hpp</a> 第 <a class="el" href="named__mutex_8hpp_source.html#l00034">34</a> 行定义.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">构造及析构函数说明</h2>
 <a id="a4cfa7deed4f1b9e7c76efe22c3d22c0f" name="a4cfa7deed4f1b9e7c76efe22c3d22c0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">&#9670;&#160;</a></span>named_mutex()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">&#9670;&#160;</a></span>named_mutex() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -171,12 +190,47 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 </dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="structneforce_1_1share__memory__exception.html" title="共享内存操作异常">share_memory_exception</a></td><td>创建或打开失败时抛出 </td></tr>
+    <tr><td class="paramname"><a class="el" href="structshare__memory__exception.html" title="共享内存操作异常">share_memory_exception</a></td><td>创建或打开失败时抛出 </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="reference">引用了 <a class="el" href="named__mutex_8hpp_source.html#l00099">name()</a> , 以及 <a class="el" href="#aadf730083b09e7ee20e152562f320143">named_mutex()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ac1941d212e87a786bec58ff5cd8f9c7c">name()</a> , 以及 <a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex()</a>.</p>
+
+</div>
+</div>
+<a id="acaff27b4cc2f844ba25aff38ca40a424" name="acaff27b4cc2f844ba25aff38ca40a424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaff27b4cc2f844ba25aff38ca40a424">&#9670;&#160;</a></span>named_mutex() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">neforce::named_mutex::named_mutex </td>
+          <td>(</td>
+          <td class="paramtype">named_mutex &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动构造函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex()</a>.</p>
 
 </div>
 </div>
@@ -207,6 +261,10 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 <p>检查是否有效 </p>
 <dl class="section return"><dt>返回</dt><dd>是否已成功创建或打开 </dd></dl>
 
+<p class="reference">引用了 <a class="el" href="#ac655e3716681cf8428194a6002d88b27">is_valid()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="#ac655e3716681cf8428194a6002d88b27">is_valid()</a>.</p>
+
 </div>
 </div>
 <a id="afa8074013e536f7e619ed73a80a6d84e" name="afa8074013e536f7e619ed73a80a6d84e"></a>
@@ -225,7 +283,12 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 </div><div class="memdoc">
 
 <p>获取互斥锁 </p>
-<p>阻塞直到锁可用，支持跨进程同步。 </p>
+<p>阻塞直到锁可用，支持跨进程同步。 </p><dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="structshare__memory__exception.html" title="共享内存操作异常">share_memory_exception</a></td><td>未初始化时抛出 </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p class="reference">引用了 <a class="el" href="#afa8074013e536f7e619ed73a80a6d84e">lock()</a>.</p>
 
@@ -233,8 +296,8 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 
 </div>
 </div>
-<a id="a70524de253c2e95b2594e3d86a10bb7a" name="a70524de253c2e95b2594e3d86a10bb7a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a70524de253c2e95b2594e3d86a10bb7a">&#9670;&#160;</a></span>name()</h2>
+<a id="ac1941d212e87a786bec58ff5cd8f9c7c" name="ac1941d212e87a786bec58ff5cd8f9c7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1941d212e87a786bec58ff5cd8f9c7c">&#9670;&#160;</a></span>name()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,7 +306,7 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="group___string.html#ga2c7973e279b318f9dca5bbf87ca7705f">string</a> &amp; neforce::named_mutex::name </td>
+          <td class="memname"><a class="el" href="group___string_view.html#ga5a6e8b9da034ce8d4818231c4e005eff">string_view</a> neforce::named_mutex::name </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -251,19 +314,53 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>获取互斥锁名称 </p>
-<dl class="section return"><dt>返回</dt><dd>名称 </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>名称，对象未初始化时返回空串 </dd></dl>
 
-<p class="definition">在文件 <a class="el" href="named__mutex_8hpp_source.html">named_mutex.hpp</a> 第 <a class="el" href="named__mutex_8hpp_source.html#l00099">99</a> 行定义.</p>
+<p class="reference">引用了 <a class="el" href="#ac1941d212e87a786bec58ff5cd8f9c7c">name()</a>.</p>
 
-<p class="reference">引用了 <a class="el" href="named__mutex_8hpp_source.html#l00099">name()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="#ac1941d212e87a786bec58ff5cd8f9c7c">name()</a>, <a class="el" href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">named_mutex()</a> , 以及 <a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="named__mutex_8hpp_source.html#l00099">name()</a>, <a class="el" href="#a4cfa7deed4f1b9e7c76efe22c3d22c0f">named_mutex()</a> , 以及 <a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove()</a>.</p>
+</div>
+</div>
+<a id="a4bdeaaf699fe9d9c986b4d038ccffe0c" name="a4bdeaaf699fe9d9c986b4d038ccffe0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bdeaaf699fe9d9c986b4d038ccffe0c">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex</a> &amp; neforce::named_mutex::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移动赋值运算符 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>源对象 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>自身引用 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="#a454577c7eb1809eeb543cb07261d966e">named_mutex()</a>.</p>
 
 </div>
 </div>
@@ -299,7 +396,7 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 </dl>
 <dl class="section return"><dt>返回</dt><dd>是否成功删除 </dd></dl>
 
-<p class="reference">引用了 <a class="el" href="named__mutex_8hpp_source.html#l00099">name()</a> , 以及 <a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove()</a>.</p>
+<p class="reference">引用了 <a class="el" href="#ac1941d212e87a786bec58ff5cd8f9c7c">name()</a> , 以及 <a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove()</a>.</p>
 
 <p class="reference">被这些函数引用 <a class="el" href="#af07164dc9fb3375d7654bb54cbe12a60">remove()</a>.</p>
 
@@ -346,7 +443,7 @@ void&#160;</td><td class="memItemRight"><b>unlock</b> ()</td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>neforce</b></li><li class="navelem"><a href="classneforce_1_1named__mutex.html">named_mutex</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.0 </li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

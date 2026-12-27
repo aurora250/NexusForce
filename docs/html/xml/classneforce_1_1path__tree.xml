@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="classneforce_1_1path__tree" kind="class" language="C++" prot="public">
     <compoundname>neforce::path_tree</compoundname>
     <basecompoundref refid="structneforce_1_1istringify" prot="public" virt="non-virtual">neforce::istringify&lt; path_tree &gt;</basecompoundref>
@@ -97,7 +97,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="51" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="51" bodyend="55"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1path__tree_1ae0ebfc7cab40110c6a0105267bc1b019" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; <ref refid="classneforce_1_1path__tree_1affc45f7889a0fcbb701a61d5465ff880" kindref="member">visit_result</ref>(const <ref refid="classneforce_1_1path__tree_1_1node" kindref="compound">node</ref> &amp;)&gt;</type>
+        <type>function&lt; <ref refid="classneforce_1_1path__tree_1affc45f7889a0fcbb701a61d5465ff880" kindref="member">visit_result</ref>(const <ref refid="classneforce_1_1path__tree_1_1node" kindref="compound">node</ref> &amp;)&gt;</type>
         <definition>using neforce::path_tree::visitor = function&lt;visit_result(const node&amp;)&gt;</definition>
         <argsstring></argsstring>
         <name>visitor</name>
@@ -113,7 +113,7 @@
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="156" column="5" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="156" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classneforce_1_1path__tree_1a0d463eafcae55a9367fe6cd28b82ef03" prot="public" static="no">
-        <type><ref refid="classneforce_1_1function" kindref="compound">function</ref>&lt; bool(const <ref refid="classneforce_1_1path__tree_1_1node" kindref="compound">node</ref> &amp;)&gt;</type>
+        <type>function&lt; bool(const <ref refid="classneforce_1_1path__tree_1_1node" kindref="compound">node</ref> &amp;)&gt;</type>
         <definition>using neforce::path_tree::filter = function&lt;bool(const node&amp;)&gt;</definition>
         <argsstring></argsstring>
         <name>filter</name>
@@ -147,10 +147,10 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classneforce_1_1path__tree_1a19377b1655283213fc39f7eb7f6c9ccd" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1path__tree_1a4b94747159cfb6b7f2acf4810a48f186" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>static void neforce::path_tree::scan_impl</definition>
-        <argsstring>(const node::ptr &amp;parent, const scan_options &amp;options, size_t current_depth)</argsstring>
+        <argsstring>(const node::ptr &amp;parent, const scan_options &amp;options, size_t current_depth, vector&lt; pair&lt; uint64_t, uint64_t &gt; &gt; *chain=nullptr)</argsstring>
         <name>scan_impl</name>
         <qualifiedname>neforce::path_tree::scan_impl</qualifiedname>
         <param>
@@ -162,8 +162,13 @@
           <declname>options</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>current_depth</declname>
+        </param>
+        <param>
+          <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="structneforce_1_1pair" kindref="compound">pair</ref>&lt; <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref>, <ref refid="group___core_types_1ga33de6a1cba865b86a4bc63036a465c0f" kindref="member">uint64_t</ref> &gt; &gt; *</type>
+          <declname>chain</declname>
+          <defval>nullptr</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -197,7 +202,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="196" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="197" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a57efab8fc33f1669535ad2d72154e191" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -223,7 +228,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="197" column="17"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="198" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1ad72dc834427d4c63c2fb51824d5a8146" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref></type>
@@ -240,7 +245,7 @@
           <declname>new_parent</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>depth</declname>
         </param>
         <briefdescription>
@@ -249,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="198" column="22"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="199" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1acbb81451cb267b7e3ffad85118bc593b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref></type>
@@ -270,7 +275,7 @@
           <declname>new_parent</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>depth</declname>
         </param>
         <briefdescription>
@@ -281,12 +286,10 @@
         </inbodydescription>
         <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="200" column="22"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-func">
-      <memberdef kind="function" id="classneforce_1_1path__tree_1af7f074bfc14a505758618367671148df" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classneforce_1_1path__tree_1a4eee005c6c6e9b4f45c5e119a3469247" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
-        <definition>string neforce::path_tree::to_string_impl</definition>
-        <argsstring>(const node::ptr &amp;n, string_view indent, size_t depth) const</argsstring>
+        <definition>static string neforce::path_tree::to_string_impl</definition>
+        <argsstring>(const node::ptr &amp;n, string_view indent, size_t depth)</argsstring>
         <name>to_string_impl</name>
         <qualifiedname>neforce::path_tree::to_string_impl</qualifiedname>
         <param>
@@ -298,7 +301,7 @@
           <declname>indent</declname>
         </param>
         <param>
-          <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+          <type>size_t</type>
           <declname>depth</declname>
         </param>
         <briefdescription>
@@ -307,7 +310,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="202" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="201" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -323,7 +326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="205" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="204" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1adfb34df4abda40c1218d4a41860ac3e0" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -352,9 +355,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="211" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="211" bodyend="212"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="210" column="14" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="210" bodyend="211"/>
+        <references refid="group___file_1gga6f1e2319024b851243835d4ccf377d17a5f8f22b8cdbaeee8cf857673a9b6ba20" compoundref="file__constants_8hpp" startline="142">directory</references>
         <references refid="group___shared_pointer_1gacdaa04ead5936b6c9e0f024297dcf54f" compoundref="shared__ptr_8hpp" startline="849" endline="877">neforce::make_shared</references>
-        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="312" endline="321">neforce::move</references>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1abf5ee46771552553c8bc7f0c41e9b785" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -371,7 +375,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="214" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="213" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a2d2160703f3e424aea7b5679cfdd6319" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -388,7 +392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="215" column="5"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="214" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a5ff6ffb21b7b61bf70401a79ca44f02f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>path_tree &amp;</type>
@@ -405,7 +409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="216" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="215" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1af29c6db769091de3847f045939334abe" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>path_tree &amp;</type>
@@ -422,7 +426,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="217" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="216" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type><ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref></type>
@@ -437,9 +441,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="231" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="231" bodyend="231"/>
-        <references refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="231" endline="231">root</references>
-        <referencedby refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="231" endline="231">root</referencedby>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="230" column="16" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="230" bodyend="230"/>
+        <references refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="230" endline="230">root</references>
+        <referencedby refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="230" endline="230">root</referencedby>
         <referencedby refid="classneforce_1_1path__tree_1adf22d97deca74e9b6379c20af5474168">scan</referencedby>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a5980137b0552bb8ad6dd76a37f7163db" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
@@ -455,10 +459,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="234" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="234" bodyend="234"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="233" column="11" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="233" bodyend="233"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1af6fd0d1764ed35bcc1a0fc3fd863ba70" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::path_tree::size</definition>
         <argsstring>() const</argsstring>
         <name>size</name>
@@ -473,10 +477,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="240" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="239" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a95d1f4f1174a25fc2a28ccf5e56bec1f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="group___platform_dependent_types_1ga31f116430081a5b50d607a7dc714b717" kindref="member">size_t</ref></type>
+        <type>size_t</type>
         <definition>size_t neforce::path_tree::max_depth</definition>
         <argsstring>() const</argsstring>
         <name>max_depth</name>
@@ -491,7 +495,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="246" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="245" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a0480c1d974d857cf15dceb3a29564597" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref></type>
@@ -522,7 +526,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="253" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="252" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a765a1de70a78193d9a4cde7dca8fbea0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref> &gt;</type>
@@ -553,7 +557,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="260" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="259" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a672386c59b627829ff75c578f8e82186" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref> &gt;</type>
@@ -584,7 +588,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="267" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="266" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a8fe3c82114c7f9cc0f78655739c4cf64" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref> &gt;</type>
@@ -615,7 +619,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="274" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="273" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1ab7dc7e60ab0fd890ade5fe92b95a3625" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -644,7 +648,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="283" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="282" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a28e23f34d88f8b40501cf6b298cbca1f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -673,7 +677,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="289" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="288" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a0b0e4d0905d930eea8a21afa315700b8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -702,7 +706,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="295" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="294" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a7e8d1933ebb4899bad1b088cc3b47218" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -731,7 +735,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="301" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="300" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a720c0cdb5fec44b05f06c91c182789cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1path__tree_1_1node_1accb30526f0028ad737eb6957527b2242" kindref="member">node::ptr</ref></type>
@@ -775,7 +779,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="311" column="15"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="310" column="15"/>
         <references refid="classneforce_1_1path__tree_1ad5a9c3450e6d1558aa194177ae18aa57a8c7dd922ad47494fc02c388e12c00eac" compoundref="path__tree_8hpp" startline="44">file</references>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1af9b7ebd9934bb93889d37e2af8341723" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -807,7 +811,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="318" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="317" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a399cf90e808f621c28d10fc02062120a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -836,7 +840,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="326" column="10"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="325" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1adce62096a3208fec231c7ad3e7c5fb07" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>path_tree</type>
@@ -867,7 +871,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="335" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="334" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a6488be28144d30c734f99407f91d820b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>path_tree</type>
@@ -898,7 +902,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="344" column="16"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="343" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a34262e56340bfb7ddd24d54606637ccd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path" kindref="compound">path</ref> &gt;</type>
@@ -916,7 +920,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="350" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="349" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a8e3d5a573c7346b37a2a264c5acdd541" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path" kindref="compound">path</ref> &gt;</type>
@@ -934,7 +938,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="356" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="355" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a7bfb4c4219efd9a0fd82ff311f47d116" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classneforce_1_1vector" kindref="compound">vector</ref>&lt; <ref refid="classneforce_1_1path" kindref="compound">path</ref> &gt;</type>
@@ -952,7 +956,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="362" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="361" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a2b040fbf39a207c277f53e30f94c3c06" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -970,7 +974,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="368" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="367" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classneforce_1_1path__tree_1a4b8401ce21d18a4eba2cf817ddc0e98e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="group___string_1ga2c7973e279b318f9dca5bbf87ca7705f" kindref="member">string</ref></type>
@@ -1001,7 +1005,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="375" column="13"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="374" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1046,8 +1050,8 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="228" column="23"/>
-        <references refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="231" endline="231">root</references>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="227" column="23"/>
+        <references refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" compoundref="path__tree_8hpp" startline="230" endline="230">root</references>
         <references refid="classneforce_1_1path__tree_1adf22d97deca74e9b6379c20af5474168">scan</references>
         <referencedby refid="classneforce_1_1path__tree_1adf22d97deca74e9b6379c20af5474168">scan</referencedby>
       </memberdef>
@@ -1090,7 +1094,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="36" bodyend="376"/>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" line="36" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/file/path_tree.hpp" bodystart="36" bodyend="375"/>
     <listofallmembers>
       <member refid="classneforce_1_1path__tree_1a7bfb4c4219efd9a0fd82ff311f47d116" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>all_dir_paths</name></member>
       <member refid="classneforce_1_1path__tree_1a8e3d5a573c7346b37a2a264c5acdd541" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>all_file_paths</name></member>
@@ -1119,12 +1123,12 @@
       <member refid="classneforce_1_1path__tree_1a3873c116e84b47c79867b7d06ff1b0e9" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>root</name></member>
       <member refid="classneforce_1_1path__tree_1afd09930756474835ebb9d6b9a10109a1" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>root_</name></member>
       <member refid="classneforce_1_1path__tree_1adf22d97deca74e9b6379c20af5474168" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>scan</name></member>
-      <member refid="classneforce_1_1path__tree_1a19377b1655283213fc39f7eb7f6c9ccd" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>scan_impl</name></member>
+      <member refid="classneforce_1_1path__tree_1a4b94747159cfb6b7f2acf4810a48f186" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>scan_impl</name></member>
       <member refid="classneforce_1_1path__tree_1af6fd0d1764ed35bcc1a0fc3fd863ba70" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>size</name></member>
       <member refid="classneforce_1_1path__tree_1adce62096a3208fec231c7ad3e7c5fb07" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>subtree</name></member>
       <member refid="classneforce_1_1path__tree_1a2b040fbf39a207c277f53e30f94c3c06" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>to_string</name></member>
       <member refid="classneforce_1_1path__tree_1a4b8401ce21d18a4eba2cf817ddc0e98e" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>to_string</name></member>
-      <member refid="classneforce_1_1path__tree_1af7f074bfc14a505758618367671148df" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>to_string_impl</name></member>
+      <member refid="classneforce_1_1path__tree_1a4eee005c6c6e9b4f45c5e119a3469247" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>to_string_impl</name></member>
       <member refid="classneforce_1_1path__tree_1a28e23f34d88f8b40501cf6b298cbca1f" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>traverse_bfs</name></member>
       <member refid="classneforce_1_1path__tree_1ab7dc7e60ab0fd890ade5fe92b95a3625" prot="public" virt="non-virtual"><scope>neforce::path_tree</scope><name>traverse_dfs</name></member>
       <member refid="classneforce_1_1path__tree_1a0092abbcde3a68fe20b1e5adefd028c2" prot="private" virt="non-virtual"><scope>neforce::path_tree</scope><name>traverse_dfs_impl</name></member>

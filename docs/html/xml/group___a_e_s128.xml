@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
+  <compounddef id="group___a_e_s128" kind="group">
+    <compoundname>AES128</compoundname>
+    <title>AES-128</title>
+    <innerclass refid="structneforce_1_1_a_e_s128" prot="public">neforce::AES128</innerclass>
+    <briefdescription>
+<para>AES-128 分组加密算法实现 </para>
+    </briefdescription>
+    <detaileddescription>
+<sect1 id="group___a_e_s128_1standards">
+<title>遵循的国际标准</title><para><itemizedlist>
+<listitem><para>**NIST FIPS PUB 197:2001**：高级加密标准 (AES) <ulink url="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf</ulink></para>
+</listitem><listitem><para>**NIST SP 800-38A:2001**：分组密码工作模式推荐 (ECB) <ulink url="https://csrc.nist.gov/pubs/sp/800/38/a/final">https://csrc.nist.gov/pubs/sp/800/38/a/final</ulink></para>
+</listitem></itemizedlist>
+</para>
+</sect1>
+<sect1 id="group___a_e_s128_1implementation_details">
+<title>实现细节</title><para><table rows="5" cols="2"><row>
+<entry thead="yes"><para>特性  </para>
+</entry><entry thead="yes"><para>规范参数  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>密钥长度  </para>
+</entry><entry thead="no"><para>128 位（16 字节）  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>分组长度  </para>
+</entry><entry thead="no"><para>128 位（16 字节）  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>轮数  </para>
+</entry><entry thead="no"><para>10 轮  </para>
+</entry></row>
+<row>
+<entry thead="no"><para>工作模式  </para>
+</entry><entry thead="no"><para>ECB（无填充，不使用 IV）  </para>
+</entry></row>
+</table>
+</para>
+<para><simplesect kind="warning"><para>ECB 模式不能隐藏明文分组的统计特征，除协议明确要求块级加解密外不应直接用于批量数据加密 </para>
+</simplesect>
+</para>
+</sect1>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

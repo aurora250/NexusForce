@@ -1,8 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.16.0" xml:lang="zh">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="zh">
   <compounddef id="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure" kind="struct" language="C++" prot="public">
     <compoundname>neforce::ranges::views::filter_adaptor_closure</compoundname>
-    <basecompoundref prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; filter_adaptor_closure&lt; Pred &gt; &gt;</basecompoundref>
+    <basecompoundref refid="structneforce_1_1ranges_1_1range__adaptor__closure" prot="public" virt="non-virtual">neforce::ranges::range_adaptor_closure&lt; filter_adaptor_closure&lt; Pred &gt; &gt;</basecompoundref>
+    <includes refid="views_8hpp" local="no">views.hpp</includes>
     <templateparamlist>
       <param>
         <type>typename Pred</type>
@@ -16,12 +17,15 @@
         <name>pred</name>
         <qualifiedname>neforce::ranges::views::filter_adaptor_closure::pred</qualifiedname>
         <briefdescription>
+<para>判定元素是否保留的谓词 </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1862" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1862" bodyend="-1"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="76" column="10" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="76" bodyend="-1"/>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1a0b82c538d241059f3be56ddcebdb7302" compoundref="views_8hpp" startline="82" endline="83">neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;::filter_adaptor_closure</referencedby>
+        <referencedby refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1a31db83ff1c023b1d6179c9824895a333" compoundref="views_8hpp" startline="91" endline="93">neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;::operator()</referencedby>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -36,12 +40,25 @@
           <declname>p</declname>
         </param>
         <briefdescription>
+<para>构造闭包并接管谓词 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>谓词 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1864" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1864" bodyend="1865"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="82" column="24" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="82" bodyend="83"/>
+        <references refid="group___shift_algorithms_1gae346eba5fb576da65e097b60463d3790" compoundref="shift_8hpp" startline="347" endline="356">neforce::move</references>
+        <references refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1ab8082e13a3cf59272aa300af58dcdf70" compoundref="views_8hpp" startline="76">neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;::pred</references>
       </memberdef>
       <memberdef kind="function" id="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1a31db83ff1c023b1d6179c9824895a333" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -61,19 +78,69 @@
           <declname>range</declname>
         </param>
         <briefdescription>
+<para>保留满足谓词的元素 </para>
         </briefdescription>
         <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待过滤的 <ref refid="conceptneforce_1_1ranges_1_1_range" kindref="compound">Range</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>仅含满足谓词元素的 <ref refid="classneforce_1_1ranges_1_1filter__view" kindref="compound">filter_view</ref> </para>
+</simplesect>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1868" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1868" bodyend="1870"/>
+        <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="91" column="20" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="91" bodyend="93"/>
+        <references refid="group___args_forward_functions_1gaae3d0159afe42df987e129188261b635" compoundref="type__traits_8hpp" startline="3028" endline="3030">neforce::forward</references>
+        <references refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1ab8082e13a3cf59272aa300af58dcdf70" compoundref="views_8hpp" startline="76">neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;::pred</references>
       </memberdef>
     </sectiondef>
     <briefdescription>
+<para>filter 适配器闭包，持有过滤谓词 </para>
     </briefdescription>
     <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pred</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>一元谓词类型 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
     </detaileddescription>
-    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" line="1861" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges.hpp" bodystart="1861" bodyend="1871"/>
+    <inheritancegraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; filter_adaptor_closure&lt; Pred &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>neforce::ranges::range_adaptor_closure&lt; filter_adaptor_closure&lt; Pred &gt; &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1range__adaptor__closure"/>
+      </node>
+      <node id="1">
+        <label>neforce::ranges::views::filter_adaptor_closure&lt; Pred &gt;</label>
+        <link refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" line="75" column="1" bodyfile="D:/Workspace/NexusForce/include/NeForce/core/iterator/ranges/views.hpp" bodystart="75" bodyend="94"/>
     <listofallmembers>
       <member refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1a0b82c538d241059f3be56ddcebdb7302" prot="public" virt="non-virtual"><scope>neforce::ranges::views::filter_adaptor_closure</scope><name>filter_adaptor_closure</name></member>
       <member refid="structneforce_1_1ranges_1_1views_1_1filter__adaptor__closure_1a31db83ff1c023b1d6179c9824895a333" prot="public" virt="non-virtual"><scope>neforce::ranges::views::filter_adaptor_closure</scope><name>operator()</name></member>
